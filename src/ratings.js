@@ -6,11 +6,11 @@ const fs = require("fs");
 // [nome, partite, GF, GS, punti]
 const SRC = {
   BRA_A_26: { lg: "BRA_A", rows: [
-    ["Flamengo",27,53,22,57],["Palmeiras",27,47,21,56],["Athletico Paranaense",27,41,31,46],["Bahia",27,42,33,46],
-    ["Fluminense",27,41,35,45],["Cruzeiro",27,39,39,42],["Atlético Mineiro",27,36,32,40],["Santos",27,41,40,38],
-    ["Coritiba",27,37,38,38],["Red Bull Bragantino",26,32,29,36],["Botafogo",28,41,45,35],["São Paulo",26,31,30,33],
-    ["Vitória",27,27,39,33],["Corinthians",27,28,29,32],["Mirassol",28,33,42,32],["Grêmio",27,30,38,28],
-    ["Vasco da Gama",26,29,41,28],["Internacional",27,30,35,28],["Remo",28,32,47,23],["Chapecoense",27,29,53,18]]},
+    ["Flamengo",38,76,33,82],["Palmeiras",38,65,30,75],["Cruzeiro",38,63,52,72],["Fluminense",38,58,45,63],
+    ["Bahia",38,54,48,60],["Athletico Paranaense",38,57,51,58],["Santos",38,58,53,56],["Red Bull Bragantino",38,48,43,53],
+    ["Vasco da Gama",38,52,52,53],["Atlético Mineiro",38,46,45,52],["São Paulo",38,44,43,49],["Corinthians",38,47,44,47],
+    ["Coritiba",38,44,55,47],["Vitória",38,44,60,44],["Mirassol",38,42,50,44],["Grêmio",38,42,50,44],
+    ["Botafogo",38,48,64,43],["Internacional",38,44,52,41],["Remo",38,42,67,32],["Chapecoense",38,37,74,25]]},
   BRA_A_25: { lg: "BRA_A", rows: [
     ["Flamengo",38,78,27,79],["Palmeiras",38,66,33,76],["Cruzeiro",38,55,31,70],["Mirassol",38,63,39,67],
     ["Fluminense",38,50,39,64],["Botafogo",38,58,38,63],["Bahia",38,50,47,60],["São Paulo",38,43,47,51],
@@ -18,11 +18,11 @@ const SRC = {
     ["Corinthians",38,42,47,47],["Vasco da Gama",38,55,60,45],["Vitória",38,35,52,45],["Internacional",38,44,57,44],
     ["Ceará",38,34,40,43],["Fortaleza",38,44,58,43],["Juventude",38,35,69,35],["Sport",38,28,75,17]]},
   BRA_B_26: { lg: "BRA_B", rows: [
-    ["Criciúma",26,28,19,47],["Novorizontino",26,44,23,46],["Juventude",25,26,13,46],["Vila Nova",26,37,30,44],
-    ["Fortaleza",26,29,22,44],["CRB",26,40,36,42],["Atlético Goianiense",25,28,23,39],["Sport",25,33,24,38],
-    ["Náutico",26,31,28,37],["Operário Ferroviário",25,31,32,37],["Athletic",26,31,27,37],["Goiás",26,25,31,36],
-    ["Cuiabá",26,23,21,36],["São Bernardo",25,34,29,32],["Botafogo-SP",26,29,29,31],["Avaí",26,28,34,29],
-    ["Ceará",25,25,32,28],["Londrina",25,29,36,22],["América Mineiro",26,19,45,14],["Ponte Preta",25,16,52,10]]},
+    ["Novorizontino",38,67,32,73],["Juventude",38,51,26,71],["Vila Nova",38,53,39,66],["Fortaleza",38,45,33,65],
+    ["Criciúma",38,38,32,62],["Atlético Goianiense",38,46,35,61],["CRB",38,58,52,59],["Goiás",38,39,44,58],
+    ["Sport",38,53,42,58],["Operário Ferroviário",38,51,50,57],["São Bernardo",38,54,44,53],["Botafogo-SP",38,45,41,51],
+    ["Athletic",38,46,46,48],["Cuiabá",38,34,33,47],["Náutico",38,41,51,46],["Ceará",38,39,48,44],
+    ["Avaí",38,37,47,43],["Londrina",38,47,59,35],["América Mineiro",38,27,57,29],["Ponte Preta",38,21,81,15]]},
   BRA_B_25: { lg: "BRA_B", rows: [
     ["Coritiba",38,39,23,68],["Athletico Paranaense",38,53,43,65],["Chapecoense",38,52,35,62],["Remo",38,51,39,62],
     ["Criciúma",38,47,33,61],["Goiás",38,42,37,61],["Novorizontino",38,43,32,60],["CRB",38,45,40,56],
@@ -30,20 +30,22 @@ const SRC = {
     ["Vila Nova",38,40,44,47],["América Mineiro",38,41,44,46],["Athletic",38,43,53,44],["Botafogo-SP",38,32,52,42],
     ["Ferroviária",38,43,52,40],["Amazonas",38,38,55,36],["Volta Redonda",38,26,43,36],["Paysandu",38,36,52,28]]},
   ITA_A_27: { lg: "ITA_A", rows: [
-    ["Inter",6,18,8,16],["Lazio",6,11,4,16],["Roma",6,14,3,14],["Cagliari",6,6,3,13],["Milan",6,11,5,12],
-    ["Juventus",6,9,5,11],["Como",6,9,6,11],["Napoli",6,10,6,10],["Frosinone",6,9,7,10],["Atalanta",6,8,8,9],
-    ["Sassuolo",6,10,10,8],["Torino",6,7,9,7],["Lecce",6,6,12,6],["Bologna",6,5,7,5],["Udinese",6,9,13,4],
-    ["Monza",6,9,15,4],["Genoa",6,5,11,4],["Parma",6,4,10,4],["Fiorentina",6,7,14,4],["Venezia",6,5,16,0]]},
+    ["Lazio",16,40,15,42],["Inter",16,48,25,37],["Milan",16,32,16,35],["Roma",16,41,17,33],
+    ["Como",16,26,14,33],["Juventus",16,27,17,27],["Frosinone",16,37,32,27],["Bologna",16,22,18,25],
+    ["Atalanta",16,30,29,23],["Napoli",16,22,18,21],["Torino",16,22,25,19],["Monza",16,26,31,19],
+    ["Cagliari",16,11,22,17],["Genoa",16,15,27,17],["Sassuolo",16,22,34,15],["Lecce",16,15,33,13],
+    ["Fiorentina",16,21,34,12],["Udinese",16,18,33,12],["Venezia",16,11,28,11],["Parma",16,12,30,11]]},
   ITA_A_26: { lg: "ITA_A", rows: [
     ["Inter",38,89,35,87],["Napoli",38,58,36,76],["Roma",38,59,31,73],["Como",38,65,29,71],["Milan",38,53,35,70],
     ["Juventus",38,61,34,69],["Atalanta",38,51,36,59],["Bologna",38,49,46,56],["Lazio",38,41,40,54],["Udinese",38,45,48,50],
     ["Sassuolo",38,46,50,49],["Torino",38,44,63,45],["Parma",38,28,46,45],["Cagliari",38,40,53,43],["Fiorentina",38,41,50,42],
     ["Genoa",38,41,51,41],["Lecce",38,28,50,38],["Cremonese",38,32,57,34],["Hellas Verona",38,25,61,21],["Pisa",38,26,71,18]]},
   ITA_B_27: { lg: "ITA_B", rows: [
-    ["Palermo",6,14,7,16],["Mantova",6,13,6,14],["Modena",6,11,6,13],["Südtirol",6,9,3,12],["Ascoli",6,7,4,11],
-    ["Avellino",6,11,6,10],["Pisa",6,11,8,10],["Benevento",6,8,5,10],["Hellas Verona",6,12,10,7],["Cesena",6,7,8,7],
-    ["Padova",6,5,8,7],["Arezzo",6,6,13,7],["Empoli",6,6,10,6],["Virtus Entella",6,8,7,6],["Cremonese",6,5,7,6],
-    ["Vicenza",6,7,13,5],["Carrarese",6,4,6,4],["Sampdoria",6,6,13,4],["Catanzaro",6,6,12,3],["Juve Stabia",6,5,8,2]]},
+    ["Modena",18,32,12,39],["Palermo",17,38,21,38],["Mantova",18,30,20,33],["Südtirol",18,20,19,28],
+    ["Avellino",18,28,20,27],["Ascoli",18,28,22,27],["Carrarese",18,21,18,27],["Benevento",18,30,22,26],
+    ["Pisa",18,26,26,24],["Sampdoria",18,20,27,23],["Hellas Verona",18,27,24,22],["Cremonese",18,23,22,22],
+    ["Cesena",18,21,23,22],["Arezzo",17,14,28,21],["Padova",18,19,25,20],["Juve Stabia",18,22,26,23],
+    ["Catanzaro",17,23,29,19],["Virtus Entella",17,15,23,14],["Empoli",18,20,34,14],["Vicenza",18,20,36,12]]},
   ITA_B_26: { lg: "ITA_B", rows: [
     ["Venezia",38,77,31,82],["Frosinone",38,76,34,81],["Monza",38,61,32,76],["Palermo",38,61,33,72],["Catanzaro",38,62,51,59],
     ["Modena",38,49,36,55],["Juve Stabia",38,44,45,51],["Avellino",38,43,55,49],["Mantova",38,45,57,46],["Padova",38,39,49,46],

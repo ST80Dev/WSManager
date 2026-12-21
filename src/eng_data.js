@@ -1,97 +1,97 @@
 // Classifiche inglesi: Team,P,W,D,L,GF,GA,Pts (punti al netto di penalizzazioni amministrative)
 const T={
-ENG_1_27:`Manchester City,5,5,0,0,13,5,15
-Arsenal,5,4,0,1,8,4,12
-Brighton & Hove Albion,5,3,1,1,16,5,10
-Brentford,5,2,3,0,10,4,9
-Leeds United,5,2,3,0,6,3,9
-Liverpool,5,2,3,0,7,4,9
-Everton,5,2,3,0,6,3,9
-Hull City,5,2,2,1,6,4,8
-Newcastle United,5,2,2,1,9,9,8
-Chelsea,5,2,1,2,10,12,7
-Ipswich Town,5,2,0,3,7,11,6
-Manchester United,5,1,2,2,8,8,5
-Nottingham Forest,5,1,2,2,4,5,5
-Sunderland,5,1,1,3,6,10,4
-Crystal Palace,5,1,1,3,6,11,4
-Aston Villa,5,1,1,3,4,9,4
-Bournemouth,5,0,3,2,6,8,3
-Coventry City,5,1,0,4,1,10,3
-Fulham,5,0,2,3,5,8,2
-Tottenham Hotspur,5,0,2,3,2,8,2`,
-ENG_2_27:`West Ham United,7,4,2,1,20,9,14
-Swansea City,7,4,2,1,11,5,14
-West Bromwich Albion,7,4,2,1,10,7,14
-Middlesbrough,6,4,1,1,12,8,13
-Queens Park Rangers,7,3,3,1,8,5,12
-Charlton Athletic,7,3,3,1,6,7,12
-Southampton,7,4,2,1,18,8,14
-Birmingham City,7,2,4,1,10,9,10
-Stoke City,7,3,1,3,11,11,10
-Bristol City,6,3,1,2,10,11,10
-Norwich City,7,3,0,4,13,13,9
-Millwall,6,3,0,3,11,11,9
-Sheffield United,6,2,3,1,8,8,9
-Wolverhampton Wanderers,5,2,2,1,13,10,8
-Blackburn Rovers,7,2,2,3,10,10,8
-Lincoln City,6,2,2,2,5,6,8
-Watford,7,2,2,3,7,9,8
-Portsmouth,6,2,1,3,7,8,7
-Wrexham,7,1,4,2,7,11,7
-Bolton Wanderers,7,2,1,4,7,12,7
-Cardiff City,7,0,4,3,7,11,4
-Derby County,7,1,1,5,6,13,4
-Preston North End,7,1,0,6,6,13,3
-Burnley,7,0,3,4,8,16,3`,
-ENG_3_27:`Bradford City,7,5,0,2,7,4,15
-Sheffield Wednesday,7,4,2,1,13,6,14
-Plymouth Argyle,7,4,1,2,14,10,13
-Huddersfield Town,7,3,3,1,11,6,12
-Cambridge United,7,3,3,1,12,10,12
-Oxford United,6,3,2,1,13,7,11
-AFC Wimbledon,7,3,2,2,5,7,11
-Reading,6,3,1,2,14,7,10
-Stockport County,7,3,1,3,16,10,10
-Leyton Orient,7,3,1,3,13,9,10
-Stevenage,7,2,3,2,11,8,9
-Burton Albion,7,2,3,2,12,12,9
-Leicester City,7,2,3,2,9,11,9
-Wycombe Wanderers,7,2,3,2,11,14,9
-Blackpool,7,2,2,3,13,13,8
-Luton Town,7,2,2,3,12,14,8
-Mansfield Town,7,2,2,3,10,13,8
-Barnsley,7,2,2,3,7,12,8
-Bromley,7,2,2,3,8,18,8
-Notts County,7,1,4,2,7,9,7
-Doncaster Rovers,7,1,3,3,8,9,6
-Milton Keynes Dons,7,0,6,1,8,10,6
-Peterborough United,7,1,2,4,4,12,5
-Wigan Athletic,7,1,1,5,5,12,4`,
-ENG_4_27:`Bristol Rovers,5,4,0,1,12,6,12
-Swindon Town,5,3,1,1,8,6,10
-Barnet,5,2,3,0,12,8,9
-Tranmere Rovers,5,2,3,0,9,5,9
-Walsall,5,2,3,0,8,4,9
-Fleetwood Town,5,2,3,0,6,3,9
-Crewe Alexandra,5,2,3,0,5,3,9
-Cheltenham Town,5,2,2,1,10,9,8
-York City,5,2,2,1,9,8,8
-Oldham Athletic,5,2,1,2,7,5,7
-Grimsby Town,5,1,4,0,7,6,7
-Colchester United,5,2,1,2,6,8,7
-Gillingham,5,1,3,1,6,6,6
-Northampton Town,5,1,3,1,3,3,6
-Salford City,5,2,0,3,4,6,6
-Exeter City,5,1,2,2,4,4,5
-Rotherham United,5,1,2,2,6,7,5
-Chesterfield,5,1,2,2,6,7,5
-Accrington Stanley,5,1,2,2,9,11,5
-Newport County,5,1,1,3,9,10,4
-Crawley Town,5,1,1,3,5,8,4
-Rochdale,5,1,0,4,5,10,3
-Shrewsbury Town,5,1,0,4,2,10,3
-Port Vale,5,0,2,3,2,7,2`,
+ENG_1_27:`Arsenal,16,11,4,1,28,14,37
+Manchester City,16,9,4,3,32,21,31
+Brighton & Hove Albion,16,9,3,4,32,11,30
+Liverpool,16,8,5,3,23,16,29
+Leeds United,16,7,6,3,22,12,27
+Brentford,16,6,7,3,29,17,25
+Aston Villa,16,6,7,3,29,23,25
+Newcastle United,16,7,4,5,25,21,25
+Hull City,16,6,6,4,22,16,24
+Chelsea,16,7,2,7,30,29,23
+Bournemouth,16,6,5,5,22,22,23
+Tottenham Hotspur,16,5,5,6,17,17,20
+Nottingham Forest,16,4,6,6,17,21,18
+Everton,16,4,6,6,18,23,18
+Coventry City,16,5,1,10,17,34,16
+Sunderland,16,3,5,8,14,25,14
+Fulham,16,2,7,7,15,23,13
+Crystal Palace,16,3,3,10,22,38,12
+Ipswich Town,16,3,3,10,18,35,12
+Manchester United,16,2,5,9,21,35,11`,
+ENG_2_27:`Middlesbrough,22,13,6,3,41,24,45
+Wolverhampton Wanderers,22,12,6,4,38,24,42
+West Bromwich Albion,22,12,6,4,34,20,42
+Stoke City,22,13,3,6,32,25,42
+Birmingham City,22,10,6,6,37,26,36
+Southampton,22,11,6,5,40,27,39
+Swansea City,22,10,5,7,35,28,35
+West Ham United,22,9,7,6,44,28,34
+Norwich City,22,9,5,8,44,33,32
+Sheffield United,22,8,8,6,33,26,32
+Queens Park Rangers,22,8,8,6,31,26,32
+Wrexham,22,8,8,6,26,24,32
+Bolton Wanderers,22,9,3,10,34,40,30
+Portsmouth,22,8,5,9,23,24,29
+Blackburn Rovers,22,8,5,9,31,34,29
+Cardiff City,22,7,7,8,40,41,28
+Charlton Athletic,22,6,7,9,22,31,25
+Millwall,22,6,6,10,30,36,24
+Lincoln City,22,5,6,11,22,37,21
+Watford,22,5,5,12,22,38,20
+Derby County,22,4,7,11,20,37,19
+Bristol City,22,5,4,13,20,41,19
+Burnley,22,2,11,9,30,43,17
+Preston North End,22,3,6,13,22,38,15`,
+ENG_3_27:`Huddersfield Town,19,12,5,2,37,18,41
+Oxford United,20,11,7,2,35,20,40
+Stockport County,20,12,3,5,38,18,39
+Bradford City,19,9,7,3,21,14,34
+Luton Town,19,9,5,5,35,28,32
+Reading,20,9,4,7,38,25,31
+Cambridge United,19,8,6,5,28,29,30
+Leicester City,19,8,5,6,28,25,29
+Milton Keynes Dons,20,6,10,4,35,28,28
+Sheffield Wednesday,20,7,7,6,30,24,28
+Leyton Orient,18,8,2,8,27,19,26
+Plymouth Argyle,20,7,5,8,26,30,26
+Notts County,18,6,7,5,20,17,25
+Wycombe Wanderers,19,5,9,5,30,33,24
+Burton Albion,20,6,6,8,28,35,24
+Doncaster Rovers,19,6,5,8,23,29,23
+Wigan Athletic,20,6,5,9,21,28,23
+Stevenage,18,5,7,6,19,16,22
+Mansfield Town,18,5,6,7,23,25,21
+AFC Wimbledon,19,5,5,9,15,29,20
+Peterborough United,20,3,7,10,18,33,16
+Bromley,19,3,6,10,18,41,15
+Blackpool,19,3,5,11,20,31,14
+Barnsley,20,2,6,12,20,38,12`,
+ENG_4_27:`Barnet,19,10,7,2,36,22,37
+Salford City,20,11,4,5,31,22,37
+Chesterfield,20,10,4,6,35,25,34
+Tranmere Rovers,20,8,8,4,30,23,32
+Grimsby Town,20,8,7,5,34,24,31
+Port Vale,20,9,4,7,29,26,31
+Walsall,19,7,9,3,29,18,30
+York City,20,8,6,6,35,28,30
+Fleetwood Town,20,8,6,6,25,21,30
+Gillingham,20,8,6,6,28,28,30
+Exeter City,20,7,7,6,18,15,28
+Crewe Alexandra,20,6,10,4,29,30,28
+Accrington Stanley,20,6,9,5,32,26,27
+Cheltenham Town,20,8,3,9,31,35,27
+Newport County,20,5,10,5,30,26,25
+Rochdale,20,7,3,10,26,35,24
+Shrewsbury Town,20,7,3,10,26,38,24
+Colchester United,20,5,6,9,20,27,21
+Oldham Athletic,20,5,6,9,20,28,21
+Northampton Town,20,4,8,8,16,21,20
+Bristol Rovers,20,6,2,12,21,31,20
+Swindon Town,20,5,5,10,17,29,20
+Crawley Town,19,4,6,9,20,31,18
+Rotherham United,19,3,7,9,24,33,16`,
 ENG_1_26:`Arsenal,38,26,7,5,71,27,85
 Manchester City,38,23,9,6,77,35,78
 Manchester United,38,20,11,7,69,50,71

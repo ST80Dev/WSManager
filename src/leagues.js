@@ -4,11 +4,11 @@ let CAL={};try{CAL=require("./calib.json")}catch(e){}
 const META={
   BRA_A:{name:"Série A",country:"Brasile",season:"2026",rule:"BRA",mu:1.30,homeRatio:1.45,
     zones:[{to:5,cls:"z1",label:"Libertadores"},{to:11,cls:"z2",label:"Sudamericana"}],relFrom:17,playout:null,
-    real:{season:"2025",gpm:2.52,champ:79,last:17},
+    real:{season:"2026",gpm:2.66,champ:82,last:25},
     tags:{"Flamengo":"RJ","Palmeiras":"SP","Athletico Paranaense":"PR","Bahia":"BA","Fluminense":"RJ","Cruzeiro":"MG","Atlético Mineiro":"MG","Santos":"SP","Coritiba":"PR","Red Bull Bragantino":"SP","Botafogo":"RJ","São Paulo":"SP","Vitória":"BA","Corinthians":"SP","Mirassol":"SP","Grêmio":"RS","Vasco da Gama":"RJ","Internacional":"RS","Remo":"PA","Chapecoense":"SC"}},
   BRA_B:{name:"Série B",country:"Brasile",season:"2026",rule:"BRA",mu:1.13,homeRatio:1.45,
     zones:[{to:2,cls:"z1",label:"Promozione diretta"},{to:6,cls:"z2",label:"Playoff promozione"}],relFrom:17,playout:null,
-    real:{season:"2025",gpm:2.22,champ:68,last:28},
+    real:{season:"2026",gpm:2.35,champ:73,last:15},
     tags:{"Criciúma":"SC","Novorizontino":"SP","Juventude":"RS","Vila Nova":"GO","Fortaleza":"CE","CRB":"AL","Atlético Goianiense":"GO","Sport":"PE","Náutico":"PE","Operário Ferroviário":"PR","Athletic":"MG","Goiás":"GO","Cuiabá":"MT","São Bernardo":"SP","Botafogo-SP":"SP","Avaí":"SC","Ceará":"CE","Londrina":"PR","América Mineiro":"MG","Ponte Preta":"SP"}},
   ITA_A:{name:"Serie A",country:"Italia",season:"2026-27",rule:"ITA",mu:1.27,homeRatio:1.18,
     zones:[{to:4,cls:"z1",label:"Champions League"},{to:5,cls:"z2",label:"Europa League"},{to:6,cls:"z3",label:"Conference League"}],relFrom:18,playout:null,

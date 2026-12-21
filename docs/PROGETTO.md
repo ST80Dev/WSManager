@@ -32,7 +32,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 | League Two | 24 | 1.388 | 65 |
 | San Marino | 16 | Virtus 1.136, La Fiorita 1.102, Tre Fiori 966 | 31 |
 
-Dati delle classifiche fermi a **metà settembre 2026** (5-7 giornate in Inghilterra e Italia, 26-28 in Brasile). Da aggiornare.
+Classifiche aggiornate al **21 dicembre 2026** (Wikipedia in inglese): 16 giornate in Serie A e Premier, 17-22 nelle altre serie italiane e inglesi, stagione 2026 completa in Brasile. San Marino usa ancora il 2025-26 (la stagione 2026-27 non ha una pagina su Wikipedia). I livelli ClubElo restano al 13 ottobre 2026.
 
 ### Pagina
 - In alto: nazione (con bandiera, flag-icons MIT, incorporate) → serie.
@@ -66,8 +66,8 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Il divario misurato da promosse/retrocesse (`gapPair`) resta nel codice: serve per i punti di partenza tipici, non più per i livelli.
 
 **Taratura (`src/calibrate.js`)**
-- Ampiezza `k` di ogni lega: la dispersione dei punti in classifica simulata = dispersione reale tipica (Serie A 18,5; Serie B 13,1; Premier 18,2; Championship 15,9; League One 17,3; League Two 14,0; Brasileirão 13,5; Série B 11,0; San Marino dalla stagione 2025-26).
-- `mu` di ogni lega: media gol a partita reale (Serie A 2,54; Premier 2,85; San Marino 2,82; …).
+- Ampiezza `k` di ogni lega: la dispersione dei punti in classifica simulata = dispersione reale tipica (Serie A 18,5; Serie B 13,1; Premier 18,2; Championship 15,9; League One 17,3; League Two 14,0; Brasileirão 13,7; Série B 12,4 (media 2023-2026); San Marino dalla stagione 2025-26).
+- `mu` di ogni lega: media gol a partita reale (Serie A 2,74; Serie B 2,62; Brasileirão 2,62; Série B 2,30; Premier 2,85; San Marino 2,82; …). Italia e Brasile: media pesata tra stagione in corso (peso 1) e scorsa (0,5); Inghilterra: media di più stagioni complete.
 - Ripetere `ratings.js` → `calibrate.js` finché i moltiplicatori convergono a ~1.
 
 ---
@@ -87,11 +87,11 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Classifiche: Italia/San Marino punti → classifica avulsa → differenza reti → gol fatti; Inghilterra punti → differenza reti → gol fatti; Brasile punti → vittorie → differenza reti → gol fatti.
 
 ### Verifiche raggiunte (banco di prova)
-- Serie A: 0-0 8,0% (reale 7-9,5%), entrambe segnano 49,6% (45-52%), over 2,5 ~47%, pareggi ~27%, 1-1 ~14%.
+- Serie A (dati di dicembre): 0-0 6,4%, entrambe segnano 53,0%, over 2,5 52%, pareggi 26%, 1-1 13%. Sono appena fuori dagli intervalli delle stagioni passate (0-0 7-9,5%; entrambe segnano 45-52%) perché la media gol è salita da 2,54 a 2,74: nel 2026-27 si segnano 3,11 gol a partita. Con 2,54 erano 8,0% e 49,6%. Da ricontrollare a fine stagione.
 - Rimescolamento tra due stagioni con le stesse forze: correlazione di rango 0,79 contro 0,78 reale tra stagioni consecutive (deve restare un po' sotto il reale, perché non simuliamo il mercato).
 - Serie B reale: correlazione di rango tra stagioni ≈ 0 → forma più alta.
 - Inghilterra: rimescolamento simulato sotto o in linea con il reale in tutte e quattro le serie.
-- Favorite attuali (circa): Inter 53%, Premier City/Arsenal ~40% ciascuna, Flamengo ~45%, Palermo ~35% in Serie B.
+- Favorite attuali (circa): Inter ~50%, Roma 15%, Milan 10%, Lazio 5%; Premier City/Arsenal ~40% ciascuna; Flamengo ~42%; Palermo ~32% in Serie B. Sono probabilità di una stagione giocata da capo, non della classifica in corso: la Lazio, prima a dicembre, ha dietro stagioni molto più modeste.
 
 ---
 
@@ -175,7 +175,8 @@ Dalle fonti pubbliche (nessuna analisi del codice, che è proprietario):
 
 - Profondità per ogni nazione (proposta al §6, da confermare).
 - Screenshot di CM 93/94 dal PC dell'utente: scheda giocatore, tattiche, partita e intervallo (per attributi e opzioni esatti).
-- Aggiornare le classifiche della stagione in corso (ferme a metà settembre) e i livelli ClubElo.
+- Aggiornare i livelli ClubElo (fermi al 13 ottobre): dalla sessione cloud l'API non risponde, serve il CSV scaricato dall'utente.
+- **Blasone**: descritto solo nella fase giocatore (§7), ma il passo 2 della tabella di marcia ne ha bisogno. Proposta: anticiparlo.
 - La partita tra leghe a campo neutro usa `mu` medio delle due leghe: da rivedere quando arriveranno le coppe.
 
 ---
@@ -187,6 +188,7 @@ Dalle fonti pubbliche (nessuna analisi del codice, che è proprietario):
 - **Penalizzazioni**: usare i punti fatti sul campo.
 - Le squadre che cambiano serie sono **selezionate sugli estremi** (fortuna inclusa): ridimensionare la loro stagione vecchia con la persistenza misurata (0,6).
 - Nel pannello metodo di `page.html` le stringhe JS sono tra apici singoli: proteggere gli apostrofi (`\'`), altrimenti lo script non parte.
+- La forma stagionale va passata esplicitamente (`seasonForm(teams, rng, L.sigma)`): la pagina usava 4 per tutte le leghe, diversamente dal banco di prova (corretto a dicembre 2026).
 - Una sola stagione reale è troppo rumorosa per la taratura: usare medie di 3-4 stagioni.
 - Verificare sempre la sintassi della pagina generata (`new Function` su ogni `<script>`) prima di pubblicare.
 

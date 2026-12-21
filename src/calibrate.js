@@ -2,8 +2,8 @@
 const E=require("./engine.js"), build=require("./leagues.js"), fs=require("fs");
 if(process.env.SIGMA)E.config({SIGMA:+process.env.SIGMA});
 const FULL={ // punti finali ultima stagione completa
-  BRA_A:[79,76,70,67,64,63,60,51,49,48,48,47,47,45,45,44,43,43,35,17],
-  BRA_B:[68,65,62,62,61,61,60,56,56,54,52,48,47,46,44,42,40,36,36,28],
+  BRA_A:[82,75,72,63,60,58,56,53,53,52,49,47,47,44,44,44,43,41,32,25],
+  BRA_B:[73,71,66,65,62,61,59,58,58,57,53,51,48,47,46,44,43,35,29,15],
   ITA_A:[87,76,73,71,70,69,59,56,54,50,49,45,45,43,42,41,38,34,21,18],
   ITA_B:[82,81,76,72,59,55,51,49,46,46,46,44,44,42,41,41,40,37,35,35],
   SMR:[73,72,70,62,57,49,46,42,37,35,32,31,22,16,11,7],
@@ -12,8 +12,8 @@ const FULL={ // punti finali ultima stagione completa
   ENG_3:[103,91,77,77,75,75,74,73,67,65,63,63,60,60,59,56,54,53,53,52,49,42,41,35],
   ENG_4:[87,86,82,81,80,79,78,76,75,68,67,66,65,62,61,53,53,52,49,43,41,40,39,36]}; // San Marino 2025-26 al netto delle penalizzazioni
 // dispersione tipica dei punti su più stagioni (una stagione sola è troppo rumorosa)
-const TYPICAL={BRA_A:13.5,BRA_B:11.0,ITA_A:18.5,ITA_B:13.1,SMR:null,ENG_1:18.2,ENG_2:15.9,ENG_3:17.3,ENG_4:14.0}; // Inghilterra: media reale 2023-24..2025-26 // Serie B: media reale 2022-23..2025-26 // Serie A: media reale 2022-23..2025-26 // San Marino: una sola stagione disponibile
-const GPM={BRA_A:2.60,BRA_B:2.26,ITA_A:2.54,ITA_B:2.58,SMR:2.82,ENG_1:2.85,ENG_2:2.58,ENG_3:2.60,ENG_4:2.68}; // gol/partita: media pesata stagione in corso e scorsa
+const TYPICAL={BRA_A:13.7,BRA_B:12.4,ITA_A:18.5,ITA_B:13.1,SMR:null,ENG_1:18.2,ENG_2:15.9,ENG_3:17.3,ENG_4:14.0}; // Inghilterra: media reale 2023-24..2025-26 // Serie B: media reale 2022-23..2025-26 // Serie A: media reale 2022-23..2025-26 // San Marino: una sola stagione disponibile // Brasile: media reale 2023..2026
+const GPM={BRA_A:2.62,BRA_B:2.30,ITA_A:2.74,ITA_B:2.62,SMR:2.82,ENG_1:2.85,ENG_2:2.58,ENG_3:2.60,ENG_4:2.68}; // gol/partita: Italia e Brasile media pesata stagione in corso (1) e scorsa (0,5); Inghilterra media di più stagioni complete
 const sd=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
 function apply(lg,k,mu){
   const L=JSON.parse(JSON.stringify(lg));L.mu=mu;
