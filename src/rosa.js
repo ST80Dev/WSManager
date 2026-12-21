@@ -19,6 +19,7 @@ var AMP=10;                 /* bersaglio della spinta che tiene viva la varietà
 var CAR0=10.5, K_CAR=2;     /* punti oltre i gol = K_CAR x (Carattere medio dei titolari - CAR0) */
 var P_CAR=0.08;             /* peso del Carattere nel valore complessivo */
 var SOGLIA_E=11, P_EXTRA=0.10; /* le estranee contano solo oltre la soglia: è il premio dei giocatori completi */
+var ROSSO={suo:0.55,avv:1.45}; /* in dieci: ritmo dei propri gol e di quelli avversari */
 var MAL_P=0.6;              /* portiere schierato in campo: rende il 60% */
 var MOR_MAX=0.75;           /* morale 0 o 100 = -/+ 0,75 punti di livello */
 
@@ -78,8 +79,8 @@ function forzaDa(f){
     for(var j=0;j<7;j++){o+=OFF[p][j]*a[j];d+=DFE[p][j]*a[j]}
     sa+=PA[p]*(5*o*k+b);sd+=PD[p]*(5*d*k+b);wa+=PA[p];wd+=PD[p];c+=a[CRT];
   }
-  /* in inferiorità numerica i posti vuoti valgono zero */
-  var q=n<11?n/11:1, A=(q*sa/wa-LIV0)/COMP, D=(q*sd/wd-LIV0)/COMP, qr=K_CAR*(c/n-CAR0);
+  /* in inferiorità numerica: stesso effetto di un'espulsione per ogni uomo in meno (40 = scala del motore) */
+  var k0=Math.max(0,11-n), A=(sa/wa-LIV0)/COMP+k0*40*Math.log(ROSSO.suo), D=(sd/wd-LIV0)/COMP-k0*40*Math.log(ROSSO.avv), qr=K_CAR*(c/n-CAR0);
   return {attAbs:A,difAbs:D,qualAbs:(A+D)/2+qr,qr:qr};
 }
 
@@ -350,8 +351,34 @@ function controlla(rosa){
   return er;
 }
 
+/* ---- espulsioni ----
+   Tempo da 0 a 1 come nella partita a tratti del motore. Da quel momento la squadra in dieci segna meno e l'altra di più.
+   Frequenza = espulsioni per squadra a partita. Docs/ROSE.md dice quali valori vengono dai dati e quali sono stime. */
+var ROSSI={Inghilterra:.08,Germania:.08,Brasile:.15}, ROSSI_ALTRI=.12;
+var PESO_ROSSO={P:.5,D:3,C:2.2,A:1.3};
+/* a cose fatte: chi ha perso ha giocato più spesso in dieci. Rapporti misurati sulla partita a tratti, per scarto da -3 a +3 */
+var ROSSO_ESITO=[1.52,1.27,1.11,0.98,0.85,0.74,0.64];
+function chiEspulso(f,fuori,rng){
+  var w={};f.t.forEach(function(x){if(fuori.indexOf(x.g.id)<0)w[x.g.id]=PESO_ROSSO[x.p]*(1.8-0.08*x.g.a[CRT])}); /* poco Carattere = più rischio */
+  return pesca(w,rng);
+}
+/* espulsioni di una squadra: [{t,id}] in ordine di tempo, quasi sempre vuoto. mult = quanto è più probabile del normale */
+function espulsioni(f,paese,rng,mult){
+  var p=(ROSSI[paese]||ROSSI_ALTRI)*(mult||1),o=[],fuori=[];
+  for(var i=0;i<2;i++){ /* al massimo due; la seconda, a gioco più prudente, è molto più rara */
+    if(rng()>=(i?0.35*p:p))break;
+    var id=chiEspulso(f,fuori,rng);fuori.push(id);
+    o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.55)))/1e4,id:id}); /* più spesso nel finale */
+  }
+  return o.sort(function(a,b){return a.t-b.t});
+}
+/* partite già decise (sampleScore): espulsioni coerenti col risultato, senza cambiarlo */
+function espulsioniDopo(f,paese,gf,gs,rng){return espulsioni(f,paese,rng,ROSSO_ESITO[lim(gf-gs,-3,3)+3])}
+/* moltiplicatori [casa, ospiti] dei ritmi di gol con nc uomini in meno in casa e no tra gli ospiti: da moltiplicare a kh e ka */
+function effettoRossi(nc,no){return [Math.pow(ROSSO.suo,nc)*Math.pow(ROSSO.avv,no),Math.pow(ROSSO.suo,no)*Math.pow(ROSSO.avv,nc)]}
+
 return {CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,parolaMorale:parolaMorale,
+  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,parolaMorale:parolaMorale,
   config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;

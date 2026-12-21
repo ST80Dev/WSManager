@@ -3,7 +3,7 @@
 "use strict";
 if(!process.argv[3]){
   const t0=Date.now(),{spawn}=require("child_process");
-  Promise.all(["1","2","35","4","6","7"].map(z=>new Promise(ok=>{let o="";const c=spawn(process.execPath,[__filename,process.argv[2]||"60",z]);c.stdout.on("data",d=>o+=d);c.stderr.on("data",d=>o+=d);c.on("close",k=>ok([o,k]))})))
+  Promise.all(["1","2","35","4","6","7","9"].map(z=>new Promise(ok=>{let o="";const c=spawn(process.execPath,[__filename,process.argv[2]||"60",z]);c.stdout.on("data",d=>o+=d);c.stderr.on("data",d=>o+=d);c.on("close",k=>ok([o,k]))})))
     .then(r=>{console.log(r.map(x=>x[0]).join("\n"));const k=r.filter(x=>x[1]).length;console.log(k?"QUALCHE VERIFICA NON SUPERATA":"tutte le verifiche superate",((Date.now()-t0)/1000).toFixed(0)+" s");process.exitCode=k?1:0});
   return;
 }
@@ -115,5 +115,17 @@ if(vuoi("7")){console.log("== 7. Morale: Serie A con e senza, 300 stagioni ciasc
  console.log(`      media voto a fine anno: ${f(mean(MV.map(x=>x.mv)))} (dev. ${f(sd(MV.map(x=>x.mv)))}), migliore del campionato ${f(mean(best))}; per ruolo ${["P","D","C","A"].map(r=>r+" "+f(mean(MV.filter(x=>x.r===r).map(x=>x.mv)))).join(", ")}`);
  console.log(`      Inter ${f(mean(MV.filter(x=>x.t==="Inter").map(x=>x.mv)))}, Lecce ${f(mean(MV.filter(x=>x.t==="Lecce").map(x=>x.mv)))}; capocannoniere ${f(mean(goal),1)} gol`);
  esito(corr(MV.map(x=>x.mv),MV.map(x=>x.v))>.5,`la media voto segue il valore del giocatore: correlazione ${f(corr(MV.map(x=>x.mv),MV.map(x=>x.v)))}`);}
+}
+if(vuoi("9")){console.log("== 9. Espulsioni");
+ const rng=E.mulberry32(21),T=A.teams.map(t=>R.migliorFormazione(rosaDi(t,A,1))),N1=200000;let n=0,tardi=0,dop=0;const ruoli={P:0,D:0,C:0,A:0},car=[];
+ for(let i=0;i<N1;i++){const fo=T[i%20],x=R.espulsioni(fo,"Italia",rng);n+=x.length;if(x.length>1)dop++;x.forEach(e=>{const g=fo.t.find(y=>y.g.id===e.id).g;ruoli[g.r]++;car.push(g.a[7]);if(e.t>.605)tardi++})}
+ console.log(`      Italia: ${f(2*n/N1)} espulsioni a partita, doppie nella stessa squadra una volta ogni ${Math.round(N1/2/dop)} partite; negli ultimi 30 minuti ${pc(tardi/n)}; per ruolo ${Object.keys(ruoli).map(r=>r+" "+pc(ruoli[r]/n)).join(", ")}`);
+ console.log(`      Carattere medio degli espulsi ${f(mean(car),1)}, dei titolari ${f(mean(T.flatMap(x=>x.t.map(y=>y.g.a[7]))),1)}`);
+ esito(2*n/N1>.2&&2*n/N1<.3,"circa una ogni quattro partite (media mondiale 0,25)");
+ const quote=(gf,gs)=>{let k=0;for(let i=0;i<40000;i++)k+=R.espulsioniDopo(T[i%20],"Italia",gf,gs,rng).length;return k/40000};const p1=quote(0,3),v1=quote(3,0);
+ esito(p1>1.8*v1,`partite già decise: chi perde 0-3 ha più rossi di chi vince 3-0 (${f(p1,3)} contro ${f(v1,3)})`);
+ const fo=T[0],f0=R.forzaDa(fo),dieci={modulo:fo.modulo,t:fo.t.filter((x,i)=>i!==fo.t.findIndex(y=>y.p==="C"))},f1=R.forzaDa(dieci),k=R.effettoRossi(1,0);
+ console.log(`      ritmi con un uomo in meno in casa: propri gol x${f(k[0])}, avversari x${f(k[1])}; forzaDa in dieci: attacco ${f(f1.attAbs-f0.attAbs,0)}, difesa ${f(f1.difAbs-f0.difAbs,0)} punti interni`);
+ esito(f1.attAbs<f0.attAbs-10&&f1.difAbs<f0.difAbs-5,"in dieci forzaDa cala in attacco e in difesa");
 }
 process.exitCode=ko?1:0;

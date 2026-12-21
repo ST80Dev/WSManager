@@ -100,8 +100,20 @@ Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella d
 - Distribuzione: 1-3 nel 6,5% dei casi, 4 nell'11%, 5 nel 17,5%, 6 nel 20%, 7 nel 18,5%, 8 nel 17%, 9 nell'8%, 10 nell'1,7%. Tra il migliore e il peggiore della stessa squadra ci sono in media 4,4 punti.
 - Media dell'anno 6,21 ± 0,56; il migliore del campionato 7,8. Inter 6,60, Lecce 6,01. Correlazione con il valore 0,81.
 - Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
-- **Espulsioni**: `daiVoti` le accetta (`espulsi:[id]`), ma il motore ancora non ne produce.
+- **Espulsioni**: gli id vanno in `espulsi` (§6 bis).
 - Capocannoniere 28,4 gol: alto, perché nella prova i titolari giocano tutte le 38 partite.
+
+## 6 bis. Espulsioni
+
+Approvate dall'utente (dicembre 2026), con effetto vero: dal minuto del rosso la squadra in dieci segna meno e l'altra di più. L'effetto passa dai moltiplicatori `kh` e `ka` della partita a tratti, quindi `engine.js` non cambia.
+
+- **Ritmi in dieci**: propri gol × 0,55, avversari × 1,45 (`ROSSO`). A 30 minuti dalla fine costano 0,48 gol di differenza (400.000 partite). Riferimento: 0,39 in trasferta e 0,50 in casa, da 1.826 partite dei cinque grandi campionati (Annals of Operations Research, 2023, doi 10.1007/s10479-022-04733-0); lo studio sui Mondiali di Červený, van Ours e van Tuijl trova −47% sui propri gol. Letti dai riassunti, non dagli articoli completi.
+- **Frequenza**: 0,12 per squadra a partita, cioè circa una ogni quattro partite; la media mondiale CIES è 0,25 a partita. Inghilterra e Germania 0,08 (sono le più basse), Brasile 0,15: **questi valori per paese sono stime**, da correggere con la tabella CIES.
+- **Chi**: difensori 47%, centrocampisti 38%, attaccanti 13%, portieri 2%; più rischio con Carattere basso. Ripartizione stimata.
+- **Quando**: più spesso nel finale, il 60% negli ultimi 30 minuti (stima).
+- **Media gol**: invariata (2,71 senza, 2,70-2,71 con): il meno di una squadra compensa il più dell'altra. Non serve ritarare.
+- **Partite già decise** (`sampleScore`): `espulsioniDopo` assegna i rossi a risultato noto, con la frequenza per scarto misurata sulla partita a tratti. Il risultato non cambia.
+- Mancano: squalifica per la partita dopo, ammonizioni, sostituzione dopo il rosso.
 
 ## 7. Interfaccia
 
@@ -112,13 +124,16 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | `Rosa.seme(base, testo)` | seme proprio di una squadra, indipendente dall'ordine |
 | `Rosa.genera(squadra, paese, rng)` | `{n, paese, modulo, g:[20 giocatori]}`; `paese` come `country` in `leagues.js` |
 | `Rosa.migliorFormazione(rosa, modulo?, assenti?)` | `{modulo, t:[{g, p}]}`; senza modulo usa quello della squadra; `assenti` = elenco di id |
-| `Rosa.forzaDa(formazione)` | `{attAbs, difAbs, qualAbs, qr}`, da passare a `Engine.expected` ed `edge` |
+| `Rosa.forzaDa(formazione)` | `{attAbs, difAbs, qualAbs, qr}` (con meno di 11 giocatori applica l'effetto di un'espulsione per ogni assente), da passare a `Engine.expected` ed `edge` |
 | `Rosa.valore(g, posizione?)`, `Rosa.completo(g)` | valore 0-100; vero/falso |
 | `Rosa.invecchia(rosa, rng)` | `{rosa, ritirati, giovani}`, rosa nuova |
 | `Rosa.riallinea(rosa, squadra, rng)` | `{rosa, partiti, arrivati, errore}`, rosa nuova |
 | `Rosa.puntiAttesi(lf, ls)` | punti attesi dai gol attesi |
 | `Rosa.marcatori(formazione, gol, rng)` | elenco di id, uno per gol |
 | `Rosa.daiVoti(formazione, {gf, gs, lf, ls, marcatori, espulsi?, avv}, rng)` | `{id: voto}`, aggiorna `g.s`; `avv` = forza dell'avversaria |
+| `Rosa.espulsioni(formazione, paese, rng)` | `[{t, id}]` per la partita a tratti; `t` da 0 a 1 |
+| `Rosa.espulsioniDopo(formazione, paese, gf, gs, rng)` | lo stesso per una partita già decisa |
+| `Rosa.effettoRossi(menoCasa, menoOspiti)` | `[kh, ka]` da moltiplicare ai ritmi |
 | `Rosa.aggiornaMorale(rosa, {punti, attesi, titolari, voti})` | modifica `g.m` nella rosa |
 | `Rosa.mediaVoto(g)`, `Rosa.parolaMorale(m)` | media o `null`; parola da mostrare |
 | `Rosa.controlla(rosa)` | elenco dei problemi di una rosa letta da file; vuoto = valida. Verifica tipi, limiti, id doppi, campi sconosciuti, valore coerente, niente `<`, `>` o virgolette nei testi |
@@ -139,7 +154,7 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?}`.
 - Un solo tipo di difensore e di centrocampista: niente terzini, mediani o trequartisti.
 - `riallinea` crea i nuovi arrivati dal nulla: non c'è ancora un mercato in cui un giocatore passa da una squadra all'altra.
 - Nomi: l'elenco di esclusione (`ESCLUSI`) è scritto a memoria e copre i casi ovvi; qualche omonimo di un calciatore reale può sfuggire. Su 3.760 giocatori ci sono circa 180 omonimi tra squadre diverse. I brasiliani hanno nome e cognome, senza soprannomi.
-- Voti e morale non considerano subentrati, cartellini e infortuni, che il motore non ha.
+- Voti e morale non considerano subentrati, ammonizioni e infortuni, che il motore non ha.
 
 ## 9. Richieste alla sessione principale
 
@@ -147,5 +162,5 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?}`.
 2. Salvare le rose nello stato della carriera: dopo la prima stagione non si ricostruiscono dal solo seme.
 3. **Doppio conteggio**: se si attiva il morale, abbassare la forma stagionale (`sigma`). In Serie A 3,5 al posto di 4 riporta tutto quasi ai valori senza morale (18,2 contro 18,0). Nelle altre leghe non è stato verificato: togliere 0,5 è solo il punto di partenza.
 4. La forma stagionale va sommata al risultato di `forzaDa`, non alla forza tarata.
-5. **Espulsioni** nel motore: con un cartellino rosso la squadra dovrebbe rendere meno da quel minuto; poi passare gli id a `daiVoti`. Da concordare con l'utente.
+5. **Espulsioni** (approvate dall'utente): applicare `docs/innesto_espulsioni.diff` a `src/carriera.js` (fatto sul commit 001ce13). Serve una funzione `formazione(W, LEGHE, squadra)` che dia la formazione dalla rosa salvata, e `Rosa` tra le dipendenze. Provato su una copia: `carriera_test.js` superato, 456 partite senza rossi persi, ripresa da salvataggio identica. In pagina va mostrato l'evento `{t, k:"rosso", c, g}`. Le partite in corso nei salvataggi vecchi non hanno `rossi`: vanno rifiutate o completate con `[]`. Contare l'uomo in meno una volta sola: o `effettoRossi` o `forzaDa` con dieci giocatori, non entrambi.
 6. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.
