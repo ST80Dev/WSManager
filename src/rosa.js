@@ -260,7 +260,7 @@ function riallinea(rosa,sq,rng){
 /* ---- morale (0-100, 50 = neutro) ----
    Non è una caratteristica: cambia durante l'anno. Conta il risultato rispetto a quello atteso, non la vittoria in sé,
    e ogni settimana torna un po' verso 50: così chi è forte non si gonfia da solo. */
-var MOR={SQ:3.5,TIT:0,PANCA:-0.5,ESCLUSO:-1.5,VOTO:1.2,RIENTRO:0.10};
+var MOR={SQ:3.5,TIT:0,PANCA:-0.5,ESCLUSO:-1.5,VOTO:0.75,RIENTRO:0.10};
 /* punti attesi dalla squadra con gol attesi lf contro la squadra con ls */
 function puntiAttesi(lf,ls){
   var a=[Math.exp(-lf)],b=[Math.exp(-ls)],v=0,x=0,cb=0,M=Math.max(12,Math.ceil(Math.max(lf,ls)*2+10));
@@ -283,7 +283,8 @@ function aggiornaMorale(rosa,p){
   return rosa;
 }
 
-/* ---- voti (1-10) ----
+/* ---- voti (1-10, interi) ----
+   Scala volutamente larga: tripletta e vittoria valgono 9-10, un espulso in una difesa travolta 2-3.
    Il voto racconta la partita già giocata: non cambia il risultato. Dipende da risultato rispetto all'atteso, gol segnati e subiti,
    livello del giocatore rispetto all'avversaria e giornata buona o cattiva. */
 var VOTO0=6.2, PESO_GOL={P:0,D:1,C:3,A:6};
@@ -293,16 +294,17 @@ function marcatori(f,gol,rng){
   for(i=0;i<gol;i++)o.push(pesca(w,rng));
   return o;
 }
-/* p = {gf, gs, lf, ls (gol attesi fatti e subiti), marcatori:[id], avv: forza complessiva dell'avversaria}
+/* p = {gf, gs, lf, ls (gol attesi fatti e subiti), marcatori:[id], espulsi:[id] facoltativo, avv: forza complessiva dell'avversaria}
    Restituisce {id:voto intero} e aggiorna la stagione di ciascuno: g.s = [presenze, somma dei voti, gol] */
 function daiVoti(f,p,rng){
-  var punti=p.gf>p.gs?3:p.gf===p.gs?1:0,sq=0.45*(punti-puntiAttesi(p.lf,p.ls)),liv=LIV0+COMP*p.avv,voti={};
+  var punti=p.gf>p.gs?3:p.gf===p.gs?1:0,sq=0.6*(punti-puntiAttesi(p.lf,p.ls)),liv=LIV0+COMP*p.avv,voti={};
   f.t.forEach(function(x){
     var g=x.g,q=PD[x.p]/(PA[x.p]+PD[x.p]),n=0;(p.marcatori||[]).forEach(function(id){if(id===g.id)n++});
-    var v=VOTO0+sq+0.035*lim(valEsatto(g,x.p)-liv,-30,30)
-      +0.30*q*lim(p.ls-p.gs,-4,3)+0.20*(1-q)*lim(p.gf-p.lf,-3,4)
-      +(n?0.9+0.7*(n-1):0)-(x.p==="A"&&!n?0.35:0)
-      +(1.05-0.025*g.a[CRT])*gauss(rng); /* chi ha carattere è più costante */
+    var v=VOTO0+0.1+sq+0.06*lim(valEsatto(g,x.p)-liv,-30,30)
+      +0.65*q*lim(p.ls-p.gs,-5,2)+0.35*(1-q)*lim(p.gf-p.lf,-3,4)
+      +(n?0.35+n:0)-(x.p==="A"&&!n?0.6:0)-((p.espulsi||[]).indexOf(g.id)>=0?2:0)
+      +(1.65-0.035*g.a[CRT])*gauss(rng); /* chi ha carattere è più costante */
+    if(v>8)v=8+(v-8)*0.6; /* in cima si sale a fatica: 9 e 10 restano speciali */
     v=Math.round(lim(v,1,10));voti[g.id]=v;
     if(!g.s)g.s=[0,0,0];g.s[0]++;g.s[1]+=v;g.s[2]+=n;
   });

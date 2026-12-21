@@ -93,19 +93,24 @@ if(vuoi("6")){console.log("== 6. 30 stagioni di fila (evoluzione della forza, in
  esito(em<.5,`errore massimo dopo il riallineamento ${f(em)} punti interni`);}
 }
 if(vuoi("7")){console.log("== 7. Morale: Serie A con e senza, 300 stagioni ciascuna");
-{let ult;const H=Array(11).fill(0),MV=[];const giro=(mm,sig)=>{R.config({MOR_MAX:mm});const rng=E.mulberry32(9),sp=[],ch={},M=[],cs=[],gm=[];
+{const scene=()=>{const rng=E.mulberry32(4),r=rosaDi(A.teams.find(t=>t.n==="Bologna"),A,1),fo=R.migliorFormazione(r),avv=E.forza(A.teams.find(t=>t.n==="Torino")),id=p=>fo.t.filter(x=>x.p===p)[p==="D"?1:0].g.id,at=id("A"),df=id("D");
+  const prova=(n,quale,p)=>{const v=[];for(let i=0;i<4000;i++)v.push(R.daiVoti(fo,Object.assign({lf:1.4,ls:1.3,avv},p),rng)[quale]);v.sort((a,b)=>a-b);console.log(`      ${n}: media ${f(mean(v),1)}, 80% dei casi tra ${v[400]} e ${v[3600]}`);return mean(v)};
+  const tr=prova("tripletta, 3-1",at,{gf:3,gs:1,marcatori:[at,at,at]}),d2=prova("doppietta, 2-0",at,{gf:2,gs:0,marcatori:[at,at]});prova("un gol, 1-1",at,{gf:1,gs:1,marcatori:[at]});prova("attaccante a secco, 0-1",at,{gf:0,gs:1});prova("difensore, 1-0",df,{gf:1,gs:0});const q=prova("difensore, 0-4",df,{gf:0,gs:4}),es=prova("difensore espulso, 0-4",df,{gf:0,gs:4,espulsi:[df]});
+  esito(tr>=9.2&&tr>d2,"tripletta: in media almeno 9,2, e più della doppietta");esito(es>=1.5&&es<=3&&q>es,"espulso in una difesa da 4 gol subiti: in media tra 1,5 e 3")};
+ let ult;const H=Array(11).fill(0),SM=[],MV=[];const giro=(mm,sig)=>{R.config({MOR_MAX:mm});const rng=E.mulberry32(9),sp=[],ch={},M=[],cs=[],gm=[];
   for(let s=0;s<300;s++){const rs=A.teams.map(t=>rosaDi(t,A,s%5)),fm=rs.map(r=>R.migliorFormazione(r)),ids=fm.map(x=>x.t.map(y=>y.g.id)),fo=E.seasonForm(A.teams.map(t=>Object.assign({},t)),rng,sig),ms=[];
    for(const g of E.schedule(20,rng)){const F=fm.map((x,i)=>{const z=R.forzaDa(x);z.attAbs+=fo[i].fa;z.difAbs+=fo[i].fd;return z});
     for(const m of g){const o={mu:A.mu,homeRatio:A.homeRatio},e=E.expected(F[m.h],F[m.a],o),e0=E.expected(A.teams[m.h],A.teams[m.a],o),x=E.sampleScore(e[0],e[1],rng,undefined,undefined,E.edge(F[m.h],F[m.a]));ms.push({h:m.h,a:m.a,gh:x[0],ga:x[1]});
      [[m.h,x[0],x[1],e0[0],e0[1]],[m.a,x[1],x[0],e0[1],e0[0]]].forEach(([i,gf,gs,lf,ls])=>{const mk=R.marcatori(fm[i],gf,rng),voti=R.daiVoti(fm[i],{gf,gs,lf,ls,marcatori:mk,avv:E.forza(A.teams[i===m.h?m.a:m.h])},rng);
-      if(mm)Object.values(voti).forEach(v=>H[v]++);R.aggiornaMorale(rs[i],{punti:gf>gs?3:gf===gs?1:0,attesi:R.puntiAttesi(lf,ls),titolari:ids[i],voti})})}}
+      if(mm){const z=Object.values(voti);z.forEach(v=>H[v]++);SM.push(Math.max(...z)-Math.min(...z))}R.aggiornaMorale(rs[i],{punti:gf>gs?3:gf===gs?1:0,attesi:R.puntiAttesi(lf,ls),titolari:ids[i],voti})})}}
    rs.forEach((r,i)=>{const z=r.g.filter(g=>ids[i].includes(g.id)).map(g=>g.m);M.push(...z);gm.push(mean(z));if(mm&&sig===A.sigma)r.g.forEach(g=>{if(g.s)MV.push({mv:R.mediaVoto(g),gol:g.s[2],v:g.v,r:g.r,t:r.n,s})})});
    const st=E.standings(20,ms,"ITA");sp.push(sd(st.map(x=>x.pt)));cs.push(st[0].pt);ch[A.teams[st[0].i].n]=(ch[A.teams[st[0].i].n]||0)+1}
   R.config({MOR_MAX:0.75});ult=[mean(sp),mean(cs)];return `dev. punti ${f(mean(sp),1)}, campione ${f(mean(cs),1)}, titoli Inter ${pc((ch.Inter||0)/300)}; morale titolari a fine anno ${f(mean(M),0)} (dev. ${f(sd(M),0)}, medie di squadra dev. ${f(sd(gm),0)})`};
  console.log("      senza effetto:          "+giro(0,A.sigma));const u0=ult;console.log("      con effetto:            "+giro(0.75,A.sigma));console.log("      con effetto, forma 3,5: "+giro(0.75,3.5));
  esito(Math.abs(ult[0]-u0[0])<.5&&Math.abs(ult[1]-u0[1])<1,"morale + forma 3,5: dispersione e campione come senza morale (entro 0,5 e 1 punto)");
  console.log("\n== 8. Voti e media voto (stesse stagioni)");
- const T=H.reduce((a,b)=>a+b);console.log("      voti dati: "+H.map((x,i)=>i?i+": "+f(100*x/T,1)+"%":"").filter(Boolean).join(", ")+`; media ${f(H.reduce((a,x,i)=>a+x*i,0)/T)}`);
+ const T=H.reduce((a,b)=>a+b);console.log("      voti dati: "+H.map((x,i)=>i?i+": "+f(100*x/T,1)+"%":"").filter(Boolean).join(", ")+`; media ${f(mean(MV.map(x=>x.mv)))}; distanza media tra il migliore e il peggiore in campo della stessa squadra ${f(mean(SM),1)}`);
+ scene();
  const best=[],goal=[];for(let s=0;s<300;s++){const l=MV.filter(x=>x.s===s);best.push(Math.max(...l.map(x=>x.mv)));goal.push(Math.max(...l.map(x=>x.gol)))}
  console.log(`      media voto a fine anno: ${f(mean(MV.map(x=>x.mv)))} (dev. ${f(sd(MV.map(x=>x.mv)))}), migliore del campionato ${f(mean(best))}; per ruolo ${["P","D","C","A"].map(r=>r+" "+f(mean(MV.filter(x=>x.r===r).map(x=>x.mv)))).join(", ")}`);
  console.log(`      Inter ${f(mean(MV.filter(x=>x.t==="Inter").map(x=>x.mv)))}, Lecce ${f(mean(MV.filter(x=>x.t==="Lecce").map(x=>x.mv)))}; capocannoniere ${f(mean(goal),1)} gol`);

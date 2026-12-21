@@ -66,7 +66,7 @@ Completi: 0,7% di tutti, 21% di quelli da 80 in su, 0,3 per squadra in Serie A e
 
 Da 0 a 100, 50 neutro; `g.m`. Cambia dopo ogni partita con `aggiornaMorale`:
 - **squadra**: 3,5 × (punti fatti − punti attesi). Conta il risultato rispetto all'atteso: battere una squadra debole vale poco, così chi è forte non si gonfia da solo;
-- **personale**: 1,2 × (voto − 6,2); chi resta fuori perde 0,5, chi meriterebbe il posto 1,5;
+- **personale**: 0,75 × (voto − 6,2); chi resta fuori perde 0,5, chi meriterebbe il posto 1,5;
 - **Carattere** alto riduce i cali; ogni partita si torna del 10% verso 50; a fine stagione la distanza da 50 si dimezza.
 
 Effetto: al massimo ±0,75 punti di livello, cioè ±2,5 punti interni se tutta la squadra è a 0 o a 100. Di norma la media di squadra oscilla di ±13, cioè circa ±0,65 punti interni.
@@ -76,18 +76,31 @@ Serie A, 300 stagioni:
 | | Dispersione punti | Punti del campione | Titoli Inter |
 |---|---|---|---|
 | Senza morale, forma 4 | 18,0 | 84,9 | 46% |
-| Con morale, forma 4 | 18,5 | 85,8 | 48% |
-| Con morale, forma 3,5 | 18,0 | 85,4 | 49% |
+| Con morale, forma 4 | 18,3 | 85,9 | 46% |
+| Con morale, forma 3,5 | 18,2 | 85,4 | 44% |
 
 La prima versione aveva un effetto doppio (±1,5): nemmeno con la forma a 2,5 la dispersione tornava a 18,0 (18,3). Per questo è stato dimezzato. Il peso è `MOR_MAX`.
 
 ## 6. Voti
 
-`daiVoti` dà un voto intero 1-10 ai titolari dopo la partita. Dipende da risultato rispetto all'atteso, gol segnati, gol subiti (per P e D), valore rispetto al livello dell'avversaria e giornata casuale (più costante con Carattere alto). `g.s = [presenze, somma voti, gol]`; `mediaVoto(g)` dà la media, `invecchia` la azzera.
+Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella dei quotidiani. Il voto deve far vedere la diversità delle prestazioni.
 
+`daiVoti` dà il voto ai titolari dopo la partita: risultato rispetto all'atteso, gol segnati (+1,35 il primo, +1 i successivi), gol subiti (soprattutto P e D), valore rispetto al livello dell'avversaria, espulsione (−2), attaccante a secco (−0,6) e giornata casuale (più costante con Carattere alto). Sopra l'8 si sale a fatica. `g.s = [presenze, somma voti, gol]`; `mediaVoto(g)` dà la media, `invecchia` la azzera.
+
+| Prestazione (4.000 prove) | Voto medio | 80% dei casi |
+|---|---|---|
+| Tripletta, 3-1 | 9,8 | 9-10 |
+| Doppietta, 2-0 | 9,3 | 8-10 |
+| Un gol, 1-1 | 7,5 | 6-9 |
+| Difensore, 1-0 | 7,9 | 6-9 |
+| Attaccante a secco, 0-1 | 4,8 | 3-6 |
+| Difensore, 0-4 | 4,2 | 2-6 |
+| Difensore espulso, 0-4 | 2,4 | 1-4 |
+
+- Distribuzione: 1-3 nel 6,5% dei casi, 4 nell'11%, 5 nel 17,5%, 6 nel 20%, 7 nel 18,5%, 8 nel 17%, 9 nell'8%, 10 nell'1,7%. Tra il migliore e il peggiore della stessa squadra ci sono in media 4,4 punti.
+- Media dell'anno 6,21 ± 0,56; il migliore del campionato 7,8. Inter 6,60, Lecce 6,01. Correlazione con il valore 0,81.
 - Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
-- Voti: 6 nel 32% dei casi, 7 nel 25%, 5 nel 22%, 8 nell'11%, 4 nel 6%, 9 nel 3%, 10 nello 0,5%.
-- Media dell'anno 6,21 ± 0,38; il migliore del campionato 7,4. Inter 6,49, Lecce 6,07. Correlazione con il valore 0,78.
+- **Espulsioni**: `daiVoti` le accetta (`espulsi:[id]`), ma il motore ancora non ne produce.
 - Capocannoniere 28,4 gol: alto, perché nella prova i titolari giocano tutte le 38 partite.
 
 ## 7. Interfaccia
@@ -105,7 +118,7 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | `Rosa.riallinea(rosa, squadra, rng)` | `{rosa, partiti, arrivati, errore}`, rosa nuova |
 | `Rosa.puntiAttesi(lf, ls)` | punti attesi dai gol attesi |
 | `Rosa.marcatori(formazione, gol, rng)` | elenco di id, uno per gol |
-| `Rosa.daiVoti(formazione, {gf, gs, lf, ls, marcatori, avv}, rng)` | `{id: voto}`, aggiorna `g.s`; `avv` = forza dell'avversaria |
+| `Rosa.daiVoti(formazione, {gf, gs, lf, ls, marcatori, espulsi?, avv}, rng)` | `{id: voto}`, aggiorna `g.s`; `avv` = forza dell'avversaria |
 | `Rosa.aggiornaMorale(rosa, {punti, attesi, titolari, voti})` | modifica `g.m` nella rosa |
 | `Rosa.mediaVoto(g)`, `Rosa.parolaMorale(m)` | media o `null`; parola da mostrare |
 | `Rosa.controlla(rosa)` | elenco dei problemi di una rosa letta da file; vuoto = valida. Verifica tipi, limiti, id doppi, campi sconosciuti, valore coerente, niente `<`, `>` o virgolette nei testi |
@@ -132,6 +145,7 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?}`.
 
 1. `src/build.js`: incorporare `nomi.js` e `rosa.js` come `engine.js`, in quest'ordine, togliendo la riga `if(typeof module...`.
 2. Salvare le rose nello stato della carriera: dopo la prima stagione non si ricostruiscono dal solo seme.
-3. **Doppio conteggio**: se si attiva il morale, abbassare la forma stagionale (`sigma`). In Serie A 3,5 al posto di 4 riporta tutto ai valori senza morale. Nelle altre leghe non è stato verificato: togliere 0,5 è solo il punto di partenza.
+3. **Doppio conteggio**: se si attiva il morale, abbassare la forma stagionale (`sigma`). In Serie A 3,5 al posto di 4 riporta tutto quasi ai valori senza morale (18,2 contro 18,0). Nelle altre leghe non è stato verificato: togliere 0,5 è solo il punto di partenza.
 4. La forma stagionale va sommata al risultato di `forzaDa`, non alla forza tarata.
-5. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.
+5. **Espulsioni** nel motore: con un cartellino rosso la squadra dovrebbe rendere meno da quel minuto; poi passare gli id a `daiVoti`. Da concordare con l'utente.
+6. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.
