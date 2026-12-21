@@ -20,7 +20,7 @@ var CAR0=10.5, K_CAR=2;     /* punti oltre i gol = K_CAR x (Carattere medio dei 
 var P_CAR=0.08;             /* peso del Carattere nel valore complessivo */
 var SOGLIA_E=11, P_EXTRA=0.10; /* le estranee contano solo oltre la soglia: è il premio dei giocatori completi */
 var MAL_P=0.6;              /* portiere schierato in campo: rende il 60% */
-var MOR_MAX=1.5;            /* morale 0 o 100 = -/+ 1,5 punti di livello */
+var MOR_MAX=0.75;           /* morale 0 o 100 = -/+ 0,75 punti di livello */
 
 /* quanto pesa ogni posizione nell'attacco e nella difesa della squadra */
 var PA={P:0.10,D:0.45,C:1.25,A:2.05}, PD={P:1.90,D:1.55,C:0.75,A:0.10};
@@ -312,8 +312,44 @@ function daiVoti(f,p,rng){
 function mediaVoto(g){return g.s&&g.s[0]?Math.round(100*g.s[1]/g.s[0])/100:null}
 function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"buono":"alle stelle"}
 
+/* ---- controllo di una rosa letta da file ----
+   Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
+function controlla(rosa){
+  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1},portieri=0;
+  function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+  function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
+  function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
+  function int(x,a,b){return num(x,a,b)&&Math.floor(x)===x}
+  function testo(x,l){return typeof x==="string"&&x.length>0&&x.length<=l&&!/[<>"`\u0000-\u001f]/.test(x)}
+  if(!ogg(rosa))return ["rosa mancante"];
+  if(!testo(rosa.n,60))er.push("nome della squadra non valido");
+  if(!testo(rosa.paese,40))er.push("paese non valido");
+  if(typeof rosa.modulo!=="string"||!ha(MODULI,rosa.modulo))er.push("modulo non valido");
+  if(!Array.isArray(rosa.g)||rosa.g.length<11||rosa.g.length>40){er.push("numero di giocatori non valido");return er}
+  for(var i=0;i<rosa.g.length;i++){
+    var g=rosa.g[i],q="giocatore "+(i+1)+": ",k;
+    if(!ogg(g)){er.push(q+"mancante");continue}
+    for(k in g)if(!ha(ch,k)){er.push(q+"campo sconosciuto");break}
+    if(typeof g.id!=="string"||!/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(g.id))er.push(q+"id non valido");
+    else if(ids[g.id])er.push(q+"id doppio");else ids[g.id]=1;
+    if(!testo(g.n,60))er.push(q+"nome non valido");
+    if(typeof g.naz!=="string"||!/^[A-Z]{3}$/.test(g.naz))er.push(q+"nazionalità non valida");
+    if(!int(g.eta,14,50))er.push(q+"età non valida");
+    if(!num(g.m,0,100))er.push(q+"morale non valido");
+    if(g.s!==undefined&&!(Array.isArray(g.s)&&g.s.length===3&&int(g.s[0],0,200)&&int(g.s[1],g.s[0],10*g.s[0])&&int(g.s[2],0,1000)))er.push(q+"voti non validi");
+    var okR=RUOLI.indexOf(g.r)>=0,okA=Array.isArray(g.a)&&g.a.length===8;
+    for(var j=0;okA&&j<8;j++)okA=int(g.a[j],1,20);
+    if(!okR)er.push(q+"ruolo non valido");
+    if(!okA)er.push(q+"caratteristiche non valide");
+    if(okR&&okA&&g.v!==valore(g))er.push(q+"valore non coerente con le caratteristiche");
+    if(g.r==="P")portieri++;
+  }
+  if(!portieri)er.push("nessun portiere");
+  return er;
+}
+
 return {CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,parolaMorale:parolaMorale,
+  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,parolaMorale:parolaMorale,
   config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;
