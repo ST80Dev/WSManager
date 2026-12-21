@@ -83,7 +83,7 @@ Nelle gare a eliminazione in parità (contando l'andata) la partita dell'utente 
 - Il risultato dei 90 minuti non cambia. Cambiano, rispetto a prima, gli esiti delle parità dell'utente, che ora si giocano.
 - Su 3.000 supplementari equilibrati: 1,04 gol (automatico 1,02), 53% decisi prima dei rigori (53%), ai rigori 51% alla squadra di casa, 75% di tiri segnati.
 - `Coppe.gioca` riceve in più `s` (supplementari) e `d` (rigori). Nelle gare delle altre squadre tutto resta come prima.
-- Limite: nei 90 minuti del ritorno l'avversaria guarda il punteggio della partita, non quello complessivo.
+- Nel ritorno l'avversaria decide sul risultato complessivo (corretto il 21 dicembre 2026: prima guardava solo la partita). Le regole automatiche dell'utente (avanti difendi, sotto attacca) guardano ancora solo la partita.
 
 ### Per i giocatori
 Campo facoltativo `n` (nome) nei gol di `W.live.ev`, nei tiri `ti` e nei gialli `gi`: tabellone e cronaca lo mostrano già, con escape. Il nome nei gol va aggiunto al controllo di `ev`. Icone pronte ma non ancora usate: `rosso`, `cambio`.

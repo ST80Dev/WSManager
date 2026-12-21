@@ -86,7 +86,8 @@ function passo(W,att){
   if(ATT[att])v.att=att;
   var r=World.gen(W,chiave(v),"mia"+v.g,"p"+v.passi),np=v.passi,i=0;v.passi++;
   while(i<5&&st.t>=FINE[i]-1e-9)i++;
-  var d=v.casa?st.gh-st.ga:st.ga-st.gh,c=sceltaCpu(d,st.t);
+  /* nel ritorno conta il risultato complessivo */
+  var an=v.eu&&v.eu.and||[0,0],d=(st.gh+an[0]-st.ga-an[1])*(v.casa?1:-1),c=sceltaCpu(d,st.t);
   if(c!==v.cpu){v.cpu=c;if(c!=="e")v.ev.push({t:st.t,k:c==="o"?"cpuo":"cpud"})}
   var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],kh=v.casa?mio:suo,ka=v.casa?suo:mio,t0=st.t,d0=st.gh-st.ga;
   var chi=E.liveAvanti(st,FINE[i],r,kh,ka);

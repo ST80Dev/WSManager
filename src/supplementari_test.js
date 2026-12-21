@@ -25,6 +25,9 @@ ok("equilibrati, i supplementari rendono come il calcolo automatico",Math.abs(g-
 console.log(`  rigori: ${rig} serie, vince casa ${(100*vh/rig).toFixed(0)}%, chi comincia ${(100*v1/rig).toFixed(0)}%, segnati ${(100*segn/tiri).toFixed(0)}%, tiri a serie ${(tiri/rig).toFixed(1)}, a oltranza ${(100*lungo/rig).toFixed(0)}%`);
 ok("ai rigori nessuna delle due è favorita",Math.abs(vh/rig-.5)<.05&&Math.abs(v1/rig-.5)<.05);
 const a=cl(base);C.passo(a,"o");const b=cl(a);while(!C.passo(a,"e"));while(!C.passo(b,"e"));ok("ripresa a metà supplementari identica",JSON.stringify(a)===JSON.stringify(b));
+/* ritorno: al 75' l'avversaria guarda il complessivo. diff = vantaggio complessivo dell'utente */
+{const io=base.live.casa,scelta=(and,mio,suo)=>{const z=leggera(5),v=z.live,s=v.st;v.eu.and=io?and:[and[1],and[0]];s.fine=false;s.t=C.FINE[4];s.gh=io?mio:suo;s.ga=io?suo:mio;v.cpu="e";v.stat={tr:[],ti:[],gi:[],mo:[]};C.passo(z,"e");return v.cpu};
+ok("nel ritorno l'avversaria ragiona sul complessivo",scelta([3,0],0,1)==="o"&&scelta([0,3],1,0)==="e"&&scelta([0,1],0,0)==="d"&&scelta([1,0],0,1)==="e"&&scelta([0,0],0,1)==="d"&&scelta([0,2],3,0)==="o");}
 let w=leggera(1);for(w.seed=1;!w.live.rig;w.seed++){w=leggera(w.seed);while(!C.passo(w,"e"));}
 const guasti=[v=>v.rig.h=["<b>"],v=>v.rig.h=v.rig.a=[1],v=>v.rig.p="x",v=>v.sup.gh++,v=>v.sup.t=7,v=>delete v.stat,v=>v.sup=null];ok("supplementari e rigori manomessi rifiutati",!C.controlla(cl(w),L)&&guasti.every(f=>{const z=cl(w);f(z.live);return !!C.controlla(z,L)}));
 if(process.env.SCRIVI)require("fs").writeFileSync(process.env.SCRIVI,JSON.stringify([base,w,parita(cl(basi[1]))]));
