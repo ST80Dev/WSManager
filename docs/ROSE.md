@@ -122,8 +122,24 @@ Approvate dall'utente (dicembre 2026), con effetto vero: dal minuto del rosso la
 - **Squalifiche** (richieste dall'utente, dicembre 2026: quasi sempre una giornata, limite sfumato fino a quattro): 1 giornata 78%, 2 il 15%, 3 il 5%, 4 il 2% (`GIORNATE`), media 1,3. Quote stimate, non misurate.
   - Le giornate da scontare stanno in `g.q` (campo assente = disponibile). `migliorFormazione` esclude da sola gli squalificati; `invecchia` e `riallinea` non ne tengono conto per la taratura.
   - Le giornate non scontate passano alla stagione dopo. Chi è squalificato non perde morale per l'esclusione.
-  - In Serie A: 3,7 squalifiche a squadra per stagione; almeno un assente nel 12% delle partite, con un costo medio di 3,1 punti interni (0,36 su tutte).
-- Mancano: ammonizioni (quindi anche la squalifica per somma di gialli) e sostituzione dopo il rosso.
+- **Ammonizioni** (richieste dall'utente, dicembre 2026). Frequenza dalle stesse 24.675 partite (`studi/rossi/gialli.js`), ammoniti per squadra a partita: Serie A 2,11; Serie B 2,50; Premier 1,90; Championship 1,88; League One 1,84; League Two 1,83; Bundesliga 1,95; 2. Bundesliga 2,21; Ligue 1 1,87; Ligue 2 1,85; Liga 2,38; Segunda 2,43. Leghe senza dati: 2,05, la media.
+  - Ai titolari ne tocca l'85% (`TITOLARI_G`, stima): il resto nella realtà va ai subentrati, che il gioco non ha.
+  - Più esposti centrocampisti e difensori e chi ha poco Carattere; più spesso nella ripresa (stime). Il giallo non cambia la partita.
+  - Il punteggio finale conta poco: da 0,92 (sconfitta larga) a 1,07 volte la media, 0,71 per chi vince con 3 o più gol di scarto. Vale solo nelle partite già decise.
+  - Un giocatore ammonito e poi espulso si legge come doppia ammonizione; quel giallo non entra nella somma.
+- **Somma di gialli** (`SOMMA`), solo campionato; i gialli si azzerano a fine stagione, le giornate da scontare no:
+
+| Campionato | Una giornata ai gialli | Fonte |
+|---|---|---|
+| Italia | 5, 10, 14, 17, 19, poi ognuno | art. 9 CGS come riportato dalla stampa (5, poi ogni 5, 4, 3, 2, 1) |
+| Premier | 5 entro la 19ª; 10 entro la 32ª (2 giornate); 15 (3 giornate) | stampa e sito della lega |
+| Altre inglesi | come sopra, ma 10 entro la 37ª | tabella della federazione riportata dalla stampa |
+| Germania, Spagna, Francia | ogni 5 (in Francia dal 2025-26) | stampa e sito Ligue 1; per 2. Bundesliga e 3. Liga supposto uguale |
+| Brasile | ogni 3 | stampa brasiliana |
+| San Marino | 4, 8, 11, 13, poi ognuno | 4+4+3 da un comunicato FSGC del 2022 per un altro torneo; il resto è supposto |
+
+- **Peso in Serie A**: a squadra per stagione 3,7 squalifiche per rosso e 8,8 per somma di gialli; almeno un assente nel 29% delle partite, costo medio 3,5 punti interni in quelle e 1,0 su tutte. Le squalifiche per gialli sono probabilmente più del vero, perché nel gioco i titolari non riposano mai: scenderanno con turnover e infortuni. Il Brasile, con la soglia a 3, arriva a 17,5; la Premier si ferma a 1,9.
+- Manca la sostituzione dopo il rosso.
 
 ## 7. Interfaccia
 
@@ -145,7 +161,11 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | `Rosa.scatta(x, scarto)` | vero se il rosso possibile `x` scatta con quello scarto (gol fatti meno subiti dalla sua squadra) |
 | `Rosa.espulsioniDopo(formazione, lega, gf, gs, rng)` | lo stesso per una partita già decisa |
 | `Rosa.effettoRossi(menoCasa, menoOspiti)` | `[kh, ka]` da moltiplicare ai ritmi |
-| `Rosa.squalifiche(rosa, espulsi, rng)` | dopo **ogni** partita della squadra, anche senza rossi (`espulsi` = `[]`): sconta una giornata a chi era fuori, squalifica gli espulsi; `{id: giornate}` dei nuovi |
+| `Rosa.ammonizioni(formazione, lega, rng)` | ammoniti `[{t, id}]` per la partita a tratti; saltare chi in quel momento è già espulso |
+| `Rosa.ammonizioniDopo(formazione, lega, gf, gs, rng)` | lo stesso per una partita già decisa |
+| `Rosa.squalifiche(rosa, {espulsi, ammoniti, lega, pg}, rng)` | dopo **ogni** partita di campionato della squadra, anche senza cartellini: sconta una giornata a chi era fuori, conta i gialli, squalifica; `pg` = partite giocate, questa compresa; `{id: {q: giornate, per: "rosso" o "gialli"}}` dei nuovi |
+| `Rosa.diffidato(g, lega, pg)` | vero se con un giallo nella prossima partita salta quella dopo; `pg` = partite già giocate |
+| `Rosa.perGialli(lega, n, pg)` | giornate di squalifica all'n-esimo giallo |
 | `Rosa.aggiornaMorale(rosa, {punti, attesi, titolari, voti})` | modifica `g.m` nella rosa |
 | `Rosa.mediaVoto(g)`, `Rosa.parolaMorale(m)` | media o `null`; parola da mostrare |
 | `Rosa.controlla(rosa)` | elenco dei problemi di una rosa letta da file; vuoto = valida. Verifica tipi, limiti, id doppi, campi sconosciuti, valore coerente, niente `<`, `>` o virgolette nei testi |
@@ -153,7 +173,7 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 
 Rose e giocatori sono dati JSON semplici, senza funzioni. Mostrare comunque i nomi come testo (escape), perché i file si possono modificare a mano.
 
-Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?}`; `q` = giornate di squalifica da scontare, da 1 a 4.
+Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?}`; `q` = giornate di squalifica da scontare, da 1 a 4; `y` = gialli in campionato.
 
 **Tra due stagioni**: `Engine.evolve` (ed eventuale `sposta`) → `invecchia` → `riallinea` con la squadra evoluta.
 **Dopo una partita**: `marcatori` → `daiVoti` → `aggiornaMorale` → `squalifiche` (per ultima: il morale deve ancora vedere chi era squalificato in questa partita).
@@ -166,7 +186,7 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?}`; `q` 
 - Un solo tipo di difensore e di centrocampista: niente terzini, mediani o trequartisti.
 - `riallinea` crea i nuovi arrivati dal nulla: non c'è ancora un mercato in cui un giocatore passa da una squadra all'altra.
 - Nomi: l'elenco di esclusione (`ESCLUSI`) è scritto a memoria e copre i casi ovvi; qualche omonimo di un calciatore reale può sfuggire. I brasiliani hanno nome e cognome, senza soprannomi.
-- Voti e morale non considerano subentrati, ammonizioni e infortuni, che il motore non ha.
+- Voti e morale non considerano ammonizioni, subentrati e infortuni (gli ultimi due non esistono nel gioco).
 
 ## 9. Richieste alla sessione principale
 
@@ -177,8 +197,8 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?}`; `q` 
 3. **Doppio conteggio**: se si attiva il morale, abbassare la forma stagionale (`sigma`). In Serie A 3,5 al posto di 4 riporta il campione ai valori senza morale. Nelle altre leghe non è stato verificato: togliere 0,5 è solo il punto di partenza.
 4. La forma stagionale va sommata al risultato di `forzaDa`, non alla forza tarata.
 5. **Espulsioni** (approvate dall'utente): applicare `docs/innesto_espulsioni.diff` a `src/carriera.js` (fatto sul commit 001ce13). Serve una funzione `formazione(W, LEGHE, squadra)` che dia la formazione dalla rosa salvata, e `Rosa` tra le dipendenze. Provato su una copia: `carriera_test.js` superato, 456 partite senza rossi persi né pause a vuoto, ripresa da salvataggio identica. L'innesto è cambiato dopo il commit 22afec8: usare questa versione. In pagina va mostrato l'evento `{t, k:"rosso", c, g}`. Le partite in corso nei salvataggi vecchi non hanno `rossi`: vanno rifiutate o completate con `[]`. Contare l'uomo in meno una volta sola: o `effettoRossi` o `forzaDa` con dieci giocatori, non entrambi.
-6. **Squalifiche** (richieste dall'utente): sono nello stesso `docs/innesto_espulsioni.diff`, che sostituisce le versioni precedenti e si applica a `src/carriera.js` fino al commit 354b6e6. La nuova funzione `avanza` prende il posto di `World.settimana` e, dopo ogni giornata, assegna rossi e squalifiche in tutte le partite, anche tra squadre del computer. Oltre a `formazione` serve `rosaDi(W, squadra)`, che dà la rosa salvata: deve coprire anche le squadre che entrano da fuori con le promozioni. Prova su una copia: 37.452 presenze di squadra in tre stagioni, nessun errore; `carriera_test.js` superato.
+6. **Ammonizioni e squalifiche** (richieste dall'utente): sono nello stesso `docs/innesto_espulsioni.diff`, che sostituisce le versioni precedenti e si applica a `src/carriera.js` fino al commit 354b6e6. La nuova funzione `avanza` prende il posto di `World.settimana` e, dopo ogni giornata, assegna cartellini e squalifiche in tutte le partite, anche tra squadre del computer. Oltre a `formazione` serve `rosaDi(W, squadra)`, che dà la rosa salvata: deve coprire anche le squadre che entrano da fuori con le promozioni. Prova su una copia: 228 partite dell'utente in tre campionati, nessun cartellino perso, conti esatti, nessuna pausa a vuoto; `carriera_test.js` superato.
    - **Perché l'assenza pesi, la forza in partita deve venire da `forzaDa(formazione(...))` più la forma**, sia in `inizia` sia in `World.partita`. Con la forza tarata lo squalificato resta fuori solo sulla carta.
-   - Gli spareggi si giocano dentro `World.chiudi`: lì rossi e squalifiche non sono contati.
-   - In pagina: segnare gli squalificati con `g.q` e non farli schierare.
+   - Gli spareggi si giocano dentro `World.chiudi`: lì cartellini e squalifiche non sono contati.
+   - In pagina: mostrare l'evento `{t, k:"giallo", c, g}`, segnare gli squalificati con `g.q` e i diffidati con `Rosa.diffidato`, non far schierare i primi. Le partite in corso salvate prima non hanno `gialli`: rifiutarle o completarle con `[]`.
 7. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.

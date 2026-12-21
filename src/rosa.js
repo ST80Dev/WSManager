@@ -233,7 +233,7 @@ function invecchia(rosa,rng){
       var es=[];for(j=1;j<7;j++)if(TIPO[g.r][j]==="e")es.push(j);
       if(es.length)g.a[es[Math.floor(rng()*es.length)]]=Math.round(lim(13+4*rng(),12,Math.max(12,mediaChiave(g)-1)));
     }
-    delete g.s; /* presenze, voti e gol ripartono da zero */
+    delete g.s;delete g.y; /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
     out.g.push(aggiorna(g));
   });
   via.forEach(function(g){var y=arrivo(out,g.r,rm-6+6*gauss(rng),true,rng);nuovi.push(y);out.g.push(y)});
@@ -329,7 +329,7 @@ function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"
 /* ---- controllo di una rosa letta da file ----
    Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
 function controlla(rosa){
-  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,q:1},portieri=0;
+  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,q:1,y:1},portieri=0;
   function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
   function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
   function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
@@ -353,6 +353,7 @@ function controlla(rosa){
     if(!num(g.m,0,100))er.push(q+"morale non valido");
     if(g.s!==undefined&&!(Array.isArray(g.s)&&g.s.length===3&&int(g.s[0],0,200)&&int(g.s[1],g.s[0],10*g.s[0])&&int(g.s[2],0,1000)))er.push(q+"voti non validi");
     if(g.q!==undefined&&!int(g.q,1,GIORNATE.length))er.push(q+"squalifica non valida");
+    if(g.y!==undefined&&!int(g.y,1,99))er.push(q+"ammonizioni non valide");
     var okR=RUOLI.indexOf(g.r)>=0,okA=Array.isArray(g.a)&&g.a.length===8;
     for(var j=0;okA&&j<8;j++)okA=int(g.a[j],1,20);
     if(!okR)er.push(q+"ruolo non valido");
@@ -402,17 +403,53 @@ function effettoRossi(nc,no){return [Math.pow(ROSSO.suo,nc)*Math.pow(ROSSO.avv,n
    Giornate dopo un rosso: quasi sempre una, sempre più rare due, tre e quattro. Quote stimate. */
 var GIORNATE=[.78,.15,.05,.02];
 function giornate(rng){var u=rng(),i=0;while(i<GIORNATE.length-1&&(u-=GIORNATE[i])>=0)i++;return i+1}
-/* dopo OGNI partita della squadra, anche senza rossi: chi era fuori sconta una giornata, poi si aggiungono i nuovi.
-   espulsi = id degli espulsi in questa partita. Modifica g.q nella rosa e restituisce {id:giornate} dei nuovi squalificati */
-function squalifiche(rosa,espulsi,rng){
+
+/* ---- ammonizioni ----
+   GIALLI = ammoniti per squadra a partita, stesse 24.675 partite dei rossi (studi/rossi/gialli.js). Un solo giallo a testa per partita: il secondo è un rosso. */
+var GIALLI={ITA_A:2.11,ITA_B:2.50,ENG_1:1.90,ENG_2:1.88,ENG_3:1.84,ENG_4:1.83,GER_1:1.95,GER_2:2.21,FRA_1:1.87,FRA_2:1.85,ESP_1:2.38,ESP_2:2.43}, GIALLI_ALTRI=2.05;
+var TITOLARI_G=.85; /* parte dei gialli che tocca ai titolari: il resto va ai subentrati, che il gioco non ha */
+var PESO_GIALLO={P:.5,D:2,C:2.2,A:1.5};
+/* quanto cambiano i gialli secondo lo scarto finale, da -3 a +3: poco, tranne per chi vince largo */
+var GIALLO_ESITO=[.92,1.00,1.05,1.04,1.07,.91,.71];
+function estraiGialli(f,m,rng){
+  var w=f.t.map(function(x){return PESO_GIALLO[x.p]*(1.4-0.04*x.g.a[CRT])}),s=w.reduce(function(a,b){return a+b},0),o=[];
+  f.t.forEach(function(x,i){if(rng()<Math.min(.7,TITOLARI_G*m*w[i]/s))o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.7)))/1e4,id:x.g.id})});
+  return o.sort(function(a,b){return a.t-b.t});
+}
+/* partita a tratti: ammoniti di una squadra [{t,id}] in ordine di tempo; si salta chi in quel momento è già stato espulso */
+function ammonizioni(f,lega,rng){return estraiGialli(f,GIALLI[lega]||GIALLI_ALTRI,rng)}
+/* partite già decise */
+function ammonizioniDopo(f,lega,gf,gs,rng){return estraiGialli(f,(GIALLI[lega]||GIALLI_ALTRI)*GIALLO_ESITO[lim(gf-gs,-3,3)+3],rng)}
+/* somma di gialli: giornate di squalifica quando un giocatore arriva a n gialli in campionato e la squadra ha giocato pg partite.
+   a = scaglioni, poi uno ogni `poi` gialli; fino = entro quale partita vale lo scaglione; q = giornate (1 se manca) */
+var SOMMA={ITA:{a:[5,10,14,17,19],poi:1},SMR:{a:[4,8,11,13],poi:1},BRA:{a:[],poi:3},
+  ENG_1:{a:[5,10,15],fino:[19,32,99],q:[1,2,3]},ENG:{a:[5,10,15],fino:[19,37,99],q:[1,2,3]}}, SOMMA_ALTRI={a:[],poi:5};
+function perGialli(lega,n,pg){
+  var R=SOMMA[lega]||SOMMA[lega.slice(0,3)]||SOMMA_ALTRI,i=R.a.indexOf(n),u=R.a.length?R.a[R.a.length-1]:0;
+  if(i>=0)return R.fino&&pg>R.fino[i]?0:R.q?R.q[i]:1;
+  return R.poi&&n>u&&(n-u)%R.poi===0?1:0;
+}
+/* in diffida: con un giallo nella prossima partita salta quella dopo. pg = partite già giocate dalla squadra */
+function diffidato(g,lega,pg){return perGialli(lega,(g.y||0)+1,pg+1)>0}
+
+/* dopo OGNI partita di campionato della squadra, anche senza cartellini: chi era fuori sconta una giornata, poi si aggiungono i nuovi.
+   p = {espulsi:[id], ammoniti:[id], lega, pg: partite giocate dalla squadra, questa compresa}.
+   Il giallo di chi è stato espulso nella stessa partita non entra nella somma. Modifica g.q (giornate da scontare) e g.y (gialli in campionato);
+   restituisce {id:{q:giornate,per:"rosso"|"gialli"}} dei nuovi squalificati */
+function squalifiche(rosa,p,rng){
   var nuovi={};
-  rosa.g.forEach(function(g){if(g.q>1)g.q--;else delete g.q});
-  espulsi.forEach(function(id){rosa.g.forEach(function(g){if(g.id===id)nuovi[id]=g.q=giornate(rng)})});
+  rosa.g.forEach(function(g){
+    if(g.q>1)g.q--;else delete g.q;
+    var n=0,per="rosso";
+    if(p.espulsi.indexOf(g.id)>=0)n=giornate(rng);
+    else if(p.ammoniti.indexOf(g.id)>=0){g.y=(g.y||0)+1;n=perGialli(p.lega,g.y,p.pg);per="gialli"}
+    if(n){g.q=n;nuovi[g.id]={q:n,per:per}}
+  });
   return nuovi;
 }
 
 return {PAESI:Object.keys(QUOTE),NAZIONI:function(p){return QUOTE[p]?[QUOTE[p].loc].concat(Object.keys(QUOTE[p].altri)):[]},CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,parolaMorale:parolaMorale,
+  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,parolaMorale:parolaMorale,
   config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;
