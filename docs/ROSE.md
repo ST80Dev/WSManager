@@ -1,0 +1,126 @@
+# Rose dei giocatori
+
+Generatore di 20 giocatori inventati per squadra, coerenti con la forza tarata. File: `src/rosa.js` (generatore), `src/nomi.js` (nomi), `src/rosa_test.js` (verifiche). Non ancora collegato alla pagina.
+
+## 1. Decisioni dell'utente (dicembre 2026)
+
+- Varietà **ampia** dentro la squadra: anche una squadra debole ha giocatori migliori di alcuni di una grande.
+- **8 caratteristiche comuni a tutti i ruoli** (non 6), da 1 a 20.
+- Un attaccante fortissimo non è forte anche in ciò che non è da attaccante. Eccezione rara: i **giocatori completi**, riconoscibili.
+- Per il portiere **Difesa** (uscite, difesa della porta) e **Passaggio** (gioco con i piedi) sono utili, non estranee.
+- **Morale**: stato che varia nell'anno, separato dalle caratteristiche. **Voto** da 1 a 10 a partita e media dell'anno, stile Championship Manager 93/94.
+- Ancora da confermare: le formule di morale e voto (§5, §6), proposte da questa sessione.
+
+## 2. Caratteristiche
+
+| | P | D | C | A |
+|---|---|---|---|---|
+| Parata | chiave | estranea | estranea | estranea |
+| Difesa | utile | chiave | utile | estranea |
+| Passaggio | utile | utile | chiave | utile |
+| Tecnica | estranea | estranea | chiave | chiave |
+| Tiro | estranea | estranea | utile | chiave |
+| Velocità | estranea | utile | utile | utile |
+| Fisico | utile | chiave | utile | utile |
+| Carattere | utile | utile | utile | utile |
+
+- **Chiave**: seguono il livello del giocatore (scarto +0,8 ± 1,3).
+- **Utili**: più sparse (−0,6 ± 2,6); una a caso scende di altri 2,5-6: è il punto debole che ognuno ha.
+- **Estranee**: non dipendono dal livello, 5 ± 2,2, mai oltre 11 né vicine alle chiave. Parata 1-3 per chi non è portiere.
+- **Carattere**: 10,5 ± 3,6, non dipende dal livello; determina i punti oltre i gol.
+- **Completi**: probabilità dall'1% all'11% al crescere del livello. Nessun punto debole forzato e un'estranea tra 12 e 17. Dopo i 74 di valore, fino a 28 anni, un giocatore può diventarlo (10% l'anno). Per i centrocampisti, che non hanno estranee oltre a Parata, completo = tutto da 14 in su (Carattere escluso).
+
+## 3. Formule
+
+- **Livello medio dei giocatori** (0-100) = `44 + 0,30 × forza interna`. Lo 0,30 è la **compressione**: 30 punti tra Inter e Lecce diventano circa 8 punti di valore, contro una deviazione dentro la squadra di circa 7,4.
+- **Attacco** = (media dei contributi offensivi × 5 − 44) / 0,30; **difesa** allo stesso modo. Peso delle posizioni in attacco / difesa: P 0,10/1,90; D 0,45/1,55; C 1,25/0,75; A 2,05/0,10.
+- Contributo offensivo e difensivo di ogni posizione: vettori `OFF` e `DFE` in `rosa.js`.
+- **Punti oltre i gol** `qr = 2 × (Carattere medio dei titolari − 10,5)`; **qualità** = media di attacco e difesa + `qr`.
+- **Valore complessivo**: media pesata delle caratteristiche chiave e utili (Carattere 8%). Un'estranea conta solo oltre 11: 0,5 punti di valore per ogni punto in più.
+- **Portiere schierato in campo**: rende il 60%, altrimenti con Difesa e Fisico alti sarebbe un discreto difensore.
+- **Generazione**: 11 titolari sparsi attorno al livello, riserve sotto il titolare più debole del reparto. Si spostano i livelli finché attacco e difesa tornano, si arrotonda, poi ritocchi di ±1 portano l'errore sotto 0,25.
+- **Età**: 17-37 anni alla creazione della rosa, almeno 21 per chi parte ben sopra la media della squadra. crescita fino a 26 anni, stabile 27-29, poi declino (Velocità e Fisico per primi). Portieri tre anni più tardi. Ritiro tra 33 e 38 (portieri 36-41).
+- **Riallineamento**: 1-4 cambi secondo la distanza dalla nuova forza, poi piccoli ritocchi a tutti.
+
+## 4. Numeri ottenuti (`node src/rosa_test.js`, 60 semi, circa 15 secondi)
+
+| Verifica | Bersaglio | Risultato |
+|---|---|---|
+| Correlazione media titolari-forza, lega peggiore | > 0,95 | 0,995 (seme peggiore 0,991) |
+| Titolare a caso del Lecce migliore di uno dell'Inter | 15-30% | 22% |
+| Il migliore del Lecce supera il mediano dell'Inter | > 60% | 83% |
+| Deviazione dentro / tra squadre, Serie A | dentro > tra | 7,4 / 2,8 |
+| Idem, San Marino (la più vicina) | dentro > tra | 7,6 / 5,8 |
+| Errore forza → rosa → forza | < 0,5 | medio 0,10, massimo 0,21 |
+| 30 stagioni: età media | stabile | 26,1 → 26,2 |
+| 30 stagioni: titolari (livello atteso) | stabile | 59,6 (60,2) → 59,3 (59,9) |
+| 30 stagioni: deviazione dentro la squadra | stabile | 7,3 → 7,3 |
+| 30 stagioni: dimensione | 20 | sempre 20, 2 portieri |
+| Peso di 188 rose | — | 425.062 byte in JSON, 108.374 compressi |
+
+Assenze in Serie A, in punti interni di forza complessiva: senza il migliore −6,3; 5 riserve al posto di 5 titolari a caso −15,6; al posto dei 5 più deboli −8,0.
+
+Completi: 0,7% di tutti, 21% di quelli da 80 in su, 0,3 per squadra in Serie A e Premier.
+
+## 5. Morale
+
+Da 0 a 100, 50 neutro; `g.m`. Cambia dopo ogni partita con `aggiornaMorale`:
+- **squadra**: 3,5 × (punti fatti − punti attesi). Conta il risultato rispetto all'atteso: battere una squadra debole vale poco, così chi è forte non si gonfia da solo;
+- **personale**: 1,2 × (voto − 6,2); chi resta fuori perde 0,5, chi meriterebbe il posto 1,5;
+- **Carattere** alto riduce i cali; ogni partita si torna del 10% verso 50; a fine stagione la distanza da 50 si dimezza.
+
+Effetto: al massimo ±1,5 punti di livello, cioè ±5 punti interni se tutta la squadra è a 0 o a 100. Di norma la media di squadra oscilla di ±14, cioè circa ±1,4 punti interni.
+
+Serie A, 150 stagioni: la dispersione dei punti passa da 18,0 a 18,9 e il campione da 85,0 a 87,7 punti (titoli dell'Inter invariati, 43%). Il morale si somma alla forma stagionale: vedi richieste.
+
+## 6. Voti
+
+`daiVoti` dà un voto intero 1-10 ai titolari dopo la partita. Dipende da risultato rispetto all'atteso, gol segnati, gol subiti (per P e D), valore rispetto al livello dell'avversaria e giornata casuale (più costante con Carattere alto). `g.s = [presenze, somma voti, gol]`; `mediaVoto(g)` dà la media, `invecchia` la azzera.
+
+- Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
+- Voti: 6 nel 32% dei casi, 7 nel 25%, 5 nel 22%, 8 nell'11%, 4 nel 6%, 9 nel 3%, 10 nello 0,5%.
+- Media dell'anno 6,21 ± 0,38; il migliore del campionato 7,4. Inter 6,51, Lecce 6,06. Correlazione con il valore 0,77.
+- Capocannoniere 28,7 gol: alto, perché nella prova i titolari giocano tutte le 38 partite.
+
+## 7. Interfaccia
+
+Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `rosa.js`.
+
+| Funzione | Restituisce |
+|---|---|
+| `Rosa.seme(base, testo)` | seme proprio di una squadra, indipendente dall'ordine |
+| `Rosa.genera(squadra, paese, rng)` | `{n, paese, modulo, g:[20 giocatori]}`; `paese` come `country` in `leagues.js` |
+| `Rosa.migliorFormazione(rosa, modulo?, assenti?)` | `{modulo, t:[{g, p}]}`; senza modulo usa quello della squadra; `assenti` = elenco di id |
+| `Rosa.forzaDa(formazione)` | `{attAbs, difAbs, qualAbs, qr}`, da passare a `Engine.expected` ed `edge` |
+| `Rosa.valore(g, posizione?)`, `Rosa.completo(g)` | valore 0-100; vero/falso |
+| `Rosa.invecchia(rosa, rng)` | `{rosa, ritirati, giovani}`, rosa nuova |
+| `Rosa.riallinea(rosa, squadra, rng)` | `{rosa, partiti, arrivati, errore}`, rosa nuova |
+| `Rosa.puntiAttesi(lf, ls)` | punti attesi dai gol attesi |
+| `Rosa.marcatori(formazione, gol, rng)` | elenco di id, uno per gol |
+| `Rosa.daiVoti(formazione, {gf, gs, lf, ls, marcatori, avv}, rng)` | `{id: voto}`, aggiorna `g.s`; `avv` = forza dell'avversaria |
+| `Rosa.aggiornaMorale(rosa, {punti, attesi, titolari, voti})` | modifica `g.m` nella rosa |
+| `Rosa.mediaVoto(g)`, `Rosa.parolaMorale(m)` | media o `null`; parola da mostrare |
+| `Nomi.sostituisci({ITA:{l, n:[], c:[]}})` | carica nomi dell'utente |
+
+Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?}`.
+
+**Tra due stagioni**: `Engine.evolve` (ed eventuale `sposta`) → `invecchia` → `riallinea` con la squadra evoluta.
+**Dopo una partita**: `marcatori` → `daiVoti` → `aggiornaMorale`.
+
+## 8. Limiti
+
+- **Le assenze pesano forse troppo.** È la conseguenza della compressione: con rose che si sovrappongono, un punto di valore in un titolare vale circa 0,3 punti interni. Riserve più vicine ai titolari ridurrebbero l'effetto, ma anche la varietà.
+- **Cambiare modulo può convenire**: il migliore degli altri cinque vale in media +2,1 punti interni, perché la taratura è fatta sul modulo della squadra. Uno a caso −0,5.
+- **Centrocampisti in attacco**: perdono solo 1 punto di valore in media, quindi sono molto duttili. Un attaccante a centrocampo ne perde 9.
+- Un solo tipo di difensore e di centrocampista: niente terzini, mediani o trequartisti.
+- `riallinea` crea i nuovi arrivati dal nulla: non c'è ancora un mercato in cui un giocatore passa da una squadra all'altra.
+- Nomi: l'elenco di esclusione (`ESCLUSI`) è scritto a memoria e copre i casi ovvi; qualche omonimo di un calciatore reale può sfuggire. Su 3.760 giocatori ci sono circa 180 omonimi tra squadre diverse. I brasiliani hanno nome e cognome, senza soprannomi.
+- Voti e morale non considerano subentrati, cartellini e infortuni, che il motore non ha.
+
+## 9. Richieste alla sessione principale
+
+1. `src/build.js`: incorporare `nomi.js` e `rosa.js` come `engine.js`, in quest'ordine, togliendo la riga `if(typeof module...`.
+2. Salvare le rose nello stato della carriera: dopo la prima stagione non si ricostruiscono dal solo seme.
+3. **Doppio conteggio**: se si attiva il morale, abbassare la forma stagionale (`sigma`). Con 3,5 al posto di 4 in Serie A la dispersione è 18,6 contro 18,0: serve scendere ancora o ritarare.
+4. La forma stagionale va sommata al risultato di `forzaDa`, non alla forza tarata.
+5. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.
