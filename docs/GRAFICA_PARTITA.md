@@ -76,9 +76,14 @@ Limiti: angoli degli ospiti 11% sopra il vero; i gialli delle due squadre sono q
 - `build.js`: incorpora i file nuovi e l'elenco degli stemmi presenti.
 - `page.html`: `Stemmi.di(nome, "p")` in classifica, risultati e scheda del club.
 
-### Per le coppe
-- Agganciate dal ramo principale: `renderLive` passa competizione, turno, andata e, in parità, una `fase` che rimanda a dopo "Continua".
-- La vista sa già mostrare supplementari e rigori (`durata:124`, `rigori:{h:[1,0,…],a:[…]}`), provati con una partita finta, ma il gioco oggi li risolve da solo dopo "Continua". Per giocarli a tratti servono modifiche a `carriera.js`: `FINE`, `minuto`, il limite `t<=1` in `controlla`. `PartitaStat.orologio` legge già `t` oltre 1 (t = 4/3 vale 30 minuti in più).
+### Supplementari e rigori
+Nelle gare a eliminazione in parità (contando l'andata) la partita dell'utente prosegue, scelta sua del 21 dicembre 2026. Codice: `oltre`, `manca`, `rigori` in `carriera.js`; prove: `node src/supplementari_test.js`.
+- **Supplementari** (`W.live.sup`): stesso motore, con un terzo dei gol attesi come nel calcolo automatico di `coppe.js`. Pause al 90', al 105', al 120' e dopo i gol. L'avversaria usa le sue due regole solo nel secondo tempo supplementare.
+- **Rigori** (`W.live.rig`): cinque a testa, fermandosi quando la serie è decisa, poi a oltranza. Comincia una squadra a caso. Ogni tiro entra nel 75% dei casi (stima, in linea con il 70-75% delle fonti trovate), uguale per tutte. Si mostrano uno alla volta; l'utente non ha scelte da fare.
+- Il risultato dei 90 minuti non cambia. Cambiano, rispetto a prima, gli esiti delle parità dell'utente, che ora si giocano.
+- Su 3.000 supplementari equilibrati: 1,04 gol (automatico 1,02), 53% decisi prima dei rigori (53%), ai rigori 51% alla squadra di casa, 75% di tiri segnati.
+- `Coppe.gioca` riceve in più `s` (supplementari) e `d` (rigori). Nelle gare delle altre squadre tutto resta come prima.
+- Limite: nei 90 minuti del ritorno l'avversaria guarda il punteggio della partita, non quello complessivo.
 
 ### Per i giocatori
 Campo facoltativo `n` (nome) nei gol di `W.live.ev`, nei tiri `ti` e nei gialli `gi`: tabellone e cronaca lo mostrano già, con escape. Il nome nei gol va aggiunto al controllo di `ev`. Icone pronte ma non ancora usate: `rosso`, `cambio`.

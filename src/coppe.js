@@ -181,7 +181,7 @@ function risultato(W,I,m,s){var r=X.gen(W,"eu","gara",m.c,m.t,m.p,s,m.k),e=attes
 /* gare dello stesso turno e della stessa coppa: la posizione nell'elenco è m.k */
 function stessoTurno(W,m,s){return partite(W,s).filter(function(x){return x.c===m.c&&x.t===m.t&&x.p===m.p})}
 var RIG=[[4,2],[4,3],[5,4],[3,2],[5,3],[4,1],[6,5],[7,6]];
-/* gioca la settimana europea successiva. esito (facoltativo) = {h,a,gh,ga}: risultato della gara dell'utente al 90' */
+/* gioca la settimana europea successiva. esito (facoltativo) = {h,a,gh,ga,s,d}: gara dell'utente, risultato al 90' e, se li ha giocati, supplementari e rigori */
 function gioca(W,esito){
   var eu=W.eu;if(!eu)return;eu.sett++;if(!eu.ed)return;
   var L=partite(W,eu.sett),s=eu.sett,I;if(!L.length)return;I=indice(W);
@@ -192,7 +192,7 @@ function gioca(W,esito){
     var q=trovaB(W,m.c,m.t,m.p).g[m.k];if(m.leg===1){q.r1=x;return}
     if(m.leg===2)q.r2=x;else q.r1=x;
     var h=x[0]+(m.and?m.and[0]:0),a=x[1]+(m.and?m.and[1]:0),r3=X.gen(W,"eu","supplementari",m.c,m.t,m.p,m.k);
-    if(h===a){q.s=E.sampleScore(e[0]/3,e[1]/3,r3);h+=q.s[0];a+=q.s[1];if(h===a){var z=RIG[Math.floor(r3()*RIG.length)];q.d=r3()<.5?z.slice():[z[1],z[0]];h=q.d[0];a=q.d[1]}}
+    if(h===a){var suo=esito&&esito.s&&esito.h===m.h&&esito.a===m.a;q.s=suo?esito.s:E.sampleScore(e[0]/3,e[1]/3,r3);h+=q.s[0];a+=q.s[1];if(h===a&&suo&&esito.d){q.d=esito.d;h=q.d[0];a=q.d[1]}else if(h===a){var z=RIG[Math.floor(r3()*RIG.length)];q.d=r3()<.5?z.slice():[z[1],z[0]];h=q.d[0];a=q.d[1]}}
     q.v=h>a?m.h:m.a;});
   dopo(W,s);
 }

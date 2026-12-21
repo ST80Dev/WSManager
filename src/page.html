@@ -551,9 +551,8 @@ function renderVigilia(box,P,testo,casa,fuori){
 var ultima="";
 /* gioca un tratto; se l'utente non vuole fermarsi sui gol prosegue fino alla pausa fissa */
 function vaiAvanti(att){
-  var v=W.live,st=v.st,i=0;daMin=minuti(st.t);while(i<5&&st.t>=Carriera.FINE[i]-1e-9)i++;
-  var f=Carriera.FINE[i];
-  do{Carriera.passo(W,att)}while(!st.fine&&!W.mio.pausaGol&&st.t<f-1e-9);
+  var f=Carriera.pausa(W);daMin=Carriera.adesso(W);
+  do{Carriera.passo(W,att)}while(!Carriera.finita(W)&&!W.mio.pausaGol&&Carriera.adesso(W)<f-1e-6);
   salva();renderCar();
 }
 function finita(){
@@ -569,14 +568,15 @@ function minuti(t){return PartitaStat.orologio(t,Carriera.FINE)}
 function renderLive(box){
   var v=W.live,st=v.st,l=W.leghe[v.id],e=v.eu,da=daMin;daMin=null;
   var g=e?Coppe.stessoTurno(W,e,e.sett):l.cal[v.g].map(function(x){return {h:l.teams[x.h].n,a:l.teams[x.a].n}}),m=g[v.k];
-  var pari=e&&st.fine&&e.t!=="FC"&&e.leg!==1&&st.gh+(e.and?e.and[0]:0)===st.ga+(e.and?e.and[1]:0);
-  PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:minuti(st.t),da:da,fine:st.fine,gh:st.gh,ga:st.ga,mia:v.casa?"h":"a",att:v.att,
+  var k=Carriera.manca(W),tot=Carriera.totale(v),fine=!k,sup=!!v.sup;
+  PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:Carriera.adesso(W),da:da,fine:fine,gh:tot[0],ga:tot[1],mia:v.casa?"h":"a",att:v.att,
     casa:m.h,ospiti:m.a,comp:e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno:e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length,
-    andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,fase:pari?"Parità: supplementari ed eventuali rigori dopo Continua":undefined,
+    andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,durata:sup||st.fine&&k?124:undefined,poi:st.fine?k:"",rigori:v.rig,passa:Carriera.passa(W),coppa:!!e&&e.t==="FI",
+    fase:v.rig?"Dopo i rigori":fine&&sup?"Dopo i supplementari":k==="rig"?"Si va ai rigori":st.fine&&k&&!sup?"Si va ai supplementari":undefined,
     ev:v.ev.map(function(e){return {m:minuti(e.t),k:e.k,c:e.c,p:e.p,n:e.n}}),
     altre:g.map(function(x,k){return {h:x.h,a:x.a,gol:v.altre[k].map(function(e){return {m:minuti(e.t),c:e.c}})}}).filter(function(x,k){return k!==v.k})},
    {att:function(a){v.att=a;salva()},riprendi:function(){vaiAvanti(v.att)},continua:finita,
-    finoAllaFine:function(){var base=v.att,a;daMin=minuti(st.t);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a));salva();renderCar()}});
+    finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a));salva();renderCar()}});
 }
 function renderFine(box){
   var M=W.mio,f=M.fine,id=Carriera.trova(W,M.n).id,obbligo=f.es||f.via;

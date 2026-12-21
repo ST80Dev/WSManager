@@ -718,7 +718,7 @@ function risultato(W,I,m,s){var r=X.gen(W,"eu","gara",m.c,m.t,m.p,s,m.k),e=attes
 /* gare dello stesso turno e della stessa coppa: la posizione nell'elenco è m.k */
 function stessoTurno(W,m,s){return partite(W,s).filter(function(x){return x.c===m.c&&x.t===m.t&&x.p===m.p})}
 var RIG=[[4,2],[4,3],[5,4],[3,2],[5,3],[4,1],[6,5],[7,6]];
-/* gioca la settimana europea successiva. esito (facoltativo) = {h,a,gh,ga}: risultato della gara dell'utente al 90' */
+/* gioca la settimana europea successiva. esito (facoltativo) = {h,a,gh,ga,s,d}: gara dell'utente, risultato al 90' e, se li ha giocati, supplementari e rigori */
 function gioca(W,esito){
   var eu=W.eu;if(!eu)return;eu.sett++;if(!eu.ed)return;
   var L=partite(W,eu.sett),s=eu.sett,I;if(!L.length)return;I=indice(W);
@@ -729,7 +729,7 @@ function gioca(W,esito){
     var q=trovaB(W,m.c,m.t,m.p).g[m.k];if(m.leg===1){q.r1=x;return}
     if(m.leg===2)q.r2=x;else q.r1=x;
     var h=x[0]+(m.and?m.and[0]:0),a=x[1]+(m.and?m.and[1]:0),r3=X.gen(W,"eu","supplementari",m.c,m.t,m.p,m.k);
-    if(h===a){q.s=E.sampleScore(e[0]/3,e[1]/3,r3);h+=q.s[0];a+=q.s[1];if(h===a){var z=RIG[Math.floor(r3()*RIG.length)];q.d=r3()<.5?z.slice():[z[1],z[0]];h=q.d[0];a=q.d[1]}}
+    if(h===a){var suo=esito&&esito.s&&esito.h===m.h&&esito.a===m.a;q.s=suo?esito.s:E.sampleScore(e[0]/3,e[1]/3,r3);h+=q.s[0];a+=q.s[1];if(h===a&&suo&&esito.d){q.d=esito.d;h=q.d[0];a=q.d[1]}else if(h===a){var z=RIG[Math.floor(r3()*RIG.length)];q.d=r3()<.5?z.slice():[z[1],z[0]];h=q.d[0];a=q.d[1]}}
     q.v=h>a?m.h:m.a;});
   dopo(W,s);
 }
@@ -1307,7 +1307,7 @@ function controlla(v){
     if(!S.tr.every(function(t){return num(t.m)&&int(t.p)&&t.p<=100&&t.z.length===5&&t.z.every(int)&&t.z.reduce(function(a,b){return a+b},0)===100&&due(t.an)&&due(t.fa)&&ATT.hasOwnProperty(t.a)&&ATT.hasOwnProperty(t.b)})||!ord(S.tr))return "statistiche non valide";
     if(!S.ti.every(function(t){if(!lato(t.c))return false;var k=t.c==="h"?0:1;n[k]++;if(t.e==="g")g[k]++;return num(t.m)&&/^[gpf]$/.test(t.e)&&int(t.x)&&t.x<=52&&int(t.y)&&t.y<=68&&(t.o===undefined||t.o===1)&&nome(t.n)})||!ord(S.ti))return "statistiche non valide";
     if(!S.gi.every(function(t){return num(t.m)&&lato(t.c)&&nome(t.n)})||!ord(S.gi)||!S.mo.every(function(x){return typeof x==="number"&&x===Math.floor(x)&&x>=-100&&x<=100}))return "statistiche non valide";
-    if(g[0]!==v.st.gh||g[1]!==v.st.ga||n[0]!==v.tiri[0]||n[1]!==v.tiri[1])return "statistiche diverse dal punteggio";
+    var u=v.sup||{gh:0,ga:0};if(g[0]!==v.st.gh+u.gh||g[1]!==v.st.ga+u.ga||n[0]!==v.tiri[0]||n[1]!==v.tiri[1])return "statistiche diverse dal punteggio";
     return null;
   }catch(e){return "statistiche non valide"}
 }
@@ -1322,7 +1322,8 @@ return {DUR:DUR,orologio:orologio,etichetta:etichetta,tratto:tratto,ricostruisci
      dati   S: W.live.stat, m: minuto, da: minuto da cui far scorrere il tempo (null = fermo), fine, gh, ga, mia: "h"|"a", att, casa, ospiti,
             comp, turno, ev: [{m,k,c,p,n}], altre: [{h,a,gol:[{m,c}]}]
             facoltativi per le coppe: andata: {gh,ga} (gol della squadra di casa e ospite di OGGI nella gara di andata), fase: testo al posto del minuto,
-            durata: minuti totali (124 con i supplementari), rigori: {h:[1,0,…],a:[…]}
+            durata: minuti totali (124 con i supplementari), poi: "sup"|"rig" se dopo questa pausa si va ai supplementari o ai rigori,
+            rigori: {p: chi comincia, h:[1,0,…], a:[…]}, passa: "h"|"a" se la gara decide il turno, coppa: true se è la finale
      azioni att(k), riprendi(), finoAllaFine(), continua() */
 var PartitaVista=(function(Stat,Colori,Stemmi){
 "use strict";
@@ -1362,7 +1363,7 @@ var CSS='.pv{display:grid;gap:14px;margin-top:16px;--ch:var(--hc);--ca:var(--ac)
 +'.tab-c{text-align:center;font-size:12.5px;color:var(--muted)}.tab-r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 12px;align-items:start;margin-top:6px}'
 +'.tab-n{font-weight:600;font-size:clamp(15px,4.4vw,22px);line-height:1.2;overflow-wrap:anywhere}.tab-n .stemma{margin-bottom:6px}.tab-n.a{text-align:right}.tab-n.a .stemma{margin-left:auto}.tab-n small{display:block;font-weight:400;font-size:12px;color:var(--muted)}'
 +'.tab-p{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,12vw,60px);line-height:1;white-space:nowrap;padding:2px 6px;border-radius:8px}'
-+'.tab-m{text-align:center;font-family:var(--font-display);font-size:17px;letter-spacing:.04em;margin-top:4px}.tab-m .pi{margin-right:6px}'
++'.tab-m{text-align:center;font-family:var(--font-display);font-size:17px;letter-spacing:.04em;line-height:1.3;margin:4px auto 0;max-width:118px}.tab-m .pi{margin-right:6px}'
 +'.tab-g{font-size:13px;color:var(--muted);align-self:start;display:flex;flex-wrap:wrap;gap:2px 8px}.tab-g.a{justify-content:flex-end}.tab-g span{min-width:0;overflow-wrap:anywhere}.tab-g .pi{width:13px;height:13px;vertical-align:-2px;margin-right:3px}'
 +'.gol-ora .tab-p{animation:pvgol .7s ease-out}@keyframes pvgol{0%,60%{background:var(--gold);color:var(--bg);transform:scale(1.08)}100%{transform:none}}'
 +'.rig{display:flex;gap:3px;flex-wrap:wrap}.rig.a{justify-content:flex-end}.rig .no{color:var(--muted)}'
@@ -1400,16 +1401,18 @@ function nomeDi(D,c){return c==="h"?D.casa:D.ospiti}
 function durata(D){return Math.max(Stat.DUR,D.durata||0,D.S.mo.length)}
 
 /* ---- tabellone ---- */
-function tabellone(D,m,corre){
+/* nr = rigori già mostrati mentre si tirano */
+function tabellone(D,m,corre,nr){
+  var R=D.rigori;if(R&&nr!==undefined){var x=Math.ceil(nr/2),y=Math.floor(nr/2);R={h:R.h.slice(0,R.p==="h"?x:y),a:R.a.slice(0,R.p==="h"?y:x)}}
   var p=punteggio(D,m),fine=D.fine&&!corre,sosta=!corre&&Math.abs(m-45)<1e-6;
-  var quando=D.fase&&!corre?ico("supplementari")+esc(D.fase):fine?ico("fischio")+"Fine partita":sosta?ico("intervallo")+"Intervallo":ico(m>Stat.DUR?"supplementari":"fischio")+Stat.etichetta(m)+"'";
+  var quando=nr!==undefined?ico("rigore")+"Rigori":D.fase&&!corre?ico("supplementari")+esc(D.fase):fine?ico("fischio")+"Fine partita":sosta?ico("intervallo")+"Intervallo":ico(m>Stat.DUR?"supplementari":"fischio")+Stat.etichetta(m)+"'";
   function marc(c){return '<div class="tab-g '+c+'">'+golDi(D,m).filter(function(e){return e.c===c}).map(function(e){return '<span>'+ico("gol")+(e.n?esc(e.n)+" ":"")+Stat.etichetta(e.m)+"'</span>"}).join("")+'</div>'}
-  function rig(c){return '<div class="rig '+c+'">'+(D.rigori[c]||[]).map(function(x){return ico(x?"si":"no",x?"":"no")}).join("")+'<span class="sr">'+esc(nomeDi(D,c))+": "+somma(D.rigori[c])+' rigori segnati</span></div>'}
+  function rig(c){return '<div class="rig '+c+'">'+R[c].map(function(x){return ico(x?"si":"no",x?"":"no")}).join("")+'<span class="sr">'+esc(nomeDi(D,c))+": "+somma(R[c])+' rigori segnati</span></div>'}
   function somma(a){return (a||[]).reduce(function(x,y){return x+(y?1:0)},0)}
   return '<div class="tab-c">'+esc(D.comp||"")+(D.turno?" · "+esc(D.turno):"")+(D.andata?'<br>Andata '+(+D.andata.ga)+"–"+(+D.andata.gh)+' · complessivo <b>'+(p[0]+ +D.andata.gh)+"–"+(p[1]+ +D.andata.ga)+'</b>':"")+'</div>'
     +'<div class="tab-r"><div class="tab-n h">'+Stemmi.di(D.casa,"g")+esc(D.casa)+(D.mia==="h"?"<small>la tua squadra</small>":"")+'</div><div class="tab-p">'+p[0]+"–"+p[1]+'</div><div class="tab-n a">'+Stemmi.di(D.ospiti,"g")+esc(D.ospiti)+(D.mia==="a"?"<small>la tua squadra</small>":"")+'</div>'
     +marc("h")+'<div class="tab-m">'+quando+'</div>'+marc("a")
-    +(D.rigori&&!corre?rig("h")+'<div class="tab-m">'+ico("rigore")+somma(D.rigori.h)+"–"+somma(D.rigori.a)+'</div>'+rig("a"):"")+'</div>';
+    +(R&&(!corre||nr!==undefined)?rig("h")+'<div class="tab-m">'+ico("rigore")+somma(R.h)+"–"+somma(R.a)+'</div>'+rig("a"):"")+'</div>';
 }
 
 /* ---- cambi di atteggiamento, letti dai tratti ---- */
@@ -1463,6 +1466,7 @@ function barre(R){
     return '<div class="st'+(r[3]?" gr":"")+'"><div><b>'+x[0]+u+'</b><span>'+ico(r[2])+r[1]+'</span><b>'+x[1]+u+'</b></div><div class="bar" aria-hidden="true">'+(s?["h","a"].map(function(c,i){return x[i]?'<i class="'+c+'" style="flex:'+x[i]+' 1 0"></i>':""}).join(""):'<i class="vuota" style="flex:1"></i>')+'</div></div>'}).join("");
 }
 
+function conta(a){return a.filter(Boolean).length}
 /* ---- cronaca ---- */
 function cronaca(D,m,corre){
   var L=[],io=D.mia;
@@ -1473,6 +1477,9 @@ function cronaca(D,m,corre){
   D.S.ti.forEach(function(s){if(s.o&&s.e!=="g")p(s.m,s.e==="p"?"porta":"tiro","Occasione per "+esc(nomeDi(D,s.c))+(s.n?", "+esc(s.n):"")+(s.e==="p"?": il portiere para":": palla fuori"))});
   D.S.gi.forEach(function(s){p(s.m,"giallo","Ammonito "+(s.n?esc(s.n)+", ":"un giocatore di ")+esc(nomeDi(D,s.c)))});
   if(m>45||m===45&&!corre)p(45,"intervallo","Intervallo","",3);
+  if(D.durata>Stat.DUR&&(m>Stat.DUR||m===Stat.DUR&&!corre))p(Stat.DUR,"supplementari","Parità: si va ai supplementari","",3);
+  if(D.poi==="rig"&&!corre||D.rigori&&!corre)p(D.m,"rigore","Ancora parità: si va ai rigori","",4);
+  if(D.rigori&&!corre)p(D.m,"rigore","Rigori: "+conta(D.rigori.h)+"–"+conta(D.rigori.a)+", vince "+esc(nomeDi(D,conta(D.rigori.h)>conta(D.rigori.a)?"h":"a")),"gol",8);
   if(D.fine&&!corre)p(D.m,"fischio","Fischio finale","",9);
   return '<ul class="crn" tabindex="0" aria-label="Cronaca">'+L.filter(function(x){return x.m<=m+1e-9}).map(function(x,i){x.i=i;return x}).sort(function(a,b){return b.m-a.m||b.pr-a.pr||b.i-a.i}).map(function(x){return '<li class="'+x.cl+'"><b>'+(x.m?Stat.etichetta(x.m)+"'":"")+'</b>'+ico(x.k)+'<span>'+x.t+'</span></li>'}).join("")+'</ul>';
 }
@@ -1482,13 +1489,14 @@ function riepilogo(D){
   var R=Stat.riassunto(D.S),i=D.mia==="h"?0:1,j=1-i,g=[D.gh,D.ga],d=g[i]-g[j],dt=R.tiri[i]-R.tiri[j],dp=R.poss[i]-50,f=[],primi=D.S.mo.slice(0,45),ripresa=D.S.mo.slice(45),s=i?-1:1;
   function med(a){return a.length?s*a.reduce(function(x,y){return x+y},0)/a.length:0}
   var tiri=R.tiri[i]+" tiri a "+R.tiri[j],poss=R.poss[i]+"% di possesso",a=med(primi),b=med(ripresa);
-  if(d>0)f.push(dt<-3?"Vittoria cinica: "+tiri+", ma i gol li avete fatti voi.":dp<-7?"Vittoria con il "+poss+": meno palla, usata meglio.":dt>5?"Vittoria meritata: "+tiri+" e il "+poss+".":"Vittoria di misura nel gioco: "+tiri+", "+poss+".");
+  if(d>0)f.push(dt<-3?"Vittoria cinica: "+tiri+", ma i gol li avete fatti voi.":dp<-7?"Vittoria con il "+poss+": meno palla, usata meglio.":dt>5?"Vittoria meritata: "+tiri+" e il "+poss+".":"Vittoria in una partita equilibrata: "+tiri+", "+poss+".");
   else if(d<0)f.push(dt>3?"Sconfitta amara: "+tiri+" non sono bastati.":dt<-5?"Sconfitta netta anche nel gioco: "+tiri+", "+poss+".":dp>8?"Tanta palla, pochi frutti: "+poss+" ma "+tiri+".":dp<-12?"Sconfitta inseguendo il pallone: "+poss+", "+tiri+".":"Sconfitta in una partita equilibrata: "+tiri+", "+poss+".");
   else f.push(dt>4?"Pareggio che sta stretto: "+tiri+".":dt<-4?"Pareggio prezioso: "+tiri+".":"Pareggio giusto: "+tiri+", "+poss+".");
   if(a>10&&b<-6)f.push("Meglio nel primo tempo, in calo nella ripresa.");else if(a<-6&&b>10)f.push("Ripresa molto migliore del primo tempo.");
   else if(a>10&&b>10)f.push("Avete spinto di più in entrambi i tempi.");else if(a<-10&&b<-10)f.push("Avversari più pericolosi in entrambi i tempi.");
   var u=D.ev.filter(function(e){return e.k==="gol"}).pop();if(u&&u.m>80&&Math.abs(d)<2)f.push(d===0?"Il gol del pari è arrivato al "+Stat.etichetta(u.m)+"'.":Math.abs(d)===1&&(u.c===D.mia)===(d>0)?"Decisivo il gol al "+Stat.etichetta(u.m)+"'.":"");
-  if(D.rigori){var c=function(a){return a.filter(Boolean).length},ri=c(D.rigori[D.mia]),av=c(D.rigori[D.mia==="h"?"a":"h"]);f.push((ri>av?"Rigori vinti ":"Rigori persi ")+ri+"–"+av+".")}
+  if(D.rigori){var c=conta,ri=c(D.rigori[D.mia]),av=c(D.rigori[D.mia==="h"?"a":"h"]);f.push((ri>av?"Rigori vinti ":"Rigori persi ")+ri+"–"+av+".")}
+  if(D.passa)f.push(D.passa===D.mia?(D.coppa?"La coppa è vostra!":"Passate il turno."):D.coppa?"La coppa va agli avversari.":"Siete eliminati.");
   return f.filter(Boolean).join(" ");
 }
 
@@ -1500,7 +1508,7 @@ function altri(D,m){return D.altre.map(function(x){var h=0,a=0;x.gol.forEach(fun
 /* ---- montaggio ---- */
 function mostra(box,D,Az){
   preparaPagina();var C=Colori.coppia(D.casa,D.ospiti),id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
-  var corre=D.da!==null&&D.da!==undefined&&D.da<D.m-.01&&animato()&&!fermo(),ora=corre?D.da:D.m;
+  var corre=D.da!==null&&D.da!==undefined&&(D.da<D.m-.01||!!D.rigori)&&animato()&&!fermo(),ora=corre?D.da:D.m;
   box.innerHTML='<div class="pv" style="--hc:'+C.chiaro[0]+';--ac:'+C.chiaro[1]+';--hs:'+C.scuro[0]+';--as:'+C.scuro[1]+'"><section class="card" data-p="tab" aria-label="Punteggio"></section>'
     +'<div class="due"><div class="col">'
       +'<section class="card riep" data-p="riep" hidden><h2>Com\'è andata</h2><p data-p="riept"></p><div class="azioni" style="margin-top:12px"><button class="primary" data-z="continua">Continua</button></div></section>'
@@ -1520,8 +1528,9 @@ function mostra(box,D,Az){
     var x=cronaca(D,m,c);if(x!==crn)P.cro.innerHTML=crn=x;if(P.altre)cambia(P.altre,altri(D,m));
   }
   function scelte(c){
-    P.scelte.hidden=D.fine&&!c;P.scelte.innerHTML=('<h2>'+(c?"Si gioca":"Come si prosegue?")+'</h2><div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'<small>'+ATTT[k][1]+'</small></button>'}).join("")+'</div><div class="azioni">'
-        +(c?'<button class="primary" data-z="salta">Salta</button>':'<button class="primary" data-z="riprendi">Si riprende</button><button data-z="finoAllaFine">Fino alla fine</button>')
+    var tira=c&&D.rigori&&D.da>=D.m-.01;
+    P.scelte.hidden=D.fine&&!c;P.scelte.innerHTML=('<h2>'+(c?tira?"Calci di rigore":"Si gioca":D.poi==="rig"?"Ai rigori":D.poi==="sup"&&D.m<=Stat.DUR?"Supplementari: come si gioca?":"Come si prosegue?")+'</h2>'+(tira||D.poi==="rig"&&!c?'<p>'+(tira?"Cinque tiri a testa, poi a oltranza.":"Dopo 120 minuti è ancora parità. Cinque tiri a testa, poi a oltranza.")+'</p>':'<div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'<small>'+ATTT[k][1]+'</small></button>'}).join("")+'</div>')+'<div class="azioni">'
+        +(c?'<button class="primary" data-z="salta">Salta</button>':'<button class="primary" data-z="riprendi">'+(D.poi==="rig"?"Tira i rigori":"Si riprende")+'</button>'+(D.poi==="rig"?"":'<button data-z="finoAllaFine">Fino alla fine</button>'))
         +'<label><input type="checkbox" data-anim'+(animato()?" checked":"")+'> Fai scorrere i minuti</label></div>');
     Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(b){b.onclick=function(){D.att=b.getAttribute("data-att");Az.att(D.att);
       Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)})}});
@@ -1550,9 +1559,16 @@ function mostra(box,D,Az){
     if(pausa>0)pausa-=dt;
     else{m+=dt/passo;
       if(gol.length&&m>=gol[0]){m=gol.shift();pausa=m>=D.m-1e-9?450:800;disegna(m,true);P.tab.classList.remove("gol-ora");void P.tab.offsetWidth;P.tab.classList.add("gol-ora")}
-      else if(m>=D.m){return arrivo()}
+      else if(m>=D.m){if(!D.rigori)return arrivo();return calcia(0)}
       else if(Math.floor(m)!==ultimo){ultimo=Math.floor(m);disegna(m,true)}}
     requestAnimationFrame(quadro);
+  }
+  /* un rigore alla volta */
+  function calcia(k){
+    if(arrivato||id!==corsa||!pv.isConnected)return;
+    if(k===0)disegna(D.m,true);cambia(P.tab,tabellone(D,D.m,true,k));
+    if(k>=D.rigori.h.length+D.rigori.a.length)return setTimeout(arrivo,900);
+    setTimeout(function(){calcia(k+1)},k?750:500);
   }
   requestAnimationFrame(quadro);
 }
@@ -1645,7 +1661,7 @@ function stili(W){var v=W.live;if(v.eu)return [v.eu.h,v.eu.a].map(function(n){re
 function statistiche(W){var v=W.live;return v.stat||(v.st.t>0?Stat.ricostruisci(v,genStat(W),FINE,stili(W)):v.stat={tr:[],ti:[],gi:[],mo:[]})}
 /* gioca fino alla prossima pausa: fine del tratto, oppure un gol. Restituisce true se la partita è finita */
 function passo(W,att){
-  var v=W.live,st=v.st;if(st.fine)return true;statistiche(W);var ng=v.ev.length;
+  var v=W.live,st=v.st;if(finita(W))return true;statistiche(W);if(st.fine)return oltre(W,att);var ng=v.ev.length;
   if(ATT[att])v.att=att;
   var r=World.gen(W,chiave(v),"mia"+v.g,"p"+v.passi),np=v.passi,i=0;v.passi++;
   while(i<5&&st.t>=FINE[i]-1e-9)i++;
@@ -1658,20 +1674,52 @@ function passo(W,att){
   var min=function(t){return Stat.orologio(t,FINE)};
   Stat.tratto(v,genStat(W),{i:np,m0:min(t0),m1:min(st.t),dt:st.t-t0,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),
     gol:v.ev.slice(ng).filter(function(e){return e.k==="gol"}).map(function(e){return {m:min(e.t),c:e.c}})});
-  return st.fine;
+  return finita(W);
+}
+/* ---- dopo il 90' nelle gare a eliminazione ----
+   v.sup = stato del motore per i 30 minuti (gol attesi / 3, come nel calcolo automatico di coppe.js; t da 0 a 1),
+   v.rig = {p: chi comincia, h: [1,0,…], a: […]}. I 90 minuti restano in v.st. */
+function pari(v){var e=v.eu,s=v.sup;return !!e&&e.t!=="FC"&&e.leg!==1&&v.st.gh+(e.and?e.and[0]:0)+(s?s.gh:0)===v.st.ga+(e.and?e.and[1]:0)+(s?s.ga:0)}
+/* che cosa manca: "" = finita, "90" = tempi regolamentari, "sup" = supplementari, "rig" = rigori */
+function manca(W){var v=W.live;return !v.st.fine?"90":v.sup&&!v.sup.fine?"sup":!pari(v)||v.rig?"":v.sup?"rig":"sup"}
+function finita(W){return !manca(W)}
+function adesso(W){var v=W.live;return v.sup?Stat.DUR+30*v.sup.t:Stat.orologio(v.st.t,FINE)}
+/* minuto della prossima pausa fissa */
+function pausa(W){var v=W.live,k=manca(W),i=0;if(k==="90"){while(i<5&&v.st.t>=FINE[i]-1e-9)i++;return Stat.orologio(FINE[i],FINE)}return Stat.DUR+(k==="sup"&&(!v.sup||v.sup.t<.5-1e-9)?15:30)}
+function totale(v){return [v.st.gh+(v.sup?v.sup.gh:0),v.st.ga+(v.sup?v.sup.ga:0)]}
+/* chi passa il turno, "h" o "a"; "" se la gara non lo decide o non è finita */
+function passa(W){var v=W.live,e=v.eu;if(!e||e.t==="FC"||e.leg===1||!finita(W))return"";var s=totale(v),d=s[0]-s[1]+(e.and?e.and[0]-e.and[1]:0);if(!d)d=somma(v.rig.h)-somma(v.rig.a);return d>0?"h":"a"}
+function somma(a){return a.reduce(function(x,y){return x+y},0)}
+function oltre(W,att){
+  var v=W.live,e=v.eu;if(ATT[att])v.att=att;
+  if(manca(W)==="rig"){v.rig=rigori(World.gen(W,chiave(v),"rigori"+v.g));v.passi++;return true}
+  if(!v.sup){var x=Coppe.attesi(Coppe.indice(W),e.h,e.a,e.neutro);v.sup=E.liveInizio(x[0]/3,x[1]/3,World.gen(W,chiave(v),"sup"+v.g))}
+  var s=v.sup,ng=v.ev.length,np=v.passi++,r=World.gen(W,chiave(v),"mia"+v.g,"p"+np),t0=s.t,d0=s.gh-s.ga,d=v.casa?d0:-d0;
+  var c=t0<.5-1e-9?"e":d>0?"o":d===-1?"d":"e";if(c!==v.cpu){v.cpu=c;if(c!=="e")v.ev.push({t:1+t0/3,k:c==="o"?"cpuo":"cpud"})}
+  var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],chi=E.liveAvanti(s,t0<.5-1e-9?.5:1,r,v.casa?mio:suo,v.casa?suo:mio),m=function(t){return Stat.DUR+30*t};
+  if(chi)v.ev.push({t:1+s.t/3,k:"gol",c:chi,p:totale(v).join("-")});else if(s.t>=1)s.fine=true;
+  Stat.tratto(v,genStat(W),{i:np,m0:m(t0),m1:m(s.t),dt:(s.t-t0)/3,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),gol:v.ev.slice(ng).filter(function(e){return e.k==="gol"}).map(function(e){return {m:m(s.t),c:e.c}})});
+  return finita(W);
+}
+/* cinque a testa fermandosi quando è già decisa, poi a oltranza. Ogni rigore entra nel 75% dei casi: nessuna delle due è favorita */
+function rigori(r){
+  var o={p:r()<.5?"h":"a",h:[],a:[]},A=o.p,B=A==="h"?"a":"h",n=0;
+  for(;;){var x=n%2?B:A,y=n%2?A:B;o[x].push(r()<.75?1:0);n++;
+    var d=somma(o[x])-somma(o[y]),rx=Math.max(0,5-o[x].length),ry=Math.max(0,5-o[y].length);
+    if(n<=10?d>ry||-d>rx:n%2===0&&d)return o}
 }
 /* atteggiamento secondo le regole automatiche dell'utente */
 function auto(W){
-  var v=W.live,st=v.st,d=v.casa?st.gh-st.ga:st.ga-st.gh,R=W.mio.regole;
+  var v=W.live,st=v.st,s=v.sup||st,d=v.casa?s.gh-s.ga:s.ga-s.gh,R=W.mio.regole;
   if(R.avanti&&d>0&&st.t>=FINE[3]-1e-9)return"d";
   if(R.sotto&&d<0&&st.t>=FINE[3]-1e-9)return"o";
   return W.mio.att;
 }
 function finoAllaFine(W){while(!passo(W,auto(W)));}
-/* registra il risultato: la settimana si completa per tutte le leghe. In Europa supplementari e rigori si giocano da soli */
+/* registra il risultato: la settimana si completa per tutte le leghe. In Europa si passano anche supplementari e rigori */
 function chiudi(W,LEGHE){
-  var v=W.live;if(!v||!v.st.fine)return false;
-  if(v.eu){W.live=null;Coppe.gioca(W,{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga});return true} /* la settimana finisce con il campionato */
+  var v=W.live;if(!v||!finita(W))return false;
+  if(v.eu){W.live=null;Coppe.gioca(W,{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null});return true} /* la settimana finisce con il campionato */
   W.live=null;World.settimana(W,LEGHE,{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga});giudizio(W,LEGHE);return true;
 }
 /* una settimana senza fermarsi: se c'è la partita dell'utente la gioca con le regole automatiche */
@@ -1733,12 +1781,15 @@ function controlla(W,LEGHE){
     if(v){var P=prossimaPartita(W),s=v.st;
       if(!P||P.id!==v.id||!!P.eu!==!!v.eu||(P.eu&&["c","t","p","g","k","h","a","leg","sett"].some(function(k){return P.eu[k]!==v.eu[k]}))||P.g!==v.g||P.k!==v.k||P.casa!==v.casa||P.sett!==W.sett+1||!ATT[v.att]||!ATT[v.cpu]||!int(v.passi)||!["lh","la","q","t","u"].every(function(k){return num(s[k])})||!int(s.gh)||!int(s.ga)||s.t<0||s.t>1||!num(v.press)||!v.tiri.every(int)
         ||!v.ev.every(function(x){return num(x.t)&&str(x.k)&&(x.p===undefined||str(x.p))})||v.altre.length!==(P.eu?Coppe.stessoTurno(W,P.eu,P.sett).length:W.leghe[v.id].teams.length/2)||!v.altre.every(function(a){return a.every(function(x){return num(x.t)})}))return "partita in corso non valida";
+      var u=v.sup,z=v.rig,bit=function(a){return Array.isArray(a)&&a.length>0&&a.length<60&&a.every(function(x){return x===0||x===1})};
+      if(u!==undefined){v.sup=undefined;var era=pari(v)&&s.fine;v.sup=u;if(!era||!u||!["lh","la","q","t","u"].every(function(k){return num(u[k])})||!int(u.gh)||!int(u.ga)||u.t<0||u.t>1||typeof u.fine!=="boolean"||!v.stat)return "supplementari non validi"}
+      if(z!==undefined&&!(u&&u.fine&&pari(v)&&z&&(z.p==="h"||z.p==="a")&&bit(z.h)&&bit(z.a)&&somma(z.h)!==somma(z.a)))return "rigori non validi";
       if(Stat.controlla(v))return Stat.controlla(v);
     }else W.live=null;
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
 })(Engine,World,PartitaStat,Coppe);
 
 </script>
@@ -1965,9 +2016,8 @@ function renderVigilia(box,P,testo,casa,fuori){
 var ultima="";
 /* gioca un tratto; se l'utente non vuole fermarsi sui gol prosegue fino alla pausa fissa */
 function vaiAvanti(att){
-  var v=W.live,st=v.st,i=0;daMin=minuti(st.t);while(i<5&&st.t>=Carriera.FINE[i]-1e-9)i++;
-  var f=Carriera.FINE[i];
-  do{Carriera.passo(W,att)}while(!st.fine&&!W.mio.pausaGol&&st.t<f-1e-9);
+  var f=Carriera.pausa(W);daMin=Carriera.adesso(W);
+  do{Carriera.passo(W,att)}while(!Carriera.finita(W)&&!W.mio.pausaGol&&Carriera.adesso(W)<f-1e-6);
   salva();renderCar();
 }
 function finita(){
@@ -1983,14 +2033,15 @@ function minuti(t){return PartitaStat.orologio(t,Carriera.FINE)}
 function renderLive(box){
   var v=W.live,st=v.st,l=W.leghe[v.id],e=v.eu,da=daMin;daMin=null;
   var g=e?Coppe.stessoTurno(W,e,e.sett):l.cal[v.g].map(function(x){return {h:l.teams[x.h].n,a:l.teams[x.a].n}}),m=g[v.k];
-  var pari=e&&st.fine&&e.t!=="FC"&&e.leg!==1&&st.gh+(e.and?e.and[0]:0)===st.ga+(e.and?e.and[1]:0);
-  PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:minuti(st.t),da:da,fine:st.fine,gh:st.gh,ga:st.ga,mia:v.casa?"h":"a",att:v.att,
+  var k=Carriera.manca(W),tot=Carriera.totale(v),fine=!k,sup=!!v.sup;
+  PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:Carriera.adesso(W),da:da,fine:fine,gh:tot[0],ga:tot[1],mia:v.casa?"h":"a",att:v.att,
     casa:m.h,ospiti:m.a,comp:e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno:e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length,
-    andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,fase:pari?"Parità: supplementari ed eventuali rigori dopo Continua":undefined,
+    andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,durata:sup||st.fine&&k?124:undefined,poi:st.fine?k:"",rigori:v.rig,passa:Carriera.passa(W),coppa:!!e&&e.t==="FI",
+    fase:v.rig?"Dopo i rigori":fine&&sup?"Dopo i supplementari":k==="rig"?"Si va ai rigori":st.fine&&k&&!sup?"Si va ai supplementari":undefined,
     ev:v.ev.map(function(e){return {m:minuti(e.t),k:e.k,c:e.c,p:e.p,n:e.n}}),
     altre:g.map(function(x,k){return {h:x.h,a:x.a,gol:v.altre[k].map(function(e){return {m:minuti(e.t),c:e.c}})}}).filter(function(x,k){return k!==v.k})},
    {att:function(a){v.att=a;salva()},riprendi:function(){vaiAvanti(v.att)},continua:finita,
-    finoAllaFine:function(){var base=v.att,a;daMin=minuti(st.t);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a));salva();renderCar()}});
+    finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a));salva();renderCar()}});
 }
 function renderFine(box){
   var M=W.mio,f=M.fine,id=Carriera.trova(W,M.n).id,obbligo=f.es||f.via;
