@@ -141,6 +141,22 @@ Approvate dall'utente (dicembre 2026), con effetto vero: dal minuto del rosso la
 - **Peso in Serie A**: a squadra per stagione 3,7 squalifiche per rosso e 8,8 per somma di gialli; almeno un assente nel 29% delle partite, costo medio 3,5 punti interni in quelle e 1,0 su tutte. Le squalifiche per gialli sono probabilmente più del vero, perché nel gioco i titolari non riposano mai: scenderanno con turnover e infortuni. Il Brasile, con la soglia a 3, arriva a 17,5; la Premier si ferma a 1,9.
 - Manca la sostituzione dopo il rosso.
 
+## 6 ter. Condizione e infortuni
+
+Approvati dall'utente (dicembre 2026). Un solo stato nuovo, la **Condizione** da 0 a 100 (`g.c`; campo assente = 100). Tutte le soglie, i rischi e le durate sono stime.
+
+- **Cala** di 22 − 0,5 × (Fisico − 11) a partita; il portiere la metà.
+- **Risale** ogni mezza settimana di una quota di ciò che manca: 0,55 fino a 24 anni, −0,018 per ogni anno in più, +0,012 per punto di Fisico oltre 11 (tra 0,25 e 0,70). Legata al Fisico e non al valore del giocatore, per non favorire due volte le squadre forti (decisione dell'utente su proposta della sessione).
+- **Sotto 85** ogni punto toglie 0,20 punti di livello in `forzaDa` e alza il rischio di infortunio.
+- **Condizione a regime** (Fisico 11), una / due gare a settimana: 20 anni 95 / 82; 28 anni 92 / 77; 32 anni 88 / 69; 36 anni 83 / 57.
+- **Infortuni** (`g.i`, in mezze settimane): 1,55% a partita per un giovane riposato; più rischio con età, poco Fisico e stanchezza. A 32 anni 2,2% con una gara a settimana, 4,6% con due. Il portiere rischia la metà.
+- **Durata**: 1-2 settimane 60%, 3-6 28%, 8-15 10%, 20-34 2% (`FERMO`). Conta il tempo, non le partite: con le coppe se ne saltano di più. Gli infortuni lunghi proseguono la stagione dopo, meno 8 settimane di pausa estiva.
+- L'infortunato finisce la partita e si ferma dalla successiva: il gioco non ha sostituzioni.
+- `migliorFormazione` esclude gli infortunati e sceglie chi rende di più **oggi**: anche le squadre del computer fanno riposare chi è stanco. Infortunati e stanchi non perdono morale per l'esclusione. Taratura e invecchiamento ignorano la Condizione.
+- **Serie A, con cartellini e squalifiche** (400 stagioni): 7,1 infortuni a squadra, stop medio 3,8 settimane; 10,3 se tutte giocassero anche 15 turni di coppa. La forza in campo è in media 2,2 punti interni sotto quella piena (3,2 con le coppe), per tutte allo stesso modo: dispersione dei punti 17,9 come prima, campione 84,2 contro 84,8, gol invariati.
+- Nella realtà gli infortuni sono molti di più, circa 50 a stagione con rose da 25 (studio UEFA 2001-2008, allenamenti compresi): con 20 giocatori non sarebbero sostenibili.
+- **Il turnover conta poco**: in una prova preliminare far riposare gli stanchi valeva 0,1 punti interni in media. Pesa per gli over 30 e nelle settimane di coppa.
+
 ## 7. Interfaccia
 
 Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `rosa.js`.
@@ -149,7 +165,7 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 |---|---|
 | `Rosa.seme(base, testo)` | seme proprio di una squadra, indipendente dall'ordine |
 | `Rosa.genera(squadra, paese, rng, {giovani}?)` | `{n, paese, modulo, b?, g:[20 giocatori]}`; `paese` come `country` in `leagues.js` |
-| `Rosa.migliorFormazione(rosa, modulo?, assenti?)` | `{modulo, t:[{g, p}]}`; senza modulo usa quello della squadra; `assenti` = elenco di id (infortuni); gli squalificati sono già esclusi |
+| `Rosa.migliorFormazione(rosa, modulo?, assenti?)` | `{modulo, t:[{g, p}]}`; senza modulo usa quello della squadra; `assenti` = elenco di id (infortuni); squalificati e infortunati sono già esclusi, e la scelta tiene conto della Condizione |
 | `Rosa.forzaDa(formazione)` | `{attAbs, difAbs, qualAbs, qr}` (con meno di 11 giocatori applica l'effetto di un'espulsione per ogni assente), da passare a `Engine.expected` ed `edge` |
 | `Rosa.valore(g, posizione?)`, `Rosa.completo(g)` | valore 0-100; vero/falso |
 | `Rosa.invecchia(rosa, rng)` | `{rosa, ritirati, giovani}`, rosa nuova |
@@ -166,6 +182,9 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | `Rosa.squalifiche(rosa, {espulsi, ammoniti, lega, pg}, rng)` | dopo **ogni** partita di campionato della squadra, anche senza cartellini: sconta una giornata a chi era fuori, conta i gialli, squalifica; `pg` = partite giocate, questa compresa; `{id: {q: giornate, per: "rosso" o "gialli"}}` dei nuovi |
 | `Rosa.diffidato(g, lega, pg)` | vero se con un giallo nella prossima partita salta quella dopo; `pg` = partite già giocate |
 | `Rosa.perGialli(lega, n, pg)` | giornate di squalifica all'n-esimo giallo |
+| `Rosa.riposo(rosa)` | mezza settimana di recupero: per **tutte** le rose, due volte a settimana (prima del turno infrasettimanale e prima del fine settimana), anche se non si gioca |
+| `Rosa.fatica(rosa, titolari, rng)` | dopo ogni partita, **anche di coppa**: abbassa la Condizione e sorteggia gli infortuni; `{id: settimane di stop}` |
+| `Rosa.condizione(g)`, `Rosa.settimaneFuori(g)`, `Rosa.rischio(g)` | Condizione 0-100; settimane di stop rimaste (0 = sta bene); probabilità di infortunio nella prossima partita |
 | `Rosa.aggiornaMorale(rosa, {punti, attesi, titolari, voti})` | modifica `g.m` nella rosa |
 | `Rosa.mediaVoto(g)`, `Rosa.parolaMorale(m)` | media o `null`; parola da mostrare |
 | `Rosa.controlla(rosa)` | elenco dei problemi di una rosa letta da file; vuoto = valida. Verifica tipi, limiti, id doppi, campi sconosciuti, valore coerente, niente `<`, `>` o virgolette nei testi |
@@ -173,10 +192,10 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 
 Rose e giocatori sono dati JSON semplici, senza funzioni. Mostrare comunque i nomi come testo (escape), perché i file si possono modificare a mano.
 
-Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?}`; `q` = giornate di squalifica da scontare, da 1 a 4; `y` = gialli in campionato.
+Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?, c?, i?}`; `c` = Condizione, `i` = mezze settimane di infortunio (§6 ter); `q` = giornate di squalifica da scontare, da 1 a 4; `y` = gialli in campionato.
 
 **Tra due stagioni**: `Engine.evolve` (ed eventuale `sposta`) → `invecchia` → `riallinea` con la squadra evoluta.
-**Dopo una partita**: `marcatori` → `daiVoti` → `aggiornaMorale` → `squalifiche` (per ultima: il morale deve ancora vedere chi era squalificato in questa partita).
+**Dopo una partita**: `marcatori` → `daiVoti` → `aggiornaMorale` → `squalifiche` → `fatica` (il morale va prima: deve vedere chi era fuori in questa partita). **Nelle coppe** niente `squalifiche`, che conta solo il campionato; `fatica` sì.
 
 ## 8. Limiti
 
@@ -186,9 +205,11 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?}`; 
 - Un solo tipo di difensore e di centrocampista: niente terzini, mediani o trequartisti.
 - `riallinea` crea i nuovi arrivati dal nulla: non c'è ancora un mercato in cui un giocatore passa da una squadra all'altra.
 - Nomi: l'elenco di esclusione (`ESCLUSI`) è scritto a memoria e copre i casi ovvi; qualche omonimo di un calciatore reale può sfuggire. I brasiliani hanno nome e cognome, senza soprannomi.
-- Voti e morale non considerano ammonizioni, subentrati e infortuni (gli ultimi due non esistono nel gioco).
+- I voti non considerano ammonizioni e stanchezza; i subentrati non esistono nel gioco.
 
 ## 9. Richieste alla sessione principale
+
+**Attenzione**: `docs/innesto_espulsioni.diff` vale solo per `src/carriera.js` del commit 354b6e6. Va rifatto sulla versione con coppe, supplementari e rigori, aggiungendo `riposo` e `fatica`: lo farà questa sessione quando quella versione sarà pronta.
 
 **Nuovo paese**: aggiungere la voce in `QUOTE` (`rosa.js`) e, se manca, l'elenco in `nomi.js`. Senza voce si ripiega su Italia, ma `rosa_test.js` fallisce.
 
