@@ -1,4 +1,4 @@
-// Costruisce la configurazione delle 4 leghe da ratings.json (usato dal test e dal build)
+// Costruisce la configurazione delle leghe da ratings.json (usato dal test e dal build)
 const R=require("./ratings.json");
 let BL={squadre:{}};try{BL=require("./blasone.json")}catch(e){}
 let CAL={};try{CAL=require("./calib.json")}catch(e){}
@@ -34,10 +34,23 @@ META.ENG_3={name:"League One",country:"Inghilterra",season:"2026-27",rule:"ENG",
     zones:ENGZ.promo(2,6),relFrom:21,playout:null,real:{season:"2025-26",gpm:2.63,champ:103,last:35},tags:{}};
 META.ENG_4={name:"League Two",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.3,homeRatio:1.2,
     zones:ENGZ.promo(3,7),relFrom:23,playout:null,real:{season:"2025-26",gpm:2.58,champ:87,last:36},tags:{}};
+// Spagna, Germania, Francia. Fattore campo dai tabelloni 2021-2026 (gol in casa / fuori). spar = posto dello spareggio contro la serie sotto
+const EUR=(name,country,rule,mu,homeRatio,zones,relFrom,spar)=>({name,country,season:"2026-27",rule,mu,homeRatio,zones,relFrom,playout:spar?[spar,spar]:null,playoutNome:spar?"Spareggio salvezza":null,tags:{}});
+const EU3=(a,b,c)=>[{to:a,cls:"z1",label:"Champions League"},{to:b,cls:"z2",label:"Europa League"},{to:c,cls:"z3",label:"Conference League"}];
+const SPA3=[{to:2,cls:"z1",label:"Promozione diretta"},{to:3,cls:"z2",label:"Spareggio promozione"}];
+META.ESP_1=EUR("La Liga","Spagna","ITA",1.3,1.30,EU3(4,5,6),18);
+META.ESP_2=EUR("Segunda División","Spagna","ITA",1.2,1.35,ENGZ.promo(2,6),19);
+META.GER_1=EUR("Bundesliga","Germania","ENG",1.5,1.27,EU3(4,5,6),17,16);
+META.GER_2=EUR("2. Bundesliga","Germania","ENG",1.5,1.23,SPA3,17,16);
+META.GER_3=EUR("3. Liga","Germania","ENG",1.5,1.20,SPA3,17);
+META.FRA_1=EUR("Ligue 1","Francia","ENG",1.4,1.20,[{to:3,cls:"z1",label:"Champions League"},{to:4,cls:"z4",label:"Champions League (preliminari)"},{to:5,cls:"z2",label:"Europa League"},{to:6,cls:"z3",label:"Conference League"}],17,16);
+META.FRA_2=EUR("Ligue 2","Francia","ENG",1.2,1.20,ENGZ.promo(2,5),17,16);
+{const X=require("./eur_data.js");for(const id of Object.keys(META))if(X[id+"_26"]){const r=X[id+"_26"].rows,p=r.map(t=>t[4]);
+  META[id].real={season:"2025-26",gpm:+(2*r.reduce((s,t)=>s+t[2],0)/r.reduce((s,t)=>s+t[1],0)).toFixed(2),champ:Math.max(...p),last:Math.min(...p)};}}
 // forma stagionale per lega: in Serie B le rose cambiano molto e l'incertezza è più alta
-const SIG=Object.assign({BRA_A:4,BRA_B:4,ITA_A:4,ITA_B:6,SMR:4,ENG_1:5,ENG_2:4,ENG_3:5,ENG_4:4},process.env.SIGB?{ITA_B:+process.env.SIGB}:{},process.env.SIGE?JSON.parse(process.env.SIGE):{});
+const SIG=Object.assign({BRA_A:4,BRA_B:4,ITA_A:4,ITA_B:6,SMR:4,ENG_1:5,ENG_2:4,ENG_3:5,ENG_4:4,ESP_1:4,ESP_2:5,GER_1:4,GER_2:5,GER_3:5,FRA_1:4,FRA_2:5},process.env.SIGB?{ITA_B:+process.env.SIGB}:{},process.env.SIGE?JSON.parse(process.env.SIGE):{});
 // scossa = variazione casuale della forza tra una stagione e l'altra (vedi evolve in engine.js e decenni.js)
-const SRCLBL={BRA_A_25:"Série A 2025",BRA_B_25:"Série B 2025",ITA_A_26:"Serie A 25-26",ITA_B_26:"Serie B 25-26",ENG_1_26:"Premier 25-26",ENG_2_26:"Championship 25-26",ENG_3_26:"League One 25-26",ENG_4_26:"League Two 25-26"};
+const SRCLBL={BRA_A_25:"Série A 2025",BRA_B_25:"Série B 2025",ITA_A_26:"Serie A 25-26",ITA_B_26:"Serie B 25-26",ENG_1_26:"Premier 25-26",ENG_2_26:"Championship 25-26",ENG_3_26:"League One 25-26",ENG_4_26:"League Two 25-26",ESP_1_26:"La Liga 25-26",ESP_2_26:"Segunda 25-26",GER_1_26:"Bundesliga 25-26",GER_2_26:"2. Bundesliga 25-26",GER_3_26:"3. Liga 25-26",FRA_1_26:"Ligue 1 25-26",FRA_2_26:"Ligue 2 25-26"};
 function build(){
   const out={};
   for(const k of Object.keys(META)){

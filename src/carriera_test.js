@@ -16,9 +16,9 @@ console.log("Punti a stagione per strategia:");
 for(const [id,n] of [["ITA_A","Inter"],["ITA_A","Torino"],["ITA_A","Venezia"],["ITA_B","Palermo"],["SMR","Murata"]]){const b=punti(id,n,STRAT.equilibrio);
   console.log("  "+n.padEnd(9),"equilibrio",b.toFixed(1),Object.keys(STRAT).slice(1).map(s=>{const x=punti(id,n,STRAT[s])-b;return s+" "+(x>0?"+":"")+x.toFixed(1)}).join("  "))}
 // carriere intere senza interventi
-const W0=World.nuovo(L,F,77);console.log("Obiettivi:",["Inter","Juventus","Torino","Venezia","Palermo","Arezzo","Coventry City","Barnet","Flamengo","Tre Fiori","Murata"].map(n=>n+": "+C.obiettivo(W0,L,n).testo).join(" | "));
+const W0=World.nuovo(L,F,77);console.log("Obiettivi:",["Inter","Juventus","Torino","Venezia","Palermo","Arezzo","Coventry City","Barnet","Flamengo","Tre Fiori","Murata","Real Madrid","Getafe","Borussia Dortmund","Union Berlin","Hertha BSC","SC Verl","Marseille","Angers","Reims"].map(n=>n+": "+C.obiettivo(W0,L,n).testo).join(" | "));
 let es=0,st=0,cen=0,via=0,su=0,bad="";
-for(const n of ["Inter","Torino","Arezzo","Barnet","Bahia","Murata"])for(let s=0;s<3;s++){const W=World.nuovo(L,F,300+s);C.scegli(W,L,n);
+for(const n of ["Inter","Torino","Arezzo","Barnet","Bahia","Murata","SC Verl","Angers"])for(let s=0;s<3;s++){const W=World.nuovo(L,F,300+s);C.scegli(W,L,n);
   for(let y=0;y<Math.max(8,N/6);y++){while(!W.fine)C.settimana(W,L);const f=W.mio.fine;st++;es+=f.es;cen+=f.ok;via+=f.via;su+=f.off.length>0&&!f.es&&!f.via;
     const c=C.controlla(cl(W),L);if(c)bad=c;if(f.es||f.via){if(C.prossima(W,L))bad="passa senza scegliere";if(f.off.length!==3)bad="offerte "+f.off.length;f.scelta=f.off[0]}
     if(!C.prossima(W,L))bad="bloccato"}}

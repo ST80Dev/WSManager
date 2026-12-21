@@ -18,5 +18,6 @@ File principali
 - ratings.js    forze squadra: gol + punti, storia, promosse/retrocesse, livelli di lega (ClubElo)
 - leagues.js    configurazione leghe (zone, regole, forma stagionale)
 - calibrate.js  taratura su dispersione dei punti e media gol reali
+- eur_data.js   classifiche di Spagna, Germania e Francia, generate da ../studi/europa/genera.py (SOLO=ESP,GER,FRA node calibrate.js tara solo quelle)
 - eng_data.js   classifiche inglesi; elo_ef.js dati elofootball (non usati per i livelli: scala diversa)
 - page.html     interfaccia; flags/ bandiere flag-icons (MIT)

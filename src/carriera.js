@@ -23,11 +23,11 @@ function piazzamenti(W,LEGHE,id,i){
 }
 function traguardi(L,R,n){
   var o=[{p:1,t:"Vincere il campionato"}];
-  if(R.su){o.push({p:R.su,t:"Promozione diretta"});o.push({p:L.zones[1].to,t:"Arrivare ai playoff"})}
+  if(R.su){o.push({p:R.su,t:"Promozione diretta"});o.push({p:L.zones[1].to,t:R.sfida==="terza"?"Arrivare almeno allo spareggio promozione":"Arrivare ai playoff"})}
   else L.zones.forEach(function(z){if(z.to>1)o.push({p:z.to,t:"Qualificarsi per: "+z.label})});
   if(!R.su&&!R.giu)o.push({p:4,t:"Finire tra le prime quattro"});
   o.push({p:Math.floor(n/2),t:"Finire nella prima metà della classifica"});
-  if(R.giu)o.push({p:n-R.giu-(R.pout?2:0),t:R.pout?"Salvarsi senza passare dai playout":"Salvarsi",salvezza:true});
+  if(R.giu)o.push({p:n-R.giu-(R.pout?2:R.spar?1:0),t:R.pout?"Salvarsi senza passare dai playout":R.spar?"Salvarsi senza passare dallo spareggio":"Salvarsi",salvezza:true});
   o.push({p:n-1,t:"Non arrivare ultimi"});
   return o.sort(function(a,b){return a.p-b.p}).filter(function(x,i,a){return !i||x.p>a[i-1].p});
 }

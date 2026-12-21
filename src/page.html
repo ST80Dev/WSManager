@@ -5,18 +5,18 @@
 :root{
   --bg:#F5F6F2; --surface:#FFFFFF; --surface-2:#ECEEE8; --fg:#16211C; --muted:#5E6B64; --line:#D6DAD2;
   --accent:#0B6E4F; --on-accent:#FFFFFF; --gold:#B97E0C;
-  --z1:#0B6E4F; --z2:#3C7D8C; --z3:#7A6CB0; --po:#C98A12; --rel:#B2442E;
+  --z1:#0B6E4F; --z2:#3C7D8C; --z3:#7A6CB0; --z4:#7FB069; --po:#C98A12; --rel:#B2442E;
   --font-display:"Oswald","Haettenschweiler","Arial Narrow",sans-serif;
   --font-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#11150F; --surface:#1A1F19; --surface-2:#232A21; --fg:#E7EDE4; --muted:#96A294; --line:#2E372B;
   --accent:#3FA97F; --on-accent:#0C120E; --gold:#E0A72E;
-  --z1:#3FA97F; --z2:#63AABB; --z3:#A497DA; --po:#E0A72E; --rel:#D96A4F; color-scheme:dark;}}
+  --z1:#3FA97F; --z2:#63AABB; --z3:#A497DA; --z4:#9CCB86; --po:#E0A72E; --rel:#D96A4F; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#11150F; --surface:#1A1F19; --surface-2:#232A21; --fg:#E7EDE4; --muted:#96A294; --line:#2E372B;
   --accent:#3FA97F; --on-accent:#0C120E; --gold:#E0A72E;
-  --z1:#3FA97F; --z2:#63AABB; --z3:#A497DA; --po:#E0A72E; --rel:#D96A4F; color-scheme:dark;}
+  --z1:#3FA97F; --z2:#63AABB; --z3:#A497DA; --z4:#9CCB86; --po:#E0A72E; --rel:#D96A4F; color-scheme:dark;}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -99,7 +99,7 @@ tbody tr:last-child td{border-bottom:0}
 th.l,td.l{text-align:left}
 td.pos{width:30px;font-family:var(--font-display);color:var(--muted);position:relative}
 td.pos::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent}
-tr.z1 td.pos::before{background:var(--z1)} tr.z2 td.pos::before{background:var(--z2)} tr.z3 td.pos::before{background:var(--z3)}
+tr.z1 td.pos::before{background:var(--z1)} tr.z2 td.pos::before{background:var(--z2)} tr.z3 td.pos::before{background:var(--z3)} tr.z4 td.pos::before{background:var(--z4)}
 tr.po td.pos::before{background:var(--po)} tr.rel td.pos::before{background:var(--rel)}
 td.club{text-align:left;font-weight:600;white-space:nowrap;padding-left:7px}
 .tag{font-size:10px;color:var(--muted);font-weight:500;margin-left:5px;letter-spacing:.04em}
@@ -169,7 +169,7 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
   <div class="topnav">
     <div class="brandrow">
       <h1>Simulatore <span class="yr">Campionati</span></h1>
-      <div class="sub">9 leghe · 188 squadre</div>
+      <div class="sub">16 leghe · 322 squadre</div>
     </div>
     <div class="views" role="tablist" aria-label="Sezioni">
       <button role="tab" id="vCar" aria-selected="false">Carriera</button>
@@ -289,7 +289,7 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
 "use strict";
 var LEAGUES=/*DATA*/;
 var FUORI=/*FUORI*/;
-var ORDER=["ITA_A","ITA_B","ENG_1","ENG_2","ENG_3","ENG_4","BRA_A","BRA_B","SMR"];
+var ORDER=["ITA_A","ITA_B","ENG_1","ENG_2","ENG_3","ENG_4","ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2","BRA_A","BRA_B","SMR"];
 /* indice 0-100: 0 = livello teorico sotto qualunque campionato reale (l'ultima di San Marino vale circa 15), 100 = migliore squadra al mondo (stima). Lineare sulla scala interna */
 var IDX_LO=-88.2, IDX_HI=110, IDX_K=(IDX_HI-IDX_LO)/100;
 function idx(R){return Math.max(0,Math.min(100,(R-IDX_LO)/IDX_K))}
@@ -342,7 +342,7 @@ function salva(){
 function carica(fine){
   if(!DB)return fine(null);
   try{var q=DB.transaction("partite").objectStore("partite").get("auto");
-    q.onsuccess=function(){var w=null;try{w=q.result?JSON.parse(q.result):null}catch(e){}fine(w&&!Carriera.controlla(w,LEAGUES)?w:null)};q.onerror=function(){fine(null)};
+    q.onsuccess=function(){var w=null;try{w=q.result?World.aggiorna(JSON.parse(q.result),origini(),FUORI):null}catch(e){}fine(w&&!Carriera.controlla(w,LEAGUES)?w:null)};q.onerror=function(){fine(null)};
   }catch(e){fine(null)}
 }
 function infoSalva(){$("salInfo").textContent=salvaOk===false?"Questo browser non permette il salvataggio automatico: usa «Salva su file» prima di chiudere la pagina."
@@ -355,7 +355,7 @@ function esporta(){
 function importa(file){
   if(file.size>5e6){$("salMsg").textContent="File troppo grande: non è un salvataggio del gioco.";return}
   var r=new FileReader();r.onload=function(){
-    var w=null,err;try{w=JSON.parse(r.result)}catch(e){}
+    var w=null,err;try{w=World.aggiorna(JSON.parse(r.result),origini(),FUORI)}catch(e){}
     err=w?Carriera.controlla(w,LEAGUES):"non è un salvataggio del gioco";
     if(err){$("salMsg").textContent="File non caricato: "+err+".";return}
     W=w;vista={};collega();dopo();renderTabs();renderForze();fillSelects();renderVs();$("salMsg").textContent="Partita ripresa.";};
@@ -409,7 +409,7 @@ function render(){
   $("tbody").innerHTML=h;
   $("clsTitle").textContent="Classifica · "+lgName(L)+" "+anno(cur);
   var leg=L.zones.map(function(z,k){var from=k?L.zones[k-1].to+1:1;return'<span><i style="background:var(--'+z.cls+')"></i>'+z.label+' ('+from+(z.to>from?"-"+z.to:"")+')</span>'});
-  if(L.playout)leg.push('<span><i style="background:var(--po)"></i>Playout ('+L.playout[0]+'-'+L.playout[1]+')</span>');
+  if(L.playout)leg.push('<span><i style="background:var(--po)"></i>'+(L.playoutNome||"Playout")+' ('+L.playout[0]+(L.playout[1]>L.playout[0]?'-'+L.playout[1]:'')+')</span>');
   if(L.relFrom<=n)leg.push('<span><i style="background:var(--rel)"></i>Retrocessione ('+L.relFrom+'-'+n+')</span>');
   leg.push('<span>Spareggi: '+({ITA:"scontri diretti, poi differenza reti",ENG:"differenza reti, poi gol fatti",BRA:"vittorie, poi differenza reti"}[L.rule])+'</span>');
   $("legenda").innerHTML=leg.join("");
@@ -431,6 +431,7 @@ function render(){
 function renderStoria(){
   var h="",a=W.albo;
   if(!a.length)h="<p>Alla fine della prima stagione qui compaiono i campioni.</p>";
+  else if(!(a=a.filter(function(x){return x.c[cur]})).length)h="<p>Alla fine della prima stagione qui compaiono i campioni.</p>";
   else{var tit={};a.forEach(function(x){var n=x.c[cur][0];tit[n]=(tit[n]||0)+1});
     h='<p><b>Titoli:</b> '+Object.keys(tit).sort(function(x,y){return tit[y]-tit[x]||x.localeCompare(y)}).map(function(n){return esc(n)+" "+tit[n]}).join(", ")+'</p>'
       +'<div class="tablebox"><table><thead><tr><th class="l" style="padding-left:7px">Stagione</th><th class="l">Campione</th><th>Pt</th><th class="l">Seconda</th><th>Pt</th></tr></thead><tbody>'

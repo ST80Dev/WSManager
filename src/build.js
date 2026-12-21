@@ -8,7 +8,7 @@ p=p.replace("/*WORLD*/",()=>fs.readFileSync(__dirname+"/world.js","utf8").replac
 p=p.replace("/*CARRIERA*/",()=>fs.readFileSync(__dirname+"/carriera.js","utf8").replace('typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World',"Engine,World").replace(/if\(typeof module[^\n]*\n?/,""));
 p=p.replace("/*DATA*/",()=>JSON.stringify(L));
 p=p.replace("/*FUORI*/",()=>JSON.stringify(require("./blasone.json").fuori));
-const FL={"Italia":"it","Inghilterra":"gb-eng","Brasile":"br","San Marino":"sm"},FO={};
+const FL={"Italia":"it","Inghilterra":"gb-eng","Brasile":"br","San Marino":"sm","Spagna":"es","Germania":"de","Francia":"fr"},FO={};
 for(const [c,f] of Object.entries(FL)){let svg=fs.readFileSync(__dirname+"/flags/"+f+".svg","utf8").trim();
   svg=svg.replace(/^<svg /,'<svg class="flag" aria-hidden="true" ').replace(/ id="([^"]+)"/g,(m,i)=>' id="'+f+'-'+i+'"').replace(/url\(#([^)]+)\)/g,(m,i)=>'url(#'+f+'-'+i+')').replace(/href="#([^"]+)"/g,(m,i)=>'href="#'+f+'-'+i+'"');
   FO[c]=svg;}

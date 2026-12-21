@@ -14,6 +14,11 @@ const FULL={ // punti finali ultima stagione completa
 // dispersione tipica dei punti su più stagioni (una stagione sola è troppo rumorosa)
 const TYPICAL={BRA_A:13.7,BRA_B:12.4,ITA_A:18.5,ITA_B:13.1,SMR:null,ENG_1:18.2,ENG_2:15.9,ENG_3:17.3,ENG_4:14.0}; // Inghilterra: media reale 2023-24..2025-26 // Serie B: media reale 2022-23..2025-26 // Serie A: media reale 2022-23..2025-26 // San Marino: una sola stagione disponibile // Brasile: media reale 2023..2026
 const GPM={BRA_A:2.62,BRA_B:2.30,ITA_A:2.74,ITA_B:2.62,SMR:2.82,ENG_1:2.85,ENG_2:2.58,ENG_3:2.60,ENG_4:2.68}; // gol/partita: Italia e Brasile media pesata stagione in corso (1) e scorsa (0,5); Inghilterra media di più stagioni complete
+// Spagna, Germania, Francia: ricavati dalle classifiche di eur_data.js. Punti dell'ultima stagione completa, dispersione media di tre stagioni,
+// gol/partita come per l'Italia (stagione in corso 1, scorsa 0,5)
+{const X=require("./eur_data.js"),sd0=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
+for(const id of ["ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2"]){const r=y=>X[id+"_"+y].rows,g=y=>r(y).reduce((s,t)=>s+t[2],0),p=y=>r(y).reduce((s,t)=>s+t[1],0)/2;
+  FULL[id]=r(26).map(t=>t[4]);TYPICAL[id]=+([26,25,24].reduce((s,y)=>s+sd0(r(y).map(t=>t[4])),0)/3).toFixed(1);GPM[id]=+((g(27)+.5*g(26))/(p(27)+.5*p(26))).toFixed(2);}}
 const sd=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
 function apply(lg,k,mu){
   const L=JSON.parse(JSON.stringify(lg));L.mu=mu;
@@ -27,7 +32,10 @@ function simSd(lg,k,seeds){
   return E.montecarlo(L,seeds,4242).sd;}
 let OLD={};try{OLD=JSON.parse(fs.readFileSync(__dirname+"/calib.json"))}catch(e){}
 const L=build(),out={};
+// SOLO=ESP,GER,FRA node calibrate.js -> tara solo quelle leghe e lascia le altre come sono
+const SOLO=process.env.SOLO?process.env.SOLO.split(","):null;
 for(const id of Object.keys(L)){
+  if(SOLO&&!SOLO.some(p=>id.startsWith(p))){if(OLD[id])out[id]=OLD[id];continue;}
   const last=sd(FULL[id]), target=TYPICAL[id]||+last.toFixed(1);let lo=0.5,hi=2.5;
   for(let it=0;it<14;it++){const mid=(lo+hi)/2;if(simSd(L[id],mid,200)<target)lo=mid;else hi=mid;}
   const m=(lo+hi)/2,kOld=(OLD[id]&&OLD[id].k)||1,k=+(kOld*m).toFixed(3);
