@@ -88,7 +88,8 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 
 ### Mondo di gioco (`src/world.js`)
 - Stato in un oggetto JSON, senza accesso alla pagina; ogni casualità nasce da (seed, anno, lega, giornata).
-- Annata di **50 settimane**, 12 riservate alle coppe. Fino a 38 giornate si gioca solo nelle altre; Championship, League One e Two (46) ne occupano 8 di coppa. Tutte finiscono alla settimana 50 e giocano in parallelo.
+- Annata di **50 settimane**, ognuna con un fine settimana (campionati) e un turno infrasettimanale (coppe, ancora vuoto). 12 fine settimana sono di sosta per le leghe fino a 38 giornate; Championship, League One e Two (46) ne usano 8.
+- **Coppe europee: 25 turni infrasettimanali** già collocati (`EUROPA`): 8 di preliminari + 17 di Champions (8 di fase campionato, spareggi, ottavi, quarti, semifinali in due gare, finale; formato 2026-27). Ne restano 25 per le coppe nazionali. Tutte finiscono alla settimana 50 e giocano in parallelo.
 - **Scambi**: Serie A 3 retrocesse; Serie B 2 + playoff 3ª-8ª, 3 retrocesse + playout; Premier 3; Championship 2 + playoff 3ª-8ª (formato nuovo dal 2026-27); League One 2 + playoff, 4 retrocesse; League Two 3 + playoff, 2 retrocesse; Brasile 4 su e 4 giù (2 dirette + due spareggi 3ª-6ª e 4ª-5ª).
 - Championship: si assume che la 3ª trovi in semifinale la peggio piazzata rimasta (da verificare sul regolamento).
 - **Cuscinetto**: club reali dello storico 2005-2026 fuori dalle serie; salgono i più forti con un po' di sorte. Esclusi alcuni club scomparsi (`SCOMPARSE`).
@@ -130,7 +131,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 
 ## 6. Tabella di marcia (fase spettatore)
 
-1. **Annata a turni comuni** — FATTO (dicembre 2026, `world.js`). Le settimane di coppa sono riservate ma ancora vuote.
+1. **Annata a turni comuni** — FATTO (dicembre 2026, `world.js`). I turni di coppa sono collocati ma ancora vuoti.
 2. **Stagioni che si susseguono** — FATTO: promozioni, retrocessioni, playoff, playout, cuscinetto, blasone.
 3. **Salvataggi** — FATTO: automatico in IndexedDB, esportazione e importazione su file con controllo dei dati.
 4. **Nuove nazioni, una alla volta**, con la stessa procedura (classifiche dalle ultime 3-4 stagioni da Wikipedia, livello ClubElo, taratura, verifiche). Proposta di profondità, **da confermare con l'utente**:
@@ -145,6 +146,16 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 ---
 
 ## 7. Fase giocatore (in corso: rose in sviluppo sul branch `claude/rose-giocatori`)
+
+### Prima versione manageriale — FATTA (dicembre 2026, `src/carriera.js`)
+- **Partita a tratti** (`liveInizio`, `liveAvanti`, `liveRecupero` in `engine.js`): a ogni pausa si simula il resto della partita e se ne tiene solo il tratto giocato, quindi senza interventi i risultati sono distribuiti come nel motore tarato.
+- **Pause** a 15', 30', 45', 60', 75' e dopo ogni gol (disattivabile). Quote dei gol per quarto d'ora: 13,5 - 14,5 - 16,5 - 16 - 17,5 - 22%, stimate e non ancora verificate su dati reali.
+- **Atteggiamento** (ritmo gol propri / avversari): offensivo 1,25/1,32; difensivo 0,70/0,72. Rispetto a giocare sempre equilibrato, adattarsi alla situazione vale 2-4 punti a stagione; ripetere sempre la stessa scelta va da +2 a -5.
+- **Avversaria**: dal 75' attacca se perde, si chiude se è avanti di uno (solo nelle partite dell'utente: per chi resta passivo costa 1-2 punti a stagione).
+- **Regole automatiche** per le partite non seguite: avanti dopo il 60' difendi, sotto dopo il 60' attacca.
+- **Obiettivo**: il traguardo più alto con almeno il 50% di probabilità su 200 stagioni simulate (la salvezza basta il 20%).
+- **Fiducia** 0-100, parte da 60; esonero sotto 25. Senza interventi: obiettivo centrato nel 68% delle stagioni, esonero nell'8%. Dopo l'esonero tre offerte da squadre più deboli; dopo una stagione molto sopra le attese, offerte da più forti.
+- Prove: `node src/carriera_test.js` (circa 20 secondi).
 
 ### Regole di fondo
 - **Chi non fa niente peggiora**: lasciare andare le cose fa perdere forza alla squadra.

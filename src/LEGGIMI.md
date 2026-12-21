@@ -12,6 +12,7 @@ Verifiche: `node test.js` (banco di prova per lega), `node scorestats.js ITA_A 4
 `LG=ITA_A node check.js` (rimescolamento tra stagioni), `node world_test.js` (calendario, scambi, salvataggi), `node decenni.js` (decenni di fila; circa 30 secondi), `node tails.js 0.72` (goleade).
 
 File principali
+- carriera.js   carriera dell'utente: partita a tratti, atteggiamento, obiettivo, fiducia, offerte (prove: node carriera_test.js)
 - world.js      stato di gioco: settimane, spareggi, promozioni, passaggio d'anno, controllo dei salvataggi
 - engine.js     motore partita (gol per gol, Dixon-Coles, rallentamento, spinta di chi è sotto, qualità)
 - ratings.js    forze squadra: gol + punti, storia, promosse/retrocesse, livelli di lega (ClubElo)

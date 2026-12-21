@@ -3,7 +3,12 @@
    Ogni casualità nasce da (seme, anno, lega, giornata): stesso seme = stessa storia, anche dopo un salvataggio. */
 var World=(function(E){
 "use strict";
-var VERSIONE=1, SETT=50, COPPA=[6,10,14,18,22,26,30,34,38,41,44,47];
+/* Ogni settimana ha un fine settimana (campionati) e un turno infrasettimanale (coppe, ancora vuoto).
+   SOSTE: fine settimana senza le leghe fino a 38 giornate (nazionali, finali); chi ne ha 46 ne usa alcune. */
+var VERSIONE=1, SETT=50, SOSTE=[6,10,14,18,22,26,30,34,38,41,44,47];
+/* turni infrasettimanali delle coppe europee, formato Champions League 2026-27: 8 di preliminari + 17 (8 di fase campionato, poi
+   spareggi, ottavi, quarti e semifinali in due gare, finale). Le settimane non elencate restano alle coppe nazionali. */
+var EUROPA={preliminari:[1,2,3,4,5,6,7,8],campionato:[11,14,17,20,23,26,29,31],spareggi:[33,34],ottavi:[36,37],quarti:[39,40],semifinali:[43,44],finale:[48]};
 /* piramidi: serie dall'alto in basso e regole di scambio. giu = retrocesse dirette, po = spareggi promozione, pout = playout */
 var PIRAMIDI={
   "Italia":{c:"ITA",serie:["ITA_A","ITA_B"]},
@@ -22,12 +27,12 @@ function gen(W){return E.mulberry32(seme.apply(null,[W.seed,W.anno].concat(Array
 function media(a){return a.reduce(function(x,y){return x+y},0)/a.length}
 
 /* settimane in cui gioca una lega con G giornate: tutte finiscono all'ultima settimana.
-   Fino a 38 giornate si evitano le settimane di coppa; le altre ne occupano alcune. */
+   Fino a 38 giornate si rispettano le soste; le altre ne occupano alcune. */
 function settimane(G){
-  var norm=[],i,out;for(i=1;i<=SETT;i++)if(COPPA.indexOf(i)<0)norm.push(i);
+  var norm=[],i,out;for(i=1;i<=SETT;i++)if(SOSTE.indexOf(i)<0)norm.push(i);
   function sparse(a,n){var r=[];for(var j=0;j<n;j++)r.push(a[n===1?a.length-1:Math.round(j*(a.length-1)/(n-1))]);return r}
   if(G<=norm.length)return sparse(norm,G);
-  out=norm.concat(sparse(COPPA,G-norm.length));
+  out=norm.concat(sparse(SOSTE,G-norm.length));
   return out.sort(function(a,b){return a-b});
 }
 function squadra(t){return {n:t.n,tag:t.tag||"",attAbs:t.attAbs,difAbs:t.difAbs,qualAbs:t.qualAbs,qr:t.qr||0,blas:t.blas,fa:0,fd:0}}
@@ -54,14 +59,21 @@ function partita(H,A,L,r,neutro){
   var e=E.expected(inForma(H),inForma(A),{mu:L.mu,homeRatio:L.homeRatio,neutral:neutro});
   return {e:e,s:E.sampleScore(e[0],e[1],r,undefined,undefined,E.edge(H,A))};
 }
-/* avanza di una settimana: giocano tutte le leghe che hanno una giornata in programma */
-function settimana(W,LEGHE){
+/* risultati della prossima giornata di una lega, senza registrarli: sempre gli stessi per lo stesso stato */
+function turno(W,LEGHE,id){
+  var l=W.leghe[id],r=gen(W,id,"g"+l.played);
+  return l.cal[l.played].map(function(m){return partita(l.teams[m.h],l.teams[m.a],LEGHE[id],r).s});
+}
+/* avanza di una settimana: giocano tutte le leghe che hanno una giornata in programma.
+   esito (facoltativo) = {id,k,gh,ga}: risultato della partita giocata dall'utente, la k-esima della giornata */
+function settimana(W,LEGHE,esito){
   if(W.sett>=SETT)return false;
   W.sett++;
   Object.keys(W.leghe).forEach(function(id){
     var l=W.leghe[id];if(l.played>=l.cal.length||l.sett[l.played]!==W.sett)return;
-    var r=gen(W,id,"g"+l.played);
-    l.cal[l.played].forEach(function(m){var x=partita(l.teams[m.h],l.teams[m.a],LEGHE[id],r);m.gh=x.s[0];m.ga=x.s[1]});
+    var x=turno(W,LEGHE,id);
+    if(esito&&esito.id===id)x[esito.k]=[esito.gh,esito.ga];
+    l.cal[l.played].forEach(function(m,i){m.gh=x[i][0];m.ga=x[i][1]});
     l.played++;});
   if(W.sett===SETT)chiudi(W,LEGHE);
   return true;
@@ -160,6 +172,6 @@ function controlla(W,LEGHE){
     return null;
   }catch(e){return "file incompleto o danneggiato"}
 }
-return {SETT:SETT,COPPA:COPPA,PIRAMIDI:PIRAMIDI,REGOLE:REGOLE,settimane:settimane,nuovo:nuovo,settimana:settimana,classifica:classifica,prossima:prossima,controlla:controlla,inForma:inForma};
+return {SETT:SETT,SOSTE:SOSTE,EUROPA:EUROPA,gen:gen,turno:turno,PIRAMIDI:PIRAMIDI,REGOLE:REGOLE,settimane:settimane,nuovo:nuovo,settimana:settimana,classifica:classifica,prossima:prossima,controlla:controlla,inForma:inForma};
 })(typeof module!=="undefined"?require("./engine.js"):Engine);
 if(typeof module!=="undefined")module.exports=World;

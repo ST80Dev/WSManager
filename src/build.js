@@ -5,6 +5,7 @@ for(const k of Object.keys(L)){L[k].mu=+L[k].mu.toFixed(4);L[k].k=+L[k].k.toFixe
 let p=fs.readFileSync(__dirname+"/page.html","utf8");
 p=p.replace("/*ENGINE*/",fs.readFileSync(__dirname+"/engine.js","utf8").replace(/if\(typeof module[^\n]*\n?/,""));
 p=p.replace("/*WORLD*/",()=>fs.readFileSync(__dirname+"/world.js","utf8").replace('typeof module!=="undefined"?require("./engine.js"):Engine',"Engine").replace(/if\(typeof module[^\n]*\n?/,""));
+p=p.replace("/*CARRIERA*/",()=>fs.readFileSync(__dirname+"/carriera.js","utf8").replace('typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World',"Engine,World").replace(/if\(typeof module[^\n]*\n?/,""));
 p=p.replace("/*DATA*/",()=>JSON.stringify(L));
 p=p.replace("/*FUORI*/",()=>JSON.stringify(require("./blasone.json").fuori));
 const FL={"Italia":"it","Inghilterra":"gb-eng","Brasile":"br","San Marino":"sm"},FO={};
