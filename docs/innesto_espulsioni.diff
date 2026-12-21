@@ -7,7 +7,7 @@
 -  W.live={id:P.id,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,P.id,"mia"+P.g),E.edge(H,A)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,
 +  /* rossi: già estratti, restano nascosti fino al loro minuto. c = "h" casa, "a" ospiti */
 +  var rs=World.gen(W,P.id,"rossi"+P.g),fh=formazione(W,LEGHE,H),fa=formazione(W,LEGHE,A),rossi=[];
-+  Rosa.espulsioni(fh,L.country,rs).forEach(function(x){rossi.push({t:x.t,c:"h",g:x.id})});Rosa.espulsioni(fa,L.country,rs).forEach(function(x){rossi.push({t:x.t,c:"a",g:x.id})});
++  Rosa.espulsioni(fh,P.id,rs).forEach(function(x){rossi.push({t:x.t,c:"h",g:x.id})});Rosa.espulsioni(fa,P.id,rs).forEach(function(x){rossi.push({t:x.t,c:"a",g:x.id})});
 +  rossi.sort(function(a,b){return a.t-b.t});
 +  W.live={rossi:rossi,id:P.id,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,P.id,"mia"+P.g),E.edge(H,A)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,
      altre:World.turno(W,LEGHE,P.id).map(function(x,k){return minutiAltre(World.gen(W,P.id,"altre"+P.g,k),x)})};

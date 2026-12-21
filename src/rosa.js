@@ -353,27 +353,28 @@ function controlla(rosa){
 
 /* ---- espulsioni ----
    Tempo da 0 a 1 come nella partita a tratti del motore. Da quel momento la squadra in dieci segna meno e l'altra di più.
-   Frequenza = espulsioni per squadra a partita. Docs/ROSE.md dice quali valori vengono dai dati e quali sono stime. */
-var ROSSI={Inghilterra:.08,Germania:.08,Brasile:.15}, ROSSI_ALTRI=.12;
+   Frequenza = espulsioni per squadra a partita, da 24.675 partite 2021-2026 (studi/rossi). Leghe senza dati: ROSSI_ALTRI, la media mondiale. */
+var ROSSI={ITA_A:.097,ITA_B:.123,ENG_1:.058,ENG_2:.056,ENG_3:.068,ENG_4:.075,GER_1:.075,GER_2:.092,FRA_1:.125,FRA_2:.114,ESP_1:.129,ESP_2:.127}, ROSSI_ALTRI=.125;
+var DOPPIO=.55; /* quanto è probabile il secondo rosso rispetto al primo: doppi reali una volta ogni 108 partite */
 var PESO_ROSSO={P:.5,D:3,C:2.2,A:1.3};
-/* a cose fatte: chi ha perso ha giocato più spesso in dieci. Rapporti misurati sulla partita a tratti, per scarto da -3 a +3 */
-var ROSSO_ESITO=[1.52,1.27,1.11,0.98,0.85,0.74,0.64];
+/* a cose fatte: chi perde ha più rossi, chi vince largo quasi nessuno. Rapporti con la media, stessi dati, per scarto da -3 a +3 */
+var ROSSO_ESITO=[1.75,1.49,1.33,1.00,0.71,0.47,0.20];
 function chiEspulso(f,fuori,rng){
   var w={};f.t.forEach(function(x){if(fuori.indexOf(x.g.id)<0)w[x.g.id]=PESO_ROSSO[x.p]*(1.8-0.08*x.g.a[CRT])}); /* poco Carattere = più rischio */
   return pesca(w,rng);
 }
 /* espulsioni di una squadra: [{t,id}] in ordine di tempo, quasi sempre vuoto. mult = quanto è più probabile del normale */
-function espulsioni(f,paese,rng,mult){
-  var p=(ROSSI[paese]||ROSSI_ALTRI)*(mult||1),o=[],fuori=[];
+function espulsioni(f,lega,rng,mult){
+  var p=(ROSSI[lega]||ROSSI_ALTRI)*(mult||1);p/=1+DOPPIO*p;var o=[],fuori=[];
   for(var i=0;i<2;i++){ /* al massimo due; la seconda, a gioco più prudente, è molto più rara */
-    if(rng()>=(i?0.35*p:p))break;
+    if(rng()>=(i?DOPPIO*p:p))break;
     var id=chiEspulso(f,fuori,rng);fuori.push(id);
     o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.55)))/1e4,id:id}); /* più spesso nel finale */
   }
   return o.sort(function(a,b){return a.t-b.t});
 }
 /* partite già decise (sampleScore): espulsioni coerenti col risultato, senza cambiarlo */
-function espulsioniDopo(f,paese,gf,gs,rng){return espulsioni(f,paese,rng,ROSSO_ESITO[lim(gf-gs,-3,3)+3])}
+function espulsioniDopo(f,lega,gf,gs,rng){return espulsioni(f,lega,rng,ROSSO_ESITO[lim(gf-gs,-3,3)+3])}
 /* moltiplicatori [casa, ospiti] dei ritmi di gol con nc uomini in meno in casa e no tra gli ospiti: da moltiplicare a kh e ka */
 function effettoRossi(nc,no){return [Math.pow(ROSSO.suo,nc)*Math.pow(ROSSO.avv,no),Math.pow(ROSSO.suo,no)*Math.pow(ROSSO.avv,nc)]}
 

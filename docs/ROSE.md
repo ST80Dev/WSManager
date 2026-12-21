@@ -107,12 +107,14 @@ Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella d
 
 Approvate dall'utente (dicembre 2026), con effetto vero: dal minuto del rosso la squadra in dieci segna meno e l'altra di più. L'effetto passa dai moltiplicatori `kh` e `ka` della partita a tratti, quindi `engine.js` non cambia.
 
-- **Ritmi in dieci**: propri gol × 0,55, avversari × 1,45 (`ROSSO`). A 30 minuti dalla fine costano 0,48 gol di differenza (400.000 partite). Riferimento: 0,39 in trasferta e 0,50 in casa, da 1.826 partite dei cinque grandi campionati (Annals of Operations Research, 2023, doi 10.1007/s10479-022-04733-0); lo studio sui Mondiali di Červený, van Ours e van Tuijl trova −47% sui propri gol. Letti dai riassunti, non dagli articoli completi.
-- **Frequenza**: 0,12 per squadra a partita, cioè circa una ogni quattro partite; la media mondiale CIES è 0,25 a partita. Inghilterra e Germania 0,08 (sono le più basse), Brasile 0,15: **questi valori per paese sono stime**, da correggere con la tabella CIES.
+- **Ritmi in dieci**: propri gol × 0,55, avversari × 1,45 (`ROSSO`). A 30 minuti dalla fine costano 0,47 gol di differenza (400.000 partite). Riferimento: 0,39 in trasferta e 0,50 in casa, da 1.826 partite dei cinque grandi campionati (Annals of Operations Research, 2023, doi 10.1007/s10479-022-04733-0); lo studio sui Mondiali di Červený, van Ours e van Tuijl trova −47% sui propri gol. Letti dai riassunti, non dagli articoli completi.
+- **Frequenza**: misurata su 24.675 partite, 5 stagioni 2021-2026 (football-data.co.uk, `studi/rossi/rossi.js`). Espulsioni a partita, due squadre insieme: Serie A 0,19; Serie B 0,25; Premier 0,12; Championship 0,11; League One 0,14; League Two 0,15; Bundesliga 0,15; 2. Bundesliga 0,19; Ligue 1 0,25; Ligue 2 0,23; Liga 0,26; Segunda 0,25. **Brasile, San Marino e le altre leghe non hanno dati**: usano 0,25, la media mondiale CIES.
+- **Doppi rossi** nella stessa squadra: uno ogni 108 partite nei dati (Serie A 79, Premier 271).
 - **Chi**: difensori 47%, centrocampisti 38%, attaccanti 13%, portieri 2%; più rischio con Carattere basso. Ripartizione stimata.
 - **Quando**: più spesso nel finale, il 60% negli ultimi 30 minuti (stima).
-- **Media gol**: invariata (2,71 senza, 2,70-2,71 con): il meno di una squadra compensa il più dell'altra. Non serve ritarare.
-- **Partite già decise** (`sampleScore`): `espulsioniDopo` assegna i rossi a risultato noto, con la frequenza per scarto misurata sulla partita a tratti. Il risultato non cambia.
+- **Media gol**: invariata (2,71 con e senza): il meno di una squadra compensa il più dell'altra. Non serve ritarare.
+- **Partite già decise** (`sampleScore`): `espulsioniDopo` assegna i rossi a risultato noto, con i rapporti reali per scarto da −3 a +3: 1,75, 1,49, 1,33, 1,00, 0,71, 0,47, 0,20 volte la media. Il risultato non cambia.
+- **Limite**: nella partita a tratti il minuto del rosso è estratto prima dell'inizio, senza guardare il punteggio. Chi sta vincendo largo prende quindi più rossi che nella realtà.
 - Mancano: squalifica per la partita dopo, ammonizioni, sostituzione dopo il rosso.
 
 ## 7. Interfaccia
@@ -131,8 +133,8 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | `Rosa.puntiAttesi(lf, ls)` | punti attesi dai gol attesi |
 | `Rosa.marcatori(formazione, gol, rng)` | elenco di id, uno per gol |
 | `Rosa.daiVoti(formazione, {gf, gs, lf, ls, marcatori, espulsi?, avv}, rng)` | `{id: voto}`, aggiorna `g.s`; `avv` = forza dell'avversaria |
-| `Rosa.espulsioni(formazione, paese, rng)` | `[{t, id}]` per la partita a tratti; `t` da 0 a 1 |
-| `Rosa.espulsioniDopo(formazione, paese, gf, gs, rng)` | lo stesso per una partita già decisa |
+| `Rosa.espulsioni(formazione, lega, rng)` | `[{t, id}]` per la partita a tratti; `t` da 0 a 1; `lega` = id come `ITA_A` |
+| `Rosa.espulsioniDopo(formazione, lega, gf, gs, rng)` | lo stesso per una partita già decisa |
 | `Rosa.effettoRossi(menoCasa, menoOspiti)` | `[kh, ka]` da moltiplicare ai ritmi |
 | `Rosa.aggiornaMorale(rosa, {punti, attesi, titolari, voti})` | modifica `g.m` nella rosa |
 | `Rosa.mediaVoto(g)`, `Rosa.parolaMorale(m)` | media o `null`; parola da mostrare |

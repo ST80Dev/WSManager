@@ -118,12 +118,12 @@ if(vuoi("7")){console.log("== 7. Morale: Serie A con e senza, 300 stagioni ciasc
 }
 if(vuoi("9")){console.log("== 9. Espulsioni");
  const rng=E.mulberry32(21),T=A.teams.map(t=>R.migliorFormazione(rosaDi(t,A,1))),N1=200000;let n=0,tardi=0,dop=0;const ruoli={P:0,D:0,C:0,A:0},car=[];
- for(let i=0;i<N1;i++){const fo=T[i%20],x=R.espulsioni(fo,"Italia",rng);n+=x.length;if(x.length>1)dop++;x.forEach(e=>{const g=fo.t.find(y=>y.g.id===e.id).g;ruoli[g.r]++;car.push(g.a[7]);if(e.t>.605)tardi++})}
- console.log(`      Italia: ${f(2*n/N1)} espulsioni a partita, doppie nella stessa squadra una volta ogni ${Math.round(N1/2/dop)} partite; negli ultimi 30 minuti ${pc(tardi/n)}; per ruolo ${Object.keys(ruoli).map(r=>r+" "+pc(ruoli[r]/n)).join(", ")}`);
+ for(let i=0;i<N1;i++){const fo=T[i%20],x=R.espulsioni(fo,"ITA_A",rng);n+=x.length;if(x.length>1)dop++;x.forEach(e=>{const g=fo.t.find(y=>y.g.id===e.id).g;ruoli[g.r]++;car.push(g.a[7]);if(e.t>.605)tardi++})}
+ console.log(`      Serie A: ${f(2*n/N1)} espulsioni a partita, doppie nella stessa squadra una volta ogni ${Math.round(N1/2/dop)} partite; negli ultimi 30 minuti ${pc(tardi/n)}; per ruolo ${Object.keys(ruoli).map(r=>r+" "+pc(ruoli[r]/n)).join(", ")}`);
  console.log(`      Carattere medio degli espulsi ${f(mean(car),1)}, dei titolari ${f(mean(T.flatMap(x=>x.t.map(y=>y.g.a[7]))),1)}`);
- esito(2*n/N1>.2&&2*n/N1<.3,"circa una ogni quattro partite (media mondiale 0,25)");
- const quote=(gf,gs)=>{let k=0;for(let i=0;i<40000;i++)k+=R.espulsioniDopo(T[i%20],"Italia",gf,gs,rng).length;return k/40000};const p1=quote(0,3),v1=quote(3,0);
- esito(p1>1.8*v1,`partite già decise: chi perde 0-3 ha più rossi di chi vince 3-0 (${f(p1,3)} contro ${f(v1,3)})`);
+ esito(Math.abs(2*n/N1-.193)<.01,"Serie A come nei dati reali: 0,193 a partita");
+ const quote=(gf,gs)=>{let k=0;for(let i=0;i<40000;i++)k+=R.espulsioniDopo(T[i%20],"ITA_A",gf,gs,rng).length;return k/40000};const p1=quote(0,3),v1=quote(3,0);
+ esito(p1>6*v1&&p1<12*v1,`partite già decise: chi perde 0-3 ha più rossi di chi vince 3-0 (${f(p1,3)} contro ${f(v1,3)})`);
  const fo=T[0],f0=R.forzaDa(fo),dieci={modulo:fo.modulo,t:fo.t.filter((x,i)=>i!==fo.t.findIndex(y=>y.p==="C"))},f1=R.forzaDa(dieci),k=R.effettoRossi(1,0);
  console.log(`      ritmi con un uomo in meno in casa: propri gol x${f(k[0])}, avversari x${f(k[1])}; forzaDa in dieci: attacco ${f(f1.attAbs-f0.attAbs,0)}, difesa ${f(f1.difAbs-f0.difAbs,0)} punti interni`);
  esito(f1.attAbs<f0.attAbs-10&&f1.difAbs<f0.difAbs-5,"in dieci forzaDa cala in attacco e in difesa");
