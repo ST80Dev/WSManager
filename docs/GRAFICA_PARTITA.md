@@ -1,0 +1,78 @@
+# Grafica della partita seguita
+
+Aggiornato al 21 dicembre 2026. Codice: `src/partita_stat.js` (dati), `src/partita_vista.js` (grafica). Prove: `node src/partita_test.js` (pochi secondi).
+
+## Principio
+
+Le statistiche **raccontano** la partita, non la decidono. Il motore stabilisce i gol; possesso, territorio, tiri, angoli, falli e gialli si ricavano dopo, da gol attesi (`st.lh`, `st.la`), atteggiamenti, punteggio e gol usciti. Usano generatori propri (`World.gen` con chiavi `stat…` e `stile`), mai quello della partita. Conseguenza da ricordare: il giocatore vede l'effetto delle sue scelte su queste barre, ma le barre non anticipano il prossimo gol più di quanto facciano forze e atteggiamenti.
+
+Verificato confrontando il `carriera.js` precedente e il nuovo su 6 carriere di una stagione (228 partite seguite con atteggiamenti variati): gol, minuti, classifiche e carriera identici. `partita_test.js` ripete la prova confrontando statistiche vere e statistiche finte.
+
+## Che cosa si vede
+
+- **Tabellone**: competizione, turno, punteggio, minuto, minuti dei gol.
+- **Andamento**: una barra al minuto, in alto spinge la squadra di casa, in basso l'ospite; sopra e sotto le icone di gol, gialli e cambi di atteggiamento. Toccando una barra si legge il minuto.
+- **Campo**: cinque fasce con la quota di gioco e i tiri (gol, parati, fuori). Casa attacca sempre verso destra.
+- **Numeri**: possesso, predominanza territoriale, tiri, in porta, occasioni nitide, angoli, falli, ammoniti. Campo e numeri si leggono su tutta la partita o sugli ultimi 15 minuti.
+- **Cronaca** con icone, **altri campi**, **riepilogo finale** in due o tre frasi ricavate dai numeri.
+- **Tempo che scorre**: circa 0,1 secondi al minuto, al massimo 5 secondi più una breve sosta a ogni gol; tasto "Salta", casella per spegnerlo (ricordata nel browser), spento con `prefers-reduced-motion`. La partita è salvata prima che parta l'animazione.
+
+Colori: verde (`--accent`) sempre la squadra dell'utente, viola (`--z3`) l'avversaria, in casa e fuori. La posizione (sinistra/destra, sopra/sotto) e i nomi ripetono l'informazione del colore. Il verde e il violetto restano distinti per chi non distingue i colori (ΔE 14,4 in chiaro, 12,2 in scuro; soglia 8).
+Icone: 20 disegni propri in SVG, griglia 24, tratto 2.
+
+## Formule
+
+**Misurate** su 8.049 partite vere (football-data.co.uk, stagioni 2023-24, 2024-25 e 2025-26 di Serie A e B, Premier, Championship, Liga, Bundesliga, Ligue 1). I gol attesi vengono dalle quote medie. Si rifanno con `node studi/partita/tara.js cartella-csv` (i CSV non sono nel repository). Regressione di Poisson, ln media = a + b·ln(gol attesi propri) + c·ln(gol attesi avversari):
+
+| | a | b | c |
+|---|---|---|---|
+| Tiri | 2,409 | 0,531 | −0,126 |
+| Angoli | 1,489 | 0,496 | −0,202 |
+| Falli | 2,630 | −0,332 | −0,219 |
+
+Tra i tiri che non sono gol, il 26% è in porta. I tiri si moltiplicano per 0,94, perché nel gioco si aggiungono la spinta di chi è sotto e le mosse dell'avversaria. I gol sono sempre anche tiri in porta. Ogni fallo vale un giallo con probabilità media 17%, crescente nella partita.
+
+**Stimate da me, senza una misura dietro**:
+- Possesso: 49 + 17,6·tanh(ln(lh/la)/1,6) + dominio della giornata (deviazione 6,8) + stile delle squadre (±4, fisso per stagione) ± atteggiamento − 2,5 a chi è avanti. Tra 17 e 83.
+- Atteggiamento su tiri propri, tiri avversari, possesso: offensivo ×1,20, ×1,18, +3; difensivo ×0,72, ×0,95, −7.
+- Territorio: dipende da possesso, rapporto tra i tiri, atteggiamento e caso. Percentuale mostrata = fasce nella metà avversaria più metà di quella centrale.
+- Posizione dei tiri, occasioni nitide, andamento al minuto.
+
+Espulsioni: assenti di proposito. Un rosso senza effetto sul gioco sarebbe falso.
+
+## Numeri ottenuti
+
+6.000 partite con atteggiamento equilibrato, tra parentesi il vero:
+
+| | Casa | Ospiti | Deviazione | Correlazione casa-ospiti |
+|---|---|---|---|---|
+| Tiri | 13,6 (13,9) | 11,7 (11,3) | 5,2 (5,2) | −0,35 (−0,31) |
+| In porta | 4,7 (4,7) | 4,0 (3,9) | 2,4 (2,4) | −0,15 (−0,13) |
+| Angoli | 5,7 (5,4) | 4,8 (4,3) | 2,8 (2,8) | −0,28 (−0,26) |
+| Falli | 11,9 (11,8) | 12,3 (12,2) | 4,0 (4,0) | 0,20 (0,13) |
+| Gialli | 2,0 (1,9) | 2,1 (2,2) | 1,5 (1,4) | 0,02 (0,17) |
+
+- Chi vince ha tirato di più nel 64% dei casi (vero 59%); chi vince ha avuto meno possesso nel 42%.
+- Possesso di casa: media 51, 90% delle partite tra 35 e 67. Non confrontato con dati reali: la fonte non lo riporta.
+- Casa sempre difensiva / equilibrata / offensiva: possesso 44 / 51 / 54, territorio 43 / 51 / 55, tiri 9,6 / 13,3 / 16,2.
+
+Limiti: angoli degli ospiti 11% sopra il vero; i gialli delle due squadre sono quasi indipendenti, nella realtà un po' legati; stesse formule per tutti i campionati, mentre in Serie B i falli veri sono 14,4 a squadra e in Bundesliga 10,8.
+
+## Stato e salvataggio
+
+`W.live.stat` (circa 4 KB al massimo, sparisce a fine partita): struttura in testa a `partita_stat.js`. Lo verifica `PartitaStat.controlla`, chiamata da `Carriera.controlla`. Nelle partite salvate senza `stat` il già giocato si ricostruisce da gol e punteggio, supponendo atteggiamento equilibrato. `W.live.tiri` e `W.live.press` restano e si ricavano da qui.
+
+## Agganci
+
+- `carriera.js`: `passo` chiama `Stat.tratto` alla fine; nuova `Carriera.statistiche(W)`; una riga in `controlla`.
+- `page.html`: `renderLive` prepara i dati e chiama `PartitaVista.mostra`; `daMin` è il minuto da cui far scorrere il tempo.
+- `build.js`: incorpora i due file.
+
+### Per le coppe
+- In `renderLive` passare `comp`, `turno` e, se servono, `andata:{gh,ga}` (gol segnati all'andata dalla squadra **oggi** di casa e **oggi** ospite), `durata:124`, `fase` (testo al posto di "Fine partita"), `rigori:{h:[1,0,…],a:[…]}`.
+- Supplementari: `PartitaStat.orologio` legge `t` oltre 1 (t = 4/3 vale 30 minuti in più). `Stat.tratto` accetta minuti fino a 124. `Carriera.minuto`, `FINE` e il limite `t<=1` in `controlla` sono ancora da estendere.
+- `stili` in `carriera.js` cerca le squadre in `W.leghe[v.id]`: per una coppa restituisce `undefined` (stile neutro) finché non le si indica dove trovarle.
+- Provato con una partita finta: supplementari, rigori, andata, nomi lunghi, a 380 e 1280 px.
+
+### Per i giocatori
+Campo facoltativo `n` (nome) nei gol di `W.live.ev`, nei tiri `ti` e nei gialli `gi`: tabellone e cronaca lo mostrano già, con escape. Il nome nei gol va aggiunto al controllo di `ev`. Icone pronte ma non ancora usate: `rosso`, `cambio`.

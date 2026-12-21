@@ -176,13 +176,17 @@ function prossima(W,n){
     var x=partite(W,s).filter(function(m){return m.h===n||m.a===n})[0];if(x){x.sett=s;return x}}
   return null;
 }
+/* risultato al 90' di una gara, sempre lo stesso per lo stesso stato */
+function risultato(W,I,m,s){var r=X.gen(W,"eu","gara",m.c,m.t,m.p,s,m.k),e=attesi(I,m.h,m.a,m.neutro);return E.sampleScore(e[0],e[1],r,undefined,undefined,E.edge(I[m.h].t,I[m.a].t))}
+/* gare dello stesso turno e della stessa coppa: la posizione nell'elenco è m.k */
+function stessoTurno(W,m,s){return partite(W,s).filter(function(x){return x.c===m.c&&x.t===m.t&&x.p===m.p})}
 var RIG=[[4,2],[4,3],[5,4],[3,2],[5,3],[4,1],[6,5],[7,6]];
 /* gioca la settimana europea successiva. esito (facoltativo) = {h,a,gh,ga}: risultato della gara dell'utente al 90' */
 function gioca(W,esito){
   var eu=W.eu;if(!eu)return;eu.sett++;if(!eu.ed)return;
   var L=partite(W,eu.sett),s=eu.sett,I;if(!L.length)return;I=indice(W);
   L.forEach(function(m){
-    var r=X.gen(W,"eu","gara",m.c,m.t,m.p,s,m.k),e=attesi(I,m.h,m.a,m.neutro),x=E.sampleScore(e[0],e[1],r,undefined,undefined,E.edge(I[m.h].t,I[m.a].t));
+    var x=risultato(W,I,m,s),e=attesi(I,m.h,m.a,m.neutro);
     if(esito&&esito.h===m.h&&esito.a===m.a)x=[esito.gh,esito.ga];
     if(m.t==="FC"){var R=eu.ed.fase[m.c].ris;(R[m.g]=R[m.g]||[])[m.k]=x;return}
     var q=trovaB(W,m.c,m.t,m.p).g[m.k];if(m.leg===1){q.r1=x;return}
@@ -313,6 +317,6 @@ function cammino(W,n){
   return o;
 }
 return {usa:function(x){X=x},NOMI:NOMI,COPPE:COPPE,TURNI:TURNI,calendario:calendario,SETT:SETT,FASE:FASE,NAZ:NAZ,config:function(o){if(o.MU)MU=o.MU;if(o.CAMPO)CAMPO=o.CAMPO},
-  nuovo:nuovo,accesso:accesso,partite:partite,prossima:prossima,gioca:gioca,classifica:classifica,punti:punti,ranking:ranking,fine:fine,poi:poi,controlla:controlla,cammino:cammino,indice:indice,attesi:attesi,trovaB:trovaB};
+  nuovo:nuovo,accesso:accesso,partite:partite,risultato:risultato,stessoTurno:stessoTurno,arrivo:function(W,n){return cammino(W,n)},prossima:prossima,gioca:gioca,classifica:classifica,punti:punti,ranking:ranking,fine:fine,poi:poi,controlla:controlla,cammino:cammino,indice:indice,attesi:attesi,trovaB:trovaB};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./coppe_dati.js"):CoppeDati);
 if(typeof module!=="undefined")module.exports=Coppe;
