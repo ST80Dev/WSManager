@@ -63,6 +63,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .esito{display:flex;gap:16px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:6px;padding:11px 14px;margin-top:16px}
 .esito b{font-family:var(--font-display);font-size:19px;letter-spacing:.03em;text-transform:uppercase;display:block}
 .esito span{font-size:13px;color:var(--muted)}
+.esito>div{min-width:0}
+.esito .gare{flex-basis:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+#stoOut .tablebox,#ovrOut .tablebox{max-width:100%}
+.esito .gare strong{color:var(--fg);font-weight:600}
 
 .cols{display:grid;grid-template-columns:1fr;gap:22px;margin-top:18px}
 @media (min-width:860px){.cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
@@ -159,7 +163,7 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
     <button id="b1" class="primary">Giornata</button>
     <button id="b5">+5 giornate</button>
     <button id="ball">Fino alla fine</button>
-    <button id="bnew">Nuova stagione</button>
+    <button id="bnew">Stagione successiva</button>
     <div class="stato" id="stato"></div>
   </div>
 </header>
@@ -192,6 +196,21 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
     <div class="partite" id="partite"></div>
   </section>
 </div>
+
+<details id="dSto">
+  <summary>Albo d'oro e movimenti<small>campioni, promozioni e retrocessioni</small></summary>
+  <div class="inner" id="stoOut"></div>
+</details>
+
+<details id="dSal">
+  <summary>Partita salvata<small>copia su file, ripresa, nuova storia</small></summary>
+  <div class="inner">
+    <p id="salInfo"></p>
+    <div class="rowact"><button id="besp">Salva su file</button><button id="bimp">Riprendi da file</button><input type="file" id="fimp" accept=".json,application/json" hidden><button id="bric">Ricomincia da capo</button></div>
+    <div class="rowact" id="ricConf" hidden><span>La storia attuale andrà persa.</span><button id="bricSi" class="primary">Sì, ricomincia</button><button id="bricNo">Annulla</button></div>
+    <p id="salMsg" role="status"></p>
+  </div>
+</details>
 
 <details id="dOvr">
   <summary>Overall delle squadre<small>attacco, difesa, qualità e forma di questa stagione</small></summary>
@@ -231,16 +250,20 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
 </details>
 </div>
 
-<footer>Seed della stagione: <code id="seedtxt"></code>. Con lo stesso seed si riottengono calendario, forma e risultati identici.</footer>
+<footer>Seed della storia: <code id="seedtxt"></code>. Con lo stesso seed si riottengono calendari, risultati e stagioni identici.</footer>
 </div>
 
 <script>
 /*ENGINE*/
 </script>
 <script>
+/*WORLD*/
+</script>
+<script>
 (function(){
 "use strict";
 var LEAGUES=/*DATA*/;
+var FUORI=/*FUORI*/;
 var ORDER=["ITA_A","ITA_B","ENG_1","ENG_2","ENG_3","ENG_4","BRA_A","BRA_B","SMR"];
 /* indice 0-100: 0 = livello teorico sotto qualunque campionato reale (l'ultima di San Marino vale circa 15), 100 = migliore squadra al mondo (stima). Lineare sulla scala interna */
 var IDX_LO=-88.2, IDX_HI=110, IDX_K=(IDX_HI-IDX_LO)/100;
@@ -248,7 +271,8 @@ function idx(R){return Math.max(0,Math.min(100,(R-IDX_LO)/IDX_K))}
 /* Overall: 40% forza dai gol (media attacco e difesa) + 60% qualità (forza dai punti) */
 function ovr(t){return idx((1-Engine.W_Q)*(t.attAbs+t.difAbs)/2+Engine.W_Q*t.qualAbs)}
 function n0(x){return Math.round(x)}
-var E=Engine, cur="ITA_A", S={};
+var E=Engine, cur="ITA_A", S={}, W=null, vista={}, ORIG={};
+ORDER.forEach(function(id){ORIG[id]=LEAGUES[id].teams});
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -256,19 +280,61 @@ function pct(x){return (x*100).toFixed(x>0&&x<.01?1:0)+"%"}
 function fmt(x,d){return x.toFixed(d===undefined?1:d).replace(".",",")}
 function lgName(L){return L.country+" · "+L.name}
 
-/* ---------- stagione ---------- */
-function newSeason(id,seed){
-  var L=LEAGUES[id];
-  seed=seed||Math.floor(Math.random()*9e8)+1e8;
-  var rng=E.mulberry32(seed);
-  var teams=E.seasonForm(L.teams,rng,L.sigma);
-  S[id]={seed:seed,rng:rng,teams:teams,cal:E.schedule(L.teams.length,rng),played:0,view:1};
+/* ---------- stagione ----------
+   W è lo stato di gioco (world.js). LEAGUES[id].teams e S[id] sono le viste usate dal resto della pagina. */
+function collega(){
+  ORDER.forEach(function(id){var l=W.leghe[id],L=LEAGUES[id],nota={};
+    if(W.anno===0)ORIG[id].forEach(function(t){nota[t.n]=t});
+    L.teams=l.teams.map(function(t){var o=nota[t.n]||{},c={};for(var k in o)c[k]=o[k];for(k in t)c[k]=t[k];c.lg=id;return c});
+    S[id]=l;if(!vista[id])vista[id]=1;});
 }
-function playRound(){
-  var L=LEAGUES[cur],st=S[cur];if(st.played>=st.cal.length)return;
-  var g=st.cal[st.played],opt={mu:L.mu,homeRatio:L.homeRatio};
-  for(var i=0;i<g.length;i++){var m=g[i],e=E.expected(st.teams[m.h],st.teams[m.a],opt),sc=E.sampleScore(e[0],e[1],st.rng,undefined,undefined,E.edge(st.teams[m.h],st.teams[m.a]));m.gh=sc[0];m.ga=sc[1];}
-  st.played++;st.view=st.played;
+function anno(id){var s=LEAGUES[id].season,y=+s.slice(0,4)+W.anno;return s.length>4?y+"-"+String((y+1)%100).padStart(2,"0"):String(y)}
+function annoDi(id,a){var s=LEAGUES[id].season,y=+s.slice(0,4)+a;return s.length>4?y+"-"+String((y+1)%100).padStart(2,"0"):String(y)}
+/* avanza finché la lega mostrata non ha giocato k giornate (le altre giocano nelle stesse settimane) */
+function avanza(k){
+  var l=W.leghe[cur],meta=Math.min(l.cal.length,l.played+k);
+  while(l.played<meta&&World.settimana(W,LEAGUES));
+  dopo();
+}
+function dopo(){ORDER.forEach(function(id){vista[id]=Math.max(1,W.leghe[id].played)});salva();render()}
+function nuovaStoria(seed){W=World.nuovo(origini(),FUORI,seed);vista={};collega();salva()}
+function origini(){var o={};ORDER.forEach(function(id){o[id]={};for(var k in LEAGUES[id])o[id][k]=LEAGUES[id][k];o[id].teams=ORIG[id]});return o}
+
+/* ---------- salvataggio: IndexedDB nel browser, file per le copie ---------- */
+var DB=null,salvaOk=null;
+function apriDB(fine){
+  try{var q=indexedDB.open("wsmanager",1);
+    q.onupgradeneeded=function(){q.result.createObjectStore("partite")};
+    q.onsuccess=function(){DB=q.result;fine()};q.onerror=function(){fine()};q.onblocked=function(){fine()};
+  }catch(e){fine()}
+}
+function salva(){
+  if(!DB){salvaOk=false;infoSalva();return}
+  try{var t=DB.transaction("partite","readwrite");t.objectStore("partite").put(JSON.stringify(W),"auto");
+    t.oncomplete=function(){salvaOk=true;infoSalva()};t.onerror=t.onabort=function(){salvaOk=false;infoSalva()};
+  }catch(e){salvaOk=false;infoSalva()}
+}
+function carica(fine){
+  if(!DB)return fine(null);
+  try{var q=DB.transaction("partite").objectStore("partite").get("auto");
+    q.onsuccess=function(){var w=null;try{w=q.result?JSON.parse(q.result):null}catch(e){}fine(w&&!World.controlla(w,LEAGUES)?w:null)};q.onerror=function(){fine(null)};
+  }catch(e){fine(null)}
+}
+function infoSalva(){$("salInfo").textContent=salvaOk===false?"Questo browser non permette il salvataggio automatico: usa «Salva su file» prima di chiudere la pagina."
+  :"La partita si salva da sola in questo browser. Per spostarla su un altro dispositivo, o per tenerne una copia, usa il file."}
+function esporta(){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(W)],{type:"application/json"}));
+  a.download="wsmanager-"+annoDi("ITA_A",W.anno)+"-settimana-"+W.sett+".json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);$("salMsg").textContent="Copia salvata su file.";
+}
+function importa(file){
+  if(file.size>5e6){$("salMsg").textContent="File troppo grande: non è un salvataggio del gioco.";return}
+  var r=new FileReader();r.onload=function(){
+    var w=null,err;try{w=JSON.parse(r.result)}catch(e){}
+    err=w?World.controlla(w,LEAGUES):"non è un salvataggio del gioco";
+    if(err){$("salMsg").textContent="File non caricato: "+err+".";return}
+    W=w;vista={};collega();dopo();renderTabs();renderForze();fillSelects();renderVs();$("salMsg").textContent="Partita ripresa.";};
+  r.readAsText(file);
 }
 function playedMatches(st){var out=[];for(var r=0;r<st.played;r++)out=out.concat(st.cal[r]);return out}
 function zoneOf(L,pos){
@@ -283,7 +349,7 @@ var FLAGS=/*FLAGS*/;
 function nations(){var out=[];ORDER.forEach(function(id){var c=LEAGUES[id].country;if(out.indexOf(c)<0)out.push(c)});return out}
 function selectLeague(id){
   cur=id;try{localStorage.setItem("simcamp_lega",cur)}catch(e){}
-  if(!S[cur])newSeason(cur);renderTabs();render();renderMcIntro();renderForze();
+  renderTabs();render();renderMcIntro();renderForze();
 }
 function renderTabs(){
   var country=LEAGUES[cur].country;
@@ -293,9 +359,9 @@ function renderTabs(){
     var c=b.getAttribute("data-c");if(c===LEAGUES[cur].country)return;
     var first=ORDER.filter(function(id){return LEAGUES[id].country===c})[0];selectLeague(first)}});
   $("leagues").innerHTML=ORDER.filter(function(id){return LEAGUES[id].country===country}).map(function(id){var L=LEAGUES[id];
-    return '<button role="tab" id="tab_'+id+'" aria-selected="'+(id===cur)+'" data-id="'+id+'">'+esc(L.name)+'<small>'+esc(L.season)+'</small></button>'}).join("");
+    return '<button role="tab" id="tab_'+id+'" aria-selected="'+(id===cur)+'" data-id="'+id+'">'+esc(L.name)+'<small>'+esc(anno(id))+'</small></button>'}).join("");
   Array.prototype.forEach.call($("leagues").children,function(b){b.onclick=function(){selectLeague(b.getAttribute("data-id"))}});
-  $("testTitle").textContent="Test e metodo · "+lgName(LEAGUES[cur])+" "+LEAGUES[cur].season;
+  $("testTitle").textContent="Test e metodo · "+lgName(LEAGUES[cur])+" "+anno(cur);
 }
 var view="camp";
 function setView(v){
@@ -316,32 +382,44 @@ function render(){
       +'<td class="pt">'+o.pt+'</td><td class="opt"><div class="form">'+f+'</div></td></tr>';
   }
   $("tbody").innerHTML=h;
-  $("clsTitle").textContent="Classifica · "+lgName(L)+" "+L.season;
+  $("clsTitle").textContent="Classifica · "+lgName(L)+" "+anno(cur);
   var leg=L.zones.map(function(z,k){var from=k?L.zones[k-1].to+1:1;return'<span><i style="background:var(--'+z.cls+')"></i>'+z.label+' ('+from+(z.to>from?"-"+z.to:"")+')</span>'});
   if(L.playout)leg.push('<span><i style="background:var(--po)"></i>Playout ('+L.playout[0]+'-'+L.playout[1]+')</span>');
   if(L.relFrom<=n)leg.push('<span><i style="background:var(--rel)"></i>Retrocessione ('+L.relFrom+'-'+n+')</span>');
   leg.push('<span>Spareggi: '+({ITA:"scontri diretti, poi differenza reti",ENG:"differenza reti, poi gol fatti",BRA:"vittorie, poi differenza reti"}[L.rule])+'</span>');
   $("legenda").innerHTML=leg.join("");
-  $("stato").textContent="Giornata "+st.played+" / "+G;
-  var fine=st.played>=G;["b1","b5","ball"].forEach(function(id){$(id).disabled=fine});
-  $("seedtxt").textContent=st.seed;
+  $("stato").textContent="Giornata "+st.played+" / "+G+" · Settimana "+W.sett+" / "+World.SETT;
+  var fine=st.played>=G;["b1","b5","ball"].forEach(function(id){$(id).disabled=fine});$("bnew").disabled=!W.fine;$("bnew").className=W.fine?"primary":"";
+  $("seedtxt").textContent=W.seed;
   var box=$("esito");
   if(fine){
-    var c=t[0],sqC=L.teams[c.i],promo=L.zones[0];
-    var down=t.filter(function(x,k){return k+1>=L.relFrom}).map(function(x){return L.teams[x.i].n});
-    var top=t.slice(0,promo.to).map(function(x){return L.teams[x.i].n});
+    var c=t[0],sqC=L.teams[c.i],Fi=W.fine.leghe[cur],R=World.REGOLE[cur];
+    var riga=function(a,b){return '<div><span>'+a+': '+esc(b.join(", "))+'</span></div>'};
     box.innerHTML='<div><b>'+esc(sqC.n)+' campione</b><span>'+c.pt+' punti · '+c.v+'V '+c.x+'N '+c.p+'P · '+c.gf+':'+c.gs+'</span></div>'
-      +'<div><span>'+esc(promo.label)+': '+esc(top.join(", "))+'</span>'+(down.length?'<br><span>Retrocesse: '+esc(down.join(", "))+'</span>':'')+'</div>';
+      +'<div>'+(R.su?'':'<span>'+esc(L.zones[0].label)+': '+esc(t.slice(0,L.zones[0].to).map(function(x){return L.teams[x.i].n}).join(", "))+'</span>')
+      +(Fi.su.length?riga("Promosse",Fi.su):"")+(Fi.giu.length?riga("Retrocesse",Fi.giu):"")+'</div>'
+      +(Fi.gare.length?'<div class="gare">'+Fi.gare.map(function(g){return '<span>'+esc(g.nome)+': '+esc(g.a)+'–'+esc(g.b)+' <strong>'+esc(g.ris)+'</strong>'+(g.nota?' '+esc(g.nota):'')+' → '+esc(g.v)+'</span>'}).join("")+'</div>':'');
     box.hidden=false;
   }else box.hidden=true;
-  renderRound();
+  renderRound();renderStoria();
+}
+function renderStoria(){
+  var h="",a=W.albo;
+  if(!a.length)h="<p>Alla fine della prima stagione qui compaiono i campioni.</p>";
+  else{var tit={};a.forEach(function(x){var n=x.c[cur][0];tit[n]=(tit[n]||0)+1});
+    h='<p><b>Titoli:</b> '+Object.keys(tit).sort(function(x,y){return tit[y]-tit[x]||x.localeCompare(y)}).map(function(n){return esc(n)+" "+tit[n]}).join(", ")+'</p>'
+      +'<div class="tablebox"><table><thead><tr><th class="l" style="padding-left:7px">Stagione</th><th class="l">Campione</th><th>Pt</th><th class="l">Seconda</th><th>Pt</th></tr></thead><tbody>'
+      +a.slice().reverse().map(function(x){var c=x.c[cur];return '<tr><td class="club">'+annoDi(cur,x.anno)+'</td><td class="l">'+esc(c[0])+'</td><td class="pt">'+c[1]+'</td><td class="l">'+esc(c[2])+'</td><td>'+c[3]+'</td></tr>'}).join("")+'</tbody></table></div>';}
+  if(W.fine){var P=World.PIRAMIDI[LEAGUES[cur].country],e=W.fine.entrate[LEAGUES[cur].country];
+    if(P.serie[P.serie.length-1]===cur&&e.length)h+='<p><b>Salgono dalle serie non simulate:</b> '+esc(e.join(", "))+'</p>';}
+  $("stoOut").innerHTML=h;
 }
 function renderRound(){
   var L=LEAGUES[cur],st=S[cur],G=st.cal.length;
-  st.view=Math.max(1,Math.min(G,st.view));
-  $("rlbl").textContent="Giornata "+st.view;
-  $("rprev").disabled=st.view<=1;$("rnext").disabled=st.view>=G;
-  var g=st.cal[st.view-1],done=st.view<=st.played,h="";
+  var vw=vista[cur]=Math.max(1,Math.min(G,vista[cur]||1));
+  $("rlbl").textContent="Giornata "+vw+" · sett. "+st.sett[vw-1];
+  $("rprev").disabled=vw<=1;$("rnext").disabled=vw>=G;
+  var g=st.cal[vw-1],done=vw<=st.played,h="";
   g.forEach(function(m){
     var H=L.teams[m.h],A=L.teams[m.a],ch="",ca="";
     if(done){ch=m.gh>m.ga?"win":(m.gh<m.ga?"lose":"");ca=m.ga>m.gh?"win":(m.ga<m.gh?"lose":"")}
@@ -352,7 +430,7 @@ function renderRound(){
 
 /* ---------- banco di prova ---------- */
 function bar(x,color){return'<div class="prob"><div class="track"><div class="fill" style="width:'+Math.min(100,x*100).toFixed(1)+'%;background:var(--'+color+')"></div></div><span class="num">'+pct(x)+'</span></div>'}
-function renderMcIntro(){$("mcOut").innerHTML="";$("mcInfo").textContent=lgName(LEAGUES[cur])+" "+LEAGUES[cur].season;}
+function renderMcIntro(){$("mcOut").innerHTML="";$("mcInfo").textContent=lgName(LEAGUES[cur])+" "+anno(cur);}
 function runMc(){
   var L=LEAGUES[cur];$("bmc").disabled=true;$("mcInfo").textContent="Calcolo in corso…";
   setTimeout(function(){
@@ -380,8 +458,8 @@ function fillSelects(){
   var opts=ORDER.map(function(id){var L=LEAGUES[id];
     return'<optgroup label="'+esc(lgName(L))+'">'+L.teams.map(function(t,i){return'<option value="'+id+':'+i+'">'+esc(t.n)+'</option>'}).join("")+'</optgroup>'}).join("");
   $("selH").innerHTML=opts;$("selA").innerHTML=opts;
-  $("selH").value="ITA_A:"+LEAGUES.ITA_A.teams.findIndex(function(t){return t.n==="Inter"});
-  $("selA").value="BRA_A:"+LEAGUES.BRA_A.teams.findIndex(function(t){return t.n==="Flamengo"});
+  $("selH").value="ITA_A:"+Math.max(0,LEAGUES.ITA_A.teams.findIndex(function(t){return t.n==="Inter"}));
+  $("selA").value="BRA_A:"+Math.max(0,LEAGUES.BRA_A.teams.findIndex(function(t){return t.n==="Flamengo"}));
 }
 function pick(v){var p=v.split(":");return{L:LEAGUES[p[0]],t:LEAGUES[p[0]].teams[+p[1]]}}
 var lastVs=null;
@@ -409,11 +487,11 @@ function renderForze(){
   var rows=L.teams.map(function(t,i){return{t:t,f:st.teams[i]}}).sort(function(a,b){return ovr(b.t)-ovr(a.t)});
   function sg(x){x=Math.round(x/IDX_K);return'<span class="'+(x>0?"posv":(x<0?"neg":""))+'">'+(x>0?"+":"")+x+'</span>'}
   var tb=rows.map(function(r){var t=r.t,f=r.f;
-    var base=t.curLbl?(t.gcur+" partite "+t.curLbl):(t.gcur+" partite "+L.season+(t.prev?" + "+t.gprev+" "+t.prev:" + stima neopromossa dalla C")+(t.older?" + "+t.older+(t.older>1?" stagioni":" stagione")+" precedenti":""));
+    var base=!t.gcur?(W.anno?"evoluzione simulata, stagione "+(W.anno+1):""):t.curLbl?(t.gcur+" partite "+t.curLbl):(t.gcur+" partite "+L.season+(t.prev?" + "+t.gprev+" "+t.prev:" + stima neopromossa dalla C")+(t.older?" + "+t.older+(t.older>1?" stagioni":" stagione")+" precedenti":""));
     return'<tr><td class="club">'+esc(t.n)+'</td><td class="pt">'+n0(ovr(t))+'</td><td>'+n0(idx(t.attAbs))+'</td><td>'+n0(idx(t.difAbs))+'</td>'
       +'<td>'+n0(idx(t.qualAbs))+'</td><td>'+(t.blas===undefined?'–':n0(idx(t.blas)))+'</td><td class="opt">'+sg(t.qr)+'</td><td>'+sg(f.fa)+' / '+sg(f.fd)+'</td><td class="l opt" style="font-size:12px;color:var(--muted)">'+esc(base)+'</td></tr>'}).join("");
   $("ovrOut").innerHTML='<div class="tablebox"><table><thead><tr><th class="l" style="padding-left:7px">'+esc(lgName(L))+'</th><th>Overall</th><th>Attacco</th><th>Difesa</th><th>Qualità</th><th title="Forza storica del club">Blasone</th><th class="opt">Punti oltre i gol</th><th>Forma stagione</th><th class="l opt">Base dati</th></tr></thead><tbody>'+tb+'</tbody></table></div>'
-    +'<p>Valori da 0 a 100 sulla scala comune a tutte le leghe. La forma stagionale cambia a ogni nuova stagione. Il blasone è la forza storica del club nelle ultime 22 stagioni (le più recenti pesano di più): per ora è solo informativo, conterà quando le stagioni si susseguiranno. Il metodo è spiegato in Test e metodo.</p>';
+    +'<p>Valori da 0 a 100 sulla scala comune a tutte le leghe. La forma stagionale cambia a ogni nuova stagione. Il blasone è la forza storica del club nelle ultime 22 stagioni (le più recenti pesano di più): ogni anno la forza si avvicina un poco al blasone e cambia un po\' per caso. Il metodo è spiegato in Test e metodo.</p>';
   $("fOut").innerHTML=
     '<p><b>Indice 0-100.</b> 100 è la squadra più forte al mondo (stima, poco sopra Arsenal e Manchester City); 0 è un livello teorico sotto qualunque campionato reale, così anche l\'ultima di San Marino vale circa 15. La scala è lineare: ogni 10 punti di differenza tra l\'attacco di una squadra e la difesa avversaria moltiplicano i gol attesi per circa 1,6, in qualunque punto della scala. L\'Overall riassume la forza complessiva: 40% forza dai gol (media di attacco e difesa) e 60% qualità.</p>'
     +'<div class="lvl">'+lv+'</div>'
@@ -427,19 +505,23 @@ function renderForze(){
 }
 
 /* ---------- eventi ---------- */
-$("b1").onclick=function(){playRound();render()};
-$("b5").onclick=function(){for(var i=0;i<5;i++)playRound();render()};
-$("ball").onclick=function(){while(S[cur].played<S[cur].cal.length)playRound();render()};
-$("bnew").onclick=function(){newSeason(cur);render();renderForze()};
-$("rprev").onclick=function(){S[cur].view--;renderRound()};
-$("rnext").onclick=function(){S[cur].view++;renderRound()};
+$("b1").onclick=function(){avanza(1)};
+$("b5").onclick=function(){avanza(5)};
+$("ball").onclick=function(){avanza(99)};
+$("bnew").onclick=function(){if(World.prossima(W,LEAGUES)){vista={};collega();salva();rinfresca()}};
+$("besp").onclick=esporta;$("bimp").onclick=function(){$("fimp").click()};
+$("fimp").onchange=function(){if(this.files[0])importa(this.files[0]);this.value=""};
+$("bric").onclick=function(){$("ricConf").hidden=false};$("bricNo").onclick=function(){$("ricConf").hidden=true};
+$("bricSi").onclick=function(){$("ricConf").hidden=true;nuovaStoria();rinfresca();$("salMsg").textContent="Nuova storia cominciata."};
+$("rprev").onclick=function(){vista[cur]--;renderRound()};
+$("rnext").onclick=function(){vista[cur]++;renderRound()};
 $("bmc").onclick=runMc;
 $("vCamp").onclick=function(){setView("camp")};$("vTest").onclick=function(){setView("test")};
 $("selH").onchange=renderVs;$("selA").onchange=renderVs;$("neutro").onchange=renderVs;
 
 try{var saved=localStorage.getItem("simcamp_lega");if(saved&&LEAGUES[saved])cur=saved}catch(e){}
-newSeason(cur);
-renderTabs();render();renderMcIntro();fillSelects();renderVs();renderForze();
+function rinfresca(){renderTabs();render();renderMcIntro();fillSelects();renderVs();renderForze()}
+apriDB(function(){carica(function(w){if(w){W=w;collega();ORDER.forEach(function(id){vista[id]=Math.max(1,W.leghe[id].played)});infoSalva()}else nuovaStoria();rinfresca()})});
 try{var sv=localStorage.getItem("simcamp_vista");if(sv==="test")setView("test")}catch(e){}
 })();
 </script>

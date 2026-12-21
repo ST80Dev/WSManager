@@ -4,7 +4,7 @@
 const fs=require("fs"),H=require("../studi/blasone/storia.json"),R=require("./ratings.json");
 const ALIAS={"AC Milan":"Milan","Internazionale":"Inter","Inter Milan":"Inter","ChievoVerona":"Chievo","América-MG":"América Mineiro","América-RN":"América de Natal",
   "Atlético Paranaense":"Athletico Paranaense","Atlético-PR":"Athletico Paranaense","Bragantino":"Red Bull Bragantino","Sport Recife":"Sport","Vasco":"Vasco da Gama",
-  "Barueri":"Grêmio Barueri","Grêmio Prudente":"Grêmio Barueri","Americana":"Guaratinguetá"};
+  "AFC Bournemouth":"Bournemouth","Barueri":"Grêmio Barueri","Grêmio Prudente":"Grêmio Barueri","Americana":"Guaratinguetá"};
 const PPG=0.042;                          // punti a partita per ogni punto interno di forza (misurato sul motore, 0,039-0,045)
 const SOTTO={ITA:11,ENG:9,BRA:9};         // stagioni fuori dalle serie coperte: tanti punti sotto il livello dell'ultima serie
 const DIMEZZA=10;

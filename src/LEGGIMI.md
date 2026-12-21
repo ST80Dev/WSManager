@@ -9,9 +9,10 @@ Pipeline (Node.js, nessuna dipendenza esterna):
 4. `node build.js`     costruisce la pagina unica ../index.html da page.html + engine.js + dati + bandiere
 
 Verifiche: `node test.js` (banco di prova per lega), `node scorestats.js ITA_A 400` (0-0, gol/gol...),
-`LG=ITA_A node check.js` (rimescolamento tra stagioni), `node decenni.js ITA` (decenni di fila con blasone, promozioni e retrocessioni), `node tails.js 0.72` (goleade).
+`LG=ITA_A node check.js` (rimescolamento tra stagioni), `node world_test.js` (calendario, scambi, salvataggi), `node decenni.js` (decenni di fila; circa 30 secondi), `node tails.js 0.72` (goleade).
 
 File principali
+- world.js      stato di gioco: settimane, spareggi, promozioni, passaggio d'anno, controllo dei salvataggi
 - engine.js     motore partita (gol per gol, Dixon-Coles, rallentamento, spinta di chi è sotto, qualità)
 - ratings.js    forze squadra: gol + punti, storia, promosse/retrocesse, livelli di lega (ClubElo)
 - leagues.js    configurazione leghe (zone, regole, forma stagionale)

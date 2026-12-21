@@ -29,7 +29,7 @@ META.ENG_1={name:"Premier League",country:"Inghilterra",season:"2026-27",rule:"E
     zones:[{to:4,cls:"z1",label:"Champions League"},{to:5,cls:"z2",label:"Europa League"},{to:6,cls:"z3",label:"Conference League"}],relFrom:18,playout:null,
     real:{season:"2025-26",gpm:2.75,champ:85,last:20},tags:{}};
 META.ENG_2={name:"Championship",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.3,homeRatio:1.2,
-    zones:ENGZ.promo(2,6),relFrom:22,playout:null,real:{season:"2025-26",gpm:2.61,champ:95,last:18},tags:{}};
+    zones:ENGZ.promo(2,8),relFrom:22,playout:null,real:{season:"2025-26",gpm:2.61,champ:95,last:18},tags:{}};
 META.ENG_3={name:"League One",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.3,homeRatio:1.2,
     zones:ENGZ.promo(2,6),relFrom:21,playout:null,real:{season:"2025-26",gpm:2.63,champ:103,last:35},tags:{}};
 META.ENG_4={name:"League Two",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.3,homeRatio:1.2,
