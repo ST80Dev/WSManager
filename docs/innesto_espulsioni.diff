@@ -1,8 +1,28 @@
 --- a/src/carriera.js
 +++ b/src/carriera.js
-@@ -54,7 +54,11 @@
+@@ -49,12 +49,30 @@
+   var q=trova(W,W.mio.n);if(!q)return null;var l=W.leghe[q.id];if(l.played>=l.cal.length)return null;
+   var g=l.cal[l.played];for(var k=0;k<g.length;k++)if(g[k].h===q.i||g[k].a===q.i)return {id:q.id,g:l.played,k:k,m:g[k],casa:g[k].h===q.i,sett:l.sett[l.played]};
+ }
++/* una settimana del mondo, poi rossi e squalifiche di TUTTE le partite giocate: chi era fuori sconta, gli espulsi si fermano.
++   rossi = quelli della partita dell'utente (W.live.rossi); nelle altre si assegnano a risultato noto */
++function avanza(W,LEGHE,esito,rossi){
++  var x=World.settimana(W,LEGHE,esito);if(!x)return x;
++  Object.keys(W.leghe).forEach(function(id){
++    var l=W.leghe[id],g=l.played-1;if(g<0||l.sett[g]!==W.sett)return;
++    var r=World.gen(W,id,"squalifiche"+g);
++    l.cal[g].forEach(function(m,k){var mia=esito&&esito.id===id&&esito.k===k;
++      [["h",m.h,m.gh,m.ga],["a",m.a,m.ga,m.gh]].forEach(function(y){var t=l.teams[y[1]];
++        var fuori=mia?rossi.filter(function(z){return z.c===y[0]&&z.ok===1}).map(function(z){return z.g})
++          :Rosa.espulsioniDopo(formazione(W,LEGHE,t),id,y[2],y[3],r).map(function(z){return z.id});
++        Rosa.squalifiche(rosaDi(W,t),fuori,r)})})});
++  return x;
++}
+ /* porta il mondo alla vigilia della partita e la fa cominciare */
+ function inizia(W,LEGHE){
    var P=prossimaPartita(W);if(!P||W.live)return false;
-   while(W.sett<P.sett-1)World.settimana(W,LEGHE);
+-  while(W.sett<P.sett-1)World.settimana(W,LEGHE);
++  while(W.sett<P.sett-1)avanza(W,LEGHE);
    var l=W.leghe[P.id],H=l.teams[P.m.h],A=l.teams[P.m.a],L=LEGHE[P.id],e=E.expected(World.inForma(H),World.inForma(A),{mu:L.mu,homeRatio:L.homeRatio});
 -  W.live={id:P.id,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,P.id,"mia"+P.g),E.edge(H,A)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,
 +  /* rossi possibili: al loro minuto Rosa.scatta guarda il punteggio e decide. ok = 1 scattato, -1 no. c = "h" casa, "a" ospiti */
@@ -13,7 +33,7 @@
      altre:World.turno(W,LEGHE,P.id).map(function(x,k){return minutiAltre(World.gen(W,P.id,"altre"+P.g,k),x)})};
    return true;
  }
-@@ -71,12 +75,15 @@
+@@ -71,12 +89,15 @@
    while(i<5&&st.t>=FINE[i]-1e-9)i++;
    var d=v.casa?st.gh-st.ga:st.ga-st.gh,c=sceltaCpu(d,st.t);
    if(c!==v.cpu){v.cpu=c;if(c!=="e")v.ev.push({t:st.t,k:c==="o"?"cpuo":"cpud"})}
@@ -31,7 +51,25 @@
    return st.fine;
  }
  /* atteggiamento secondo le regole automatiche dell'utente */
-@@ -146,7 +153,7 @@
+@@ -90,14 +111,14 @@
+ /* registra il risultato: la settimana si completa per tutte le leghe */
+ function chiudi(W,LEGHE){
+   var v=W.live;if(!v||!v.st.fine)return false;
+-  W.live=null;World.settimana(W,LEGHE,{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga});giudizio(W,LEGHE);return true;
++  W.live=null;avanza(W,LEGHE,{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga},v.rossi);giudizio(W,LEGHE);return true;
+ }
+ /* una settimana senza fermarsi: se c'è la partita dell'utente la gioca con le regole automatiche */
+ function settimana(W,LEGHE){
+-  if(!W.mio)return World.settimana(W,LEGHE);
++  if(!W.mio)return avanza(W,LEGHE);
+   var P=W.live||prossimaPartita(W);
+   if(W.live||(P&&P.sett===W.sett+1)){if(!W.live)inizia(W,LEGHE);finoAllaFine(W);return chiudi(W,LEGHE)}
+-  var x=World.settimana(W,LEGHE);giudizio(W,LEGHE);return x;
++  var x=avanza(W,LEGHE);giudizio(W,LEGHE);return x;
+ }
+ 
+ /* ---- giudizio di fine stagione ---- */
+@@ -146,7 +167,7 @@
      if(!!M.fine!==!!W.fine)return "carriera non valida";
      if(M.fine&&!(int(M.fine.pos)&&int(M.fine.pt)&&num(M.fine.delta)&&M.fine.off.every(function(n){return !!trova(W,n)})&&(M.fine.scelta===null||M.fine.off.indexOf(M.fine.scelta)>=0)))return "carriera non valida";
      if(v){var P=prossimaPartita(W),s=v.st;

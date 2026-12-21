@@ -119,7 +119,11 @@ Approvate dall'utente (dicembre 2026), con effetto vero: dal minuto del rosso la
 - **Media gol**: invariata (2,71 con e senza): il meno di una squadra compensa il più dell'altra. Non serve ritarare.
 - **Partite già decise** (`sampleScore`): `espulsioniDopo` assegna i rossi a risultato noto, con i rapporti reali per scarto da −3 a +3: 1,75, 1,49, 1,33, 1,00, 0,71, 0,47, 0,20 volte la media. Il risultato non cambia.
 - **Partita a tratti**: `espulsioni` estrae prima dell'inizio i rossi *possibili*; al loro minuto `scatta(x, scarto)` guarda il punteggio e decide se scattano (`ROSSO_ORA`). Il caso è già estratto, quindi ricaricare un salvataggio non cambia l'esito. Rapporti ottenuti per scarto finale da −3 a +3: 1,82, 1,52, 1,33, 1,00, 0,67, 0,46, 0,20, contro i reali appena sopra.
-- Mancano: squalifica per la partita dopo, ammonizioni, sostituzione dopo il rosso.
+- **Squalifiche** (richieste dall'utente, dicembre 2026: quasi sempre una giornata, limite sfumato fino a quattro): 1 giornata 78%, 2 il 15%, 3 il 5%, 4 il 2% (`GIORNATE`), media 1,3. Quote stimate, non misurate.
+  - Le giornate da scontare stanno in `g.q` (campo assente = disponibile). `migliorFormazione` esclude da sola gli squalificati; `invecchia` e `riallinea` non ne tengono conto per la taratura.
+  - Le giornate non scontate passano alla stagione dopo. Chi è squalificato non perde morale per l'esclusione.
+  - In Serie A: 3,7 squalifiche a squadra per stagione; almeno un assente nel 12% delle partite, con un costo medio di 3,1 punti interni (0,36 su tutte).
+- Mancano: ammonizioni (quindi anche la squalifica per somma di gialli) e sostituzione dopo il rosso.
 
 ## 7. Interfaccia
 
@@ -129,7 +133,7 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 |---|---|
 | `Rosa.seme(base, testo)` | seme proprio di una squadra, indipendente dall'ordine |
 | `Rosa.genera(squadra, paese, rng, {giovani}?)` | `{n, paese, modulo, b?, g:[20 giocatori]}`; `paese` come `country` in `leagues.js` |
-| `Rosa.migliorFormazione(rosa, modulo?, assenti?)` | `{modulo, t:[{g, p}]}`; senza modulo usa quello della squadra; `assenti` = elenco di id |
+| `Rosa.migliorFormazione(rosa, modulo?, assenti?)` | `{modulo, t:[{g, p}]}`; senza modulo usa quello della squadra; `assenti` = elenco di id (infortuni); gli squalificati sono già esclusi |
 | `Rosa.forzaDa(formazione)` | `{attAbs, difAbs, qualAbs, qr}` (con meno di 11 giocatori applica l'effetto di un'espulsione per ogni assente), da passare a `Engine.expected` ed `edge` |
 | `Rosa.valore(g, posizione?)`, `Rosa.completo(g)` | valore 0-100; vero/falso |
 | `Rosa.invecchia(rosa, rng)` | `{rosa, ritirati, giovani}`, rosa nuova |
@@ -141,6 +145,7 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | `Rosa.scatta(x, scarto)` | vero se il rosso possibile `x` scatta con quello scarto (gol fatti meno subiti dalla sua squadra) |
 | `Rosa.espulsioniDopo(formazione, lega, gf, gs, rng)` | lo stesso per una partita già decisa |
 | `Rosa.effettoRossi(menoCasa, menoOspiti)` | `[kh, ka]` da moltiplicare ai ritmi |
+| `Rosa.squalifiche(rosa, espulsi, rng)` | dopo **ogni** partita della squadra, anche senza rossi (`espulsi` = `[]`): sconta una giornata a chi era fuori, squalifica gli espulsi; `{id: giornate}` dei nuovi |
 | `Rosa.aggiornaMorale(rosa, {punti, attesi, titolari, voti})` | modifica `g.m` nella rosa |
 | `Rosa.mediaVoto(g)`, `Rosa.parolaMorale(m)` | media o `null`; parola da mostrare |
 | `Rosa.controlla(rosa)` | elenco dei problemi di una rosa letta da file; vuoto = valida. Verifica tipi, limiti, id doppi, campi sconosciuti, valore coerente, niente `<`, `>` o virgolette nei testi |
@@ -148,10 +153,10 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 
 Rose e giocatori sono dati JSON semplici, senza funzioni. Mostrare comunque i nomi come testo (escape), perché i file si possono modificare a mano.
 
-Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?}`.
+Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?}`; `q` = giornate di squalifica da scontare, da 1 a 4.
 
 **Tra due stagioni**: `Engine.evolve` (ed eventuale `sposta`) → `invecchia` → `riallinea` con la squadra evoluta.
-**Dopo una partita**: `marcatori` → `daiVoti` → `aggiornaMorale`.
+**Dopo una partita**: `marcatori` → `daiVoti` → `aggiornaMorale` → `squalifiche` (per ultima: il morale deve ancora vedere chi era squalificato in questa partita).
 
 ## 8. Limiti
 
@@ -172,4 +177,8 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?}`.
 3. **Doppio conteggio**: se si attiva il morale, abbassare la forma stagionale (`sigma`). In Serie A 3,5 al posto di 4 riporta il campione ai valori senza morale. Nelle altre leghe non è stato verificato: togliere 0,5 è solo il punto di partenza.
 4. La forma stagionale va sommata al risultato di `forzaDa`, non alla forza tarata.
 5. **Espulsioni** (approvate dall'utente): applicare `docs/innesto_espulsioni.diff` a `src/carriera.js` (fatto sul commit 001ce13). Serve una funzione `formazione(W, LEGHE, squadra)` che dia la formazione dalla rosa salvata, e `Rosa` tra le dipendenze. Provato su una copia: `carriera_test.js` superato, 456 partite senza rossi persi né pause a vuoto, ripresa da salvataggio identica. L'innesto è cambiato dopo il commit 22afec8: usare questa versione. In pagina va mostrato l'evento `{t, k:"rosso", c, g}`. Le partite in corso nei salvataggi vecchi non hanno `rossi`: vanno rifiutate o completate con `[]`. Contare l'uomo in meno una volta sola: o `effettoRossi` o `forzaDa` con dieci giocatori, non entrambi.
-6. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.
+6. **Squalifiche** (richieste dall'utente): sono nello stesso `docs/innesto_espulsioni.diff`, che sostituisce le versioni precedenti e si applica a `src/carriera.js` fino al commit 354b6e6. La nuova funzione `avanza` prende il posto di `World.settimana` e, dopo ogni giornata, assegna rossi e squalifiche in tutte le partite, anche tra squadre del computer. Oltre a `formazione` serve `rosaDi(W, squadra)`, che dà la rosa salvata: deve coprire anche le squadre che entrano da fuori con le promozioni. Prova su una copia: 37.452 presenze di squadra in tre stagioni, nessun errore; `carriera_test.js` superato.
+   - **Perché l'assenza pesi, la forza in partita deve venire da `forzaDa(formazione(...))` più la forma**, sia in `inizia` sia in `World.partita`. Con la forza tarata lo squalificato resta fuori solo sulla carta.
+   - Gli spareggi si giocano dentro `World.chiudi`: lì rossi e squalifiche non sono contati.
+   - In pagina: segnare gli squalificati con `g.q` e non farli schierare.
+7. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.

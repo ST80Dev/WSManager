@@ -34,7 +34,7 @@ esito(tutte.length===SQ&&strut,`${tutte.length} squadre, 20 giocatori, almeno 2 
 esito(JSON.stringify(tutte.map(x=>x.r))===JSON.stringify(tutte.map(x=>rosaDi(x.t,x.l,1))),"stesso seme = stesse rose");
 esito(new Set(tutte.flatMap(x=>x.r.g.map(g=>g.id))).size===GI,"id tutti diversi tra le squadre");
 const R0=tutte[0].r,guasta=h=>{const r=JSON.parse(JSON.stringify(R0));const z=h(r);return R.controlla(z===undefined?r:z).length>0};
-const guasti=[()=>null,()=>[],r=>{r.g=[]},r=>{r.g[0]=null},r=>{r.modulo="toString"},r=>{r.n="<img>"},r=>{r.g[1].n="<b>x"},r=>{r.g[1].id=r.g[0].id},r=>{r.g[2].a[3]=21},r=>{r.g[2].a[3]="9"},r=>{r.g[2].a.pop()},r=>{r.g[3].eta=null},r=>{r.g[3].v++},r=>{r.g[4].m=101},r=>{delete r.g[4].m},r=>{r.g[5].s=[1,11,0]},r=>{r.g[5].r="X"},r=>{r.g[6].naz="it"},r=>{r.g[6].extra=1},r=>{r.g=r.g.filter(g=>g.r!=="P")}];
+const guasti=[()=>null,()=>[],r=>{r.g=[]},r=>{r.g[0]=null},r=>{r.modulo="toString"},r=>{r.n="<img>"},r=>{r.g[1].n="<b>x"},r=>{r.g[1].id=r.g[0].id},r=>{r.g[2].a[3]=21},r=>{r.g[2].a[3]="9"},r=>{r.g[2].a.pop()},r=>{r.g[3].eta=null},r=>{r.g[3].v++},r=>{r.g[4].m=101},r=>{delete r.g[4].m},r=>{r.g[5].s=[1,11,0]},r=>{r.g[5].r="X"},r=>{r.g[6].naz="it"},r=>{r.g[6].q=0},r=>{r.g[6].q=5},r=>{r.g[6].q="1"},r=>{r.g[6].extra=1},r=>{r.g=r.g.filter(g=>g.r!=="P")}];
 esito(tutte.every(x=>!R.controlla(JSON.parse(JSON.stringify(x.r))).length)&&guasti.every(guasta),`controlla: accetta le ${SQ} rose rilette da JSON, rifiuta ${guasti.length} rose guaste diverse`);
 const J=JSON.stringify(tutte.map(x=>x.r)),zip=require("zlib").gzipSync(J).length;
 console.log(`      peso di tutte le rose: ${Buffer.byteLength(J)} byte in JSON (${Math.round(Buffer.byteLength(J)/GI)} a giocatore), ${zip} compressi; omonimi: ${GI-new Set(tutte.flatMap(x=>x.r.g.map(g=>g.n))).size}`);
@@ -146,5 +146,25 @@ if(vuoi("9")){console.log("== 9. Espulsioni");
  const fo=T[0],f0=R.forzaDa(fo),dieci={modulo:fo.modulo,t:fo.t.filter((x,i)=>i!==fo.t.findIndex(y=>y.p==="C"))},f1=R.forzaDa(dieci),k=R.effettoRossi(1,0);
  console.log(`      ritmi con un uomo in meno in casa: propri gol x${f(k[0])}, avversari x${f(k[1])}; forzaDa in dieci: attacco ${f(f1.attAbs-f0.attAbs,0)}, difesa ${f(f1.difAbs-f0.difAbs,0)} punti interni`);
  esito(f1.attAbs<f0.attAbs-10&&f1.difAbs<f0.difAbs-5,"in dieci forzaDa cala in attacco e in difesa");
+
+ console.log("== 10. Squalifiche: 200 stagioni di Serie A");
+ {const g=E.mulberry32(31),dur=[0,0,0,0],per=[],q0=[];let male=0,gare=0,senza=0,portiere=0,residue=0;
+  for(let s=0;s<200;s++){const rs=A.teams.map(t=>rosaDi(t,A,s%5)),deve={};
+   for(const gio of E.schedule(20,g))for(const m of gio){const x=E.expected(A.teams[m.h],A.teams[m.a],A),y=E.sampleScore(x[0],x[1],g);
+    [[m.h,y[0],y[1]],[m.a,y[1],y[0]]].forEach(([i,gf,gs])=>{const fz=R.migliorFormazione(rs[i]),ids=fz.t.map(z=>z.g.id);gare++;
+     if(ids.length!==11)male++;const fuori=rs[i].g.filter(z=>deve[z.id]>0);
+     if(fuori.some(z=>ids.includes(z.id))||rs[i].g.some(z=>(z.q||0)!==(deve[z.id]||0)))male++;
+     if(fuori.length){senza++;per.push(E.forza(A.teams[i])-E.forza(R.forzaDa(fz)))}
+     if(!fz.t.some(z=>z.p==="P"&&z.g.r==="P"))portiere++;
+     fuori.forEach(z=>deve[z.id]--);
+     const nu=R.squalifiche(rs[i],R.espulsioniDopo(fz,"ITA_A",gf,gs,g).map(z=>z.id),g);for(const k in nu){deve[k]=nu[k];dur[nu[k]-1]++}})}
+   rs.forEach(r=>{if(R.controlla(JSON.parse(JSON.stringify(r))).length)male++;const n=r.g.filter(z=>z.q).length;residue+=n;if(n&&q0.length<40)q0.push(r)})}
+  const n=dur.reduce((a,b)=>a+b),d=dur.map(x=>x/n);
+  console.log(`      giornate 1, 2, 3, 4: ${d.map(x=>f(100*x,1)+"%").join(", ")}; media ${f(d.reduce((a,x,i)=>a+x*(i+1),0))}; ${f(n/200/20,1)} squalifiche a squadra per stagione`);
+  console.log(`      partite con almeno uno squalificato ${pc(senza/gare)}, costo medio in quelle ${f(mean(per),1)} punti interni, su tutte ${f(mean(per)*senza/gare,2)}; senza portiere di ruolo ${portiere}; ancora squalificati a fine stagione ${f(residue/200,1)} su 400`);
+  esito(!male,`${gare} partite: undici sempre completo, nessuno squalificato in campo, ognuno torna dopo le sue giornate`);
+  esito([.78,.15,.05,.02].every((x,i)=>Math.abs(d[i]-x)<.015),"una giornata quasi sempre, poi sempre più rare fino a quattro");
+  const senzaQ=r=>{const c=JSON.parse(JSON.stringify(r));c.g.forEach(z=>delete z.q);return c},anno=r=>{const h=E.mulberry32(5),t=A.teams.find(z=>z.n===r.n);return R.riallinea(R.invecchia(r,h).rosa,t,h).rosa};
+  esito(q0.every(r=>JSON.stringify(senzaQ(anno(r)))===JSON.stringify(anno(senzaQ(r))))&&q0.some(r=>anno(r).g.some(z=>z.q)),"tra una stagione e l'altra: le giornate residue restano e non alterano la rosa");}
 }
 process.exitCode=ko?1:0;
