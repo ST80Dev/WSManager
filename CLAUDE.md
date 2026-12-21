@@ -3,7 +3,7 @@
 - Lingua: italiano. Vanilla JS/HTML, nessun framework, nessuna dipendenza npm a runtime.
 - `index.html` è GENERATO da `src/build.js`: non modificarlo a mano. Modifica `src/page.html`, `src/engine.js`, ecc. e rilancia `node src/build.js`.
 - Pipeline dati: `node src/ratings.js` -> `node src/calibrate.js` (ripetere finché i moltiplicatori ~1) -> `node src/blasone.js` -> `node src/build.js`.
-- Dopo modifiche al motore o ai dati: `node src/test.js` (gol/partita, campione, ultima vs reale) e `LG=ITA_A node src/check.js` (rimescolamento tra stagioni). Se cambiano stagioni, spareggi o salvataggi: `node src/world_test.js` e `node src/decenni.js`. Se cambia la carriera o la partita a tratti: `node src/carriera_test.js`.
+- Dopo modifiche al motore o ai dati: `node src/test.js` (gol/partita, campione, ultima vs reale) e `LG=ITA_A node src/check.js` (rimescolamento tra stagioni). Se cambiano stagioni, spareggi o salvataggi: `node src/world_test.js` e `node src/decenni.js`. Se cambia la carriera o la partita a tratti: `node src/carriera_test.js` e `node src/partita_test.js`. Se cambiano le coppe: `node src/coppe_test.js`.
 - Livelli di lega: medie ClubElo (clubelo.com, scala Elo classica: 100 Elo ≈ 10 punti interni). Non usare elofootball.com: scala ~1,6 volte più larga.
 - Classifiche: usare i punti fatti sul campo (al netto delle penalizzazioni amministrative).
 - Leggere `docs/PROGETTO.md` (stato, decisioni, tabella di marcia, design di gioco) prima di ogni modifica strutturale, e aggiornarlo quando una decisione cambia o un passo è completato.
