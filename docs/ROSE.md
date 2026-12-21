@@ -42,21 +42,25 @@ Generatore di 20 giocatori inventati per squadra, coerenti con la forza tarata. 
 - **Età**: 17-37 anni alla creazione della rosa, almeno 21 per chi parte ben sopra la media della squadra. crescita fino a 26 anni, stabile 27-29, poi declino (Velocità e Fisico per primi). Portieri tre anni più tardi. Ritiro tra 33 e 38 (portieri 36-41).
 - **Riallineamento**: 1-4 cambi secondo la distanza dalla nuova forza, poi piccoli ritocchi a tutti.
 
-## 4. Numeri ottenuti (`node src/rosa_test.js`, 60 semi, circa 30 secondi)
+## 4. Numeri ottenuti (`node src/rosa_test.js`, 60 semi, circa un minuto, in parallelo)
 
 | Verifica | Bersaglio | Risultato |
 |---|---|---|
-| Correlazione media titolari-forza, lega peggiore | > 0,95 | 0,995 (seme peggiore 0,991) |
+| Correlazione media titolari-forza, lega peggiore | > 0,95 | 0,993 (seme peggiore 0,988) |
 | Titolare a caso del Lecce migliore di uno dell'Inter | 15-30% | 22% |
 | Il migliore del Lecce supera il mediano dell'Inter | > 60% | 83% |
 | Deviazione dentro / tra squadre, Serie A | dentro > tra | 7,4 / 2,8 |
 | Idem, San Marino (la più vicina) | dentro > tra | 7,6 / 5,8 |
 | Errore forza → rosa → forza | < 0,5 | medio 0,10, massimo 0,21 |
-| 30 stagioni: età media | stabile | 26,1 → 26,2 |
-| 30 stagioni: titolari (livello atteso) | stabile | 59,6 (60,2) → 59,3 (59,9) |
-| 30 stagioni: deviazione dentro la squadra | stabile | 7,3 → 7,3 |
+| 30 stagioni: età media | stabile | 26,0 → 26,1 |
+| 30 stagioni: titolari (livello atteso) | stabile | 60,8 (61,5) → 60,3 (61,0) |
+| 30 stagioni: deviazione dentro la squadra | stabile | 7,3 → 7,0 |
 | 30 stagioni: dimensione | 20 | sempre 20, 2 portieri |
-| Peso di 188 rose | — | 425.062 byte in JSON, 108.374 compressi |
+| Peso di 322 rose | — | 728.394 byte in JSON, 187.359 compressi |
+
+Omonimi tra squadre diverse: 321 su 6.440. Giocatori locali: Brasile 91%, Spagna 66%, Inghilterra 65%, Italia e Germania 64%, Francia 58%, San Marino 42% (quote stimate, `QUOTE`; più bassa è la forza, più locali ci sono).
+
+**Squadre B** (`World.RISERVE`): con `{giovani:true}` la rosa ha `b:1`, età media 20 anni, e resta giovane anche dopo 30 stagioni (20,3).
 
 Assenze in Serie A, in punti interni di forza complessiva: senza il migliore −6,3; 5 riserve al posto di 5 titolari a caso −15,6; al posto dei 5 più deboli −8,0.
 
@@ -71,13 +75,13 @@ Da 0 a 100, 50 neutro; `g.m`. Cambia dopo ogni partita con `aggiornaMorale`:
 
 Effetto: al massimo ±0,75 punti di livello, cioè ±2,5 punti interni se tutta la squadra è a 0 o a 100. Di norma la media di squadra oscilla di ±13, cioè circa ±0,65 punti interni.
 
-Serie A, 300 stagioni:
+Serie A, 900 stagioni per caso, forze del 21 dicembre 2026:
 
-| | Dispersione punti | Punti del campione | Titoli Inter |
-|---|---|---|---|
-| Senza morale, forma 4 | 18,0 | 84,9 | 46% |
-| Con morale, forma 4 | 18,3 | 85,9 | 46% |
-| Con morale, forma 3,5 | 18,2 | 85,4 | 44% |
+| | Dispersione punti | Punti del campione |
+|---|---|---|
+| Senza morale, forma 4 | 18,0 | 85,2 |
+| Con morale, forma 4 | 18,2 | 85,5 |
+| Con morale, forma 3,5 | 18,2 | 85,3 |
 
 La prima versione aveva un effetto doppio (±1,5): nemmeno con la forma a 2,5 la dispersione tornava a 18,0 (18,3). Per questo è stato dimezzato. Il peso è `MOR_MAX`.
 
@@ -98,10 +102,10 @@ Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella d
 | Difensore espulso, 0-4 | 2,4 | 1-4 |
 
 - Distribuzione: 1-3 nel 6,5% dei casi, 4 nell'11%, 5 nel 17,5%, 6 nel 20%, 7 nel 18,5%, 8 nel 17%, 9 nell'8%, 10 nell'1,7%. Tra il migliore e il peggiore della stessa squadra ci sono in media 4,4 punti.
-- Media dell'anno 6,21 ± 0,56; il migliore del campionato 7,8. Inter 6,60, Lecce 6,01. Correlazione con il valore 0,81.
+- Media dell'anno 6,21 ± 0,56; il migliore del campionato 7,8. Inter 6,59, Lecce 5,99. Correlazione con il valore 0,81.
 - Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
 - **Espulsioni**: gli id vanno in `espulsi` (§6 bis).
-- Capocannoniere 28,4 gol: alto, perché nella prova i titolari giocano tutte le 38 partite.
+- Capocannoniere 28 gol: alto, perché nella prova i titolari giocano tutte le 38 partite.
 
 ## 6 bis. Espulsioni
 
@@ -114,7 +118,7 @@ Approvate dall'utente (dicembre 2026), con effetto vero: dal minuto del rosso la
 - **Quando**: più spesso nel finale, il 60% negli ultimi 30 minuti (stima).
 - **Media gol**: invariata (2,71 con e senza): il meno di una squadra compensa il più dell'altra. Non serve ritarare.
 - **Partite già decise** (`sampleScore`): `espulsioniDopo` assegna i rossi a risultato noto, con i rapporti reali per scarto da −3 a +3: 1,75, 1,49, 1,33, 1,00, 0,71, 0,47, 0,20 volte la media. Il risultato non cambia.
-- **Limite**: nella partita a tratti il minuto del rosso è estratto prima dell'inizio, senza guardare il punteggio. Chi sta vincendo largo prende quindi più rossi che nella realtà.
+- **Partita a tratti**: `espulsioni` estrae prima dell'inizio i rossi *possibili*; al loro minuto `scatta(x, scarto)` guarda il punteggio e decide se scattano (`ROSSO_ORA`). Il caso è già estratto, quindi ricaricare un salvataggio non cambia l'esito. Rapporti ottenuti per scarto finale da −3 a +3: 1,82, 1,52, 1,33, 1,00, 0,67, 0,46, 0,20, contro i reali appena sopra.
 - Mancano: squalifica per la partita dopo, ammonizioni, sostituzione dopo il rosso.
 
 ## 7. Interfaccia
@@ -124,7 +128,7 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | Funzione | Restituisce |
 |---|---|
 | `Rosa.seme(base, testo)` | seme proprio di una squadra, indipendente dall'ordine |
-| `Rosa.genera(squadra, paese, rng)` | `{n, paese, modulo, g:[20 giocatori]}`; `paese` come `country` in `leagues.js` |
+| `Rosa.genera(squadra, paese, rng, {giovani}?)` | `{n, paese, modulo, b?, g:[20 giocatori]}`; `paese` come `country` in `leagues.js` |
 | `Rosa.migliorFormazione(rosa, modulo?, assenti?)` | `{modulo, t:[{g, p}]}`; senza modulo usa quello della squadra; `assenti` = elenco di id |
 | `Rosa.forzaDa(formazione)` | `{attAbs, difAbs, qualAbs, qr}` (con meno di 11 giocatori applica l'effetto di un'espulsione per ogni assente), da passare a `Engine.expected` ed `edge` |
 | `Rosa.valore(g, posizione?)`, `Rosa.completo(g)` | valore 0-100; vero/falso |
@@ -133,7 +137,8 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | `Rosa.puntiAttesi(lf, ls)` | punti attesi dai gol attesi |
 | `Rosa.marcatori(formazione, gol, rng)` | elenco di id, uno per gol |
 | `Rosa.daiVoti(formazione, {gf, gs, lf, ls, marcatori, espulsi?, avv}, rng)` | `{id: voto}`, aggiorna `g.s`; `avv` = forza dell'avversaria |
-| `Rosa.espulsioni(formazione, lega, rng)` | `[{t, id}]` per la partita a tratti; `t` da 0 a 1; `lega` = id come `ITA_A` |
+| `Rosa.espulsioni(formazione, lega, rng)` | rossi possibili `[{t, id, u}]` per la partita a tratti; `t` da 0 a 1; `lega` = id come `ITA_A` |
+| `Rosa.scatta(x, scarto)` | vero se il rosso possibile `x` scatta con quello scarto (gol fatti meno subiti dalla sua squadra) |
 | `Rosa.espulsioniDopo(formazione, lega, gf, gs, rng)` | lo stesso per una partita già decisa |
 | `Rosa.effettoRossi(menoCasa, menoOspiti)` | `[kh, ka]` da moltiplicare ai ritmi |
 | `Rosa.aggiornaMorale(rosa, {punti, attesi, titolari, voti})` | modifica `g.m` nella rosa |
@@ -155,14 +160,16 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?}`.
 - **Centrocampisti in attacco**: perdono solo 1 punto di valore in media, quindi sono molto duttili. Un attaccante a centrocampo ne perde 9.
 - Un solo tipo di difensore e di centrocampista: niente terzini, mediani o trequartisti.
 - `riallinea` crea i nuovi arrivati dal nulla: non c'è ancora un mercato in cui un giocatore passa da una squadra all'altra.
-- Nomi: l'elenco di esclusione (`ESCLUSI`) è scritto a memoria e copre i casi ovvi; qualche omonimo di un calciatore reale può sfuggire. Su 3.760 giocatori ci sono circa 180 omonimi tra squadre diverse. I brasiliani hanno nome e cognome, senza soprannomi.
+- Nomi: l'elenco di esclusione (`ESCLUSI`) è scritto a memoria e copre i casi ovvi; qualche omonimo di un calciatore reale può sfuggire. I brasiliani hanno nome e cognome, senza soprannomi.
 - Voti e morale non considerano subentrati, ammonizioni e infortuni, che il motore non ha.
 
 ## 9. Richieste alla sessione principale
 
+**Nuovo paese**: aggiungere la voce in `QUOTE` (`rosa.js`) e, se manca, l'elenco in `nomi.js`. Senza voce si ripiega su Italia, ma `rosa_test.js` fallisce.
+
 1. `src/build.js`: incorporare `nomi.js` e `rosa.js` come `engine.js`, in quest'ordine, togliendo la riga `if(typeof module...`.
 2. Salvare le rose nello stato della carriera: dopo la prima stagione non si ricostruiscono dal solo seme.
-3. **Doppio conteggio**: se si attiva il morale, abbassare la forma stagionale (`sigma`). In Serie A 3,5 al posto di 4 riporta tutto quasi ai valori senza morale (18,2 contro 18,0). Nelle altre leghe non è stato verificato: togliere 0,5 è solo il punto di partenza.
+3. **Doppio conteggio**: se si attiva il morale, abbassare la forma stagionale (`sigma`). In Serie A 3,5 al posto di 4 riporta il campione ai valori senza morale. Nelle altre leghe non è stato verificato: togliere 0,5 è solo il punto di partenza.
 4. La forma stagionale va sommata al risultato di `forzaDa`, non alla forza tarata.
-5. **Espulsioni** (approvate dall'utente): applicare `docs/innesto_espulsioni.diff` a `src/carriera.js` (fatto sul commit 001ce13). Serve una funzione `formazione(W, LEGHE, squadra)` che dia la formazione dalla rosa salvata, e `Rosa` tra le dipendenze. Provato su una copia: `carriera_test.js` superato, 456 partite senza rossi persi, ripresa da salvataggio identica. In pagina va mostrato l'evento `{t, k:"rosso", c, g}`. Le partite in corso nei salvataggi vecchi non hanno `rossi`: vanno rifiutate o completate con `[]`. Contare l'uomo in meno una volta sola: o `effettoRossi` o `forzaDa` con dieci giocatori, non entrambi.
+5. **Espulsioni** (approvate dall'utente): applicare `docs/innesto_espulsioni.diff` a `src/carriera.js` (fatto sul commit 001ce13). Serve una funzione `formazione(W, LEGHE, squadra)` che dia la formazione dalla rosa salvata, e `Rosa` tra le dipendenze. Provato su una copia: `carriera_test.js` superato, 456 partite senza rossi persi né pause a vuoto, ripresa da salvataggio identica. L'innesto è cambiato dopo il commit 22afec8: usare questa versione. In pagina va mostrato l'evento `{t, k:"rosso", c, g}`. Le partite in corso nei salvataggi vecchi non hanno `rossi`: vanno rifiutate o completate con `[]`. Contare l'uomo in meno una volta sola: o `effettoRossi` o `forzaDa` con dieci giocatori, non entrambi.
 6. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.

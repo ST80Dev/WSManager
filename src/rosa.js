@@ -89,6 +89,9 @@ var QUOTE={
  Italia:{loc:"ITA",min:.42,max:.85,altri:{BRA:6,ARG:8,FRA:8,ESP:6,GER:3,POR:4,NED:4,BEL:3,NGA:4,SEN:5,CIV:4,GHA:4,MAR:4,SRB:5,CRO:5,ALB:6,POL:4,SWE:3,DEN:4,URU:3}},
  Inghilterra:{loc:"ENG",min:.38,max:.80,altri:{SCO:9,IRL:12,WAL:10,FRA:8,NED:5,BEL:4,GER:4,POR:6,ESP:6,BRA:6,ARG:4,NGA:5,SEN:3,CIV:3,GHA:4,MAR:2,DEN:5,SWE:4,SRB:2,CRO:2,POL:3,URU:2}},
  Brasile:{loc:"BRA",min:.86,max:.95,altri:{ARG:10,URU:7,POR:1}},
+ Spagna:{loc:"ESP",min:.50,max:.82,altri:{ARG:10,FRA:8,POR:7,BRA:7,URU:5,COL:4,MAR:5,SEN:3,NGA:2,GHA:2,CIV:2,GER:2,NED:2,BEL:2,CRO:2,SRB:2,ITA:2,ENG:1,DEN:1,SWE:1}},
+ Germania:{loc:"GER",min:.42,max:.80,altri:{AUT:10,FRA:8,TUR:7,NED:5,DEN:5,CRO:4,BEL:4,POL:4,ESP:3,BRA:3,SWE:3,SRB:3,ALB:3,CIV:3,GHA:3,NGA:3,SEN:2,MAR:2,ENG:2,POR:2,ITA:2}},
+ Francia:{loc:"FRA",min:.42,max:.72,altri:{SEN:10,CIV:8,MAR:6,MLI:7,BRA:6,POR:5,BEL:5,GHA:4,NGA:4,ESP:3,ARG:4,DEN:3,NED:3,ENG:2,CRO:2,SRB:2,SWE:2,URU:1,COL:2,ITA:1}},
  "San Marino":{loc:"SMR",min:.40,max:.40,altri:{ITA:50,ALB:3,ARG:2,SEN:1,MAR:1}}
 };
 function nazionalita(paese,F,rng){
@@ -122,7 +125,8 @@ function estranee(g,rng){
   if(TIPO[g.r][PAR]==="e")g.a[PAR]=1+Math.floor(3*rng());
   if(g._p.compl&&e.length&&k>=14){var q=e[Math.floor(rng()*e.length)];g.a[q]=Math.round(lim(13+4*rng(),12,k-1))}
 }
-function eta0(rng){return Math.round(lim(26+4.6*gauss(rng),17,37))}
+/* squadre B (rosa.b = 1): quasi tutti sotto i 23 anni */
+function eta0(rng,b){var z=gauss(rng);return Math.round(b?lim(20.3+1.8*z,17,25):lim(26+4.6*z,17,37))}
 function giocatore(r,naz,eta,liv,rng,usati){
   var g={id:Math.floor(rng()*1048576).toString(36)+"-"+Math.floor(rng()*1073741824).toString(36),n:N.crea(naz,rng,usati),naz:naz,eta:eta,r:r,a:[1,1,1,1,1,1,1,1],v:0,m:50};
   liv=lim(liv,8,97);g._p=profilo(r,liv,rng);g._l=liv;
@@ -173,7 +177,9 @@ function ritocca(rosa,sq,rng){
 function quota(r,ea,ed){return COMP*(PA[r]*ea+PD[r]*ed)/(PA[r]+PD[r])}
 
 /* ---- generazione della rosa ---- */
-function genera(sq,paese,rng){
+/* o = {giovani:true} per le squadre B */
+function genera(sq,paese,rng,o){
+  var B=!!(o&&o.giovani);
   var modulo=pesca({"4-4-2":25,"4-3-3":27,"3-5-2":18,"4-5-1":15,"5-3-2":7,"3-4-3":8},rng);
   var F=forza(sq),base=LIV0+COMP*(sq.attAbs+sq.difAbs)/2,usati={},g=[],M=MODULI[modulo],Q=ROSTER[modulo],i;
   RUOLI.forEach(function(r){
@@ -181,9 +187,9 @@ function genera(sq,paese,rng){
     var peggio=Math.min.apply(null,z);
     /* riserve: sotto la media dei titolari, ma non sopra il titolare più debole del reparto */
     for(i=M[r];i<Q[r];i++)z.push(Math.min(-RIS+4.5*gauss(rng),peggio-0.5-2.5*rng()));
-    z.forEach(function(x){g.push(giocatore(r,nazionalita(paese,F,rng),Math.max(eta0(rng),x>3?21:17),base+x,rng,usati))});
+    z.forEach(function(x){g.push(giocatore(r,nazionalita(paese,F,rng),Math.max(eta0(rng,B),x>3?(B?19:21):17),base+x,rng,usati))});
   });
-  var rosa={n:sq.n,paese:paese,modulo:modulo,g:g};
+  var rosa={n:sq.n,paese:paese,modulo:modulo,g:g};if(B)rosa.b=1;
   for(i=0;i<14;i++){ /* tutto continuo: si spostano i livelli finché attacco e difesa tornano */
     var e=errori(migliorFormazione(rosa),sq);if(Math.abs(e[0])+Math.abs(e[1])<0.3)break;
     g.forEach(function(x){x._l=lim(x._l+1.1*quota(x.r,e[0]+0.5*(e[0]-e[1]),e[1]+0.5*(e[1]-e[0])),6,99);caratteristiche(x,x._l)});
@@ -207,14 +213,14 @@ function arrivo(rosa,r,liv,giovane,rng){
 function mediaDi(l){return l.reduce(function(s,g){return s+valEsatto(g)},0)/Math.max(1,l.length)}
 /* un anno in più: crescita, declino, ritiri e giovani al loro posto. Restituisce una rosa nuova con ritirati e giovani (elenchi di giocatori) */
 function invecchia(rosa,rng){
-  var out={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:[]},via=[],nuovi=[],rm=mediaDi(rosa.g);
+  var out={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:[]},B=rosa.b===1,via=[],nuovi=[],rm=mediaDi(rosa.g);if(B)out.b=1;
   /* senza correzione ricambi e ritocchi appiattiscono la rosa negli anni: se i titolari si somigliano troppo, i forti crescono un po' di più e i deboli un po' meno */
   var ti={},tt=migliorFormazione(rosa).t.map(function(x){ti[x.g.id]=1;return valEsatto(x.g)}),tm=tt.reduce(function(a,b){return a+b},0)/tt.length;
   var ds=Math.sqrt(tt.reduce(function(a,b){return a+(b-tm)*(b-tm)},0)/tt.length),apre=lim((AMP-ds)*0.11,0,0.45);
   rosa.g.forEach(function(g0){
     var g=copia(g0);g.eta++;g.m=Math.round(50+(g.m-50)*0.5);
     var e=g.r==="P"?g.eta-3:g.eta;
-    if(rng()<ritiro(e)){via.push(g0);return}
+    if(rng()<(B?(g.eta>=25?1:g.eta>=23?.6:0):ritiro(e))){via.push(g0);return} /* nelle squadre B chi cresce va altrove */
     var v0=valEsatto(g0),d=curva(e)+2.2*gauss(rng)+(ti[g0.id]?apre*lim(v0-tm,-12,12):0.2*lim(tm-10.5-v0,-10,10)); /* le riserve restano a distanza costante */
     for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"){var x=d/5*(d<0?USURA[j]:1);g.a[j]=lim(Math.floor(g.a[j]+x+rng()),1,20)}
     if(rng()<0.15)g.a[CRT]=lim(g.a[CRT]+(g.eta<30||rng()<.5?1:-1),1,20); /* il Carattere matura piano */
@@ -232,7 +238,7 @@ function invecchia(rosa,rng){
 /* porta la rosa alla nuova forza della squadra: da 1 a 4 cambi, poi piccoli ritocchi a tutti.
    Restituisce {rosa,partiti,arrivati,errore}; la rosa ricevuta non viene modificata. */
 function riallinea(rosa,sq,rng){
-  var R={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:rosa.g.map(copia)},partiti=[],arrivati=[];
+  var R={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:rosa.g.map(copia)},partiti=[],arrivati=[];if(rosa.b===1)R.b=1;
   var base=LIV0+COMP*(sq.attAbs+sq.difAbs)/2;
   var e=errori(migliorFormazione(neutra(R)),sq),k=Math.min(4,1+Math.floor((Math.abs(e[0])+Math.abs(e[1]))/2/6+rng()));
   for(var i=0;i<k;i++){
@@ -241,12 +247,12 @@ function riallinea(rosa,sq,rng){
     var l=R.g.filter(function(g){return arrivati.indexOf(g)<0}).map(function(g){
       var tit=ids.indexOf(g.id)>=0,x=valEsatto(g)-base,q=quota(g.r,ea,ed);
       /* se serve crescere esce chi rende meno del dovuto, se serve scendere chi vale di più; le riserve vecchie escono comunque */
-      return{g:g,tit:tit,s:(q>0?-x:x)*Math.abs(q)*(tit?1:.4)+(g.eta>31?3:0)+(tit?0:2)+5*rng()}}).sort(function(a,b){return b.s-a.s});
+      return{g:g,tit:tit,s:(q>0?-x:x)*Math.abs(q)*(tit?1:.4)+(g.eta>(rosa.b===1?22:31)?3:0)+(tit?0:2)+5*rng()}}).sort(function(a,b){return b.s-a.s});
     var c=l[0];if(!c)break;
     /* il sostituto: titolari sparsi quanto i titolari veri, riserve vicine al livello delle riserve */
     var spinta=lim(4*quota(c.g.r,ea,ed),-9,9),liv=c.tit?base+spinta+SD_TIT*lim(gauss(rng),-2,2):base-RIS-3+4*gauss(rng);
     R.g.splice(R.g.indexOf(c.g),1);partiti.push(c.g);
-    var y=arrivo(R,c.g.r,lim(liv,8,97),rng()<(c.tit?.1:.4),rng);arrivati.push(y);R.g.push(y);
+    var y=arrivo(R,c.g.r,lim(liv,8,97),rosa.b===1||rng()<(c.tit?.1:.4),rng);arrivati.push(y);R.g.push(y);
   }
   /* il resto della distanza, un po' a tutti: +/-1 su alcune caratteristiche a caso */
   for(i=0;i<3;i++){
@@ -328,6 +334,7 @@ function controlla(rosa){
   if(!testo(rosa.n,60))er.push("nome della squadra non valido");
   if(!testo(rosa.paese,40))er.push("paese non valido");
   if(typeof rosa.modulo!=="string"||!ha(MODULI,rosa.modulo))er.push("modulo non valido");
+  if(rosa.b!==undefined&&rosa.b!==1)er.push("indicazione di squadra B non valida");
   if(!Array.isArray(rosa.g)||rosa.g.length<11||rosa.g.length>40){er.push("numero di giocatori non valido");return er}
   for(var i=0;i<rosa.g.length;i++){
     var g=rosa.g[i],q="giocatore "+(i+1)+": ",k;
@@ -358,28 +365,35 @@ var ROSSI={ITA_A:.097,ITA_B:.123,ENG_1:.058,ENG_2:.056,ENG_3:.068,ENG_4:.075,GER
 var DOPPIO=.55; /* quanto è probabile il secondo rosso rispetto al primo: doppi reali una volta ogni 108 partite */
 var PESO_ROSSO={P:.5,D:3,C:2.2,A:1.3};
 /* a cose fatte: chi perde ha più rossi, chi vince largo quasi nessuno. Rapporti con la media, stessi dati, per scarto da -3 a +3 */
+/* a partita in corso: quanto è più probabile un rosso secondo il punteggio del momento, da -3 a +3 */
+var ROSSO_ORA=[1.03,1.09,1.35,0.99,0.68,0.48,0.13];
 var ROSSO_ESITO=[1.75,1.49,1.33,1.00,0.71,0.47,0.20];
 function chiEspulso(f,fuori,rng){
   var w={};f.t.forEach(function(x){if(fuori.indexOf(x.g.id)<0)w[x.g.id]=PESO_ROSSO[x.p]*(1.8-0.08*x.g.a[CRT])}); /* poco Carattere = più rischio */
   return pesca(w,rng);
 }
-/* espulsioni di una squadra: [{t,id}] in ordine di tempo, quasi sempre vuoto. mult = quanto è più probabile del normale */
-function espulsioni(f,lega,rng,mult){
-  var p=(ROSSI[lega]||ROSSI_ALTRI)*(mult||1);p/=1+DOPPIO*p;var o=[],fuori=[];
-  for(var i=0;i<2;i++){ /* al massimo due; la seconda, a gioco più prudente, è molto più rara */
+/* p = probabilità del primo rosso; il secondo ha DOPPIO x p */
+function estraiRossi(f,p,rng){
+  var o=[],fuori=[];
+  for(var i=0;i<2;i++){
     if(rng()>=(i?DOPPIO*p:p))break;
     var id=chiEspulso(f,fuori,rng);fuori.push(id);
-    o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.55)))/1e4,id:id}); /* più spesso nel finale */
+    o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.55)))/1e4,id:id,u:Math.round(1e4*rng())/1e4}); /* più spesso nel finale */
   }
   return o.sort(function(a,b){return a.t-b.t});
 }
-/* partite già decise (sampleScore): espulsioni coerenti col risultato, senza cambiarlo */
-function espulsioniDopo(f,lega,gf,gs,rng){return espulsioni(f,lega,rng,ROSSO_ESITO[lim(gf-gs,-3,3)+3])}
+/* partita a tratti: rossi POSSIBILI di una squadra, [{t,id,u}] in ordine di tempo. Ne escono più del vero:
+   al minuto t decide scatta(), guardando il punteggio. u è il caso già estratto, così la ripresa da un salvataggio non cambia nulla. */
+function espulsioni(f,lega,rng){var p=(ROSSI[lega]||ROSSI_ALTRI)*Math.max.apply(null,ROSSO_ORA);return estraiRossi(f,p,rng)}
+/* il rosso possibile x diventa vero? scarto = gol fatti meno subiti in quel momento dalla squadra di x */
+function scatta(x,scarto){return x.u<ROSSO_ORA[lim(scarto,-3,3)+3]/Math.max.apply(null,ROSSO_ORA)}
+/* partite già decise (sampleScore): espulsioni [{t,id,u}] coerenti col risultato, senza cambiarlo; valgono tutte */
+function espulsioniDopo(f,lega,gf,gs,rng){var p=(ROSSI[lega]||ROSSI_ALTRI)*ROSSO_ESITO[lim(gf-gs,-3,3)+3];return estraiRossi(f,p/(1+DOPPIO*p),rng)}
 /* moltiplicatori [casa, ospiti] dei ritmi di gol con nc uomini in meno in casa e no tra gli ospiti: da moltiplicare a kh e ka */
 function effettoRossi(nc,no){return [Math.pow(ROSSO.suo,nc)*Math.pow(ROSSO.avv,no),Math.pow(ROSSO.suo,no)*Math.pow(ROSSO.avv,nc)]}
 
-return {CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,parolaMorale:parolaMorale,
-  config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX}};
+return {PAESI:Object.keys(QUOTE),NAZIONI:function(p){return QUOTE[p]?[QUOTE[p].loc].concat(Object.keys(QUOTE[p].altri)):[]},CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
+  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,parolaMorale:parolaMorale,
+  config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;
