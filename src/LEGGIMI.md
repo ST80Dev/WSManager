@@ -9,12 +9,15 @@ Pipeline (Node.js, nessuna dipendenza esterna):
 4. `node build.js`     costruisce la pagina unica ../index.html da page.html + engine.js + dati + bandiere
 
 Verifiche: `node test.js` (banco di prova per lega), `node scorestats.js ITA_A 400` (0-0, gol/gol...),
-`LG=ITA_A node check.js` (rimescolamento tra stagioni), `node decenni.js ITA` (decenni di fila con blasone, promozioni e retrocessioni), `node tails.js 0.72` (goleade).
+`LG=ITA_A node check.js` (rimescolamento tra stagioni), `node world_test.js` (calendario, scambi, salvataggi), `node decenni.js` (decenni di fila; circa 30 secondi), `node tails.js 0.72` (goleade).
 
 File principali
+- carriera.js   carriera dell'utente: partita a tratti, atteggiamento, obiettivo, fiducia, offerte (prove: node carriera_test.js)
+- world.js      stato di gioco: settimane, spareggi, promozioni, passaggio d'anno, controllo dei salvataggi
 - engine.js     motore partita (gol per gol, Dixon-Coles, rallentamento, spinta di chi è sotto, qualità)
 - ratings.js    forze squadra: gol + punti, storia, promosse/retrocesse, livelli di lega (ClubElo)
 - leagues.js    configurazione leghe (zone, regole, forma stagionale)
 - calibrate.js  taratura su dispersione dei punti e media gol reali
+- eur_data.js   classifiche di Spagna, Germania e Francia, generate da ../studi/europa/genera.py (SOLO=ESP,GER,FRA node calibrate.js tara solo quelle)
 - eng_data.js   classifiche inglesi; elo_ef.js dati elofootball (non usati per i livelli: scala diversa)
 - page.html     interfaccia; flags/ bandiere flag-icons (MIT)

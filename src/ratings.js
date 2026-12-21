@@ -94,7 +94,7 @@ const UEFA_SMR = { team:"Tre Fiori", matches:[
   ["Larne (NIR) 2026",42,0,1,1,1],["Larne (NIR) 2026",42,1,2,0,1],
   ["Drita (KOS) 2026",44,1,4,1,1],["Drita (KOS) 2026",44,0,5,0,1]]};
 
-Object.assign(SRC, require('./eng_data.js'));
+Object.assign(SRC, require('./eng_data.js'), require('./eur_data.js'));
 
 const LEAGUES = {
   BRA_A: { cur: "BRA_A_26", prev: ["BRA_A_25","BRA_B_25"] },
@@ -106,6 +106,13 @@ const LEAGUES = {
   ENG_2: { cur: "ENG_2_27", prev: ["ENG_2_26","ENG_1_26","ENG_3_26"], older: [["ENG_2_25",0.25],["ENG_2_24",0.125]] },
   ENG_3: { cur: "ENG_3_27", prev: ["ENG_3_26","ENG_2_26","ENG_4_26"], older: [["ENG_3_25",0.25],["ENG_3_24",0.125]] },
   ENG_4: { cur: "ENG_4_27", prev: ["ENG_4_26","ENG_3_26"], older: [["ENG_4_25",0.25],["ENG_4_24",0.125]] },
+  ESP_1: { cur: "ESP_1_27", prev: ["ESP_1_26", "ESP_2_26"], older: [["ESP_1_25",0.25],["ESP_1_24",0.125]] },
+  ESP_2: { cur: "ESP_2_27", prev: ["ESP_2_26", "ESP_1_26"], older: [["ESP_2_25",0.25],["ESP_2_24",0.125]] },
+  GER_1: { cur: "GER_1_27", prev: ["GER_1_26", "GER_2_26"], older: [["GER_1_25",0.25],["GER_1_24",0.125]] },
+  GER_2: { cur: "GER_2_27", prev: ["GER_2_26", "GER_1_26", "GER_3_26"], older: [["GER_2_25",0.25],["GER_2_24",0.125]] },
+  GER_3: { cur: "GER_3_27", prev: ["GER_3_26", "GER_2_26"], older: [["GER_3_25",0.25],["GER_3_24",0.125]] },
+  FRA_1: { cur: "FRA_1_27", prev: ["FRA_1_26", "FRA_2_26"], older: [["FRA_1_25",0.25],["FRA_1_24",0.125]] },
+  FRA_2: { cur: "FRA_2_27", prev: ["FRA_2_26", "FRA_1_26"], older: [["FRA_2_25",0.25],["FRA_2_24",0.125]] },
 };
 // passaggi di stagione usati per misurare i divari tra serie adiacenti: [serie superiore, inferiore, stagione nuova, stagione vecchia]
 const TRANSITIONS = {
@@ -114,6 +121,10 @@ const TRANSITIONS = {
   "ENG_1|ENG_2": [["27","26"],["26","25"],["25","24"]],
   "ENG_2|ENG_3": [["27","26"],["26","25"],["25","24"]],
   "ENG_3|ENG_4": [["27","26"],["26","25"],["25","24"]],
+  "ESP_1|ESP_2": [["27","26"],["26","25"],["25","24"]],
+  "GER_1|GER_2": [["27","26"],["26","25"],["25","24"]],
+  "GER_2|GER_3": [["27","26"],["26","25"],["25","24"]],
+  "FRA_1|FRA_2": [["27","26"],["26","25"],["25","24"]],
 };
 
 let CAL={}; try{CAL=JSON.parse(fs.readFileSync(__dirname+"/calib.json"))}catch(e){}
@@ -177,8 +188,8 @@ function gapPair(A,B){
   return {gap,raw:den?num/den:null,games:den,detail,up,down};
 }
 const GAP_BRA=gapPair("BRA_A","BRA_B"), GAP_ITA=gapPair("ITA_A","ITA_B");
-const GAP_E12=gapPair("ENG_1","ENG_2"), GAP_E23=gapPair("ENG_2","ENG_3"), GAP_E34=gapPair("ENG_3","ENG_4");
-const BOUND={"BRA_A|BRA_B":GAP_BRA,"ITA_A|ITA_B":GAP_ITA,"ENG_1|ENG_2":GAP_E12,"ENG_2|ENG_3":GAP_E23,"ENG_3|ENG_4":GAP_E34};
+const BOUND={}, GAP_DI={}; // GAP_DI: divario con la serie superiore, per serie inferiore
+for(const c of Object.keys(TRANSITIONS)){const [a,b]=c.split("|");GAP_DI[b]=BOUND[c]=gapPair(a,b);}
 function moverPrior(from,to,up){const b=up?BOUND[to+"|"+from]:BOUND[from+"|"+to];if(!b)return up?PRIOR_PROMOTED:PRIOR_RELEGATED;return up?b.up:b.down;}
 
 // livelli assoluti (log). Il divario tra paesi non ha dati diretti qui: stima, da tarare.
@@ -193,7 +204,9 @@ const LEVEL = {
 // ClubElo usa la scala Elo classica: 100 punti = circa 10 punti interni (stesso punteggio atteso in campo neutro),
 // cioè 0,25 in scala log per lato. (elofootball.com usa una scala circa 1,6 volte più larga: non è confrontabile.)
 // Championship e Serie B: medie ricalcolate includendo Bolton e le quattro neopromosse in B che il sito elencava in C.
-const ELO = { ITA_A:1739, ITA_B:1542, ENG_1:1838, ENG_2:1606, ENG_3:1493, ENG_4:1388, BRA_A:1718, BRA_B:1611 };
+const ELO = { ITA_A:1739, ITA_B:1542, ENG_1:1838, ENG_2:1606, ENG_3:1493, ENG_4:1388, BRA_A:1718, BRA_B:1611,
+  // Spagna, Germania e Francia: clubelo.com/Ranking del 21 dicembre 2026 (studi/europa). GER_3: 1478 su 17 squadre, corretto per le tre neopromosse assenti (stimate 1430)
+  ESP_1:1766, ESP_2:1618, GER_1:1751, GER_2:1594, GER_3:1471, FRA_1:1715, FRA_2:1541 };
 const ELO_SMR_TOP3 = { names:["Virtus","La Fiorita","Tre Fiori"], mean:(1136+1102+966)/3 }; // solo 3 club coperti, dati 2025
 const ELO_TO_LOG = 0.25/100;
 for (const lg of Object.keys(ELO)) if (lg!=="ITA_A") LEVEL[lg] = LEVEL.ITA_A + (ELO[lg]-ELO.ITA_A)*ELO_TO_LOG;
@@ -253,7 +266,7 @@ const R = {};
 for (const lg of Object.keys(out)){
   setSoft(lg);
   const lvl=+(BASE+SC*out[lg].level).toFixed(2);
-  R[lg]={level:lvl,k:K(lg),gap:({BRA_B:GAP_BRA,ITA_B:GAP_ITA,ENG_2:GAP_E12,ENG_3:GAP_E23,ENG_4:GAP_E34}[lg]||{}).gap||null,teams:out[lg].teams.map(t=>({
+  R[lg]={level:lvl,k:K(lg),gap:(GAP_DI[lg]||{}).gap||null,teams:out[lg].teams.map(t=>({
     n:t.n,
     att:+soft(SC*K(lg)*t.a).toFixed(1), dif:+soft(SC*K(lg)*t.d).toFixed(1),
     qual:+soft(SC*K(lg)*t.sp/2).toFixed(1),   // qualità: forza dai punti, stessa scala per lato di attacco e difesa
@@ -263,7 +276,7 @@ for (const lg of Object.keys(out)){
 }
 fs.writeFileSync(__dirname+"/ratings.json",JSON.stringify(R));
 
-for(const [n,g] of [["BRA A-B",GAP_BRA],["ITA A-B",GAP_ITA],["ENG 1-2",GAP_E12],["ENG 2-3",GAP_E23],["ENG 3-4",GAP_E34]])console.log("Divario",n,"per lato:",g.gap.toFixed(3),"| promossa tipica",g.up.toFixed(2),"retrocessa tipica",g.down.toFixed(2),"(dati grezzi",g.raw&&g.raw.toFixed(3),"su",g.games,"partite,",g.detail.length,"squadre)");
+for(const [n,g] of Object.entries(BOUND))console.log("Divario",n,"per lato:",g.gap.toFixed(3),"| promossa tipica",g.up.toFixed(2),"retrocessa tipica",g.down.toFixed(2),"(dati grezzi",g.raw&&g.raw.toFixed(3),"su",g.games,"partite,",g.detail.length,"squadre)");
 console.log("Divario A-B Brasile per lato:",GAP_BRA.gap.toFixed(3),"(dati grezzi",GAP_BRA.raw&&GAP_BRA.raw.toFixed(3),"su",GAP_BRA.games,"partite)");
 console.log(GAP_BRA.detail);
 console.log("Divario A-B Italia per lato:",GAP_ITA.gap.toFixed(3),"(dati grezzi",GAP_ITA.raw&&GAP_ITA.raw.toFixed(3),"su",GAP_ITA.games,"partite)");
