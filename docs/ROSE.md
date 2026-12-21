@@ -155,7 +155,7 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?}`.
 
 ## 8. Limiti
 
-- **Le assenze pesano forse troppo.** È la conseguenza della compressione: con rose che si sovrappongono, un punto di valore in un titolare vale circa 0,3 punti interni. Riserve più vicine ai titolari ridurrebbero l'effetto, ma anche la varietà.
+- **Le assenze pesano molto, per scelta.** È la conseguenza della compressione: con rose che si sovrappongono, un punto di valore in un titolare vale circa 0,3 punti interni. Riserve più vicine ai titolari ridurrebbero l'effetto (da 6,3 a circa 4 per il migliore), ma anche la varietà: proposta valutata e scartata dall'utente, si resta a 6,3.
 - **Cambiare modulo può convenire**: il migliore degli altri cinque vale in media +2,1 punti interni, perché la taratura è fatta sul modulo della squadra. Uno a caso −0,5.
 - **Centrocampisti in attacco**: perdono solo 1 punto di valore in media, quindi sono molto duttili. Un attaccante a centrocampo ne perde 9.
 - Un solo tipo di difensore e di centrocampista: niente terzini, mediani o trequartisti.
