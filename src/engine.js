@@ -1,0 +1,165 @@
+var Engine=(function(){
+"use strict";
+var SC=40, RHO=-0.08, NCORR=0, TRAIL=1.2, WAITK=1.3, MAXG=10, SIGMA=4, SAT=18, NOISE=0.15, EASE=0.72, EASE_K=6, W_Q=0.60, BETA=1.15;
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pois(k,l){var p=Math.exp(-l);for(var i=1;i<=k;i++)p*=l/i;return p}
+
+/* qualità: probabilità (con segno, + per la squadra di casa) di un gol decisivo nelle partite in bilico.
+   Usa solo la differenza tra qualità e forza dai gol: il livello della lega è già in attacco e difesa. */
+function edge(H,A){
+  var q=2*W_Q*((H.qr||0)-(A.qr||0))/SC;
+  return Math.max(-0.5,Math.min(0.5,BETA*q));
+}
+/* gol attesi: forze assolute (livello + scarto) sulla scala 40 = fattore e */
+function expected(H,A,opt){
+  opt=opt||{};
+  var mu=opt.mu, r=opt.neutral?1:opt.homeRatio;
+  var lh=mu*Math.sqrt(r)*Math.exp((H.attAbs-A.difAbs)/SC);
+  var la=mu/Math.sqrt(r)*Math.exp((A.attAbs-H.difAbs)/SC);
+  return [Math.max(.03,SAT*Math.tanh(lh/SAT)),Math.max(.03,SAT*Math.tanh(la/SAT))];
+}
+/* limite di gol considerato: cresce con i gol attesi, così non c'è un tetto fisso */
+function gmax(l){return Math.max(MAXG,Math.ceil(l+6*Math.sqrt(l)+4))}
+function pmf(l,M){var a=[Math.exp(-l)];for(var i=1;i<=M;i++)a.push(a[i-1]*l/i);return a}
+function tau(i,j,lh,la){if(i>1||j>1)return 1;if(i===0&&j===0)return 1-lh*la*RHO;if(i===0)return 1+lh*RHO;if(j===0)return 1+la*RHO;return 1-RHO}
+/* matrice punteggi Dixon-Coles (non normalizzata) aggiunta a acc con peso w */
+function addMatrix(acc,lh,la,w){
+  var MH=gmax(lh),MA=gmax(la),ph=pmf(lh,MH),pa=pmf(la,MA),s=0,i,j,tmp=[];
+  for(i=0;i<=MH;i++){tmp.push([]);for(j=0;j<=MA;j++){var p=tau(i,j,lh,la)*ph[i]*pa[j];if(p<0)p=0;tmp[i].push(p);s+=p}}
+  for(i=0;i<=MH;i++){if(!acc[i])acc[i]=[];for(j=0;j<=MA;j++)acc[i][j]=(acc[i][j]||0)+w*tmp[i][j]/s}
+  return acc;
+}
+/* fattore casuale della singola partita: moltiplicatore lognormale di media 1 sui gol attesi */
+function noiseMul(rng,s){var u=1-rng(),v=rng();return Math.exp(s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)-s*s/2)}
+/* estrae un risultato simulando la partita gol per gol.
+   Chi è avanti di più di 2 reti rallenta: il suo ritmo si moltiplica per EASE a ogni gol di vantaggio in più.
+   La correzione Dixon-Coles sui punteggi bassi è applicata per accettazione/rifiuto. */
+function sampleScore(lh,la,rng,noise,ease,qEdge){
+  var s=noise===undefined?NOISE:noise, E0=ease===undefined?EASE:ease;
+  if(s>0){ /* fattore casuale: una parte comune alla partita (ritmo) e una parte propria di ciascuna squadra */
+    var z0=gauss(rng),c=Math.sqrt(NCORR),c1=Math.sqrt(1-NCORR);
+    lh*=Math.exp(s*(c*z0+c1*gauss(rng))-s*s/2); la*=Math.exp(s*(c*z0+c1*gauss(rng))-s*s/2);}
+  /* il rallentamento si attenua quando i gol attesi sono altissimi: contro dilettanti si continua a segnare */
+  function easeFor(l){return 1-(1-E0)/(1+(l/EASE_K)*(l/EASE_K))}
+  var eh=easeFor(lh), ea=easeFor(la);
+  var tmax=Math.max(1,1-lh*la*RHO,1-RHO,1+lh*RHO,1+la*RHO);
+  for(var tries=0;tries<50;tries++){
+    var t=0,gh=0,ga=0;
+    while(true){
+      var L=gh-ga, rh=L>2?lh*Math.pow(eh,L-2):lh, ra=-L>2?la*Math.pow(ea,-L-2):la;
+      /* chi è sotto di uno o due gol spinge e segna di più */
+      if(L<0&&L>=-2)rh*=TRAIL; else if(L>0&&L<=2)ra*=TRAIL;
+      var R=rh+ra;
+      t+=(WAITK===1?-Math.log(1-rng()):gammaS(WAITK,rng)/WAITK)/R; if(t>1)break;
+      if(rng()*R<rh)gh++;else ga++;
+    }
+    var tv=tau(gh,ga,lh,la); if(tv<0)tv=0;
+    if(rng()*tmax<=tv)return decisive(gh,ga,qEdge,rng);
+  }
+  return decisive(gh,ga,qEdge,rng);
+}
+/* gol decisivo: se la partita è pari o con un gol di scarto, la squadra con più qualità può segnare ancora */
+function decisive(gh,ga,q,rng){
+  if(!q||Math.abs(gh-ga)>1)return[gh,ga];
+  if(rng()<Math.abs(q)){if(q>0&&gh<=ga)gh++;else if(q<0&&ga<=gh)ga++;}
+  return[gh,ga];
+}
+/* attesa tra un gol e l'altro: Gamma di media 1 (forma k>1 = gol più regolari di un Poisson puro) */
+function gammaS(k,rng){var d=k-1/3,c=1/Math.sqrt(9*d);while(true){var x,v;do{x=gauss(rng);v=1+c*x}while(v<=0);v=v*v*v;var u=rng();
+  if(u<1-0.0331*x*x*x*x||Math.log(u)<0.5*x*x+d*(1-v+Math.log(v)))return d*v}}
+function gauss(rng){var u=1-rng(),v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+/* forma stagionale: ogni squadra oscilla attorno alla sua forza per tutta la stagione */
+function seasonForm(teams,rng,sigma){
+  var sg=sigma===undefined?SIGMA:sigma;
+  return teams.map(function(t){var c={};for(var k in t)c[k]=t[k];
+    c.fa=sg*gauss(rng);c.fd=sg*gauss(rng);c.attAbs=t.attAbs+c.fa;c.difAbs=t.difAbs+c.fd;return c});
+}
+/* probabilità di una partita: 40.000 simulazioni con seme fisso, così il risultato mostrato è stabile */
+function outcome(lh,la,noise,qEdge){
+  var rng=mulberry32(20261013),N=40000,p1=0,px=0,p2=0,cnt={},gh=0,ga=0;
+  for(var i=0;i<N;i++){var sc=sampleScore(lh,la,rng,noise,undefined,qEdge);gh+=sc[0];ga+=sc[1];
+    if(sc[0]>sc[1])p1++;else if(sc[0]===sc[1])px++;else p2++;var k=sc[0]+"-"+sc[1];cnt[k]=(cnt[k]||0)+1}
+  var top=Object.keys(cnt).map(function(k){var p=k.split("-");return[+p[0],+p[1],cnt[k]/N]}).sort(function(a,b){return b[2]-a[2]});
+  return {p1:p1/N,px:px/N,p2:p2/N,top:top.slice(0,5),gh:gh/N,ga:ga/N};
+}
+
+/* calendario round robin andata/ritorno */
+function schedule(n,rng){
+  var i,r,arr=[];for(i=0;i<n;i++)arr.push(i);
+  for(i=n-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}
+  var and=[];
+  for(r=0;r<n-1;r++){var g=[];
+    for(i=0;i<n/2;i++){var h=arr[i],a=arr[n-1-i];if((r+i)%2===1){var x=h;h=a;a=x}g.push({h:h,a:a})}
+    and.push(g);arr=[arr[0],arr[n-1]].concat(arr.slice(1,n-1));}
+  return and.concat(and.map(function(g){return g.map(function(m){return{h:m.a,a:m.h}})}));
+}
+
+/* classifica. rule "BRA": punti, vittorie, DR, GF. rule "ITA": punti, classifica avulsa (punti e DR negli scontri diretti), DR, GF */
+function standings(n,matches,rule,names){
+  var t=[],i;
+  for(i=0;i<n;i++)t.push({i:i,pg:0,v:0,x:0,p:0,gf:0,gs:0,pt:0,f:[]});
+  for(i=0;i<matches.length;i++){
+    var m=matches[i],H=t[m.h],A=t[m.a];
+    H.pg++;A.pg++;H.gf+=m.gh;H.gs+=m.ga;A.gf+=m.ga;A.gs+=m.gh;
+    if(m.gh>m.ga){H.v++;H.pt+=3;A.p++;H.f.push("v");A.f.push("p")}
+    else if(m.gh<m.ga){A.v++;A.pt+=3;H.p++;A.f.push("v");H.f.push("p")}
+    else{H.x++;A.x++;H.pt++;A.pt++;H.f.push("n");A.f.push("n")}
+  }
+  function nm(a,b){return names?names[a.i].localeCompare(names[b.i]):a.i-b.i}
+  if(rule==="ENG"){ /* Inghilterra: punti, differenza reti, gol fatti */
+    t.sort(function(a,b){return b.pt-a.pt||(b.gf-b.gs)-(a.gf-a.gs)||b.gf-a.gf||nm(a,b)});
+    return t;
+  }
+  if(rule==="BRA"){
+    t.sort(function(a,b){return b.pt-a.pt||b.v-a.v||(b.gf-b.gs)-(a.gf-a.gs)||b.gf-a.gf||nm(a,b)});
+    return t;
+  }
+  t.sort(function(a,b){return b.pt-a.pt});
+  var res=[],k=0;
+  while(k<t.length){
+    var e=k;while(e<t.length&&t[e].pt===t[k].pt)e++;
+    var grp=t.slice(k,e);
+    if(grp.length>1){
+      var ids={};grp.forEach(function(g){ids[g.i]=1;g.hp=0;g.hd=0});
+      var byI={};grp.forEach(function(g){byI[g.i]=g});
+      matches.forEach(function(m){if(ids[m.h]&&ids[m.a]){
+        var H=byI[m.h],A=byI[m.a];H.hd+=m.gh-m.ga;A.hd+=m.ga-m.gh;
+        if(m.gh>m.ga)H.hp+=3;else if(m.gh<m.ga)A.hp+=3;else{H.hp++;A.hp++}}});
+      grp.sort(function(a,b){return b.hp-a.hp||b.hd-a.hd||(b.gf-b.gs)-(a.gf-a.gs)||b.gf-a.gf||nm(a,b)});
+    }
+    res=res.concat(grp);k=e;
+  }
+  return res;
+}
+
+/* Monte Carlo di stagioni intere */
+function montecarlo(league,N,seed,sigma){
+  var rng=mulberry32(seed||12345),n=league.teams.length,i,s;
+  var pts=new Float64Array(n),pos=new Float64Array(n),top=new Float64Array(n),zone=new Float64Array(n),rel=new Float64Array(n);
+  var zTop=league.zones[0].to, relFrom=league.relFrom, opt={mu:league.mu,homeRatio:league.homeRatio};
+  var g=0,hw=0,dr=0,aw=0,nm=0,champ=[],last=[],sdAcc=0,maxScore=[0,0];
+  for(s=0;s<N;s++){
+    var tm=seasonForm(league.teams,rng,sigma!==undefined?sigma:league.sigma),cal=schedule(n,rng),ms=[];
+    for(var r=0;r<cal.length;r++)for(var k=0;k<cal[r].length;k++){
+      var m=cal[r][k],e=expected(tm[m.h],tm[m.a],opt),sc=sampleScore(e[0],e[1],rng,undefined,undefined,edge(tm[m.h],tm[m.a]));
+      ms.push({h:m.h,a:m.a,gh:sc[0],ga:sc[1]});
+      g+=sc[0]+sc[1];nm++;if(Math.abs(sc[0]-sc[1])>Math.abs(maxScore[0]-maxScore[1]))maxScore=sc;if(sc[0]>sc[1])hw++;else if(sc[0]===sc[1])dr++;else aw++;
+    }
+    var st=standings(n,ms,league.rule),mp=0,sq=0;
+    for(var p=0;p<n;p++){var o=st[p];pts[o.i]+=o.pt;pos[o.i]+=p+1;if(p===0)top[o.i]++;if(p<zTop)zone[o.i]++;if(p+1>=relFrom)rel[o.i]++;mp+=o.pt;}
+    mp/=n;for(p=0;p<n;p++)sq+=(st[p].pt-mp)*(st[p].pt-mp);sdAcc+=Math.sqrt(sq/(n-1));
+    champ.push(st[0].pt);last.push(st[n-1].pt);
+  }
+  champ.sort(function(a,b){return a-b});
+  var teams=[];
+  for(i=0;i<n;i++)teams.push({i:i,pts:pts[i]/N,pos:pos[i]/N,title:top[i]/N,zone:zone[i]/N,rel:rel[i]/N});
+  teams.sort(function(a,b){return b.pts-a.pts});
+  return {teams:teams,maxScore:maxScore,gpm:g/nm,hw:hw/nm,dr:dr/nm,aw:aw/nm,sd:sdAcc/N,
+    champ:champ.reduce(function(a,b){return a+b},0)/N,champLo:champ[Math.floor(N*.05)],champHi:champ[Math.floor(N*.95)],
+    last:last.reduce(function(a,b){return a+b},0)/N};
+}
+
+return {config:function(o){if('RHO' in o)RHO=o.RHO;if('NOISE' in o)NOISE=o.NOISE;if('NCORR' in o)NCORR=o.NCORR;if('TRAIL' in o)TRAIL=o.TRAIL;if('WAITK' in o)WAITK=o.WAITK;if('SIGMA' in o)SIGMA=o.SIGMA;},SC:SC,SIGMA:SIGMA,NOISE:NOISE,SAT:SAT,EASE:EASE,W_Q:W_Q,edge:edge,sampleScore:sampleScore,seasonForm:seasonForm,mulberry32:mulberry32,expected:expected,outcome:outcome,schedule:schedule,standings:standings,montecarlo:montecarlo};
+})();
+if(typeof module!=="undefined")module.exports=Engine;

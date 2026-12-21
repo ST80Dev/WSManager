@@ -1,0 +1,275 @@
+// Calcolo forze squadra: gol + punti, stagione in corso + precedente, conversione tra serie.
+// Uscita: ratings.json usato dalla pagina.
+"use strict";
+const fs = require("fs");
+
+// [nome, partite, GF, GS, punti]
+const SRC = {
+  BRA_A_26: { lg: "BRA_A", rows: [
+    ["Flamengo",27,53,22,57],["Palmeiras",27,47,21,56],["Athletico Paranaense",27,41,31,46],["Bahia",27,42,33,46],
+    ["Fluminense",27,41,35,45],["Cruzeiro",27,39,39,42],["Atlético Mineiro",27,36,32,40],["Santos",27,41,40,38],
+    ["Coritiba",27,37,38,38],["Red Bull Bragantino",26,32,29,36],["Botafogo",28,41,45,35],["São Paulo",26,31,30,33],
+    ["Vitória",27,27,39,33],["Corinthians",27,28,29,32],["Mirassol",28,33,42,32],["Grêmio",27,30,38,28],
+    ["Vasco da Gama",26,29,41,28],["Internacional",27,30,35,28],["Remo",28,32,47,23],["Chapecoense",27,29,53,18]]},
+  BRA_A_25: { lg: "BRA_A", rows: [
+    ["Flamengo",38,78,27,79],["Palmeiras",38,66,33,76],["Cruzeiro",38,55,31,70],["Mirassol",38,63,39,67],
+    ["Fluminense",38,50,39,64],["Botafogo",38,58,38,63],["Bahia",38,50,47,60],["São Paulo",38,43,47,51],
+    ["Grêmio",38,47,50,49],["Red Bull Bragantino",38,45,57,48],["Atlético Mineiro",38,43,44,48],["Santos",38,45,50,47],
+    ["Corinthians",38,42,47,47],["Vasco da Gama",38,55,60,45],["Vitória",38,35,52,45],["Internacional",38,44,57,44],
+    ["Ceará",38,34,40,43],["Fortaleza",38,44,58,43],["Juventude",38,35,69,35],["Sport",38,28,75,17]]},
+  BRA_B_26: { lg: "BRA_B", rows: [
+    ["Criciúma",26,28,19,47],["Novorizontino",26,44,23,46],["Juventude",25,26,13,46],["Vila Nova",26,37,30,44],
+    ["Fortaleza",26,29,22,44],["CRB",26,40,36,42],["Atlético Goianiense",25,28,23,39],["Sport",25,33,24,38],
+    ["Náutico",26,31,28,37],["Operário Ferroviário",25,31,32,37],["Athletic",26,31,27,37],["Goiás",26,25,31,36],
+    ["Cuiabá",26,23,21,36],["São Bernardo",25,34,29,32],["Botafogo-SP",26,29,29,31],["Avaí",26,28,34,29],
+    ["Ceará",25,25,32,28],["Londrina",25,29,36,22],["América Mineiro",26,19,45,14],["Ponte Preta",25,16,52,10]]},
+  BRA_B_25: { lg: "BRA_B", rows: [
+    ["Coritiba",38,39,23,68],["Athletico Paranaense",38,53,43,65],["Chapecoense",38,52,35,62],["Remo",38,51,39,62],
+    ["Criciúma",38,47,33,61],["Goiás",38,42,37,61],["Novorizontino",38,43,32,60],["CRB",38,45,40,56],
+    ["Avaí",38,50,40,56],["Cuiabá",38,43,44,54],["Atlético Goianiense",38,39,38,52],["Operário Ferroviário",38,40,44,48],
+    ["Vila Nova",38,40,44,47],["América Mineiro",38,41,44,46],["Athletic",38,43,53,44],["Botafogo-SP",38,32,52,42],
+    ["Ferroviária",38,43,52,40],["Amazonas",38,38,55,36],["Volta Redonda",38,26,43,36],["Paysandu",38,36,52,28]]},
+  ITA_A_27: { lg: "ITA_A", rows: [
+    ["Inter",6,18,8,16],["Lazio",6,11,4,16],["Roma",6,14,3,14],["Cagliari",6,6,3,13],["Milan",6,11,5,12],
+    ["Juventus",6,9,5,11],["Como",6,9,6,11],["Napoli",6,10,6,10],["Frosinone",6,9,7,10],["Atalanta",6,8,8,9],
+    ["Sassuolo",6,10,10,8],["Torino",6,7,9,7],["Lecce",6,6,12,6],["Bologna",6,5,7,5],["Udinese",6,9,13,4],
+    ["Monza",6,9,15,4],["Genoa",6,5,11,4],["Parma",6,4,10,4],["Fiorentina",6,7,14,4],["Venezia",6,5,16,0]]},
+  ITA_A_26: { lg: "ITA_A", rows: [
+    ["Inter",38,89,35,87],["Napoli",38,58,36,76],["Roma",38,59,31,73],["Como",38,65,29,71],["Milan",38,53,35,70],
+    ["Juventus",38,61,34,69],["Atalanta",38,51,36,59],["Bologna",38,49,46,56],["Lazio",38,41,40,54],["Udinese",38,45,48,50],
+    ["Sassuolo",38,46,50,49],["Torino",38,44,63,45],["Parma",38,28,46,45],["Cagliari",38,40,53,43],["Fiorentina",38,41,50,42],
+    ["Genoa",38,41,51,41],["Lecce",38,28,50,38],["Cremonese",38,32,57,34],["Hellas Verona",38,25,61,21],["Pisa",38,26,71,18]]},
+  ITA_B_27: { lg: "ITA_B", rows: [
+    ["Palermo",6,14,7,16],["Mantova",6,13,6,14],["Modena",6,11,6,13],["Südtirol",6,9,3,12],["Ascoli",6,7,4,11],
+    ["Avellino",6,11,6,10],["Pisa",6,11,8,10],["Benevento",6,8,5,10],["Hellas Verona",6,12,10,7],["Cesena",6,7,8,7],
+    ["Padova",6,5,8,7],["Arezzo",6,6,13,7],["Empoli",6,6,10,6],["Virtus Entella",6,8,7,6],["Cremonese",6,5,7,6],
+    ["Vicenza",6,7,13,5],["Carrarese",6,4,6,4],["Sampdoria",6,6,13,4],["Catanzaro",6,6,12,3],["Juve Stabia",6,5,8,2]]},
+  ITA_B_26: { lg: "ITA_B", rows: [
+    ["Venezia",38,77,31,82],["Frosinone",38,76,34,81],["Monza",38,61,32,76],["Palermo",38,61,33,72],["Catanzaro",38,62,51,59],
+    ["Modena",38,49,36,55],["Juve Stabia",38,44,45,51],["Avellino",38,43,55,49],["Mantova",38,45,57,46],["Padova",38,39,49,46],
+    ["Cesena",38,45,56,46],["Carrarese",38,47,52,44],["Sampdoria",38,35,48,44],["Virtus Entella",38,36,51,42],["Empoli",38,47,54,41],
+    ["Südtirol",38,38,48,41],["Bari",38,38,60,40],["Reggiana",38,36,56,37],["Spezia",38,43,59,35],["Pescara",38,51,66,35]]},
+};
+
+// Coppie stagione in corso / precedente per lega e divari A-B usati come prior
+// Stagioni più vecchie di Serie A, per la "forza storica" (peso decrescente)
+SRC.ITA_A_25 = { lg:"ITA_A", rows:[
+  ["Napoli",38,59,27,82],["Inter",38,79,35,81],["Atalanta",38,78,37,74],["Juventus",38,58,35,70],["Roma",38,56,35,69],
+  ["Fiorentina",38,60,41,65],["Lazio",38,61,49,65],["Milan",38,61,43,63],["Bologna",38,57,47,62],["Como",38,49,52,49],
+  ["Torino",38,39,45,44],["Udinese",38,41,56,44],["Genoa",38,37,49,43],["Hellas Verona",38,34,66,37],["Cagliari",38,40,56,36],
+  ["Parma",38,44,58,36],["Lecce",38,27,58,34],["Empoli",38,33,59,31],["Venezia",38,32,56,29],["Monza",38,28,69,18]]};
+SRC.ITA_A_24 = { lg:"ITA_A", rows:[
+  ["Inter",38,89,22,94],["Milan",38,76,49,75],["Juventus",38,54,31,71],["Atalanta",38,72,42,69],["Bologna",38,54,32,68],
+  ["Roma",38,65,46,63],["Lazio",38,49,39,61],["Fiorentina",38,61,46,60],["Torino",38,36,36,53],["Napoli",38,55,48,53],
+  ["Genoa",38,45,45,49],["Monza",38,39,51,45],["Hellas Verona",38,38,51,38],["Lecce",38,32,54,38],["Udinese",38,37,53,37],
+  ["Cagliari",38,42,68,36],["Empoli",38,29,54,36],["Frosinone",38,44,69,35],["Sassuolo",38,43,75,30],["Salernitana",38,32,81,17]]};
+
+// Stagioni più vecchie di Serie B (punti al netto delle penalizzazioni amministrative)
+SRC.ITA_B_25 = { lg:"ITA_B", rows:[
+  ["Sassuolo",38,78,38,82],["Pisa",38,64,35,76],["Spezia",38,59,33,66],["Cremonese",38,62,44,61],["Juve Stabia",38,42,41,55],
+  ["Catanzaro",38,51,45,53],["Cesena",38,46,47,53],["Palermo",38,52,43,52],["Bari",38,41,40,48],["Südtirol",38,50,57,46],
+  ["Modena",38,48,50,45],["Carrarese",38,39,49,45],["Mantova",38,49,58,44],["Reggiana",38,42,52,44],["Frosinone",38,37,50,43],
+  ["Salernitana",38,37,47,42],["Sampdoria",38,38,49,41],["Brescia",38,41,48,43],["Cittadella",38,30,56,39],["Cosenza",38,32,56,34]]};
+SRC.ITA_B_24 = { lg:"ITA_B", rows:[
+  ["Parma",38,66,35,76],["Como",38,58,40,73],["Venezia",38,69,46,70],["Cremonese",38,50,32,67],["Catanzaro",38,59,50,60],
+  ["Palermo",38,62,53,56],["Sampdoria",38,53,50,57],["Brescia",38,44,40,51],["Cosenza",38,47,42,47],["Modena",38,41,47,47],
+  ["Reggiana",38,38,45,47],["Südtirol",38,46,48,47],["Pisa",38,51,54,46],["Cittadella",38,40,47,46],["Spezia",38,36,49,44],
+  ["Ternana",38,43,50,43],["Bari",38,38,49,41],["Ascoli",38,38,42,41],["Feralpisalò",38,44,65,33],["Lecco",38,35,74,26]]};
+
+SRC.SMR_26 = { lg: "SMR", rows: [
+    ["Tre Fiori",30,63,13,73],["Virtus",30,76,20,72],["Tre Penne",30,71,18,70],["La Fiorita",30,64,25,62],
+    ["Folgore",30,67,33,57],["Domagnano",30,59,36,49],["Fiorentino",30,37,42,46],["Cosmos",30,30,23,42],
+    ["Juvenes/Dogana",30,36,38,37],["Libertas",30,32,63,35],["Pennarossa",30,29,53,32],["San Giovanni",30,24,43,31],
+    ["Faetano",30,22,55,22],["San Marino Academy U22",30,23,60,16],["Cailungo",30,23,71,11],["Murata",30,20,83,7]]};
+
+// Partite europee della campionessa sammarinese (Tre Fiori). Forza avversarie in scala interna (70 = media Brasileirão):
+// stime mie, campioni di leghe medio-piccole ~ livello Serie C italiana. Peso 0.5 alle partite 2022.
+const UEFA_SMR = { team:"Tre Fiori", matches:[
+  // [avversaria, forza stimata, gol Tre Fiori, gol avversaria, casa(1)/trasferta(0), peso]
+  ["Fola Esch (LUX) 2022",35,3,1,1,.5],["Fola Esch (LUX) 2022",35,1,0,0,.5],
+  ["B36 Tórshavn (FAR) 2022",37,0,0,1,.5],["B36 Tórshavn (FAR) 2022",37,0,1,0,.5],
+  ["Pyunik (ARM) 2025",40,1,0,1,1],["Pyunik (ARM) 2025",40,0,5,0,1],
+  ["Larne (NIR) 2026",42,0,1,1,1],["Larne (NIR) 2026",42,1,2,0,1],
+  ["Drita (KOS) 2026",44,1,4,1,1],["Drita (KOS) 2026",44,0,5,0,1]]};
+
+Object.assign(SRC, require('./eng_data.js'));
+
+const LEAGUES = {
+  BRA_A: { cur: "BRA_A_26", prev: ["BRA_A_25","BRA_B_25"] },
+  BRA_B: { cur: "BRA_B_26", prev: ["BRA_B_25","BRA_A_25"] },
+  ITA_A: { cur: "ITA_A_27", prev: ["ITA_A_26","ITA_B_26"], older: [["ITA_A_25",0.25],["ITA_A_24",0.125]] },
+  ITA_B: { cur: "ITA_B_27", prev: ["ITA_B_26","ITA_A_26"], older: [["ITA_B_25",0.25],["ITA_B_24",0.125]] },
+  SMR:   { cur: "SMR_26",   prev: [] },
+  ENG_1: { cur: "ENG_1_27", prev: ["ENG_1_26","ENG_2_26"], older: [["ENG_1_25",0.25],["ENG_1_24",0.125]] },
+  ENG_2: { cur: "ENG_2_27", prev: ["ENG_2_26","ENG_1_26","ENG_3_26"], older: [["ENG_2_25",0.25],["ENG_2_24",0.125]] },
+  ENG_3: { cur: "ENG_3_27", prev: ["ENG_3_26","ENG_2_26","ENG_4_26"], older: [["ENG_3_25",0.25],["ENG_3_24",0.125]] },
+  ENG_4: { cur: "ENG_4_27", prev: ["ENG_4_26","ENG_3_26"], older: [["ENG_4_25",0.25],["ENG_4_24",0.125]] },
+};
+// passaggi di stagione usati per misurare i divari tra serie adiacenti: [serie superiore, inferiore, stagione nuova, stagione vecchia]
+const TRANSITIONS = {
+  "BRA_A|BRA_B": [["26","25"]],
+  "ITA_A|ITA_B": [["27","26"],["26","25"],["25","24"]],
+  "ENG_1|ENG_2": [["27","26"],["26","25"],["25","24"]],
+  "ENG_2|ENG_3": [["27","26"],["26","25"],["25","24"]],
+  "ENG_3|ENG_4": [["27","26"],["26","25"],["25","24"]],
+};
+
+let CAL={}; try{CAL=JSON.parse(fs.readFileSync(__dirname+"/calib.json"))}catch(e){}
+const K=id=>(CAL[id]&&CAL[id].k)||1;
+const W_PREV = 0.5;   // la stagione scorsa pesa metà per partita
+const N0 = 10;        // partite fittizie "nella media" che smorzano campioni piccoli
+const W_PTS = 0.60;   // peso dei punti nella forza netta (gol 0.40): vedi predict.js
+const W_PREV_MOVED = 0.15; // stagione scorsa giocata in un'altra serie: pesa molto meno (vedi persist.js)
+const N0_MOVED = 10;        // punto di partenza "neopromossa/retrocessa tipica", stesso peso delle altre squadre
+const PRIOR_PROMOTED = -0.10;  // neopromossa tipica: un po' sotto la media della nuova serie (per lato)
+const PRIOR_RELEGATED = 0.10;  // retrocessa tipica: un po' sopra la media della nuova serie
+const PRIOR_FROM_C = -0.15; // neopromosse dalla C senza dati: un po' sotto la media
+const PRIOR_GAP = 0.35;     // divario A-B per lato (log) prima di vedere i dati
+const PRIOR_GAP_N = 60;
+// le squadre che cambiano serie sono selezionate sugli estremi (fortuna inclusa): la loro stagione vecchia
+// si ridimensiona con la persistenza misurata tra stagioni (vedi persist.js), non con lo smorzamento generico
+const PERSIST = 0.6;     // forza del prior sul divario, in partite equivalenti
+
+// statistiche di una tabella: media gol per squadra-partita, deviazioni log, regressione forza~ppg
+function tableStats(key){
+  const s = SRC[key]; let gf=0,n=0;
+  s.rows.forEach(r=>{gf+=r[2];n+=r[1];});
+  const mu = gf/n;
+  const teams = {};
+  s.rows.forEach(r=>{
+    const [name,p,GF,GA,pts]=r;
+    // smussamento leggero: una partita fittizia nella media
+    const a = Math.log(((GF+mu)/(p+1))/mu);
+    const d = -Math.log(((GA+mu)/(p+1))/mu);
+    teams[name] = {p,a,d,ppg:pts/p};
+  });
+  // OLS forza netta (a+d) ~ ppg, pesata per partite
+  let sw=0,sx=0,sy=0,sxx=0,sxy=0;
+  Object.values(teams).forEach(t=>{const w=t.p,x=t.ppg,y=t.a+t.d;sw+=w;sx+=w*x;sy+=w*y;sxx+=w*x*x;sxy+=w*x*y;});
+  const b=(sw*sxy-sx*sy)/(sw*sxx-sx*sx), c=(sy-b*sx)/sw;
+  Object.values(teams).forEach(t=>{t.sp=c+b*t.ppg;});
+  return {mu,teams,b,c,lg:s.lg};
+}
+const TS = {}; Object.keys(SRC).forEach(k=>TS[k]=tableStats(k));
+
+// --- Taratura del divario tra serie adiacenti dalle squadre che hanno cambiato serie ---
+// stima per lato: differenza tra forza nella serie nuova e nella vecchia, entrambe smorzate come le forze delle squadre
+function gapPair(A,B){
+  let num=0,den=0; const detail=[];
+  let uS=0,uW=0,dS=0,dW=0; // posizione tipica (per lato, scala assoluta relativa alla nuova serie) di promosse e retrocesse
+  for(const [sn,so] of TRANSITIONS[A+"|"+B]){
+    const curA=TS[A+"_"+sn], curB=TS[B+"_"+sn], prevA=TS[A+"_"+so], prevB=TS[B+"_"+so];
+    if(!curA||!curB||!prevA||!prevB) continue;
+    Object.keys(curA.teams).forEach(n=>{ if(prevB.teams[n]){ // promosse
+      const o=prevB.teams[n], c=curA.teams[n], shrink=PERSIST, sc=c.p/(c.p+N0);
+      const est=(K(B)*(o.a+o.d)*shrink-K(A)*(c.a+c.d)*sc)/2; num+=c.p*est; den+=c.p; detail.push([n,"su "+sn,+est.toFixed(2),c.p]);
+      uS+=c.p*(c.a+c.d)*sc/2; uW+=c.p; }});
+    Object.keys(curB.teams).forEach(n=>{ if(prevA.teams[n]){ // retrocesse
+      const o=prevA.teams[n], c=curB.teams[n], shrink=PERSIST, sc=c.p/(c.p+N0);
+      const est=(K(B)*(c.a+c.d)*sc-K(A)*(o.a+o.d)*shrink)/2; num+=c.p*est; den+=c.p; detail.push([n,"giù "+sn,+est.toFixed(2),c.p]);
+      dS+=c.p*(c.a+c.d)*sc/2; dW+=c.p; }});
+  }
+  const gap=(num+PRIOR_GAP*PRIOR_GAP_N)/(den+PRIOR_GAP_N);
+  // punto di partenza tipico, in unità di scarto della nuova serie, smorzato verso i valori generici
+  const up=(uS+PRIOR_PROMOTED*PRIOR_GAP_N)/(uW+PRIOR_GAP_N), down=(dS+PRIOR_RELEGATED*PRIOR_GAP_N)/(dW+PRIOR_GAP_N);
+  return {gap,raw:den?num/den:null,games:den,detail,up,down};
+}
+const GAP_BRA=gapPair("BRA_A","BRA_B"), GAP_ITA=gapPair("ITA_A","ITA_B");
+const GAP_E12=gapPair("ENG_1","ENG_2"), GAP_E23=gapPair("ENG_2","ENG_3"), GAP_E34=gapPair("ENG_3","ENG_4");
+const BOUND={"BRA_A|BRA_B":GAP_BRA,"ITA_A|ITA_B":GAP_ITA,"ENG_1|ENG_2":GAP_E12,"ENG_2|ENG_3":GAP_E23,"ENG_3|ENG_4":GAP_E34};
+function moverPrior(from,to,up){const b=up?BOUND[to+"|"+from]:BOUND[from+"|"+to];if(!b)return up?PRIOR_PROMOTED:PRIOR_RELEGATED;return up?b.up:b.down;}
+
+// livelli assoluti (log). Il divario tra paesi non ha dati diretti qui: stima, da tarare.
+const ITA_OVER_BRA = 0.12;
+const LEVEL = {
+  BRA_A: 0, BRA_B: -GAP_BRA.gap,
+  ITA_A: ITA_OVER_BRA, ITA_B: ITA_OVER_BRA - GAP_ITA.gap,
+  SMR: 0, // sostituito dal valore elofootball
+};
+// Inghilterra: la Premier sopra la Serie A di una mia stima (nessuna partita diretta in questi dati)
+// Ancoraggio dei livelli alle medie ClubElo (clubelo.com, 13 ottobre 2026), calcolate dal sito per ogni serie.
+// ClubElo usa la scala Elo classica: 100 punti = circa 10 punti interni (stesso punteggio atteso in campo neutro),
+// cioè 0,25 in scala log per lato. (elofootball.com usa una scala circa 1,6 volte più larga: non è confrontabile.)
+// Championship e Serie B: medie ricalcolate includendo Bolton e le quattro neopromosse in B che il sito elencava in C.
+const ELO = { ITA_A:1739, ITA_B:1542, ENG_1:1838, ENG_2:1606, ENG_3:1493, ENG_4:1388, BRA_A:1718, BRA_B:1611 };
+const ELO_SMR_TOP3 = { names:["Virtus","La Fiorita","Tre Fiori"], mean:(1136+1102+966)/3 }; // solo 3 club coperti, dati 2025
+const ELO_TO_LOG = 0.25/100;
+for (const lg of Object.keys(ELO)) if (lg!=="ITA_A") LEVEL[lg] = LEVEL.ITA_A + (ELO[lg]-ELO.ITA_A)*ELO_TO_LOG;
+
+
+// --- forze squadra ---
+const out = {};
+for (const lg of Object.keys(LEAGUES)) {
+  const L = LEAGUES[lg], cur = TS[L.cur];
+  const teams = [];
+  for (const name of Object.keys(cur.teams)) {
+    const parts = []; // {w,a,d,sp,src}
+    const c = cur.teams[name];
+    parts.push({w:c.p, a:c.a, d:c.d, sp:c.sp, src:L.cur});
+    let prevSrc=null;
+    for (const pk of L.prev){ const t=TS[pk].teams[name]; if(t){
+      const sl=TS[pk].lg, ks=K(sl), kt=K(lg), dl=LEVEL[sl]-LEVEL[lg];
+      // forza assoluta nella lega di provenienza, riportata a scarto nella lega attuale
+      const moved = sl!==lg;
+      parts.push({w:t.p*(moved?W_PREV_MOVED:W_PREV), a:(dl+ks*t.a)/kt, d:(dl+ks*t.d)/kt, sp:(2*dl+ks*t.sp)/kt, src:pk}); prevSrc=pk; break; } }
+    // stagioni più vecchie nella stessa serie: "forza storica", peso per partita 0,25 e 0,125
+    for (const [ok,wo] of (L.older||[])) { const t=TS[ok].teams[name]; if(t) parts.push({w:t.p*wo, a:t.a, d:t.d, sp:t.sp, src:ok}); }
+    const moved = prevSrc && TS[prevSrc].lg!==lg, up = moved && LEVEL[TS[prevSrc].lg]<LEVEL[lg];
+    const prior = lg==="SMR" ? 0 : !prevSrc ? PRIOR_FROM_C/K(lg) : !moved ? 0 : moverPrior(TS[prevSrc].lg,lg,up);
+    const n0 = moved ? N0_MOVED : N0;
+    let W=n0, A=n0*prior, D=n0*prior, SP=n0*2*prior;
+    parts.forEach(p=>{W+=p.w;A+=p.w*p.a;D+=p.w*p.d;SP+=p.w*p.sp;});
+    let a=A/W, d=D/W; const sp=SP/W;
+    const sg=a+d, s=(1-W_PTS)*sg+W_PTS*sp;
+    // attacco e difesa restano solo gol: la forza dai punti diventa la "qualità"
+    teams.push({n:name,a,d,sg,sp,prev:prevSrc,older:parts.filter(p=>p.src!==L.cur&&p.src!==prevSrc).length,gcur:c.p,gprev:prevSrc?TS[prevSrc].teams[name].p:0});
+  }
+  // ricentra: la squadra media della lega vale esattamente il livello
+  const ma=teams.reduce((x,t)=>x+t.a,0)/teams.length, md=teams.reduce((x,t)=>x+t.d,0)/teams.length;
+  const msp=teams.reduce((x,t)=>x+t.sp,0)/teams.length;
+  teams.forEach(t=>{t.a-=ma;t.d-=md;t.sp-=msp;t.sg=t.a+t.d;});
+  out[lg]={level:LEVEL[lg],teams};
+}
+
+{ // San Marino: livello tale che la media delle tre squadre coperte da ClubElo coincida con il loro Elo medio
+  const top=out.SMR.teams.filter(t=>ELO_SMR_TOP3.names.includes(t.n));
+  const dev=top.reduce((x,t)=>x+K("SMR")*(t.a+t.d)/2,0)/top.length;
+  LEVEL.SMR = LEVEL.ITA_A + (ELO_SMR_TOP3.mean-ELO.ITA_A)*ELO_TO_LOG - dev;
+}
+out.SMR.level=LEVEL.SMR;
+console.log("Livello San Marino (scala interna):",(70+40*LEVEL.SMR).toFixed(1));
+
+// scala visibile: 70 = squadra media del Brasileirão, 10 punti = gol attesi x1.28
+const SC=40, BASE=70;
+// compressione morbida degli scarti estremi: sotto i 10 punti quasi nulla, un outlier da 31 diventa circa 24
+// la soglia è relativa alla lega: 1,7 volte la dispersione dei suoi scarti (comprime solo i veri outlier del campionato)
+const SOFTF=+(process.env.SOFTF||1.7);
+let SOFTC=22; const soft=x=>SOFTC>0?SOFTC*Math.tanh(x/SOFTC):x;
+function setSoft(lg){const v=[];out[lg].teams.forEach(t=>{v.push(SC*K(lg)*t.a,SC*K(lg)*t.d)});const m=v.reduce((x,y)=>x+y,0)/v.length;
+  SOFTC=SOFTF*Math.sqrt(v.reduce((x,y)=>x+(y-m)**2,0)/v.length);}
+const R = {};
+for (const lg of Object.keys(out)){
+  setSoft(lg);
+  const lvl=+(BASE+SC*out[lg].level).toFixed(2);
+  R[lg]={level:lvl,k:K(lg),gap:({BRA_B:GAP_BRA,ITA_B:GAP_ITA,ENG_2:GAP_E12,ENG_3:GAP_E23,ENG_4:GAP_E34}[lg]||{}).gap||null,teams:out[lg].teams.map(t=>({
+    n:t.n,
+    att:+soft(SC*K(lg)*t.a).toFixed(1), dif:+soft(SC*K(lg)*t.d).toFixed(1),
+    qual:+soft(SC*K(lg)*t.sp/2).toFixed(1),   // qualità: forza dai punti, stessa scala per lato di attacco e difesa
+    qr:+(soft(SC*K(lg)*t.sp/2)-(soft(SC*K(lg)*t.a)+soft(SC*K(lg)*t.d))/2).toFixed(1), // qualità meno forza dai gol: è ciò che il motore usa
+    gcur:t.gcur,gprev:t.gprev,older:t.older,prev:t.prev
+  }))};
+}
+fs.writeFileSync(__dirname+"/ratings.json",JSON.stringify(R));
+
+for(const [n,g] of [["BRA A-B",GAP_BRA],["ITA A-B",GAP_ITA],["ENG 1-2",GAP_E12],["ENG 2-3",GAP_E23],["ENG 3-4",GAP_E34]])console.log("Divario",n,"per lato:",g.gap.toFixed(3),"| promossa tipica",g.up.toFixed(2),"retrocessa tipica",g.down.toFixed(2),"(dati grezzi",g.raw&&g.raw.toFixed(3),"su",g.games,"partite,",g.detail.length,"squadre)");
+console.log("Divario A-B Brasile per lato:",GAP_BRA.gap.toFixed(3),"(dati grezzi",GAP_BRA.raw&&GAP_BRA.raw.toFixed(3),"su",GAP_BRA.games,"partite)");
+console.log(GAP_BRA.detail);
+console.log("Divario A-B Italia per lato:",GAP_ITA.gap.toFixed(3),"(dati grezzi",GAP_ITA.raw&&GAP_ITA.raw.toFixed(3),"su",GAP_ITA.games,"partite)");
+console.log(GAP_ITA.detail);
+Object.keys(SRC).forEach(k=>console.log(k,"mu",TS[k].mu.toFixed(3),"pendenza ppg",TS[k].b.toFixed(3)));
+for(const lg of Object.keys(R)){
+  console.log("\n"+lg,"livello",R[lg].level);
+  R[lg].teams.slice().sort((x,y)=>(y.att+y.dif)-(x.att+x.dif)).forEach(t=>
+    console.log(t.n.padEnd(22),"att",String(Math.round(R[lg].level+t.att)).padStart(3),"dif",String(Math.round(R[lg].level+t.dif)).padStart(3),
+      "scarto",String(t.att).padStart(4),String(t.dif).padStart(4),"qual",String(Math.round(R[lg].level+t.qual)).padStart(4),t.prev||"(prior C)"));
+}

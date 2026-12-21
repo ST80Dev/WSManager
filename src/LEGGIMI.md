@@ -1,0 +1,19 @@
+# Simulatore Campionati — sorgenti
+
+Pipeline (Node.js, nessuna dipendenza esterna):
+
+1. `node ratings.js`   calcola le forze delle squadre (da SRC in ratings.js ed eng_data.js) -> ratings.json
+2. `node calibrate.js` tara ampiezza e media gol per lega -> calib.json
+   (ripetere 1 e 2 due-tre volte finché i moltiplicatori convergono a ~1)
+3. `node build.js`     costruisce la pagina unica ../index.html da page.html + engine.js + dati + bandiere
+
+Verifiche: `node test.js` (banco di prova per lega), `node scorestats.js ITA_A 400` (0-0, gol/gol...),
+`LG=ITA_A node check.js` (rimescolamento tra stagioni), `node tails.js 0.72` (goleade).
+
+File principali
+- engine.js     motore partita (gol per gol, Dixon-Coles, rallentamento, spinta di chi è sotto, qualità)
+- ratings.js    forze squadra: gol + punti, storia, promosse/retrocesse, livelli di lega (ClubElo)
+- leagues.js    configurazione leghe (zone, regole, forma stagionale)
+- calibrate.js  taratura su dispersione dei punti e media gol reali
+- eng_data.js   classifiche inglesi; elo_ef.js dati elofootball (non usati per i livelli: scala diversa)
+- page.html     interfaccia; flags/ bandiere flag-icons (MIT)

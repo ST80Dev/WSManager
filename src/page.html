@@ -1,0 +1,445 @@
+<title>Simulatore Campionati</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: testata fissa con selettore lega; tabellone + risultati affiancati da 860px; strumenti di analisi a scomparsa sotto */
+:root{
+  --bg:#F5F6F2; --surface:#FFFFFF; --surface-2:#ECEEE8; --fg:#16211C; --muted:#5E6B64; --line:#D6DAD2;
+  --accent:#0B6E4F; --on-accent:#FFFFFF; --gold:#B97E0C;
+  --z1:#0B6E4F; --z2:#3C7D8C; --z3:#7A6CB0; --po:#C98A12; --rel:#B2442E;
+  --font-display:"Oswald","Haettenschweiler","Arial Narrow",sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11150F; --surface:#1A1F19; --surface-2:#232A21; --fg:#E7EDE4; --muted:#96A294; --line:#2E372B;
+  --accent:#3FA97F; --on-accent:#0C120E; --gold:#E0A72E;
+  --z1:#3FA97F; --z2:#63AABB; --z3:#A497DA; --po:#E0A72E; --rel:#D96A4F; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#11150F; --surface:#1A1F19; --surface-2:#232A21; --fg:#E7EDE4; --muted:#96A294; --line:#2E372B;
+  --accent:#3FA97F; --on-accent:#0C120E; --gold:#E0A72E;
+  --z1:#3FA97F; --z2:#63AABB; --z3:#A497DA; --po:#E0A72E; --rel:#D96A4F; color-scheme:dark;}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px;padding-block:0 40px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding:10px 16px}
+.brandrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(21px,5.5vw,28px);letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1}
+h1 .yr{color:var(--accent)}
+.sub{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+
+.topnav{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.views{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--surface)}
+.views button{border:0;border-radius:0;background:transparent;padding:6px 12px;font-size:13px}
+.views button+button{border-left:1px solid var(--line)}
+.views button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.nations{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.nations button{display:flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;font-weight:600}
+.nations button[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.flag{width:24px;height:18px;border-radius:2px;flex:none;box-shadow:0 0 0 1px var(--line);display:block}
+.leagues{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.leagues button{padding:5px 12px;font-family:var(--font-display);font-size:15px;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+.leagues button small{font-family:var(--font-body);font-size:10px;letter-spacing:.06em;color:var(--muted);margin-left:6px;text-transform:uppercase}
+.leagues button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.leagues button[aria-selected="true"] small{color:var(--on-accent);opacity:.8}
+.viewtitle{font-family:var(--font-display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+.tabs{display:flex;gap:0;margin-top:10px;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--surface);width:fit-content;max-width:100%;overflow-x:auto}
+.tabs button{border:0;border-radius:0;border-right:1px solid var(--line);background:transparent;padding:7px 12px;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.tabs button:last-child{border-right:0}
+.tabs button small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tabs button span{font-family:var(--font-display);font-size:15px;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.tabs button[aria-selected="true"] small{color:var(--on-accent);opacity:.8}
+
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+button{font-family:var(--font-body);font-size:14px;font-weight:600;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.42;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stato{font-family:var(--font-display);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+.esito{display:flex;gap:16px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:6px;padding:11px 14px;margin-top:16px}
+.esito b{font-family:var(--font-display);font-size:19px;letter-spacing:.03em;text-transform:uppercase;display:block}
+.esito span{font-size:13px;color:var(--muted)}
+
+.cols{display:grid;grid-template-columns:1fr;gap:22px;margin-top:18px}
+@media (min-width:860px){.cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
+h2{font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+
+.tablebox{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow-x:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 5px;text-align:center;border-bottom:1px solid var(--line)}
+thead th{font-family:var(--font-display);font-weight:500;font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:0}
+th.l,td.l{text-align:left}
+td.pos{width:30px;font-family:var(--font-display);color:var(--muted);position:relative}
+td.pos::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent}
+tr.z1 td.pos::before{background:var(--z1)} tr.z2 td.pos::before{background:var(--z2)} tr.z3 td.pos::before{background:var(--z3)}
+tr.po td.pos::before{background:var(--po)} tr.rel td.pos::before{background:var(--rel)}
+td.club{text-align:left;font-weight:600;white-space:nowrap;padding-left:7px}
+.tag{font-size:10px;color:var(--muted);font-weight:500;margin-left:5px;letter-spacing:.04em}
+td.ovr{font-family:var(--font-display);color:var(--muted)}
+td.pt{font-family:var(--font-display);font-weight:600;font-size:16px}
+.neg{color:var(--rel)} .posv{color:var(--z1)}
+.form{display:flex;gap:3px;justify-content:center}
+.form i{width:7px;height:7px;border-radius:50%;display:block}
+.form i.v{background:var(--z1)} .form i.n{background:var(--muted)} .form i.p{background:var(--rel)}
+@media (max-width:700px){.opt{display:none}}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.legenda span{display:flex;align-items:center;gap:5px}
+.legenda i{width:3px;height:12px;border-radius:2px;display:block}
+
+.roundnav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.roundnav .lbl{font-family:var(--font-display);font-size:15px;letter-spacing:.05em;text-transform:uppercase;flex:1;text-align:center}
+.roundnav button{padding:4px 11px}
+.partite{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:8px 11px;border-bottom:1px solid var(--line);font-size:14px}
+.match:last-child{border-bottom:0}
+.match .h{text-align:right}.match .a{text-align:left}
+.match .h,.match .a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s{font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:.06em;background:var(--surface-2);border-radius:4px;padding:2px 9px;min-width:50px;text-align:center;font-variant-numeric:tabular-nums}
+.s.tbd{color:var(--muted);font-weight:400}
+.win{font-weight:600}.lose{color:var(--muted)}
+
+details{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+details:first-of-type{margin-top:26px}
+summary{cursor:pointer;padding:12px 14px;font-family:var(--font-display);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+summary small{font-family:var(--font-body);text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--muted);margin-left:8px}
+.inner{padding:0 14px 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.inner p{font-size:13.5px;color:var(--muted);margin:0;max-width:66ch}
+.inner p b{color:var(--fg);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface-2);border-radius:6px;padding:9px 11px}
+.stat .k{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .r{font-size:12px;color:var(--muted)}
+.prob{display:flex;align-items:center;gap:6px;justify-content:flex-start;min-width:70px}
+.prob .track{flex:1;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;min-width:30px}
+.prob .fill{height:100%;border-radius:3px}
+.prob .num{font-size:12px;color:var(--muted);width:34px;text-align:right;font-variant-numeric:tabular-nums}
+
+.vsrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+@media (max-width:560px){.vsrow{grid-template-columns:1fr}.vsrow .vs{display:none}}
+label.fld{display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:0}
+select{font-family:var(--font-body);font-size:14px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px;width:100%}
+.vs{font-family:var(--font-display);font-size:18px;color:var(--muted);padding-bottom:8px}
+.check{display:flex;gap:8px;align-items:center;font-size:13.5px}
+.bar3{display:flex;height:30px;border-radius:5px;overflow:hidden;font-family:var(--font-display);font-size:13px;font-weight:500}
+.bar3 div{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;overflow:hidden}
+.bar3 .b1{background:var(--z1);color:var(--on-accent)} .bar3 .bx{background:var(--surface-2);color:var(--fg)} .bar3 .b2{background:var(--z2);color:var(--on-accent)}
+.scores{display:flex;gap:8px;flex-wrap:wrap}
+.scores span{background:var(--surface-2);border-radius:4px;padding:3px 9px;font-size:13px;font-variant-numeric:tabular-nums}
+.scores b{font-family:var(--font-display);font-weight:600;margin-right:5px}
+.rowact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.played{font-family:var(--font-display);font-size:17px;letter-spacing:.04em}
+
+.lvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+footer{margin-top:26px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="topnav">
+    <div class="brandrow">
+      <h1>Simulatore <span class="yr">Campionati</span></h1>
+      <div class="sub">9 leghe · indice di forza 0-100</div>
+    </div>
+    <div class="views" role="tablist" aria-label="Sezioni">
+      <button role="tab" id="vCamp" aria-selected="true">Campionato</button>
+      <button role="tab" id="vTest" aria-selected="false">Test e metodo</button>
+    </div>
+  </div>
+  <div class="nations" role="tablist" aria-label="Nazione" id="nations"></div>
+  <div class="leagues" role="tablist" aria-label="Serie" id="leagues"></div>
+  <div class="controls" id="controls">
+    <button id="b1" class="primary">Giornata</button>
+    <button id="b5">+5 giornate</button>
+    <button id="ball">Fino alla fine</button>
+    <button id="bnew">Nuova stagione</button>
+    <div class="stato" id="stato"></div>
+  </div>
+</header>
+
+<div id="viewCamp">
+<div id="esito" class="esito" hidden></div>
+
+<div class="cols">
+  <section>
+    <h2 id="clsTitle">Classifica</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr>
+          <th></th><th class="l" style="padding-left:7px">Club</th>
+          <th class="opt" title="Overall 0-100">Ovr</th><th>PG</th><th class="opt">V</th><th class="opt">N</th><th class="opt">P</th>
+          <th class="opt">GF</th><th class="opt">GS</th><th>DR</th><th>Pt</th><th class="opt">Ultime 5</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="legenda" id="legenda"></div>
+  </section>
+  <section>
+    <h2>Risultati</h2>
+    <div class="roundnav">
+      <button id="rprev" aria-label="Giornata precedente">‹</button>
+      <div class="lbl" id="rlbl"></div>
+      <button id="rnext" aria-label="Giornata successiva">›</button>
+    </div>
+    <div class="partite" id="partite"></div>
+  </section>
+</div>
+
+<details id="dOvr">
+  <summary>Overall delle squadre<small>attacco, difesa, qualità e forma di questa stagione</small></summary>
+  <div class="inner" id="ovrOut"></div>
+</details>
+</div>
+
+<div id="viewTest" hidden>
+<p class="viewtitle" id="testTitle"></p>
+<details id="dMc" open>
+  <summary>Banco di prova<small>1000 stagioni simulate della lega scelta</small></summary>
+  <div class="inner">
+    <p>Simula mille campionati interi e confronta le statistiche con quelle reali. Serve a capire se il motore produce
+    classifiche credibili e quanto conta la fortuna: anche la squadra più forte vince il titolo solo in una parte delle stagioni.</p>
+    <div class="rowact"><button id="bmc" class="primary">Simula 1000 stagioni</button><span id="mcInfo" class="r"></span></div>
+    <div id="mcOut"></div>
+  </div>
+</details>
+
+<details id="dVs" open>
+  <summary>Partita tra leghe<small>qualsiasi squadra contro qualsiasi altra</small></summary>
+  <div class="inner">
+    <p>Il confronto usa la forza assoluta: livello della lega più scarto della squadra. È qui che si vede se le leghe sono tarate in modo coerente tra loro.</p>
+    <div class="vsrow">
+      <label class="fld">Casa<select id="selH"></select></label>
+      <div class="vs">vs</div>
+      <label class="fld">Trasferta<select id="selA"></select></label>
+    </div>
+    <label class="check"><input type="checkbox" id="neutro" checked> Campo neutro</label>
+    <div id="vsOut"></div>
+  </div>
+</details>
+
+<details id="dF" open>
+  <summary>Forze e metodo<small>da dove vengono i numeri</small></summary>
+  <div class="inner" id="fOut"></div>
+</details>
+</div>
+
+<footer>Seed della stagione: <code id="seedtxt"></code>. Con lo stesso seed si riottengono calendario, forma e risultati identici.</footer>
+</div>
+
+<script>
+/*ENGINE*/
+</script>
+<script>
+(function(){
+"use strict";
+var LEAGUES=/*DATA*/;
+var ORDER=["ITA_A","ITA_B","ENG_1","ENG_2","ENG_3","ENG_4","BRA_A","BRA_B","SMR"];
+/* indice 0-100: 0 = livello teorico sotto qualunque campionato reale (l'ultima di San Marino vale circa 15), 100 = migliore squadra al mondo (stima). Lineare sulla scala interna */
+var IDX_LO=-88.2, IDX_HI=110, IDX_K=(IDX_HI-IDX_LO)/100;
+function idx(R){return Math.max(0,Math.min(100,(R-IDX_LO)/IDX_K))}
+/* Overall: 40% forza dai gol (media attacco e difesa) + 60% qualità (forza dai punti) */
+function ovr(t){return idx((1-Engine.W_Q)*(t.attAbs+t.difAbs)/2+Engine.W_Q*t.qualAbs)}
+function n0(x){return Math.round(x)}
+var E=Engine, cur="ITA_A", S={};
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pct(x){return (x*100).toFixed(x>0&&x<.01?1:0)+"%"}
+function fmt(x,d){return x.toFixed(d===undefined?1:d).replace(".",",")}
+function lgName(L){return L.country+" · "+L.name}
+
+/* ---------- stagione ---------- */
+function newSeason(id,seed){
+  var L=LEAGUES[id];
+  seed=seed||Math.floor(Math.random()*9e8)+1e8;
+  var rng=E.mulberry32(seed);
+  var teams=E.seasonForm(L.teams,rng);
+  S[id]={seed:seed,rng:rng,teams:teams,cal:E.schedule(L.teams.length,rng),played:0,view:1};
+}
+function playRound(){
+  var L=LEAGUES[cur],st=S[cur];if(st.played>=st.cal.length)return;
+  var g=st.cal[st.played],opt={mu:L.mu,homeRatio:L.homeRatio};
+  for(var i=0;i<g.length;i++){var m=g[i],e=E.expected(st.teams[m.h],st.teams[m.a],opt),sc=E.sampleScore(e[0],e[1],st.rng,undefined,undefined,E.edge(st.teams[m.h],st.teams[m.a]));m.gh=sc[0];m.ga=sc[1];}
+  st.played++;st.view=st.played;
+}
+function playedMatches(st){var out=[];for(var r=0;r<st.played;r++)out=out.concat(st.cal[r]);return out}
+function zoneOf(L,pos){
+  for(var z=0;z<L.zones.length;z++)if(pos<=L.zones[z].to)return L.zones[z].cls;
+  if(L.playout&&pos>=L.playout[0]&&pos<=L.playout[1])return"po";
+  if(pos>=L.relFrom)return"rel";return"";
+}
+
+/* ---------- render ---------- */
+/* bandiere reali da flag-icons (MIT, github.com/lipis/flag-icons), incorporate nella pagina */
+var FLAGS=/*FLAGS*/;
+function nations(){var out=[];ORDER.forEach(function(id){var c=LEAGUES[id].country;if(out.indexOf(c)<0)out.push(c)});return out}
+function selectLeague(id){
+  cur=id;try{localStorage.setItem("simcamp_lega",cur)}catch(e){}
+  if(!S[cur])newSeason(cur);renderTabs();render();renderMcIntro();renderForze();
+}
+function renderTabs(){
+  var country=LEAGUES[cur].country;
+  $("nations").innerHTML=nations().map(function(c){
+    return '<button role="tab" aria-selected="'+(c===country)+'" data-c="'+esc(c)+'">'+(FLAGS[c]||"")+'<span>'+esc(c)+'</span></button>'}).join("");
+  Array.prototype.forEach.call($("nations").children,function(b){b.onclick=function(){
+    var c=b.getAttribute("data-c");if(c===LEAGUES[cur].country)return;
+    var first=ORDER.filter(function(id){return LEAGUES[id].country===c})[0];selectLeague(first)}});
+  $("leagues").innerHTML=ORDER.filter(function(id){return LEAGUES[id].country===country}).map(function(id){var L=LEAGUES[id];
+    return '<button role="tab" id="tab_'+id+'" aria-selected="'+(id===cur)+'" data-id="'+id+'">'+esc(L.name)+'<small>'+esc(L.season)+'</small></button>'}).join("");
+  Array.prototype.forEach.call($("leagues").children,function(b){b.onclick=function(){selectLeague(b.getAttribute("data-id"))}});
+  $("testTitle").textContent="Test e metodo · "+lgName(LEAGUES[cur])+" "+LEAGUES[cur].season;
+}
+var view="camp";
+function setView(v){
+  view=v;try{localStorage.setItem("simcamp_vista",v)}catch(e){}
+  $("vCamp").setAttribute("aria-selected",v==="camp");$("vTest").setAttribute("aria-selected",v==="test");
+  $("viewCamp").hidden=v!=="camp";$("viewTest").hidden=v!=="test";$("controls").hidden=v!=="camp";
+}
+function render(){
+  var L=LEAGUES[cur],st=S[cur],n=L.teams.length,G=st.cal.length;
+  var names=L.teams.map(function(t){return t.n});
+  var t=E.standings(n,playedMatches(st),L.rule,names),h="";
+  for(var i=0;i<n;i++){
+    var o=t[i],sq=L.teams[o.i],dr=o.gf-o.gs;
+    var f=o.f.slice(-5).map(function(x){return'<i class="'+x+'"></i>'}).join("");
+    h+='<tr class="'+zoneOf(L,i+1)+'"><td class="pos">'+(i+1)+'</td><td class="club">'+esc(sq.n)+'<span class="tag">'+esc(sq.tag)+'</span></td>'
+      +'<td class="opt ovr">'+n0(ovr(sq))+'</td><td>'+o.pg+'</td><td class="opt">'+o.v+'</td><td class="opt">'+o.x+'</td><td class="opt">'+o.p+'</td>'
+      +'<td class="opt">'+o.gf+'</td><td class="opt">'+o.gs+'</td><td class="'+(dr<0?"neg":"")+'">'+(dr>0?"+":"")+dr+'</td>'
+      +'<td class="pt">'+o.pt+'</td><td class="opt"><div class="form">'+f+'</div></td></tr>';
+  }
+  $("tbody").innerHTML=h;
+  $("clsTitle").textContent="Classifica · "+lgName(L)+" "+L.season;
+  var leg=L.zones.map(function(z,k){var from=k?L.zones[k-1].to+1:1;return'<span><i style="background:var(--'+z.cls+')"></i>'+z.label+' ('+from+(z.to>from?"-"+z.to:"")+')</span>'});
+  if(L.playout)leg.push('<span><i style="background:var(--po)"></i>Playout ('+L.playout[0]+'-'+L.playout[1]+')</span>');
+  if(L.relFrom<=n)leg.push('<span><i style="background:var(--rel)"></i>Retrocessione ('+L.relFrom+'-'+n+')</span>');
+  leg.push('<span>Spareggi: '+({ITA:"scontri diretti, poi differenza reti",ENG:"differenza reti, poi gol fatti",BRA:"vittorie, poi differenza reti"}[L.rule])+'</span>');
+  $("legenda").innerHTML=leg.join("");
+  $("stato").textContent="Giornata "+st.played+" / "+G;
+  var fine=st.played>=G;["b1","b5","ball"].forEach(function(id){$(id).disabled=fine});
+  $("seedtxt").textContent=st.seed;
+  var box=$("esito");
+  if(fine){
+    var c=t[0],sqC=L.teams[c.i],promo=L.zones[0];
+    var down=t.filter(function(x,k){return k+1>=L.relFrom}).map(function(x){return L.teams[x.i].n});
+    var top=t.slice(0,promo.to).map(function(x){return L.teams[x.i].n});
+    box.innerHTML='<div><b>'+esc(sqC.n)+' campione</b><span>'+c.pt+' punti · '+c.v+'V '+c.x+'N '+c.p+'P · '+c.gf+':'+c.gs+'</span></div>'
+      +'<div><span>'+esc(promo.label)+': '+esc(top.join(", "))+'</span>'+(down.length?'<br><span>Retrocesse: '+esc(down.join(", "))+'</span>':'')+'</div>';
+    box.hidden=false;
+  }else box.hidden=true;
+  renderRound();
+}
+function renderRound(){
+  var L=LEAGUES[cur],st=S[cur],G=st.cal.length;
+  st.view=Math.max(1,Math.min(G,st.view));
+  $("rlbl").textContent="Giornata "+st.view;
+  $("rprev").disabled=st.view<=1;$("rnext").disabled=st.view>=G;
+  var g=st.cal[st.view-1],done=st.view<=st.played,h="";
+  g.forEach(function(m){
+    var H=L.teams[m.h],A=L.teams[m.a],ch="",ca="";
+    if(done){ch=m.gh>m.ga?"win":(m.gh<m.ga?"lose":"");ca=m.ga>m.gh?"win":(m.ga<m.gh?"lose":"")}
+    h+='<div class="match"><div class="h '+ch+'" title="'+esc(H.n)+'">'+esc(H.n)+'</div><div class="s'+(done?"":" tbd")+'">'+(done?m.gh+"–"+m.ga:"–")+'</div><div class="a '+ca+'" title="'+esc(A.n)+'">'+esc(A.n)+'</div></div>';
+  });
+  $("partite").innerHTML=h;
+}
+
+/* ---------- banco di prova ---------- */
+function bar(x,color){return'<div class="prob"><div class="track"><div class="fill" style="width:'+Math.min(100,x*100).toFixed(1)+'%;background:var(--'+color+')"></div></div><span class="num">'+pct(x)+'</span></div>'}
+function renderMcIntro(){$("mcOut").innerHTML="";$("mcInfo").textContent=lgName(LEAGUES[cur])+" "+LEAGUES[cur].season;}
+function runMc(){
+  var L=LEAGUES[cur];$("bmc").disabled=true;$("mcInfo").textContent="Calcolo in corso…";
+  setTimeout(function(){
+    var t0=performance.now(),mc=E.montecarlo(L,1000,Math.floor(Math.random()*1e9));
+    $("bmc").disabled=false;$("mcInfo").textContent=lgName(L)+" · 1000 stagioni in "+Math.round(performance.now()-t0)+" ms";
+    var R=L.real,z=L.zones[0],hasRel=L.relFrom<=L.teams.length;
+    var h='<div class="stats">'
+      +'<div class="stat"><div class="k">Gol a partita</div><div class="v">'+fmt(mc.gpm,2)+'</div><div class="r">reale '+R.season+': '+fmt(R.gpm,2)+'</div></div>'
+      +'<div class="stat"><div class="k">Esiti 1 · X · 2</div><div class="v">'+Math.round(mc.hw*100)+' · '+Math.round(mc.dr*100)+' · '+Math.round(mc.aw*100)+'</div><div class="r">percentuale delle partite</div></div>'
+      +'<div class="stat"><div class="k">Punti del campione</div><div class="v">'+Math.round(mc.champ)+'</div><div class="r">90% tra '+mc.champLo+' e '+mc.champHi+' · reale '+R.season+': '+R.champ+'</div></div>'
+      +'<div class="stat"><div class="k">Punti dell\'ultima</div><div class="v">'+Math.round(mc.last)+'</div><div class="r">reale '+R.season+': '+R.last+'</div></div>'
+      +'<div class="stat"><div class="k">Partita più larga</div><div class="v">'+mc.maxScore[0]+'–'+mc.maxScore[1]+'</div><div class="r">su '+(L.teams.length*(L.teams.length-1)*1000).toLocaleString("it-IT")+' partite</div></div>'
+      +'</div>';
+    h+='<div class="tablebox"><table><thead><tr><th class="l" style="padding-left:7px">Club</th><th>Punti medi</th><th class="opt">Pos. media</th><th>Titolo</th><th>'+esc(z.label)+'</th>'+(hasRel?'<th>Retrocessione</th>':'')+'</tr></thead><tbody>';
+    mc.teams.forEach(function(t){var sq=L.teams[t.i];
+      h+='<tr><td class="club">'+esc(sq.n)+'</td><td>'+fmt(t.pts,1)+'</td><td class="opt">'+fmt(t.pos,1)+'</td><td>'+bar(t.title,"gold")+'</td><td>'+bar(t.zone,"z1")+'</td>'+(hasRel?'<td>'+bar(t.rel,"rel")+'</td>':'')+'</tr>'});
+    h+='</tbody></table></div><p>I valori "reali" sono dell\'ultima stagione completa e contengono anche la fortuna di quell\'anno: il confronto giusto è con l\'intervallo, non con il singolo numero.</p>';
+    $("mcOut").innerHTML=h;
+  },30);
+}
+
+/* ---------- partita tra leghe ---------- */
+function allTeams(){var a=[];ORDER.forEach(function(id){LEAGUES[id].teams.forEach(function(t,i){a.push({id:id,i:i,t:t})})});return a}
+function fillSelects(){
+  var opts=ORDER.map(function(id){var L=LEAGUES[id];
+    return'<optgroup label="'+esc(lgName(L))+'">'+L.teams.map(function(t,i){return'<option value="'+id+':'+i+'">'+esc(t.n)+'</option>'}).join("")+'</optgroup>'}).join("");
+  $("selH").innerHTML=opts;$("selA").innerHTML=opts;
+  $("selH").value="ITA_A:"+LEAGUES.ITA_A.teams.findIndex(function(t){return t.n==="Inter"});
+  $("selA").value="BRA_A:"+LEAGUES.BRA_A.teams.findIndex(function(t){return t.n==="Flamengo"});
+}
+function pick(v){var p=v.split(":");return{L:LEAGUES[p[0]],t:LEAGUES[p[0]].teams[+p[1]]}}
+var lastVs=null;
+function renderVs(){
+  var H=pick($("selH").value),A=pick($("selA").value),neu=$("neutro").checked;
+  var mu=Math.sqrt(H.L.mu*A.L.mu);
+  var e=E.expected(H.t,A.t,{mu:mu,homeRatio:H.L.homeRatio,neutral:neu}),q=E.edge(H.t,A.t),o=E.outcome(e[0],e[1],undefined,q);
+  lastVs={e:e,H:H,A:A,q:q};
+  var w1=(o.p1*100).toFixed(1),wx=(o.px*100).toFixed(1),w2=(o.p2*100).toFixed(1);
+  var h='<div class="stats">'
+    +'<div class="stat"><div class="k">'+esc(H.t.n)+'</div><div class="v">'+fmt(e[0],2)+'</div><div class="r">gol attesi · Overall '+n0(ovr(H.t))+' (att '+n0(idx(H.t.attAbs))+', dif '+n0(idx(H.t.difAbs))+', qual '+n0(idx(H.t.qualAbs))+')</div></div>'
+    +'<div class="stat"><div class="k">'+esc(A.t.n)+'</div><div class="v">'+fmt(e[1],2)+'</div><div class="r">gol attesi · Overall '+n0(ovr(A.t))+' (att '+n0(idx(A.t.attAbs))+', dif '+n0(idx(A.t.difAbs))+', qual '+n0(idx(A.t.qualAbs))+')</div></div>'
+    +'</div>'
+    +'<div class="bar3" role="img" aria-label="Probabilità: 1 '+w1+'%, X '+wx+'%, 2 '+w2+'%"><div class="b1" style="width:'+w1+'%">1 · '+Math.round(o.p1*100)+'%</div><div class="bx" style="width:'+wx+'%">X · '+Math.round(o.px*100)+'%</div><div class="b2" style="width:'+w2+'%">2 · '+Math.round(o.p2*100)+'%</div></div>'
+    +'<div class="scores">'+o.top.map(function(s){return'<span><b>'+s[0]+'–'+s[1]+'</b>'+fmt(s[2]*100,1)+'%</span>'}).join("")+'</div>'
+    +'<div class="rowact"><button id="bplay">Gioca la partita</button><span class="played" id="playOut"></span></div>';
+  $("vsOut").innerHTML=h;
+  $("bplay").onclick=function(){var sc=E.sampleScore(lastVs.e[0],lastVs.e[1],Math.random,undefined,undefined,lastVs.q);$("playOut").textContent=lastVs.H.t.n+" "+sc[0]+" – "+sc[1]+" "+lastVs.A.t.n};
+}
+
+/* ---------- forze e metodo ---------- */
+function renderForze(){
+  var L=LEAGUES[cur],st=S[cur];
+  var lv=ORDER.map(function(id){var X=LEAGUES[id];return'<div class="stat"><div class="k">'+esc(lgName(X))+'</div><div class="v">'+n0(idx(X.level))+'</div><div class="r">squadra media · ampiezza '+fmt(X.k,2)+'</div></div>'}).join("");
+  var rows=L.teams.map(function(t,i){return{t:t,f:st.teams[i]}}).sort(function(a,b){return ovr(b.t)-ovr(a.t)});
+  function sg(x){x=Math.round(x/IDX_K);return'<span class="'+(x>0?"posv":(x<0?"neg":""))+'">'+(x>0?"+":"")+x+'</span>'}
+  var tb=rows.map(function(r){var t=r.t,f=r.f;
+    var base=t.curLbl?(t.gcur+" partite "+t.curLbl):(t.gcur+" partite "+L.season+(t.prev?" + "+t.gprev+" "+t.prev:" + stima neopromossa dalla C")+(t.older?" + "+t.older+(t.older>1?" stagioni":" stagione")+" precedenti":""));
+    return'<tr><td class="club">'+esc(t.n)+'</td><td class="pt">'+n0(ovr(t))+'</td><td>'+n0(idx(t.attAbs))+'</td><td>'+n0(idx(t.difAbs))+'</td>'
+      +'<td>'+n0(idx(t.qualAbs))+'</td><td class="opt">'+sg(t.qr)+'</td><td>'+sg(f.fa)+' / '+sg(f.fd)+'</td><td class="l opt" style="font-size:12px;color:var(--muted)">'+esc(base)+'</td></tr>'}).join("");
+  $("ovrOut").innerHTML='<div class="tablebox"><table><thead><tr><th class="l" style="padding-left:7px">'+esc(lgName(L))+'</th><th>Overall</th><th>Attacco</th><th>Difesa</th><th>Qualità</th><th class="opt">Punti oltre i gol</th><th>Forma stagione</th><th class="l opt">Base dati</th></tr></thead><tbody>'+tb+'</tbody></table></div>'
+    +'<p>Valori da 0 a 100 sulla scala comune a tutte le leghe. La forma stagionale cambia a ogni nuova stagione. Il metodo è spiegato in Test e metodo.</p>';
+  $("fOut").innerHTML=
+    '<p><b>Indice 0-100.</b> 100 è la squadra più forte al mondo (stima, poco sopra l\'Inter); 0 è un livello teorico sotto qualunque campionato reale, così anche l\'ultima di San Marino vale circa 15. La scala è lineare: ogni 10 punti di differenza tra l\'attacco di una squadra e la difesa avversaria moltiplicano i gol attesi per circa 1,6, in qualunque punto della scala. L\'Overall riassume la forza complessiva: 40% forza dai gol (media di attacco e difesa) e 60% qualità.</p>'
+    +'<div class="lvl">'+lv+'</div>'
+    +'<p><b>Forza = livello della lega + scarto della squadra.</b> Lo scarto viene da gol fatti e subiti e dai punti a partita, della stagione in corso e della precedente. Ogni partita della stagione scorsa pesa metà di una di quest\'anno, e 10 partite fittizie nella media smorzano i campioni piccoli. Così in Italia, a 6 giornate, conta ancora soprattutto il 2025-26. Per le leghe italiane e inglesi entrano anche le stagioni 2024-25 e 2023-24, a peso 0,25 e 0,125 per partita: è la forza storica, che tiene Juventus, Milan e Atalanta vicine al loro livello abituale anche dopo un anno storto.</p>'
+    +'<p><b>Squadre che hanno cambiato serie.</b> Per promosse e retrocesse la stagione scorsa pesa molto meno (0,15 per partita invece di 0,5): nei dati, quanto una squadra dominava la B non dice quasi nulla su come andrà in A, e viceversa. Il punto di partenza, con lo stesso peso usato per le altre squadre, è la neopromossa tipica, un po\' sotto la media della nuova serie, o la retrocessa tipica, un po\' sopra.</p>'
+    +'<p><b>Attacco, difesa, qualità.</b> Ogni squadra ha tre numeri reali: gol fatti, gol subiti, punti. Attacco e difesa vengono dai gol; la qualità è la forza ricavata dai punti a partita, sulla stessa scala. Nei dati i punti dell\'anno scorso predicono quelli di quest\'anno un po\' meglio dei gol (correlazione 0,63 contro 0,57 in Brasile), per questo la qualità pesa il 60% dell\'Overall. Nel motore conta la differenza tra qualità e forza dai gol (colonna "punti oltre i gol"): nelle partite pari o con un gol di scarto, la squadra che storicamente fa più punti dei suoi gol ha una probabilità in più di segnare il gol decisivo. È tarata perché aggiunga esattamente i punti che i dati le attribuiscono: senza, il Parma perderebbe circa 5 punti a stagione.</p>'
+    +'<p><b>Divario tra le leghe.</b> Tra serie dello stesso paese è stimato dalle squadre promosse e retrocesse, su tre passaggi di stagione dove ci sono i dati (Italia e Inghilterra) e uno per il Brasile. Le squadre che cambiano serie sono selezionate sugli estremi, fortuna compresa, quindi la loro stagione vecchia viene ridimensionata con la persistenza misurata tra stagioni. Anche il punto di partenza tipico di promosse e retrocesse viene dai dati di ogni confine: in Inghilterra le retrocesse dalla Premier restano tra le migliori della Championship, le promosse soffrono molto. I livelli di tutte le leghe sono ancorati alle medie ClubElo (clubelo.com, 13 ottobre 2026): Premier 1.838, Serie A 1.739, Brasileirão 1.718, Série B 1.611, Championship 1.606, Serie B 1.542, League One 1.493, League Two 1.388. L\'Elo usa tutte le partite, comprese coppe nazionali, coppe europee e Libertadores; cento punti Elo valgono lo stesso vantaggio che il motore dà a 10 punti sulla scala interna. Per San Marino ClubElo copre solo Virtus, La Fiorita e Tre Fiori (dati 2025): il livello è fissato perché la loro media coincida con il loro Elo medio. Dentro ogni lega le nostre valutazioni seguono l\'ordine Elo molto da vicino, quindi per le squadre teniamo le nostre (gol, punti, storia).</p>'
+    +'<p><b>Ampiezza e forma.</b> Ogni stagione simulata assegna a ogni squadra una forma casuale che rappresenta infortuni, mercato e incertezza della stima: deviazione 4 punti su attacco e difesa nella maggior parte delle leghe, 5 in Premier e League One, 6 in Serie B, dove le rose cambiano molto e la classifica di un anno non dice quasi nulla su quella dopo. Per ogni lega il valore è scelto perché il simulatore rimescoli la classifica un po\' meno della realtà tra un anno e l\'altro, come deve essere visto che non simula il mercato. L\'ampiezza di ogni lega è tarata perché la dispersione dei punti in classifica coincida con quella reale (in Serie A 18,5, media delle ultime quattro stagioni; per le inglesi la media delle ultime tre); gli scarti molto estremi sono compressi un po\', così una squadra fuori scala come l\'Inter resta favorita senza vincere quasi sempre. Verifica: giocando due stagioni con le stesse forze, la classifica si rimescola un po\' meno che nella Serie A reale tra un anno e l\'altro (correlazione di rango 0,79 contro 0,78), come deve essere, perché nella realtà cambiano anche le rose. La media gol per lega e il fattore campo (forte in Brasile, quasi nullo a San Marino dove gli stadi sono condivisi) sono tarati allo stesso modo.</p>'
+    +'<p><b>Risultato della partita.</b> Ogni partita ha un suo fattore casuale che alza o abbassa i gol attesi di ciascuna squadra: è quello che produce i crolli e le goleade. Poi il punteggio esce da una Poisson con correzione Dixon-Coles, che rende 0-0 e 1-1 un po\' più frequenti. Non c\'è un tetto ai gol: oltre i 4-5 gol attesi la crescita rallenta gradualmente, perché anche la squadra più forte prima o poi tira il fiato.</p>'
+    +'';
+}
+
+/* ---------- eventi ---------- */
+$("b1").onclick=function(){playRound();render()};
+$("b5").onclick=function(){for(var i=0;i<5;i++)playRound();render()};
+$("ball").onclick=function(){while(S[cur].played<S[cur].cal.length)playRound();render()};
+$("bnew").onclick=function(){newSeason(cur);render();renderForze()};
+$("rprev").onclick=function(){S[cur].view--;renderRound()};
+$("rnext").onclick=function(){S[cur].view++;renderRound()};
+$("bmc").onclick=runMc;
+$("vCamp").onclick=function(){setView("camp")};$("vTest").onclick=function(){setView("test")};
+$("selH").onchange=renderVs;$("selA").onchange=renderVs;$("neutro").onchange=renderVs;
+
+try{var saved=localStorage.getItem("simcamp_lega");if(saved&&LEAGUES[saved])cur=saved}catch(e){}
+newSeason(cur);
+renderTabs();render();renderMcIntro();fillSelects();renderVs();renderForze();
+try{var sv=localStorage.getItem("simcamp_vista");if(sv==="test")setView("test")}catch(e){}
+})();
+</script>

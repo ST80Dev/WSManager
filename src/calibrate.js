@@ -1,0 +1,39 @@
+// Tara per ogni lega: mu (media gol) e ampiezza k degli scarti, sui dati dell'ultima stagione completa
+const E=require("./engine.js"), build=require("./leagues.js"), fs=require("fs");
+if(process.env.SIGMA)E.config({SIGMA:+process.env.SIGMA});
+const FULL={ // punti finali ultima stagione completa
+  BRA_A:[79,76,70,67,64,63,60,51,49,48,48,47,47,45,45,44,43,43,35,17],
+  BRA_B:[68,65,62,62,61,61,60,56,56,54,52,48,47,46,44,42,40,36,36,28],
+  ITA_A:[87,76,73,71,70,69,59,56,54,50,49,45,45,43,42,41,38,34,21,18],
+  ITA_B:[82,81,76,72,59,55,51,49,46,46,46,44,44,42,41,41,40,37,35,35],
+  SMR:[73,72,70,62,57,49,46,42,37,35,32,31,22,16,11,7],
+  ENG_1:[85,78,71,65,60,57,54,53,53,52,52,49,49,47,45,44,41,39,22,20],
+  ENG_2:[95,84,83,80,80,73,71,69,65,64,64,62,60,60,58,57,55,55,53,52,53,47,52,18],
+  ENG_3:[103,91,77,77,75,75,74,73,67,65,63,63,60,60,59,56,54,53,53,52,49,42,41,35],
+  ENG_4:[87,86,82,81,80,79,78,76,75,68,67,66,65,62,61,53,53,52,49,43,41,40,39,36]}; // San Marino 2025-26 al netto delle penalizzazioni
+// dispersione tipica dei punti su più stagioni (una stagione sola è troppo rumorosa)
+const TYPICAL={BRA_A:13.5,BRA_B:11.0,ITA_A:18.5,ITA_B:13.1,SMR:null,ENG_1:18.2,ENG_2:15.9,ENG_3:17.3,ENG_4:14.0}; // Inghilterra: media reale 2023-24..2025-26 // Serie B: media reale 2022-23..2025-26 // Serie A: media reale 2022-23..2025-26 // San Marino: una sola stagione disponibile
+const GPM={BRA_A:2.60,BRA_B:2.26,ITA_A:2.54,ITA_B:2.58,SMR:2.82,ENG_1:2.85,ENG_2:2.58,ENG_3:2.60,ENG_4:2.68}; // gol/partita: media pesata stagione in corso e scorsa
+const sd=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
+function apply(lg,k,mu){
+  const L=JSON.parse(JSON.stringify(lg));L.mu=mu;
+  L.teams.forEach(t=>{t.att*=k;t.dif*=k;t.attAbs=L.level+t.att;t.difAbs=L.level+t.dif;});return L;}
+function muFor(lg,k){ // media gol attesa con mu=1, poi riscala
+  const L=apply(lg,k,1);let s=0,n=0;
+  L.teams.forEach((h,i)=>L.teams.forEach((a,j)=>{if(i!==j){const e=E.expected(h,a,{mu:1,homeRatio:L.homeRatio});s+=e[0]+e[1];n++;}}));
+  return GPM[lg.id]/(s/n)/Math.exp(E.SIGMA*E.SIGMA/(E.SC*E.SC));} // corregge il rialzo da forma stagionale
+function simSd(lg,k,seeds){
+  const L=apply(lg,k,muFor(lg,k));
+  return E.montecarlo(L,seeds,4242).sd;}
+let OLD={};try{OLD=JSON.parse(fs.readFileSync(__dirname+"/calib.json"))}catch(e){}
+const L=build(),out={};
+for(const id of Object.keys(L)){
+  const last=sd(FULL[id]), target=TYPICAL[id]||+last.toFixed(1);let lo=0.5,hi=2.5;
+  for(let it=0;it<14;it++){const mid=(lo+hi)/2;if(simSd(L[id],mid,200)<target)lo=mid;else hi=mid;}
+  const m=(lo+hi)/2,kOld=(OLD[id]&&OLD[id].k)||1,k=+(kOld*m).toFixed(3);
+  // correzione finale della media gol simulando davvero (rallentamento sulle goleade, saturazione)
+  let mu=muFor(L[id],m); for(let it=0;it<2;it++){const g=E.montecarlo(apply(L[id],m,mu),300,777).gpm; mu*=GPM[id]/g;} mu=+mu.toFixed(4);
+  out[id]={k,m:+m.toFixed(3),mu,sdTarget:target,sdLast:+last.toFixed(1)};
+  console.log(id,"sd tipica",target,"ultima",last.toFixed(1),"-> molt",m.toFixed(3),"ampiezza",k,"mu",mu,"(sd con k=1:",simSd(L[id],1,200).toFixed(1)+")");
+}
+fs.writeFileSync(__dirname+"/calib.json",JSON.stringify(out));
