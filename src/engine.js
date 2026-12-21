@@ -75,6 +75,23 @@ function seasonForm(teams,rng,sigma){
   return teams.map(function(t){var c={};for(var k in t)c[k]=t[k];
     c.fa=sg*gauss(rng);c.fd=sg*gauss(rng);c.attAbs=t.attAbs+c.fa;c.difAbs=t.difAbs+c.fd;return c});
 }
+/* ---- passaggio da una stagione alla successiva ----
+   La forza complessiva (stessi pesi dell'Overall) si avvicina al blasone di una quota PULL e riceve una scossa casuale;
+   il blasone segue lentamente la forza. Stile (attacco contro difesa) e "punti oltre i gol" durano poco: si rinnovano quasi del tutto. */
+var PULL=0.05, SHOCK=3.4, B_LENTO=0.03, STILE=0.7, SD_STILE=2.5, SD_QR=1.0;
+function forza(t){return (1-W_Q)*(t.attAbs+t.difAbs)/2+W_Q*t.qualAbs}
+function evolve(t,rng,o){
+  o=o||{};var c={},k;for(k in t)c[k]=t[k];
+  var pull=o.PULL===undefined?PULL:o.PULL,sh=o.SHOCK===undefined?SHOCK:o.SHOCK,bl=o.B_LENTO===undefined?B_LENTO:o.B_LENTO;
+  var s=forza(t),b=t.blas===undefined?s:t.blas,r=Math.sqrt(1-STILE*STILE);
+  var s1=s+pull*(b-s)+sh*gauss(rng);
+  var st=STILE*(t.attAbs-t.difAbs)/2+r*SD_STILE*gauss(rng),qr=STILE*(t.qr||0)+r*SD_QR*gauss(rng);
+  var g=s1-W_Q*qr; /* media di attacco e difesa: qualità = g + qr, così la forza complessiva resta s1 */
+  c.attAbs=g+st;c.difAbs=g-st;c.qr=qr;c.qualAbs=g+qr;c.blas=b+bl*(s-b);
+  return c;
+}
+/* sposta di d la forza di una squadra e il suo blasone: tiene fermo il livello medio di un paese, che altrimenti deriva negli anni */
+function sposta(t,d){t.attAbs+=d;t.difAbs+=d;t.qualAbs+=d;if(t.blas!==undefined)t.blas+=d;return t}
 /* probabilità di una partita: 40.000 simulazioni con seme fisso, così il risultato mostrato è stabile */
 function outcome(lh,la,noise,qEdge){
   var rng=mulberry32(20261013),N=40000,p1=0,px=0,p2=0,cnt={},gh=0,ga=0;
@@ -160,6 +177,6 @@ function montecarlo(league,N,seed,sigma){
     last:last.reduce(function(a,b){return a+b},0)/N};
 }
 
-return {config:function(o){if('RHO' in o)RHO=o.RHO;if('NOISE' in o)NOISE=o.NOISE;if('NCORR' in o)NCORR=o.NCORR;if('TRAIL' in o)TRAIL=o.TRAIL;if('WAITK' in o)WAITK=o.WAITK;if('SIGMA' in o)SIGMA=o.SIGMA;},SC:SC,SIGMA:SIGMA,NOISE:NOISE,SAT:SAT,EASE:EASE,W_Q:W_Q,edge:edge,sampleScore:sampleScore,seasonForm:seasonForm,mulberry32:mulberry32,expected:expected,outcome:outcome,schedule:schedule,standings:standings,montecarlo:montecarlo};
+return {config:function(o){if('RHO' in o)RHO=o.RHO;if('NOISE' in o)NOISE=o.NOISE;if('NCORR' in o)NCORR=o.NCORR;if('TRAIL' in o)TRAIL=o.TRAIL;if('WAITK' in o)WAITK=o.WAITK;if('SIGMA' in o)SIGMA=o.SIGMA;},SC:SC,SIGMA:SIGMA,NOISE:NOISE,SAT:SAT,EASE:EASE,W_Q:W_Q,edge:edge,sampleScore:sampleScore,seasonForm:seasonForm,evolve:evolve,sposta:sposta,forza:forza,mulberry32:mulberry32,expected:expected,outcome:outcome,schedule:schedule,standings:standings,montecarlo:montecarlo};
 })();
 if(typeof module!=="undefined")module.exports=Engine;

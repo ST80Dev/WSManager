@@ -11,6 +11,7 @@ Simulatore di campionati di calcio con squadre reali, in una sola pagina HTML/JS
 ```
 cd src
 node ratings.js && node calibrate.js   # ripetere 2-3 volte finché converge
+node blasone.js                        # forza storica dei club
 node build.js                          # rigenera ../index.html
 node test.js                           # banco di prova
 ```

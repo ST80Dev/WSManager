@@ -86,6 +86,15 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Fattore campo per lega (forte in Brasile, quasi nullo a San Marino).
 - Classifiche: Italia/San Marino punti → classifica avulsa → differenza reti → gol fatti; Inghilterra punti → differenza reti → gol fatti; Brasile punti → vittorie → differenza reti → gol fatti.
 
+### Tra una stagione e l'altra (`evolve`, `sposta`; pronto, non ancora collegato alla pagina)
+- **Blasone** (`src/blasone.js`): media delle classifiche 2005-2026, peso dimezzato ogni 10 anni. San Marino non ha dati: blasone = forza iniziale.
+- Forza += **5%** × (blasone − forza) + **scossa casuale** (deviazione 3,4 punti interni; 2,8 in Brasile). La scossa è un po' sotto la stima dei dati (4,1; Brasile 3,1) perché con quella i divari si allargano troppo nei decenni.
+- Il blasone segue la forza del 3% l'anno. Stile (attacco contro difesa) e punti oltre i gol si rinnovano in fretta (0,7 l'anno).
+- Il livello medio della prima serie di ogni paese resta fermo (`sposta`), altrimenti sale negli anni.
+- Verifica con `node src/decenni.js ITA|ENG|BRA`. Correlazione di rango tra stagioni consecutive, simulata / reale 22 anni: Serie A 0,73/0,72; Serie B 0,28/0,28; Premier 0,69/0,71; Championship 0,48/0,35; League One 0,36/0,35; League Two 0,36/0,36; Brasileirão 0,52/0,39; Série B 0,23/0,17.
+- In 20 anni, campioni diversi e titoli della più vincente: Italia 5,7 e 9,0 (reale 4 e 9); Inghilterra 4,8 e 10,7 (6 e 8); Brasile 6,4 e 8,8 (8 e 5).
+- Limite noto: in 60 anni la dispersione dei punti sale (Serie A 18,7 → 20,1; Premier 18,1 → 21,0; Brasileirão 13,5 → 16,2).
+
 ### Verifiche raggiunte (banco di prova)
 - Serie A (dati di dicembre): 0-0 6,4%, entrambe segnano 53,0%, over 2,5 52%, pareggi 26%, 1-1 13%. Sono appena fuori dagli intervalli delle stagioni passate (0-0 7-9,5%; entrambe segnano 45-52%) perché la media gol è salita da 2,54 a 2,74: nel 2026-27 si segnano 3,11 gol a partita. Con 2,54 erano 8,0% e 49,6%. Da ricontrollare a fine stagione.
 - Rimescolamento tra due stagioni con le stesse forze: correlazione di rango 0,79 contro 0,78 reale tra stagioni consecutive (deve restare un po' sotto il reale, perché non simuliamo il mercato).
@@ -106,6 +115,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Il divario dentro San Marino è reale (Murata 1V 4N 25P, 20-83) e non va compresso.
 - Punti delle classifiche **al netto delle penalizzazioni amministrative**.
 - **Bandiere** incorporate come SVG (le emoji non si vedono su Windows; la pagina pubblicata blocca le immagini esterne).
+- **Blasone al 5%** (scelto dall'utente, dicembre 2026): il valore più fedele ai dati; dal 15% in su i dati lo contraddicono e le scalate alla Como o all'Atalanta sparirebbero.
 - **Stagioni allineate**: tutte le leghe (anche Brasile e nordiche) giocano nella stessa annata, senza date reali.
 
 ---
@@ -113,7 +123,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 ## 6. Tabella di marcia (fase spettatore)
 
 1. **Annata a turni comuni**: griglia di ~50 settimane condivisa; ogni lega distribuisce le sue giornate in modo da finire insieme alle altre; settimane infrasettimanali per le coppe; le leghe con più giornate (es. Championship) giocano anche in alcune settimane di coppa. Si avanza di una settimana e tutte le leghe giocano in parallelo.
-2. **Stagioni che si susseguono**: promozioni e retrocessioni vere, playoff e playout dove esistono; **cuscinetto** di squadre reali della serie sotto (ClubElo elenca Serie C e National League) pronte a salire; forze che evolvono tra le stagioni (casualità + richiamo verso il blasone + adeguamento a chi cambia serie).
+2. **Stagioni che si susseguono**: promozioni e retrocessioni vere, playoff e playout dove esistono; **cuscinetto** di squadre reali della serie sotto (ClubElo elenca Serie C e National League) pronte a salire; forze che evolvono tra le stagioni (**blasone ed evoluzione già pronti e verificati**, vedi §4; da collegare alla pagina).
 3. **Salvataggi** in IndexedDB con esportazione/importazione su file (localStorage non basta).
 4. **Nuove nazioni, una alla volta**, con la stessa procedura (classifiche dalle ultime 3-4 stagioni da Wikipedia, livello ClubElo, taratura, verifiche). Proposta di profondità, **da confermare con l'utente**:
    - 3-4 livelli: Inghilterra, Italia
@@ -136,7 +146,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Al giocatore non si spiegano i meccanismi esatti (vuole restare un po' all'oscuro).
 
 ### Blasone
-Caratteristica del club, lenta (decenni), ricavata dalla storia vera (titoli, piazzamenti degli ultimi 20-30 anni, Europa, dimensione). Fa da **richiamo**: una grande in crisi tende a risalire in una o due stagioni (non sempre), una piccola dopo un'annata eccezionale tende a ridimensionarsi. La squadra del giocatore costruisce lentamente il proprio blasone. Verifica: su 20 anni simulati la distribuzione dei titoli deve assomigliare a quella reale.
+Caratteristica del club, lenta (decenni), ricavata dalla storia vera (titoli, piazzamenti degli ultimi 20-30 anni, Europa, dimensione). Fa da **richiamo debole**: 5% l'anno della distanza tra forza e blasone (vedi §4 e `studi/blasone/`). L'idea iniziale, "una grande in crisi risale in una o due stagioni", non regge sui dati: in Italia succede nel 19% dei casi, in Brasile nel 53%, in Inghilterra nell'83%. La squadra del giocatore costruisce lentamente il proprio blasone (metà strada in circa 23 anni).
 
 ### Comandi del giocatore (in ordine di introduzione)
 1. **Atteggiamento** per partita (offensivo / equilibrato / difensivo) e comportamento in vantaggio (gestire / chiudere).
@@ -176,7 +186,7 @@ Dalle fonti pubbliche (nessuna analisi del codice, che è proprietario):
 - Profondità per ogni nazione (proposta al §6, da confermare).
 - Screenshot di CM 93/94 dal PC dell'utente: scheda giocatore, tattiche, partita e intervallo (per attributi e opzioni esatti).
 - Aggiornare i livelli ClubElo (fermi al 13 ottobre): dalla sessione cloud l'API non risponde, serve il CSV scaricato dall'utente.
-- **Blasone**: descritto solo nella fase giocatore (§7), ma il passo 2 della tabella di marcia ne ha bisogno. Proposta: anticiparlo.
+- Premier e Brasileirão simulati su 20 anni sono più dominati da una sola squadra che nella realtà: da riguardare al passo 2.
 - La partita tra leghe a campo neutro usa `mu` medio delle due leghe: da rivedere quando arriveranno le coppe.
 
 ---

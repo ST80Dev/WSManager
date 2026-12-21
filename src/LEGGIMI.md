@@ -5,10 +5,11 @@ Pipeline (Node.js, nessuna dipendenza esterna):
 1. `node ratings.js`   calcola le forze delle squadre (da SRC in ratings.js ed eng_data.js) -> ratings.json
 2. `node calibrate.js` tara ampiezza e media gol per lega -> calib.json
    (ripetere 1 e 2 due-tre volte finché i moltiplicatori convergono a ~1)
-3. `node build.js`     costruisce la pagina unica ../index.html da page.html + engine.js + dati + bandiere
+3. `node blasone.js`   forza storica dei club da ../studi/blasone/storia.json -> blasone.json
+4. `node build.js`     costruisce la pagina unica ../index.html da page.html + engine.js + dati + bandiere
 
 Verifiche: `node test.js` (banco di prova per lega), `node scorestats.js ITA_A 400` (0-0, gol/gol...),
-`LG=ITA_A node check.js` (rimescolamento tra stagioni), `node tails.js 0.72` (goleade).
+`LG=ITA_A node check.js` (rimescolamento tra stagioni), `node decenni.js ITA` (decenni di fila con blasone, promozioni e retrocessioni), `node tails.js 0.72` (goleade).
 
 File principali
 - engine.js     motore partita (gol per gol, Dixon-Coles, rallentamento, spinta di chi è sotto, qualità)
