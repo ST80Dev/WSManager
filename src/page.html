@@ -118,7 +118,7 @@ td.pt{font-family:var(--font-display);font-weight:600;font-size:16px}
 .partite{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:8px 11px;border-bottom:1px solid var(--line);font-size:14px}
 .match:last-child{border-bottom:0}
-.match .h{text-align:right}.match .a{text-align:left}
+.match .h{text-align:right}.match .h .stemma.p{margin:0 0 0 7px}.match .a{text-align:left}
 .match .h,.match .a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .s{font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:.06em;background:var(--surface-2);border-radius:4px;padding:2px 9px;min-width:50px;text-align:center;font-variant-numeric:tabular-nums}
 .s.tbd{color:var(--muted);font-weight:400}
@@ -280,6 +280,12 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
 /*WORLD*/
 </script>
 <script>
+/*COLORI*/
+</script>
+<script>
+/*STEMMI_JS*/
+</script>
+<script>
 /*PARTITA_STAT*/
 </script>
 <script>
@@ -405,7 +411,7 @@ function render(){
   for(var i=0;i<n;i++){
     var o=t[i],sq=L.teams[o.i],dr=o.gf-o.gs;
     var f=o.f.slice(-5).map(function(x){return'<i class="'+x+'"></i>'}).join("");
-    h+='<tr class="'+zoneOf(L,i+1)+(W.mio&&W.mio.n===sq.n?' mia':'')+'"><td class="pos">'+(i+1)+'</td><td class="club">'+esc(sq.n)+'<span class="tag">'+esc(sq.tag)+'</span></td>'
+    h+='<tr class="'+zoneOf(L,i+1)+(W.mio&&W.mio.n===sq.n?' mia':'')+'"><td class="pos">'+(i+1)+'</td><td class="club">'+Stemmi.di(sq.n,"p")+esc(sq.n)+'<span class="tag">'+esc(sq.tag)+'</span></td>'
       +'<td class="opt ovr">'+n0(ovr(sq))+'</td><td>'+o.pg+'</td><td class="opt">'+o.v+'</td><td class="opt">'+o.x+'</td><td class="opt">'+o.p+'</td>'
       +'<td class="opt">'+o.gf+'</td><td class="opt">'+o.gs+'</td><td class="'+(dr<0?"neg":"")+'">'+(dr>0?"+":"")+dr+'</td>'
       +'<td class="pt">'+o.pt+'</td><td class="opt"><div class="form">'+f+'</div></td></tr>';
@@ -453,7 +459,7 @@ function renderRound(){
   g.forEach(function(m){
     var H=L.teams[m.h],A=L.teams[m.a],ch="",ca="";
     if(done){ch=m.gh>m.ga?"win":(m.gh<m.ga?"lose":"");ca=m.ga>m.gh?"win":(m.ga<m.gh?"lose":"")}
-    h+='<div class="match"><div class="h '+ch+'" title="'+esc(H.n)+'">'+esc(H.n)+'</div><div class="s'+(done?"":" tbd")+'">'+(done?m.gh+"–"+m.ga:"–")+'</div><div class="a '+ca+'" title="'+esc(A.n)+'">'+esc(A.n)+'</div></div>';
+    h+='<div class="match"><div class="h '+ch+'" title="'+esc(H.n)+'">'+esc(H.n)+' '+Stemmi.di(H.n,"p")+'</div><div class="s'+(done?"":" tbd")+'">'+(done?m.gh+"–"+m.ga:"–")+'</div><div class="a '+ca+'" title="'+esc(A.n)+'">'+Stemmi.di(A.n,"p")+esc(A.n)+'</div></div>';
   });
   $("partite").innerHTML=h;
 }
@@ -471,7 +477,7 @@ function su(id,f){var e=$(id);if(e)e.onclick=f}
 function posizione(id,n){var t=World.classifica(W,LEAGUES,id),T=W.leghe[id].teams;for(var i=0;i<t.length;i++)if(T[t[i].i].n===n)return {p:i+1,r:t[i]};}
 function schedaClub(){
   var M=W.mio,q=Carriera.trova(W,M.n),id=q.id,L=LEAGUES[id],l=W.leghe[id],x=posizione(id,M.n);
-  return '<section class="card"><h2>'+esc(M.n)+'</h2><p>'+esc(lgName(L))+' '+anno(id)+(l.played?' · <b>'+x.p+'ª</b> con '+x.r.pt+' punti in '+x.r.pg+' partite':'')+'</p>'
+  return '<section class="card"><h2>'+Stemmi.di(M.n,"p")+esc(M.n)+'</h2><p>'+esc(lgName(L))+' '+anno(id)+(l.played?' · <b>'+x.p+'ª</b> con '+x.r.pt+' punti in '+x.r.pg+' partite':'')+'</p>'
     +'<p><b>Obiettivo della società:</b> '+esc(M.ob.testo)+'</p>'
     +'<p>Fiducia della società</p><div class="fid'+(M.fid<35?' bassa':'')+'" role="img" aria-label="Fiducia '+M.fid+' su 100"><i style="width:'+M.fid+'%"></i></div>'
     +'<p style="color:var(--muted);font-size:13px">'+(M.fid<35?"La panchina scotta: un'altra stagione deludente può costarti il posto.":M.fid<60?"La società ti segue con attenzione.":"La società crede in te.")+'</p>'
@@ -483,7 +489,7 @@ function renderCar(){
   if(W.live)return renderLive(box);
   if(M.fine)return renderFine(box);
   var P=Carriera.prossimaPartita(W),l=W.leghe[P.id],av=l.teams[P.casa?P.m.a:P.m.h],io=l.teams[P.casa?P.m.h:P.m.a],pa=posizione(P.id,av.n),pi=posizione(P.id,io.n);
-  function lato(t,p){return '<div class="sq">'+esc(t.n)+'<small>Overall '+n0(ovr(t))+(l.played?' · '+p.p+'ª':'')+'</small></div>'}
+  function lato(t,p){return '<div class="sq">'+Stemmi.di(t.n)+'<div>'+esc(t.n)+'</div><small>Overall '+n0(ovr(t))+(l.played?' · '+p.p+'ª':'')+'</small></div>'}
   box.innerHTML='<div class="car due"><section class="card"><h2>Prossima partita</h2><p>Giornata '+(P.g+1)+' di '+l.cal.length+' · '+(P.casa?"in casa":"in trasferta")+'</p>'
     +'<div class="tab2">'+(P.casa?lato(io,pi)+'<div class="min">vs</div>'+lato(av,pa):lato(av,pa)+'<div class="min">vs</div>'+lato(io,pi))+'</div>'
     +'<p style="margin-top:14px"><b>Come vuoi cominciare?</b></p>'+bottoniAtt(M.att)

@@ -118,7 +118,7 @@ td.pt{font-family:var(--font-display);font-weight:600;font-size:16px}
 .partite{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:8px 11px;border-bottom:1px solid var(--line);font-size:14px}
 .match:last-child{border-bottom:0}
-.match .h{text-align:right}.match .a{text-align:left}
+.match .h{text-align:right}.match .h .stemma.p{margin:0 0 0 7px}.match .a{text-align:left}
 .match .h,.match .a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .s{font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:.06em;background:var(--surface-2);border-radius:4px;padding:2px 9px;min-width:50px;text-align:center;font-variant-numeric:tabular-nums}
 .s.tbd{color:var(--muted);font-weight:400}
@@ -730,6 +730,90 @@ return {SETT:SETT,SOSTE:SOSTE,EUROPA:EUROPA,gen:gen,turno:turno,PIRAMIDI:PIRAMID
 
 </script>
 <script>
+/* Colori tipici delle squadre: due lettere per squadra, primo e secondo colore. Inseriti a memoria, non presi da una fonte:
+   per correggerne uno basta cambiare le lettere. Chi manca riceve due colori fissi ricavati dal nome.
+   Colori.coppia(casa, ospiti) sceglie una tinta per squadra, ben visibile sullo sfondo e ben distinta dall'altra:
+   se i primi colori si somigliano passa al secondo, cambiando prima quello della squadra ospite. */
+var Colori=(function(){
+"use strict";
+var TINTE={r:"#C8102E",d:"#8A1538",b:"#1057B8",n:"#1B2F5B",c:"#5AAEE8",y:"#F5C400",o:"#EE6A1A",g:"#0A8A46",f:"#0F5132",k:"#1A1A1A",w:"#FFFFFF",v:"#5F3596",m:"#6B3E26",p:"#EE9DB4",s:"#B8975A",e:"#8C9299"};
+var DATI=[
+/* Italia */"Lazio cw|Inter bk|Milan rk|Roma dy|Como bw|Juventus kw|Frosinone yb|Bologna rn|Atalanta bk|Napoli cw|Torino dw|Monza rw|Cagliari rn|Genoa rn|Sassuolo gk|Lecce yr|Fiorentina vw|Udinese kw|Venezia ko|Parma yb|Modena yb|Palermo pk|Mantova rw|Südtirol rw|Avellino gw|Ascoli kw|Carrarese yb|Benevento ry|Pisa nk|Sampdoria bw|Hellas Verona by|Cremonese re|Cesena kw|Arezzo dw|Padova rw|Juve Stabia yb|Catanzaro ry|Virtus Entella cw|Empoli bw|Vicenza rw",
+"Messina yr|Livorno dw|Reggina dw|Siena kw|Chievo yb|Brescia bw|Perugia rw|Treviso cw|Ternana gr|Piacenza rw|Bari wr|AlbinoLeffe cw|Catania cr|Salernitana dw|Crotone rb|Triestina rw|Pescara cw|Rimini rw|Spezia wk|Grosseto rw|Ravenna ry|Cittadella dw|Ancona rw|Gallipoli yr|Novara bw|Varese rw|Portogruaro dw|Nocerina rk|Gubbio rb|Virtus Lanciano rk|Pro Vercelli wk|Latina bw|Carpi wr|Trapani dw|SPAL cw|Foggia rk|Cosenza rb|Pordenone gk|Reggiana dw|Alessandria ew|Feralpisalò gb|Lecco cn",
+/* San Marino */"Tre Fiori yb|Virtus gk|Tre Penne cw|La Fiorita yn|Folgore ry|Domagnano ry|Fiorentino rb|Cosmos yg|Juvenes/Dogana bw|Libertas dw|Pennarossa rw|San Giovanni rk|Faetano yb|San Marino Academy U22 cw|Cailungo gr|Murata wk",
+/* Inghilterra */"Arsenal rw|Manchester City cn|Brighton & Hove Albion bw|Liverpool ry|Leeds United wb|Brentford rk|Aston Villa dc|Newcastle United kw|Hull City ok|Chelsea bw|Bournemouth rk|Tottenham Hotspur nw|Nottingham Forest rw|Everton bw|Coventry City cn|Sunderland rk|Fulham kw|Crystal Palace br|Ipswich Town bw|Manchester United rk|Middlesbrough rw|Wolverhampton Wanderers ok|West Bromwich Albion nw|Stoke City rw|Birmingham City bw|Southampton rk|Swansea City wk|West Ham United dc|Norwich City yg|Sheffield United rk|Queens Park Rangers bw|Wrexham rg|Bolton Wanderers wn|Portsmouth br|Blackburn Rovers br|Cardiff City br|Charlton Athletic rk|Millwall nw|Lincoln City rk|Watford yr|Derby County kw|Bristol City rk|Burnley dc|Preston North End nw",
+"Huddersfield Town bw|Oxford United yn|Stockport County bw|Bradford City dy|Luton Town on|Reading bw|Cambridge United yk|Leicester City by|Milton Keynes Dons kr|Sheffield Wednesday bw|Leyton Orient rk|Plymouth Argyle fw|Notts County kw|Wycombe Wanderers cn|Burton Albion yk|Doncaster Rovers rk|Wigan Athletic br|Stevenage rk|Mansfield Town yb|AFC Wimbledon by|Peterborough United bw|Bromley kw|Blackpool ow|Barnsley rw|Barnet ok|Salford City rk|Chesterfield bw|Tranmere Rovers wb|Grimsby Town kw|Port Vale ks|Walsall rg|York City rb|Fleetwood Town rw|Gillingham bk|Exeter City rk|Crewe Alexandra rn|Accrington Stanley rw|Cheltenham Town rk|Newport County ok|Rochdale bk|Shrewsbury Town by|Colchester United bw|Oldham Athletic bw|Northampton Town dw|Bristol Rovers bw|Swindon Town rw|Crawley Town rk|Rotherham United rk",
+"Hartlepool United bw|Torquay United yb|Yeovil Town gw|Scunthorpe United dc|Southend United nw|Macclesfield Town bw|Darlington kw|Boston United ok|Bury bw|Chester City bw|Rushden & Diamonds rb|Kidderminster Harriers rw|Carlisle United br|Hereford United wk|Morecambe rk|Dagenham & Redbridge rb|Aldershot Town rb|Forest Green Rovers gk|Harrogate Town yk|Barrow bw|Sutton United yb",
+/* Brasile */"Flamengo rk|Palmeiras gw|Cruzeiro bw|Fluminense dg|Bahia br|Athletico Paranaense rk|Santos wk|Red Bull Bragantino rn|Vasco da Gama kw|Atlético Mineiro kw|São Paulo rk|Corinthians kw|Coritiba gw|Vitória rk|Mirassol yg|Grêmio ck|Botafogo kw|Internacional rw|Remo nw|Chapecoense gw|Novorizontino yk|Juventude gw|Vila Nova rw|Fortaleza br|Criciúma yk|Atlético Goianiense rk|CRB rw|Goiás gw|Sport rk|Operário Ferroviário kw|São Bernardo yk|Botafogo-SP rk|Athletic kw|Cuiabá yg|Náutico rw|Ceará kw|Avaí bw|Londrina cw|América Mineiro gk|Ponte Preta kw",
+"Paraná br|Figueirense kw|São Caetano br|Santa Cruz rk|América de Natal rw|Paulista rk|Santo André by|Brasiliense yw|Marília cw|Ituano rk|Gama gw|Portuguesa rg|Paysandu cw|Guarani gw|São Raimundo-AM bw|Ipatinga gw|Grêmio Barueri by|ABC kw|Duque de Caxias by|Campinense rk|ASA kw|Icasa gw|Guaratinguetá ry|Boa Esporte dw|Salgueiro rg|Joinville rk|Oeste rk|Sampaio Corrêa yg|Luverdense gw|Macaé bw|Mogi Mirim rw|Brasil de Pelotas rk|Tupi kw|CSA bw|São Bento bw|Confiança bw|Brusque yg|Tombense rw|Amazonas yk|Ferroviária dw|Volta Redonda yk",
+/* Spagna */"Barcelona bd|Real Madrid ws|Atlético Madrid rb|Real Betis gw|Sevilla wr|Athletic Bilbao rk|Villarreal yb|Real Sociedad bw|Alavés bw|Espanyol bw|Rayo Vallecano wr|Racing Santander gk|Deportivo La Coruña bw|Osasuna rn|Valencia wo|Getafe bw|Celta Vigo cr|Levante bd|Elche gw|Málaga cw|Castellón kw|Almería rw|Burgos kw|Eibar db|Mallorca rk|Granada rw|Girona rw|Córdoba gw|Valladolid vw|Sporting Gijón rb|Las Palmas yb|Oviedo bw|Sabadell cw|Tenerife bw|Eldense bd|Andorra br|Leganés bw|Albacete wk|Real Sociedad B bw|Celta Fortuna cr|Cádiz yb|Ceuta kw",
+"Zaragoza bw|Recreativo bw|Gimnàstic dw|Murcia dw|Numancia rb|Xerez bw|Hércules bw|Huesca db|Ciudad de Murcia rk|Lorca Deportiva bw|Real Madrid Castilla ws|Poli Ejido cw|Lleida bw|Racing Ferrol gw|Málaga B cw|Salamanca wk|Ponferradina bw|Vecindario yk|Sevilla Atlético wr|Granada 74 rw|Alicante cw|Cartagena kw|Villarreal B yb|Real Unión kw|Barcelona B bd|Alcorcón yb|Guadalajara vw|Alcoyano bw|Lugo rw|Mirandés rk|Jaén wv|Llagostera rb|Bilbao Athletic rk|Reus rk|UCAM Murcia bs|Cultural Leonesa wr|Lorca FC bw|Extremadura db|Rayo Majadahonda rw|Fuenlabrada bw|UD Logroñés rw|Ibiza cw|Amorebieta bw",
+/* Germania */"Bayer Leverkusen rk|SC Freiburg rk|Borussia Dortmund yk|Bayern München rb|RB Leipzig rn|FC Augsburg rg|SV Elversberg kw|Eintracht Frankfurt kr|Werder Bremen gw|TSG Hoffenheim bw|1. FC Köln rw|Mainz 05 rw|VfB Stuttgart wr|Hamburger SV bk|SC Paderborn bk|Schalke 04 bw|Union Berlin ry|Borussia Mönchengladbach kg|Hertha BSC bw|1. FC Magdeburg bw|VfL Wolfsburg gw|1. FC Nürnberg dk|1. FC Kaiserslautern rw|VfL Bochum bw|Dynamo Dresden yk|1. FC Heidenheim rb|Hannover 96 kg|Arminia Bielefeld bk|FC St. Pauli mw|Darmstadt 98 bw|Eintracht Braunschweig yb|Holstein Kiel br|Energie Cottbus rw|VfL Osnabrück vw|Greuther Fürth gw|Karlsruher SC bw",
+"Viktoria Köln rk|MSV Duisburg bw|Rot-Weiss Essen rw|Alemannia Aachen yk|1. FC Saarbrücken bk|TSG Hoffenheim II bw|FC Ingolstadt kr|Wehen Wiesbaden rk|Hansa Rostock bw|Waldhof Mannheim bk|Fortuna Düsseldorf rw|Preußen Münster gk|VfB Stuttgart II wr|SC Verl kw|SV Meppen bw|Jahn Regensburg rw|Sonnenhof Großaspach rk|Würzburger Kickers rw|Fortuna Köln rw|TSV Havelse rw",
+"Erzgebirge Aue vw|Wacker Burghausen kw|Kickers Offenbach rw|1860 München cw|SpVgg Unterhaching rb|Rot Weiss Ahlen rw|Sportfreunde Siegen rw|TuS Koblenz bk|Carl Zeiss Jena by|Rot-Weiß Oberhausen rw|FSV Frankfurt bk|VfR Aalen kw|SV Sandhausen kw|SSV Ulm kw|Bayern München II rb|Kickers Emden bw|Rot-Weiß Erfurt rw|Wuppertaler SV rb|Werder Bremen II gw|Stuttgarter Kickers bw|Borussia Dortmund II yk|SV Babelsberg 03 bw|Chemnitzer FC cw|Hallescher FC rw|Mainz 05 II rw|FSV Zwickau rw|Sportfreunde Lotte bw|KFC Uerdingen br|Türkgücü München rw|VfB Lübeck gw|SC Freiburg II rk|Viktoria Berlin cw|VfB Oldenburg bw|SpVgg Bayreuth yk|Hannover 96 II kg|1. FC Schweinfurt gw",
+/* Francia */"Paris Saint-Germain nr|Marseille cw|Paris FC nw|Lyon wb|Monaco rw|Rennes rk|Lille rn|Lorient ok|Brest rw|Lens ry|Nice rk|Toulouse vw|Le Mans ry|Troyes bw|Strasbourg bw|Auxerre wb|Angers kw|Le Havre cn|Saint-Étienne gw|Nancy rw|Reims rw|Montpellier no|Dunkerque bw|Metz dw|Red Star gr|Dijon rw|Pau yb|Annecy rw|Boulogne rk|Nantes yg|Guingamp rk|Rodez dy|Sochaux yb|Laval ok|Clermont rb|Grenoble bw",
+"Bordeaux nw|Ajaccio rw|Valenciennes rw|Sedan gr|Caen br|Arles-Avignon yb|Evian pc|Bastia bw|Gazélec Ajaccio rb|Amiens wk|Nîmes rw|Créteil bw|Gueugnon yb|Istres vw|Châteauroux rb|Sète gw|Niort bw|Libourne-Saint-Seurin bw|Tours bk|Vannes kw|CA Bastia kw|Orléans yr|Bourg-en-Bresse bw|Quevilly-Rouen ry|Béziers br|Chambly rb|Concarneau br|Martigues yr"].join("|").split("|");
+var M={};DATI.forEach(function(x){M[x.slice(0,-3)]=x.slice(-2)});
+function di(n){
+  var c=Object.prototype.hasOwnProperty.call(M,n)?M[n]:null;
+  if(!c){var h=7,i,A="rbgyovcdn";for(i=0;i<String(n).length;i++)h=(h*31+String(n).charCodeAt(i))>>>0;c=A[h%9]+"wk"[(h>>>5)%2]}
+  return [TINTE[c[0]],TINTE[c[1]]];
+}
+/* ---- tinte leggibili e distinte ---- */
+function lin(h){return [1,3,5].map(function(i){var c=parseInt(h.substr(i,2),16)/255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)})}
+function hex(l){return "#"+l.map(function(c){c=Math.max(0,Math.min(1,c));c=c<=.0031308?12.92*c:1.055*Math.pow(c,1/2.4)-.055;return ("0"+Math.round(c*255).toString(16)).slice(-2)}).join("")}
+function lum(l){return .2126*l[0]+.7152*l[1]+.0722*l[2]}
+function contrasto(a,b){a=lum(lin(a));b=lum(lin(b));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
+function lab(l){var a=Math.cbrt(.4122214708*l[0]+.5363325363*l[1]+.0514459929*l[2]),b=Math.cbrt(.2119034982*l[0]+.6806995451*l[1]+.1073969566*l[2]),c=Math.cbrt(.0883024619*l[0]+.2817188376*l[1]+.6299787005*l[2]);
+  return [.2104542553*a+.793617785*b-.0040720468*c,1.9779984951*a-2.428592205*b+.4505937099*c,.0259040371*a+.7827717662*b-.808675766*c]}
+/* come vedono i colori le persone con protanopia e deuteranopia (Machado e altri, 2009) */
+var CVD=[[[.152286,1.052583,-.204868],[.114503,.786281,.099216],[-.003882,-.048116,1.051998]],[[.367322,.860646,-.227968],[.280085,.672501,.047413],[-.01182,.04294,.968881]]];
+function d(a,b){a=lab(a);b=lab(b);return 100*Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])}
+function distanza(a,b){a=lin(a);b=lin(b);return {n:d(a,b),c:Math.min.apply(null,CVD.map(function(M){function v(l){return M.map(function(r){return Math.max(0,Math.min(1,r[0]*l[0]+r[1]*l[1]+r[2]*l[2]))})}return d(v(a),v(b))}))}}
+function distinti(a,b){var x=distanza(a,b);return x.n>=18&&x.c>=9}
+function verso(h,bersaglio,q){var a=lin(h),b=lin(bersaglio);return hex(a.map(function(x,i){return x+(b[i]-x)*q}))}
+/* scurisce (sfondo chiaro) o schiarisce (sfondo scuro) quanto basta per un contrasto di 3 a 1; null se la tinta diventerebbe un'altra */
+function visibile(h,sfondo,scuro){for(var q=0;q<=(scuro?.4:.62);q+=.03){var x=verso(h,scuro?"#ffffff":"#000000",q);if(contrasto(x,sfondo)>=3)return x}return null}
+function scelta(H,A,sfondo,scuro){
+  function tinte(c){return c.map(function(x){
+    if(x===TINTE.w)return scuro?"#E9EDE8":null;if(x===TINTE.k)return scuro?null:x;return visibile(x,sfondo,scuro)})}
+  var h=tinte(H),a=tinte(A),ripiego=scuro?"#C9CFC6":"#4A524D",P=[[0,0],[0,1],[1,0],[1,1]],i,x,y;
+  for(i=0;i<4;i++){x=h[P[i][0]];y=a[P[i][1]];if(x&&y&&distinti(x,y))return [x,y]}
+  /* stessi colori tutti e due: l'ospite cambia luminosità, altrimenti prende un grigio */
+  x=h[0]||h[1]||ripiego;y=a[0]||a[1]||ripiego;
+  for(i=.15;i<.8;i+=.05){var z=verso(y,scuro?"#ffffff":"#000000",i);if(contrasto(z,sfondo)>=3&&distinti(x,z))return [x,z];z=verso(y,scuro?"#000000":"#ffffff",i);if(contrasto(z,sfondo)>=3&&distinti(x,z))return [x,z]}
+  return [x,distinti(x,ripiego)?ripiego:scuro?"#7FB3E0":"#7B8AA0"];
+}
+/* {chiaro:[casa,ospiti], scuro:[casa,ospiti]} per i riquadri della pagina */
+function coppia(casa,ospiti){var H=di(casa),A=di(ospiti);return {chiaro:scelta(H,A,"#FFFFFF",false),scuro:scelta(H,A,"#1A1F19",true)}}
+return {di:di,coppia:coppia,distinti:distinti,contrasto:contrasto,ha:function(n){return Object.prototype.hasOwnProperty.call(M,n)},TINTE:TINTE};
+})();
+
+</script>
+<script>
+/* Stemmi: immagini nella cartella stemmi/ accanto alla pagina (fonti e diritti: stemmi/LEGGIMI.md). La cartella si può togliere:
+   dove manca il file compare uno scudetto disegnato con i colori della squadra. ELENCO lo scrive build.js. */
+var Stemmi=(function(Colori){
+"use strict";
+var ELENCO={};
+function file(n){return String(n).replace(/ß/g,"ss").normalize("NFD").replace(/[^\x00-\x7f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function scudetto(n,cl){var c=Colori.di(n);
+  return '<svg class="stemma '+(cl||"")+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2H4v10c0 5 3.400 8.300 8 10z" fill="'+c[0]+'"/><path d="M12 2h8v10c0 5-3.400 8.300-8 10z" fill="'+c[1]+'"/><path d="M4 2h16v10c0 5-3.400 8.300-8 10-4.600-1.700-8-5-8-10z" fill="none" stroke="var(--muted)" stroke-width="1.200"/></svg>'}
+/* cl: "p" piccolo (righe), "g" grande (tabellone), niente = medio */
+function di(n,cl){
+  var f=file(n),u=Object.prototype.hasOwnProperty.call(ELENCO,f)?ELENCO[f]||"stemmi/"+f+".webp":"";
+  return u?'<img class="stemma '+(cl||"")+'" src="'+u+'" alt="" loading="lazy" decoding="async" data-stemma="'+String(n).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'" data-cl="'+(cl||"")+'">':scudetto(n,cl);
+}
+if(typeof document!=="undefined"){
+  document.addEventListener("error",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-stemma")!==null)t.outerHTML=scudetto(t.getAttribute("data-stemma"),t.getAttribute("data-cl"))},true);
+  var s=document.createElement("style");s.textContent='.stemma{width:30px;height:30px;object-fit:contain;flex:none;vertical-align:middle}.stemma.p{width:18px;height:18px;margin-right:7px;vertical-align:-4px}.stemma.g{width:clamp(44px,13vw,72px);height:clamp(44px,13vw,72px);display:block}'
+    +'@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) img.stemma{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}}:root[data-theme="dark"] img.stemma{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}';document.head.appendChild(s);
+}
+return {di:di,file:file};
+})(Colori);
+
+</script>
+<script>
 /* Statistiche della partita seguita: possesso, zone di campo, tiri, angoli, falli, gialli, andamento minuto per minuto.
    Non decidono niente: si RICAVANO da gol attesi, atteggiamenti, punteggio e gol già usciti, con generatori propri
    (World.gen con chiavi "stat…"), quindi il risultato della partita non cambia mai. Formule e numeri: docs/GRAFICA_PARTITA.md.
@@ -864,7 +948,7 @@ return {DUR:DUR,orologio:orologio,etichetta:etichetta,tratto:tratto,ricostruisci
             facoltativi per le coppe: andata: {gh,ga} (gol della squadra di casa e ospite di OGGI nella gara di andata), fase: testo al posto del minuto,
             durata: minuti totali (124 con i supplementari), rigori: {h:[1,0,…],a:[…]}
      azioni att(k), riprendi(), finoAllaFine(), continua() */
-var PartitaVista=(function(Stat){
+var PartitaVista=(function(Stat,Colori,Stemmi){
 "use strict";
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
@@ -894,12 +978,13 @@ var ICO={
 function ico(k,cl){return '<svg class="pi'+(cl?" "+cl:"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICO[k]||"")+'</svg>'}
 var ATTT={d:["Difensivo","Pochi rischi, poche occasioni"],e:["Equilibrato","La squadra gioca come sa"],o:["Offensivo","Si attacca, ma dietro ci si scopre"]};
 
-var CSS='.pv{display:grid;gap:14px;margin-top:16px;--mia:var(--accent);--av:var(--z3)}.pv .card h2{display:flex;justify-content:space-between;align-items:center;gap:8px}'
-+'.pv .h{--c:var(--av)}.pv .a{--c:var(--av)}.pv.mh .h,.pv.ma .a{--c:var(--mia)}'
+var CSS='.pv{display:grid;gap:14px;margin-top:16px;--ch:var(--hc);--ca:var(--ac)}.pv .card h2{display:flex;justify-content:space-between;align-items:center;gap:8px}'
++'@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pv{--ch:var(--hs);--ca:var(--as)}}:root[data-theme="dark"] .pv{--ch:var(--hs);--ca:var(--as)}.pv .h{--c:var(--ch)}.pv .a{--c:var(--ca)}'
++'.pv [data-p="tab"]{background:linear-gradient(100deg,color-mix(in srgb,var(--ch) 20%,var(--surface)) 0%,var(--surface) 42%,var(--surface) 58%,color-mix(in srgb,var(--ca) 20%,var(--surface)) 100%);border-top:0;position:relative;overflow:hidden}.pv [data-p="tab"]:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--ch) 0 50%,var(--ca) 50% 100%)}'
 +'.pi{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}'
 +'.pv .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}'
 +'.tab-c{text-align:center;font-size:12.5px;color:var(--muted)}.tab-r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 12px;align-items:start;margin-top:6px}'
-+'.tab-n{font-weight:600;font-size:clamp(15px,4.4vw,22px);line-height:1.2;overflow-wrap:anywhere;border-top:4px solid var(--c);padding-top:6px}.tab-n.a{text-align:right}.tab-n small{display:block;font-weight:400;font-size:12px;color:var(--muted)}'
++'.tab-n{font-weight:600;font-size:clamp(15px,4.4vw,22px);line-height:1.2;overflow-wrap:anywhere}.tab-n .stemma{margin-bottom:6px}.tab-n.a{text-align:right}.tab-n.a .stemma{margin-left:auto}.tab-n small{display:block;font-weight:400;font-size:12px;color:var(--muted)}'
 +'.tab-p{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,12vw,60px);line-height:1;white-space:nowrap;padding:2px 6px;border-radius:8px}'
 +'.tab-m{text-align:center;font-family:var(--font-display);font-size:17px;letter-spacing:.04em;margin-top:4px}.tab-m .pi{margin-right:6px}'
 +'.tab-g{font-size:13px;color:var(--muted);align-self:start;display:flex;flex-wrap:wrap;gap:2px 8px}.tab-g.a{justify-content:flex-end}.tab-g span{min-width:0;overflow-wrap:anywhere}.tab-g .pi{width:13px;height:13px;vertical-align:-2px;margin-right:3px}'
@@ -946,7 +1031,7 @@ function tabellone(D,m,corre){
   function rig(c){return '<div class="rig '+c+'">'+(D.rigori[c]||[]).map(function(x){return ico(x?"si":"no",x?"":"no")}).join("")+'<span class="sr">'+esc(nomeDi(D,c))+": "+somma(D.rigori[c])+' rigori segnati</span></div>'}
   function somma(a){return (a||[]).reduce(function(x,y){return x+(y?1:0)},0)}
   return '<div class="tab-c">'+esc(D.comp||"")+(D.turno?" · "+esc(D.turno):"")+(D.andata?'<br>Andata '+(+D.andata.ga)+"–"+(+D.andata.gh)+' · complessivo <b>'+(p[0]+ +D.andata.gh)+"–"+(p[1]+ +D.andata.ga)+'</b>':"")+'</div>'
-    +'<div class="tab-r"><div class="tab-n h">'+esc(D.casa)+(D.mia==="h"?"<small>la tua squadra</small>":"")+'</div><div class="tab-p">'+p[0]+"–"+p[1]+'</div><div class="tab-n a">'+esc(D.ospiti)+(D.mia==="a"?"<small>la tua squadra</small>":"")+'</div>'
+    +'<div class="tab-r"><div class="tab-n h">'+Stemmi.di(D.casa,"g")+esc(D.casa)+(D.mia==="h"?"<small>la tua squadra</small>":"")+'</div><div class="tab-p">'+p[0]+"–"+p[1]+'</div><div class="tab-n a">'+Stemmi.di(D.ospiti,"g")+esc(D.ospiti)+(D.mia==="a"?"<small>la tua squadra</small>":"")+'</div>'
     +marc("h")+'<div class="tab-m">'+quando+'</div>'+marc("a")
     +(D.rigori&&!corre?rig("h")+'<div class="tab-m">'+ico("rigore")+somma(D.rigori.h)+"–"+somma(D.rigori.a)+'</div>'+rig("a"):"")+'</div>';
 }
@@ -1031,13 +1116,16 @@ function riepilogo(D){
   return f.filter(Boolean).join(" ");
 }
 
-function altri(D,m){return D.altre.map(function(x){var h=0,a=0;x.gol.forEach(function(e){if(e.m<=m+1e-9){if(e.c==="h")h++;else a++}});return '<div><span>'+esc(x.h)+'–'+esc(x.a)+'</span><b>'+h+'–'+a+'</b></div>'}).join("")}
+/* riscrive un riquadro riusando gli stemmi già caricati, che altrimenti sfarfallano a ogni minuto */
+function cambia(e,h){if(e._h===h)return;var v=Array.prototype.slice.call(e.querySelectorAll(".stemma"));e.innerHTML=e._h=h;
+  if(v.length)Array.prototype.forEach.call(e.querySelectorAll(".stemma"),function(n,i){if(v[i])n.parentNode.replaceChild(v[i],n)})}
+function altri(D,m){return D.altre.map(function(x){var h=0,a=0;x.gol.forEach(function(e){if(e.m<=m+1e-9){if(e.c==="h")h++;else a++}});return '<div><span>'+Stemmi.di(x.h,"p")+esc(x.h)+'–'+esc(x.a)+' '+Stemmi.di(x.a,"p")+'</span><b>'+h+'–'+a+'</b></div>'}).join("")}
 
 /* ---- montaggio ---- */
 function mostra(box,D,Az){
-  preparaPagina();var id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
+  preparaPagina();var C=Colori.coppia(D.casa,D.ospiti),id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
   var corre=D.da!==null&&D.da!==undefined&&D.da<D.m-.01&&animato()&&!fermo(),ora=corre?D.da:D.m;
-  box.innerHTML='<div class="pv '+(D.mia==="h"?"mh":"ma")+'"><section class="card" data-p="tab" aria-label="Punteggio"></section>'
+  box.innerHTML='<div class="pv" style="--hc:'+C.chiaro[0]+';--ac:'+C.chiaro[1]+';--hs:'+C.scuro[0]+';--as:'+C.scuro[1]+'"><section class="card" data-p="tab" aria-label="Punteggio"></section>'
     +'<div class="due"><div class="col">'
       +'<section class="card riep" data-p="riep" hidden><h2>Com\'è andata</h2><p data-p="riept"></p><div class="azioni" style="margin-top:12px"><button class="primary" data-z="continua">Continua</button></div></section>'
       +'<section class="card o1"><h2>Andamento</h2><div class="leg" style="margin:0 0 4px"><span class="h"><i></i>in alto spinge '+esc(D.casa)+'</span><span class="a"><i></i>in basso '+esc(D.ospiti)+'</span></div><div class="and" data-p="and" role="img"></div><p class="nota" data-p="nota">'+NOTA+'</p></section>'
@@ -1052,8 +1140,8 @@ function mostra(box,D,Az){
     Array.prototype.forEach.call(pv.querySelectorAll("[data-f]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-f")===finestra)})}
   var crn="";
   function disegna(m,c){
-    ora=m;P.tab.innerHTML=tabellone(D,m,c);P.and.innerHTML=andamento(D,m);P.and.setAttribute("aria-label",testoAndamento(D,m));pannelli(m);
-    var x=cronaca(D,m,c);if(x!==crn)P.cro.innerHTML=crn=x;if(P.altre)P.altre.innerHTML=altri(D,m);
+    ora=m;cambia(P.tab,tabellone(D,m,c));P.and.innerHTML=andamento(D,m);P.and.setAttribute("aria-label",testoAndamento(D,m));pannelli(m);
+    var x=cronaca(D,m,c);if(x!==crn)P.cro.innerHTML=crn=x;if(P.altre)cambia(P.altre,altri(D,m));
   }
   function scelte(c){
     P.scelte.hidden=D.fine&&!c;P.scelte.innerHTML=('<h2>'+(c?"Si gioca":"Come si prosegue?")+'</h2><div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'<small>'+ATTT[k][1]+'</small></button>'}).join("")+'</div><div class="azioni">'
@@ -1092,7 +1180,7 @@ function mostra(box,D,Az){
   requestAnimationFrame(quadro);
 }
 return {mostra:mostra,ico:ico,ICO:ICO,riepilogo:riepilogo};
-})(PartitaStat);
+})(PartitaStat,Colori,Stemmi);
 
 </script>
 <script>
@@ -1376,7 +1464,7 @@ function render(){
   for(var i=0;i<n;i++){
     var o=t[i],sq=L.teams[o.i],dr=o.gf-o.gs;
     var f=o.f.slice(-5).map(function(x){return'<i class="'+x+'"></i>'}).join("");
-    h+='<tr class="'+zoneOf(L,i+1)+(W.mio&&W.mio.n===sq.n?' mia':'')+'"><td class="pos">'+(i+1)+'</td><td class="club">'+esc(sq.n)+'<span class="tag">'+esc(sq.tag)+'</span></td>'
+    h+='<tr class="'+zoneOf(L,i+1)+(W.mio&&W.mio.n===sq.n?' mia':'')+'"><td class="pos">'+(i+1)+'</td><td class="club">'+Stemmi.di(sq.n,"p")+esc(sq.n)+'<span class="tag">'+esc(sq.tag)+'</span></td>'
       +'<td class="opt ovr">'+n0(ovr(sq))+'</td><td>'+o.pg+'</td><td class="opt">'+o.v+'</td><td class="opt">'+o.x+'</td><td class="opt">'+o.p+'</td>'
       +'<td class="opt">'+o.gf+'</td><td class="opt">'+o.gs+'</td><td class="'+(dr<0?"neg":"")+'">'+(dr>0?"+":"")+dr+'</td>'
       +'<td class="pt">'+o.pt+'</td><td class="opt"><div class="form">'+f+'</div></td></tr>';
@@ -1424,7 +1512,7 @@ function renderRound(){
   g.forEach(function(m){
     var H=L.teams[m.h],A=L.teams[m.a],ch="",ca="";
     if(done){ch=m.gh>m.ga?"win":(m.gh<m.ga?"lose":"");ca=m.ga>m.gh?"win":(m.ga<m.gh?"lose":"")}
-    h+='<div class="match"><div class="h '+ch+'" title="'+esc(H.n)+'">'+esc(H.n)+'</div><div class="s'+(done?"":" tbd")+'">'+(done?m.gh+"–"+m.ga:"–")+'</div><div class="a '+ca+'" title="'+esc(A.n)+'">'+esc(A.n)+'</div></div>';
+    h+='<div class="match"><div class="h '+ch+'" title="'+esc(H.n)+'">'+esc(H.n)+' '+Stemmi.di(H.n,"p")+'</div><div class="s'+(done?"":" tbd")+'">'+(done?m.gh+"–"+m.ga:"–")+'</div><div class="a '+ca+'" title="'+esc(A.n)+'">'+Stemmi.di(A.n,"p")+esc(A.n)+'</div></div>';
   });
   $("partite").innerHTML=h;
 }
@@ -1442,7 +1530,7 @@ function su(id,f){var e=$(id);if(e)e.onclick=f}
 function posizione(id,n){var t=World.classifica(W,LEAGUES,id),T=W.leghe[id].teams;for(var i=0;i<t.length;i++)if(T[t[i].i].n===n)return {p:i+1,r:t[i]};}
 function schedaClub(){
   var M=W.mio,q=Carriera.trova(W,M.n),id=q.id,L=LEAGUES[id],l=W.leghe[id],x=posizione(id,M.n);
-  return '<section class="card"><h2>'+esc(M.n)+'</h2><p>'+esc(lgName(L))+' '+anno(id)+(l.played?' · <b>'+x.p+'ª</b> con '+x.r.pt+' punti in '+x.r.pg+' partite':'')+'</p>'
+  return '<section class="card"><h2>'+Stemmi.di(M.n,"p")+esc(M.n)+'</h2><p>'+esc(lgName(L))+' '+anno(id)+(l.played?' · <b>'+x.p+'ª</b> con '+x.r.pt+' punti in '+x.r.pg+' partite':'')+'</p>'
     +'<p><b>Obiettivo della società:</b> '+esc(M.ob.testo)+'</p>'
     +'<p>Fiducia della società</p><div class="fid'+(M.fid<35?' bassa':'')+'" role="img" aria-label="Fiducia '+M.fid+' su 100"><i style="width:'+M.fid+'%"></i></div>'
     +'<p style="color:var(--muted);font-size:13px">'+(M.fid<35?"La panchina scotta: un'altra stagione deludente può costarti il posto.":M.fid<60?"La società ti segue con attenzione.":"La società crede in te.")+'</p>'
@@ -1454,7 +1542,7 @@ function renderCar(){
   if(W.live)return renderLive(box);
   if(M.fine)return renderFine(box);
   var P=Carriera.prossimaPartita(W),l=W.leghe[P.id],av=l.teams[P.casa?P.m.a:P.m.h],io=l.teams[P.casa?P.m.h:P.m.a],pa=posizione(P.id,av.n),pi=posizione(P.id,io.n);
-  function lato(t,p){return '<div class="sq">'+esc(t.n)+'<small>Overall '+n0(ovr(t))+(l.played?' · '+p.p+'ª':'')+'</small></div>'}
+  function lato(t,p){return '<div class="sq">'+Stemmi.di(t.n)+'<div>'+esc(t.n)+'</div><small>Overall '+n0(ovr(t))+(l.played?' · '+p.p+'ª':'')+'</small></div>'}
   box.innerHTML='<div class="car due"><section class="card"><h2>Prossima partita</h2><p>Giornata '+(P.g+1)+' di '+l.cal.length+' · '+(P.casa?"in casa":"in trasferta")+'</p>'
     +'<div class="tab2">'+(P.casa?lato(io,pi)+'<div class="min">vs</div>'+lato(av,pa):lato(av,pa)+'<div class="min">vs</div>'+lato(io,pi))+'</div>'
     +'<p style="margin-top:14px"><b>Come vuoi cominciare?</b></p>'+bottoniAtt(M.att)

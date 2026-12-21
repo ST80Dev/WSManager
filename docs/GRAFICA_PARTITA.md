@@ -1,6 +1,6 @@
 # Grafica della partita seguita
 
-Aggiornato al 21 dicembre 2026. Codice: `src/partita_stat.js` (dati), `src/partita_vista.js` (grafica). Prove: `node src/partita_test.js` (pochi secondi).
+Aggiornato al 21 dicembre 2026. Codice: `src/partita_stat.js` (dati), `src/partita_vista.js` (grafica), `src/colori.js`, `src/stemmi.js`. Prove: `node src/partita_test.js` (pochi secondi).
 
 ## Principio
 
@@ -17,7 +17,14 @@ Verificato confrontando il `carriera.js` precedente e il nuovo su 6 carriere di 
 - **Cronaca** con icone, **altri campi**, **riepilogo finale** in due o tre frasi ricavate dai numeri.
 - **Tempo che scorre**: circa 0,1 secondi al minuto, al massimo 5 secondi più una breve sosta a ogni gol; tasto "Salta", casella per spegnerlo (ricordata nel browser), spento con `prefers-reduced-motion`. La partita è salvata prima che parta l'animazione.
 
-Colori: verde (`--accent`) sempre la squadra dell'utente, viola (`--z3`) l'avversaria, in casa e fuori. La posizione (sinistra/destra, sopra/sotto) e i nomi ripetono l'informazione del colore. Il verde e il violetto restano distinti per chi non distingue i colori (ΔE 14,4 in chiaro, 12,2 in scuro; soglia 8).
+**Colori delle squadre** (`src/colori.js`): riquadri, barre, campo e icone prendono i colori tipici delle due squadre. `Colori.coppia` sceglie, separatamente per tema chiaro e scuro:
+1. il primo colore di entrambe; se si somigliano, il secondo degli ospiti; poi il secondo della squadra di casa; poi i secondi di entrambe;
+2. se hanno gli stessi colori, gli ospiti cambiano luminosità.
+
+Due colori "si somigliano" sotto 18 di distanza OKLab, o sotto 9 per chi non distingue rosso e verde. Ogni tinta si scurisce o schiarisce fino a un contrasto di 3 a 1 con lo sfondo; il bianco si usa solo nel tema scuro, il nero solo in quello chiaro. Verificato su tutti gli abbinamenti di campionato (`node src/colori_test.js`). I colori delle 533 squadre sono inseriti a memoria: per correggerne uno si cambiano due lettere. Posizione (sinistra/destra, sopra/sotto) e nomi ripetono sempre l'informazione del colore.
+
+**Stemmi** (`src/stemmi.js`, cartella `stemmi/`): file separati dalla pagina, scelta dell'utente (dicembre 2026) che ha accettato la questione dei diritti. Dove manca il file c'è uno scudetto disegnato con i colori della squadra. Compaiono in partita, prossima partita, classifica e risultati. `STEMMI_DENTRO=file.html node src/build.js` scrive anche una copia unica con gli stemmi incorporati, da aprire senza la cartella.
+
 Icone: 20 disegni propri in SVG, griglia 24, tratto 2.
 
 ## Formule
@@ -66,7 +73,8 @@ Limiti: angoli degli ospiti 11% sopra il vero; i gialli delle due squadre sono q
 
 - `carriera.js`: `passo` chiama `Stat.tratto` alla fine; nuova `Carriera.statistiche(W)`; una riga in `controlla`.
 - `page.html`: `renderLive` prepara i dati e chiama `PartitaVista.mostra`; `daMin` è il minuto da cui far scorrere il tempo.
-- `build.js`: incorpora i due file.
+- `build.js`: incorpora i file nuovi e l'elenco degli stemmi presenti.
+- `page.html`: `Stemmi.di(nome, "p")` in classifica, risultati e scheda del club.
 
 ### Per le coppe
 - In `renderLive` passare `comp`, `turno` e, se servono, `andata:{gh,ga}` (gol segnati all'andata dalla squadra **oggi** di casa e **oggi** ospite), `durata:124`, `fase` (testo al posto di "Fine partita"), `rigori:{h:[1,0,…],a:[…]}`.
