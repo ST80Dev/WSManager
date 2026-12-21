@@ -136,13 +136,14 @@ function outcome(lh,la,noise,qEdge){
   return {p1:p1/N,px:px/N,p2:p2/N,top:top.slice(0,5),gh:gh/N,ga:ga/N};
 }
 
-/* calendario round robin andata/ritorno */
+/* calendario di andata e ritorno con alternanza casa/fuori: metodo del cerchio, con la squadra fissa che alterna a ogni giornata e
+   le altre che alternano secondo il posto in cui si trovano. Al massimo tre di fila in casa o fuori, e solo al passaggio tra andata e ritorno. Il ritorno ripete l'andata a campi invertiti */
 function schedule(n,rng){
   var i,r,arr=[];for(i=0;i<n;i++)arr.push(i);
   for(i=n-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}
   var and=[];
   for(r=0;r<n-1;r++){var g=[];
-    for(i=0;i<n/2;i++){var h=arr[i],a=arr[n-1-i];if((r+i)%2===1){var x=h;h=a;a=x}g.push({h:h,a:a})}
+    for(i=0;i<n/2;i++){var h=arr[i],a=arr[n-1-i];if((i?i:r)%2===1){var x=h;h=a;a=x}g.push({h:h,a:a})}
     and.push(g);arr=[arr[0],arr[n-1]].concat(arr.slice(1,n-1));}
   return and.concat(and.map(function(g){return g.map(function(m){return{h:m.a,a:m.h}})}));
 }

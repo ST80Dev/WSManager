@@ -122,14 +122,14 @@ function sorteggia(W,c,nomi){
   /* si scambiano due squadre della stessa fascia finché i vincoli sono rispettati; si tiene comunque la prova migliore.
      K[i*36+y] = avversarie della federazione y per il posto i; il costo si aggiorna solo dove cambia */
   var cod={},nc=0,z={},meglio=null,quale=0,min=1e9,primo=Math.floor(r()*mod.length);nomi.forEach(function(x){var y=ed.naz[x];if(cod[y]===undefined)cod[y]=nc++;z[x]=cod[y]});
-  for(var giro=0;giro<50&&min;giro++){
+  for(var giro=0;giro<60&&min;giro++){
     var im=(primo+giro)%mod.length,avv=avversarie(mod[im]);
     s=[];for(i=0;i<36;i+=n)s=s.concat(mesc(nomi.slice(i,i+n),r));
     var N=s.map(function(x){return z[x]}),K=new Int8Array(36*36),t=0,caldo=2;
     var metti=function(p,y,v){var a=avv[p],d=0;for(var q=0;q<a.length;q++){var x=a[q]*36+y,u=K[x];if(v>0){if(u>=2)d++}else if(u>2)d--;K[x]=u+v}return d};
     var prop=function(p){return 8*K[p*36+N[p]]};
     for(i=0;i<36;i++)t+=metti(i,N[i],1);for(i=0;i<36;i++)t+=prop(i);
-    for(var k=0;k<9000;k++){if(t<min){min=t;meglio=s.slice();quale=im}if(!t)break;caldo=Math.max(.35,caldo*.9995);
+    for(var k=0;k<9000;k++){if(t<min){min=t;meglio=s.slice();quale=im}if(!t)break;caldo=Math.max(.45,caldo*.998);
       var a=Math.floor(r()*36),b=Math.floor(a/n)*n+Math.floor(r()*n),A=N[a],B=N[b];if(A===B)continue;
       var scambia=function(A,B){var d=0,V=[a,b].concat(avv[a],avv[b]).filter(function(x,i,l){return l.indexOf(x)===i});V.forEach(function(x){d-=prop(x)});
         d+=metti(a,A,-1)+metti(b,B,-1)+metti(a,B,1)+metti(b,A,1);N[a]=B;N[b]=A;V.forEach(function(x){d+=prop(x)});return d};
@@ -316,7 +316,7 @@ function cammino(W,n){
   if(o&&o.t==="FC"){var i=classifica(W,o.c).map(function(x){return x.n}).indexOf(n)+1;o.pos=i;o.fuori=W.eu.sett>=31&&i>24}
   return o;
 }
-return {usa:function(x){X=x},NOMI:NOMI,COPPE:COPPE,TURNI:TURNI,calendario:calendario,SETT:SETT,FASE:FASE,NAZ:NAZ,config:function(o){if(o.MU)MU=o.MU;if(o.CAMPO)CAMPO=o.CAMPO},
+return {usa:function(x){X=x},NOMI:NOMI,COPPE:COPPE,TURNI:TURNI,calendario:calendario,SETT:SETT,FASE:FASE,NAZ:NAZ,campo:function(){return CAMPO},config:function(o){if(o.MU)MU=o.MU;if(o.CAMPO)CAMPO=o.CAMPO},
   nuovo:nuovo,accesso:accesso,partite:partite,risultato:risultato,stessoTurno:stessoTurno,arrivo:function(W,n){return cammino(W,n)},prossima:prossima,gioca:gioca,classifica:classifica,punti:punti,ranking:ranking,fine:fine,poi:poi,controlla:controlla,cammino:cammino,indice:indice,attesi:attesi,trovaB:trovaB};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./coppe_dati.js"):CoppeDati);
 if(typeof module!=="undefined")module.exports=Coppe;

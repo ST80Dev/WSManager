@@ -527,8 +527,10 @@ function turnoEu(m){return Coppe.NOMI[m.c]+" · "+(m.t==="FC"?"giornata "+(m.g+1
 function latoEu(n){var q=Coppe.indice(W)[n];return '<div class="sq">'+esc(n)+'<small>Overall '+n0(ovr(q.t))+' · '+esc(Coppe.NAZ[q.c])+'</small></div>'}
 function renderVigilia(box,P,testo,casa,fuori){
   var M=W.mio;
+  var campo=P.eu?P.eu.neutro?0:Coppe.campo():LEAGUES[P.id].homeRatio;
   box.innerHTML='<div class="car due"><section class="card"><h2>Prossima partita</h2>'+testo
     +'<div class="tab2">'+casa+'<div class="min">vs</div>'+fuori+'</div>'
+    +(campo?'<p style="color:var(--muted);font-size:13px">Fattore campo '+(P.casa?'a favore':'contro')+': a parità di forza chi gioca in casa segna circa il '+Math.round(100*(campo-1))+'% in più.</p>':'')
     +'<p style="margin-top:14px"><b>Come vuoi cominciare?</b></p>'+bottoniAtt(M.att)
     +'<label class="check"><input type="checkbox" id="cGol"'+(M.pausaGol?" checked":"")+'> Fermati dopo ogni gol</label>'
     +'<div class="rowact" style="margin-top:12px"><button id="cGio" class="primary">Gioca la partita</button><button id="cSim">Solo il risultato</button></div>'
