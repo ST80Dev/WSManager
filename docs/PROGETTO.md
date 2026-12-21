@@ -1,0 +1,197 @@
+# WSManager — documento di progetto
+
+Stato, decisioni, tabella di marcia e idee di gioco. Aggiornato al 21 dicembre 2026.
+Leggere prima di ogni modifica strutturale. Le regole tecniche brevi sono in `CLAUDE.md`, la pipeline in `src/LEGGIMI.md`.
+
+---
+
+## 1. Visione
+
+Un simulatore di calcio con squadre reali, giocabile nel browser (vanilla JS, GitHub Pages).
+
+- **Fase 1 – spettatore** (in corso): campionati simulati in modo realistico, stagioni che si susseguono, coppe europee.
+- **Fase 2 – giocatore**: l'utente guida una squadra, con poche scelte che contano molto, sul modello di Championship Manager 93/94. Niente Football Manager complicato e niente IA avversaria sofisticata.
+
+Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabilità viene dal **design dell'esperienza**, non da un motore complicato.
+
+---
+
+## 2. Stato attuale
+
+### Leghe (9)
+
+| Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
+|---|---|---|---|
+| Premier League | 20 | 1.838 | 87 |
+| Serie A | 20 | 1.739 | 82 |
+| Brasileirão Série A | 20 | 1.718 | 81 |
+| Brasile Série B | 20 | 1.611 | 76 |
+| Championship | 24 | 1.606 | 76 |
+| Serie B | 20 | 1.542 | 72 |
+| League One | 24 | 1.493 | 70 |
+| League Two | 24 | 1.388 | 65 |
+| San Marino | 16 | Virtus 1.136, La Fiorita 1.102, Tre Fiori 966 | 31 |
+
+Dati delle classifiche fermi a **metà settembre 2026** (5-7 giornate in Inghilterra e Italia, 26-28 in Brasile). Da aggiornare.
+
+### Pagina
+- In alto: nazione (con bandiera, flag-icons MIT, incorporate) → serie.
+- Vista **Campionato**: classifica, risultati per giornata, comandi (giornata, +5, fino alla fine, nuova stagione), sezione chiusa "Overall delle squadre".
+- Vista **Test e metodo**: banco di prova 1000 stagioni, partita tra due squadre qualsiasi di leghe diverse, spiegazione del metodo.
+- Seed per stagione: stesso seed = stessi risultati.
+
+### Indice 0-100
+- Scala interna logaritmica: `gol attesi = mu × exp((attacco − difesa avversaria)/40)`.
+- Indice mostrato = trasformazione lineare con `IDX_LO = −88.2`, `IDX_HI = 110`: l'ultima di San Marino (Murata) ≈ 15, la squadra più forte al mondo ≈ 100. 10 punti di indice ≈ gol attesi ×1,64.
+- **Overall** = 40% forza dai gol (media di attacco e difesa) + 60% Qualità.
+- Ricordare: se cambiano i livelli o la squadra più debole, `IDX_LO` in `page.html` va ricalcolato perché Murata resti ≈ 15.
+
+---
+
+## 3. Come sono calcolate le forze (`src/ratings.js`)
+
+Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
+
+**Scarto della squadra**
+- Attacco e difesa da gol fatti/subiti (log rispetto alla media della lega, con una partita fittizia di smussamento).
+- **Qualità** = forza ricavata dai punti a partita (regressione punti→forza dentro ogni lega). Nel motore conta lo scarto Qualità − forza dai gol ("punti oltre i gol").
+- Pesi per partita: stagione in corso 1; precedente 0,5; due e tre anni prima 0,25 e 0,125 (solo Italia e Inghilterra); 10 partite fittizie "nella media" (N0).
+- **Promosse e retrocesse**: la stagione precedente pesa 0,15 per partita (in altra serie non predice quasi nulla); il punto di partenza è la promossa/retrocessa *tipica* misurata su ogni confine (es. le retrocesse dalla Premier finiscono quasi sempre in alto in Championship).
+- Neopromosse dalla serie non simulata (es. dalla Serie C): punto di partenza −0,15 (per lato) sotto la media.
+- Compressione morbida degli outlier: `tanh` con soglia = 1,7 × dispersione degli scarti della propria lega (evita Inter campione all'80%+).
+
+**Livello della lega**
+- Ancorato alle medie **ClubElo** (scala Elo classica: 100 Elo ≈ 10 punti interni ≈ 0,25 log per lato). Serie A come riferimento.
+- San Marino: livello fissato perché la media delle 3 squadre coperte da ClubElo coincida con il loro Elo medio.
+- Il divario misurato da promosse/retrocesse (`gapPair`) resta nel codice: serve per i punti di partenza tipici, non più per i livelli.
+
+**Taratura (`src/calibrate.js`)**
+- Ampiezza `k` di ogni lega: la dispersione dei punti in classifica simulata = dispersione reale tipica (Serie A 18,5; Serie B 13,1; Premier 18,2; Championship 15,9; League One 17,3; League Two 14,0; Brasileirão 13,5; Série B 11,0; San Marino dalla stagione 2025-26).
+- `mu` di ogni lega: media gol a partita reale (Serie A 2,54; Premier 2,85; San Marino 2,82; …).
+- Ripetere `ratings.js` → `calibrate.js` finché i moltiplicatori convergono a ~1.
+
+---
+
+## 4. Motore partita (`src/engine.js`)
+
+- Partita simulata **gol per gol** sui 90': ritmi di gol delle due squadre, punteggio che si aggiorna.
+- Correzione **Dixon-Coles** sui punteggi bassi (`RHO = −0,08`).
+- **Chi è sotto di 1-2 gol spinge** (`TRAIL = 1,2`): sistema "entrambe segnano" e 0-0.
+- **Gol più regolari di un Poisson puro** (attese Gamma, `WAITK = 1,3`).
+- **Chi è avanti di oltre 2 gol rallenta** (`EASE = 0,72`), meno quando i gol attesi sono altissimi (contro dilettanti si continua a segnare).
+- **Saturazione morbida** dei gol attesi (`SAT = 18`), nessun tetto fisso: Inter–Murata ≈ 15-0 (90% tra 9 e 22).
+- **Fattore casuale della partita** (lognormale, `NOISE = 0,15`).
+- **Forma stagionale** per squadra (deviazione per lega: 4 di base; Premier e League One 5; Serie B 6).
+- **Qualità**: nelle partite pari o con un gol di scarto, la squadra con più "punti oltre i gol" ha una probabilità in più di segnare il gol decisivo (`BETA = 1,15`, tarato perché aggiunga i punti attribuiti dai dati).
+- Fattore campo per lega (forte in Brasile, quasi nullo a San Marino).
+- Classifiche: Italia/San Marino punti → classifica avulsa → differenza reti → gol fatti; Inghilterra punti → differenza reti → gol fatti; Brasile punti → vittorie → differenza reti → gol fatti.
+
+### Verifiche raggiunte (banco di prova)
+- Serie A: 0-0 8,0% (reale 7-9,5%), entrambe segnano 49,6% (45-52%), over 2,5 ~47%, pareggi ~27%, 1-1 ~14%.
+- Rimescolamento tra due stagioni con le stesse forze: correlazione di rango 0,79 contro 0,78 reale tra stagioni consecutive (deve restare un po' sotto il reale, perché non simuliamo il mercato).
+- Serie B reale: correlazione di rango tra stagioni ≈ 0 → forma più alta.
+- Inghilterra: rimescolamento simulato sotto o in linea con il reale in tutte e quattro le serie.
+- Favorite attuali (circa): Inter 53%, Premier City/Arsenal ~40% ciascuna, Flamengo ~45%, Palermo ~35% in Serie B.
+
+---
+
+## 5. Decisioni prese (e perché)
+
+- **ClubElo per i livelli delle leghe, valutazioni nostre per le squadre.** L'Elo collega le federazioni con coppe e confronti europei; dentro ogni lega le nostre valutazioni seguono l'Elo molto da vicino (correlazioni 0,79-0,98) e incorporano gol, punti e storia.
+- **elofootball.com scartato**: scala ~1,6 volte più larga dell'Elo classico, divari esagerati (San Marino troppo in basso).
+- **Punti a partita pesano più dei gol** (60/40): sui dati, i punti dell'anno scorso predicono quelli di quest'anno un po' meglio dei gol (0,63 contro 0,57 in Brasile).
+- **Le stagioni passate contano** (forza storica): senza, Juve e Milan finivano dietro Frosinone e Torino troppo spesso.
+- **Nessun tetto ai gol**: le goleade estreme vengono da saturazione e rallentamento, non da un limite fisso.
+- **Indice ancorato a 15 e 100** (non 0): una squadra a 0 suggerirebbe "non sa giocare".
+- Il divario dentro San Marino è reale (Murata 1V 4N 25P, 20-83) e non va compresso.
+- Punti delle classifiche **al netto delle penalizzazioni amministrative**.
+- **Bandiere** incorporate come SVG (le emoji non si vedono su Windows; la pagina pubblicata blocca le immagini esterne).
+- **Stagioni allineate**: tutte le leghe (anche Brasile e nordiche) giocano nella stessa annata, senza date reali.
+
+---
+
+## 6. Tabella di marcia (fase spettatore)
+
+1. **Annata a turni comuni**: griglia di ~50 settimane condivisa; ogni lega distribuisce le sue giornate in modo da finire insieme alle altre; settimane infrasettimanali per le coppe; le leghe con più giornate (es. Championship) giocano anche in alcune settimane di coppa. Si avanza di una settimana e tutte le leghe giocano in parallelo.
+2. **Stagioni che si susseguono**: promozioni e retrocessioni vere, playoff e playout dove esistono; **cuscinetto** di squadre reali della serie sotto (ClubElo elenca Serie C e National League) pronte a salire; forze che evolvono tra le stagioni (casualità + richiamo verso il blasone + adeguamento a chi cambia serie).
+3. **Salvataggi** in IndexedDB con esportazione/importazione su file (localStorage non basta).
+4. **Nuove nazioni, una alla volta**, con la stessa procedura (classifiche dalle ultime 3-4 stagioni da Wikipedia, livello ClubElo, taratura, verifiche). Proposta di profondità, **da confermare con l'utente**:
+   - 3-4 livelli: Inghilterra, Italia
+   - 2-3 livelli: Spagna, Germania, Francia
+   - 2 livelli: Portogallo, Olanda
+   - 1 livello: Belgio, Turchia, Scozia, Austria, Svizzera, Grecia, Danimarca, Norvegia, Svezia, Croazia, Serbia, Repubblica Ceca, Polonia
+   - Brasile e San Marino restano (Brasile fuori dalle coppe europee).
+5. **Skill "aggiungi lega"**: procedura collaudata + errori già incontrati (vedi §9).
+6. **Coppe europee** (Champions, Europa, Conference League): qualificate dalle classifiche simulate, fase a girone unico poi eliminazione diretta, incastrate nel calendario. Ai preliminari anche club di federazioni non simulate per intero, con il solo rating ClubElo.
+
+---
+
+## 7. Fase giocatore (progettata, non iniziata)
+
+### Regole di fondo
+- **Chi non fa niente peggiora**: lasciare andare le cose fa perdere forza alla squadra.
+- **La crescita non è una linea retta**: le scelte non hanno sempre effetto positivo; niente palla di neve che porta automaticamente al vertice. Scalata possibile ma lunga (molte stagioni), come Como o Atalanta.
+- Le scelte valgono poco per singola partita e molto sulla stagione: la strategia migliore ≈ 3-6 punti a stagione rispetto al giocare sempre equilibrato (da verificare con il banco di prova).
+- Scala assoluta e nessun tetto legato alla lega: una crescita costruita in basso conta anche dopo la promozione.
+- Al giocatore non si spiegano i meccanismi esatti (vuole restare un po' all'oscuro).
+
+### Blasone
+Caratteristica del club, lenta (decenni), ricavata dalla storia vera (titoli, piazzamenti degli ultimi 20-30 anni, Europa, dimensione). Fa da **richiamo**: una grande in crisi tende a risalire in una o due stagioni (non sempre), una piccola dopo un'annata eccezionale tende a ridimensionarsi. La squadra del giocatore costruisce lentamente il proprio blasone. Verifica: su 20 anni simulati la distribuzione dei titoli deve assomigliare a quella reale.
+
+### Comandi del giocatore (in ordine di introduzione)
+1. **Atteggiamento** per partita (offensivo / equilibrato / difensivo) e comportamento in vantaggio (gestire / chiudere).
+2. **Obiettivo della società** calcolato dal banco di prova (salvezza, Europa, titolo) con giudizio a fine stagione ed esonero.
+3. **Condizione e turnover** (barra di condizione; ruotare costa forza oggi e la recupera).
+4. **Mercato semplice** tra le stagioni (budget per lega e piazzamento; costo crescente quanto più si è forti) e carriera tra le serie.
+- Le avversarie non hanno IA: atteggiamento equilibrato e mercato automatico verso la forza storica; in partita due o tre regole (sotto dopo il 70' attacca, sopra di uno nel finale si chiude).
+
+### Partita gestita a tratti
+- Il motore è già gol per gol: basta spezzarlo in tratti con lo stato portato avanti (anche l'attesa Gamma).
+- **Pause fisse** al 15', 30', 45', 60', 75' + **pausa dopo ogni gol** (disattivabile); recupero aggiunto all'ultimo tratto.
+- Comodità: "continua senza fermarti", regola automatica impostabile prima del match (es. "se sono avanti dopo il 75', chiudi").
+- Ritmo per quarto d'ora tarato sulla distribuzione reale (più gol nel secondo tempo, ultimo quarto d'ora più carico).
+- A ogni pausa: punteggio, minuto, parziali delle altre partite, barra di pressione; effetto di ogni opzione spiegato a parole.
+
+### Ispirazione Championship Manager 93/94
+Dalle fonti pubbliche (nessuna analisi del codice, che è proprietario):
+- **Stili di gioco a sasso-carta-forbice** (palla lunga, palla a terra, contropiede, gioco diretto, continentale): vantaggio piccolo se scegli lo stile giusto contro quello avversario.
+- **Commento testuale a singhiozzo** generato dagli eventi del motore.
+- **Premio partita** (spinta temporanea con un costo), **capitano** con influenza (legato alla Qualità).
+- **Voti dei giocatori** dopo la partita e all'intervallo (ciclo causa-effetto), **morale e carattere**.
+- Da NON prendere: il motore sfruttabile (formazioni da 10-0).
+- Perché funzionava: causa-effetto visibile, scelta semplice ma sempre diversa, persone e non numeri, probabilità nascoste.
+
+### Giocatori singoli e database
+- Opzione consigliata: **rosa leggera** (18-20 giocatori, 5-6 attributi 1-20) generata attorno alla forza tarata della squadra, così la formazione migliore riproduce la forza reale. Partire da una lega (Serie A).
+- Gli attributi reali non esistono come dato: vanno generati (per ruolo, età, importanza in rosa).
+- **Dati di partenza** in JSON distribuiti col gioco (come i "data disk" di CM); **salvataggio** in IndexedDB, uno per carriera, con versione dello schema.
+- Schema indicativo: giocatori, contratti, squadre, stagioni_squadra, stagioni_giocatore, partite ed eventi, trasferimenti. Una carriera di 20 stagioni < 10 MB.
+- Ciclo dei giocatori: crescita, picco 27-29 anni, declino, ritiro, nuovi giocatori generati; mercato delle squadre CPU. Verifica: 30 stagioni di fila senza deriva (gol, punti del campione stabili).
+- Sincronizzazione su Supabase solo in un secondo momento, se serve.
+
+---
+
+## 8. Punti aperti
+
+- Profondità per ogni nazione (proposta al §6, da confermare).
+- Screenshot di CM 93/94 dal PC dell'utente: scheda giocatore, tattiche, partita e intervallo (per attributi e opzioni esatti).
+- Aggiornare le classifiche della stagione in corso (ferme a metà settembre) e i livelli ClubElo.
+- La partita tra leghe a campo neutro usa `mu` medio delle due leghe: da rivedere quando arriveranno le coppe.
+
+---
+
+## 9. Errori già incontrati (da ricordare)
+
+- **elofootball** usa una scala Elo diversa da ClubElo: non mescolare le fonti.
+- ClubElo a volte elenca le neopromosse nella serie vecchia: ricalcolare le medie con le squadre giuste.
+- **Penalizzazioni**: usare i punti fatti sul campo.
+- Le squadre che cambiano serie sono **selezionate sugli estremi** (fortuna inclusa): ridimensionare la loro stagione vecchia con la persistenza misurata (0,6).
+- Nel pannello metodo di `page.html` le stringhe JS sono tra apici singoli: proteggere gli apostrofi (`\'`), altrimenti lo script non parte.
+- Una sola stagione reale è troppo rumorosa per la taratura: usare medie di 3-4 stagioni.
+- Verificare sempre la sintassi della pagina generata (`new Function` su ogni `<script>`) prima di pubblicare.
+
+## Fonti principali
+- ClubElo: https://clubelo.com (pagine per nazione, medie per livello)
+- Classifiche: Wikipedia (stagioni 2023-24 → 2026-27), Sky Sport, calcioetotocalcio.it (statistiche Serie A)
+- Opta Power Rankings (classifica dei campionati), elofootball.com (scartato per i livelli)
+- Championship Manager 93/94: StrategyWiki, Wikipedia, recensioni e diari della comunità

@@ -6,4 +6,5 @@
 - Dopo modifiche al motore o ai dati: `node src/test.js` (gol/partita, campione, ultima vs reale) e `LG=ITA_A node src/check.js` (rimescolamento tra stagioni).
 - Livelli di lega: medie ClubElo (clubelo.com, scala Elo classica: 100 Elo ≈ 10 punti interni). Non usare elofootball.com: scala ~1,6 volte più larga.
 - Classifiche: usare i punti fatti sul campo (al netto delle penalizzazioni amministrative).
+- Leggere `docs/PROGETTO.md` (stato, decisioni, tabella di marcia, design di gioco) prima di ogni modifica strutturale, e aggiornarlo quando una decisione cambia o un passo è completato.
 - Confermare con l'utente prima di cambiamenti strutturali.

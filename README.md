@@ -6,7 +6,7 @@ Simulatore di campionati di calcio con squadre reali, in una sola pagina HTML/JS
 - Forze delle squadre da gol, punti e storia delle ultime stagioni; livelli delle leghe ancorati alle medie ClubElo.
 - Indice 0-100 (Attacco, Difesa, Qualità, Overall); motore partita gol per gol tarato su dati reali.
 
-`index.html` è la pagina giocabile (generata). I sorgenti sono in `src/`: vedi `src/LEGGIMI.md`.
+`index.html` è la pagina giocabile (generata). I sorgenti sono in `src/`: vedi `src/LEGGIMI.md`. Stato, decisioni e tabella di marcia: `docs/PROGETTO.md`.
 
 ```
 cd src
