@@ -168,6 +168,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Obiettivo**: il traguardo più alto con almeno il 50% di probabilità su 200 stagioni simulate (la salvezza basta il 20%).
 - **Fiducia** 0-100, parte da 60; esonero sotto 25. Senza interventi: obiettivo centrato nel 68% delle stagioni, esonero nell'8%. Dopo l'esonero tre offerte da squadre più deboli; dopo una stagione molto sopra le attese, offerte da più forti.
 - Prove: `node src/carriera_test.js` (circa 20 secondi).
+- **Punto di partenza (dicembre 2026)**: la pagina si apre sulla Home (Allena una squadra / Continua / Guarda i campionati). La scelta va per nazione, serie e squadra, con forza e obiettivo della società prima di confermare. Se una storia è già cominciata la carriera parte da una nuova, e la vecchia si perde solo alla conferma.
 
 ### Regole di fondo
 - **Chi non fa niente peggiora**: lasciare andare le cose fa perdere forza alla squadra.
