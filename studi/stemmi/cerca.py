@@ -26,5 +26,13 @@ for i in range(0,len(da),50):
         while t in m:t=m[t]
         p=P.get(t,{});E[n]={"chiesta":T[n],"voce":t,"file":p.get("pageimage"),"url":p.get("thumbnail",{}).get("source"),"orig":p.get("original",{}).get("source")}
     json.dump(E,open(f,"w"),ensure_ascii=False,indent=0);time.sleep(2)
+# file piccoli: la miniatura da 250 px non esiste, se ne chiede una più piccola
+for larg in (120,60):
+    g=[n for n in E if (E[n]["url"] or "").startswith("https://upload.")][:50]
+    if g:
+        for p in api({"action":"query","titles":"|".join(sorted({E[n]["voce"] for n in g})),"prop":"pageimages","piprop":"thumbnail","pithumbsize":larg,"pilimit":50,"pilicense":"any","format":"json","formatversion":2})["query"]["pages"]:
+            for n in g:
+                if E[n]["voce"]==p["title"]:E[n]["url"]=p.get("thumbnail",{}).get("source") or E[n]["url"]
+        json.dump(E,open(f,"w"),ensure_ascii=False,indent=0)
 print(len(E),"squadre; senza immagine:",[(n,E[n]["voce"]) for n in E if not E[n]["url"]])
 for n in da:print(n,"|",E[n]["voce"],"|",E[n]["file"])
