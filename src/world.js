@@ -1,14 +1,11 @@
 /* Mondo di gioco: annata a settimane comuni, spareggi, promozioni e retrocessioni, evoluzione delle forze.
    Nessun accesso alla pagina: lo stato W è un oggetto semplice, salvabile in JSON.
    Ogni casualità nasce da (seme, anno, lega, giornata): stesso seme = stessa storia, anche dopo un salvataggio. */
-var World=(function(E){
+var World=(function(E,Coppe){
 "use strict";
-/* Ogni settimana ha un fine settimana (campionati) e un turno infrasettimanale (coppe, ancora vuoto).
+/* Ogni settimana ha un turno infrasettimanale (coppe europee, coppe.js) e poi un fine settimana (campionati).
    SOSTE: fine settimana senza le leghe fino a 38 giornate (nazionali, finali); chi ne ha 46 ne usa alcune. */
 var VERSIONE=1, SETT=50, SOSTE=[6,10,14,18,22,26,30,34,38,41,44,47];
-/* turni infrasettimanali delle coppe europee, formato Champions League 2026-27: 8 di preliminari + 17 (8 di fase campionato, poi
-   spareggi, ottavi, quarti e semifinali in due gare, finale). Le settimane non elencate restano alle coppe nazionali. */
-var EUROPA={preliminari:[1,2,3,4,5,6,7,8],campionato:[11,14,17,20,23,26,29,31],spareggi:[33,34],ottavi:[36,37],quarti:[39,40],semifinali:[43,44],finale:[48]};
 /* piramidi: serie dall'alto in basso e regole di scambio. giu = retrocesse dirette, po = spareggi promozione, pout = playout,
    spar = spareggio in due gare tra la prima squadra sopra le retrocesse dirette e la sfidante della serie sotto ("alta": ritorno in casa
    della squadra di serie superiore, "bassa": ritorno in casa della sfidante); sfida = come si sceglie la sfidante; riserve = le squadre B non salgono */
@@ -52,7 +49,7 @@ function squadra(t){return {n:t.n,tag:t.tag||"",attAbs:t.attAbs,difAbs:t.difAbs,
 function nuovo(LEGHE,fuori,seed){
   var W={v:VERSIONE,seed:seed||Math.floor(Math.random()*9e8)+1e8,anno:0,sett:0,leghe:{},fuori:{},rif:{},fine:null,albo:[]};
   Object.keys(PIRAMIDI).forEach(function(p){paese(W,LEGHE,fuori,p)});
-  avvia(W,LEGHE);return W;
+  avvia(W,LEGHE);Coppe.nuovo(W,true);return W;
 }
 function paese(W,LEGHE,fuori,p){
   var P=PIRAMIDI[p];P.serie.forEach(function(id){W.leghe[id]={teams:LEGHE[id].teams.map(squadra)}});
@@ -64,13 +61,17 @@ function paese(W,LEGHE,fuori,p){
 function aggiorna(W,LEGHE,fuori){
   try{
     if(!W||W.v!==VERSIONE||!W.leghe||!(W.sett>=0&&W.sett<=SETT))return W;
+    aggiornaPaesi(W,LEGHE,fuori);
+    if(!W.eu)Coppe.nuovo(W,W.anno===0&&W.sett===0); /* storie già cominciate: coppe dalla stagione dopo */
+  }catch(e){}
+  return W;
+}
+function aggiornaPaesi(W,LEGHE,fuori){
     var P=Object.keys(PIRAMIDI).filter(function(p){return PIRAMIDI[p].serie.every(function(id){return !W.leghe[id]})});
-    if(!P.length||P.length===Object.keys(PIRAMIDI).length)return W;
+    if(!P.length||P.length===Object.keys(PIRAMIDI).length)return;
     P.forEach(function(p){paese(W,LEGHE,fuori,p);avviaLeghe(W,LEGHE,PIRAMIDI[p].serie);
       PIRAMIDI[p].serie.forEach(function(id){var l=W.leghe[id];while(l.played<l.cal.length&&l.sett[l.played]<=W.sett)giornata(W,LEGHE,id)});
       if(W.fine)chiudiPaese(W,LEGHE,p,W.fine,W.albo[W.albo.length-1]);});
-  }catch(e){}
-  return W;
 }
 /* forma, calendario e contatori della nuova annata */
 function avvia(W,LEGHE){
@@ -98,6 +99,7 @@ function turno(W,LEGHE,id){
 function settimana(W,LEGHE,esito){
   if(W.sett>=SETT)return false;
   W.sett++;
+  if(W.eu)while(W.eu.sett<W.sett)Coppe.gioca(W);
   Object.keys(W.leghe).forEach(function(id){
     var l=W.leghe[id];if(l.played>=l.cal.length||l.sett[l.played]!==W.sett)return;
     giornata(W,LEGHE,id,esito);});
@@ -195,7 +197,7 @@ function nome(t){return t.n}
 /* passa all'annata successiva: scambi tra le serie, evoluzione delle forze, livello del paese fermo */
 function prossima(W,LEGHE){
   if(!W.fine)return false;
-  var F=W.fine;
+  var F=W.fine,A=Coppe.fine(W,LEGHE);
   Object.keys(PIRAMIDI).forEach(function(p){
     var s=PIRAMIDI[p].serie,tutte={},r=gen(W,p,"evoluzione"),dove={};
     s.forEach(function(id){W.leghe[id].teams.forEach(function(t){tutte[t.n]=t;dove[t.n]=id})});
@@ -207,7 +209,7 @@ function prossima(W,LEGHE){
     s.forEach(function(id){W.leghe[id].teams=in_(id)});W.fuori[p]=in_("");
     var d=W.rif[p]-media(W.leghe[s[0]].teams.map(E.forza));
     Object.keys(nuove).forEach(function(n){E.sposta(nuove[n],d)});});
-  W.anno++;avvia(W,LEGHE);return true;
+  W.anno++;avvia(W,LEGHE);Coppe.poi(W,A);return true;
 }
 /* controlla un salvataggio letto da file: restituisce null se va bene, altrimenti il motivo */
 function controlla(W,LEGHE){
@@ -227,9 +229,10 @@ function controlla(W,LEGHE){
     if((W.sett===SETT)!==!!W.fine)return "fine stagione non valida";
     if(W.fine){var ts=function(a){return Array.isArray(a)&&a.every(function(x){return typeof x==="string"})};
       if(!ids.every(function(id){var f=W.fine.leghe[id];return ts(f.su)&&ts(f.giu)&&f.gare.every(function(g){return ts([g.nome,g.a,g.b,g.ris,g.nota,g.v])})})||!Object.keys(PIRAMIDI).every(function(p){return ts(W.fine.entrate[p])}))return "fine stagione non valida"}
-    return null;
+    return Coppe.controlla(W);
   }catch(e){return "file incompleto o danneggiato"}
 }
-return {SETT:SETT,SOSTE:SOSTE,EUROPA:EUROPA,gen:gen,turno:turno,PIRAMIDI:PIRAMIDI,REGOLE:REGOLE,settimane:settimane,nuovo:nuovo,aggiorna:aggiorna,RISERVE:RISERVE,settimana:settimana,classifica:classifica,prossima:prossima,controlla:controlla,inForma:inForma};
-})(typeof module!=="undefined"?require("./engine.js"):Engine);
+Coppe.usa({gen:gen,inForma:inForma,PIRAMIDI:PIRAMIDI,classifica:classifica});
+return {SETT:SETT,SOSTE:SOSTE,gen:gen,turno:turno,PIRAMIDI:PIRAMIDI,REGOLE:REGOLE,settimane:settimane,nuovo:nuovo,aggiorna:aggiorna,RISERVE:RISERVE,settimana:settimana,classifica:classifica,prossima:prossima,controlla:controlla,inForma:inForma};
+})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./coppe.js"):Coppe);
 if(typeof module!=="undefined")module.exports=World;
