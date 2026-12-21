@@ -1,6 +1,6 @@
 /* Carriera dell'utente: squadra scelta, partita a tratti, atteggiamento, obiettivo della società, fiducia, esonero e offerte.
    Stato in W.mio (carriera) e W.live (partita in corso), salvati insieme al mondo. Nessun accesso alla pagina. */
-var Carriera=(function(E,World){
+var Carriera=(function(E,World,Stat){
 "use strict";
 /* effetto dell'atteggiamento: [ritmo dei propri gol, ritmo di quelli avversari]. Tarato con carriera_test.js:
    adattarsi alla situazione vale 2-4 punti a stagione, ripetere sempre la stessa scelta non rende */
@@ -62,21 +62,25 @@ function inizia(W,LEGHE){
 function minutiAltre(r,x){var o=[],i;for(i=0;i<x[0]+x[1];i++)o.push({t:+r().toFixed(4),c:i<x[0]?"h":"a"});return o.sort(function(a,b){return a.t-b.t})}
 /* l'avversaria ha solo due regole: nel finale attacca se perde, si chiude se è avanti di uno */
 function sceltaCpu(d,t){return t<FINE[4]-1e-9?"e":d>0?"o":d===-1?"d":"e"}
-function pois(l,r){var p=Math.exp(-l),s=p,k=0,u=r();while(u>s&&k<30){k++;p*=l/k;s+=p}return k}
+/* statistiche della partita (partita_stat.js): casualità con chiavi proprie, non toccano il risultato */
+function genStat(W){var v=W.live;return function(k){return World.gen(W,v.id,"stat"+v.g,k)}}
+function stili(W){var v=W.live;if(!W.leghe[v.id])return undefined;var m=W.leghe[v.id].cal[v.g][v.k],T=W.leghe[v.id].teams;return [m.h,m.a].map(function(i){return 8*World.gen(W,"stile",T[i].n)()-4})}
+function statistiche(W){var v=W.live;return v.stat||(v.st.t>0?Stat.ricostruisci(v,genStat(W),FINE,stili(W)):v.stat={tr:[],ti:[],gi:[],mo:[]})}
 /* gioca fino alla prossima pausa: fine del tratto, oppure un gol. Restituisce true se la partita è finita */
 function passo(W,att){
-  var v=W.live,st=v.st;if(st.fine)return true;
+  var v=W.live,st=v.st;if(st.fine)return true;statistiche(W);var ng=v.ev.length;
   if(ATT[att])v.att=att;
-  var r=World.gen(W,v.id,"mia"+v.g,"p"+v.passi),r2=World.gen(W,v.id,"tiri"+v.g,"p"+v.passi),i=0;v.passi++;
+  var r=World.gen(W,v.id,"mia"+v.g,"p"+v.passi),np=v.passi,i=0;v.passi++;
   while(i<5&&st.t>=FINE[i]-1e-9)i++;
   var d=v.casa?st.gh-st.ga:st.ga-st.gh,c=sceltaCpu(d,st.t);
   if(c!==v.cpu){v.cpu=c;if(c!=="e")v.ev.push({t:st.t,k:c==="o"?"cpuo":"cpud"})}
-  var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],kh=v.casa?mio:suo,ka=v.casa?suo:mio,t0=st.t,q=E.ritmi(st,st.gh,st.ga,kh,ka);
-  var chi=E.liveAvanti(st,FINE[i],r,kh,ka),dt=st.t-t0;
+  var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],kh=v.casa?mio:suo,ka=v.casa?suo:mio,t0=st.t,d0=st.gh-st.ga;
+  var chi=E.liveAvanti(st,FINE[i],r,kh,ka);
   if(chi)v.ev.push({t:st.t,k:"gol",c:chi,p:st.gh+"-"+st.ga});
-  var a=pois(3.5*Math.sqrt(q[0])*1.2*dt,r2),b=pois(3.5*Math.sqrt(q[1])*1.2*dt,r2);v.tiri[0]+=a+(chi==="h"?1:0);v.tiri[1]+=b+(chi==="a"?1:0);
-  v.press=Math.round(100*Math.min(.9,Math.max(.1,q[0]/(q[0]+q[1])+(r2()-.5)*.16)));
-  if(!chi&&st.t>=1){chi=E.liveRecupero(st,r);if(chi){v.ev.push({t:1,k:"gol",c:chi,p:st.gh+"-"+st.ga});v.tiri[chi==="h"?0:1]++}}
+  if(!chi&&st.t>=1){chi=E.liveRecupero(st,r);if(chi){v.ev.push({t:1,k:"gol",c:chi,p:st.gh+"-"+st.ga})}}
+  var min=function(t){return Stat.orologio(t,FINE)};
+  Stat.tratto(v,genStat(W),{i:np,m0:min(t0),m1:min(st.t),dt:st.t-t0,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),
+    gol:v.ev.slice(ng).filter(function(e){return e.k==="gol"}).map(function(e){return {m:min(e.t),c:e.c}})});
   return st.fine;
 }
 /* atteggiamento secondo le regole automatiche dell'utente */
@@ -148,10 +152,11 @@ function controlla(W,LEGHE){
     if(v){var P=prossimaPartita(W),s=v.st;
       if(!P||P.id!==v.id||P.g!==v.g||P.k!==v.k||P.casa!==v.casa||P.sett!==W.sett+1||!ATT[v.att]||!ATT[v.cpu]||!int(v.passi)||!["lh","la","q","t","u"].every(function(k){return num(s[k])})||!int(s.gh)||!int(s.ga)||s.t<0||s.t>1||!num(v.press)||!v.tiri.every(int)
         ||!v.ev.every(function(x){return num(x.t)&&str(x.k)&&(x.p===undefined||str(x.p))})||v.altre.length!==W.leghe[v.id].teams.length/2||!v.altre.every(function(a){return a.every(function(x){return num(x.t)})}))return "partita in corso non valida";
+      if(Stat.controlla(v))return Stat.controlla(v);
     }else W.live=null;
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
-})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World);
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
+})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat);
 if(typeof module!=="undefined")module.exports=Carriera;

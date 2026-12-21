@@ -73,11 +73,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .tab2 .sq small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 .tab2 .pt2{font-family:var(--font-display);font-size:clamp(28px,9vw,44px);line-height:1;white-space:nowrap}
 .min{text-align:center;font-family:var(--font-display);color:var(--muted);letter-spacing:.05em}
-.press{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--z2);margin:10px 0 4px}.press i{background:var(--accent)}
 .att{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
 .att button{padding:10px 6px;height:auto;white-space:normal}.att button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .att small{display:block;font-weight:400;font-size:11.5px;opacity:.85;margin-top:2px}
-.cron{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:14px}.cron b{font-family:var(--font-display);display:inline-block;min-width:46px}.cron .gol{font-weight:600}
 .fid{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden;margin:6px 0}.fid i{display:block;height:100%;background:var(--accent)}.fid.bassa i{background:var(--rel)}
 .altre{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 14px;font-size:13px}.altre div{display:flex;justify-content:space-between;gap:8px;min-width:0}.altre span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 tr.mia td.club{color:var(--accent);font-weight:700}
@@ -280,6 +278,12 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
 </script>
 <script>
 /*WORLD*/
+</script>
+<script>
+/*PARTITA_STAT*/
+</script>
+<script>
+/*PARTITA_VISTA*/
 </script>
 <script>
 /*CARRIERA*/
@@ -498,7 +502,7 @@ function renderCar(){
 var ultima="";
 /* gioca un tratto; se l'utente non vuole fermarsi sui gol prosegue fino alla pausa fissa */
 function vaiAvanti(att){
-  var v=W.live,st=v.st,i=0;while(i<5&&st.t>=Carriera.FINE[i]-1e-9)i++;
+  var v=W.live,st=v.st,i=0;daMin=minuti(st.t);while(i<5&&st.t>=Carriera.FINE[i]-1e-9)i++;
   var f=Carriera.FINE[i];
   do{Carriera.passo(W,att)}while(!st.fine&&!W.mio.pausaGol&&st.t<f-1e-9);
   salva();renderCar();
@@ -507,26 +511,17 @@ function finita(){
   var v=W.live,l=W.leghe[v.id],m=l.cal[v.g][v.k];ultima=l.teams[m.h].n+" "+v.st.gh+"–"+v.st.ga+" "+l.teams[m.a].n;
   Carriera.chiudi(W,LEAGUES);cur=v.id;dopo();renderTabs();renderCar();window.scrollTo(0,0);
 }
+/* partita seguita: qui solo i dati, la grafica è in partita_vista.js. daMin = minuto da cui far scorrere il tempo */
+var daMin=null;
+function minuti(t){return PartitaStat.orologio(t,Carriera.FINE)}
 function renderLive(box){
-  var v=W.live,st=v.st,l=W.leghe[v.id],g=l.cal[v.g],m=g[v.k],H=l.teams[m.h],A=l.teams[m.a],av=v.casa?A.n:H.n,fine=st.fine;
-  var quando=fine?"Fine partita":Math.abs(st.t-Carriera.FINE[2])<1e-9?"Intervallo":Carriera.minuto(st.t)+"'";
-  var ev=v.ev.slice().reverse().map(function(e){var k=e.k==="gol"&&e.c==="r"?"":Carriera.minuto(e.t)+"'";
-    if(e.k==="gol"){var mio=(e.c==="h")===v.casa;return '<li class="gol"><b>'+k+'</b> '+(mio?"GOL! ":"Gol subìto. ")+esc(e.c==="h"?H.n:A.n)+' ('+esc(e.p)+')</li>'}
-    return '<li><b>'+k+'</b> '+esc(av)+(e.k==="cpuo"?" si getta in avanti":" si chiude a difendere il vantaggio")+'</li>'}).join("");
-  var altre=g.map(function(x,k){if(k===v.k)return"";var h=0,a=0;v.altre[k].forEach(function(e){if(fine||e.t<=st.t){if(e.c==="h")h++;else a++}});
-    return '<div><span>'+esc(l.teams[x.h].n)+'–'+esc(l.teams[x.a].n)+'</span><b>'+h+'–'+a+'</b></div>'}).join("");
-  box.innerHTML='<div class="car due"><section class="card"><div class="min">'+quando+'</div>'
-    +'<div class="tab2"><div class="sq">'+esc(H.n)+'</div><div class="pt2">'+st.gh+'–'+st.ga+'</div><div class="sq">'+esc(A.n)+'</div></div>'
-    +'<div class="press" role="img" aria-label="Pressione: '+esc(H.n)+' '+v.press+'%"><i style="width:'+v.press+'%"></i></div>'
-    +'<div class="tab2" style="font-size:12px;color:var(--muted)"><span>Tiri '+v.tiri[0]+'</span><span>chi ha spinto di più</span><span>Tiri '+v.tiri[1]+'</span></div>'
-    +(fine?'<div class="rowact" style="margin-top:14px"><button id="cFin" class="primary">Continua</button></div>'
-      :'<p style="margin-top:12px"><b>Come si prosegue?</b></p>'+bottoniAtt(v.att)+'<div class="rowact"><button id="cAnc" class="primary">Si riprende</button><button id="cTut">Fino alla fine</button></div>')
-    +'<ul class="cron" aria-live="polite">'+ev+'</ul></section>'
-    +'<section class="card"><h2>Sugli altri campi</h2><div class="altre">'+altre+'</div></section></div>';
-  legaAtt(function(a){v.att=a;salva();renderCar()});
-  su("cAnc",function(){vaiAvanti(v.att)});
-  su("cTut",function(){var base=v.att,a;do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a));salva();renderCar()});
-  su("cFin",finita);
+  var v=W.live,st=v.st,l=W.leghe[v.id],g=l.cal[v.g],m=g[v.k],da=daMin;daMin=null;
+  PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:minuti(st.t),da:da,fine:st.fine,gh:st.gh,ga:st.ga,mia:v.casa?"h":"a",att:v.att,
+    casa:l.teams[m.h].n,ospiti:l.teams[m.a].n,comp:LEAGUES[v.id].name,turno:"Giornata "+(v.g+1)+" di "+l.cal.length,
+    ev:v.ev.map(function(e){return {m:minuti(e.t),k:e.k,c:e.c,p:e.p,n:e.n}}),
+    altre:g.map(function(x,k){return {h:l.teams[x.h].n,a:l.teams[x.a].n,gol:v.altre[k].map(function(e){return {m:minuti(e.t),c:e.c}})}}).filter(function(x,k){return k!==v.k})},
+   {att:function(a){v.att=a;salva()},riprendi:function(){vaiAvanti(v.att)},continua:finita,
+    finoAllaFine:function(){var base=v.att,a;daMin=minuti(st.t);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a));salva();renderCar()}});
 }
 function renderFine(box){
   var M=W.mio,f=M.fine,id=Carriera.trova(W,M.n).id,obbligo=f.es||f.via;
