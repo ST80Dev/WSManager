@@ -3,6 +3,7 @@ Poche richieste da 50 voci, con attesa quando il sito la chiede. Riprende da dov
 import json,subprocess,time,urllib.parse,urllib.request,urllib.error,os
 D=os.path.dirname(os.path.abspath(__file__));voci=json.load(open(D+"/voci.json"));voci.pop("_nota")
 nomi=json.loads(subprocess.check_output(["node","-e","const L=require('"+D+"/../../src/leagues.js')();console.log(JSON.stringify(Object.keys(L).flatMap(k=>L[k].teams.map(t=>[t.n,k])).concat(Object.entries(require('"+D+"/../../src/blasone.json').fuori).flatMap(([k,v])=>Object.keys(v).map(n=>[n,k])))))"]))
+nomi+=[[n,"EUR"] for n in voci if n not in {x for x,_ in nomi}] # club che giocano solo le coppe
 T={n:voci.get(n) or n+" F.C." for n,k in nomi};manca=[n for n,k in nomi if n not in voci and not k.startswith("ENG")]
 if manca:print("senza voce:",manca)
 f=D+"/elenco.json";E=json.load(open(f)) if os.path.exists(f) else {}

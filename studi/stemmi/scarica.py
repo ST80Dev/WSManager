@@ -2,7 +2,9 @@
 import json,os,re,io,time,unicodedata,urllib.request,urllib.error,concurrent.futures as cf
 from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__));O=D+"/../../stemmi";os.makedirs(O,exist_ok=True);E=json.load(open(D+"/elenco.json"))
-def sl(n):return re.sub("[^a-z0-9]+","-",unicodedata.normalize("NFD",n.replace("ß","ss")).encode("ascii","ignore").decode().lower()).strip("-")
+def sl(n):
+    if n=="Víkingur":return "vikingur-gota" # isole Fær Øer; Vikingur è l'islandese
+    return re.sub("[^a-z0-9]+","-",unicodedata.normalize("NFD",n.replace("ß","ss")).encode("ascii","ignore").decode().lower()).strip("-")
 def uno(n):
     f=O+"/"+sl(n)+".webp";u=E[n]["url"]
     if not u or os.path.exists(f):return

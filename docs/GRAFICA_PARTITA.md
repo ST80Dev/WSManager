@@ -21,9 +21,9 @@ Verificato confrontando il `carriera.js` precedente e il nuovo su 6 carriere di 
 1. il primo colore di entrambe; se si somigliano, il secondo degli ospiti; poi il secondo della squadra di casa; poi i secondi di entrambe;
 2. se hanno gli stessi colori, gli ospiti cambiano luminosità.
 
-Due colori "si somigliano" sotto 18 di distanza OKLab, o sotto 9 per chi non distingue rosso e verde. Ogni tinta si scurisce o schiarisce fino a un contrasto di 3 a 1 con lo sfondo; il bianco si usa solo nel tema scuro, il nero solo in quello chiaro. Verificato su tutti gli abbinamenti di campionato (`node src/colori_test.js`). I colori delle 533 squadre sono inseriti a memoria: per correggerne uno si cambiano due lettere. Posizione (sinistra/destra, sopra/sotto) e nomi ripetono sempre l'informazione del colore.
+Due colori "si somigliano" sotto 18 di distanza OKLab, o sotto 9 per chi non distingue rosso e verde. Ogni tinta si scurisce o schiarisce fino a un contrasto di 3 a 1 con lo sfondo; il bianco si usa solo nel tema scuro, il nero solo in quello chiaro. Verificato su tutti gli abbinamenti di campionato (`node src/colori_test.js`). I colori delle squadre, comprese le 306 che giocano solo le coppe, sono inseriti a memoria: per correggerne uno si cambiano due lettere. Posizione (sinistra/destra, sopra/sotto) e nomi ripetono sempre l'informazione del colore.
 
-**Stemmi** (`src/stemmi.js`, cartella `stemmi/`): file separati dalla pagina, scelta dell'utente (dicembre 2026) che ha accettato la questione dei diritti. Presenti 525 stemmi su 533 (mancano Juvenes/Dogana, Pennarossa e sei club di riserva); peso totale 3,5 MB, ognuno caricato solo quando serve. Dove manca il file c'è uno scudetto disegnato con i colori della squadra. Compaiono in partita, prossima partita, classifica e risultati. `STEMMI_DENTRO=file.html node src/build.js` scrive anche una copia unica con gli stemmi incorporati, da aprire senza la cartella.
+**Stemmi** (`src/stemmi.js`, cartella `stemmi/`): file separati dalla pagina, scelta dell'utente (dicembre 2026) che ha accettato la questione dei diritti. Presenti 827 stemmi su 839 (mancano Juvenes/Dogana, Pennarossa, sei club di riserva e quattro che giocano solo le coppe: Brann, Hradec Králové, KF Malisheva, FK Maxline Vitebsk); peso totale 5,5 MB, ognuno caricato solo quando serve. Dove manca il file c'è uno scudetto disegnato con i colori della squadra. Compaiono in partita, prossima partita, classifica e risultati. `STEMMI_DENTRO=file.html node src/build.js` scrive anche una copia unica con gli stemmi incorporati, da aprire senza la cartella.
 
 Icone: 20 disegni propri in SVG, griglia 24, tratto 2.
 
@@ -77,10 +77,8 @@ Limiti: angoli degli ospiti 11% sopra il vero; i gialli delle due squadre sono q
 - `page.html`: `Stemmi.di(nome, "p")` in classifica, risultati e scheda del club.
 
 ### Per le coppe
-- In `renderLive` passare `comp`, `turno` e, se servono, `andata:{gh,ga}` (gol segnati all'andata dalla squadra **oggi** di casa e **oggi** ospite), `durata:124`, `fase` (testo al posto di "Fine partita"), `rigori:{h:[1,0,…],a:[…]}`.
-- Supplementari: `PartitaStat.orologio` legge `t` oltre 1 (t = 4/3 vale 30 minuti in più). `Stat.tratto` accetta minuti fino a 124. `Carriera.minuto`, `FINE` e il limite `t<=1` in `controlla` sono ancora da estendere.
-- `stili` in `carriera.js` cerca le squadre in `W.leghe[v.id]`: per una coppa restituisce `undefined` (stile neutro) finché non le si indica dove trovarle.
-- Provato con una partita finta: supplementari, rigori, andata, nomi lunghi, a 380 e 1280 px.
+- Agganciate dal ramo principale: `renderLive` passa competizione, turno, andata e, in parità, una `fase` che rimanda a dopo "Continua".
+- La vista sa già mostrare supplementari e rigori (`durata:124`, `rigori:{h:[1,0,…],a:[…]}`), provati con una partita finta, ma il gioco oggi li risolve da solo dopo "Continua". Per giocarli a tratti servono modifiche a `carriera.js`: `FINE`, `minuto`, il limite `t<=1` in `controlla`. `PartitaStat.orologio` legge già `t` oltre 1 (t = 4/3 vale 30 minuti in più).
 
 ### Per i giocatori
 Campo facoltativo `n` (nome) nei gol di `W.live.ev`, nei tiri `ti` e nei gialli `gi`: tabellone e cronaca lo mostrano già, con escape. Il nome nei gol va aggiunto al controllo di `ev`. Icone pronte ma non ancora usate: `rosso`, `cambio`.

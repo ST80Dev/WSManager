@@ -27,4 +27,10 @@ ok("carriere lunghe senza intoppi "+bad,!bad);
 const a=World.nuovo(L,F,8);C.scegli(a,L,"Bologna");for(let i=0;i<9;i++)C.settimana(a,L);C.inizia(a,L);C.passo(a,"o");C.passo(a,"d");const b=cl(a);ok("salvataggio a metà partita valido",!C.controlla(cl(a),L));
 while(!C.passo(a,"e"));while(!C.passo(b,"e"));C.chiudi(a,L);C.chiudi(b,L);ok("ripresa a metà partita identica",JSON.stringify(a)===JSON.stringify(b));
 const z=World.nuovo(L,F,8);C.scegli(z,L,"Bologna");C.inizia(z,L);z.live.st.gh="<img>";ok("partita manomessa rifiutata",!!C.controlla(z,L));
+// coppe europee: gara seguita a tratti, salvataggio a metà, tutte le gare di una stagione
+const Q=require("./coppe.js"),e1=World.nuovo(L,F,21);C.scegli(e1,L,"Inter");let gare=0,meta="",sup=0;
+for(let y=0;y<3;y++){while(!e1.fine){const P=C.prossimaPartita(e1);if(!P){C.settimana(e1,L);continue}C.inizia(e1,L);if(P.eu){gare++;C.passo(e1,"o");const c=C.controlla(cl(e1),L);if(c)meta=c+" "+P.eu.t}
+    while(!C.passo(e1,"e"));C.chiudi(e1,L);if(P.eu&&P.eu.leg!==1&&P.eu.t!=="FC"){const m=Q.trovaB(e1,P.eu.c,P.eu.t,P.eu.p).g[P.eu.k];if(!m.v)meta="turno senza vincitrice";if(m.s)sup++}const c=C.controlla(cl(e1),L);if(c)meta=c+" dopo "+(P.eu?P.eu.t:P.g)}
+  const f=e1.mio.fine;console.log("  Inter",y+1+"ª stagione:",f.pos+"ª,",f.eu?(f.eu.v?"vince ":"")+Q.TURNI[f.eu.t]+" di "+Q.NOMI[f.eu.c]:"niente coppe");if(C.deveScegliere(e1))f.scelta=f.off[0];C.prossima(e1,L)}
+ok("partite europee seguite: "+gare+", supplementari "+sup+" "+meta,gare>=24&&!meta);
 process.exit(ko?1:0);

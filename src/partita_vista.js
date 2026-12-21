@@ -211,8 +211,9 @@ function mostra(box,D,Az){
     var an=P.scelte.querySelector("[data-anim]");if(an)an.onchange=function(){try{localStorage.setItem("simcamp_tempo",an.checked?"si":"no")}catch(e){}if(c&&!an.checked)arrivo()};
     if(fuoco){var b=(D.fine&&!c?P.riep:P.scelte).querySelector(".primary");if(b)b.focus({preventScroll:true})}
   }
+  var arrivato=false;
   function arrivo(){
-    if(id!==corsa)return;fuoco=fuoco||box.contains(document.activeElement);id=++corsa;P.tab.classList.remove("gol-ora");disegna(D.m,false);
+    if(id!==corsa||arrivato)return;arrivato=true;fuoco=fuoco||box.contains(document.activeElement);id=++corsa;P.tab.classList.remove("gol-ora");disegna(D.m,false);
     if(D.fine){P.riept.textContent=riepilogo(D);P.riep.hidden=false}scelte(false);
     if(D.da!==null&&D.da!==undefined)annuncio.textContent=(D.fine?"Fine partita":Math.abs(D.m-45)<1e-6?"Intervallo":Stat.etichetta(D.m)+"'")+". "+D.casa+" "+D.gh+", "+D.ospiti+" "+D.ga+"."+(D.fine?" "+riepilogo(D):"");
   }
@@ -226,7 +227,7 @@ function mostra(box,D,Az){
   disegna(D.da,true);scelte(true);
   var gol=golDi(D,D.m).filter(function(e){return e.m>D.da+1e-9}).map(function(e){return e.m}),passo=Math.min(VEL,5000/(D.m-D.da)),m=D.da,prima=null,pausa=0,ultimo=Math.floor(m);
   function quadro(t){
-    if(id!==corsa||!pv.isConnected)return;
+    if(arrivato||id!==corsa||!pv.isConnected)return;
     var dt=prima===null?0:Math.min(200,t-prima);prima=t;
     if(pausa>0)pausa-=dt;
     else{m+=dt/passo;
