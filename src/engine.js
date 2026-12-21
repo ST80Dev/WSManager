@@ -59,6 +59,41 @@ function sampleScore(lh,la,rng,noise,ease,qEdge){
   }
   return decisive(gh,ga,qEdge,rng);
 }
+/* ---- partita a tratti ----
+   Stesso modello di sampleScore, ma con lo stato portato avanti: a ogni tratto si simula tutto il resto della partita
+   (con la stessa accettazione Dixon-Coles sul punteggio finale) e si tiene solo la parte fino alla pausa.
+   Senza interventi la distribuzione dei risultati è identica a quella di sampleScore. Tempo da 0 a 1. */
+function liveInizio(lh,la,rng,qEdge){
+  var s=NOISE;lh*=noiseMul(rng,s);la*=noiseMul(rng,s);
+  return {lh:lh,la:la,q:qEdge||0,t:0,u:0,gh:0,ga:0,fine:false};
+}
+function ritmi(st,gh,ga,kh,ka){
+  function easeFor(l){return 1-(1-EASE)/(1+(l/EASE_K)*(l/EASE_K))}
+  var L=gh-ga,rh=st.lh*kh,ra=st.la*ka;
+  if(L>2)rh*=Math.pow(easeFor(st.lh),L-2);else if(-L>2)ra*=Math.pow(easeFor(st.la),-L-2);
+  if(L<0&&L>=-2)rh*=TRAIL;else if(L>0&&L<=2)ra*=TRAIL;
+  return [rh,ra];
+}
+/* attesa del prossimo gol sapendo che ne è già trascorsa una parte u */
+function attesa(u,rng){for(var i=0;i<200;i++){var g=WAITK===1?-Math.log(1-rng()):gammaS(WAITK,rng)/WAITK;if(g>u)return g}return u-Math.log(1-rng())/WAITK}
+/* avanza fino a t1 o al primo gol. kh, ka = effetto delle scelte sui ritmi di casa e ospiti. Restituisce "h", "a" o "" */
+function liveAvanti(st,t1,rng,kh,ka){
+  if(st.fine)return"";
+  var lh=st.lh,la=st.la,tmax=Math.max(1,1-lh*la*RHO,1-RHO,1+lh*RHO,1+la*RHO),primo=null;
+  for(var k=0;k<50;k++){
+    var t=st.t,u=st.u,gh=st.gh,ga=st.ga;primo=null;
+    while(true){
+      var r=ritmi(st,gh,ga,kh,ka),R=r[0]+r[1];t+=(attesa(u,rng)-u)/R;if(t>1)break;
+      var chi=rng()*R<r[0]?"h":"a";if(chi==="h")gh++;else ga++;u=0;if(!primo)primo={t:t,chi:chi};}
+    var tv=Math.max(0,tau(gh,ga,lh,la));if(rng()*tmax<=tv)break;
+  }
+  if(primo&&primo.t<=t1){st.t=primo.t;st.u=0;if(primo.chi==="h")st.gh++;else st.ga++;return primo.chi}
+  var q=ritmi(st,st.gh,st.ga,kh,ka);st.u+=(q[0]+q[1])*(t1-st.t);st.t=t1;return"";
+}
+/* recupero: il gol decisivo della squadra con più qualità */
+function liveRecupero(st,rng){
+  var x=decisive(st.gh,st.ga,st.q,rng),chi=x[0]>st.gh?"h":x[1]>st.ga?"a":"";st.gh=x[0];st.ga=x[1];st.fine=true;return chi;
+}
 /* gol decisivo: se la partita è pari o con un gol di scarto, la squadra con più qualità può segnare ancora */
 function decisive(gh,ga,q,rng){
   if(!q||Math.abs(gh-ga)>1)return[gh,ga];
@@ -75,6 +110,23 @@ function seasonForm(teams,rng,sigma){
   return teams.map(function(t){var c={};for(var k in t)c[k]=t[k];
     c.fa=sg*gauss(rng);c.fd=sg*gauss(rng);c.attAbs=t.attAbs+c.fa;c.difAbs=t.difAbs+c.fd;return c});
 }
+/* ---- passaggio da una stagione alla successiva ----
+   La forza complessiva (stessi pesi dell'Overall) si avvicina al blasone di una quota PULL e riceve una scossa casuale;
+   il blasone segue lentamente la forza. Stile (attacco contro difesa) e "punti oltre i gol" durano poco: si rinnovano quasi del tutto. */
+var PULL=0.05, SHOCK=3.4, B_LENTO=0.03, STILE=0.7, SD_STILE=2.5, SD_QR=1.0;
+function forza(t){return (1-W_Q)*(t.attAbs+t.difAbs)/2+W_Q*t.qualAbs}
+function evolve(t,rng,o){
+  o=o||{};var c={},k;for(k in t)c[k]=t[k];
+  var pull=o.PULL===undefined?PULL:o.PULL,sh=o.SHOCK===undefined?SHOCK:o.SHOCK,bl=o.B_LENTO===undefined?B_LENTO:o.B_LENTO;
+  var s=forza(t),b=t.blas===undefined?s:t.blas,r=Math.sqrt(1-STILE*STILE);
+  var s1=s+pull*(b-s)+sh*gauss(rng);
+  var st=STILE*(t.attAbs-t.difAbs)/2+r*SD_STILE*gauss(rng),qr=STILE*(t.qr||0)+r*SD_QR*gauss(rng);
+  var g=s1-W_Q*qr; /* media di attacco e difesa: qualità = g + qr, così la forza complessiva resta s1 */
+  c.attAbs=g+st;c.difAbs=g-st;c.qr=qr;c.qualAbs=g+qr;c.blas=b+bl*(s-b);
+  return c;
+}
+/* sposta di d la forza di una squadra e il suo blasone: tiene fermo il livello medio di un paese, che altrimenti deriva negli anni */
+function sposta(t,d){t.attAbs+=d;t.difAbs+=d;t.qualAbs+=d;if(t.blas!==undefined)t.blas+=d;return t}
 /* probabilità di una partita: 40.000 simulazioni con seme fisso, così il risultato mostrato è stabile */
 function outcome(lh,la,noise,qEdge){
   var rng=mulberry32(20261013),N=40000,p1=0,px=0,p2=0,cnt={},gh=0,ga=0;
@@ -160,6 +212,6 @@ function montecarlo(league,N,seed,sigma){
     last:last.reduce(function(a,b){return a+b},0)/N};
 }
 
-return {config:function(o){if('RHO' in o)RHO=o.RHO;if('NOISE' in o)NOISE=o.NOISE;if('NCORR' in o)NCORR=o.NCORR;if('TRAIL' in o)TRAIL=o.TRAIL;if('WAITK' in o)WAITK=o.WAITK;if('SIGMA' in o)SIGMA=o.SIGMA;},SC:SC,SIGMA:SIGMA,NOISE:NOISE,SAT:SAT,EASE:EASE,W_Q:W_Q,edge:edge,sampleScore:sampleScore,seasonForm:seasonForm,mulberry32:mulberry32,expected:expected,outcome:outcome,schedule:schedule,standings:standings,montecarlo:montecarlo};
+return {config:function(o){if('RHO' in o)RHO=o.RHO;if('NOISE' in o)NOISE=o.NOISE;if('NCORR' in o)NCORR=o.NCORR;if('TRAIL' in o)TRAIL=o.TRAIL;if('WAITK' in o)WAITK=o.WAITK;if('SIGMA' in o)SIGMA=o.SIGMA;},SC:SC,SIGMA:SIGMA,NOISE:NOISE,SAT:SAT,EASE:EASE,W_Q:W_Q,edge:edge,sampleScore:sampleScore,liveInizio:liveInizio,liveAvanti:liveAvanti,liveRecupero:liveRecupero,ritmi:ritmi,seasonForm:seasonForm,evolve:evolve,sposta:sposta,forza:forza,mulberry32:mulberry32,expected:expected,outcome:outcome,schedule:schedule,standings:standings,montecarlo:montecarlo};
 })();
 if(typeof module!=="undefined")module.exports=Engine;

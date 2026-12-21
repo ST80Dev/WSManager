@@ -18,12 +18,19 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (9)
+### Leghe (16, 322 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|
 | Premier League | 20 | 1.838 | 87 |
 | Serie A | 20 | 1.739 | 82 |
+| La Liga | 20 | 1.766 | 83 |
+| Bundesliga | 18 | 1.751 | 83 |
+| Ligue 1 | 18 | 1.715 | 81 |
+| Segunda División | 22 | 1.618 | 76 |
+| 2. Bundesliga | 18 | 1.594 | 75 |
+| Ligue 2 | 18 | 1.541 | 72 |
+| 3. Liga | 20 | 1.471 | 69 |
 | Brasileirão Série A | 20 | 1.718 | 81 |
 | Brasile Série B | 20 | 1.611 | 76 |
 | Championship | 24 | 1.606 | 76 |
@@ -32,13 +39,13 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 | League Two | 24 | 1.388 | 65 |
 | San Marino | 16 | Virtus 1.136, La Fiorita 1.102, Tre Fiori 966 | 31 |
 
-Dati delle classifiche fermi a **metà settembre 2026** (5-7 giornate in Inghilterra e Italia, 26-28 in Brasile). Da aggiornare.
+Classifiche aggiornate al **21 dicembre 2026** (Wikipedia in inglese): 16 giornate in Serie A e Premier, 17-22 nelle altre serie italiane e inglesi, stagione 2026 completa in Brasile. San Marino usa ancora il 2025-26 (la stagione 2026-27 non ha una pagina su Wikipedia). I livelli ClubElo sono del 13 ottobre 2026 per Italia, Inghilterra e Brasile (il 21 dicembre differivano al massimo di 11 punti) e del 21 dicembre per Spagna, Germania e Francia.
 
 ### Pagina
 - In alto: nazione (con bandiera, flag-icons MIT, incorporate) → serie.
-- Vista **Campionato**: classifica, risultati per giornata, comandi (giornata, +5, fino alla fine, nuova stagione), sezione chiusa "Overall delle squadre".
+- Vista **Campionato**: classifica, risultati per giornata (con la settimana), comandi (giornata, +5, fino alla fine, stagione successiva), spareggi e promozioni a fine anno, sezioni chiuse "Albo d'oro e movimenti", "Partita salvata" e "Overall delle squadre".
 - Vista **Test e metodo**: banco di prova 1000 stagioni, partita tra due squadre qualsiasi di leghe diverse, spiegazione del metodo.
-- Seed per stagione: stesso seed = stessi risultati.
+- Un seed per tutta la storia: stesso seed = stessi calendari, risultati e stagioni, anche dopo aver ricaricato un salvataggio.
 
 ### Indice 0-100
 - Scala interna logaritmica: `gol attesi = mu × exp((attacco − difesa avversaria)/40)`.
@@ -66,8 +73,8 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Il divario misurato da promosse/retrocesse (`gapPair`) resta nel codice: serve per i punti di partenza tipici, non più per i livelli.
 
 **Taratura (`src/calibrate.js`)**
-- Ampiezza `k` di ogni lega: la dispersione dei punti in classifica simulata = dispersione reale tipica (Serie A 18,5; Serie B 13,1; Premier 18,2; Championship 15,9; League One 17,3; League Two 14,0; Brasileirão 13,5; Série B 11,0; San Marino dalla stagione 2025-26).
-- `mu` di ogni lega: media gol a partita reale (Serie A 2,54; Premier 2,85; San Marino 2,82; …).
+- Ampiezza `k` di ogni lega: la dispersione dei punti in classifica simulata = dispersione reale tipica (Serie A 18,5; Serie B 13,1; Premier 18,2; Championship 15,9; League One 17,3; League Two 14,0; Brasileirão 13,7; Série B 12,4 (media 2023-2026); San Marino dalla stagione 2025-26).
+- `mu` di ogni lega: media gol a partita reale (Serie A 2,74; Serie B 2,62; Brasileirão 2,62; Série B 2,30; Premier 2,85; San Marino 2,82; …). Italia e Brasile: media pesata tra stagione in corso (peso 1) e scorsa (0,5); Inghilterra: media di più stagioni complete.
 - Ripetere `ratings.js` → `calibrate.js` finché i moltiplicatori convergono a ~1.
 
 ---
@@ -86,12 +93,35 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Fattore campo per lega (forte in Brasile, quasi nullo a San Marino).
 - Classifiche: Italia/San Marino punti → classifica avulsa → differenza reti → gol fatti; Inghilterra punti → differenza reti → gol fatti; Brasile punti → vittorie → differenza reti → gol fatti.
 
+### Mondo di gioco (`src/world.js`)
+- Stato in un oggetto JSON, senza accesso alla pagina; ogni casualità nasce da (seed, anno, lega, giornata).
+- Annata di **50 settimane**, ognuna con un fine settimana (campionati) e un turno infrasettimanale (coppe, ancora vuoto). 12 fine settimana sono di sosta per le leghe fino a 38 giornate; Championship, League One e Two (46) ne usano 8.
+- **Coppe europee: 25 turni infrasettimanali** già collocati (`EUROPA`): 8 di preliminari + 17 di Champions (8 di fase campionato, spareggi, ottavi, quarti, semifinali in due gare, finale; formato 2026-27). Ne restano 25 per le coppe nazionali. Tutte finiscono alla settimana 50 e giocano in parallelo.
+- **Scambi**: Serie A 3 retrocesse; Serie B 2 + playoff 3ª-8ª, 3 retrocesse + playout; Premier 3; Championship 2 + playoff 3ª-8ª (formato nuovo dal 2026-27); League One 2 + playoff, 4 retrocesse; League Two 3 + playoff, 2 retrocesse; Brasile 4 su e 4 giù (2 dirette + due spareggi 3ª-6ª e 4ª-5ª).
+- **Spagna**: 3 retrocesse; Segunda 2 + playoff 3ª-6ª, 4 retrocesse. **Germania**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto (vale anche tra 2. Bundesliga e 3. Liga), 4 retrocesse dalla 3. Liga. **Francia**: 2 retrocesse + spareggio della 16ª contro chi vince i playoff 3ª-5ª di Ligue 2; la 16ª di Ligue 2 sfida un club delle serie non simulate.
+- **Squadre B** (`RISERVE`): non salgono nelle serie simulate; se la prima squadra arriva nella loro serie, retrocedono.
+- **Salvataggi vecchi** (`aggiorna`): i paesi aggiunti dopo entrano nell'anno in corso e recuperano le giornate fino alla settimana del salvataggio.
+- Championship: si assume che la 3ª trovi in semifinale la peggio piazzata rimasta (da verificare sul regolamento).
+- **Cuscinetto**: club reali dello storico 2005-2026 fuori dalle serie; salgono i più forti con un po' di sorte. Esclusi alcuni club scomparsi (`SCOMPARSE`).
+- Prove: `node src/world_test.js`.
+
+### Tra una stagione e l'altra (`evolve`, `sposta`)
+- **Blasone** (`src/blasone.js`): media delle classifiche 2005-2026, peso dimezzato ogni 10 anni. San Marino non ha dati: blasone = forza iniziale.
+- Forza += **5%** × (blasone − forza) + **scossa casuale** (deviazione 3,4 punti interni; 2,8 in Brasile). La scossa è un po' sotto la stima dei dati (4,1; Brasile 3,1) perché con quella i divari si allargano troppo nei decenni.
+- Il blasone segue la forza del 3% l'anno. Stile (attacco contro difesa) e punti oltre i gol si rinnovano in fretta (0,7 l'anno).
+- Il livello medio della prima serie di ogni paese resta fermo (`sposta`), altrimenti sale negli anni.
+- Verifica con `node src/decenni.js` (usa il mondo di gioco vero). Correlazione di rango tra stagioni consecutive, simulata / reale 22 anni: Serie A 0,75/0,72; Serie B 0,24/0,28; Premier 0,69/0,71; Championship 0,46/0,35; League One 0,36/0,35; League Two 0,34/0,36; Brasileirão 0,53/0,39; Série B 0,24/0,17.
+- Nuove leghe, simulata / reale: La Liga 0,69/0,70; Segunda 0,30/0,25; Bundesliga 0,71/0,55; 2. Bundesliga 0,37/0,44; 3. Liga 0,26/0,20; Ligue 1 0,65/0,57; Ligue 2 0,30/0,26. In 20 anni, campioni diversi e titoli della più vincente: Spagna 4,3 e 11,5 (reale 3 e 11); Germania 4,6 e 11,4 (5 e 15); Francia 4,8 e 11,2 (7 e 12).
+- In 2. Bundesliga la dispersione dei punti passa da 11,2 a 14,6 in dieci anni.
+- In 20 anni, campioni diversi e titoli della più vincente: Italia 6,1 e 8,3 (reale 4 e 9); Inghilterra 4,9 e 10,5 (6 e 8); Brasile 6,9 e 7,7 (8 e 5); San Marino 3,9 e 10,6.
+- Limite noto: in 60 anni la dispersione dei punti sale (Serie A 18,5 → 20,4; Premier 17,5 → 20,7; Brasileirão 13,6 → 16,0).
+
 ### Verifiche raggiunte (banco di prova)
-- Serie A: 0-0 8,0% (reale 7-9,5%), entrambe segnano 49,6% (45-52%), over 2,5 ~47%, pareggi ~27%, 1-1 ~14%.
+- Serie A (dati di dicembre): 0-0 6,4%, entrambe segnano 53,0%, over 2,5 52%, pareggi 26%, 1-1 13%. Sono appena fuori dagli intervalli delle stagioni passate (0-0 7-9,5%; entrambe segnano 45-52%) perché la media gol è salita da 2,54 a 2,74: nel 2026-27 si segnano 3,11 gol a partita. Con 2,54 erano 8,0% e 49,6%. Da ricontrollare a fine stagione.
 - Rimescolamento tra due stagioni con le stesse forze: correlazione di rango 0,79 contro 0,78 reale tra stagioni consecutive (deve restare un po' sotto il reale, perché non simuliamo il mercato).
 - Serie B reale: correlazione di rango tra stagioni ≈ 0 → forma più alta.
 - Inghilterra: rimescolamento simulato sotto o in linea con il reale in tutte e quattro le serie.
-- Favorite attuali (circa): Inter 53%, Premier City/Arsenal ~40% ciascuna, Flamengo ~45%, Palermo ~35% in Serie B.
+- Favorite attuali (circa): Inter ~50%, Roma 15%, Milan 10%, Lazio 5%; Premier City/Arsenal ~40% ciascuna; Flamengo ~42%; Palermo ~32% in Serie B. Sono probabilità di una stagione giocata da capo, non della classifica in corso: la Lazio, prima a dicembre, ha dietro stagioni molto più modeste.
 
 ---
 
@@ -106,18 +136,19 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Il divario dentro San Marino è reale (Murata 1V 4N 25P, 20-83) e non va compresso.
 - Punti delle classifiche **al netto delle penalizzazioni amministrative**.
 - **Bandiere** incorporate come SVG (le emoji non si vedono su Windows; la pagina pubblicata blocca le immagini esterne).
+- **Blasone al 5%** (scelto dall'utente, dicembre 2026): il valore più fedele ai dati; dal 15% in su i dati lo contraddicono e le scalate alla Como o all'Atalanta sparirebbero.
 - **Stagioni allineate**: tutte le leghe (anche Brasile e nordiche) giocano nella stessa annata, senza date reali.
 
 ---
 
 ## 6. Tabella di marcia (fase spettatore)
 
-1. **Annata a turni comuni**: griglia di ~50 settimane condivisa; ogni lega distribuisce le sue giornate in modo da finire insieme alle altre; settimane infrasettimanali per le coppe; le leghe con più giornate (es. Championship) giocano anche in alcune settimane di coppa. Si avanza di una settimana e tutte le leghe giocano in parallelo.
-2. **Stagioni che si susseguono**: promozioni e retrocessioni vere, playoff e playout dove esistono; **cuscinetto** di squadre reali della serie sotto (ClubElo elenca Serie C e National League) pronte a salire; forze che evolvono tra le stagioni (casualità + richiamo verso il blasone + adeguamento a chi cambia serie).
-3. **Salvataggi** in IndexedDB con esportazione/importazione su file (localStorage non basta).
+1. **Annata a turni comuni** — FATTO (dicembre 2026, `world.js`). I turni di coppa sono collocati ma ancora vuoti.
+2. **Stagioni che si susseguono** — FATTO: promozioni, retrocessioni, playoff, playout, cuscinetto, blasone.
+3. **Salvataggi** — FATTO: automatico in IndexedDB, esportazione e importazione su file con controllo dei dati.
 4. **Nuove nazioni, una alla volta**, con la stessa procedura (classifiche dalle ultime 3-4 stagioni da Wikipedia, livello ClubElo, taratura, verifiche). Proposta di profondità, **da confermare con l'utente**:
    - 3-4 livelli: Inghilterra, Italia
-   - 2-3 livelli: Spagna, Germania, Francia
+   - Spagna (2), Germania (3), Francia (2): **FATTE** (dicembre 2026, dati in `studi/europa/`)
    - 2 livelli: Portogallo, Olanda
    - 1 livello: Belgio, Turchia, Scozia, Austria, Svizzera, Grecia, Danimarca, Norvegia, Svezia, Croazia, Serbia, Repubblica Ceca, Polonia
    - Brasile e San Marino restano (Brasile fuori dalle coppe europee).
@@ -126,7 +157,18 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 
 ---
 
-## 7. Fase giocatore (progettata, non iniziata)
+## 7. Fase giocatore (in corso: rose in sviluppo sul branch `claude/rose-giocatori`)
+
+### Prima versione manageriale — FATTA (dicembre 2026, `src/carriera.js`)
+- **Partita a tratti** (`liveInizio`, `liveAvanti`, `liveRecupero` in `engine.js`): a ogni pausa si simula il resto della partita e se ne tiene solo il tratto giocato, quindi senza interventi i risultati sono distribuiti come nel motore tarato.
+- **Pause** a 15', 30', 45', 60', 75' e dopo ogni gol (disattivabile). Quote dei gol per quarto d'ora: 13,5 - 14,5 - 16,5 - 16 - 17,5 - 22%, stimate e non ancora verificate su dati reali.
+- **Atteggiamento** (ritmo gol propri / avversari): offensivo 1,25/1,32; difensivo 0,70/0,72. Rispetto a giocare sempre equilibrato, adattarsi alla situazione vale 2-4 punti a stagione; ripetere sempre la stessa scelta va da +2 a -5.
+- **Avversaria**: dal 75' attacca se perde, si chiude se è avanti di uno (solo nelle partite dell'utente: per chi resta passivo costa 1-2 punti a stagione).
+- **Regole automatiche** per le partite non seguite: avanti dopo il 60' difendi, sotto dopo il 60' attacca.
+- **Obiettivo**: il traguardo più alto con almeno il 50% di probabilità su 200 stagioni simulate (la salvezza basta il 20%).
+- **Fiducia** 0-100, parte da 60; esonero sotto 25. Senza interventi: obiettivo centrato nel 68% delle stagioni, esonero nell'8%. Dopo l'esonero tre offerte da squadre più deboli; dopo una stagione molto sopra le attese, offerte da più forti.
+- Prove: `node src/carriera_test.js` (circa 20 secondi).
+- **Punto di partenza (dicembre 2026)**: la pagina si apre sulla Home (Allena una squadra / Continua / Guarda i campionati). La scelta va per nazione, serie e squadra, con forza e obiettivo della società prima di confermare. Se una storia è già cominciata la carriera parte da una nuova, e la vecchia si perde solo alla conferma.
 
 ### Regole di fondo
 - **Chi non fa niente peggiora**: lasciare andare le cose fa perdere forza alla squadra.
@@ -136,13 +178,14 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Al giocatore non si spiegano i meccanismi esatti (vuole restare un po' all'oscuro).
 
 ### Blasone
-Caratteristica del club, lenta (decenni), ricavata dalla storia vera (titoli, piazzamenti degli ultimi 20-30 anni, Europa, dimensione). Fa da **richiamo**: una grande in crisi tende a risalire in una o due stagioni (non sempre), una piccola dopo un'annata eccezionale tende a ridimensionarsi. La squadra del giocatore costruisce lentamente il proprio blasone. Verifica: su 20 anni simulati la distribuzione dei titoli deve assomigliare a quella reale.
+Caratteristica del club, lenta (decenni), ricavata dalla storia vera (titoli, piazzamenti degli ultimi 20-30 anni, Europa, dimensione). Fa da **richiamo debole**: 5% l'anno della distanza tra forza e blasone (vedi §4 e `studi/blasone/`). L'idea iniziale, "una grande in crisi risale in una o due stagioni", non regge sui dati: in Italia succede nel 19% dei casi, in Brasile nel 53%, in Inghilterra nell'83%. La squadra del giocatore costruisce lentamente il proprio blasone (metà strada in circa 23 anni).
 
 ### Comandi del giocatore (in ordine di introduzione)
 1. **Atteggiamento** per partita (offensivo / equilibrato / difensivo) e comportamento in vantaggio (gestire / chiudere).
 2. **Obiettivo della società** calcolato dal banco di prova (salvezza, Europa, titolo) con giudizio a fine stagione ed esonero.
 3. **Condizione e turnover** (barra di condizione; ruotare costa forza oggi e la recupera).
 4. **Mercato semplice** tra le stagioni (budget per lega e piazzamento; costo crescente quanto più si è forti) e carriera tra le serie.
+- **Deciso**: si guida una qualsiasi delle 322 squadre; dopo l'esonero la carriera continua con offerte da squadre più deboli; il mercato arriva per ultimo; coppe e nuove nazioni dopo la carriera.
 - Le avversarie non hanno IA: atteggiamento equilibrato e mercato automatico verso la forza storica; in partita due o tre regole (sotto dopo il 70' attacca, sopra di uno nel finale si chiude).
 
 ### Partita gestita a tratti
@@ -162,7 +205,7 @@ Dalle fonti pubbliche (nessuna analisi del codice, che è proprietario):
 - Perché funzionava: causa-effetto visibile, scelta semplice ma sempre diversa, persone e non numeri, probabilità nascoste.
 
 ### Giocatori singoli e database
-- Opzione consigliata: **rosa leggera** (18-20 giocatori, 5-6 attributi 1-20) generata attorno alla forza tarata della squadra, così la formazione migliore riproduce la forza reale. Partire da una lega (Serie A).
+- **Deciso (dicembre 2026): giocatori inventati e coerenti**, nomi in un file separato e sostituibile. **Varianza ampia dentro ogni squadra**: anche una piccola può avere un giocatore migliore di molti titolari di una grande; è la media a rispecchiare la forza. 20 giocatori, 6 attributi 1-20.
 - Gli attributi reali non esistono come dato: vanno generati (per ruolo, età, importanza in rosa).
 - **Dati di partenza** in JSON distribuiti col gioco (come i "data disk" di CM); **salvataggio** in IndexedDB, uno per carriera, con versione dello schema.
 - Schema indicativo: giocatori, contratti, squadre, stagioni_squadra, stagioni_giocatore, partite ed eventi, trasferimenti. Una carriera di 20 stagioni < 10 MB.
@@ -175,7 +218,10 @@ Dalle fonti pubbliche (nessuna analisi del codice, che è proprietario):
 
 - Profondità per ogni nazione (proposta al §6, da confermare).
 - Screenshot di CM 93/94 dal PC dell'utente: scheda giocatore, tattiche, partita e intervallo (per attributi e opzioni esatti).
-- Aggiornare le classifiche della stagione in corso (ferme a metà settembre) e i livelli ClubElo.
+- Livelli ClubElo: l'API non risponde dalla sessione cloud, ma si legge la pagina https://clubelo.com/Ranking (tutte le squadre, divise per serie).
+- **Superpotenze sottostimate rispetto a ClubElo**: Paris Saint-Germain -102 Elo, Barcelona -84, Real Madrid -51 (le altre grandi entro ~35). Dentro il campionato i punti tornano; nelle coppe servirà una correzione.
+- Ligue 1: a parità di punti si usa differenza reti e poi gol fatti; il regolamento mette gli scontri diretti prima dei gol fatti.
+- Premier e Brasileirão simulati su 20 anni sono più dominati da una sola squadra che nella realtà.
 - La partita tra leghe a campo neutro usa `mu` medio delle due leghe: da rivedere quando arriveranno le coppe.
 
 ---
@@ -187,6 +233,7 @@ Dalle fonti pubbliche (nessuna analisi del codice, che è proprietario):
 - **Penalizzazioni**: usare i punti fatti sul campo.
 - Le squadre che cambiano serie sono **selezionate sugli estremi** (fortuna inclusa): ridimensionare la loro stagione vecchia con la persistenza misurata (0,6).
 - Nel pannello metodo di `page.html` le stringhe JS sono tra apici singoli: proteggere gli apostrofi (`\'`), altrimenti lo script non parte.
+- La forma stagionale va passata esplicitamente (`seasonForm(teams, rng, L.sigma)`): la pagina usava 4 per tutte le leghe, diversamente dal banco di prova (corretto a dicembre 2026).
 - Una sola stagione reale è troppo rumorosa per la taratura: usare medie di 3-4 stagioni.
 - Verificare sempre la sintassi della pagina generata (`new Function` su ogni `<script>`) prima di pubblicare.
 

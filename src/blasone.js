@@ -1,0 +1,25 @@
+// Blasone: forza storica del club, dalle classifiche 2005-2026 (studi/blasone/storia.json) -> blasone.json
+// Ogni stagione vale: livello della serie + scarto dei punti a partita. Il peso si dimezza ogni 10 anni.
+"use strict";
+const fs=require("fs"),H=require("../studi/blasone/storia.json"),R=require("./ratings.json");
+const ALIAS={"AC Milan":"Milan","Internazionale":"Inter","Inter Milan":"Inter","ChievoVerona":"Chievo","América-MG":"América Mineiro","América-RN":"América de Natal",
+  "Atlético Paranaense":"Athletico Paranaense","Atlético-PR":"Athletico Paranaense","Bragantino":"Red Bull Bragantino","Sport Recife":"Sport","Vasco":"Vasco da Gama",
+  "AFC Bournemouth":"Bournemouth","Barueri":"Grêmio Barueri","Grêmio Prudente":"Grêmio Barueri","Americana":"Guaratinguetá"};
+const PPG=0.042;                          // punti a partita per ogni punto interno di forza (misurato sul motore, 0,039-0,045)
+const SOTTO={ITA:11,ENG:9,BRA:9,ESP:11,GER:9,FRA:8};         // stagioni fuori dalle serie coperte: tanti punti sotto il livello dell'ultima serie
+const DIMEZZA=10;
+const out={squadre:{},fuori:{}};
+for(const c of ["ITA","ENG","BRA","ESP","GER","FRA"]){
+  const serie=Object.keys(R).filter(k=>k.startsWith(c)), base=Math.min(...serie.map(k=>R[k].level))-SOTTO[c];
+  const V={}, anni={};
+  for(const k of Object.keys(H)){ if(!k.startsWith(c)||!H[k].length)continue;
+    const rs=H[k].filter(r=>r[1]>0), lg=k.slice(0,5), y=+k.slice(6), ppg=rs.map(r=>(3*r[2]+r[3])/r[1]), m=ppg.reduce((a,b)=>a+b,0)/ppg.length;
+    anni[y]=1; rs.forEach((r,i)=>{const n=ALIAS[r[0]]||r[0];(V[n]=V[n]||{})[y]=R[lg].level+(ppg[i]-m)/PPG;}); }
+  const Y=Object.keys(anni).map(Number), ult=Math.max(...Y), ora={};
+  serie.forEach(k=>R[k].teams.forEach(t=>{ora[t.n]=k;}));
+  const nomi=new Set([...Object.keys(V),...Object.keys(ora)]);
+  for(const n of nomi){ let s=0,w=0; Y.forEach(y=>{const p=Math.pow(.5,(ult-y)/DIMEZZA);w+=p;s+=p*(V[n]&&V[n][y]!==undefined?V[n][y]:base);});
+    if(ora[n])(out.squadre[ora[n]]=out.squadre[ora[n]]||{})[n]=+(s/w).toFixed(1); else (out.fuori[c]=out.fuori[c]||{})[n]=+(s/w).toFixed(1); }
+}
+fs.writeFileSync(__dirname+"/blasone.json",JSON.stringify(out));
+if(require.main===module)for(const k of Object.keys(out.squadre))console.log(k,Object.entries(out.squadre[k]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]+" "+Math.round(x[1])).join(", "));
