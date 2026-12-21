@@ -1659,14 +1659,15 @@ function sceltaCpu(d,t){return t<FINE[4]-1e-9?"e":d>0?"o":d===-1?"d":"e"}
 function genStat(W){var v=W.live;return function(k){return World.gen(W,chiave(v),"stat"+v.g,k)}}
 function stili(W){var v=W.live;if(v.eu)return [v.eu.h,v.eu.a].map(function(n){return 8*World.gen(W,"stile",n)()-4});if(!W.leghe[v.id])return undefined;var m=W.leghe[v.id].cal[v.g][v.k],T=W.leghe[v.id].teams;return [m.h,m.a].map(function(i){return 8*World.gen(W,"stile",T[i].n)()-4})}
 function statistiche(W){var v=W.live;return v.stat||(v.st.t>0?Stat.ricostruisci(v,genStat(W),FINE,stili(W)):v.stat={tr:[],ti:[],gi:[],mo:[]})}
+/* vantaggio dell'utente in questo momento: nel ritorno di coppa conta il risultato complessivo */
+function vantaggio(v){var an=v.eu&&v.eu.and||[0,0],s=v.sup||{gh:0,ga:0};return (v.st.gh+s.gh+an[0]-v.st.ga-s.ga-an[1])*(v.casa?1:-1)}
 /* gioca fino alla prossima pausa: fine del tratto, oppure un gol. Restituisce true se la partita è finita */
 function passo(W,att){
   var v=W.live,st=v.st;if(finita(W))return true;statistiche(W);if(st.fine)return oltre(W,att);var ng=v.ev.length;
   if(ATT[att])v.att=att;
   var r=World.gen(W,chiave(v),"mia"+v.g,"p"+v.passi),np=v.passi,i=0;v.passi++;
   while(i<5&&st.t>=FINE[i]-1e-9)i++;
-  /* nel ritorno conta il risultato complessivo */
-  var an=v.eu&&v.eu.and||[0,0],d=(st.gh+an[0]-st.ga-an[1])*(v.casa?1:-1),c=sceltaCpu(d,st.t);
+  var d=vantaggio(v),c=sceltaCpu(d,st.t);
   if(c!==v.cpu){v.cpu=c;if(c!=="e")v.ev.push({t:st.t,k:c==="o"?"cpuo":"cpud"})}
   var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],kh=v.casa?mio:suo,ka=v.casa?suo:mio,t0=st.t,d0=st.gh-st.ga;
   var chi=E.liveAvanti(st,FINE[i],r,kh,ka);
@@ -1711,7 +1712,7 @@ function rigori(r){
 }
 /* atteggiamento secondo le regole automatiche dell'utente */
 function auto(W){
-  var v=W.live,st=v.st,s=v.sup||st,d=v.casa?s.gh-s.ga:s.ga-s.gh,R=W.mio.regole;
+  var v=W.live,st=v.st,d=vantaggio(v),R=W.mio.regole;
   if(R.avanti&&d>0&&st.t>=FINE[3]-1e-9)return"d";
   if(R.sotto&&d<0&&st.t>=FINE[3]-1e-9)return"o";
   return W.mio.att;

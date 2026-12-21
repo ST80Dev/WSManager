@@ -28,6 +28,9 @@ const a=cl(base);C.passo(a,"o");const b=cl(a);while(!C.passo(a,"e"));while(!C.pa
 /* ritorno: al 75' l'avversaria guarda il complessivo. diff = vantaggio complessivo dell'utente */
 {const io=base.live.casa,scelta=(and,mio,suo)=>{const z=leggera(5),v=z.live,s=v.st;v.eu.and=io?and:[and[1],and[0]];s.fine=false;s.t=C.FINE[4];s.gh=io?mio:suo;s.ga=io?suo:mio;v.cpu="e";v.stat={tr:[],ti:[],gi:[],mo:[]};C.passo(z,"e");return v.cpu};
 ok("nel ritorno l'avversaria ragiona sul complessivo",scelta([3,0],0,1)==="o"&&scelta([0,3],1,0)==="e"&&scelta([0,1],0,0)==="d"&&scelta([1,0],0,1)==="e"&&scelta([0,0],0,1)==="d"&&scelta([0,2],3,0)==="o");}
+/* le regole automatiche dell'utente seguono lo stesso criterio, nei 90 minuti e nei supplementari */
+{const io=base.live.casa,regola=(and,mio,suo,t,sup)=>{const z=leggera(5),v=z.live,s=v.st;z.mio=Object.assign({},base.mio,{att:"e",regole:{avanti:true,sotto:true}});v.eu.and=io?and:[and[1],and[0]];s.t=t;s.gh=io?mio:suo;s.ga=io?suo:mio;if(sup)v.sup={gh:io?sup[0]:sup[1],ga:io?sup[1]:sup[0]};return C.auto(z)},t=C.FINE[3];
+ok("le regole automatiche ragionano sul complessivo",regola([0,3],1,0,t)==="o"&&regola([3,0],0,1,t)==="d"&&regola([0,1],1,0,t)==="e"&&regola([0,3],1,0,.1)==="e"&&regola([0,0],1,0,t)==="d"&&regola([1,0],0,1,1,[1,0])==="d"&&regola([1,0],0,1,1,[0,1])==="o");}
 let w=leggera(1);for(w.seed=1;!w.live.rig;w.seed++){w=leggera(w.seed);while(!C.passo(w,"e"));}
 const guasti=[v=>v.rig.h=["<b>"],v=>v.rig.h=v.rig.a=[1],v=>v.rig.p="x",v=>v.sup.gh++,v=>v.sup.t=7,v=>delete v.stat,v=>v.sup=null];ok("supplementari e rigori manomessi rifiutati",!C.controlla(cl(w),L)&&guasti.every(f=>{const z=cl(w);f(z.live);return !!C.controlla(z,L)}));
 if(process.env.SCRIVI)require("fs").writeFileSync(process.env.SCRIVI,JSON.stringify([base,w,parita(cl(basi[1]))]));
