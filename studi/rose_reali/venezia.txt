@@ -11,18 +11,18 @@ Bartol Franjić|CRO|2000-01-14|D|C|SC|1 12 14 13 9 13 11 12||Left-back, midfield
 Ridgeciano Haps|SUR|1993-06-12|D|C|S|1 12 12 12 9 13 12 13||Left-back|
 Thierry Correia|POR|1999-03-09|D|C|D|1 12 12 12 7 15 11 12||Right-back|
 Richie Sagrado|BEL|2004-01-30|D|C|D|1 11 11 11 7 15 12 12||Right-back|R
-Antoine Hainaut|FRA|2002-02-18|C|D|SD|1 12 12 12 11 15 12 13||Wing-back|
-Pasquale Mazzocchi|ITA|1995-07-27|C|D|SD|1 12 13 13 11 14 11 14||Wing-back|
+Antoine Hainaut|FRA|2002-02-18|C|D|SD|1 12 12 12 10 15 12 13||Wing-back|
+Pasquale Mazzocchi|ITA|1995-07-27|C|D|SD|1 12 13 13 10 14 11 14||Wing-back|
 Gianluca Busio|USA|2002-05-28|C||C|1 13 16* 15 12 13 10 15||Midfielder|S
-Kike Pérez|ESP|1997-02-14|C||C|1 13 14 14 12 13 12 13||Midfielder|
-Simon Sohm|SUI|2001-04-11|C||C|1 12 12 13 13 13 17* 11||Midfielder|
-Toma Bašić|CRO|1996-11-25|C||C|1 13 13 12 12 9 15 12||Midfielder|
-Alfred Duncan|GHA|1993-03-10|C||C|1 13 13 12 11 8 14 14||Midfielder|
-Lamine Fanne|ESP|2004-01-30|C||C|1 13 11 11 9 13 16 12||Midfielder|
-Matteo Dagasso|ITA|2004-04-01|C||C|1 11 13 13 11 13 10 12||Midfielder|
-Toni Fernández|ESP|2008-07-15|C|A|C|1 7 14 15 12 12 8 11||Attacking midfielder|R
-John Yeboah|ECU|2000-06-23|A|C|SCD|1 7 13 15 12 17* 9 13||Winger, forward|
+Kike Pérez|ESP|1997-02-14|C||C|1 13 13 13 11 13 12 13||Midfielder|
+Simon Sohm|SUI|2001-04-11|C||C|1 12 12 13 12 13 17* 11||Midfielder|
+Toma Bašić|CRO|1996-11-25|C||C|1 13 12 11 11 9 15 12||Midfielder|
+Alfred Duncan|GHA|1993-03-10|C||C|1 13 13 12 10 8 14 14||Midfielder|
+Lamine Fanne|ESP|2004-01-30|C||C|1 13 10 10 8 13 16 12||Midfielder|
+Matteo Dagasso|ITA|2004-04-01|C||C|1 11 12 12 10 13 10 12||Midfielder|
+Toni Fernández|ESP|2008-07-15|C|A|C|1 7 13 14 11 12 8 11||Attacking midfielder|R
+John Yeboah|ECU|2000-06-23|A|C|SCD|1 7 13 15 11 17* 9 13||Winger, forward|
 Akor Adams|NGA|2000-01-29|A||C|1 6 11 12 14 14 17* 13||Striker|S
-Andrea Adorante|ITA|2000-02-05|A||C|1 6 10 11 15 11 15 14||Striker|
-Albion Rrahmani|KOS|2000-08-31|A||C|1 5 10 12 15 11 13 12||Striker|
-Lion Lauberbach|GER|1998-02-15|A||C|1 5 10 11 13 12 15 12||Striker|R
+Andrea Adorante|ITA|2000-02-05|A||C|1 6 9 10 14 11 15 14||Striker|
+Albion Rrahmani|KOS|2000-08-31|A||C|1 5 9 11 14 11 13 12||Striker|
+Lion Lauberbach|GER|1998-02-15|A||C|1 5 9 10 12 12 15 12||Striker|R

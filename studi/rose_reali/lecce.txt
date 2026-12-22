@@ -11,17 +11,17 @@ Danilo Veiga|POR|2002-09-25|D|C|D|1 12 11 12 8 16 13 14||Right-back|
 Ali Dembélé|FRA|2004-01-05|D|C|SD|1 11 11 12 7 16 12 12||Full-back|
 Marlon Ubani|GER|2005-01-01|D||D|1 11 10 10 6 14 13 11||Right-back|R
 Lassana Coulibaly|MLI|1996-04-10|C||C|1 14 11 11 11 13 16 15||Midfielder|S
-Ivan Ilić|SRB|2001-03-17|C||C|1 12 16* 14 11 9 13 11||Midfielder|
-Medon Berisha|ALB|2003-10-21|C|A|C|1 11 14 14 13 12 10 13||Midfielder|
-Youssef Maleh|MAR|1998-08-22|C||SC|1 13 12 12 9 12 12 14||Midfielder|
-Mohamed Kaba|GUI|2001-10-27|C||C|1 13 11 12 10 13 14 11||Midfielder|
-Oumar Ngom|MTN|2004-03-09|C||C|1 13 11 11 8 12 15 11||Midfielder|
-Omri Gandelman|ISR|2000-05-16|C|A|C|1 11 12 12 14 11 15 12||Midfielder|
-Olaf Gorter|NED|2005-01-31|C||C|1 11 13 13 10 11 11 11||Midfielder|
-Sadik Fofana|TOG|2003-05-16|C||C|1 12 11 11 8 12 14 11||Midfielder|R
-Santiago Pierotti|ARG|2001-04-03|A|C|D|1 9 12 13 12 14 14 14||Right winger|
-Konan N'Dri|NIG|2000-08-27|A||SD|1 6 10 14 11 17* 12 12||Winger|
-Joël Monteiro|SUI|1999-08-05|A||SD|1 6 12 14 13 17* 12 12||Winger|
-Willem Geubbels|FRA|2001-08-16|A||C|1 5 10 13 14 15 14 12||Striker|
-Nikola Štulić|SRB|2001-09-08|A||C|1 5 9 11 14 11 16 12||Striker|
-Paco Esteban|ESP|2006-05-02|A||C|1 5 9 12 12 14 11 11||Striker|R
+Ivan Ilić|SRB|2001-03-17|C||C|1 12 16* 14 10 9 13 11||Midfielder|
+Medon Berisha|ALB|2003-10-21|C|A|C|1 11 13 13 12 12 10 13||Midfielder|
+Youssef Maleh|MAR|1998-08-22|C||SC|1 13 11 11 8 12 12 14||Midfielder|
+Mohamed Kaba|GUI|2001-10-27|C||C|1 13 10 11 9 13 14 11||Midfielder|
+Oumar Ngom|MTN|2004-03-09|C||C|1 13 10 10 8 12 15 11||Midfielder|
+Omri Gandelman|ISR|2000-05-16|C|A|C|1 11 11 11 13 11 15 12||Midfielder|
+Olaf Gorter|NED|2005-01-31|C||C|1 11 12 12 9 11 11 11||Midfielder|
+Sadik Fofana|TOG|2003-05-16|C||C|1 12 10 10 8 12 14 11||Midfielder|R
+Santiago Pierotti|ARG|2001-04-03|A|C|D|1 9 12 13 11 14 14 14||Right winger|
+Konan N'Dri|NIG|2000-08-27|A||SD|1 6 10 14 10 17* 12 12||Winger|
+Joël Monteiro|SUI|1999-08-05|A||SD|1 6 12 14 12 17* 12 12||Winger|
+Willem Geubbels|FRA|2001-08-16|A||C|1 5 9 12 13 15 14 12||Striker|
+Nikola Štulić|SRB|2001-09-08|A||C|1 5 9 10 13 11 16 12||Striker|
+Paco Esteban|ESP|2006-05-02|A||C|1 5 9 11 11 14 11 11||Striker|R

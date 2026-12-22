@@ -13,14 +13,14 @@ Leonardo Spinazzola|ITA|1993-03-25|D|C|SD|1 13 15 16 12 16 11 13|7+3|Full-back, 
 Costantino Favasuli|ITA|2004-04-26|D|C|D|1 12 13 13 10 16 11 13|2+4|Right-back, wing-back|R
 Scott McTominay|SCO|1996-12-08|C|A|SC|1 15 14 16 19* 14 19* 16|12+1|Midfielder|S
 Stanislav Lobotka|SVK|1994-11-25|C||C|1 16 18* 17* 7 13 10 13|8+3|Defensive midfielder|S
-Frank Anguissa|CMR|1995-11-16|C||C|1 16 14 14 12 13 18* 13|9+4|Midfielder|
+Frank Anguissa|CMR|1995-11-16|C||C|1 16 14 14 11 13 18* 13|9+4|Midfielder|
 Kevin De Bruyne|BEL|1991-06-28|C|A|C|1 10 19* 18* 18* 10 12 14|7+6|Attacking midfielder|S
-Billy Gilmour|SCO|2001-06-11|C||C|1 14 17 16 9 13 8 14|9+4|Midfielder|
-Antonio Vergara|ITA|2003-01-16|C|A|CD|1 10 14 17 13 15 9 13|4+4|Midfielder, winger|
-Matteo Politano|ITA|1993-08-03|A|C|D|1 12 15 16 12 15 9 14|11+5|Right winger|
-David Neres|BRA|1997-03-03|A||SD|1 6 15 17* 13 16 8 11|1+6|Winger|
-Noa Lang|NED|1999-06-17|A||S|1 6 15 17* 13 15 9 12|11+3|Left winger|
-Alisson Santos|BRA|2002-09-27|A||SD|1 6 12 16 13 17* 10 12|2+4|Winger|
+Billy Gilmour|SCO|2001-06-11|C||C|1 14 16 15 8 13 8 14|9+4|Midfielder|
+Antonio Vergara|ITA|2003-01-16|C|A|CD|1 10 13 16 12 15 9 13|4+4|Midfielder, winger|
+Matteo Politano|ITA|1993-08-03|A|C|D|1 12 15 16 11 15 9 14|11+5|Right winger|
+David Neres|BRA|1997-03-03|A||SD|1 6 14 16* 12 16 8 11|1+6|Winger|
+Noa Lang|NED|1999-06-17|A||S|1 6 15 17* 12 15 9 12|11+3|Left winger|
+Alisson Santos|BRA|2002-09-27|A||SD|1 6 11 15 12 17* 10 12|2+4|Winger|
 Rasmus Højlund|DEN|2003-02-04|A||C|1 6 11 14 17 18* 16* 14|14+1|Striker|S
-Lorenzo Lucca|ITA|2000-09-10|A||C|1 5 10 11 15 10 20* 12|2+10|Striker|
-Giovane|BRA|2003-11-24|A||SC|1 7 13 14 14 15 13 13|2+7|Forward|
+Lorenzo Lucca|ITA|2000-09-10|A||C|1 5 9 10 14 10 20* 12|2+10|Striker|
+Giovane|BRA|2003-11-24|A||SC|1 7 12 13 13 15 13 13|2+7|Forward|
