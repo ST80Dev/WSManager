@@ -1,0 +1,29 @@
+Antonín Kinský|CZE|2003-03-13|P|||16 16 17* 1 1 1 14 13|16||S
+Martin Dúbravka|SVK|1989-01-15|P|||14 12 11 1 1 1 14 11|0||
+Brandon Austin|USA|1999-01-08|P|||12 10 10 1 1 1 12 10|0||R
+Jan Paul van Hecke|NED|2000-06-08|D||C|1 17 16 13 10 13 16 14|15 g2||S
+Micky van de Ven|NED|2001-04-19|D||SC|1 16 12 14 10 20* 16 12|13+1||S
+Tosin Adarabioyo|ENG|1997-09-24|D||C|1 16 14 10 8 8 18 12|2+1||
+Marcos Senesi|ARG|1997-05-10|D||SC|1 17 16* 12 7 11 14 13|3+2||
+Pedro Porro|ESP|1999-09-13|D|C|D|1 15 18* 16 15 17 13 13|9+2||S
+Andy Robertson|SCO|1994-03-11|D||S|1 16 18 12 8 12 12 16*|12+3||
+Destiny Udogie|ITA|2002-11-28|D|C|S|1 14 11 13 9 17 17 10|4+6||
+Ben Davies|WAL|1993-04-24|D||SC|1 16 12 10 7 9 15 15*|0+2 g1||R
+Sandro Tonali|ITA|2000-05-08|C||C|1 18 17 15 13 17 16 16*|13||S
+Mateus Fernandes|POR|2004-07-10|C||C|1 18 15 15 12 14 13 13|9+5||
+Archie Gray|ENG|2006-03-12|C|D|CD|1 18 15 15 9 15 13 13|11+3 g1||
+Rodrigo Bentancur|URU|1997-06-25|C||C|1 18 16 15 9 11 16 12|7+3||
+Conor Gallagher|ENG|2000-02-06|C||C|1 18 12 11 14 16 16 17*|6+5 g1||
+James Maddison|ENG|1996-11-23|A|C|CD|1 8 19* 18* 17* 9 9 13|7+4 g4||S
+Xavi Simons|NED|2003-04-21|C|A|CS|1 11 18 17* 17 18 10 11|0||
+Lucas Bergvall|SWE|2006-02-02|C||C|1 15 15 16 11 15 14 11|2+6 g1||
+Luca Williams-Barnett|ENG|2008-10-01|C|A|CS|1 9 17 17* 15 16 9 10|4+3 g1||
+Mohammed Kudus|GHA|2000-08-02|A|C|D|1 11 13 19* 11 15 15 12|10+5 g1||
+Dominic Solanke|ENG|1997-09-14|A||C|1 12 13 14 14 13 16 14|10+5 g2||
+Mathys Tel|FRA|2005-04-27|A||SC|1 7 12 15 14 17 13 10|7+3 g1||
+Omar Marmoush|EGY|1999-02-07|A||SC|1 7 14 15 13 18* 13 10|10+5 g1||
+Sávio|BRA|2004-04-10|A||DS|1 8 14 18* 10 16 9 10|4+1||
+Dejan Kulusevski|SWE|2000-04-25|A|C|D|1 11 16 16 11 12 15 13|0+9||
+Wilson Odobert|FRA|2004-11-28|A||S|1 8 13 16 10 16 10 10|0||
+Richarlison|BRA|1997-05-10|A||SC|1 11 10 13 15 13 16 14|1||
+Mykhailo Mudryk|UKR|2001-01-05|A||S|1 6 11 14 10 19* 12 7|0+1||R

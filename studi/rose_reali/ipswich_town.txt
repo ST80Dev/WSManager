@@ -1,0 +1,27 @@
+Christian Walton|ENG|1995-11-09|P|||14 12 11 1 1 1 14 13|12||S
+Kjell Scherpen|NED|2000-01-23|P|||14 10 9 1 1 1 16 11|4||
+Alex Palmer|ENG|1996-08-10|P|||11 10 10 1 1 1 13 12|0||R
+Dara O'Shea|IRL|1999-03-04|D||C|1 15* 13 10 9 10 16 16*|16 g1||S
+Issa Diop|MAR|1997-01-09|D||C|1 14 10 9 8 9 18* 12|16||
+Jacob Greaves|ENG|2000-09-12|D||SC|1 14 12 11 7 11 15 12|8+1||
+Cédric Kipré|CIV|1996-12-09|D||C|1 13 9 8 7 9 16 13|0+2||
+Leif Davis|ENG|1999-12-31|D|C|S|1 14 18* 13 12 18 10 13|16 g3||S
+Abdoul Ouattara|CIV|2005-10-22|D|C|D|1 12 11 13 10 16 15 11|12+4 g1||
+Darnell Furlong|ENG|1995-10-31|D||D|1 13 10 10 8 11 14 13|1+1||R
+Exequiel Palacios|ARG|1998-10-05|C||C|1 17 17* 16* 12 11 12 14|10+2||S
+Florentino Luís|POR|1999-08-19|C||C|1 18* 14 14 10 12 16 14|9+5 g2||S
+Saša Lukić|SRB|1996-08-13|C||C|1 16 15 14 9 8 13 14|11||
+Azor Matusiwa|NED|1998-04-28|C||C|1 16* 12 11 6 14 15 15|1+6||
+Marcelino Núñez|CHI|2000-03-01|C||C|1 12 17 14 13* 10 9 13|2+2||
+Jack Taylor|IRL|1998-06-23|C||C|1 12 12 11 17 9 16 13|0||R
+Julio Enciso|PAR|2004-01-23|A|C|CS|1 8 13 17* 16* 14 9 11|16 g2||S
+Emersonn|BRA|2004-07-16|A||C|1 6 9 12 14 15 16 12|14+1 g3||
+Abdul Fatawu|GHA|2004-03-08|A||D|1 9 13 13 12 17* 11 12|11+4||
+Jaden Philogene|ENG|2002-02-08|A||S|1 7 12 15 13 14 11 10|5+3||
+Daizen Maeda|JPN|1997-10-20|A||SC|1 13 9 10 13 18* 10 18*|8+5 g1||
+Jack Clarke|ENG|2000-11-23|A||S|1 8 11 16 12 13 9 12|3+12 g2||
+Zian Flemming|NED|1998-08-01|A|C|C|1 8 11 11 15 9 15 14|2+12 g2||
+Chuba Akpom|ENG|1995-10-09|A|C|C|1 7 11 14 13 10 13 12|0+10 g1||
+Anis Mehmeti|ALB|2001-01-09|A|C|S|1 8 11 14 13 11 10 12|0+1||
+Kasey McAteer|IRL|2001-11-22|A||D|1 9 10 11 11 16 11 12|0+3||R
+Sindre Walle Egeli|NOR|2006-06-21|A||D|1 6 11 14 12 13 10 10|0+2||

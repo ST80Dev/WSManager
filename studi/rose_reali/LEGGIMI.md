@@ -24,6 +24,8 @@ Forza di squadra e risultati non cambiano: cambia solo quanto valgono i giocator
 - **Niente salti in fondo alla rosa** (richiesta dell'utente): una riserva sta al massimo 3 punti sotto chi la precede nel ruolo e mai oltre 9 sotto la media dell'undici; fino a 19 anni 6 e 13; il terzo portiere 10 sotto il secondo.
 - **Rendimento della stagione**: per ogni campionato confrontare i valori con marcatori e porte inviolate della pagina Wikipedia della stagione prima di mostrarli (Varela, 13 gol col Monza, era a 66: ora 76).
 - **Portieri**: abbassati (Milinković-Savić e Butez 80); riferimenti Maignan 86, Donnarumma circa 88-89 quando si farà il City, Courtois 91.
+- **Premier tarata**: undici 78,6 di media (P 79,9, D 78,6, C 78,1, A 78,8), riserve di movimento 73,4. Presenze e gol per tutte le squadre: chi ha almeno 5 gol è primo del suo ruolo, o alla pari, tranne Cherki dietro Haaland, Ødegaard dietro Rice e Havertz dietro Saka. Scarto sotto 1 punto per voce, tranne il Carattere di Brentford (1,1) e Brighton (1,8).
+- Metodo dalla Premier in poi: valore voluto per ogni giocatore, poi `porta.js` sposta tutta la rosa, stelle comprese, e inclina i profili; solo dopo `lega.js`. Con le stelle ferme lo scarto finiva tutto sugli altri e le riserve diventavano tutte uguali.
 - Freno in `tara.js`: oltre 2,5 punti dal profilo il costo sale in fretta, così lo scarto non finisce su un giocatore solo.
 - `fasce.js` misura le fasce. `tara.js` sposta prima tutta la rosa, stelle escluse, della differenza tra profili e curva, poi ritocca.
 
@@ -53,5 +55,6 @@ Forza di squadra e risultati non cambiano: cambia solo quanto valgono i giocator
 - Portare in `src/` la curva, i fuori categoria e i pesi di stanchezza, morale e assenze. `NORMA` dei moduli va rimisurata se la scala entra nel gioco.
 - Quando la modalità entra nel gioco, portare la stessa regola in `ritocca` di `rosa.js` (oggi tara solo sull'undici).
 - Promosse e squadre senza dati: giocatori inventati. Scelta «reali / inventati» a inizio carriera.
-- Serie A pronta (20 squadre, scarto massimo circa 1 punto interno per voce), in attesa dell'approvazione dell'utente; poi un campionato alla volta.
-- Età stimate, date non trovate: Thomas Pompei, Raphael Kofler, Marlon Ubani.
+- Serie A **approvata dall'utente** (22 dicembre 2026). Premier League pronta, in attesa dell'approvazione; poi Liga, Bundesliga, Ligue 1, una alla volta.
+- Bandiere di UZB, MOZ e HAI: per ora solo in `pagina.js`, da portare in `src/bandiere.js`.
+- Età stimate, date non trovate: Thomas Pompei, Raphael Kofler, Marlon Ubani, Alex Borto.

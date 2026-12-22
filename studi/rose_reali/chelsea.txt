@@ -1,0 +1,28 @@
+Emiliano Martínez|ARG|1992-09-02|P|||17 13 11 1 1 1 15 18*|12+0||S
+Mike Penders|BEL|2005-07-31|P|||15 13 14 1 1 1 17 13|3+1||
+Teddy Sharman-Lowe|ENG|2003-03-30|P|||13 11 11 1 1 1 13 12|0+0||R
+Levi Colwill|ENG|2003-02-26|D||SC|1 17 17 13 11 13 15 14|14+1 g2||
+Maxence Lacroix|FRA|2000-04-06|D||C|1 16 10 10 8 18* 15 13|7+1||
+Wesley Fofana|FRA|2000-12-17|D||C|1 16 14 12 8 15 15 12|8+0||
+Josh Acheampong|ENG|2006-05-05|D||CD|1 15 15 13 9 16 14 13|11+3||
+Reece James|ENG|1999-12-08|D|C|DC|1 16 18* 15 15 12 15 14|3+1||
+Malo Gusto|FRA|2003-05-19|D|C|D|1 15 16 14 8 17 12 14|5+7||
+Marco Palestra|ITA|2005-03-03|D|C|DS|1 12 17 15 10 18* 16 12|4+4||
+Pep Chavarría|ESP|1998-04-10|D||S|1 15 15 13 10 15 13 15|9+5||
+Jorrel Hato|NED|2006-03-07|D||SC|1 16 15 14 7 15 13 12|6+0||
+Aarón Anselmino|ARG|2005-04-29|D||C|1 15 12 12 9 13 14 12|0+0||R
+Moisés Caicedo|ECU|2001-11-02|C||C|1 19* 18 16 12 15 18 17|11+1 g1||S
+Roméo Lavia|BEL|2004-01-06|C||C|1 17 18 17 10 13 14 14|12+2 g1||
+Valentín Barco|ARG|2004-07-23|C|D|CS|1 14 18 18 13 14 9 14|1+6||
+Jordan Henderson|ENG|1990-06-17|C||C|1 17 18 13 12 8 12 19*|7+2 g2||
+Cole Palmer|ENG|2002-05-06|A|C|CD|1 7 19* 19* 19* 12 11 15|15+1 g4||S
+Reggie Watson|ENG|2010-01-26|C||C|1 11 14 15 11 12 11 12|0+0||R
+Mahdi Nicoll-Jazuli|ENG|2010-01-06|C||C|1 12 12 15 10 14 11 11|0+1||R
+Morgan Rogers|ENG|2002-07-26|A|C|CS|1 10 15 18* 18* 15 18* 15|16+0 g6||S
+João Pedro|BRA|2001-09-26|A|C|C|1 9 15 18* 19* 14 16 14|6+1 g5||S
+Pedro Neto|POR|2000-03-09|A|C|DS|1 10 16 18 16 19* 12 15|14+2 g3||S
+Estêvão|BRA|2007-04-24|A||D|1 6 15 20* 15 18* 9 13|3+10 g2||S
+Emmanuel Emegha|NED|2003-02-03|A||C|1 5 11 13 17 18* 18* 12|3+3 g4||
+Danny Welbeck|ENG|1990-11-26|A||C|1 8 14 15 17 11 14 17*|4+10||
+Geovany Quenda|POR|2007-04-30|A|C|DS|1 9 14 18 12 17 11 12|1+7||
+Jamie Gittens|ENG|2004-08-08|A||S|1 6 12 17 14 18* 10 11|0+0||

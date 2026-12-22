@@ -1,5 +1,4 @@
 Inter|ITA_A|3-5-2
-Arsenal|ENG_1|4-3-3
 Real Madrid|ESP_1|4-4-2
 Lazio|ITA_A|4-3-3
 Milan|ITA_A|3-4-3
@@ -20,3 +19,23 @@ Fiorentina|ITA_A|4-3-3
 Udinese|ITA_A|3-5-2
 Venezia|ITA_A|3-5-2
 Parma|ITA_A|3-5-2
+Manchester City|ENG_1|4-3-3
+Brighton & Hove Albion|ENG_1|4-3-3
+Liverpool|ENG_1|4-3-3
+Leeds United|ENG_1|3-5-2
+Brentford|ENG_1|4-3-3
+Aston Villa|ENG_1|4-3-3
+Newcastle United|ENG_1|4-3-3
+Chelsea|ENG_1|4-3-3
+Bournemouth|ENG_1|4-3-3
+Tottenham Hotspur|ENG_1|4-3-3
+Nottingham Forest|ENG_1|4-3-3
+Manchester United|ENG_1|4-3-3
+Hull City|ENG_1|3-4-3
+Everton|ENG_1|4-3-3
+Arsenal|ENG_1|4-3-3
+Fulham|ENG_1|4-3-3
+Sunderland|ENG_1|4-3-3
+Crystal Palace|ENG_1|3-4-3
+Coventry City|ENG_1|4-3-3
+Ipswich Town|ENG_1|4-3-3

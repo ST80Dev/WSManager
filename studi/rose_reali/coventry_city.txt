@@ -1,0 +1,28 @@
+Carl Rushworth|ENG|2001-07-02|P|||15* 14 14 1 1 1 14 14|16||S
+Oliver Dovin|SWE|2002-07-11|P|||14 12 12 1 1 1 13 13|0||
+Ben Wilson|ENG|1992-08-09|P|||11 9 8 1 1 1 12 13|0||R
+Bobby Thomas|ENG|2001-01-30|D||C|1 15 11 9 11 10 17 17*|14||S
+Ethan Pinnock|JAM|1993-05-29|D||SC|1 16 11 10 7 8 17* 15|14+1||
+Stephen Mfuni|ENG|2008-02-12|D||C|1 13 11 10 6 13 17 12|9+2 g1||
+Aurèle Amenda|SUI|2003-07-31|D||C|1 14 10 9 7 13 16 13|5||
+Luke Woolfenden|ENG|1998-10-21|D||C|1 15 15 10 6 9 12 14|0||R
+Joel Latibeaudiere|JAM|2000-01-06|D|C|CD|1 14 11 10 6 11 13 14|0+1||
+Milan van Ewijk|NED|2000-09-08|D|C|D|1 14 13 13 11 17* 13 16|15||S
+Jay Dasilva|WAL|1998-04-22|D||S|1 13 17 13 6 16 9 15|12+1 g1||
+Kaine Kesler-Hayden|ENG|2002-10-23|D||DS|1 12 11 12 8 16 13 12|0+1||R
+Jack Rudoni|ENG|2001-06-14|C|A|C|1 11 17 16 15 11 15 16|15+1 g4||S
+Matt Grimes|ENG|1995-07-15|C||C|1 16 18* 16 10 5 11 18*|11+3||S
+Caleb Yirenkyi|GHA|2006-01-15|C||C|1 15 14 14 9 15 14 14|9+3||
+Victor Torp|DEN|1999-07-30|C||C|1 10 18 15 15* 10 11 13|7+5||
+Gustavo Hamer|NED|1997-06-24|C|A|CS|1 11 18 17 16 9 10 15|3+9||
+Frank Onyeka|NGA|1998-01-01|C||C|1 16 12 11 10 16 16 15|5+6||
+Josh Eccles|ENG|2000-04-06|C||C|1 14 13 11 9 13 13 15|0||R
+Brandon Thomas-Asante|GHA|1998-12-29|A||SC|1 7 10 12 16 16 14 17|9+7 g2||S
+Haji Wright|USA|1998-03-27|A||CS|1 5 10 13 16* 14 16 12|0||
+Tatsuhiro Sakamoto|JPN|1996-10-22|A|C|D|1 9 14 16 12 13 8 17|9+3 g3||
+Taiwo Awoniyi|NGA|1997-08-12|A||C|1 5 8 10 17 12 18* 14|6+3 g2||
+Yann Gboho|CIV|2001-01-14|A|C|SC|1 6 12 16 14 14 10 11|5+3 g1||
+Loum Tchaouna|FRA|2003-09-08|A||D|1 6 11 14 14 15 12 11|2+3||
+Sidiki Cherif|GUI|2007-02-06|A||C|1 4 9 12 15 15 14 11|4+8 g1||
+Ephron Mason-Clark|JAM|1999-08-25|A||S|1 6 11 15 12 16 11 14|5+5||
+Ellis Simms|ENG|2001-01-05|A||C|1 5 9 9 16 10 17 13|1+4 g1||R
