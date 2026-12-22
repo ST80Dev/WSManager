@@ -29,7 +29,7 @@ function indice(rosa){
 /* rendimento di oggi nel reparto p sul lato l, spostato un po' verso attacco (v = 1) o difesa (v = -1) */
 function adatto(I,g,p,v,l){
   var x=I[FUORI_ROSA][g.id][p];if(!x)return Rosa.oggi(g,p,l)+(v?.12*v*Rosa.taglio(g,p):0);
-  return x[0]-Rosa.calo(g)-Rosa.fuoriLato(g,l)+.12*v*x[1];
+  return x[0]-Rosa.stanchezza(g)-Rosa.fuoriLato(g,l)+.12*v*x[1];
 }
 /* le squalifiche valgono solo in campionato: in coppa (eu = 1) resta fuori solo chi è infortunato */
 function abile(g,eu){return !(g.q>0&&!eu||g.i>0)}
@@ -491,7 +491,11 @@ function aggiorna(W,LEGHE){
   if(tocca)forze(W);return W;
 }
 function nuova(W,LEGHE,id,t){return Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),World.RISERVE[t.n]?{giovani:true}:undefined)}
-function giorno(rosa,t,eu){var y=calcola(rosa,eu),f=y.x;oggi_.set(rosa,y);t.oa=Math.round(100*(f.attAbs-t.attAbs))/100;t.od=Math.round(100*(f.difAbs-t.difAbs))/100}
+/* scarto del giorno in due parti: le assenze (undici di oggi contro undici pieno, tutti riposati e col morale neutro) pesano di più, perché con la curva dei valori le riserve sono vicine ai titolari;
+   stanchezza, morale e affiatamento restano come sono. Sul livello medio il peso segue ampiezza e pendenza della curva, sulla differenza attacco-difesa è fisso */
+var ASSENZE=2.1;
+function pesoAssenze(t){var x=Rosa.LIV((t.attAbs+t.difAbs)/2);return [ASSENZE*13*Rosa.PEN(x)/Rosa.AMPV(x),ASSENZE]}
+function giorno(rosa,t,eu){var y=calcola(rosa,eu),f=y.x;oggi_.set(rosa,y);var n=Rosa.forzaDa({modulo:y.f.modulo,t:y.f.t.map(function(q){var g={},k;for(k in q.g)g[k]=q.g[k];g.m=50;delete g.c;var z={};for(k in q)z[k]=q[k];z.g=g;return z})}),a=n.attAbs-t.attAbs,d=n.difAbs-t.difAbs,P=pesoAssenze(t),am=P[0]*(a+d)/2,ad=P[1]*(a-d)/2;t.oa=Math.round(100*(f.attAbs-n.attAbs+am+ad))/100;t.od=Math.round(100*(f.difAbs-n.difAbs+am-ad))/100}
 /* porta nel motore la forza di chi può giocare oggi: t.oa e t.od sono gli scarti dalla forza piena, usati da World.inForma.
    Chi non ha una rosa riceve lo scarto medio, altrimenti nelle coppe sarebbe avvantaggiato */
 /* 1 se nella data k le squadre della lega id giocano semmai in coppa o negli spareggi, dove le squalifiche del campionato non contano; 0 se giocano in campionato */

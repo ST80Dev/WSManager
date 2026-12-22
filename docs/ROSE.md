@@ -31,15 +31,18 @@ Generatore di 22 giocatori inventati per squadra, coerenti con la forza tarata. 
 - **Chiave**: seguono il livello del giocatore (scarto +0,8 ± 1,3).
 - **Utili**: più sparse (−0,6 ± 2,6); una a caso scende di altri 2,5-6: è il punto debole che ognuno ha.
 - **Estranee**: non dipendono dal livello, 5 ± 2,2, mai oltre 11 né vicine alle chiave. Parata 1-3 per chi non è portiere.
-- **Carattere**: 10,5 ± 3,6, non dipende dal livello; determina i punti oltre i gol.
+- **Carattere**: media 5 + 8,3 × valore medio dell'undici / 73 (circa 13 in Serie A), ± 3,6; determina i punti oltre i gol.
 - **Completi**: probabilità dall'1% all'11% al crescere del livello. Nessun punto debole forzato e un'estranea tra 12 e 17. Dopo i 74 di valore, fino a 28 anni, un giocatore può diventarlo (10% l'anno). Per i centrocampisti, che non hanno estranee oltre a Parata, completo = tutto da 14 in su (Carattere escluso).
 
 ## 3. Formule
 
-- **Livello medio dei giocatori** (0-100) = `44 + 0,30 × forza interna`. Lo 0,30 è la **compressione**: 30 punti tra Inter e Lecce diventano circa 8 punti di valore, contro una deviazione dentro la squadra di circa 7,4.
-- **Attacco** = (media dei contributi offensivi × 5 − 44) / 0,30; **difesa** allo stesso modo. Peso delle posizioni in attacco / difesa: P 0,10/1,90; D 0,45/1,55; C 1,25/0,75; A 2,05/0,10.
+- **Curva dei valori** (22 dicembre 2026, voluta dall'utente; sostituisce `44 + 0,30 × forza`): il valore medio dell'undici segue `LIV(forza)`, curva monotona per i punti `CX`/`CY` in testa a `rosa.js`. Medie misurate degli undici: Premier 79, Serie A 74, Serie B 58, Serie C 45, League Two 42, San Marino 18; stelle fino a 95-97. L'ampiezza dentro la squadra (`AMPV`) è 6 in alto, 4 a quota 40, circa 2 a San Marino. Forza delle squadre e risultati non cambiano.
+- **Differenza attacco-difesa**: segue l'ampiezza (`PEN2`), non la curva. Morale e stanchezza tolgono la stessa forza a ogni livello, quindi più punti di valore dove la curva è ripida (`stanchezza`). Assenze: peso 2,1 in `campo.js` (`pesoAssenze`), perché ora le riserve sono vicine ai titolari.
+- **Fuori categoria**: rari giocatori molto sopra i compagni, nel 10% delle squadre sotto quota 62 e via via meno fino a 70. Metà ragazzi di 17-20 anni, metà di 32-35, due su tre fragili (`g.fr`: infortuni x 2,5). Altri, più rari, arrivano negli anni.
+- **Attaccanti**: vale il migliore tra finalizzatore (`OFF.A`) e rifinitore (`RIF`).
+- **Attacco** = inversa della curva sul livello medio, più o meno metà della differenza tra i reparti divisa per `PEN2`; **difesa** allo stesso modo. Peso delle posizioni in attacco / difesa: P 0,10/1,90; D 0,45/1,55; C 1,25/0,75; A 2,05/0,10.
 - Contributo offensivo e difensivo di ogni posizione: vettori `OFF` e `DFE` in `rosa.js`.
-- **Punti oltre i gol** `qr = 2 × (Carattere medio dei titolari − 10,5)`; **qualità** = media di attacco e difesa + `qr`.
+- **Punti oltre i gol** `qr = 2 × (Carattere medio dei titolari − quello tipico del livello)`; **qualità** = media di attacco e difesa + `qr`.
 - **Valore complessivo**: media pesata delle caratteristiche chiave e utili (Carattere 8%). Un'estranea conta solo oltre 11: 0,5 punti di valore per ogni punto in più.
 - **Portiere schierato in campo**: rende il 60%, altrimenti con Difesa e Fisico alti sarebbe un discreto difensore.
 - **Generazione**: 11 titolari sparsi attorno al livello, riserve sotto il titolare più debole del reparto. Si spostano i livelli finché attacco e difesa tornano, si arrotonda, poi ritocchi di ±1 portano l'errore sotto 0,25.
@@ -50,7 +53,7 @@ Generatore di 22 giocatori inventati per squadra, coerenti con la forza tarata. 
 
 - **Secondo reparto** (`g.r2`): il 25% dei giocatori di movimento, solo D-C e C-A. Fuori dal proprio reparto si perdono in media 3,3 punti di valore se è il secondo reparto, 9,9 se no; di più da difesa ad attacco. Il portiere non si sposta.
 - **Lati** (`g.l`, il primo è quello naturale: `S`, `C`, `D`): un lato solo il 63%, due contigui il 33%, tutti e tre il 3,4%. Mai sinistra e destra senza centro. Sul lato sbagliato si perdono 1,5 punti di valore.
-- **Centro-sinistra e centro-destra** (`s`, `d` nei posti; richiesto dall'utente, dicembre 2026): i posti centrali che hanno un altro centrale accanto. Perde solo chi tende dalla parte opposta: 1 punto se copre anche il centro (C/R a centro-sinistra), 2 se no. `NORMA` è stata rimisurata: i moduli hanno tra loro lo stesso equilibrio di prima.
+- **Centro-sinistra e centro-destra** (`s`, `d` nei posti; richiesto dall'utente, dicembre 2026): i posti centrali che hanno un altro centrale accanto. Perde solo chi tende dalla parte opposta: 1 punto se copre anche il centro (C/R a centro-sinistra), 2 se no. `NORMA` è stata rimisurata (di nuovo con la curva, su 1.248 rose): i moduli hanno tra loro lo stesso equilibrio di prima.
 - **Posti**: `Rosa.POSTI[modulo]` = 11 posti `{p, l}`. L'assegnazione automatica è quella di somma massima (metodo ungherese).
 - **Indole dei moduli** (`INDOLE`, punti interni spostati tra attacco e difesa): 4-4-2 0; 4-3-3 +1,5; 3-5-2 +0,5; 4-5-1 −1,5; 5-3-2 −2; 3-4-3 +2,5. Chi attacca di più concede di più.
 - **Affiatamento** (rivisto a dicembre 2026 su richiesta dell'utente): dipende da chi si schiera, non solo dal modulo. Si parte da 100 e si tolgono l'abitudine al modulo che manca (`rosa.k`: 100 con quello della squadra, 80 con uno nuovo, sale del 12% di ciò che manca a partita, cala di 0,6 quando non lo si usa, mai sotto 80), 8 punti per ogni uomo fuori ruolo, 3 nel secondo ruolo, 2 sul lato sbagliato. Sulla forza agisce solo l'abitudine (al massimo 1 punto interno in attacco e in difesa): i fuori posto sono già nel valore dei giocatori e non si contano due volte.
