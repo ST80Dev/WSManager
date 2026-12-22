@@ -426,36 +426,41 @@ function segna(g,v,gol,ass){var s=g.s||[0,0,0,0];g.s=[s[0]+1,s[1]+v,s[2]+gol,(s[
 function segnaPorta(g,o){var s=g.p||[0,0,0,0];g.p=[s[0]+(!o.gs&&o.d>=.66?1:0),s[1]+o.gs,s[2]+o.par,s[3]+o.pap]}
 /* gol, assist e lavoro del portiere nel voto. o = {gol, ass, par: parate, att: parate attese, pap: papere} */
 function gesti(o){return (o.gol?.35+o.gol:0)+.6*(o.ass||0)+(o.att===undefined?0:.2*lim(o.par-o.att,-4,6))-1.5*(o.pap||0)}
-/* pesi del voto di chi non segna, non serve e non para: quanto contano risultato, gol subiti, gol fatti e livello. Ridotti il 22 dicembre 2026 su
-   richiesta dell'utente: con un 2-0 mezza squadra vincente prendeva 8 o più */
-var PESI_VOTO={RIS:.24,DIF:.38,ATT:.2,LIV:.035,CASO:.7,ROSSO:2.35};
+/* pesi del voto di chi non segna, non serve e non para. Rivisti il 22 dicembre 2026 su richiesta dell'utente: il risultato sposta la media della squadra
+   ma non decide da solo, e un reparto può andare giù tutto insieme. RIS = punti rispetto all'atteso, SCARTO = differenza reti rispetto all'attesa (uguali per tutti; se è a favore vale metà, se no con un 2-0 fioccano gli 8);
+   DIF e ATT = gol subiti e fatti, secondo il reparto; GIOCO = tiri fatti e concessi, solo nella partita seguita; REP = giornata del reparto; CASO = giornata del singolo */
+var PESI_VOTO={RIS:.22,SCARTO:.17,DIF:.3,ATT:.2,GIOCO:.3,LIV:.035,REP:.3,CASO:.42,ROSSO:2.35};
+/* la parte comune del voto. p.rep = {D, C, A}: giornata dei reparti, il portiere segue la difesa */
+function comune(pos,p,w){
+  var s=lim(p.gf-p.gs-p.lf+p.ls,-5,4),punti=p.gf>p.gs?3:p.gf===p.gs?1:0,q=PD[pos]/(PA[pos]+PD[pos]),K=PESI_VOTO;
+  return VOTO0+0.1+w*K.RIS*(punti-puntiAttesi(p.lf,p.ls))+K.SCARTO*(s>0?.5*s:s)+K.DIF*q*lim(p.ls-p.gs,-5,2)+K.ATT*(1-q)*lim(p.gf-p.lf,-3,4)
+    +K.GIOCO*lim(p.gioco||0,-1,1)+K.REP*(p.rep?p.rep[pos==="P"?"D":pos]*(pos==="P"?.5:1):0);
+}
+function chiudiVoto(v){if(v>8)v=8+(v-8)*0.6;return Math.round(lim(v,1,10))} /* in cima si sale a fatica: 9 e 10 restano speciali */
 /* quanto conta la giornata: chi ha carattere è più costante; per il portiere parlano gol e parate */
 function caso(g,p){return PESI_VOTO.CASO*(1.65-0.035*g.a[CRT])*(p==="P"?.55:1)}
 function quanti(l,id){var n=0;(l||[]).forEach(function(x){if(x===id)n++});return n}
 /* p = {gf, gs, lf, ls (gol attesi fatti e subiti), marcatori:[id], assist:[id], porta:{id:{par,att,pap}}, espulsi:[id] facoltativo, avv: forza complessiva dell'avversaria}
    Restituisce {id:voto intero} e aggiorna la stagione di ciascuno */
 function daiVoti(f,p,rng){
-  var punti=p.gf>p.gs?3:p.gf===p.gs?1:0,sq=PESI_VOTO.RIS*(punti-puntiAttesi(p.lf,p.ls)),liv=LIV0+COMP*p.avv,voti={};
+  var liv=LIV0+COMP*p.avv,voti={},c={gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,rep:{D:gauss(rng),C:gauss(rng),A:gauss(rng)}};
   f.t.forEach(function(x){
-    var g=x.g,q=PD[x.p]/(PA[x.p]+PD[x.p]),n=quanti(p.marcatori,g.id),a=quanti(p.assist,g.id),k=p.porta&&p.porta[g.id]||{};
-    var v=VOTO0+0.1+sq+PESI_VOTO.LIV*lim(valEsatto(g,x.p,x.l)-liv,-30,30)
-      +PESI_VOTO.DIF*q*lim(p.ls-p.gs,-5,2)+PESI_VOTO.ATT*(1-q)*lim(p.gf-p.lf,-3,4)
+    var g=x.g,n=quanti(p.marcatori,g.id),a=quanti(p.assist,g.id),k=p.porta&&p.porta[g.id]||{};
+    var v=comune(x.p,c,1)+PESI_VOTO.LIV*lim(valEsatto(g,x.p,x.l)-liv,-30,30)
       +gesti({gol:n,ass:a,par:k.par,att:k.att,pap:k.pap})-(x.p==="A"&&!n&&!a?0.6:0)-((p.espulsi||[]).indexOf(g.id)>=0?PESI_VOTO.ROSSO:0)
       +caso(g,x.p)*gauss(rng);
-    if(v>8)v=8+(v-8)*0.6; /* in cima si sale a fatica: 9 e 10 restano speciali */
-    v=Math.round(lim(v,1,10));voti[g.id]=v;
+    v=chiudiVoto(v);voti[g.id]=v;
     segna(g,v,n,a);
   });
   return voti;
 }
 /* voto in corso d'opera: la stessa formula di daiVoti, ma sui soli minuti giocati.
-   p = {gf, gs, lf, ls: gol e gol attesi mentre era in campo; d: parte di partita giocata; gol e ass: segnati e serviti da lui; par, att, pap: parate, attese e papere; rosso; avv}; z = giornata buona o cattiva fin qui.
+   p = {gf, gs, lf, ls: gol e gol attesi mentre era in campo; d: parte di partita giocata; gol e ass: segnati e serviti da lui; par, att, pap: parate, attese e papere; rosso; avv; gioco: tiri fatti meno concessi, da -1 a 1; rep: giornata dei reparti}; z = giornata buona o cattiva fin qui.
    Con d = 1 coincide con daiVoti */
 function votoOra(g,pos,p,z){
-  var punti=p.gf>p.gs?3:p.gf===p.gs?1:0,d=Math.min(1,p.d),w=.15+.85*d,q=PD[pos]/(PA[pos]+PD[pos]);
-  var v=VOTO0+0.1+w*(PESI_VOTO.RIS*(punti-puntiAttesi(p.lf,p.ls))+PESI_VOTO.LIV*lim(valEsatto(g,pos)-LIV0-COMP*p.avv,-30,30))
-    +PESI_VOTO.DIF*q*lim(p.ls-p.gs,-5,2)+PESI_VOTO.ATT*(1-q)*lim(p.gf-p.lf,-3,4)+gesti(p)-(pos==="A"&&!p.gol&&!p.ass?0.6*d:0)-(p.rosso?PESI_VOTO.ROSSO:0)+caso(g,pos)*z;
-  if(v>8)v=8+(v-8)*0.6;return Math.round(lim(v,1,10));
+  var d=Math.min(1,p.d),w=.15+.85*d;
+  var v=comune(pos,p,w)+w*PESI_VOTO.LIV*lim(valEsatto(g,pos)-LIV0-COMP*p.avv,-30,30)+gesti(p)-(pos==="A"&&!p.gol&&!p.ass?0.6*d:0)-(p.rosso?PESI_VOTO.ROSSO:0)+caso(g,pos)*z;
+  return chiudiVoto(v);
 }
 /* registra voti già dati: v = {id: voto}, gol e ass = [id] */
 function segnaVoti(rosa,v,gol,ass){rosa.g.forEach(function(g){if(v[g.id]!==undefined)segna(g,v[g.id],quanti(gol,g.id),quanti(ass,g.id))});return v}

@@ -46,7 +46,7 @@ for(const c in st){const s=st[c];console.log("     "+c+": gol "+(s.g/s.n).toFixe
 for(const s of [0,20,33]){const W=W_.nuovo(L,FU,11);K.scegli(W,L,"Lecce");while(W.sett<s)K.settimana(W,L);const v=cl(W);delete v.cn;const w=K.aggiorna(v,L,FU),e=K.controlla(cl(w),L),n=Object.keys(w.cn.ed).join();while(!w.fine)K.settimana(w,L);if(K.deveScegliere(w))w.mio.fine.scelta=w.mio.fine.off[0];K.prossima(w,L);const e2=K.controlla(cl(w),L);
  ok("salvataggio senza coppe nazionali alla settimana "+s,!e&&!e2&&Object.keys(w.cn.ed).length===9,(e||e2||"")+"subito: "+(n||"nessuna"))}
 // 5) l'utente gioca la coppa: ripresa a metà identica, rigori subito dove è così, esito registrato
-{let gare=0,dir=0,err="",vis={};for(const [sq,seme] of [["Lecce",3],["Palermo",4],["Lorient",5],["Bromley",6],["Vitória",7]]){const W=W_.nuovo(L,FU,seme);if(!K.scegli(W,L,sq)){err="squadra "+sq;continue}
+{let gare=0,dir=0,err="",vis={};for(const [sq,seme] of [["Lecce",3],["Palermo",4],["Lorient",5],["Bromley",6],["Vitória",7],["Lecce",8]]){const W=W_.nuovo(L,FU,seme);if(!K.scegli(W,L,sq)){err="squadra "+sq;continue}
   while(!W.fine){const P=K.prossimaPartita(W);if(!P||!P.eu||!N.F[P.eu.c]){K.settimana(W,L);continue}
     K.inizia(W,L);const v=W.live;gare++;vis[P.eu.c]=1;
     if(P.eu.dir){v.st.gh=1;v.st.ga=P.eu.and?P.eu.and[0]-P.eu.and[1]+1:1;if(v.st.ga<0){v.st.gh-=v.st.ga;v.st.ga=0}v.st.t=1;v.st.fine=true;v.ev=[];v.stat={tr:[],ti:[],gi:[],mo:[]};if(K.manca(W)!=="rig")err="mancano i rigori";K.passo(W,"e",true);if(!v.rig||v.sup||!K.finita(W))err="rigori";dir++}

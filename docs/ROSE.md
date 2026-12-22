@@ -112,19 +112,26 @@ La prima versione aveva un effetto doppio (±1,5): nemmeno con la forma a 2,5 la
 
 Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella dei quotidiani. Il voto deve far vedere la diversità delle prestazioni.
 
-`daiVoti` dà il voto ai titolari dopo la partita: risultato rispetto all'atteso, gol segnati (+1,35 il primo, +1 i successivi), gol subiti (soprattutto P e D), valore rispetto al livello dell'avversaria, espulsione (−2), attaccante a secco (−0,6) e giornata casuale (più costante con Carattere alto). Sopra l'8 si sale a fatica. `g.s = [presenze, somma voti, gol, assist]`; `mediaVoto(g)` dà la media, `invecchia` la azzera.
+**Rivisti il 22 dicembre 2026 su richiesta dell'utente**: il risultato deve contare sulla media della squadra e sui cali di un reparto, senza essere l'unico fattore. Prima la giornata casuale del singolo pesava quasi quanto un 5-0: perdendo di quattro la media era 5,6 e il 55% prendeva almeno 6.
 
-| Prestazione (4.000 prove) | Voto medio | 80% dei casi |
-|---|---|---|
-| Tripletta, 3-1 | 9,5 | 9-10 |
-| Doppietta, 2-0 | 8,9 | 8-10 |
-| Un gol, 1-1 | 7,6 | 7-9 |
-| Difensore, 1-0 | 7,1 | 6-8 |
-| Attaccante a secco, 0-1 | 5,3 | 4-7 |
-| Difensore, 0-4 | 5,2 | 4-6 |
-| Difensore espulso, 0-4 | 2,9 | 2-4 |
+Il voto (`comune` + parti personali, pesi in `PESI_VOTO`) somma:
+- **per tutta la squadra**: punti rispetto all'atteso e differenza reti rispetto all'attesa (a favore vale metà); nella partita seguita anche i tiri fatti e concessi, fino a ±0,3, così chi perde una gara equilibrata paga meno di chi è dominato;
+- **per reparto**: gol subiti (portiere e difesa), gol fatti (attacco) e una giornata comune ai compagni di reparto;
+- **personali**: gol (+1,35 il primo, +1 i successivi), assist, parate e papere, valore rispetto all'avversaria, espulsione (−2,35), attaccante a secco (−0,6), giornata del singolo (più costante con Carattere alto). Sopra l'8 si sale a fatica.
 
-- Distribuzione, con i pesi ridotti su richiesta dell'utente (`PESI_VOTO`, 22 dicembre 2026: con un 2-0 i voti erano troppo estremi): 3 nello 0,6% dei casi, 4 nel 5%, 5 nel 19%, 6 nel 32%, 7 nel 26%, 8 nel 13%, 9 nel 3%, 10 nello 0,2%. Tra il migliore e il peggiore della stessa squadra ci sono in media 3,3 punti.
+`g.s = [presenze, somma voti, gol, assist]`; `mediaVoto(g)` dà la media, `invecchia` la azzera.
+
+| Scarto (partite seguite) | Media squadra | Almeno 6 | 4 o meno | 8 o più |
+|---|---|---|---|---|
+| perde di 4 | 5,0 | 28% | 28% | 1% |
+| perde di 3 | 5,3 | 42% | 12% | 0% |
+| perde di 2 | 5,5 | 51% | 8% | 1% |
+| perde di 1 | 5,8 | 65% | 6% | 2% |
+| pareggia | 6,2 | 84% | 1% | 7% |
+| vince di 1 | 6,8 | 95% | 0% | 20% |
+| vince di 2 | 7,1 | 98% | 0% | 31% |
+| vince di 4 | 7,5 | 99% | 0% | 48% |
+
 - Media dell'anno 6,30 ± 0,38; il migliore del campionato 7,4. Correlazione con il valore 0,78.
 - Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
 - **Espulsioni**: gli id vanno in `espulsi` (§6 bis).

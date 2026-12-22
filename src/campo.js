@@ -360,7 +360,8 @@ function pagella(W,v,c,t,gen){
   var S=v.campo&&v.campo[c];if(!S)return null;
   var rosa=rosaDi(W,S.n),I=indice(rosa),avv=avversarie(W,v)[c],io=c==="h",lf=io?v.st.lh:v.st.la,ls=io?v.st.la:v.st.lh,ora=min(t);
   var tagli=FINE.map(min).concat(v.sup?[Stat.DUR+15,Stat.DUR+30]:[]).filter(function(x){return x<ora-1e-6});if(ora>0)tagli.push(ora);
-  var gol=v.ev.filter(function(e){return e.k==="gol"}).map(function(e){return {m:min(e.t),c:e.c,g:e.g,as:e.as,pp:e.pp}}),per={},PAR=parati(v,c);
+  var gol=v.ev.filter(function(e){return e.k==="gol"}).map(function(e){return {m:min(e.t),c:e.c,g:e.g,as:e.as,pp:e.pp}}),per={},PAR=parati(v,c),TI=v.stat&&v.stat.ti||[],REP={};
+  ["D","C","A"].forEach(function(p){var r=gen("reparto"+c+p),z=[],i;for(i=0;i<8;i++)z.push(Rosa.gauss(r));REP[p]=z});
   S.u.forEach(function(x){if(x[4])per[x[4]]=x[0]});
   function mie(l,id){return l.some(function(x){return x.c===c&&x.g===id&&x.ok===1})}
   var g=S.u.map(function(x){return [x[0],x[1],x[2],x[3]]}).concat(S.t.map(function(x){return [x[0],x[1],x[2],null]})).map(function(x){
@@ -371,7 +372,8 @@ function pagella(W,v,c,t,gen){
       if(x[1]==="P"&&G.r==="P"){o.par=PAR.filter(function(y){return (y>da||!da)&&y<=fino+1e-6}).length;o.att=Stat.parate(ls,lf)*d;o.pap=gol.filter(function(y){return y.pp===x[0]&&y.m<=fino+1e-6}).length}
       /* meno di 18 minuti: senza voto, tranne chi segna, chi viene espulso e i titolari ancora in campo */
       if(d<.2&&!o.gol&&!o.ass&&!o.rosso&&!(da===0&&fino===m&&m<18.8))return null;
-      for(i=0;i<8;i++)s+=z[i]*Math.max(0,Math.min(blocco(fino),i+1)-Math.max(blocco(da),i))/Math.sqrt(6);
+      o.rep={D:0,C:0,A:0};for(i=0;i<8;i++){var k=Math.max(0,Math.min(blocco(fino),i+1)-Math.max(blocco(da),i))/Math.sqrt(6);s+=z[i]*k;for(var p in REP)o.rep[p]+=REP[p][i]*k}
+      TI.forEach(function(y){if(y.m>fino+1e-6||da>0&&y.m<=da+1e-6)return;o.gioco=(o.gioco||0)+(y.c===c?.1:-.1)}); /* dieci tiri in più o in meno sono il massimo */
       return Rosa.votoOra(G,S.z&&S.z[x[0]]||x[1],o,s);
     }
     return {id:x[0],n:G.n,r:x[1],da:da,a:a,per:per[x[0]]||"",gol:gol.filter(function(y){return y.c===c&&y.g===x[0]}).map(function(y){return y.m}),ass:gol.filter(function(y){return y.c===c&&y.as===x[0]}).map(function(y){return y.m}),
