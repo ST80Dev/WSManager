@@ -45,7 +45,7 @@ Tra i tiri che non sono gol, il 26% è in porta. I tiri si moltiplicano per 0,94
 - Territorio: dipende da possesso, rapporto tra i tiri, atteggiamento e caso. Percentuale mostrata = fasce nella metà avversaria più metà di quella centrale.
 - Posizione dei tiri, occasioni nitide, andamento al minuto.
 
-Espulsioni: assenti di proposito. Un rosso senza effetto sul gioco sarebbe falso.
+Espulsioni, gialli con il nome, infortuni e cambi vengono da `campo.js` (docs/ROSE.md, § 6 quater).
 
 ## Numeri ottenuti
 
@@ -85,5 +85,14 @@ Nelle gare a eliminazione in parità (contando l'andata) la partita dell'utente 
 - `Coppe.gioca` riceve in più `s` (supplementari) e `d` (rigori). Nelle gare delle altre squadre tutto resta come prima.
 - Nel ritorno l'avversaria e le regole automatiche dell'utente (avanti difendi, sotto attacca) decidono sul risultato complessivo, `vantaggio` in `carriera.js` (corretto il 21 dicembre 2026: prima guardavano solo la partita).
 
-### Per i giocatori
-Campo facoltativo `n` (nome) nei gol di `W.live.ev`, nei tiri `ti` e nei gialli `gi`: tabellone e cronaca lo mostrano già, con escape. Il nome nei gol va aggiunto al controllo di `ev`. Icone pronte ma non ancora usate: `rosso`, `cambio`.
+## Giocatori e voti in partita
+
+Richiesti dall'utente il 22 dicembre 2026: elenco dei giocatori nella schermata della partita, con voti che cambiano a ogni blocco di 15 minuti, subentrati compresi. Prove: `node src/voti_test.js` (circa 25 secondi).
+
+- **Cosa si vede**: le due squadre affiancate (sul telefono una alla volta, la propria per prima); per ognuno ruolo, nome, minuto di entrata o uscita, gol, cartellini, infortunio, una barretta per quarto d'ora e il voto con ▲ o ▼ rispetto al blocco prima. Chi entra sta sotto chi sostituisce; in fondo la panchina. I club esteri delle coppe non hanno una rosa: lo si dice.
+- **Dati**: `Carriera.pagelle(W)` → `Campo.pagella`. Non modifica la partita e non salva nulla: i voti si ricalcolano dallo stato, sempre uguali.
+- **Formula** (`Rosa.votoOra`): quella di `daiVoti`, sui soli minuti giocati. Risultato rispetto all'atteso e livello pesano 0,15 + 0,85 × parte di partita giocata (stima), così un gol al 10' non porta tutti a 8. La giornata buona o cattiva è un numero per quarto d'ora che si somma ai precedenti. Con 90 minuti giocati coincide con `daiVoti`.
+- **Chi esce** tiene il voto del momento. **Senza voto** (s.v.) sotto i 18 minuti, salvo gol o rosso; i titolari ancora in campo ce l'hanno dal 15'.
+- **Voto finale**: `Carriera.chiudi` registra nella rosa gli stessi voti mostrati (`v.voti`), quindi media stagionale e morale partono da lì. Per le partite delle altre squadre resta `daiVoti`.
+- **Numeri** (28 partite, 4 squadre): titolari 6,3 ± 1,6, subentrati 6,1; chi vince 7,2, pareggia 6,0, perde 5,5; marcatori 8,0. Dispersione dei titolari in campo: 0,7 al 15', 1,2 all'intervallo, 1,7 alla fine. Da un blocco all'altro il voto cambia nel 43% dei casi.
+- I voti raccontano la partita, non la decidono. Non tengono conto dei gialli.

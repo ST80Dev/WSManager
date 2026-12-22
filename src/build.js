@@ -3,6 +3,7 @@ const L=build();
 // arrotonda per tenere la pagina leggera
 for(const k of Object.keys(L)){L[k].mu=+L[k].mu.toFixed(4);L[k].k=+L[k].k.toFixed(3);L[k].teams.forEach(t=>{t.attAbs=+t.attAbs.toFixed(2);t.difAbs=+t.difAbs.toFixed(2);});}
 let p=fs.readFileSync(__dirname+"/page.html","utf8");
+p=p.replace("<!--LOGO-->",require("./logo.js"));
 p=p.replace("/*ENGINE*/",fs.readFileSync(__dirname+"/engine.js","utf8").replace(/if\(typeof module[^\n]*\n?/,""));
 p=p.replace("/*WORLD*/",()=>fs.readFileSync(__dirname+"/world.js","utf8").replace('typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./coppe.js"):Coppe',"Engine,Coppe").replace(/if\(typeof module[^\n]*\n?/,""));
 p=p.replace("/*COPPE*/",()=>(fs.readFileSync(__dirname+"/coppe_dati.js","utf8")+fs.readFileSync(__dirname+"/coppe.js","utf8")).replace('typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./coppe_dati.js"):CoppeDati',"Engine,CoppeDati").replace(/if\(typeof module[^\n]*\n?/g,""));

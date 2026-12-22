@@ -97,7 +97,9 @@ function gioca(W,s,lim,ora,suo,k,c,r,rg){
 }
 function gol(W,chi,t,rg){var v=W.live,e={t:t,k:"gol",c:chi,p:totale(v).join("-")},m=Campo.marcatore(W,v,chi,t,rg);if(m){e.g=m.g;e.n=m.n}v.ev.push(e)}
 /* atteggiamento per il prossimo tratto. solo = nessuno a cui chiedere: il cambio che lo accompagna si fa da sé */
-function prendi(W,att,solo){var v=W.live;if(!ATT[att])return;if(solo&&att!==v.att)Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att}
+function prendi(W,att,solo){var v=W.live;if(!ATT[att])return;if(solo&&att!==v.att&&tempo(v)>0)Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att}
+/* pagelle fin qui: {h, a}, ognuna null se la squadra non ha una rosa */
+function pagelle(W){var v=W.live;return {h:Campo.pagella(W,v,"h",tempo(v),genCampo(W)),a:Campo.pagella(W,v,"a",tempo(v),genCampo(W))}}
 function tempo(v){return v.sup?1+v.sup.t/3:v.st.t}
 /* cambio da proporre all'utente se sceglie att: {esce:{id,n,p,v}, entra:{id,n,p,v}} oppure null. Non modifica nulla */
 function proposta(W,att){var v=W.live;return v&&ATT[att]&&!finita(W)&&manca(W)!=="rig"?Campo.proposta(W,v,v.casa?"h":"a",tempo(v),att):null}
@@ -170,7 +172,7 @@ function auto(W){
 function finoAllaFine(W){while(!passo(W,auto(W),true));}
 /* registra il risultato: la settimana si completa per tutte le leghe. In Europa si passano anche supplementari e rigori */
 function chiudi(W,LEGHE){
-  var v=W.live;if(!v||!finita(W))return false;
+  var v=W.live;if(!v||!finita(W))return false;v.voti=Campo.votiFinali(W,v,genCampo(W)); /* restano i voti mostrati */
   if(v.eu){W.live=null;Campo.coppa(W,v.eu.sett,{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null},v);return true} /* la settimana finisce con il campionato */
   W.live=null;Campo.settimana(W,LEGHE,{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga},v);giudizio(W,LEGHE);return true;
 }
@@ -244,6 +246,6 @@ function controlla(W,LEGHE){
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo);
 if(typeof module!=="undefined")module.exports=Carriera;

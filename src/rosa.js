@@ -326,6 +326,17 @@ function daiVoti(f,p,rng){
   });
   return voti;
 }
+/* voto in corso d'opera: la stessa formula di daiVoti, ma sui soli minuti giocati.
+   p = {gf, gs, lf, ls: gol e gol attesi mentre era in campo; d: parte di partita giocata; gol: segnati da lui; rosso; avv}; z = giornata buona o cattiva fin qui.
+   Con d = 1 coincide con daiVoti */
+function votoOra(g,pos,p,z){
+  var punti=p.gf>p.gs?3:p.gf===p.gs?1:0,d=Math.min(1,p.d),w=.15+.85*d,q=PD[pos]/(PA[pos]+PD[pos]);
+  var v=VOTO0+0.1+w*(0.6*(punti-puntiAttesi(p.lf,p.ls))+0.06*lim(valEsatto(g,pos)-LIV0-COMP*p.avv,-30,30))
+    +0.65*q*lim(p.ls-p.gs,-5,2)+0.35*(1-q)*lim(p.gf-p.lf,-3,4)+(p.gol?0.35+p.gol:0)-(pos==="A"&&!p.gol?0.6*d:0)-(p.rosso?2:0)+(1.65-0.035*g.a[CRT])*z;
+  if(v>8)v=8+(v-8)*0.6;return Math.round(lim(v,1,10));
+}
+/* registra voti già dati: v = {id: voto}, gol = [id] */
+function segnaVoti(rosa,v,gol){rosa.g.forEach(function(g){if(v[g.id]===undefined)return;if(!g.s)g.s=[0,0,0];g.s[0]++;g.s[1]+=v[g.id];g.s[2]+=gol.filter(function(x){return x===g.id}).length});return v}
 /* media voto della stagione, null se non ha giocato */
 function mediaVoto(g){return g.s&&g.s[0]?Math.round(100*g.s[1]/g.s[0])/100:null}
 function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"buono":"alle stelle"}
@@ -502,7 +513,7 @@ function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j]
 function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
 
 return {PAESI:Object.keys(QUOTE),NAZIONI:function(p){return QUOTE[p]?[QUOTE[p].loc].concat(Object.keys(QUOTE[p].altri)):[]},CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
+  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,votoOra:votoOra,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
   config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;
