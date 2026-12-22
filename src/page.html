@@ -85,7 +85,7 @@ tr.mia td.club{color:var(--accent);font-weight:700}
 #stoOut .tablebox,#ovrOut .tablebox{max-width:100%}
 .esito .gare strong{color:var(--fg);font-weight:600}
 
-.cols{display:grid;grid-template-columns:1fr;gap:22px;margin-top:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:18px}
 @media (min-width:860px){.cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
 h2{font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 
@@ -100,6 +100,7 @@ td.pos::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;back
 tr.z1 td.pos::before{background:var(--z1)} tr.z2 td.pos::before{background:var(--z2)} tr.z3 td.pos::before{background:var(--z3)} tr.z4 td.pos::before{background:var(--z4)}
 tr.po td.pos::before{background:var(--po)} tr.rel td.pos::before{background:var(--rel)}
 td.club{text-align:left;font-weight:600;white-space:nowrap;padding-left:7px}
+@media(max-width:480px){td.club{width:100%;max-width:0;overflow:hidden;text-overflow:ellipsis}}
 .tag{font-size:10px;color:var(--muted);font-weight:500;margin-left:5px;letter-spacing:.04em}
 td.ovr{font-family:var(--font-display);color:var(--muted)}
 td.pt{font-family:var(--font-display);font-weight:600;font-size:16px}
