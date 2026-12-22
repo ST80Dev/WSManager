@@ -51,7 +51,7 @@ node src/build.js
 - `node studi/europa/salvataggi_vecchi.js prova $C/salv`: ogni salvataggio si apre, riceve il paese, tiene le coppe in corso e va avanti due stagioni.
 - `node studi/europa/pagina.js $C/img Belgio --salvataggio $C/salv/salv_3_22.json`: computer e telefono. Guardare le immagini, non solo l'esito.
 - `ratings.json` e `blasone.json` dei paesi già presenti devono restare identici.
-- `check.js`: il rango simulato deve stare un po' sopra quello reale tra una stagione e l'altra. `decenni.js`: confrontare con le 20 stagioni vere. Per titoli e campioni usare `node studi/europa/dominio.js Paese`, 120 storie o più: con 12 il rumore inganna.
+- `check.js`: il rango simulato deve stare un po' sopra quello reale tra una stagione e l'altra. `decenni.js`: confrontare con le 20 stagioni vere. Se negli anni la dispersione dei punti supera quella vera, aggiungere la prima serie alla lista `freno` di `leagues.js` e scegliere la scossa con `dominio.js Paese 80 2.4`. Per titoli e campioni usare `node studi/europa/dominio.js Paese`, 120 storie o più: con 12 il rumore inganna.
 - Aggiornare `docs/PROGETTO.md` (§2, §4, §6) e riportare dimensione di pagina e salvataggio.
 
 ## Trappole incontrate
