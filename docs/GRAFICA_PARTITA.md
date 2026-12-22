@@ -130,5 +130,6 @@ Richiesti dall'utente il 22 dicembre 2026: elenco dei giocatori nella schermata 
 ## Cambi e portieri (22 dicembre 2026, chiesto dall'utente)
 
 - **Proposte e cambi a mano**: di ogni giocatore si vedono ruoli e lati suoi, il posto che prende davvero, l'avviso «2º ruolo / fuori lato / fuori ruolo» con i punti persi, il valore in quel posto e la differenza con chi esce. I dati vengono da `Campo.candidati` e `Campo.proposta`, che provano il cambio su una copia dell'assetto.
+- **Finestra dei cambi** (22 dicembre 2026, chiesto dall'utente): proposta e scelta a mano si aprono in una finestra sopra la partita, con chi esce e chi entra affiancati e ogni numero con la sua scritta. La riga dentro la barra dei comandi era troppo larga e i valori non si capivano.
 - **Secondo portiere**: se il titolare è espulso entra la riserva e lascia il campo un attaccante o un centrocampista. La cronaca lo dice («serviva un portiere») e nell'elenco il secondo portiere sta sotto il primo. Se tra i pali va un giocatore di movimento, la cronaca lo segnala.
 - **Senza voto**: chi gioca meno di 18 minuti compare nei voti finali con «s.v.» (`nov.sv`).
