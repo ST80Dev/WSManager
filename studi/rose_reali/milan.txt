@@ -10,7 +10,7 @@ Sankhoun Diawara|FRA|2006-01-13|D||SC|1 14 13 12 6 15 15 12|6+3|Centre-back, lef
 Pervis Estupiñán|ECU|1998-01-21|D|C|S|1 13 15 13 10 17 14 12|6+5|Left-back|
 Davide Bartesaghi|ITA|2005-12-29|D|C|S|1 14 13 12 10 15 15 13|6+4|Left-back, left wing-back|
 Filippo Terracciano|ITA|2003-02-08|D|C|CD|1 13 12 12 8 13 14 12|0+4|Full-back, midfielder|R
-Diego Moreira|BEL|2004-08-06|C|A|S|1 14 16 17 13 19* 12 13|10+2|Left winger, wing-back|S
+Diego Moreira|BEL|2004-08-06|C|A|S|1 13 16 16 13 19* 12 13|10+2|Left winger, wing-back|S
 Adrien Rabiot|FRA|1995-04-03|C||C|1 16 16 16 16 15 18* 16|10+2|Midfielder|S
 Luka Modrić|CRO|1985-09-09|C||C|1 14 20* 19* 14 9 9 19*|12+3|Central midfielder|S
 Yunus Musah|USA|2002-11-29|C|D|CD|1 16 16 16 9 17* 14 13|14+3|Midfielder, right wing-back|T
@@ -21,6 +21,6 @@ Samuel Chukwueze|NGA|1999-05-22|C|A|D|1 9 13 15 12 17 11 12|6+1|Winger, right wi
 Christian Comotto|ITA|2008-04-25|C||C|1 11 12 13 9 13 11 12|0+3|Central midfielder|R
 Christian Pulisic|USA|1998-09-18|A|C|CD|1 8 17 17 18* 17* 11 13|11+2|Attacking midfielder, winger|S
 Gonçalo Ramos|POR|2001-06-20|A||C|1 9 13 15 18* 14 15 14|16|Striker|S
-Alphadjo Cisse|ITA|2006-10-22|A|C|SC|1 7 12 14 14 15 12 12|5+8|Forward, attacking mid., winger|
+Alphadjo Cisse|ITA|2006-10-22|A|C|SC|1 7 13 15 15 15 12 12|5+8|Forward, attacking mid., winger|
 Omari Hutchinson|ENG|2003-10-30|A|C|SD|1 7 13 16* 11 15 9 12|4+8|Winger, attacking midfielder|
 Francesco Camarda|ITA|2008-03-10|A||C|1 5 10 12 13 14 13 12|0+6|Striker|R
