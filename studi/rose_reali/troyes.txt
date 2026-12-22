@@ -1,28 +1,28 @@
-Patrick Beach|AUS|2000-01-01|P|||14 10 12 1 1 1 14 13|||S
-Zacharie Boucher|FRA|2000-01-01|P|||12 10 9 1 1 1 11 15|||
-Hillel Konaté|BFA|2000-01-01|P|||12 9 9 1 1 1 12 12|||R
-Lucas Maronnier|FRA|2000-01-01|D||D|1 13 11 10 6 12 12 14|g1||S
-Anis Ouzenadji|FRA|2000-01-01|D||CS|1 12 10 9 4 12 12 12|||
-Junior Diaz|CIV|2000-01-01|D||CD|1 12 7 8 4 12 13 11|||
-Paolo Gozzi|ITA|2000-01-01|D||CS|1 12 10 8 4 11 13 12|||
-Adrien Monfray|FRA|2000-01-01|D||C|1 14 10 8 6 8 14 17|||S
-Ismaël Boura|COM|2000-01-01|D|C|S|1 13 12 12 8 13 12 14|||S
+Patrick Beach|AUS|2003-08-06|P|||14 10 12 1 1 1 14 13||Goalkeeper|S
+Zacharie Boucher|FRA|1992-03-07|P|||12 10 9 1 1 1 11 15||Goalkeeper|
+Hillel Konaté|BFA|1994-12-28|P|||12 9 9 1 1 1 12 12||Goalkeeper|R
+Lucas Maronnier|FRA|2000-03-09|D||D|1 13 11 10 6 12 12 14|g1|Right-back|S
+Anis Ouzenadji|FRA|2006-11-04|D||CS|1 12 10 9 4 12 12 12||Left-back|
+Junior Diaz|CIV|2003-07-23|D||CD|1 12 7 8 4 12 13 11||Defender|
+Paolo Gozzi|ITA|2001-04-25|D||CS|1 12 10 8 4 11 13 12||Defender|
+Adrien Monfray|FRA|1990-12-20|D||C|1 14 10 8 6 8 14 17||Centre-back|S
+Ismaël Boura|COM|2000-08-14|D|C|S|1 13 12 12 8 13 12 14||Left back|S
 Noah Donkor|FRA|2000-01-01|D||C|1 11 7 7 3 12 12 10|||R
 Enisio Carneiro|FRA|2000-01-01|D||S|1 11 8 8 3 12 11 10|||R
-Yvann Titi|FRA|2000-01-01|D||C|1 12 8 8 4 11 13 11|||
-Mouhamed Diop|SEN|2000-01-01|C||C|1 17 13 11 6 12 16 14|||S
-Merwan Ifnaoui|FRA|2000-01-01|C|A|CS|1 9 16 17 11 12 8 13|||S
-Iron Gomis|FRA|2000-01-01|C||C|1 14 11 12 9 12 14 13|||
-Antoine Mille|FRA|2000-01-01|C|A|D|1 10 11 16 10 12 10 13|||
-Hugo Picard|FRA|2000-01-01|C|A|CS|1 12 12 12 10 11 11 13|||
-Alexandre Phliponeau|FRA|2000-01-01|C||C|1 14 11 12 6 10 12 13|||
-Dermane Karim|TOG|2000-01-01|C|A|CS|1 14 11 14 8 13 12 10|||
+Yvann Titi|FRA|2006-05-05|D||C|1 12 8 8 4 11 13 11||Defender|
+Mouhamed Diop|SEN|2000-09-30|C||C|1 17 13 11 6 12 16 14||Midfielder|S
+Merwan Ifnaoui|FRA|1998-10-22|C|A|CS|1 9 16 17 11 12 8 13||Midfielder|S
+Iron Gomis|FRA|1999-11-09|C||C|1 14 11 12 9 12 14 13||Midfielder|
+Antoine Mille|FRA|1997-08-14|C|A|D|1 10 11 16 10 12 10 13||Midfielder|
+Hugo Picard|FRA|2003-05-09|C|A|CS|1 12 12 12 10 11 11 13||Attacking midfielder, left winger|
+Alexandre Phliponeau|FRA|2000-01-26|C||C|1 14 11 12 6 10 12 13||Defensive midfielder|
+Dermane Karim|TOG|2003-12-26|C|A|CS|1 14 11 14 8 13 12 10||Defensive midfielder|
 Roman Murcy|FRA|2000-01-01|C||C|1 12 11 11 7 11 10 11|||R
 Idrissa Soukouna|FRA|2000-01-01|C||C|1 13 10 10 5 12 12 10|||R
-Jérémy Le Douaron|FRA|2000-01-01|A|C|CS|1 9 11 11 14 14 12 15|||S
-Kandet Diawara|GUI|2000-01-01|A||SD|1 7 10 13 9 15 9 11|||
-Renaud Ripart|FRA|2000-01-01|A|C|DC|1 12 12 12 14 10 12 19*|||S
-Timothé Nkada|FRA|2000-01-01|A||C|1 7 9 11 12 12 14 14|||
-Ibrahim Traoré|FRA|2000-01-01|A||C|1 5 8 11 9 13 10 10|||R
-Christ Batola|FRA|2000-01-01|A||SD|1 6 10 12 8 14 8 11|||
+Jérémy Le Douaron|FRA|1998-04-21|A|C|CS|1 9 11 11 14 14 12 15||Forward|S
+Kandet Diawara|GUI|2000-02-10|A||SD|1 7 10 13 9 15 9 11||Winger|
+Renaud Ripart|FRA|1993-03-14|A|C|DC|1 12 12 12 14 10 12 19*||Forward|S
+Timothé Nkada|FRA|1999-07-20|A||C|1 7 9 11 12 12 14 14||Forward|
+Ibrahim Traoré|FRA|1988-03-14|A||C|1 5 8 11 9 13 10 10|||R
+Christ Batola|FRA|2009-06-03|A||SD|1 6 10 12 8 14 8 11||Forward|
 Yacouba Koné|CIV|2000-01-01|A||C|1 5 8 10 10 13 12 10|||R

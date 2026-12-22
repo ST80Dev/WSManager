@@ -1,30 +1,30 @@
-Filip Jörgensen|DEN|2000-01-01|P|||16 13 14 1 1 1 13 12|||S
-Miłosz Piekutowski|POL|2000-01-01|P|||12 9 10 1 1 1 12 10|||R
-Ismaël Doukouré|FRA|2000-01-01|D|C|CD|1 15 13 12 9 14 15 14|||S
-Lucas Høgsberg|DEN|2000-01-01|D||C|1 15 13 11 9 13 16 13|||S
-Karim Coulibaly|GER|2000-01-01|D||SC|1 15 13 12 9 14 15 11|||
-Jeyland Mitchell|CRC|2000-01-01|D||C|1 12 10 9 6 15 15 11|||
-Mateo Del Blanco|ARG|2000-01-01|D|C|S|1 12 12 12 8 17 13 13|||
-Genesis Antwi|SWE|2000-01-01|D||D|1 11 12 11 6 16 13 10|||
-Hermann Malonga|FRA|2000-01-01|D||C|1 10 9 8 4 12 13 9|||R
-Oso|ESP|2000-01-01|D|C|S|1 12 17 13 9 15 13 13|||
-Maxi Oyedele|POL|2000-01-01|C||C|1 16 16 12 8 11 15 11|||
-Gio Reyna|USA|2000-01-01|C|A|C|1 10 18 17* 17 12 12 9|g1||
-Dário Essugo|POR|2000-01-01|C||C|1 18 14 13 8 13 18 14|||S
-Pape Demba Diop|SEN|2000-01-01|C||C|1 16 16 12 8 12 12 11|||
-Diogo Sousa|POR|2000-01-01|C||C|1 10 17 15 11 12 12 11|||
-Omari Kellyman|ENG|2000-01-01|C|A|CS|1 8 16 17 12 15 12 11|||
-Tyrese Noubissie|FRA|2000-01-01|C||C|1 13 13 13 9 13 13 10|||
-Samir El Mourabet|MAR|2000-01-01|C||C|1 12 17 15 10 12 14 12|||
-Benjamin Brantlind|SWE|2000-01-01|C||C|1 11 17 15 9 12 11 13|||
-Joaquín Panichelli|ARG|2000-01-01|A||C|1 8 12 15 18* 12 16 16|||S
-Sam Amo-Ameyaw|ENG|2000-01-01|A|C|DS|1 7 12 17 12 17 9 11|||
-Sebastian Nanasi|SWE|2000-01-01|A|C|SC|1 8 14 16 15 13 9 13|||
-Fábio Baldé|POR|2000-01-01|A||S|1 7 11 18 11 18* 10 11|||
-Martial Godo|CIV|2000-01-01|A||SD|1 8 12 16 16 17* 12 12|||S
-Jacobo Ortega|ESP|2000-01-01|A||C|1 6 10 12 15 12 14 11|||
-Conrad Harder|DEN|2000-01-01|A||C|1 7 12 13 17 14 15 13|||
-Deivid Washington|BRA|2000-01-01|A||C|1 6 10 15 12 16 15 9|||
-Gessime Yassine|MAR|2000-01-01|A|C|DS|1 8 14 17* 12 16 9 11|||
-Sékou Mara|FRA|2000-01-01|A||C|1 5 9 12 15 15 14 9|||
+Filip Jörgensen|DEN|2002-04-16|P|||16 13 14 1 1 1 13 12||Goalkeeper|S
+Miłosz Piekutowski|POL|2006-05-08|P|||12 9 10 1 1 1 12 10||Goalkeeper|R
+Ismaël Doukouré|FRA|2003-07-24|D|C|CD|1 15 13 12 9 14 15 14||Centre-back, defensive midfielder|S
+Lucas Høgsberg|DEN|2006-06-23|D||C|1 15 13 11 9 13 16 13||Defender|S
+Karim Coulibaly|GER|2007-05-23|D||SC|1 15 13 12 9 14 15 11||Centre-back|
+Jeyland Mitchell|CRC|2004-09-29|D||C|1 12 10 9 6 15 15 11||Defender|
+Mateo Del Blanco|ARG|2003-10-31|D|C|S|1 12 12 12 8 17 13 13||Left back|
+Genesis Antwi|SWE|2007-05-11|D||D|1 11 12 11 6 16 13 10||Defender|
+Hermann Malonga|FRA|2008-01-08|D||C|1 10 9 8 4 12 13 9||Defender|R
+Oso|ESP|2003-07-09|D|C|S|1 12 17 13 9 15 13 13||Left-back, left wing-back|
+Maxi Oyedele|POL|2004-11-07|C||C|1 16 16 12 8 11 15 11||Midfielder|
+Gio Reyna|USA|2002-11-13|C|A|C|1 10 18 17* 17 12 12 9|g1|Attacking midfielder|
+Dário Essugo|POR|2005-03-14|C||C|1 18 14 13 8 13 18 14||Midfielder|S
+Pape Demba Diop|SEN|2003-09-04|C||C|1 16 16 12 8 12 12 11||Midfielder|
+Diogo Sousa|POR|2006-01-20|C||C|1 10 17 15 11 12 12 11||Midfielder|
+Omari Kellyman|ENG|2005-09-15|C|A|CS|1 8 16 17 12 15 12 11||Attacking midfielder|
+Tyrese Noubissie|FRA|2009-05-13|C||C|1 13 13 13 9 13 13 10||Midfielder|
+Samir El Mourabet|MAR|2005-10-06|C||C|1 12 17 15 10 12 14 12||Defensive Midfielder|
+Benjamin Brantlind|SWE|2008-08-15|C||C|1 11 17 15 9 12 11 13||Attacking midfielder|
+Joaquín Panichelli|ARG|2002-10-07|A||C|1 8 12 15 18* 12 16 16||Forward|S
+Sam Amo-Ameyaw|ENG|2006-07-18|A|C|DS|1 7 12 17 12 17 9 11||Winger|
+Sebastian Nanasi|SWE|2002-05-16|A|C|SC|1 8 14 16 15 13 9 13||Midfielder, forward|
+Fábio Baldé|POR|2005-07-20|A||S|1 7 11 18 11 18* 10 11||Left winger|
+Martial Godo|CIV|2003-03-14|A||SD|1 8 12 16 16 17* 12 12||Left winger|S
+Jacobo Ortega|ESP|2006-05-29|A||C|1 6 10 12 15 12 14 11||Forward|
+Conrad Harder|DEN|2005-04-07|A||C|1 7 12 13 17 14 15 13||Forward|
+Deivid Washington|BRA|2005-06-05|A||C|1 6 10 15 12 16 15 9||Forward|
+Gessime Yassine|MAR|2005-11-22|A|C|DS|1 8 14 17* 12 16 9 11||Winger|
+Sékou Mara|FRA|2002-07-30|A||C|1 5 9 12 15 15 14 9||Forward|
 Ghianny Kodia|FRA|2000-01-01|A||S|1 5 9 13 10 16 10 9|||R

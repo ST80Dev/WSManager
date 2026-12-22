@@ -1,29 +1,29 @@
-Ewan Hatfout|FRA|2000-01-01|P|||14 11 11 1 1 1 13 12|||
-Nicolas Kocik|FRA|2000-01-01|P|||14 11 12 1 1 1 14 13|||S
+Ewan Hatfout|FRA|2000-04-01|P|||14 11 11 1 1 1 13 12||Goalkeeper|
+Nicolas Kocik|FRA|1998-08-04|P|||14 11 12 1 1 1 14 13||Goalkeeper|S
 Augustin Delbecque|FRA|2000-01-01|P|||11 9 9 1 1 1 12 10|||R
-Harold Voyer|MTQ|2000-01-01|D||C|1 13 9 8 6 11 15 14|||
-Samuel Yohou|FRA|2000-01-01|D||C|1 14 9 8 6 9 16 14|||S
-Raúl Torrente|ESP|2000-01-01|D||C|1 14 12 9 7 9 15 13|||S
-Théo Eyoum|FRA|2000-01-01|D||C|1 12 10 9 5 12 15 11|||
-Djibril Sidibé|FRA|2000-01-01|D||D|1 12 13 11 7 12 15 14|||
-Lucas Buadés|FRA|2000-01-01|D|C|D|1 12 13 12 9 12 13 14|||
-Yasser Larouci|ALG|2000-01-01|D|C|S|1 12 11 11 6 16 12 11|||
-Lucas Calodat|FRA|2000-01-01|D||S|1 11 11 10 6 15 12 12|||
-Noa Boissé|FRA|2000-01-01|D||C|1 11 10 8 5 13 13 11|||R
-João Almeida|BRA|2000-01-01|D||C|1 11 9 9 5 11 15 11|||R
-Rayan Bamba|FRA|2000-01-01|D||C|1 11 8 8 4 12 13 9|||R
-Alexandre Lauray|FRA|2000-01-01|C||C|1 15 16 11 11 10 12 15|||S
-Edwin Quarshie|CTA|2000-01-01|C||C|1 16 13 11 8 12 16 12|||
-Adil Bourabaa|ALG|2000-01-01|C||C|1 10 15 16 10 11 10 11|||
-Jean Vercruysse|FRA|2000-01-01|C||C|1 12 13 13 8 12 12 12|g1||
-Daouda Traoré|FRA|2000-01-01|C||C|1 13 12 12 8 13 13 11|||
-Martin Rossignol|FRA|2000-01-01|C||C|1 12 16 13 9 12 10 12|||
-Lucas Bretelle|FRA|2000-01-01|C|D|D|1 11 16 12 9 15 10 13|||
-Billal Brahimi|ALG|2000-01-01|A|C|SD|1 7 14 15 11 15 8 11|||S
-Antoine Rabillard|FRA|2000-01-01|A||DS|1 8 11 12 13 15 12 14|g1||
-Habib Diallo|SEN|2000-01-01|A||C|1 6 10 11 17 11 16 11|||
-Louis Mafouta|CTA|2000-01-01|A||C|1 7 11 12 16* 13 17 14|g6||S
-William Harhouz|FRA|2000-01-01|A||S|1 6 11 15 11 15 8 11|||
-Dame Gueye|SEN|2000-01-01|A||C|1 5 9 11 14 16 14 11|||
-Erwan Colas|FRA|2000-01-01|A|C|DS|1 8 12 15 12 15 9 13|g2||
-Enzo Vagner|BRA|2000-01-01|A||C|1 4 9 12 11 15 11 9|||R
+Harold Voyer|MTQ|1997-03-26|D||C|1 13 9 8 6 11 15 14||Centre-back|
+Samuel Yohou|FRA|1991-08-06|D||C|1 14 9 8 6 9 16 14||Defender|S
+Raúl Torrente|ESP|2001-09-11|D||C|1 14 12 9 7 9 15 13||Centre back|S
+Théo Eyoum|FRA|2002-01-07|D||C|1 12 10 9 5 12 15 11||Centre-back|
+Djibril Sidibé|FRA|1992-07-29|D||D|1 12 13 11 7 12 15 14||Defender|
+Lucas Buadés|FRA|1997-12-28|D|C|D|1 12 13 12 9 12 13 14||Midfielder|
+Yasser Larouci|ALG|2001-01-01|D|C|S|1 12 11 11 6 16 12 11||Left-back/left wing-back|
+Lucas Calodat|FRA|2002-02-06|D||S|1 11 11 10 6 15 12 12||Left-back|
+Noa Boissé|FRA|2006-01-20|D||C|1 11 10 8 5 13 13 11||Centre-back|R
+João Almeida|BRA|2006-01-16|D||C|1 11 9 9 5 11 15 11||Left-back|R
+Rayan Bamba|FRA|2004-05-14|D||C|1 11 8 8 4 12 13 9||Right-back, right wing-back|R
+Alexandre Lauray|FRA|1997-03-18|C||C|1 15 16 11 11 10 12 15||Right-back, Centre-back|S
+Edwin Quarshie|CTA|1995-10-29|C||C|1 16 13 11 8 12 16 12||Midfielder|
+Adil Bourabaa|ALG|2005-03-09|C||C|1 10 15 16 10 11 10 11||Midfielder|
+Jean Vercruysse|FRA|2000-07-03|C||C|1 12 13 13 8 12 12 12|g1|Midfielder|
+Daouda Traoré|FRA|2006-07-22|C||C|1 13 12 12 8 13 13 11||Defensive midfielder|
+Martin Rossignol|FRA|2003-11-03|C||C|1 12 16 13 9 12 10 12||Midfielder|
+Lucas Bretelle|FRA|2002-04-17|C|D|D|1 11 16 12 9 15 10 13||Defensive midfielder|
+Billal Brahimi|ALG|2000-03-14|A|C|SD|1 7 14 15 11 15 8 11||Winger|S
+Antoine Rabillard|FRA|1995-09-22|A||DS|1 8 11 12 13 15 12 14|g1|Forward|
+Habib Diallo|SEN|1995-06-18|A||C|1 6 10 11 17 11 16 11||Forward|
+Louis Mafouta|CTA|1994-07-02|A||C|1 7 11 12 16* 13 17 14|g6|Centre Forward|S
+William Harhouz|FRA|1999-12-30|A||S|1 6 11 15 11 15 8 11||Forward|
+Dame Gueye|SEN|1995-08-12|A||C|1 5 9 11 14 16 14 11||Winger, striker|
+Erwan Colas|FRA|1997-04-22|A|C|DS|1 8 12 15 12 15 9 13|g2|Winger|
+Enzo Vagner|BRA|2006-07-28|A||C|1 4 9 12 11 15 11 9||Forward|R
