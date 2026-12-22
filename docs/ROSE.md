@@ -226,8 +226,11 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?, c?
 
 ## 9. Richieste alla sessione principale
 
-**Collegamento pronto**: `docs/innesto_campo.diff`, fatto sul commit 7177a1f di `claude/grafica-partita` (coppe, supplementari, rigori e regole sul ritorno). Si applica con `patch -p1` dalla radice, dopo aver portato `nomi.js`, `rosa.js`, `campo.js` e `campo_test.js`. Sostituisce `innesto_espulsioni.diff`. Tocca `carriera.js`, `world.js` (due righe), `partita_stat.js`, `partita_vista.js`, `page.html` e `build.js`.
+**Collegamento già applicato** su questo ramo, partendo da `main` (8022548): basta unirlo. `docs/innesto_campo.diff` non serve più.
 
+- **Leggere la squadra dell'utente**: `Carriera.rosa(W)` → `{modulo, suo, mano, scelta, moduli, undici:[{id, p, v}], g:[{id, n, naz, eta, r, v, a, oggi, cond, morale, umore, media, pres, gol, gialli, diffida, squal, stop, abile}]}`. È la squadra come si presenterà alla prossima partita, riposo compreso; non modifica nulla. `null` se le rose non ci sono ancora (salvataggio vecchio): chiamare prima `Campo.assicura(W, LEGHE)`.
+- **Formazione a mano**: `Carriera.schiera(W, modulo, ids)`, 11 id nell'ordine di `Campo.posti(modulo)`; `""` = posto deciso dal gioco. Resta valida finché non si cambia. Chi manca viene sostituito solo per quella partita, poi riprende il posto. `Carriera.schiera(W, null)` torna all'automatico. Restituisce `null` se va bene, altrimenti il motivo; a partita in corso rifiuta. Sta in `W.rose[nome].f`.
+- **Novità della settimana**: `W.mio.nov`, una voce per partita (coppa prima del campionato): `{pr, eu, casa, avv, gf, gs, gol:[[id, minuto]], voti:{id: voto}, am:[id], es:[id], inf:{id: settimane}, squal:{id: {q, per}}}`; la settimana è `pr >> 1`. Assente finché non si gioca e all'inizio di ogni stagione.
 - `World.inForma` somma `t.oa` e `t.od`, lo scarto di chi manca oggi: assenze, Condizione e morale contano in campionato, coppe e spareggi.
 - Le rose nascono in `Carriera.scegli` (o alla prima partita di un salvataggio vecchio, anche con una partita in corso) e stanno in `W.rose`. Senza carriera il mondo resta com'era.
 - `Campo.settimana` prende il posto di `World.settimana`: riposo, coppe, riposo, campionato, poi voti, morale, squalifiche (solo campionato) e fatica per tutte le squadre. Nelle settimane con entrambe, il turno di coppa si gioca prima di cominciare la partita di campionato.
@@ -235,13 +238,13 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?, c?
 - Se una squadra non ha rosa (`campo.h` o `campo.a` null) la partita funziona lo stesso; i suoi gialli restano quelli statistici. Per le altre le statistiche usano i gialli di Rosa, con il nome.
 - `passo(W, att, solo)`: `solo` = vero quando non c'è nessuno a cui chiedere, e il cambio tattico si fa da sé.
 - Eventi nuovi in `W.live.ev`: `{t, k:"rosso"|"giallo"|"infortunio"|"cambio", c, g: id, n: nome}`; nei cambi anche `e` e `x`, id e nome di chi esce. I gol hanno `g` e `n`.
-- **Costi**: una stagione simulata passa da circa 0,05 a 1,3 secondi sul computer di prova; il salvataggio da 320 a 1.244 KB (316 compressi). `carriera_test.js` dura diversi minuti: conviene dividerlo in processi paralleli o ridurre le stagioni.
-- **Prove su copia**: `campo_test`, `carriera_test`, `supplementari_test`, `partita_test`, `coppe_test` e `world_test` superate; pagina provata in Chromium a 390 pixel, nessun errore.
+- **Costi**: una stagione simulata passa da circa 0,05 a 1,3 secondi sul computer di prova; il salvataggio da 217 KB appena creato a circa 1.200 (300 compressi). `carriera_test.js` dura diversi minuti: conviene dividerlo in processi paralleli o ridurre le stagioni.
+- **Prove**: `campo_test`, `carriera_test`, `supplementari_test`, `partita_test`, `coppe_test` e `world_test` superate; pagina provata in Chromium a 390 pixel, nessun errore.
 - Restano fuori: cartellini e fatica negli spareggi, e una schermata della rosa.
 
 **Nuovo paese**: aggiungere la voce in `QUOTE` (`rosa.js`) e, se manca, l'elenco in `nomi.js`. Senza voce si ripiega su Italia, ma `rosa_test.js` fallisce.
 
-1. `src/build.js`: già nel diff.
+1. `src/build.js`: già fatto.
 2. Salvare le rose nello stato della carriera: dopo la prima stagione non si ricostruiscono dal solo seme.
 3. **Doppio conteggio**: se si attiva il morale, abbassare la forma stagionale (`sigma`). In Serie A 3,5 al posto di 4 riporta il campione ai valori senza morale. Nelle altre leghe non è stato verificato: togliere 0,5 è solo il punto di partenza.
 4. La forma stagionale va sommata al risultato di `forzaDa`, non alla forza tarata.
