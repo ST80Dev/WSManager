@@ -424,7 +424,7 @@ function salva(){
 function carica(fine){
   if(!DB)return fine(null);
   try{var q=DB.transaction("partite").objectStore("partite").get("auto");
-    q.onsuccess=function(){var w=null;try{w=q.result?World.aggiorna(JSON.parse(q.result),origini(),FUORI):null}catch(e){}fine(w&&!Carriera.controlla(w,LEAGUES)?w:null)};q.onerror=function(){fine(null)};
+    q.onsuccess=function(){var w=null;try{w=q.result?Carriera.aggiorna(JSON.parse(q.result),origini(),FUORI):null}catch(e){}fine(w&&!Carriera.controlla(w,LEAGUES)?w:null)};q.onerror=function(){fine(null)};
   }catch(e){fine(null)}
 }
 function infoSalva(){$("salInfo").textContent=salvaOk===false?"Questo browser non permette il salvataggio automatico: usa «Salva su file» prima di chiudere la pagina."
@@ -437,7 +437,7 @@ function esporta(){
 function importa(file){
   if(file.size>5e6){$("salMsg").textContent="File troppo grande: non è un salvataggio del gioco.";return}
   var r=new FileReader();r.onload=function(){
-    var w=null,err;try{w=World.aggiorna(JSON.parse(r.result),origini(),FUORI)}catch(e){}
+    var w=null,err;try{w=Carriera.aggiorna(JSON.parse(r.result),origini(),FUORI)}catch(e){}
     err=w?Carriera.controlla(w,LEAGUES):"non è un salvataggio del gioco";
     if(err){$("salMsg").textContent="File non caricato: "+err+".";return}
     W=w;vista={};Prova=null;nuovaCar=false;collega();dopo();rinfresca();$("salMsg").textContent="Partita ripresa.";};

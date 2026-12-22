@@ -64,6 +64,7 @@ node src/build.js
 - **football-data.co.uk** risponde con un reindirizzamento: `curl -L`.
 - **Rete**: `knvb.nl`, `vi.nl` e `commons.wikimedia.org` non sono raggiungibili dalla sessione cloud.
 
+- **Salvataggi con le rose**: le squadre del paese nuovo devono ricevere la rosa all'apertura (`Carriera.aggiorna`, usata dalla pagina, non `World.aggiorna`). Provare sempre salvataggi fatti con la versione **pubblicata**, con una carriera e una partita a metà: `salvataggi_vecchi.js scrivi` li crea. La prima volta la prova usava salvataggi senza rose e non vedeva che il gioco si bloccava.
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 

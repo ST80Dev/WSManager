@@ -2720,6 +2720,12 @@ function assicura(W,LEGHE){
   for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){W.rose[t.n]=nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
   forze(W);
 }
+/* salvataggi fatti prima che un paese entrasse nel gioco, dopo World.aggiorna: le sue squadre ricevono la rosa */
+function aggiorna(W,LEGHE){
+  if(!W||!W.rose||!W.leghe)return W;var tocca=false;
+  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){if(rosaDi(W,t.n))return;W.rose[t.n]=nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG;tocca=true});
+  if(tocca)forze(W);return W;
+}
 function nuova(W,LEGHE,id,t){return Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),World.RISERVE[t.n]?{giovani:true}:undefined)}
 function giorno(rosa,t){var y=calcola(rosa),f=y.x;oggi_.set(rosa,y);t.oa=Math.round(100*(f.attAbs-t.attAbs))/100;t.od=Math.round(100*(f.difAbs-t.difAbs))/100}
 /* porta nel motore la forza di chi può giocare oggi: t.oa e t.od sono gli scarti dalla forza piena, usati da World.inForma.
@@ -2799,7 +2805,7 @@ function controlla(W){
   if(!carta(8,"u")(v.rossi)||!carta(44)(v.gialli)||!carta(22,"s")(v.inf)||!v.inf.every(function(x){return int(x.s,1,34)}))return "cartellini non validi";
   return null;
 }
-return {imposta:imposta,squadra:squadra,posti:posti,assicura:assicura,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
+return {aggiorna:aggiorna,imposta:imposta,squadra:squadra,posti:posti,assicura:assicura,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
   proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
 })(Engine,World,Rosa,Coppe,PartitaStat);
 
@@ -3051,7 +3057,9 @@ function controlla(W,LEGHE){
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
+/* apre un salvataggio di una versione precedente: paesi aggiunti dopo, con le loro rose */
+function aggiorna(W,LEGHE,fuori){W=World.aggiorna(W,LEGHE,fuori);try{Campo.aggiorna(W,LEGHE)}catch(e){}return W}
+return {aggiorna:aggiorna,ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
 })(Engine,World,PartitaStat,Coppe,Campo);
 
 </script>
@@ -3215,7 +3223,7 @@ function salva(){
 function carica(fine){
   if(!DB)return fine(null);
   try{var q=DB.transaction("partite").objectStore("partite").get("auto");
-    q.onsuccess=function(){var w=null;try{w=q.result?World.aggiorna(JSON.parse(q.result),origini(),FUORI):null}catch(e){}fine(w&&!Carriera.controlla(w,LEAGUES)?w:null)};q.onerror=function(){fine(null)};
+    q.onsuccess=function(){var w=null;try{w=q.result?Carriera.aggiorna(JSON.parse(q.result),origini(),FUORI):null}catch(e){}fine(w&&!Carriera.controlla(w,LEAGUES)?w:null)};q.onerror=function(){fine(null)};
   }catch(e){fine(null)}
 }
 function infoSalva(){$("salInfo").textContent=salvaOk===false?"Questo browser non permette il salvataggio automatico: usa «Salva su file» prima di chiudere la pagina."
@@ -3228,7 +3236,7 @@ function esporta(){
 function importa(file){
   if(file.size>5e6){$("salMsg").textContent="File troppo grande: non è un salvataggio del gioco.";return}
   var r=new FileReader();r.onload=function(){
-    var w=null,err;try{w=World.aggiorna(JSON.parse(r.result),origini(),FUORI)}catch(e){}
+    var w=null,err;try{w=Carriera.aggiorna(JSON.parse(r.result),origini(),FUORI)}catch(e){}
     err=w?Carriera.controlla(w,LEAGUES):"non è un salvataggio del gioco";
     if(err){$("salMsg").textContent="File non caricato: "+err+".";return}
     W=w;vista={};Prova=null;nuovaCar=false;collega();dopo();rinfresca();$("salMsg").textContent="Partita ripresa.";};
