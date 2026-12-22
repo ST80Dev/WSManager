@@ -1,10 +1,8 @@
 // Controllo della pagina nel browser, computer e telefono: serie, fine stagione, qualificate alle coppe, scelta della squadra, salvataggio vecchio.
 // Uso: node pagina.js cartella_immagini Portogallo Olanda [--salvataggio file.json]     (serve playwright; index.html già costruito)
-// Il server aggiunge doctype, charset e viewport, che page.html non ha (li mette chi pubblica la pagina come Artifact).
 const {chromium,devices}=require("playwright"),http=require("http"),fs=require("fs"),path=require("path"),R=path.join(__dirname,"../..");
 const a=process.argv.slice(2),k=a.indexOf("--salvataggio"),SALV=k<0?null:a.splice(k,2)[1],O=a.shift()+"/",PAESI=a;fs.mkdirSync(O,{recursive:true});let ko=0;
-(async()=>{const s=http.createServer((q,r)=>{const f=path.join(R,decodeURIComponent(q.url.split("?")[0]).replace(/\/$/,"/index.html"));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{"content-type":f.endsWith(".webp")?"image/webp":"text/html; charset=utf-8"});
-  r.end(!e&&f.endsWith("index.html")?'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">'+b:b)})}).listen(0);
+(async()=>{const s=http.createServer((q,r)=>{const f=path.join(R,decodeURIComponent(q.url.split("?")[0]).replace(/\/$/,"/index.html"));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{"content-type":f.endsWith(".webp")?"image/webp":"text/html; charset=utf-8"});r.end(b)})}).listen(0);
 const U="http://localhost:"+s.address().port+"/",b=await chromium.launch(),testo=x=>x.replace(/\n/g," ").slice(0,600);
 await Promise.all([["pc",{viewport:{width:1280,height:900}}],["tel",devices["iPhone 13"]]].map(async([nome,o])=>{const c=await b.newContext({...o,defaultBrowserType:undefined}),p=await c.newPage(),err=[];
   p.on("pageerror",e=>err.push(e.message));p.on("console",m=>m.type()==="error"&&!/favicon/.test(m.location().url)&&err.push(m.text()));p.on("response",r=>r.status()>=400&&!/favicon/.test(r.url())&&err.push(r.status()+" "+r.url()));

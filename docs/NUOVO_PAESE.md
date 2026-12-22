@@ -63,10 +63,9 @@ node src/build.js
 - **Serie chiuse** (Eerste Divisie, nessuna retrocessione): se scende una prima squadra la sua squadra B deve uscire lo stesso. Tre retrocesse insieme rompevano il calcolo; ora c'è una prova in `world_test.js`.
 - **football-data.co.uk** risponde con un reindirizzamento: `curl -L`.
 - **Rete**: `knvb.nl`, `vi.nl` e `commons.wikimedia.org` non sono raggiungibili dalla sessione cloud.
-- **page.html non ha charset né viewport**: servita da un server che non dichiara UTF-8 gli accenti si rompono e i salvataggi vengono rifiutati.
 
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
-- **`supplementari_test.js`** (dicembre 2026, con le rose): il confronto tra supplementari giocati e calcolo automatico passa solo con il seme scritto nel file; su main fallisce con cinque semi su sei. Un paese nuovo cambia i sorteggi, quindi la prova può fallire senza che c'entri. Non allargare la tolleranza: va corretta la causa.
+- **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
 ## Portogallo e Olanda: scelte, stime, semplificazioni
 - **Stimato**: livello di chi viene da fuori (`SOTTO` 9 punti sotto la seconda serie), forza di Jong Sparta e Jong Almere City, forma stagionale (4 nelle prime serie, 5 nelle seconde), colori (a memoria).
