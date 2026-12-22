@@ -1,6 +1,6 @@
 # Grafica della partita seguita
 
-Aggiornato al 21 dicembre 2026. Codice: `src/partita_stat.js` (dati), `src/partita_vista.js` (grafica). Prove: `node src/partita_test.js` (pochi secondi).
+Aggiornato al 21 dicembre 2026. Codice: `src/partita_stat.js` (dati), `src/partita_vista.js` (grafica), `src/colori.js`, `src/stemmi.js`. Prove: `node src/partita_test.js` (pochi secondi).
 
 ## Principio
 
@@ -17,7 +17,14 @@ Verificato confrontando il `carriera.js` precedente e il nuovo su 6 carriere di 
 - **Cronaca** con icone, **altri campi**, **riepilogo finale** in due o tre frasi ricavate dai numeri.
 - **Tempo che scorre**: circa 0,1 secondi al minuto, al massimo 5 secondi più una breve sosta a ogni gol; tasto "Salta", casella per spegnerlo (ricordata nel browser), spento con `prefers-reduced-motion`. La partita è salvata prima che parta l'animazione.
 
-Colori: verde (`--accent`) sempre la squadra dell'utente, viola (`--z3`) l'avversaria, in casa e fuori. La posizione (sinistra/destra, sopra/sotto) e i nomi ripetono l'informazione del colore. Il verde e il violetto restano distinti per chi non distingue i colori (ΔE 14,4 in chiaro, 12,2 in scuro; soglia 8).
+**Colori delle squadre** (`src/colori.js`): riquadri, barre, campo e icone prendono i colori tipici delle due squadre. Nel confronto a occhio con gli stemmi scaricati i colori risultano coerenti. `Colori.coppia` sceglie, separatamente per tema chiaro e scuro:
+1. il primo colore di entrambe; se si somigliano, il secondo degli ospiti; poi il secondo della squadra di casa; poi i secondi di entrambe;
+2. se hanno gli stessi colori, gli ospiti cambiano luminosità.
+
+Due colori "si somigliano" sotto 18 di distanza OKLab, o sotto 9 per chi non distingue rosso e verde. Ogni tinta si scurisce o schiarisce fino a un contrasto di 3 a 1 con lo sfondo; il bianco si usa solo nel tema scuro, il nero solo in quello chiaro. Verificato su tutti gli abbinamenti di campionato (`node src/colori_test.js`). I colori delle squadre, comprese le 306 che giocano solo le coppe, sono inseriti a memoria: per correggerne uno si cambiano due lettere. Posizione (sinistra/destra, sopra/sotto) e nomi ripetono sempre l'informazione del colore.
+
+**Stemmi** (`src/stemmi.js`, cartella `stemmi/`): file separati dalla pagina, scelta dell'utente (dicembre 2026) che ha accettato la questione dei diritti. Presenti 827 stemmi su 839 (mancano Juvenes/Dogana, Pennarossa, sei club di riserva e quattro che giocano solo le coppe: Brann, Hradec Králové, KF Malisheva, FK Maxline Vitebsk); peso totale 5,5 MB, ognuno caricato solo quando serve. Dove manca il file c'è uno scudetto disegnato con i colori della squadra. Compaiono in partita, prossima partita, scelta della squadra, classifica, risultati e scheda Europa (`nomeEu` in `page.html`). `STEMMI_DENTRO=file.html node src/build.js` scrive anche una copia unica con gli stemmi incorporati, da aprire senza la cartella.
+
 Icone: 20 disegni propri in SVG, griglia 24, tratto 2.
 
 ## Formule
@@ -66,13 +73,17 @@ Limiti: angoli degli ospiti 11% sopra il vero; i gialli delle due squadre sono q
 
 - `carriera.js`: `passo` chiama `Stat.tratto` alla fine; nuova `Carriera.statistiche(W)`; una riga in `controlla`.
 - `page.html`: `renderLive` prepara i dati e chiama `PartitaVista.mostra`; `daMin` è il minuto da cui far scorrere il tempo.
-- `build.js`: incorpora i due file.
+- `build.js`: incorpora i file nuovi e l'elenco degli stemmi presenti.
+- `page.html`: `Stemmi.di(nome, "p")` in classifica, risultati e scheda del club.
 
-### Per le coppe
-- In `renderLive` passare `comp`, `turno` e, se servono, `andata:{gh,ga}` (gol segnati all'andata dalla squadra **oggi** di casa e **oggi** ospite), `durata:124`, `fase` (testo al posto di "Fine partita"), `rigori:{h:[1,0,…],a:[…]}`.
-- Supplementari: `PartitaStat.orologio` legge `t` oltre 1 (t = 4/3 vale 30 minuti in più). `Stat.tratto` accetta minuti fino a 124. `Carriera.minuto`, `FINE` e il limite `t<=1` in `controlla` sono ancora da estendere.
-- `stili` in `carriera.js` cerca le squadre in `W.leghe[v.id]`: per una coppa restituisce `undefined` (stile neutro) finché non le si indica dove trovarle.
-- Provato con una partita finta: supplementari, rigori, andata, nomi lunghi, a 380 e 1280 px.
+### Supplementari e rigori
+Nelle gare a eliminazione in parità (contando l'andata) la partita dell'utente prosegue, scelta sua del 21 dicembre 2026. Codice: `oltre`, `manca`, `rigori` in `carriera.js`; prove: `node src/supplementari_test.js`.
+- **Supplementari** (`W.live.sup`): stesso motore, con un terzo dei gol attesi come nel calcolo automatico di `coppe.js`. Pause al 90', al 105', al 120' e dopo i gol. L'avversaria usa le sue due regole solo nel secondo tempo supplementare.
+- **Rigori** (`W.live.rig`): cinque a testa, fermandosi quando la serie è decisa, poi a oltranza. Comincia una squadra a caso. Ogni tiro entra nel 75% dei casi (stima, in linea con il 70-75% delle fonti trovate), uguale per tutte. Si mostrano uno alla volta; l'utente non ha scelte da fare.
+- Il risultato dei 90 minuti non cambia. Cambiano, rispetto a prima, gli esiti delle parità dell'utente, che ora si giocano.
+- Su 3.000 supplementari equilibrati: 1,04 gol (automatico 1,02), 53% decisi prima dei rigori (53%), ai rigori 51% alla squadra di casa, 75% di tiri segnati.
+- `Coppe.gioca` riceve in più `s` (supplementari) e `d` (rigori). Nelle gare delle altre squadre tutto resta come prima.
+- Nel ritorno l'avversaria e le regole automatiche dell'utente (avanti difendi, sotto attacca) decidono sul risultato complessivo, `vantaggio` in `carriera.js` (corretto il 21 dicembre 2026: prima guardavano solo la partita).
 
 ### Per i giocatori
 Campo facoltativo `n` (nome) nei gol di `W.live.ev`, nei tiri `ti` e nei gialli `gi`: tabellone e cronaca lo mostrano già, con escape. Il nome nei gol va aggiunto al controllo di `ev`. Icone pronte ma non ancora usate: `rosso`, `cambio`.

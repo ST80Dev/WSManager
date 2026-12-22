@@ -115,7 +115,7 @@ function controlla(v){
     if(!S.tr.every(function(t){return num(t.m)&&int(t.p)&&t.p<=100&&t.z.length===5&&t.z.every(int)&&t.z.reduce(function(a,b){return a+b},0)===100&&due(t.an)&&due(t.fa)&&ATT.hasOwnProperty(t.a)&&ATT.hasOwnProperty(t.b)})||!ord(S.tr))return "statistiche non valide";
     if(!S.ti.every(function(t){if(!lato(t.c))return false;var k=t.c==="h"?0:1;n[k]++;if(t.e==="g")g[k]++;return num(t.m)&&/^[gpf]$/.test(t.e)&&int(t.x)&&t.x<=52&&int(t.y)&&t.y<=68&&(t.o===undefined||t.o===1)&&nome(t.n)})||!ord(S.ti))return "statistiche non valide";
     if(!S.gi.every(function(t){return num(t.m)&&lato(t.c)&&nome(t.n)})||!ord(S.gi)||!S.mo.every(function(x){return typeof x==="number"&&x===Math.floor(x)&&x>=-100&&x<=100}))return "statistiche non valide";
-    if(g[0]!==v.st.gh||g[1]!==v.st.ga||n[0]!==v.tiri[0]||n[1]!==v.tiri[1])return "statistiche diverse dal punteggio";
+    var u=v.sup||{gh:0,ga:0};if(g[0]!==v.st.gh+u.gh||g[1]!==v.st.ga+u.ga||n[0]!==v.tiri[0]||n[1]!==v.tiri[1])return "statistiche diverse dal punteggio";
     return null;
   }catch(e){return "statistiche non valide"}
 }

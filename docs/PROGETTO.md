@@ -136,6 +136,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Indice ancorato a 15 e 100** (non 0): una squadra a 0 suggerirebbe "non sa giocare".
 - Il divario dentro San Marino è reale (Murata 1V 4N 25P, 20-83) e non va compresso.
 - Punti delle classifiche **al netto delle penalizzazioni amministrative**.
+- **Stemmi** reali nella cartella `stemmi/` (827 squadre su 839), pubblicati per scelta dell'utente: i diritti sono dei club. Per toglierli: `stemmi/LEGGIMI.md`; restano scudetti disegnati con i colori.
 - **Bandiere** incorporate come SVG (le emoji non si vedono su Windows; la pagina pubblicata blocca le immagini esterne).
 - **Blasone al 5%** (scelto dall'utente, dicembre 2026): il valore più fedele ai dati; dal 15% in su i dati lo contraddicono e le scalate alla Como o all'Atalanta sparirebbero.
 - **Stagioni allineate**: tutte le leghe (anche Brasile e nordiche) giocano nella stessa annata, senza date reali.
@@ -165,7 +166,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Formato 2026-27: 53-55 federazioni, preliminari in quattro turni con percorso campioni e piazzate, retrocessioni da una coppa all'altra, fase campionato a 36 (4 fasce da 9 e 8 partite; in Conference 6 fasce da 6 e 6 partite), spareggi, ottavi, quarti, semifinali, finale neutra.
 - **2026-27**: partecipanti e fasce vere, sorteggio del gioco. Dalla stagione dopo tutto nasce dalle classifiche simulate; per le altre federazioni ci sono circa 300 club con forza ClubElo, che evolvono di anno in anno e hanno una classifica stimata (non un campionato giocato).
 - **Calendario**: cinque modelli per Champions/Europa League e uno per la Conference, calcolati da `studi/europa/calendario.js` (due avversarie per fascia, casa e fuori alternate, mai tre di fila uguali). Il sorteggio assegna i posti rispettando le federazioni: mai derby; una terza avversaria della stessa federazione resta in circa lo 0,4% delle squadre (42 su 10.908), quasi solo in Champions.
-- **Semplificazioni**: niente coppe nazionali (il posto della vincitrice va a chi segue in campionato); coefficienti delle stagioni passate esatti per i primi 25 club, per gli altri il totale diviso in cinque; supplementari e rigori automatici anche per l'utente; nessuna stanchezza da doppio impegno.
+- **Semplificazioni**: niente coppe nazionali (il posto della vincitrice va a chi segue in campionato); coefficienti delle stagioni passate esatti per i primi 25 club, per gli altri il totale diviso in cinque; supplementari e rigori giocati a tratti nella partita dell'utente, automatici nelle altre; nessuna stanchezza da doppio impegno.
 - Taratura: 3,2 gol a partita (vero 3,24 su 324 partite), vittorie in casa 44% (vero 48%), pareggi 23% (vero 18%). Tra le coppe la differenza di gol è minore del vero (3,2 / 3,1 / 3,2 contro 3,69 / 3,16 / 2,87).
 - Nella Carriera la partita europea si gioca come quelle di campionato; il cammino europeo può solo aiutare la fiducia della società.
 - Prove: `node src/coppe_test.js [anni] [storie]`.
