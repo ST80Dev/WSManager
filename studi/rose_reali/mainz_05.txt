@@ -1,26 +1,26 @@
-Robin Zentner|GER|2000-01-01|P|||16* 13 12 1 1 1 12 14|||S
-Alexander Schwolow|GER|2000-01-01|P|||13 12 12 1 1 1 12 11|||
-Maximilian Kinzig|GER|2000-01-01|P|||10 9 9 1 1 1 12 9|||R
-Stefan Posch|AUT|2000-01-01|D||CD|1 16 11 11 12 13 15 14|||S
-Fabio Gruber|PER|2000-01-01|D||C|1 14 12 11 8 12 15 12|||
-Stefan Bell|GER|2000-01-01|D||C|1 16 14 10 9 5 15 16*|||
-Dominik Kohr|GER|2000-01-01|D|C|C|1 16* 12 11 9 9 18 16*|||S
-Kacper Potulski|POL|2000-01-01|D||C|1 15 13 11 9 13 16 12|||S
-Danny da Costa|GER|2000-01-01|D||DC|1 14 11 10 8 12 14 14|g1||
-Anthony Caci|FRA|2000-01-01|D|C|DS|1 14 15 14 14 14 12 13|g4||
-Silvan Widmer|SUI|2000-01-01|D|C|D|1 14 13 12 11 12 14 13|||
-Phillipp Mwene|AUT|2000-01-01|C|D|SD|1 15 15 15 10 16 11 15|g1||S
-Kaishū Sano|JPN|2000-01-01|C||C|1 18* 15 16 11 16 15 17*|||S
-Eric Martel|GER|2000-01-01|C||C|1 17* 17 12 12 12 17 15|g1||S
-Paul Nebel|GER|2000-01-01|C|A|DC|1 10 17 18 16 16 11 15|||S
-Nadiem Amiri|GER|2000-01-01|C|A|C|1 12 18* 17* 18 14 13 14|||S
-Lee Jae-sung|KOR|2000-01-01|C|A|C|1 15 15 15 14 12 13 16*|g2||
-Sōta Kawasaki|JPN|2000-01-01|C||C|1 16 14 13 9 13 12 12|||
-Lennard Maloney|USA|2000-01-01|C|D|C|1 17 13 11 8 12 17 12|||
-Otto Ruoppi|FIN|2000-01-01|C||C|1 11 14 14 12 12 11 10|||
-Phillip Tietz|GER|2000-01-01|A||C|1 10 13 13 17* 13 18* 16*|g9||S
-Benedict Hollerbach|GER|2000-01-01|A|C|SC|1 8 11 14 15 15 13 13|g2||S
-Ransford-Yeboah Königsdörffer|GHA|2000-01-01|A||C|1 6 10 12 14 17* 14 10|g2||
-Sheraldo Becker|SUR|2000-01-01|A||DC|1 7 12 13 13 17* 11 10|g2||
-Silas Katompa Mvumpa|COD|2000-01-01|A|C|D|1 6 11 14 12 17* 13 8|||
-Alynho Haïdara|CIV|2000-01-01|A||S|1 6 11 14 11 16 12 9|||
+Robin Zentner|GER|1994-10-28|P|||16* 13 12 1 1 1 12 14||Goalkeeper|S
+Alexander Schwolow|GER|1992-06-02|P|||13 12 12 1 1 1 12 11||Goalkeeper|
+Maximilian Kinzig|GER|2006-01-01|P|||10 9 9 1 1 1 12 9|||R
+Stefan Posch|AUT|1997-05-14|D||CD|1 16 11 11 12 13 15 14||Right-back, centre-back|S
+Fabio Gruber|PER|2002-09-03|D||C|1 14 12 11 8 12 15 12||Centre-back|
+Stefan Bell|GER|1991-08-24|D||C|1 16 14 10 9 5 15 16*||Centre back, right-back|
+Dominik Kohr|GER|1994-01-31|D|C|C|1 16* 12 11 9 9 18 16*||Defensive midfielder, centre-back|S
+Kacper Potulski|POL|2007-10-19|D||C|1 15 13 11 9 13 16 12||Centre-back|S
+Danny da Costa|GER|1993-07-13|D||DC|1 14 11 10 8 12 14 14|g1|Right back/right wing-back|
+Anthony Caci|FRA|1997-07-01|D|C|DS|1 14 15 14 14 14 12 13|g4|Left-back, left wing-back|
+Silvan Widmer|SUI|1993-03-05|D|C|D|1 14 13 12 11 12 14 13||Right-back|
+Phillipp Mwene|AUT|1994-01-29|C|D|SD|1 15 15 15 10 16 11 15|g1|Full-back|S
+Kaishū Sano|JPN|2000-12-30|C||C|1 18* 15 16 11 16 15 17*||Defensive midfielder|S
+Eric Martel|GER|2002-04-29|C||C|1 17* 17 12 12 12 17 15|g1|Centre-back, defensive midfielder|S
+Paul Nebel|GER|2002-10-10|C|A|DC|1 10 17 18 16 16 11 15||Attacking midfielder, winger|S
+Nadiem Amiri|GER|1996-10-27|C|A|C|1 12 18* 17* 18 14 13 14||Attacking midfielder|S
+Lee Jae-sung|KOR|1992-08-10|C|A|C|1 15 15 15 14 12 13 16*|g2|Attacking midfielder, winger|
+Sōta Kawasaki|JPN|2001-07-30|C||C|1 16 14 13 9 13 12 12||Defensive midfielder|
+Lennard Maloney|USA|1999-10-08|C|D|C|1 17 13 11 8 12 17 12||Defensive midfielder|
+Otto Ruoppi|FIN|2006-01-31|C||C|1 11 14 14 12 12 11 10||Midfielder|
+Phillip Tietz|GER|1997-07-09|A||C|1 10 13 13 17* 12 18* 16*|g9|Forward|S
+Benedict Hollerbach|GER|2001-05-17|A|C|SC|1 8 11 14 15 15 13 13|g2|Left winger, centre-forward|S
+Ransford-Yeboah Königsdörffer|GHA|2001-09-13|A||CD|1 6 9 12 14 17* 14 10|g2|Right winger|
+Sheraldo Becker|SUR|1995-02-09|A||DC|1 7 12 13 13 17* 11 10|g2|Forward|
+Silas Katompa Mvumpa|COD|1998-10-06|A|C|D|1 6 11 14 12 17* 13 8||Forward, right winger|
+Alynho Haïdara|CIV|2008-07-26|A||S|1 6 11 14 11 16 12 9||Forward|

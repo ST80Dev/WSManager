@@ -18,7 +18,7 @@ Christoph Baumgartner|AUT|1999-08-01|C|A|C|1 15 16 16 17* 15 15 16|3+5 g4|Attack
 Assan Ouédraogo|GER|2006-05-09|C|A|C|1 12 15 17 15 16 16 12|1|Midfielder|
 Brajan Gruda|GER|2004-05-31|C|A|DC|1 12 18 18* 18 16 11 14|11+1 g1|Attacking midfielder|S
 Andrija Maksimović|SRB|2007-06-05|C|A|C|1 9 18 18 17 12 11 12|2+4 g1|Midfielder|
-Benno Kaltefleiter|GER|2000-01-01|C||C|1 13 13 14 10 12 13 10|||R
+Benno Kaltefleiter|GER|2007-01-01|C||C|1 13 13 14 10 12 13 10|||R
 Antonio Nusa|NOR|2005-04-17|A|C|S|1 8 13 19* 17 18* 11 13|12+2 g6|Winger, attacking midfielder|S
 Christopher Nkunku|FRA|1997-11-14|A|C|CS|1 9 16 18 19* 13 11 13|8+3 g8||S
 Rômulo Cardoso|BRA|2002-02-08|A||C|1 8 11 13 18* 14 17* 14|9+3 g6|Forward|

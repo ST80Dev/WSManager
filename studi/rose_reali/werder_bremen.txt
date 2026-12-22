@@ -1,27 +1,27 @@
-Karl Hein|EST|2000-01-01|P|||16* 11 11 1 1 1 13 12|12||S
-Alexander Schlager|AUT|2000-01-01|P|||14 11 10 1 1 1 12 13|0||
-Markus Kolke|GER|2000-01-01|P|||11 9 8 1 1 1 11 12|||R
-Marco Friedl|AUT|2000-01-01|D||SC|1 16 15 12 8 11 14 15|12 g1||S
-Amos Pieper|GER|2000-01-01|D||C|1 15 11 10 6 12 16 13|12||S
-Niklas Stark|GER|2000-01-01|D||C|1 14 11 9 8 9 17 13|||
-Olivier Deman|BEL|2000-01-01|D|C|S|1 14 15 13 10 15 12 13|12||S
-Arthur|BRA|2000-01-01|D|C|D|1 14 15 14 10 17 11 12|10||S
-Felix Agu|NGA|2000-01-01|D||DS|1 13 11 12 7 15 13 10|||
-Mitchell Weiser|GER|2000-01-01|D|C|D|1 12 18 14 12 15 12 13|3+5 g1||
-Moussa N'Diaye|SEN|2000-01-01|D||S|1 13 10 11 6 15 14 11|||
-Oskar Wójcik|POL|2000-01-01|D||C|1 13 8 8 5 12 14 10|0+4||
-Mick Schmetgens|GER|2000-01-01|D||DC|1 12 9 10 8 13 14 11|2+7 g1||
-Senne Lynen|BEL|2000-01-01|C||C|1 18 14 11 9 10 14 15|2+3||
-Ludovit Reis|SVK|2000-01-01|C||C|1 15 15 14 13 14 15 13|12 g2||S
-Jens Stage|DEN|2000-01-01|C||C|1 15 14 14 16 12 16 16*|0||S
-Youri Regeer|NED|2000-01-01|C|D|C|1 16 15 14 9 13 14 14|11||S
-Chuki|ESP|2000-01-01|C|A|C|1 11 18 18 11 12 10 12|11+1||S
-Dariusz Stalmach|POL|2000-01-01|C||C|1 13 11 11 11 12 14 11|0+8 g1||
-Skelly Alvero|FRA|2000-01-01|C||C|1 15 11 11 10 8 19* 10|||
-Eren Dinkçi|TUR|2000-01-01|A|C|D|1 9 12 15 14 16 13 12|9+2 g4||S
-Marco Grüll|AUT|2000-01-01|A|C|S|1 10 13 14 14 15 12 14|9+1 g2||S
-Niclas Füllkrug|GER|2000-01-01|A||C|1 8 16 16 18* 7 18* 18*|12 g11||S
-Justin Njinmah|GER|2000-01-01|A||SC|1 7 11 12 13 18* 10 11|2+1 g2||
-Cedric Itten|SUI|2000-01-01|A||C|1 8 10 10 13 9 16 12|0+8||
-Salim Musah|GER|2000-01-01|A||C|1 6 9 10 11 12 14 10|0+3||
-Keke Topp|GER|2000-01-01|A||C|1 7 10 10 12 11 15 10|||
+Karl Hein|EST|2002-04-13|P|||16* 11 11 1 1 1 13 12|12|Goalkeeper|S
+Alexander Schlager|AUT|1996-02-01|P|||14 11 10 1 1 1 12 13|0|Goalkeeper|
+Markus Kolke|GER|1990-08-18|P|||11 9 8 1 1 1 11 12||Goalkeeper|R
+Marco Friedl|AUT|1998-03-16|D||SC|1 16 15 12 8 11 14 15|12 g1|Centre-back, left-back|S
+Amos Pieper|GER|1998-01-17|D||C|1 15 11 10 6 12 16 13|12|Centre-back|S
+Niklas Stark|GER|1995-04-14|D||C|1 14 11 9 8 9 17 13||Centre-back, defensive midfielder|
+Olivier Deman|BEL|2000-04-06|D|C|S|1 14 15 13 10 15 12 13|12|Left-back, left midfielder|S
+Arthur|BRA|2003-03-17|D|C|D|1 14 15 14 10 17 11 12|10|Right back|S
+Felix Agu|NGA|1999-09-27|D||DS|1 13 11 12 7 15 13 10||Full-back|
+Mitchell Weiser|GER|1994-04-21|D|C|D|1 12 18 14 12 15 12 13|3+5 g1|Right-back, right wing-back|
+Moussa N'Diaye|SEN|2002-06-18|D||S|1 13 10 11 6 15 14 11||Left-back, centre-back|
+Oskar Wójcik|POL|2003-07-21|D||C|1 13 8 8 5 12 14 10|0+4|Centre-back|
+Mick Schmetgens|GER|2007-09-09|D||DC|1 12 9 10 8 13 14 11|2+7 g1|Centre-back|
+Senne Lynen|BEL|1999-02-19|C||C|1 18 14 11 9 10 14 15|2+3|Defensive midfielder|
+Ludovit Reis|SVK|2000-06-01|C||C|1 15 15 14 13 14 15 13|12 g2|Midfielder|S
+Jens Stage|DEN|1996-11-08|C||C|1 15 14 14 16 12 16 16*|0|Midfielder|S
+Youri Regeer|NED|2003-08-18|C|D|C|1 16 15 14 9 13 14 14|11|Right-back, midfielder|S
+Chuki|ESP|2004-04-29|C|A|C|1 11 18 18 11 12 10 12|11+1|Attacking midfielder|S
+Dariusz Stalmach|POL|2005-12-08|C||C|1 13 11 11 11 12 14 11|0+8 g1|Midfielder|
+Skelly Alvero|FRA|2002-05-04|C||C|1 15 11 11 10 8 19* 10||Midfielder|
+Eren Dinkçi|TUR|2001-12-13|A|C|D|1 9 12 15 14 16 13 12|9+2 g4|Attacking midfielder, right winger|S
+Marco Grüll|AUT|1998-07-06|A|C|S|1 10 13 14 14 15 12 14|9+1 g2|Winger|S
+Niclas Füllkrug|GER|1993-02-09|A||C|1 8 16 16 18* 7 18* 18*|12 g11|Striker|S
+Justin Njinmah|GER|2000-11-15|A||SC|1 7 11 12 13 18* 10 11|2+1 g2|Forward, winger|
+Cedric Itten|SUI|1996-12-27|A||C|1 8 10 10 13 9 16 12|0+8|Centre forward|
+Salim Musah|GER|2006-02-23|A||C|1 6 9 10 11 12 14 10|0+3|Forward|
+Keke Topp|GER|2004-03-25|A||C|1 7 10 10 12 11 15 10||Forward|

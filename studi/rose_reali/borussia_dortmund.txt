@@ -9,7 +9,7 @@ Filippo Mane|ITA|2005-03-08|D||CD|1 15 11 10 6 14 14 12||Centre-back|
 Luca Reggiani|ITA|2008-01-09|D||C|1 15 11 10 6 13 15 11|0+1|Centre-back|
 Emre Can|GER|1994-01-12|D|C|C|1 16 14 12 12 10 16 13|0|Defensive midfielder, centre-back|
 Kauã Prates|BRA|2008-08-12|D|C|S|1 12 16 14 9 17 13 11|0+2|Left-back|
-Jan-Luca Riedl|GER|2000-01-01|D||C|1 14 11 10 6 12 13 11|0+2|Defender|R
+Jan-Luca Riedl|GER|2009-05-29|D||C|1 14 11 10 6 12 13 11|0+2|Defender|R
 Daniel Svensson|SWE|2002-02-12|C|D|S|1 18 16 15 14 16 15 18*|11+1 g1|Wing-back, full-back|S
 Julian Ryerson|NOR|1997-11-17|C|D|DS|1 18 17* 13 13 16 16 18*|9+3|Full-back, wing-back|S
 Felix Nmecha|GER|2000-10-10|C||C|1 16 17 18 17* 15 18 14|12+1 g7|Midfielder|S
