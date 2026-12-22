@@ -12,7 +12,9 @@ const L=require(D+"leagues.js")();
 const eta=d=>{const [y,m,g]=d.split("-").map(Number);return 2026-y-(m>12||12===m&&22<g?1:0)};
 const N=e=>e[0]**2+e[1]**2+e[2]**2,B=(o,z)=>o.sort((a,b)=>z(b)-z(a));
 const out={},PEN=.1;
-for(const [n,lg,mod] of [["Inter","ITA_A","3-5-2"],["Arsenal","ENG_1","4-3-3"],["Real Madrid","ESP_1","4-4-2"]]){
+// squadre: elenco in moduli.txt (squadra|lega|modulo); SQ="Inter,Lazio" ne sceglie alcune
+const SQ=process.env.SQ&&process.env.SQ.split(","),ELENCO=fs.readFileSync(__dirname+"/moduli.txt","utf8").trim().split("\n").map(l=>l.split("|")).filter(e=>(!SQ||SQ.includes(e[0]))&&fs.existsSync(__dirname+"/"+e[0].toLowerCase().replace(/ /g,"_")+".txt"));
+for(const [n,lg,mod] of ELENCO){
  const T=fs.readFileSync(__dirname+"/"+n.toLowerCase().replace(/ /g,"_")+".txt","utf8").trim().split("\n").map(l=>l.split("|")),sq=L[lg].teams.find(t=>t.n===n);
  const raw=T.map(t=>t[6].trim().split(/ +/).map(z=>parseInt(z))),fix=T.map(t=>t[6].trim().split(/ +/).map(z=>z.endsWith("*")));raw.forEach((r,i)=>{if(r.length!==8)throw T[i][0]+r.length});
  const g=T.map((t,i)=>{const o={id:"r"+i,n:t[0],naz:t[1],eta:eta(t[2]),r:t[3],a:raw[i].slice(),v:0,m:50};if(t[4])o.r2=t[4];if(t[5])o.l=t[5];return o}),rosa={n,modulo:mod,g};

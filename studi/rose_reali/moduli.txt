@@ -1,0 +1,3 @@
+Inter|ITA_A|3-5-2
+Arsenal|ENG_1|4-3-3
+Real Madrid|ESP_1|4-4-2
