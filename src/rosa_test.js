@@ -28,7 +28,7 @@ const tutte=[];for(const k in L)for(const t of L[k].teams)tutte.push({l:L[k],t,r
 const uno=()=>{console.log("== 1. Tutte le squadre, un seme: errori, andata e ritorno, peso");
 const strut=tutte.every(({t,r})=>r.n===t.n&&r.g.length===22&&["P","D","C","A"].map(q=>r.g.filter(g=>g.r===q).length).join("")in{"3865":1,"3775":1,"3766":1}&&new Set(r.g.map(g=>g.id)).size===22&&r.g.every(g=>g.a.length===8&&g.a.every(x=>Number.isInteger(x)&&x>=1&&x<=20)&&g.v===R.valore(g)&&g.v>=0&&g.v<=100&&!N.escluso(g.n)));
 const SQ=Object.values(L).reduce((a,l)=>a+l.teams.length,0),GI=22*SQ,paesi=[...new Set(Object.values(L).map(l=>l.country))];
-esito(paesi.every(p=>R.PAESI.includes(p)),"ogni paese di leagues.js ha le sue quote di nazionalità: "+paesi.join(", "));
+esito(paesi.every(p=>N.etichetta(R.NAZIONI(p)[0])===p),"ogni paese di leagues.js ha le sue quote di nazionalità: "+paesi.join(", "));
 const Ba=require("./bandiere.js"),cod=N.nazioni();
 esito(cod.length>=60&&cod.every(k=>Ba.svg(k))&&Ba.CODICI.every(k=>cod.includes(k)),cod.length+" nazionalità (almeno 60), ognuna con la sua bandiera");
 esito(cod.every(k=>{const p=N.etichetta(k),z=R.NAZIONI(p);return z[0]===k||R.PAESI.includes(p)}),"ogni nazionalità sa fare da paese ospitante di un campionato futuro");
