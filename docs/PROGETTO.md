@@ -90,7 +90,8 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Fattore casuale della partita** (lognormale, `NOISE = 0,15`).
 - **Forma stagionale** per squadra (deviazione per lega: 4 di base; Premier e League One 5; Serie B 6).
 - **Qualità**: nelle partite pari o con un gol di scarto, la squadra con più "punti oltre i gol" ha una probabilità in più di segnare il gol decisivo (`BETA = 1,15`, tarato perché aggiunga i punti attribuiti dai dati).
-- Fattore campo per lega (forte in Brasile, quasi nullo a San Marino).
+- Fattore campo per lega (forte in Brasile, quasi nullo a San Marino). Verificato su circa 26.000 partite vere 2021-2026 (`studi/partita/campo.py`): rapporto gol casa/fuori 1,15-1,35 secondo la lega; Championship, League One e Two corretti a 1,26, 1,22 e 1,21.
+- **Calendario**: alternanza casa/fuori con il metodo del cerchio, circa 2,7 ripetizioni a squadra in una stagione, mai più di tre di fila (nei campionati veri da 2 a 13 ripetizioni, serie massime da 2 a 5). Fino a dicembre 2026 un errore dava anche un girone intero in casa. Le stagioni già cominciate tengono il calendario vecchio.
 - Classifiche: Italia/San Marino punti → classifica avulsa → differenza reti → gol fatti; Inghilterra punti → differenza reti → gol fatti; Brasile punti → vittorie → differenza reti → gol fatti.
 
 ### Mondo di gioco (`src/world.js`)
@@ -163,7 +164,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Deciso dall'utente**: ranking leggero e posti per nazione fissi. I posti restano quelli della lista d'accesso 2026-27; il ranking dei club su cinque stagioni decide le fasce; le due federazioni migliori della stagione hanno un posto in più in Champions.
 - Formato 2026-27: 53-55 federazioni, preliminari in quattro turni con percorso campioni e piazzate, retrocessioni da una coppa all'altra, fase campionato a 36 (4 fasce da 9 e 8 partite; in Conference 6 fasce da 6 e 6 partite), spareggi, ottavi, quarti, semifinali, finale neutra.
 - **2026-27**: partecipanti e fasce vere, sorteggio del gioco. Dalla stagione dopo tutto nasce dalle classifiche simulate; per le altre federazioni ci sono circa 300 club con forza ClubElo, che evolvono di anno in anno e hanno una classifica stimata (non un campionato giocato).
-- **Calendario**: cinque modelli per Champions/Europa League e uno per la Conference, calcolati da `studi/europa/calendario.js` (due avversarie per fascia, casa e fuori alternate, mai tre di fila uguali). Il sorteggio assegna i posti rispettando le federazioni: mai derby; una terza avversaria della stessa federazione resta in circa lo 0,2% delle squadre.
+- **Calendario**: cinque modelli per Champions/Europa League e uno per la Conference, calcolati da `studi/europa/calendario.js` (due avversarie per fascia, casa e fuori alternate, mai tre di fila uguali). Il sorteggio assegna i posti rispettando le federazioni: mai derby; una terza avversaria della stessa federazione resta in circa lo 0,4% delle squadre (42 su 10.908), quasi solo in Champions.
 - **Semplificazioni**: niente coppe nazionali (il posto della vincitrice va a chi segue in campionato); coefficienti delle stagioni passate esatti per i primi 25 club, per gli altri il totale diviso in cinque; supplementari e rigori automatici anche per l'utente; nessuna stanchezza da doppio impegno.
 - Taratura: 3,2 gol a partita (vero 3,24 su 324 partite), vittorie in casa 44% (vero 48%), pareggi 23% (vero 18%). Tra le coppe la differenza di gol è minore del vero (3,2 / 3,1 / 3,2 contro 3,69 / 3,16 / 2,87).
 - Nella Carriera la partita europea si gioca come quelle di campionato; il cammino europeo può solo aiutare la fiducia della società.
