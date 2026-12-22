@@ -4,13 +4,13 @@
 const E=require("./engine.js"),World=require("./world.js"),Stat=require("./partita_stat.js"),C=require("./carriera.js"),L=require("./leagues.js")(),F=require("./blasone.json").fuori;
 const N=+(process.argv[2]||6000),COSA=process.argv[3]||"tutte",cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,c)=>{console.log((c?"ok  ":"KO  ")+n);if(!c)ko++};
 if(COSA!=="numeri"){
-  // stessa carriera con le statistiche vere e con le sole parate: entrano nel voto del portiere e quindi nel morale, il resto non deve contare
+  // stessa carriera con le statistiche vere e con i soli tiri: entrano nei voti e quindi nel morale, il resto (possesso, falli, angoli) non deve contare
   const storia=()=>[["Bologna",8],["Barnet",9],["Flamengo",10],["Murata",11]].map(([n,s])=>{const W=World.nuovo(L,F,s),o=[];C.scegli(W,L,n);
     for(let y=0;y<2;y++){for(let k=0;!W.fine;k++){if(k%3===0&&C.prossimaPartita(W)&&C.inizia(W,L)){let i=0;while(!C.passo(W,"edo"[(i+++k)%3]));o.push(W.live.st,W.live.ev);C.chiudi(W,L)}else C.settimana(W,L)}
       if(C.deveScegliere(W))W.mio.fine.scelta=W.mio.fine.off[0];C.prossima(W,L)}
     return JSON.stringify([o,W])});
-  const vera=storia(),t=Stat.tratto;Stat.tratto=(v,g,T)=>{const z=cl(v);t(z,g,T);v.stat={tr:[],ti:z.stat.ti.filter(x=>x.e==="p"),gi:[],mo:[]}};const finta=storia();Stat.tratto=t;
-  ok("con tutte le statistiche o con le sole parate, stessi gol, minuti, classifiche e carriera",vera.every((x,i)=>x===finta[i]));
+  const vera=storia(),t=Stat.tratto;Stat.tratto=(v,g,T)=>{const z=cl(v);t(z,g,T);v.stat={tr:[],ti:z.stat.ti,gi:[],mo:[]}};const finta=storia();Stat.tratto=t;
+  ok("con tutte le statistiche o con i soli tiri, stessi gol, minuti, classifiche e carriera",vera.every((x,i)=>x===finta[i]));
 }
 if(COSA!=="risultati"){
   const R=[],sc=a=>a==="o"?1:a==="d"?-1:0,m=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const u=m(a);return Math.sqrt(m(a.map(x=>(x-u)**2)))},co=(a,b)=>{const u=m(a),w=m(b);return m(a.map((x,i)=>(x-u)*(b[i]-w)))/sd(a)/sd(b)};
