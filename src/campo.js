@@ -175,8 +175,8 @@ function tattico(rosa,I,S,t,att,chiesto,am){
       if(g.r===a||g.r2===a)z.push({i:i,p:a,m:m,v:Rosa.oggi(g,a,x[3])-f-q+piu})})})})});
   function valore(y){return y.v}
   var b=migliore(c,valore);if(b&&b.v>-5)return b.x;if(!chiesto)return null;
-  var d=migliore(z,valore);if(d&&d.v>-3)return d.x;if(b&&b.v>-10)return b.x; /* a chi decide si propone anche un panchinaro più debole: vede i valori e può dire di no */
-  d=S.r>0?stanco(I,S,t,{att:att,am:am,d:0},B):null;return d&&d.v>=SOGLIE[t<QUANDO[1][0]?1:2]?d:null;
+  var d=migliore(z,valore);if(d&&d.v>-3)return d.x;if(b&&b.v>(v?-10:-15))return b.x; /* a chi decide si propone anche un panchinaro più debole, soprattutto per tornare al modulo di partenza: vede i valori e può dire di no */
+  d=S.r>0&&t>.1?stanco(I,S,t,{att:att,am:am,d:0},B):null;return d&&d.v>-5?d:null;
 }
 /* esegue la mossa x: restituisce il cambio {e, g}, o null se nessuno entra */
 function esegui(I,S,x,t){
@@ -301,7 +301,7 @@ function proposta(W,v,c,t,att){
   var y=S.t[x.i],e=I[y[0]],o={};
   if(x.g){o.esce={id:e.id,n:e.n,p:y[1],v:Math.round(Rosa.oggi(e,y[1],y[3])-fiato(e,y[2],t))};o.entra={id:x.g.id,n:x.g.n,p:x.p,v:Math.round(Rosa.oggi(x.g,x.p,y[3]))}}
   else o.sposta={id:e.id,n:e.n,da:y[1],p:x.p};
-  if(x.m&&(x.m!==S.m||!x.g))o.modulo={da:S.m,a:x.m};return o;
+  if(x.p!==y[1])o.modulo={da:["D","C","A"].map(function(r){return conta(S,r)}).join("-"),a:["D","C","A"].map(function(r){return conta(S,r)+(r===x.p)-(r===y[1])}).join("-")};return o; /* in dieci sono gli uomini veri, per esempio 4-3-2 */
 }
 function tattica(W,v,c,t,att,chiesto){
   var S=v.campo&&v.campo[c];if(!S)return false;var rosa=rosaDi(W,S.n),I=indice(rosa),x=tattico(rosa,I,S,t,att,chiesto,ammoniti(v,c));if(!x)return false;

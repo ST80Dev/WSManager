@@ -23,7 +23,7 @@ ok("manomissioni rifiutate "+g.map(f=>{const w=cl(a);f(w);return !!C.controlla(w
   C.schiera(w,M,[]);C.inizia(w,L);const v=w.live,x=v.campo[v.casa?"h":"a"],q=w.rose[x.n];if(!v.eu&&x.t.some(z=>q.g.find(g=>g.id===z[0]).q>0))er="squalificato in campionato";
   C.passo(w,"e");C.passo(w,"e");C.passo(w,"e");
   for(const at of i%2?["o","e"]:["d","e"]){if(C.finita(w))break;const prima=x.m,rossi=v.rossi.some(z=>z.ok===1)||v.inf.some(z=>z.ok===1),p=C.proposta(w,at);n[at]++;if(at==="e"&&x.m!==M&&!rossi){fuori++;if(p&&p.modulo)rientri++}if(p){pr[at]++;if(p.modulo)mo[at]++;if(p.sposta)sp++;C.sostituisci(w,at);
-     if(p.modulo&&(x.m!==p.modulo.a||prima!==p.modulo.da)||!p.modulo&&x.m!==prima)er="modulo diverso dalla proposta";
+     if(p.modulo&&!rossi&&(x.m!==p.modulo.a||prima!==p.modulo.da)||!p.modulo&&x.m!==prima)er="modulo diverso dalla proposta";
      if(!rossi&&!dentro(x))er="troppi uomini in un reparto "+x.m+" "+K(x.t);if(at==="e"&&p.modulo&&prima!==M){via++;torna+=x.m===M}
      const c=C.controlla(cl(w),L);if(c)er=c}
    C.passo(w,at)}

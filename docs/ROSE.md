@@ -54,7 +54,7 @@ Generatore di 22 giocatori inventati per squadra, coerenti con la forza tarata. 
 - **Indole dei moduli** (`INDOLE`, punti interni spostati tra attacco e difesa): 4-4-2 0; 4-3-3 +1,5; 3-5-2 +0,5; 4-5-1 −1,5; 5-3-2 −2; 3-4-3 +2,5. Chi attacca di più concede di più.
 - **Affiatamento** (`rosa.k`, da 0 a 100 per modulo): 100 con il modulo della squadra, 40 con uno nuovo; sale del 12% di ciò che manca a partita, cala di 0,6 quando non lo si usa. A zero costa 2,5 punti interni in attacco e in difesa, a 40 costa 1,5.
 - **Modulo contro modulo** (`SCONTRO`, solo nella partita seguita): fino a ±1,2 punti interni. Tabella scritta a mano, è una stima: per esempio il 3-5-2 soffre il 4-3-3 e dà fastidio al 4-4-2.
-- **Modulo a partita in corso** (dicembre 2026, richiesta dell'utente): cambiando atteggiamento si propone una mossa che porta a un modulo esistente, mai più uomini in un reparto di quanti ne prevede. Offensivo = modulo più offensivo, difensivo = più difensivo, equilibrato = verso quello di partenza. Se non c'è spostamento da fare, un uomo per uomo; se nessun panchinaro è adatto, si sposta chi è in campo e sa fare quel reparto. Stessa logica per le squadre del computer, che però fanno solo mosse con un cambio. Dopo la mossa valgono indole e modulo contro modulo di quello nuovo; l'affiatamento resta quello del modulo di partenza.
+- **Modulo a partita in corso**: con una mossa tattica, o con un cambio a mano che porta a un altro modulo esistente, `S.m` diventa il modulo nuovo: valgono la sua indole e il suo modulo contro modulo, e ognuno prende il lato del posto nuovo. L'affiatamento resta quello del modulo di partenza. Regole delle proposte in § 6 quater.
 - **Quanto vale scegliere** (56 stagioni per caso): scegliere ogni volta il modulo migliore invece di tenere sempre lo stesso vale +2,9 punti a stagione per l'Inter, +0,6 per il Torino, +1,9 per il Lecce, con errore di ±1,6. Piccolo, come richiesto.
 
 ## 4. Numeri ottenuti (`node src/rosa_test.js`, 60 semi, 2-4 minuti, in parallelo)
@@ -114,16 +114,16 @@ Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella d
 
 | Prestazione (4.000 prove) | Voto medio | 80% dei casi |
 |---|---|---|
-| Tripletta, 3-1 | 9,8 | 9-10 |
-| Doppietta, 2-0 | 9,3 | 8-10 |
-| Un gol, 1-1 | 7,5 | 6-9 |
-| Difensore, 1-0 | 7,9 | 6-9 |
-| Attaccante a secco, 0-1 | 4,8 | 3-6 |
-| Difensore, 0-4 | 4,2 | 2-6 |
-| Difensore espulso, 0-4 | 2,4 | 1-4 |
+| Tripletta, 3-1 | 9,5 | 9-10 |
+| Doppietta, 2-0 | 8,9 | 8-10 |
+| Un gol, 1-1 | 7,6 | 7-9 |
+| Difensore, 1-0 | 7,1 | 6-8 |
+| Attaccante a secco, 0-1 | 5,3 | 4-7 |
+| Difensore, 0-4 | 5,2 | 4-6 |
+| Difensore espulso, 0-4 | 2,9 | 2-4 |
 
-- Distribuzione: 1-3 nel 6,5% dei casi, 4 nell'11%, 5 nel 17,5%, 6 nel 20%, 7 nel 18,5%, 8 nel 17%, 9 nell'8%, 10 nell'1,7%. Tra il migliore e il peggiore della stessa squadra ci sono in media 4,4 punti.
-- Media dell'anno 6,21 ± 0,56; il migliore del campionato 7,8. Inter 6,59, Lecce 5,99. Correlazione con il valore 0,81.
+- Distribuzione, con i pesi ridotti su richiesta dell'utente (`PESI_VOTO`, 22 dicembre 2026: con un 2-0 i voti erano troppo estremi): 3 nello 0,6% dei casi, 4 nel 5%, 5 nel 19%, 6 nel 32%, 7 nel 26%, 8 nel 13%, 9 nel 3%, 10 nello 0,2%. Tra il migliore e il peggiore della stessa squadra ci sono in media 3,3 punti.
+- Media dell'anno 6,30 ± 0,38; il migliore del campionato 7,4. Correlazione con il valore 0,78.
 - Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
 - **Espulsioni**: gli id vanno in `espulsi` (§6 bis).
 - Capocannoniere 28 gol: alto, perché nella prova i titolari giocano tutte le 38 partite.
@@ -191,10 +191,11 @@ Richieste dall'utente (dicembre 2026): automatiche, con criteri coerenti; quando
 - **Stanchezza in partita**: oltre 11 punti di Condizione spesi, ognuno toglie 0,5 punti di livello. Per un giocatore medio pesa da metà gara. È misurata rispetto a una squadra normale che fa i suoi cambi, così la media gol non cambia.
 - **Ordinari** (circa 46'-63', 65'-76', 78'-88', momenti sorteggiati): uomo per uomo nello stesso ruolo, al massimo due per volta, dove il guadagno è maggiore. Escono prima gli stanchi, gli ammoniti e, con più di due gol di scarto, un po' tutti. A parità, chi entra è più offensivo o difensivo secondo l'atteggiamento.
 - **Obbligati**: infortunio; portiere espulso (entra il secondo, esce una punta); meno di tre difensori dopo un rosso. Finiti i cambi si resta in meno.
-- **Tattici**: per attaccare, un attaccante al posto di un difensore o di un centrocampista; per difendere il contrario; tornando all'equilibrio si torna all'assetto di partenza. Almeno 3 difensori, 2 centrocampisti, 1 attaccante; al massimo due spostamenti nello stesso verso; nessuna proposta se in panchina non c'è un uomo adatto. Effetto: ogni spostamento alza un po' i gol propri e quelli subiti (`PESO_FORMA`).
+- **Tattici** (22 dicembre 2026, richiesta dell'utente): ogni mossa, anche dell'avversaria, porta da un modulo di `Rosa.MODULI` a un altro. Offensivo = più offensivo, difensivo = più difensivo, equilibrato = verso quello di partenza. Almeno 3 difensori, 2 centrocampisti, 1 attaccante; in dieci gli uomini devono stare dentro il modulo.
+  - **Soglie**: chi entra può valere fino a 5 punti in meno; all'utente si propone anche fino a 10, e fino a 15 per tornare verso il modulo di partenza, perché vede i valori e decide lui. Prima di arrivare lì si prova a spostare di reparto chi è in campo e lo sa fare, senza usare un cambio. Se l'assetto va già bene, un cambio uomo per uomo (al massimo 5 punti peggiore).
   - **Squadra dell'utente**: `Carriera.proposta(W, att)` dà il cambio suggerito senza farlo, `Carriera.sostituisci(W, att)` lo fa. Fino al terzo momento i cambi ordinari gli lasciano almeno un cambio.
   - **Senza seguire la partita** o con «Fino alla fine»: si fa da solo. Così anche l'avversaria.
-- **A mano**: `Carriera.campo(W)` dà chi è in campo e in panchina, `Carriera.cambio(W, esce, entra, reparto?)` fa il cambio e restituisce `null` o il motivo del rifiuto. Chi entra prende il reparto di chi esce se è anche il suo, altrimenti il proprio, e l'assetto cambia (almeno 3 difensori, 2 centrocampisti, 1 attaccante). Finché `W.mio.regole.cambi` è vero (predefinito) i cambi ordinari li fa il gioco; con `false` li decide solo l'utente, tranne infortuni e portiere espulso. **Va messo a `false` quando ci sarà la schermata dei cambi.**
+- **A mano**: `Carriera.campo(W)` dà chi è in campo e in panchina, `Carriera.cambio(W, esce, entra, reparto?)` fa il cambio e restituisce `null` o il motivo del rifiuto. Chi entra prende il reparto di chi esce se è anche il suo, altrimenti il proprio, e l'assetto cambia (almeno 3 difensori, 2 centrocampisti, 1 attaccante). Finché `W.mio.regole.cambi` è vero (predefinito) i cambi ordinari li fa il gioco; con `false` li decide solo l'utente, tranne infortuni e portiere espulso. L'utente lo cambia con una spunta nelle istruzioni della carriera.
 - **Effetto misurato** (950-2.280 partite per squadra, errore circa ±1-1,5 punti): adattare l'atteggiamento vale da +1 a +5 punti a stagione; accettare anche i cambi ne aggiunge da 1 a 3. Attaccare sempre non rende.
 - **Rossi e gialli** di chi è già uscito toccano a chi è entrato per lui: le frequenze totali non cambiano.
 - **Stagioni intere** con tutto attivo (42 contro 200 senza rose): Serie A dispersione 18,0 contro 17,8, campione 85,3 contro 84,5, gol 2,74 contro 2,72; differenze dentro l'errore anche in Serie B, Premier, Brasile e San Marino. Per squadra: 19 giocatori con almeno un voto; capocannoniere di squadra 15 gol; al massimo 42 presenze.
@@ -275,8 +276,8 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 - **Prove**: `campo_test`, `carriera_test`, `supplementari_test`, `partita_test`, `coppe_test` e `world_test` superate; pagina provata in Chromium a 390 pixel, nessun errore.
 - Restano fuori: cartellini e fatica negli spareggi, e le sostituzioni a mano nella pagina.
 
-- **Schermate**: bandiere, secondo reparto, lati, affiatamento e modulo avversario sono in Rosa e Formazione. Manca la schermata dei cambi a mano: restano automatici.
-- **Salvataggi vecchi**: `Carriera.aggiorna(W, LEGHE, fuori)` prende il posto di `World.aggiorna` nella pagina. Porta le rose da 20 a 22 giocatori, dà lati e secondo reparto, ritara sulla forza della squadra (valore dei giocatori cambiato in media di 0,5 punti, al massimo 6 nei casi provati) e crea le rose dei paesi aggiunti dopo. I giocatori restano gli stessi. Prova: `salvataggi_test.js`.
+- **Schermate**: bandiere, secondo reparto, lati, affiatamento e modulo avversario in Rosa e Formazione; cambi a mano in partita.
+- **Salvataggi vecchi**: `Carriera.aggiorna(W, LEGHE, fuori)` prende il posto di `World.aggiorna` nella pagina. Porta le rose da 20 ad almeno 22 giocatori (3-7-6-5 come minimo per reparto), dà lati e secondo reparto, ritara sulla forza della squadra (valore dei giocatori cambiato in media di 0,5 punti, al massimo 6 nei casi provati) e crea le rose dei paesi aggiunti dopo. I giocatori restano gli stessi. Prova: `salvataggi_test.js`.
 
 **Nuovo paese**: aggiungere la voce in `QUOTE` (`rosa.js`) e, se manca, l'elenco in `nomi.js`. Senza voce si ripiega su Italia, ma `rosa_test.js` fallisce.
 

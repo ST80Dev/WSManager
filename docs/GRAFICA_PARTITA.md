@@ -10,12 +10,19 @@ Verificato confrontando il `carriera.js` precedente e il nuovo su 6 carriere di 
 
 ## Che cosa si vede
 
-- **Tabellone**: competizione, turno, punteggio, minuto, minuti dei gol.
-- **Andamento**: una barra al minuto, in alto spinge la squadra di casa, in basso l'ospite; sopra e sotto le icone di gol, gialli e cambi di atteggiamento. Toccando una barra si legge il minuto.
-- **Campo**: cinque fasce con la quota di gioco e i tiri (gol, parati, fuori). Casa attacca sempre verso destra.
-- **Numeri**: possesso, predominanza territoriale, tiri, in porta, occasioni nitide, angoli, falli, ammoniti. Campo e numeri si leggono su tutta la partita o sugli ultimi 15 minuti.
-- **Cronaca** con icone, **altri campi**, **riepilogo finale** in due o tre frasi ricavate dai numeri.
-- **Tempo che scorre**: circa 0,1 secondi al minuto, al massimo 5 secondi più una breve sosta a ogni gol; tasto "Salta", casella per spegnerlo (ricordata nel browser), spento con `prefers-reduced-motion`. La partita è salvata prima che parta l'animazione.
+Schermata rifatta il 22 dicembre 2026 su richiesta dell'utente: su tablet e computer tutto ciò che serve per decidere sta in una sola schermata.
+
+- **Tabellone**: una striscia con stemmi, nomi, marcatori, risultato, minuto, competizione e turno.
+- **Comandi**: atteggiamento a sinistra (icona e una parola), a destra tempo animato, "Fino alla fine" e **Avanti**. Qui compaiono anche il cambio proposto, con il modulo che ne risulta, e a fine partita il commento con "Continua". Sul telefono la barra resta fissa in basso.
+- **Giocatori e voti** delle due squadre affiancate (sul telefono una alla volta). Freccia verde in su = entrato, rossa in giù = uscito, con il minuto. Panchina richiudibile.
+- **Cronaca** con il colore della squadra a sinistra; riempie l'altezza disponibile e scorre dentro.
+- **Andamento**, **numeri** in righe singole con barre a farfalla, **campo** con fasce e tiri, **altri campi**.
+- **Disposizione**: tre colonne da 960 px, due da 600, una sul telefono. Senza una proposta di cambio aperta, la griglia finisce a 885 px di altezza su 1440x900, 764 su 1180x820, 752 su 1024x768. In verticale (820x1180) restano sotto campo e altri risultati.
+- **Tempo che scorre**: circa 0,1 secondi al minuto, al massimo 5 secondi più una sosta a ogni gol; tasto "Salta"; spento con `prefers-reduced-motion`. La partita è salvata prima che parta l'animazione.
+
+**Cambi a mano**: si tocca un proprio giocatore nell'elenco e si sceglie chi entra; prima chi gioca nello stesso reparto, poi i più in forma. `Carriera.campo` e `Carriera.cambio` (docs/ROSE.md, § 6 quater). I cambi ordinari li fa anche lo staff, finché non si toglie la spunta nelle istruzioni della carriera (`W.mio.regole.cambi`).
+
+**Proposta di cambio**: `Carriera.proposta` può restituire anche `modulo: {da, a}` e `altri: [{esce, entra}]`; se manca `modulo`, la vista lo conta dai reparti.
 
 **Colori delle squadre** (`src/colori.js`): riquadri, barre, campo e icone prendono i colori tipici delle due squadre. Nel confronto a occhio con gli stemmi scaricati i colori risultano coerenti. `Colori.coppia` sceglie, separatamente per tema chiaro e scuro:
 1. il primo colore di entrambe; se si somigliano, il secondo degli ospiti; poi il secondo della squadra di casa; poi i secondi di entrambe;
@@ -85,16 +92,30 @@ Nelle gare a eliminazione in parità (contando l'andata) la partita dell'utente 
 - `Coppe.gioca` riceve in più `s` (supplementari) e `d` (rigori). Nelle gare delle altre squadre tutto resta come prima.
 - Nel ritorno l'avversaria e le regole automatiche dell'utente (avanti difendi, sotto attacca) decidono sul risultato complessivo, `vantaggio` in `carriera.js` (corretto il 21 dicembre 2026: prima guardavano solo la partita).
 
+## Formazione
+
+`src/formazione.js` disegna la scheda Formazione della carriera (scelte e controlli restano in `carFormazione`, `page.html`): campo in verticale dalla propria porta alla trequarti avversaria, con le proporzioni vere tranne l'altezza, ridotta del 20%. Tessere e panchinari mostrano bandiera, reparto principale (pieno) e secondo (contorno), lati coperti, condizione (barra) e valore. "Fuori ruolo" e "fuori lato" si segnalano sulla tessera. **Sigle** (scelta dell'utente, 22 dicembre 2026): G/D/M/A per i reparti e L/C/R per i lati, in tutte le schermate; in italiano D e C avrebbero avuto due significati. Nei dati restano P/D/C/A e S/C/D.
+
 ## Giocatori e voti in partita
 
 Richiesti dall'utente il 22 dicembre 2026: elenco dei giocatori nella schermata della partita, con voti che cambiano a ogni blocco di 15 minuti, subentrati compresi. Prove: `node src/voti_test.js` (circa 25 secondi).
 
 - **Cosa si vede**: le due squadre affiancate (sul telefono una alla volta, la propria per prima); per ognuno ruolo, nome, minuto di entrata o uscita, gol, cartellini, infortunio, una barretta per quarto d'ora e il voto con ▲ o ▼ rispetto al blocco prima. Chi entra sta sotto chi sostituisce; in fondo la panchina. I club esteri delle coppe non hanno una rosa: lo si dice.
 - **Dati**: `Carriera.pagelle(W)` → `Campo.pagella`. Non modifica la partita e non salva nulla: i voti si ricalcolano dallo stato, sempre uguali.
-- **Formula** (`Rosa.votoOra`): quella di `daiVoti`, sui soli minuti giocati. Risultato rispetto all'atteso e livello pesano 0,15 + 0,85 × parte di partita giocata (stima), così un gol al 10' non porta tutti a 8. La giornata buona o cattiva è un numero per quarto d'ora che si somma ai precedenti. Con 90 minuti giocati coincide con `daiVoti`.
+- **Formula** (`Rosa.votoOra`): quella di `daiVoti`, sui soli minuti giocati. Risultato rispetto all'atteso e livello pesano 0,15 + 0,85 × parte di partita giocata (stima). La giornata buona o cattiva è un numero per quarto d'ora che si somma ai precedenti. Con 90 minuti giocati coincide con `daiVoti`.
 - **Chi esce** tiene il voto del momento. **Senza voto** (s.v.) sotto i 18 minuti, salvo gol o rosso; i titolari ancora in campo ce l'hanno dal 15'.
 - **Voto finale**: `Carriera.chiudi` registra nella rosa gli stessi voti mostrati (`v.voti`), quindi media stagionale e morale partono da lì. Per le partite delle altre squadre resta `daiVoti`.
-- **Numeri** (28 partite, 4 squadre): titolari 6,3 ± 1,6, subentrati 6,1; chi vince 7,2, pareggia 6,0, perde 5,5; marcatori 8,0. Dispersione dei titolari in campo: 0,7 al 15', 1,2 all'intervallo, 1,7 alla fine. Da un blocco all'altro il voto cambia nel 43% dei casi.
+- **Pesi ridotti** (`PESI_VOTO` in `rosa.js`, 22 dicembre 2026): l'utente ha segnalato che in un 2-0 i vincitori prendevano quasi tutti 8-10 e gli sconfitti 3-4. Pesano meno risultato, gol subiti e fatti, livello e sorte; gol, assist, parate e papere come prima; l'espulsione un po' di più. Titolari, 120 partite di 4 squadre:
+
+| Scarto | Media prima | Media ora | 8 o più, prima | ora | 4 o meno, prima | ora |
+|---|---|---|---|---|---|---|
+| +2 | 7,4 | 7,0 | 48% | 33% | 2% | 0% |
+| +1 | 7,2 | 6,8 | 46% | 26% | 3% | 1% |
+| 0 | 6,2 | 6,3 | 18% | 13% | 12% | 4% |
+| −1 | 5,5 | 5,9 | 9% | 6% | 25% | 7% |
+| −2 | 5,3 | 5,7 | 6% | 3% | 29% | 10% |
+
+  Con un 2-0, tra chi vince senza gol né assist prende 8 o più il 20%.
 - I voti raccontano la partita, non la decidono. Non tengono conto dei gialli.
 
 **Eccezione (assist e portieri)**: le parate della partita seguita entrano nel voto del portiere, quindi nel morale e, di poco, nelle partite dopo. Il risultato della partita in corso non cambia mai.
