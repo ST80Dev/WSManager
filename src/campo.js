@@ -142,15 +142,15 @@ function ordinari(rosa,I,S,t,o){
 }
 /* cambio che segue la scelta di gioco: per attaccare più uomini avanti, per difendere più uomini dietro, per l'equilibrio si torna all'assetto di partenza.
    In undici si passa solo tra i moduli di Rosa.MODULI (mai un 3-3-4); tornando all'equilibrio ci si riavvicina al modulo di partenza.
-   uomo = lo decide l'utente: se l'assetto non deve cambiare si propone comunque un cambio uomo per uomo, il più stanco.
+   uomo = lo decide l'utente: all'equilibrio, se l'assetto non deve cambiare, si propone comunque un cambio uomo per uomo, il più stanco.
    Restituisce {i, g, p} oppure null */
 function schema(S,da,a){return ["D","C","A"].map(function(p){return conta(S,p)+(p===a)-(p===da)}).join("-")}
 function lontano(S,da,a){var M=Rosa.MODULI[S.m],k=schema(S,da,a).split("-");return Math.abs(k[0]-M.D)+Math.abs(k[1]-M.C)+Math.abs(k[2]-M.A)}
-function tattico(rosa,I,S,t,att,uomo){return sposta(rosa,I,S,t,att,uomo)||(uomo&&t>.1&&S.r>0?pari(rosa,I,S,t,att):null)}
-function pari(rosa,I,S,t,att){
-  var v=verso(att),B=panchina(rosa,S),c=[];
-  S.t.forEach(function(x,i){var p=x[1],g=I[x[0]];if(p==="P"||x[2]>0)return;var q=adatto(I,g,p,v,x[3])-fiato(g,x[2],t);
-    B.forEach(function(b){if(b.r===p||b.r2===p)c.push({i:i,g:b,p:p,v:adatto(I,b,p,v,x[3])-q})})});
+function tattico(rosa,I,S,t,att,uomo){return sposta(rosa,I,S,t,att,uomo)||(uomo&&att==="e"&&t>.1&&S.r>0?pari(rosa,I,S,t):null)}
+function pari(rosa,I,S,t){
+  var B=panchina(rosa,S),c=[];
+  S.t.forEach(function(x,i){var p=x[1],g=I[x[0]];if(p==="P"||x[2]>0)return;var q=adatto(I,g,p,0,x[3])-fiato(g,x[2],t);
+    B.forEach(function(b){if(b.r===p||b.r2===p)c.push({i:i,g:b,p:p,v:adatto(I,b,p,0,x[3])-q})})});
   var m=migliore(c,function(y){return y.v});return m&&m.v>-5?m.x:null;
 }
 /* per tornare al modulo di partenza all'utente si propone anche un uomo parecchio più debole: decide lui */

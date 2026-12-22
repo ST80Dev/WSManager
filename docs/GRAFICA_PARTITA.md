@@ -94,7 +94,7 @@ Nelle gare a eliminazione in parità (contando l'andata) la partita dell'utente 
 
 ## Formazione
 
-`src/formazione.js` disegna la scheda Formazione della carriera (scelte e controlli restano in `carFormazione`, `page.html`): campo in verticale dalla propria porta alla trequarti avversaria, con le proporzioni vere tranne l'altezza, ridotta del 20%. Tessere e panchinari mostrano bandiera, reparto principale (pieno) e secondo (contorno), lati coperti (tre tacche), condizione (barra) e valore. "Fuori ruolo" e "fuori lato" si segnalano sulla tessera.
+`src/formazione.js` disegna la scheda Formazione della carriera (scelte e controlli restano in `carFormazione`, `page.html`): campo in verticale dalla propria porta alla trequarti avversaria, con le proporzioni vere tranne l'altezza, ridotta del 20%. Tessere e panchinari mostrano bandiera, reparto principale (pieno) e secondo (contorno), lati coperti, condizione (barra) e valore. "Fuori ruolo" e "fuori lato" si segnalano sulla tessera. **Sigle** (scelta dell'utente, 22 dicembre 2026): G/D/M/A per i reparti e L/C/R per i lati, in tutte le schermate; in italiano D e C avrebbero avuto due significati. Nei dati restano P/D/C/A e S/C/D.
 
 ## Giocatori e voti in partita
 

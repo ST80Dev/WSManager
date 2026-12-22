@@ -229,7 +229,7 @@ function nomeCorto(n){var i=n.indexOf(" ");return i<1?esc(n):'<span class="no1">
 /* schieramento di chi è in campo al minuto m, per reparti: "4-4-2" */
 function schieramento(P,m){var k={D:0,C:0,A:0};P.g.forEach(function(x){if(x.da<=m+1e-6&&(x.a===null||x.a>m+1e-6)&&k[x.r]!==undefined)k[x.r]++});return k}
 function mod(k){return k.D+"-"+k.C+"-"+k.A}
-var RUO={P:["P","portiere"],D:["D","difensore"],C:["C","centrocampista"],A:["A","attaccante"]};
+var RUO={P:["G","portiere"],D:["D","difensore"],C:["M","centrocampista"],A:["A","attaccante"]};
 function squadra(D,c,m){
   var P=D.pag[c];if(!P)return '<h3>'+Stemmi.di(nomeDi(D,c),"p")+esc(nomeDi(D,c))+'</h3><p class="nota">Di questo club non si conoscono i giocatori.</p>';
   var h="",dentro=P.g.filter(function(x){return !x.per||x.da<=m+1e-6}),usati={};
@@ -251,7 +251,7 @@ function squadra(D,c,m){
   "PDCA".split("").forEach(function(r){dentro.forEach(function(x){if(!x.per&&x.r===r)riga(x,false)})});dentro.forEach(function(x){riga(x,!!x.per)});
   var pan=P.g.filter(function(x){return x.per&&x.da>m+1e-6}).concat(P.p).sort(function(a,b){return "PDCA".indexOf(a.r)-"PDCA".indexOf(b.r)});
   return '<h3>'+Stemmi.di(nomeDi(D,c),"p")+'<span>'+esc(nomeDi(D,c))+'</span><small>'+(c===D.mia&&D.restano!==undefined?D.restano+(D.restano===1?" cambio · ":" cambi · "):"")+mod(schieramento(P,m))+'</small></h3><div role="list" aria-label="Giocatori di '+esc(nomeDi(D,c))+'">'+h+'</div>'
-    +(pan.length?'<details class="pnc"'+(panAperta?" open":"")+'><summary>Panchina ('+pan.length+')</summary>'+pan.map(function(x){return esc(x.n)+" ("+x.r+")"}).join(", ")+'</details>':"");
+    +(pan.length?'<details class="pnc"'+(panAperta?" open":"")+'><summary>Panchina ('+pan.length+')</summary>'+pan.map(function(x){return esc(x.n)+" ("+RUO[x.r][0]+")"}).join(", ")+'</details>':"");
 }
 function pagelle(D,m){var s=sqVista||D.mia;return ["h","a"].map(function(c){return '<div data-lato="'+c+'" class="'+c+(c===s?" vista":"")+'">'+squadra(D,c,m)+'</div>'}).join("")}
 function altri(D,m){return D.altre.map(function(x){var h=0,a=0;x.gol.forEach(function(e){if(e.m<=m+1e-9){if(e.c==="h")h++;else a++}});return '<div><span>'+Stemmi.di(x.h,"p")+esc(x.h)+'–'+esc(x.a)+' '+Stemmi.di(x.a,"p")+'</span><b>'+h+'–'+a+'</b></div>'}).join("")}
@@ -297,7 +297,7 @@ function mostra(box,D,Az){
   /* a chi cambia atteggiamento si propone il cambio che lo accompagna: decide lui */
   function consiglia(a){
     var q=Az.proposta&&Az.proposta(a),d=P.scelte.querySelector(".consiglio");if(d)d.remove();
-    if(!q){if(Az.proposta&&D.restano){d=document.createElement("div");d.className="consiglio";d.setAttribute("role","status");d.innerHTML='<span><small>Nessun cambio da consigliare: in panchina non c\u2019è un uomo adatto</small></span>';P.scelte.appendChild(d)}return}
+    if(!q){if(a==="e"&&Az.proposta&&D.restano){d=document.createElement("div");d.className="consiglio";d.setAttribute("role","status");d.innerHTML='<span><small>Nessun cambio da consigliare: in panchina non c\u2019è un uomo adatto</small></span>';P.scelte.appendChild(d)}return}
     /* modulo che ne risulta: quello indicato dal gioco, altrimenti contato sui reparti dopo il cambio */
     var Q=D.pag&&D.pag[D.mia],mo=q.modulo||null,L=(q.esce&&q.entra?[q]:[]).concat(q.altri||[]);
     if(!mo&&Q){var k=schieramento(Q,D.m),da=mod(k);L.forEach(function(y){if(k[y.esce.p]!==undefined)k[y.esce.p]--;if(k[y.entra.p]!==undefined)k[y.entra.p]++});if(mod(k)!==da)mo={da:da,a:mod(k)}}
@@ -314,7 +314,7 @@ function mostra(box,D,Az){
     var B=q.panchina.filter(function(x){return (x.r==="P")===(e.p==="P")}).sort(function(a,b){return suo(b)-suo(a)||b.v-a.v});
     d=document.createElement("div");d.className="consiglio "+D.mia;d.setAttribute("role","group");d.setAttribute("aria-label","Chi entra al posto di "+e.n);
     d.innerHTML='<span>'+ico("giu")+'<span class="sr">esce</span><b>'+esc(e.n)+'</b><small>'+RUO[e.p][1]+", "+e.v+'</small></span><span>'+ico("su")+(B.length?"Chi entra?":"Nessuno in panchina per questo ruolo.")+'</span><div class="scelta">'
-      +B.map(function(x){return '<button data-entra="'+esc(x.id)+'"><i>'+x.r+(x.r2?"/"+x.r2:"")+'</i>'+esc(x.n)+'<b>'+x.v+'</b></button>'}).join("")+'</div><div class="bt"><button data-no>Annulla</button></div>';
+      +B.map(function(x){return '<button data-entra="'+esc(x.id)+'"><i>'+RUO[x.r][0]+(x.r2?"/"+RUO[x.r2][0]:"")+'</i>'+esc(x.n)+'<b>'+x.v+'</b></button>'}).join("")+'</div><div class="bt"><button data-no>Annulla</button></div>';
     P.scelte.appendChild(d);d.querySelector("[data-no]").onclick=function(){d.remove()};
     Array.prototype.forEach.call(d.querySelectorAll("[data-entra]"),function(b){b.onclick=function(){var x=Az.cambio(id,b.getAttribute("data-entra"));if(x){var y=d.querySelector(".err")||d.appendChild(document.createElement("span"));y.className="err";y.setAttribute("role","alert");y.textContent="Cambio non possibile: "+x+"."}}});
     var f=d.querySelector("button");if(f)f.focus({preventScroll:true});
