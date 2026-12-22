@@ -9,7 +9,7 @@ Generatore di 22 giocatori inventati per squadra, coerenti con la forza tarata. 
 - Un attaccante fortissimo non è forte anche in ciò che non è da attaccante. Eccezione rara: i **giocatori completi**, riconoscibili.
 - Per il portiere **Difesa** (uscite, difesa della porta) e **Passaggio** (gioco con i piedi) sono utili, non estranee.
 - **Morale**: stato che varia nell'anno, separato dalle caratteristiche. **Voto** da 1 a 10 a partita e media dell'anno, stile Championship Manager 93/94.
-- **Rosa di 22**: 3 portieri, 7 difensori, 6 centrocampisti, 5 attaccanti, più un difensore o un centrocampista secondo il modulo (a caso se il modulo non decide).
+- **Rosa di 22**: 3 portieri, 7 difensori, 6 centrocampisti, 5 attaccanti, più uno a caso tra difesa, centrocampo e attacco (più spesso a centrocampo per chi parte con cinque centrocampisti). Mai meno di 5 attaccanti. Le carriere salvate con le rose da 20 non vengono adeguate: vanno ricominciate.
 - **Reparti e lati misti**, solo contigui e per una minoranza (§3 bis). **Modulo e disposizione** scelti prima della partita, con effetto piccolo.
 - **Cambi liberi**, al massimo 5, quando vuole l'utente: nessun limite di interruzioni.
 - **Nazionalità con mini bandiera**, meno stranieri che nella realtà a favore dei giocatori locali, almeno 60 nazionalità per i campionati futuri (§4 bis).

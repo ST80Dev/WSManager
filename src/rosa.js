@@ -262,7 +262,7 @@ function lar(r,modulo,Q,rng){
 function genera(sq,paese,rng,o){
   var B=!!(o&&o.giovani);
   var modulo=pesca({"4-4-2":25,"4-3-3":27,"3-5-2":18,"4-5-1":15,"5-3-2":7,"3-4-3":8},rng);
-  var F=forza(sq),base=LIV0+COMP*(sq.attAbs+sq.difAbs)/2,usati={},g=[],M=MODULI[modulo],piu=M.C===5?"C":M.D===5?"D":rng()<.5?"D":"C",i;
+  var F=forza(sq),base=LIV0+COMP*(sq.attAbs+sq.difAbs)/2,usati={},g=[],M=MODULI[modulo],piu=M.C===5&&rng()<.5?"C":"DCA"[Math.floor(3*rng())],i;
   RUOLI.forEach(function(r){
     var z=[];for(i=0;i<M[r];i++)z.push(SD_TIT*lim(gauss(rng),-2.3,2.3));
     var peggio=Math.min.apply(null,z);

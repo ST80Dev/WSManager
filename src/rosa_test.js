@@ -26,7 +26,7 @@ let ko=0;const esito=(ok,s)=>{if(!ok)ko++;console.log((ok?"  ok  ":"  NO  ")+s)}
 
 const tutte=[];for(const k in L)for(const t of L[k].teams)tutte.push({l:L[k],t,r:rosaDi(t,L[k],1)});
 const uno=()=>{console.log("== 1. Tutte le squadre, un seme: errori, andata e ritorno, peso");
-const strut=tutte.every(({t,r})=>r.n===t.n&&r.g.length===22&&["P","D","C","A"].map(q=>r.g.filter(g=>g.r===q).length).join("")in{"3865":1,"3775":1}&&new Set(r.g.map(g=>g.id)).size===22&&r.g.every(g=>g.a.length===8&&g.a.every(x=>Number.isInteger(x)&&x>=1&&x<=20)&&g.v===R.valore(g)&&g.v>=0&&g.v<=100&&!N.escluso(g.n)));
+const strut=tutte.every(({t,r})=>r.n===t.n&&r.g.length===22&&["P","D","C","A"].map(q=>r.g.filter(g=>g.r===q).length).join("")in{"3865":1,"3775":1,"3766":1}&&new Set(r.g.map(g=>g.id)).size===22&&r.g.every(g=>g.a.length===8&&g.a.every(x=>Number.isInteger(x)&&x>=1&&x<=20)&&g.v===R.valore(g)&&g.v>=0&&g.v<=100&&!N.escluso(g.n)));
 const SQ=Object.values(L).reduce((a,l)=>a+l.teams.length,0),GI=22*SQ,paesi=[...new Set(Object.values(L).map(l=>l.country))];
 esito(paesi.every(p=>R.PAESI.includes(p)),"ogni paese di leagues.js ha le sue quote di nazionalità: "+paesi.join(", "));
 const Ba=require("./bandiere.js"),cod=N.nazioni();
@@ -34,7 +34,7 @@ esito(cod.length>=60&&cod.every(k=>Ba.svg(k))&&Ba.CODICI.every(k=>cod.includes(k
 esito(cod.every(k=>{const p=N.etichetta(k),z=R.NAZIONI(p);return z[0]===k||R.PAESI.includes(p)}),"ogni nazionalità sa fare da paese ospitante di un campionato futuro");
 esito(cod.every(k=>{const z=R.NAZIONI(N.etichetta(k));return z.length>3&&z.every(x=>cod.includes(x))}),"ogni paese ha stranieri previsti, tutti con il loro elenco di nomi");
 esito(R.PAESI.every(p=>R.NAZIONI(p).every(k=>N.nazioni().includes(k))),"ogni nazionalità usata ha il suo elenco di nomi");
-esito(tutte.length===SQ&&strut,`${tutte.length} squadre, 22 giocatori (3 portieri, 7-8 difensori, 6-7 centrocampisti, 5 attaccanti), caratteristiche intere 1-20, nessun nome escluso`);
+esito(tutte.length===SQ&&strut,`${tutte.length} squadre, 22 giocatori (3 portieri, 7-8 difensori, 6-7 centrocampisti, 5-6 attaccanti), caratteristiche intere 1-20, nessun nome escluso`);
 esito(JSON.stringify(tutte.map(x=>x.r))===JSON.stringify(tutte.map(x=>rosaDi(x.t,x.l,1))),"stesso seme = stesse rose");
 esito(new Set(tutte.flatMap(x=>x.r.g.map(g=>g.id))).size===GI,"id tutti diversi tra le squadre");
 const R0=tutte[0].r,guasta=h=>{const r=JSON.parse(JSON.stringify(R0));const z=h(r);return R.controlla(z===undefined?r:z).length>0};
