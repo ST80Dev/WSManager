@@ -91,6 +91,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .cfr .ul{display:inline-flex;gap:3px}
 
 .stt{display:inline-block;border-radius:4px;font-size:11px;font-weight:600;line-height:17px;padding:0 5px;margin-left:5px;background:var(--surface-2);color:var(--fg);white-space:nowrap}.stt.no{background:var(--rel);color:var(--on-accent)}.stt.gi{background:var(--po);color:#16211C}
+.att.gradt{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}.att.gradt button{flex:0 1 auto;padding:6px 10px;font-size:13px}.grad .club{max-width:0;width:100%}.grad .club{overflow:hidden}.gn{display:inline-block;vertical-align:middle;max-width:calc(100% - 26px);line-height:1.2}.gn b,.gn small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gn small{color:var(--muted);font-size:11.5px;font-weight:400}.stt.mm{background:var(--po);color:#16211C}
 .ros td,.ros th{padding:7px 4px}.ros th button{border:0;background:none;padding:2px 0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}.ros th button[aria-pressed="true"]{color:var(--accent);text-decoration:underline}.ros td.club button{border:0;background:none;padding:0;text-align:left;font-weight:600;color:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ros td.club{white-space:normal;overflow:visible;line-height:1.35}.ros td.club .stt{margin:0 0 0 5px}@media(max-width:560px){.ros .cbar{display:none}}.ros .tit{box-shadow:inset 3px 0 0 var(--accent)}.ros tr.gsel td{background:var(--surface-2)}.ros td.ru{font-family:var(--font-display);color:var(--muted);width:26px}
 .cbar{display:inline-block;width:34px;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;vertical-align:middle;margin-right:5px}.cbar i{display:block;height:100%;background:var(--z1)}.cbar.m i{background:var(--po)}.cbar.b i{background:var(--rel)}
 .car8{display:grid;grid-template-columns:auto 1fr 24px;gap:6px 10px;align-items:center;font-size:14px;margin:12px 0}.car8 .t{height:7px;border-radius:4px;background:var(--surface-2);overflow:hidden}.car8 .t i{display:block;height:100%;background:var(--muted)}.car8 .k+.t i{background:var(--accent)}.car8 .k{font-weight:600}.car8 b{text-align:right;font-variant-numeric:tabular-nums}
@@ -290,6 +291,8 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
     <div class="partite" id="partite"></div>
   </section>
 </div>
+
+<section id="gradu" style="margin-top:18px"></section>
 
 <details id="dSto">
   <summary>Albo d'oro e movimenti<small>campioni, promozioni e retrocessioni</small></summary>
@@ -1681,6 +1684,7 @@ return {parate:parate,pois:pois,DUR:DUR,orologio:orologio,etichetta:etichetta,tr
             rigori: {p: chi comincia, h:[1,0,…], a:[…]}, passa: "h"|"a" se la gara decide il turno, coppa: true se è la finale
             pag: {h, a} da Carriera.pagelle: giocatori con il voto a ogni blocco; null se la squadra non ha una rosa
             (azioni facoltative per i cambi: distinta() da Carriera.campo, cambio(idEsce, idEntra) -> null o motivo del rifiuto)
+            mom: {id, c, n} da Carriera.mom a gara finita: il migliore in campo
             via: true prima del calcio d'inizio: solo formazioni e scelta di come cominciare (azione in più: indietro())
      azioni att(k), riprendi(), finoAllaFine(), continua() */
 var PartitaVista=(function(Stat,Colori,Stemmi,Sigle){
@@ -1771,7 +1775,7 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 +'.fr{flex:none;display:inline-flex;align-items:center;color:var(--muted);font-size:11px;margin-left:4px;font-variant-numeric:tabular-nums}.fr .pi{width:12px;height:12px}'
 +'.gio .ic{display:flex;gap:1px;align-items:center;font-size:11px;color:var(--muted)}.gio .ic .pi{width:13px;height:13px;color:var(--fg)}'
 +'.vt{font-family:var(--font-display);font-size:15px;font-weight:600;text-align:center;border-radius:4px;line-height:20px;background:var(--surface-2);position:relative;font-variant-numeric:tabular-nums}.vt.su{background:color-mix(in srgb,var(--z1) 24%,var(--surface))}.vt.top{background:var(--z1);color:var(--on-accent)}.vt.giu{background:color-mix(in srgb,var(--rel) 24%,var(--surface))}.vt.sv{font-size:11px;font-weight:400;color:var(--muted)}.vt em{position:absolute;right:1px;top:-2px;font:700 7.5px/10px var(--font-body);font-style:normal}'
-+'.pnc{font-size:11.5px;line-height:1.35;color:var(--muted);margin:3px 0 0!important;border:0;background:none}.pnc summary{padding:2px 0;font:600 11.5px/1.4 var(--font-body);letter-spacing:0;text-transform:none}.schede{display:none!important}@container(max-width:285px){.gio{grid-template-columns:17px minmax(0,1fr) auto 27px}.gio .no1{display:none}.gio .in{display:inline}}'
++'.gio .mom{font:600 9.5px/1 var(--font-display);letter-spacing:.04em;background:var(--po);color:#16211C;border-radius:3px;padding:3px 4px;margin-right:2px}.pnc{font-size:11.5px;line-height:1.35;color:var(--muted);margin:3px 0 0!important;border:0;background:none}.pnc summary{padding:2px 0;font:600 11.5px/1.4 var(--font-body);letter-spacing:0;text-transform:none}.schede{display:none!important}@container(max-width:285px){.gio{grid-template-columns:17px minmax(0,1fr) auto 27px}.gio .no1{display:none}.gio .in{display:inline}}'
 +'@media(max-width:1024px){.gio .no1{display:none}.gio .in{display:inline;margin-right:.25em}}'
 +'.legf{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11px;color:var(--muted);margin:0}.legf svg{width:12px;height:12px;vertical-align:-2px;margin-right:3px}'
 /* tablet in verticale: giocatori sopra, il resto in due colonne */
@@ -1933,12 +1937,13 @@ function squadra(D,c,m){
     var d=u!==null&&u!==undefined&&pr!==null&&!(es&&v[v.length-2][0]>=x.a)?u-pr:0,ics=x.gol.filter(function(y){return y<=m+1e-6}).map(function(){return ico("gol")}).join("")+x.ass.filter(function(y){return y<=m+1e-6}).map(function(){return ico("assist")}).join("")+x.pap.filter(function(y){return y<=m+1e-6}).map(function(){return ico("papera")}).join("");
     var pr_=x.par&&x.par.filter(function(y){return y<=m+1e-6}).length;
     var gi=D.S.gi.filter(function(y){return y.c===c&&y.n===x.n&&y.m<=m+.01}).length,q=[];
+    var mig=D.mom&&D.mom.id===x.id&&D.mom.c===c&&m>=D.m-1e-6;if(mig)q.push("migliore in campo");
     if(gi)ics+=ico("giallo");if(es&&x.es)ics+=ico("rosso");else if(es&&x.inf)ics+=ico("infortunio");
     var fr="";if(x.per){q.push("entrato al "+Stat.etichetta(x.da)+"'");fr+=freccia("su",x.da)}if(es){q.push((x.es?"espulso al ":"uscito al ")+Stat.etichetta(x.a)+"'");fr+=freccia("giu",x.a)}if(pr_){q.push(pr_===1?"1 parata":pr_+" parate");ics=ico("porta")+pr_+ics}
     var puoi=c===D.mia&&D.restano>0&&!es;
     var t=u===undefined?"–":u===null?"s.v.":u,cl=u===undefined||u===null?"sv":u>=8?"top":u>=7?"su":u<=4?"giu":"";
     var det=esc(x.n)+", "+RUO[x.r][1]+(q.length?", "+q.join(", "):"")+", voto "+(u===undefined?"non ancora assegnato":u===null?"senza voto":u)+(d?d>0?", in salita":", in calo":"")+(gi?", ammonito":"")+(x.gol.length&&ics?", "+x.gol.filter(function(y){return y<=m+1e-6}).length+" gol":"")+(x.ass.some(function(y){return y<=m+1e-6})?", "+x.ass.filter(function(y){return y<=m+1e-6}).length+" assist":"")+(x.pap.some(function(y){return y<=m+1e-6})?", papera":"");
-    h+='<div class="gio'+(sub?" ris":"")+(es?" fuori":"")+'" role="listitem" aria-label="'+det+'">'+(es?'<i class="via"></i>':'<i>'+RUO[x.r][0]+'</i>')+(puoi?'<button class="nm" data-esce="'+esc(x.id)+'"':'<span class="nm"')+' title="'+esc(x.n)+(q.length?" · "+q.join(" · "):"")+(puoi?" · tocca per sostituirlo":"")+'"><span>'+nomeCorto(x.n,tutti)+'</span>'+fr+(puoi?"</button>":"</span>")+'<span class="ic">'+ics+'</span><span class="vt '+cl+'">'+t+(d?'<em>'+(d>0?"▲":"▼")+'</em>':"")+'</span></div>';
+    h+='<div class="gio'+(sub?" ris":"")+(es?" fuori":"")+'" role="listitem" aria-label="'+det+'">'+(es?'<i class="via"></i>':'<i>'+RUO[x.r][0]+'</i>')+(puoi?'<button class="nm" data-esce="'+esc(x.id)+'"':'<span class="nm"')+' title="'+esc(x.n)+(q.length?" · "+q.join(" · "):"")+(puoi?" · tocca per sostituirlo":"")+'"><span>'+nomeCorto(x.n,tutti)+'</span>'+fr+(puoi?"</button>":"</span>")+'<span class="ic">'+(mig?'<b class="mom" title="Migliore in campo">MoM</b>':"")+ics+'</span><span class="vt '+cl+'">'+t+(d?'<em>'+(d>0?"▲":"▼")+'</em>':"")+'</span></div>';
     dentro.forEach(function(y){if(sotto(y)===x.id)riga(y,true)});
   }
   "PDCA".split("").forEach(function(r){dentro.forEach(function(x){if(!x.per&&x.r===r)riga(x,false)})});dentro.forEach(function(x){riga(x,!!x.per)});
@@ -1990,7 +1995,7 @@ function mostra(box,D,Az){
       return legaScelte(c)}
     var tira=c&&D.rigori&&D.da>=D.m-.01;
     var att='<div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'" title="'+ATTT[k][1]+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'</button>'}).join("")+'</div>',rig=D.poi==="rig";
-    var testo=D.fine&&!c?riepilogo(D):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?(D.diretti?"Parità, niente supplementari":"Dopo 120 minuti è ancora parità")+": cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
+    var testo=D.fine&&!c?riepilogo(D)+(D.mom?" Migliore in campo: "+D.mom.n+" ("+nomeDi(D,D.mom.c)+").":""):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?(D.diretti?"Parità, niente supplementari":"Dopo 120 minuti è ancora parità")+": cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
     P.scelte.innerHTML=(D.fine&&!c||tira||rig&&!c?"":att)+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'
       +(D.fine&&!c?"":'<button class="muto" data-anim aria-pressed="'+animato()+'" title="Fai scorrere i minuti">'+ico("supplementari")+'<span class="sr">Fai scorrere i minuti</span></button>')
       +(D.fine&&!c?'<button class="primary" data-z="continua">Continua'+ico("avanti")+'</button>':c?'<button class="primary" data-z="salta">Salta'+ico("fine")+'</button>'
@@ -2774,7 +2779,8 @@ function invecchia(rosa,rng){
       if(es.length)g.a[es[Math.floor(rng()*es.length)]]=Math.round(lim(13+4*rng(),12,Math.max(12,mediaChiave(g)-1)));
     }
     if(g.i>2*PAUSA)g.i-=2*PAUSA;else delete g.i; /* gli infortuni lunghi proseguono */
-    delete g.c;delete g.s;delete g.p;delete g.y; /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
+    if(g.s||g.h){var s=g.s||[],h=(g.h||[0,0,0,0,0]).map(function(x,j){return Math.round((x+(s[j]||0))/2)});if(h[0])g.h=h;else delete g.h}
+    delete g.c;delete g.k;delete g.s;delete g.p;delete g.y; /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
     out.g.push(aggiorna(g));
   });
   via.forEach(function(g){var y=arrivo(out,g.r,rm-6+6*gauss(rng),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
@@ -2875,10 +2881,24 @@ function assist(f,id,rng){
 /* il gol subito è una papera del portiere? In media circa uno su 35; pesano Parata e Carattere */
 var PAPERA=.022;
 function papera(g,rng){return rng()<lim(PAPERA*Math.exp(-.12*(g.a[PAR]-PAR0)-.06*(g.a[CRT]-CAR0)),.008,.15)}
-/* in stagione: g.s = [presenze, somma dei voti, gol, assist]; solo i portieri g.p = [porte inviolate, gol subiti, parate, papere] */
-function segna(g,v,gol,ass){var s=g.s||[0,0,0,0];g.s=[s[0]+1,s[1]+v,s[2]+gol,(s[3]||0)+ass]}
+/* in stagione: g.s = [presenze, somma dei voti, gol, assist, MoM] in tutte le partite; g.k = lo stesso nel solo campionato, più le porte inviolate: serve alle classifiche.
+   g.h = [presenze, somma dei voti, gol, assist, MoM] delle stagioni passate, dimezzate ogni anno: la fama di un giocatore, per il futuro mercato. Solo i portieri g.p = [porte inviolate, gol subiti, parate, papere] */
+function segna(g,v,gol,ass,lega){
+  function piu(s,n){s=s||[];var o=[(s[0]||0)+1,(s[1]||0)+v,(s[2]||0)+gol,(s[3]||0)+ass,s[4]||0];if(n)o.push(s[5]||0);return o}
+  g.s=piu(g.s);if(lega)g.k=piu(g.k,true);
+}
 /* o = {gs, par, pap, d: parte di partita giocata}. La porta inviolata vale con almeno un'ora in campo */
-function segnaPorta(g,o){var s=g.p||[0,0,0,0];g.p=[s[0]+(!o.gs&&o.d>=.66?1:0),s[1]+o.gs,s[2]+o.par,s[3]+o.pap]}
+function segnaPorta(g,o,lega){var s=g.p||[0,0,0,0];if(lega&&g.k&&!o.gs&&o.d>=.66)g.k[5]++;g.p=[s[0]+(!o.gs&&o.d>=.66?1:0),s[1]+o.gs,s[2]+o.par,s[3]+o.pap]}
+/* ---- migliore in campo (MoM, chiesto dall'utente il 22 dicembre 2026) ----
+   l = [{id, c: 0 casa o 1 ospiti, p: portiere, v: voto prima dell'arrotondamento}], d = differenza reti della casa. Di solito è uno di chi ha vinto, perché la vittoria alza già i voti; con un solo gol di scarto lo può togliere un perdente con una gran partita (circa una volta su 15), con più scarto quasi mai; in pareggio si è alla pari.
+   VINCE e GOL = spinta in più a chi ha vinto e per ogni gol di scarto, P = al portiere, che nei voti resta più vicino alla media.
+   Restituisce l'elemento scelto, o null. manca = lato senza giocatori conosciuti (coppe): in quel caso il premio può essere andato a loro */
+var MOM={VINCE:-.6,GOL:.5,CASO:.3,P:.35};
+function migliore1(l,d,rng,manca){
+  if(manca!==undefined){var a=manca?d:-d;if(rng()>(a>0?.88:a<0?.12:.5))return null}
+  var o=null,m=-9;l.forEach(function(x){var a=x.c?-d:d,y=x.v+(a>0?MOM.VINCE+MOM.GOL*Math.min(a,4):0)+(x.p?MOM.P:0)+MOM.CASO*gauss(rng);if(y>m){m=y;o=x}});return o;
+}
+function premia(g,lega){if(!g)return;if(g.s)g.s[4]=(g.s[4]||0)+1;if(lega&&g.k)g.k[4]++}
 /* gol, assist e lavoro del portiere nel voto. o = {gol, ass, par: parate, att: parate attese, pap: papere} */
 function gesti(o){return (o.gol?.35+o.gol:0)+.6*(o.ass||0)+(o.att===undefined?0:.2*lim(o.par-o.att,-4,6))-1.5*(o.pap||0)}
 /* pesi del voto di chi non segna, non serve e non para. Rivisti il 22 dicembre 2026 su richiesta dell'utente: il risultato sposta la media della squadra
@@ -2904,8 +2924,8 @@ function daiVoti(f,p,rng){
     var v=comune(x.p,c,1)+PESI_VOTO.LIV*lim(valEsatto(g,x.p,x.l)-liv,-30,30)
       +gesti({gol:n,ass:a,par:k.par,att:k.att,pap:k.pap})-(x.p==="A"&&!n&&!a?0.6:0)-((p.espulsi||[]).indexOf(g.id)>=0?PESI_VOTO.ROSSO:0)
       +caso(g,x.p)*gauss(rng);
-    v=chiudiVoto(v);voti[g.id]=v;
-    segna(g,v,n,a);
+    if(p.fini)p.fini[g.id]=v;v=chiudiVoto(v);voti[g.id]=v;
+    segna(g,v,n,a,p.lega);
   });
   return voti;
 }
@@ -2915,10 +2935,10 @@ function daiVoti(f,p,rng){
 function votoOra(g,pos,p,z){
   var d=Math.min(1,p.d),w=.15+.85*d;
   var v=comune(pos,p,w)+w*PESI_VOTO.LIV*lim(valEsatto(g,pos)-LIV0-COMP*p.avv,-30,30)+gesti(p)-(pos==="A"&&!p.gol&&!p.ass?0.6*d:0)-(p.rosso?PESI_VOTO.ROSSO:0)+caso(g,pos)*z;
-  return chiudiVoto(v);
+  p.fino=v;return chiudiVoto(v);
 }
 /* registra voti già dati: v = {id: voto}, gol e ass = [id] */
-function segnaVoti(rosa,v,gol,ass){rosa.g.forEach(function(g){if(v[g.id]!==undefined)segna(g,v[g.id],quanti(gol,g.id),quanti(ass,g.id))});return v}
+function segnaVoti(rosa,v,gol,ass,lega){rosa.g.forEach(function(g){if(v[g.id]!==undefined)segna(g,v[g.id],quanti(gol,g.id),quanti(ass,g.id),lega)});return v}
 /* media voto della stagione, null se non ha giocato */
 function mediaVoto(g){return g.s&&g.s[0]?Math.round(100*g.s[1]/g.s[0])/100:null}
 function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"buono":"alle stelle"}
@@ -2926,7 +2946,7 @@ function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"
 /* ---- controllo di una rosa letta da file ----
    Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
 function controlla(rosa){
-  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1},portieri=0;
+  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1},portieri=0;
   function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
   function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
   function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
@@ -2948,7 +2968,8 @@ function controlla(rosa){
     if(typeof g.naz!=="string"||!/^[A-Z]{3}$/.test(g.naz))er.push(q+"nazionalità non valida");
     if(!int(g.eta,14,50))er.push(q+"età non valida");
     if(!num(g.m,0,100))er.push(q+"morale non valido");
-    if(g.s!==undefined&&!(Array.isArray(g.s)&&(g.s.length===3||g.s.length===4&&int(g.s[3],0,1000))&&int(g.s[0],0,200)&&int(g.s[1],g.s[0],10*g.s[0])&&int(g.s[2],0,1000)))er.push(q+"voti non validi");
+    if(g.s!==undefined&&!(Array.isArray(g.s)&&(g.s.length===3||(g.s.length===4||g.s.length===5&&int(g.s[4],0,g.s[0]))&&int(g.s[3],0,1000))&&int(g.s[0],0,200)&&int(g.s[1],g.s[0],10*g.s[0])&&int(g.s[2],0,1000)))er.push(q+"voti non validi");
+    if([["k",6],["h",5]].some(function(y){var z=g[y[0]];return z!==undefined&&!(Array.isArray(z)&&z.length===y[1]&&z.every(function(x){return int(x,0,5000)}))}))er.push(q+"statistiche non valide");
     if(g.p!==undefined&&!(Array.isArray(g.p)&&g.p.length===4&&g.r==="P"&&g.p.every(function(x){return int(x,0,2000)})))er.push(q+"dati del portiere non validi");
     if(g.q!==undefined&&!int(g.q,1,GIORNATE.length))er.push(q+"squalifica non valida");
     if(g.y!==undefined&&!int(g.y,1,99))er.push(q+"ammonizioni non valide");
@@ -3100,7 +3121,7 @@ function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j]
 function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
 
 return {pescaModulo:pescaModulo,POSTI:POSTI,INDOLE:INDOLE,NORMA:NORMA,assegna:assegna,fuoriLato:fuoriLato,PAESI:Object.keys(QUOTE),NAZIONI:function(p){var q=quote(p);return [q.loc].concat(Object.keys(q.altri))},CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
+  invecchia:invecchia,riallinea:riallinea,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
   config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();
 /* Chi è in campo: formazioni, cartellini, infortuni e sostituzioni della partita seguita, e la vita delle rose durante la stagione.
@@ -3202,7 +3223,7 @@ function squadra(W,n,k,lega,pg,prova,eu){
   return {n:n,modulo:f.modulo,suo:r.modulo,aff:insieme(r,f),mano:!!r.f,scelta:r.f?r.f.t.slice():null,moduli:Object.keys(Rosa.MODULI),att:Math.round(10*y.x.attAbs)/10,dif:Math.round(10*y.x.difAbs)/10,
     undici:f.t.map(function(x){return {id:x.g.id,p:x.p,l:x.l,v:Math.round(Rosa.oggi(x.g,x.p,x.l)),lato:x.p!=="P"&&Rosa.fuoriLato(x.g,x.l)>0,meno:Math.max(0,Math.round(Rosa.oggi(x.g,x.g.r))-Math.round(Rosa.oggi(x.g,x.p,x.l)))}}),
     g:r.g.map(function(g){return {id:g.id,n:g.n,naz:g.naz,eta:g.eta,r:g.r,r2:g.r2||"",l:g.l||"",v:g.v,a:g.a.slice(),oggi:Math.round(Rosa.oggi(g,g.r)),cond:Rosa.condizione(g),morale:g.m,umore:Rosa.parolaMorale(g.m),
-      media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,ass:g.s&&g.s[3]||0,porta:g.r==="P"?(g.p||[0,0,0,0]).slice():null,gialli:g.y||0,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g,eu)}})};
+      media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,mom:g.s&&g.s[4]||0,ass:g.s&&g.s[3]||0,porta:g.r==="P"?(g.p||[0,0,0,0]).slice():null,gialli:g.y||0,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g,eu)}})};
 }
 
 /* ---- una squadra in campo ---- */
@@ -3347,8 +3368,8 @@ function porta(S,I,p){
 function registra(rosa,S,p,r){
   var q=giocato(S,p.fine),I=indice(rosa),ids=[],f={t:[]},K=porta(S,I,p);
   S.u.concat(S.t).forEach(function(x){var id=x[0];ids.push(id);if(q[id]>=.2||p.gol.indexOf(id)>=0||p.as.indexOf(id)>=0||p.es.indexOf(id)>=0)f.t.push({g:I[id],p:x[1]})}); /* sotto i 18 minuti niente voto */
-  var voti=p.voti?Rosa.segnaVoti(rosa,p.voti,p.gol,p.as):Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:p.gol,assist:p.as,porta:K,espulsi:p.es,avv:p.avv},r);
-  for(var k in K)Rosa.segnaPorta(I[k],K[k]);
+  var voti=p.voti?Rosa.segnaVoti(rosa,p.voti,p.gol,p.as,!!p.lega):Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:p.gol,assist:p.as,porta:K,espulsi:p.es,avv:p.avv,fini:p.fini={},lega:!!p.lega},r);
+  for(var k in K)Rosa.segnaPorta(I[k],K[k],!!p.lega);
   abitua(rosa,partenza(rosa)); /* conta il modulo preparato, non quelli presi a partita in corso */
   Rosa.aggiornaMorale(rosa,{punti:p.gf>p.gs?3:p.gf===p.gs?1:0,attesi:Rosa.puntiAttesi(p.lf,p.ls),titolari:ids,voti:voti});
   var sq=p.lega?Rosa.squalifiche(rosa,{espulsi:p.es,ammoniti:p.am,lega:p.lega,pg:p.pg},r):{};
@@ -3494,8 +3515,8 @@ function pagella(W,v,c,t,gen){
   S.u.forEach(function(x){if(x[4])per[x[4]]=x[0]});
   function mie(l,id){return l.some(function(x){return x.c===c&&x.g===id&&x.ok===1})}
   var g=S.u.map(function(x){return [x[0],x[1],x[2],x[3]]}).concat(S.t.map(function(x){return [x[0],x[1],x[2],null]})).map(function(x){
-    var G=I[x[0]],da=min(x[2]),a=x[3]===null?null:min(x[3]),es=mie(v.rossi,x[0]),r=gen("voti"+x[0]),z=[],i;for(i=0;i<8;i++)z.push(Rosa.gauss(r));
-    function voto(m){
+    var G=I[x[0]],da=min(x[2]),a=x[3]===null?null:min(x[3]),es=mie(v.rossi,x[0]),r=gen("voti"+x[0]),z=[],i,finale=null;for(i=0;i<8;i++)z.push(Rosa.gauss(r));
+    function voto(m){finale=null;
       var fino=a===null?m:Math.min(a,m),d=(fino-da)/Stat.DUR,o={gf:0,gs:0,lf:lf*d,ls:ls*d,d:d,gol:0,ass:0,rosso:es&&a<=m,avv:avv},s=0;if(fino<=da+1e-6)return null;
       gol.forEach(function(y){if(y.m>fino+1e-6||da>0&&y.m<=da+1e-6)return;if(y.c===c)o.gf++;else o.gs++;if(y.c===c&&y.g===x[0])o.gol++;if(y.c===c&&y.as===x[0])o.ass++});
       if(x[1]==="P"&&G.r==="P"){o.par=PAR.filter(function(y){return (y>da||!da)&&y<=fino+1e-6}).length;o.att=Stat.parate(ls,lf)*d;o.pap=gol.filter(function(y){return y.pp===x[0]&&y.m<=fino+1e-6}).length}
@@ -3503,11 +3524,11 @@ function pagella(W,v,c,t,gen){
       if(d<.2&&!o.gol&&!o.ass&&!o.rosso&&!(da===0&&fino===m&&m<18.8))return null;
       o.rep={D:0,C:0,A:0};for(i=0;i<8;i++){var k=Math.max(0,Math.min(blocco(fino),i+1)-Math.max(blocco(da),i))/Math.sqrt(6);s+=z[i]*k;for(var p in REP)o.rep[p]+=REP[p][i]*k}
       TI.forEach(function(y){if(y.m>fino+1e-6||da>0&&y.m<=da+1e-6)return;o.gioco=(o.gioco||0)+(y.c===c?.1:-.1)}); /* dieci tiri in più o in meno sono il massimo */
-      return Rosa.votoOra(G,S.z&&S.z[x[0]]||x[1],o,s);
+      var y=Rosa.votoOra(G,S.z&&S.z[x[0]]||x[1],o,s);finale=o.fino;return y;
     }
     return {id:x[0],n:G.n,r:x[1],da:da,a:a,per:per[x[0]]||"",gol:gol.filter(function(y){return y.c===c&&y.g===x[0]}).map(function(y){return y.m}),ass:gol.filter(function(y){return y.c===c&&y.as===x[0]}).map(function(y){return y.m}),
       par:x[1]==="P"&&G.r==="P"?PAR.filter(function(y){return (y>da||!da)&&(a===null||y<=a)}):null,pap:gol.filter(function(y){return y.pp===x[0]}).map(function(y){return y.m}),am:mie(v.gialli,x[0]),es:es,inf:mie(v.inf,x[0]),
-      v:tagli.map(function(m){return [m,voto(m)]})};
+      v:tagli.map(function(m){return [m,voto(m)]}),f:finale}; /* f = voto finora prima dell'arrotondamento */
   });
   return {n:S.n,modulo:S.m,g:g,p:panchina(rosa,S).map(function(y){return {n:y.n,r:y.r}})};
 }
@@ -3520,8 +3541,9 @@ function chiudi(W,v,s,forze,lega,pg,r){
     var inf={};miei(v.inf).forEach(function(z){inf[z.g]=z.s});
     var R=registra(rosaDi(W,x[1].n),x[1],{gf:s[k],gs:s[1-k],lf:k?v.st.la:v.st.lh,ls:k?v.st.lh:v.st.la,avv:forze[1-k],gol:v.ev.filter(function(e){return e.k==="gol"&&e.c===c&&e.g}).map(id),as:v.ev.filter(function(e){return e.k==="gol"&&e.c===c&&e.as}).map(function(e){return e.as}),sub:subiti(v,c),par:parati(v,c),
       es:miei(v.rossi).map(id),am:miei(v.gialli).map(id),inf:inf,voti:v.voti&&v.voti[c],fine:v.sup?4/3:1,lega:lega,pg:pg},r);
+    if(v.mom&&v.mom.c===c)Rosa.premia(indice(rosaDi(W,x[1].n))[v.mom.id],!!lega);
     if(W.mio&&W.mio.n===x[1].n)novita(W,{pr:W.pr,eu:lega?0:1,casa:k?0:1,avv:nomi(W,v)[1-k],gf:s[k],gs:s[1-k],gol:v.ev.filter(function(e){return e.k==="gol"&&e.c===c&&e.g}).map(function(e){return [e.g,Math.max(1,Math.ceil(min(e.t))),e.as||""]}),porta:porte(R.porta),
-      voti:R.voti,sv:R.sv,am:miei(v.gialli).map(id),es:miei(v.rossi).map(id),inf:R.inf,squal:R.squal})});
+      voti:R.voti,sv:R.sv,mom:v.mom?{id:v.mom.id,n:v.mom.n,io:v.mom.c===c?1:0}:null,am:miei(v.gialli).map(id),es:miei(v.rossi).map(id),inf:R.inf,squal:R.squal})});
 }
 function porte(K){var o={},k;for(k in K)o[k]=[K[k].gs,K[k].par,K[k].pap];return o}
 /* W.mio.nov = cosa è successo alla squadra dell'utente nell'ultima settimana giocata: una voce per partita, coppa prima del campionato */
@@ -3544,8 +3566,34 @@ function aCoseFatte(rosa,lega,p,r){
     chi=alPosto(S,x.g);if(!chi)return;
     if(x.k==="g"){if(!am[chi]){am[chi]=1;gia.push(chi)}return}
     es.push(chi);S.t.forEach(function(y,j){if(y[0]===chi)i=j});togli(S,i,x.t);ripara(rosa,I,S,x.t)});
-  registra(rosa,S,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,avv:p.avv,gol:gol,as:as,sub:sub,par:par,es:es,am:gia,fine:1,lega:camp?lega:undefined,pg:p.pg},r);
-  return S;
+  var q=p.R={gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,avv:p.avv,gol:gol,as:as,sub:sub,par:par,es:es,am:gia,fine:1,lega:camp?lega:undefined,pg:p.pg};registra(rosa,S,q,r);
+  p.es=es;return S;
+}
+
+/* MoM di una partita tra gli altri: rose e p di aCoseFatte per i due lati, null dove la rosa non c'è. Gli espulsi non lo vincono */
+function premio(R,P,d,lega,r){
+  var l=[],manca=!R[0]?0:!R[1]?1:undefined;P.forEach(function(p,c){if(!p)return;var I=indice(R[c]);for(var id in p.R.fini)if(p.es.indexOf(id)<0)l.push({id:id,c:c,p:I[id].r==="P",v:p.R.fini[id]})});
+  var x=Rosa.migliorInCampo(l,d,r,manca);if(x)Rosa.premia(indice(R[x.c])[x.id],lega);return x;
+}
+/* MoM della partita seguita, a gara finita: {id, c: "h"|"a", n} o null. Dipende solo dai voti e dal seme: quello mostrato è quello registrato */
+function mom(W,v,gen){
+  if(!v.campo)return null;var l=[],n={},T=v.sup?4/3:1,manca=!v.campo.h?0:!v.campo.a?1:undefined,s=[v.st.gh+(v.sup?v.sup.gh:0),v.st.ga+(v.sup?v.sup.ga:0)];
+  ["h","a"].forEach(function(c,k){var p=pagella(W,v,c,T,gen);if(p)p.g.forEach(function(x){n[x.id]=x.n;if(x.f!==null&&!x.es)l.push({id:x.id,c:k,p:x.r==="P",v:x.f})})});
+  var x=Rosa.migliorInCampo(l,s[0]-s[1],gen("mom"),manca);return x&&{id:x.id,c:x.c?"a":"h",n:n[x.id]};
+}
+
+/* ---- classifiche individuali di un campionato (solo partite di campionato, g.k) ----
+   tipo: "gol", "ass", "voto", "mom", "porta" (portieri: porte inviolate). Restituisce [{pos, id, n, r, sq, pg, gol, ass, media, mom, inv}] in ordine; a pari merito conta chi ha giocato meno, poi la media voto.
+   Per la media voto serve metà delle partite della propria squadra, per le porte inviolate un terzo */
+function graduatoria(W,id,tipo){
+  var l=W.leghe[id],o=[],G=l.teams.map(function(){return 0});if(!W.rose)return o;
+  for(var i=0;i<l.played;i++)l.cal[i].forEach(function(m){G[m.h]++;G[m.a]++});
+  l.teams.forEach(function(t,i){var R=rosaDi(W,t.n);if(R)R.g.forEach(function(g){var k=g.k;if(!k||!k[0])return;
+    o.push({id:g.id,n:g.n,r:g.r,sq:t.n,pg:k[0],gol:k[2],ass:k[3],media:k[1]/k[0],mom:k[4],inv:k[5],q:k[0]/Math.max(1,G[i])})})});
+  var K={gol:"gol",ass:"ass",voto:"media",mom:"mom",porta:"inv"}[tipo];
+  o=o.filter(function(x){return tipo==="voto"?x.q>=.5:tipo==="porta"?x.r==="P"&&x.q>=1/3:x[K]>0});
+  o.sort(function(a,b){return b[K]-a[K]||(tipo==="voto"?b.pg-a.pg:a.pg-b.pg)||b.media-a.media||a.n.localeCompare(b.n)});
+  o.forEach(function(x,i){x.pos=i&&o[i-1][K]===x[K]?o[i-1].pos:i+1});return o;
 }
 
 /* ---- le rose nella stagione ---- */
@@ -3589,7 +3637,7 @@ function gareCoppa(W,L,esito,v,chiave,leggi){
   return function(){L.forEach(function(m,k){
     var r=World.gen.apply(null,[W,"campo"].concat(chiave,[m.c,m.t,m.p,k])),R=[rosaDi(W,m.h),rosaDi(W,m.a)];if(!R[0]&&!R[1])return;
     if(esito&&m.h===esito.h&&m.a===esito.a){chiudi(W,v,[esito.gh+(esito.s?esito.s[0]:0),esito.ga+(esito.s?esito.s[1]:0)],avv[k],undefined,0,r);return}
-    var y=leggi(m);R.forEach(function(z,j){if(z)aCoseFatte(z,"eu",{gf:y[j],gs:y[1-j],lf:x[k][j],ls:x[k][1-j],avv:avv[k][1-j]},r)})})};
+    var y=leggi(m),P=R.map(function(z,j){if(!z)return null;var p={gf:y[j],gs:y[1-j],lf:x[k][j],ls:x[k][1-j],avv:avv[k][1-j]};aCoseFatte(z,"eu",p,r);return p});premio(R,P,y[0]-y[1],false,World.gen.apply(null,[W,"mom"].concat(chiave,[m.c,m.t,m.p,k])))})};
 }
 /* turno di coppa della settimana s, se non è già stato giocato. esito e v: partita dell'utente */
 function coppa(W,s,esito,v){
@@ -3610,7 +3658,7 @@ function inData(W,LEGHE,k,esito,v,fai){
   Object.keys(att).forEach(function(id){var l=W.leghe[id],g=l.played-1;
     l.cal[g].forEach(function(m,k){var r=World.gen(W,"campo",id,g,k),x=att[id][k];
       if(v&&esito&&esito.id===id&&esito.k===k&&v.campo){chiudi(W,v,[m.gh,m.ga],x[1],id,g+1,r);return}
-      [[m.h,m.gh,m.ga],[m.a,m.ga,m.gh]].forEach(function(y,j){aCoseFatte(rosaDi(W,l.teams[y[0]].n),id,{gf:y[1],gs:y[2],lf:x[0][j],ls:x[0][1-j],avv:x[1][1-j],pg:g+1},r)})})});
+      var R=[rosaDi(W,l.teams[m.h].n),rosaDi(W,l.teams[m.a].n)],P=[[m.gh,m.ga],[m.ga,m.gh]].map(function(y,j){var p={gf:y[0],gs:y[1],lf:x[0][j],ls:x[0][1-j],avv:x[1][1-j],pg:g+1};aCoseFatte(R[j],id,p,r);return p});premio(R,P,m.gh-m.ga,true,World.gen(W,"mom",id,g,k))})});
   if(poi)poi();
 }
 /* metà settimana dopo le coppe: turni infrasettimanali di campionato e spareggi. Non fa nulla se non ce ne sono o se sono già stati giocati. esito e v: partita dell'utente */
@@ -3641,7 +3689,7 @@ function novOk(l){
   function mappa(o,f){return !!o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).every(function(k){return id(k)&&f(o[k])})}
   return Array.isArray(l)&&l.length<=2&&l.every(function(x){return !!x&&int(x.pr,0,2*World.SETT+3)&&int(x.eu,0,1)&&int(x.casa,0,1)&&typeof x.avv==="string"&&x.avv.length<=60&&!/[<>"`]/.test(x.avv)&&int(x.gf,0,99)&&int(x.gs,0,99)
     &&Array.isArray(x.gol)&&x.gol.every(function(y){return Array.isArray(y)&&(y.length===2||y.length===3&&(y[2]===""||id(y[2])))&&id(y[0])&&int(y[1],1,140)})&&(x.porta===undefined||mappa(x.porta,function(y){return Array.isArray(y)&&y.length===3&&y.every(function(z){return int(z,0,99)})}))&&(x.sv===undefined||Array.isArray(x.sv)&&x.sv.every(id))&&Array.isArray(x.am)&&x.am.every(id)&&Array.isArray(x.es)&&x.es.every(id)
-    &&mappa(x.voti,function(y){return int(y,1,10)})&&mappa(x.inf,function(y){return int(y,1,34)})&&mappa(x.squal,function(y){return !!y&&int(y.q,1,4)&&(y.per==="rosso"||y.per==="gialli")})});
+    &&(x.mom===undefined||x.mom===null||id(x.mom.id)&&int(x.mom.io,0,1)&&typeof x.mom.n==="string"&&x.mom.n.length<=60&&!/[<>"`]/.test(x.mom.n))&&mappa(x.voti,function(y){return int(y,1,10)})&&mappa(x.inf,function(y){return int(y,1,34)})&&mappa(x.squal,function(y){return !!y&&int(y.q,1,4)&&(y.per==="rosso"||y.per==="gialli")})});
 }
 /* ---- controllo dei dati letti da file: null se va bene ---- */
 function controlla(W){
@@ -3667,7 +3715,7 @@ function controlla(W){
   return null;
 }
 return {mezza:mezza,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
-  proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
+  proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
 })(Engine,World,Rosa,Coppe,PartitaStat,Spareggi);
 /* Grafica della formazione: campo dalla propria porta alla trequarti avversaria, tessere dei giocatori e righe dei panchinari.
    Solo disegno: scelte e controlli restano in page.html (carFormazione). Ogni giocatore mostra bandiera, reparti che può coprire,
@@ -3839,6 +3887,8 @@ function gol(W,chi,t,rg){var v=W.live,e={t:t,k:"gol",c:chi,p:totale(v).join("-")
 function prendi(W,att,solo){var v=W.live;if(!ATT[att])return;if(solo&&att!==v.att&&tempo(v)>0)Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att}
 /* pagelle fin qui: {h, a}, ognuna null se la squadra non ha una rosa */
 function pagelle(W){var v=W.live;return {h:Campo.pagella(W,v,"h",tempo(v),genCampo(W)),a:Campo.pagella(W,v,"a",tempo(v),genCampo(W))}}
+/* migliore in campo della partita seguita, a gara finita */
+function mom(W){return Campo.mom(W,W.live,genCampo(W))}
 function tempo(v){return v.sup?1+v.sup.t/3:v.st.t}
 /* mossa da proporre all'utente se sceglie att (Campo.proposta): cambio, modulo nuovo o tutti e due; null se non c'è. Non modifica nulla */
 function proposta(W,att){var v=W.live;return v&&ATT[att]&&!finita(W)&&manca(W)!=="rig"?Campo.proposta(W,v,v.casa?"h":"a",tempo(v),att):null}
@@ -3920,7 +3970,7 @@ function auto(W){
 function finoAllaFine(W){while(!passo(W,auto(W),true));}
 /* registra il risultato: la settimana si completa per tutte le leghe. In Europa si passano anche supplementari e rigori */
 function chiudi(W,LEGHE){
-  var v=W.live;if(!v||!finita(W))return false;v.voti=Campo.votiFinali(W,v,genCampo(W)); /* restano i voti mostrati */
+  var v=W.live;if(!v||!finita(W))return false;v.voti=Campo.votiFinali(W,v,genCampo(W));v.mom=Campo.mom(W,v,genCampo(W)); /* restano i voti mostrati */
   var x=v.eu?{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null}:{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga},k=v.eu?v.eu.slot||2*v.eu.sett:World.quando(W.leghe[v.id],v.g);
   W.live=null;
   if(v.eu&&!v.eu.slot)Campo.coppa(W,v.eu.sett,x,v);else if(k%2===0)Campo.mezza(W,LEGHE,x,v); /* la settimana finisce con il fine settimana */
@@ -4000,7 +4050,7 @@ function controlla(W,LEGHE){
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,daIniziare:daIniziare,annulla:annulla,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,candidati:candidati,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,daIniziare:daIniziare,annulla:annulla,passo:passo,pagelle:pagelle,mom:mom,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,candidati:candidati,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
 })(Engine,World,PartitaStat,Coppe,Campo,Spareggi);
 
 </script>
@@ -4365,12 +4415,22 @@ function render(){
       +(Fi.gare.length?'<div class="gare">'+Fi.gare.map(function(g){return '<span>'+esc(g.nome)+': '+esc(g.a)+'–'+esc(g.b)+' <strong>'+esc(g.ris)+'</strong>'+(g.nota?' '+esc(g.nota):'')+' → '+esc(g.v)+'</span>'}).join("")+'</div>':'');
     box.hidden=false;
   }else{var sp=fine?spareggiDi(cur):"";box.innerHTML='<div><b>'+esc(L.teams[t[0].i].n)+' campione</b><span>Playoff, playout e spareggi: settimane 47-50</span></div>'+sp;box.hidden=!fine}
-  renderRound();renderStoria();
+  $("gradu").hidden=!W.rose;if(W.rose)gradua($("gradu"),cur);renderRound();renderStoria();
 }
 /* playoff, playout e spareggi del paese della lega id, giocati e in programma */
 function spareggiDi(id){
   var g=W.sp?W.sp.g.filter(function(m){return m.id.slice(0,3)===id.slice(0,3)}):[];if(!g.length)return"";
   return '<div class="gare">'+g.map(function(m){return '<span>'+esc(LEAGUES[m.id].name)+' · '+esc(m.nome)+': '+esc(m.h)+'–'+esc(m.a)+' <strong>'+(m.r1?m.r1.join("–")+(m.r2?", ritorno "+m.r2[1]+"–"+m.r2[0]:""):"settimana "+(Spareggi.slot(m.t)>>1))+'</strong>'+(m.d?' ai rigori':m.s?' dopo i supplementari':'')+(m.v?' → '+esc(m.v):'')+'</span>'}).join("")+'</div>';
+}
+/* classifiche individuali della lega id: marcatori, assist, media voto, migliore in campo, portieri. I giocatori dell'utente sono evidenziati e compaiono anche se fuori dai primi */
+var GRAD=[["gol","Marcatori"],["ass","Assist"],["voto","Media voto"],["mom","MoM"],["porta","Portieri"]],gradT="gol",GRADN=15;
+function gradua(box,id){
+  var l=Campo.graduatoria(W,id,gradT),mio=W.mio&&W.mio.n,su=l.slice(0,GRADN),giu=l.slice(GRADN).filter(function(x){return x.sq===mio}).slice(0,3),po=gradT==="porta";
+  function c(k,x){return '<td'+(k===gradT?' class="pt"':'')+'>'+x+'</td>'}function t(k,a,b){return '<th title="'+b+'"'+(k===gradT?' aria-sort="descending"':'')+'>'+a+'</th>'}
+  function r(x){return '<tr'+(x.sq===mio?' class="mia"':'')+'><td class="pos">'+x.pos+'</td><td class="club" title="'+esc(x.n+", "+x.sq)+'">'+Stemmi.di(x.sq,"p")+'<span class="gn"><b>'+esc(x.n)+'</b><small>'+esc(x.sq)+'</small></span></td>'+c("",x.pg)+(po?c("porta",x.inv):c("gol",x.gol)+c("ass",x.ass))+c("voto",fmt(x.media,2))+c("mom",x.mom)+'</tr>'}
+  box.innerHTML='<h2>Classifiche dei giocatori · '+esc(LEAGUES[id].name)+' '+anno(id)+'</h2><div class="att gradt" role="group" aria-label="Classifica">'+GRAD.map(function(x){return '<button data-gr="'+x[0]+'" aria-pressed="'+(x[0]===gradT)+'">'+x[1]+'</button>'}).join("")+'</div>'
+    +(l.length?'<div class="tablebox"><table class="ros grad"><thead><tr><th></th><th class="l">Giocatore</th>'+t("","Pr","Presenze con voto")+(po?t("porta","Inv","Porte inviolate"):t("gol","Gol","Gol")+t("ass","Ass","Assist"))+t("voto","Voto","Media voto")+t("mom","MoM","Volte migliore in campo")+'</tr></thead><tbody>'+su.map(r).join("")+(giu.length?'<tr class="gru"><th colspan="7"><span>I tuoi, più in basso</span></th></tr>'+giu.map(r).join(""):'')+'</tbody></table></div><p style="color:var(--muted);font-size:12.5px;margin-top:8px">Solo partite di campionato.'+(gradT==="voto"?" Serve il voto in almeno metà delle partite.":po?" Serve il voto in almeno un terzo delle partite.":"")+'</p>':'<p>Compaiono dopo la prima giornata.</p>');
+  Array.prototype.forEach.call(box.querySelectorAll("[data-gr]"),function(b){b.onclick=function(){gradT=b.getAttribute("data-gr");gradua(box,id);box.querySelector('[data-gr="'+gradT+'"]').focus({preventScroll:true})}});
 }
 function renderStoria(){
   var h="",a=W.albo;
@@ -4487,7 +4547,7 @@ function parPerc(g){var q=g.porta;return q&&q[1]+q[2]?100*q[2]/(q[1]+q[2]):null}
 function neutro(f){return function(g){var x=f(g);return x===null?"":x||(g.pres?0:"–")}}
 var COLR=[["eta","Età","Età",function(g){return g.eta}],["v","Val","Valore",function(g){return g.v},0,"pt"],["m","Morale","Morale",function(g){return g.morale},function(g){return esc(g.umore)}],
   ["pr","Pres","Presenze con voto",function(g){return g.pres},function(g){return g.pres||"–"},"sta"],["vo","Voto","Media voto",function(g){return g.media||0},function(g){return g.media===null?"–":"<b>"+fmt(g.media,2)+"</b>"}],
-  ["go","Gol","Gol fatti",function(g){return g.gol},function(g){return g.gol||"–"}],["as","Assist","Assist",function(g){return g.ass},function(g){return g.ass||"–"}],["gi","Gialli","Ammonizioni in campionato",function(g){return g.gialli},function(g){return g.gialli||"–"}]]
+  ["go","Gol","Gol fatti",function(g){return g.gol},function(g){return g.gol||"–"}],["as","Assist","Assist",function(g){return g.ass},function(g){return g.ass||"–"}],["mo","MoM","Volte migliore in campo",function(g){return g.mom},function(g){return g.mom||"–"}],["gi","Gialli","Ammonizioni in campionato",function(g){return g.gialli},function(g){return g.gialli||"–"}]]
   .concat([["su","Subiti","Portieri: gol subiti",1],["in","Inviolate","Portieri: partite senza subire gol",0],["pa","Parate","Portieri: parate",2]].map(function(x){return [x[0],x[1],x[2],numP(x[3]),neutro(numP(x[3])),x[3]===1?"sta":""]}),
   [["pp","Par %","Portieri: tiri in porta parati, in percentuale",parPerc,function(g){var x=parPerc(g);return x===null?g.porta?"–":"":n0(x)+"%"}],["pe","Papere","Portieri: gol subiti per un proprio errore",numP(3),neutro(numP(3))]]);
 /* ordRosa = colonna, versoR = 1 dal più alto, -1 dal più basso */
@@ -4584,10 +4644,10 @@ function pagelle(u){
   var r=(W.mio.nov||[]).filter(function(x){return x.pr===u.slot&&!!x.eu===!!u.eu})[0];if(!r)return"";
   var I={};W.rose[W.mio.n].g.forEach(function(g){I[g.id]=g});function n(id){return I[id]?esc(I[id].n):""}
   var inf=Object.keys(r.inf),sq=Object.keys(r.squal),v=Object.keys(r.voti).filter(n).sort(function(a,b){return r.voti[b]-r.voti[a]||"PDCA".indexOf(I[a].r)-"PDCA".indexOf(I[b].r)});
-  return (r.gol.length?'<p style="font-size:13.5px">Gol: '+r.gol.map(function(g){return '<b>'+n(g[0])+"</b> "+g[1]+"'"+(g[2]===undefined?"":g[2]?" (assist "+n(g[2])+")":" (senza assist)")}).join(", ")+'.</p>':'')
+  return (r.mom?'<p style="font-size:13.5px">Migliore in campo: <b>'+esc(r.mom.n)+'</b>'+(r.mom.io?'':' ('+esc(r.avv)+')')+'.</p>':'')+(r.gol.length?'<p style="font-size:13.5px">Gol: '+r.gol.map(function(g){return '<b>'+n(g[0])+"</b> "+g[1]+"'"+(g[2]===undefined?"":g[2]?" (assist "+n(g[2])+")":" (senza assist)")}).join(", ")+'.</p>':'')
     +Object.keys(r.porta||{}).filter(n).map(function(x){var q=r.porta[x];return '<p style="font-size:13.5px">In porta: '+n(x)+', '+(q[0]?q[0]===1?"1 gol subito":q[0]+" gol subiti":"porta inviolata")+', '+(q[1]===1?"1 parata":q[1]+" parate")+(q[2]?q[2]===1?", una papera":", "+q[2]+" papere":"")+'.</p>'}).join("")
     +(inf.length?'<p style="font-size:13.5px;color:var(--rel)">Infortunati: '+inf.map(function(x){return n(x)+" ("+settim(Math.max(1,r.inf[x]>>1))+")"}).join(", ")+'.</p>':'')+(sq.length?'<p style="font-size:13.5px;color:var(--rel)">Squalificati: '+sq.map(function(x){return n(x)+" ("+giornate(r.squal[x].q)+")"}).join(", ")+'.</p>':'')
-    +(v.length?'<details class="scat"><summary>Voti</summary><div class="tablebox" style="border:0"><table class="ros"><thead><tr><th>R</th><th class="l">Giocatore</th><th>Gol</th><th>Ass</th><th>Voto</th></tr></thead><tbody>'+v.concat((r.sv||[]).filter(n)).map(function(x){return '<tr><td class="ru">'+Formazione.SIGLA[I[x].r]+'</td><td class="club">'+n(x)+(r.am.indexOf(x)>=0?'<span class="stt gi">giallo</span>':'')+(r.es.indexOf(x)>=0?'<span class="stt no">espulso</span>':'')+'</td><td>'+(r.gol.filter(function(g){return g[0]===x}).length||"")+'</td><td>'+(r.gol.filter(function(g){return g[2]===x}).length||"")+'</td><td class="pt">'+(r.voti[x]||'<small title="Meno di 18 minuti in campo">s.v.</small>')+'</td></tr>'}).join("")+'</tbody></table></div></details>':'');
+    +(v.length?'<details class="scat"><summary>Voti</summary><div class="tablebox" style="border:0"><table class="ros"><thead><tr><th>R</th><th class="l">Giocatore</th><th>Gol</th><th>Ass</th><th>Voto</th></tr></thead><tbody>'+v.concat((r.sv||[]).filter(n)).map(function(x){return '<tr><td class="ru">'+Formazione.SIGLA[I[x].r]+'</td><td class="club">'+n(x)+(r.mom&&r.mom.io&&r.mom.id===x?'<span class="stt mm">MoM</span>':'')+(r.am.indexOf(x)>=0?'<span class="stt gi">giallo</span>':'')+(r.es.indexOf(x)>=0?'<span class="stt no">espulso</span>':'')+'</td><td>'+(r.gol.filter(function(g){return g[0]===x}).length||"")+'</td><td>'+(r.gol.filter(function(g){return g[2]===x}).length||"")+'</td><td class="pt">'+(r.voti[x]||'<small title="Meno di 18 minuti in campo">s.v.</small>')+'</td></tr>'}).join("")+'</tbody></table></div></details>':'');
 }
 function carCalendario(c){
   var l=Agenda.partite(W,W.mio.n),p=l.filter(function(x){return !x.fatta})[0];
@@ -4599,7 +4659,7 @@ function testaCls(){return '<thead><tr><th></th><th class="l" style="padding-lef
 function carClassifica(c){
   var x=Agenda.posto(W,LEAGUES,W.mio.n),L=LEAGUES[x.id],st=S[x.id],G=st.cal.length,eu=Coppe.cammino(W,W.mio.n),cn=Coppe.camminoNaz(W,W.mio.n)||Coppe.entra(W,W.mio.n);if(gCar===null)gCar=Math.max(1,st.played);
   c.innerHTML='<div class="cols"><section><h2>'+esc(L.name)+' '+anno(x.id)+'</h2><div class="tablebox"><table>'+testaCls()+'<tbody>'+righe(L,x.tab)+'</tbody></table></div>'
-    +(eu||cn?'<div class="rowact" style="margin-top:12px">'+(eu?'<button id="cEur">Vai a '+esc(Coppe.NOMI[eu.c])+'</button>':'')+(cn?'<button id="cNaz">Vai a '+esc(Coppe.NOMI[cn.c])+'</button>':'')+'</div>':'')+'</section><section><h2>Risultati</h2><div class="roundnav"><button id="cgp" aria-label="Giornata precedente"'+(gCar<=1?" disabled":"")+'>‹</button><div class="lbl">Giornata '+gCar+' · sett. '+st.sett[gCar-1]+'</div><button id="cgn" aria-label="Giornata successiva"'+(gCar>=G?" disabled":"")+'>›</button></div><div class="partite">'+giornata(L,st,gCar)+'</div></section></div>'+(W.sp?'<section class="card" style="margin-top:14px"><h2>Playoff, playout e spareggi</h2>'+spareggiDi(x.id)+'</section>':'');
+    +(eu||cn?'<div class="rowact" style="margin-top:12px">'+(eu?'<button id="cEur">Vai a '+esc(Coppe.NOMI[eu.c])+'</button>':'')+(cn?'<button id="cNaz">Vai a '+esc(Coppe.NOMI[cn.c])+'</button>':'')+'</div>':'')+'</section><section><h2>Risultati</h2><div class="roundnav"><button id="cgp" aria-label="Giornata precedente"'+(gCar<=1?" disabled":"")+'>‹</button><div class="lbl">Giornata '+gCar+' · sett. '+st.sett[gCar-1]+'</div><button id="cgn" aria-label="Giornata successiva"'+(gCar>=G?" disabled":"")+'>›</button></div><div class="partite">'+giornata(L,st,gCar)+'</div></section></div>'+(W.sp?'<section class="card" style="margin-top:14px"><h2>Playoff, playout e spareggi</h2>'+spareggiDi(x.id)+'</section>':'')+(W.rose?'<section id="cGradu" style="margin-top:18px"></section>':'');if(W.rose)gradua($("cGradu"),x.id);
   su("cgp",function(){gCar--;carClassifica(c)});su("cgn",function(){gCar++;carClassifica(c)});su("cEur",function(){eurC=eu.c;eurT=null;setView("eur")});su("cNaz",function(){eurC=cn.c;eurT=null;setView("eur")});
 }
 function carSocieta(c){
@@ -4679,7 +4739,7 @@ function renderLive(box){
     casa:m.h,ospiti:m.a,comp:e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno:e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length,
     andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,durata:sup||st.fine&&k&&k!=="rig"?124:undefined,diretti:!!e&&!!e.dir,poi:st.fine?k:"",rigori:v.rig,passa:Carriera.passa(W),coppa:!!e&&e.t==="FI",
     fase:v.rig?"Dopo i rigori":fine&&sup?"Dopo i supplementari":k==="rig"?"Si va ai rigori":st.fine&&k&&!sup?"Si va ai supplementari":undefined,
-    pag:v.campo?Carriera.pagelle(W):null,
+    pag:v.campo?Carriera.pagelle(W):null,mom:fine?Carriera.mom(W):null,
     ev:v.ev.map(function(e){return {m:minuti(e.t),k:e.k,c:e.c,p:e.p,n:e.n,x:e.x,an:e.an,pn:e.pn,por:e.por}}),
     altre:g.map(function(x,k){return {h:x.h,a:x.a,gol:v.altre[k].map(function(e){return {m:minuti(e.t),c:e.c}})}}).filter(function(x,k){return k!==v.k})},
    {att:function(a){v.att=a;if(Carriera.daIniziare(W))W.mio.att=a;salva()},indietro:function(){Carriera.annulla(W);schedaCar="for";salva();renderCar();scrollTo(0,0)},sigle:Formazione.sigle,candidati:function(id){return Carriera.candidati(W,id)},proposta:function(a){return Carriera.proposta(W,a)},sostituisci:function(a){Carriera.sostituisci(W,a);salva();renderCar()},distinta:function(){return Carriera.campo(W)},cambio:function(e,n){var x=Carriera.cambio(W,e,n);if(!x){salva();renderCar()}return x},riprendi:function(){vaiAvanti(v.att)},continua:finita,

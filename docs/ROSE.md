@@ -297,3 +297,13 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 4. La forma stagionale va sommata al risultato di `forzaDa`, non alla forza tarata.
 5. In pagina: segnare gli squalificati (`g.q`), gli infortunati (`Rosa.settimaneFuori`) e i diffidati (`Rosa.diffidato`).
 6. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.
+
+## Migliore in campo e classifiche dei giocatori (22 dicembre 2026, chiesto dall'utente)
+
+- **MoM**: un premio per ogni partita con le rose, coppe comprese. `Rosa.migliorInCampo` confronta i voti prima dell'arrotondamento di tutti e 22 (più i subentrati con voto), con una piccola parte di caso. Gli espulsi non lo vincono. Una spinta a parte (`MOM.P`) tiene in gara i portieri, che hanno voti più vicini alla media.
+- **Chi lo vince**, su tre stagioni di tutte le leghe: con un gol di scarto uno sconfitto nel 6-8% dei casi, con due gol circa 0,3%, con tre mai; in pareggio alla pari. Per ruolo circa A 43%, M 36%, D 16%, P 5%.
+- **Nelle coppe** contro club senza rosa il premio può andare a uno sconosciuto (88% se hanno vinto, 50% in pareggio, 12% se hanno perso) e non si registra.
+- **Dati**: `g.s` = [presenze, somma voti, gol, assist, MoM] in tutte le gare; `g.k` = lo stesso nel solo campionato, più le porte inviolate; `g.h` = stagioni passate, dimezzate ogni anno. Partita seguita: `Carriera.mom(W)`; ultima gara in `W.mio.nov[].mom`.
+- **Classifiche**: `Campo.graduatoria(W, lega, tipo)` con gol, assist, media voto (almeno metà delle gare), MoM, porte inviolate (almeno un terzo). In pagina sotto la classifica, in Carriera e in Campionati. Funzionano per tutte le 20 leghe, perché in carriera ogni partita ha già i suoi marcatori, assist e voti. Nei Campionati senza squadra non ci sono rose e quindi nemmeno classifiche.
+- **Numeri a fine stagione** (Serie A, Premier, Liga; tre semi): capocannoniere 18-28 gol, quinto 13-19, decimo 12-16; primo negli assist 10-16; miglior media voto 7,1-7,6; MoM del primo 8-11.
+- **Uso previsto nel mercato** (da fare): il prezzo parte dal valore del giocatore; `g.h` e `g.k` danno la **fama**, cioè quante volte è MoM per presenza rispetto alla media (circa 1 su 26), attenuata se ha giocato poco, più lo scarto della media voto. Così chi ha caratteristiche modeste ma è spesso MoM costa di più e attira squadre più forti.
