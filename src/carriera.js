@@ -125,6 +125,9 @@ function stili(W){var v=W.live;if(v.eu)return [v.eu.h,v.eu.a].map(function(n){re
 function statistiche(W){var v=W.live;return v.stat||(v.st.t>0?Stat.ricostruisci(v,genStat(W),FINE,stili(W)):v.stat={tr:[],ti:[],gi:[],mo:[]})}
 /* vantaggio dell'utente in questo momento: nel ritorno di coppa conta il risultato complessivo */
 function vantaggio(v){var an=v.eu&&v.eu.and||[0,0],s=v.sup||{gh:0,ga:0};return (v.st.gh+s.gh+an[0]-v.st.ga-s.ga-an[1])*(v.casa?1:-1)}
+/* prima del calcio d'inizio: si può tornare alla formazione e ricominciare da capo, il mondo è fermo alla vigilia */
+function daIniziare(W){var v=W.live;return !!v&&!v.passi&&!v.st.t}
+function annulla(W){if(!daIniziare(W))return false;W.live=null;return true}
 /* gioca fino alla prossima pausa: fine del tratto, oppure un gol. Restituisce true se la partita è finita */
 function passo(W,att,solo){
   var v=W.live,st=v.st;if(finita(W))return true;statistiche(W);if(st.fine)return oltre(W,att,solo);var ng=v.ev.length;
@@ -265,6 +268,6 @@ function controlla(W,LEGHE){
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,daIniziare:daIniziare,annulla:annulla,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./spareggi.js"):Spareggi);
 if(typeof module!=="undefined")module.exports=Carriera;

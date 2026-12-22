@@ -8,6 +8,7 @@
             rigori: {p: chi comincia, h:[1,0,…], a:[…]}, passa: "h"|"a" se la gara decide il turno, coppa: true se è la finale
             pag: {h, a} da Carriera.pagelle: giocatori con il voto a ogni blocco; null se la squadra non ha una rosa
             (azioni facoltative per i cambi: distinta() da Carriera.campo, cambio(idEsce, idEntra) -> null o motivo del rifiuto)
+            via: true prima del calcio d'inizio: solo formazioni e scelta di come cominciare (azione in più: indietro())
      azioni att(k), riprendi(), finoAllaFine(), continua() */
 var PartitaVista=(function(Stat,Colori,Stemmi,Sigle){
 "use strict";
@@ -64,6 +65,10 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 +'.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ctl .att{display:inline-flex;gap:0;margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ctl .att button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:0;padding:8px 13px;font-size:13px;white-space:nowrap}.ctl .att button+button{border-left:1px solid var(--line)}.ctl .att button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}'
 +'.ctl .txt{flex:1 1 200px;min-width:0;margin:0;font-size:14px;line-height:1.35}.ctl .dx{display:flex;gap:6px;margin-left:auto;align-items:center}.ctl .dx button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:13px}.ctl .dx .primary{font-size:15px;padding:8px 18px}.ctl .dx .muto{padding:8px;color:var(--muted)}.ctl .dx .muto[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}'
 +'.consiglio{flex:1 1 100%;order:9;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;border-top:1px solid var(--line);padding-top:6px;font-size:13.5px}.consiglio>span{display:inline-flex;align-items:center;gap:4px}.consiglio .pi{width:15px;height:15px}.consiglio .mod{font-family:var(--font-display);font-size:15px}.consiglio small{color:var(--muted)}.consiglio .bt{display:flex;gap:6px;margin-left:auto}.consiglio button{padding:5px 11px;font-size:13px}.consiglio .scelta{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 60%}.consiglio .scelta button{display:inline-flex;align-items:center;gap:5px;padding:4px 8px}.consiglio .scelta i{font-style:normal;font-size:10px;border-radius:3px;padding:0 4px;background:color-mix(in srgb,var(--c) 22%,var(--surface))}.consiglio .scelta b{font-family:var(--font-display);font-weight:500;color:var(--muted)}.consiglio .err{color:var(--rel);flex-basis:100%}'
+/* prima del calcio d'inizio: formazioni e scelta del piano, in grande */
++'.pv.via .o1,.pv.via .o3,.pv.via .o4,.pv.via .o5,.pv.via .o6,.pv.via .legf{display:none}.pv.via .quadro{grid-template-columns:minmax(0,1fr);grid-template-areas:"pag";grid-template-rows:auto}.pv.via .str,.pv.via .vt{display:none}.pv.via .gio{grid-template-columns:17px minmax(0,1fr)}.pv.via .ctl{position:static;order:0;display:block;margin:0;padding:16px!important;box-shadow:none;border-top:4px solid var(--gold)}'
++'.via-t{margin:0;font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;line-height:1.15}.via-s{margin:2px 0 12px;font-size:13.5px;color:var(--muted)}.via .ctl .att{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;overflow:visible}.via .ctl .att button,.via .ctl .att button+button{display:flex;flex-direction:column;gap:3px;align-items:center;white-space:normal;padding:14px 8px;font-size:15px;line-height:1.25;border:2px solid var(--line);border-radius:10px}'
++'.via .ctl .att .pi{width:28px;height:28px}.via .ctl .att small{font-weight:400;font-size:12px;opacity:.8}.via .ctl .att button[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--surface));color:var(--fg)}.via .ctl .dx{margin:14px 0 0;gap:8px;flex-wrap:wrap}.via .ctl .dx button{background:none;padding:10px 12px}.via .ctl .dx button.primary{flex:1 1 240px;order:-1;justify-content:center;background:#F0B93A;border-color:#F0B93A;color:#16211C;font-family:var(--font-display);font-size:19px;letter-spacing:.05em;text-transform:uppercase;padding:12px 18px}.via .ctl .dx .primary .pi{display:block!important}.via .ctl .dx .lungo{display:inline!important}'
 /* griglia dei riquadri */
 +'.quadro{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.sel{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}.sel button{border:0;border-radius:0;padding:2px 8px;font-size:11.5px;letter-spacing:0;text-transform:none}.sel button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}'
 /* andamento */
@@ -123,7 +128,7 @@ function durata(D){return Math.max(Stat.DUR,D.durata||0,D.S.mo.length)}
 function tabellone(D,m,corre,nr){
   var R=D.rigori;if(R&&nr!==undefined){var x=Math.ceil(nr/2),y=Math.floor(nr/2);R={h:R.h.slice(0,R.p==="h"?x:y),a:R.a.slice(0,R.p==="h"?y:x)}}
   var p=punteggio(D,m),fine=D.fine&&!corre,sosta=!corre&&Math.abs(m-45)<1e-6;
-  var quando=nr!==undefined?ico("rigore")+"Rigori":D.fase&&!corre?ico("supplementari")+esc(D.fase):fine?ico("fischio")+"Fine partita":sosta?ico("intervallo")+"Intervallo":ico(m>Stat.DUR?"supplementari":"fischio")+Stat.etichetta(m)+"'";
+  var quando=D.via?ico("fischio")+"Squadre in campo":nr!==undefined?ico("rigore")+"Rigori":D.fase&&!corre?ico("supplementari")+esc(D.fase):fine?ico("fischio")+"Fine partita":sosta?ico("intervallo")+"Intervallo":ico(m>Stat.DUR?"supplementari":"fischio")+Stat.etichetta(m)+"'";
   function marc(c){return '<div class="tab-g">'+golDi(D,m).filter(function(e){return e.c===c}).map(function(e){return '<span>'+ico("gol")+(e.n?esc(e.n)+" ":"")+Stat.etichetta(e.m)+"'</span>"}).join("")+'</div>'}
   function rig(c){return '<div class="rig">'+R[c].map(function(x){return ico(x?"si":"no",x?"":"no")}).join("")+'<span class="sr">'+esc(nomeDi(D,c))+": "+somma(R[c])+' rigori segnati</span></div>'}
   function somma(a){return (a||[]).reduce(function(x,y){return x+(y?1:0)},0)}
@@ -270,9 +275,9 @@ function accorcia(b){
 function mostra(box,D,Az){
   preparaPagina();var C=Colori.coppia(D.casa,D.ospiti),id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
   var corre=D.da!==null&&D.da!==undefined&&(D.da<D.m-.01||!!D.rigori)&&animato()&&!fermo(),ora=corre?D.da:D.m;
-  box.innerHTML='<div class="pv" style="--hc:'+C.chiaro[0]+';--ac:'+C.chiaro[1]+';--hs:'+C.scuro[0]+';--as:'+C.scuro[1]+'"><section class="card" data-p="tab" aria-label="Punteggio"></section><section class="card ctl" data-p="scelte" aria-label="Comandi"></section>'
+  box.innerHTML='<div class="pv'+(D.via?" via":"")+'" style="--hc:'+C.chiaro[0]+';--ac:'+C.chiaro[1]+';--hs:'+C.scuro[0]+';--as:'+C.scuro[1]+'"><section class="card" data-p="tab" aria-label="Punteggio"></section><section class="card ctl" data-p="scelte" aria-label="Comandi"></section>'
     +'<div class="quadro'+(D.pag&&(D.pag.h||D.pag.a)?"":" senza")+'">'
-    +(D.pag&&(D.pag.h||D.pag.a)?'<section class="card opag"><h2>Giocatori e voti<span class="sel schede" role="group" aria-label="Squadra"><button data-sq="h">'+Stemmi.di(D.casa,"p")+'<span>'+esc(D.casa)+'</span></button><button data-sq="a">'+Stemmi.di(D.ospiti,"p")+'<span>'+esc(D.ospiti)+'</span></button></span></h2><div class="pagd" data-p="pag"></div></section>':"")
+    +(D.pag&&(D.pag.h||D.pag.a)?'<section class="card opag"><h2>'+(D.via?"Le formazioni":"Giocatori e voti")+'<span class="sel schede" role="group" aria-label="Squadra"><button data-sq="h">'+Stemmi.di(D.casa,"p")+'<span>'+esc(D.casa)+'</span></button><button data-sq="a">'+Stemmi.di(D.ospiti,"p")+'<span>'+esc(D.ospiti)+'</span></button></span></h2><div class="pagd" data-p="pag"></div></section>':"")
     +'<section class="card o5"><h2>Cronaca</h2><div class="cro" data-p="cro"></div></section>'
       +(D.altre&&D.altre.length?'<section class="card o6"><h2>Sugli altri campi</h2><div class="altre" data-p="altre"></div></section>':"")
     +'<section class="card o1"><h2>Andamento<span class="nota" data-p="nota"></span></h2><div class="and" data-p="and" role="img"></div></section>'
@@ -286,11 +291,20 @@ function mostra(box,D,Az){
   var NOTA='<span class="h"><i></i>▲ '+esc(D.casa)+'</span><span class="a"><i></i>▼ '+esc(D.ospiti)+"</span>";P.nota.innerHTML=NOTA;
   var crn="",largo=0;if(typeof ResizeObserver!=="undefined")new ResizeObserver(function(){var w=P.cro.clientWidth;if(w&&w!==largo){largo=w;accorcia(P.cro)}}).observe(P.cro);
   function disegna(m,c){
-    var q=!c&&!D.fine&&D.poi!=="rig"&&Az.distinta&&Az.distinta();D.restano=q?q.restano:undefined;
+    var q=!D.via&&!c&&!D.fine&&D.poi!=="rig"&&Az.distinta&&Az.distinta();D.restano=q?q.restano:undefined;
     ora=m;cambia(P.tab,tabellone(D,m,c));P.and.innerHTML=andamento(D,m);P.and.setAttribute("aria-label",testoAndamento(D,m));pannelli(m);
     var x=cronaca(D,m,c);if(x!==crn){P.cro.innerHTML=crn=x;accorcia(P.cro)}if(P.altre)cambia(P.altre,altri(D,m));if(P.pag)cambia(P.pag,pagelle(D,m));
   }
+  function legaScelte(c){
+    Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(b){b.onclick=function(){D.att=b.getAttribute("data-att");Az.att(D.att);
+      Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)});if(!D.via)consiglia(D.att)}});
+    Array.prototype.forEach.call(pv.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="salta")arrivo();else Az[z]()}});
+  }
   function scelte(c){
+    if(D.via){
+      P.scelte.innerHTML='<p class="via-t">Come vuoi cominciare?</p><p class="via-s">Il piano vale per il primo quarto d\'ora: a ogni pausa puoi cambiarlo.</p><div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'">'+ico(k)+ATTT[k][0]+'<small>'+ATTT[k][1]+'</small></button>'}).join("")+'</div>'
+        +'<div class="dx"><button class="primary" data-z="riprendi">'+ico("fischio")+'Calcio d\'inizio</button><button data-z="indietro">Cambia formazione</button><button data-z="finoAllaFine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button></div>';
+      return legaScelte(c)}
     var tira=c&&D.rigori&&D.da>=D.m-.01;
     var att='<div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'" title="'+ATTT[k][1]+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'</button>'}).join("")+'</div>',rig=D.poi==="rig";
     var testo=D.fine&&!c?riepilogo(D):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?(D.diretti?"Parità, niente supplementari":"Dopo 120 minuti è ancora parità")+": cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
@@ -298,9 +312,7 @@ function mostra(box,D,Az){
       +(D.fine&&!c?"":'<button class="muto" data-anim aria-pressed="'+animato()+'" title="Fai scorrere i minuti">'+ico("supplementari")+'<span class="sr">Fai scorrere i minuti</span></button>')
       +(D.fine&&!c?'<button class="primary" data-z="continua">Continua'+ico("avanti")+'</button>':c?'<button class="primary" data-z="salta">Salta'+ico("fine")+'</button>'
         :(rig?"":'<button data-z="finoAllaFine" title="Gioca fino alla fine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button>')+'<button class="primary" data-z="riprendi">'+(rig?"Rigori":"Avanti")+ico("avanti")+'</button>')+'</div>';
-    Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(b){b.onclick=function(){D.att=b.getAttribute("data-att");Az.att(D.att);
-      Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)});consiglia(D.att)}});
-    Array.prototype.forEach.call(pv.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="salta")arrivo();else Az[z]()}});
+    legaScelte(c);
     var an=P.scelte.querySelector("[data-anim]");if(an)an.onclick=function(){var si=!animato();try{localStorage.setItem("simcamp_tempo",si?"si":"no")}catch(e){}an.setAttribute("aria-pressed",si);if(c&&!si)arrivo()};
     if(fuoco){var b=P.scelte.querySelector(".primary");if(b)b.focus({preventScroll:true})}
   }

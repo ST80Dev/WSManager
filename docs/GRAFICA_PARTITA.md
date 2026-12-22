@@ -119,3 +119,10 @@ Richiesti dall'utente il 22 dicembre 2026: elenco dei giocatori nella schermata 
 - I voti raccontano la partita, non la decidono. Non tengono conto dei gialli.
 
 **Eccezione (assist e portieri)**: le parate della partita seguita entrano nel voto del portiere, quindi nel morale e, di poco, nelle partite dopo. Il risultato della partita in corso non cambia mai.
+
+## Presentazione e calcio d'inizio (22 dicembre 2026, chiesto dall'utente)
+
+- **Scheda Settimana**: la prossima partita è una presentazione televisiva (`presenta` in `page.html`, classi `.tv`), sempre scura anche nel tema chiaro: fascia con competizione e giornata, due metà nei colori delle squadre (`Colori.coppia(...).scuro`), stemmi grandi, forma, barre contrapposte. L'oro segna solo il dato migliore e l'azione principale. La tua squadra è un riquadro a parte (`squadraOggi`).
+- **«Vai alla partita» non gioca nulla**: apre la schermata al minuto 0 (`D.via`, `Carriera.daIniziare`) con le formazioni e «Come vuoi cominciare?». «Calcio d'inizio» gioca il primo tratto. La scelta resta l'abitudine della squadra (`W.mio.att`).
+- **«Cambia formazione»** annulla l'ingresso in campo (`Carriera.annulla`) solo prima del calcio d'inizio; rientrando con lo stesso undici la partita è identica.
+- L'atteggiamento nelle «Opzioni della partita» serve solo per «Solo il risultato» e per le settimane simulate.
