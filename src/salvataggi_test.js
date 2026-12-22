@@ -16,7 +16,7 @@ for(const [sq,sett,live] of [["Lecce",0,0],["Inter",6,1],["Bahia",10,0]]){
   const prima=cl(v.rose),w=C.aggiorna(cl(v),L,F),e=C.controlla(cl(w),L);
   dice(!e,sq+": si apre "+(e||""));
   dice(Object.keys(prima).every(n=>prima[n].g.every(g=>w.rose[n].g.some(x=>x.id===g.id&&x.n===g.n&&x.eta===g.eta))),sq+": gli stessi giocatori");
-  dice(Object.values(w.rose).every(r=>r.g.length>=22&&r.g.every(g=>g.r==="P"||g.l)),sq+": rose complete, con i lati");
+  dice(Object.values(w.rose).every(r=>r.g.length>=22&&r.g.every(g=>g.r==="P"||g.l)&&[["P",3],["D",7],["C",6],["A",5]].every(x=>r.g.filter(g=>g.r===x[0]).length>=x[1])),sq+": rose complete, con i lati");
   const s=JSON.stringify(w);C.aggiorna(w,L,F);dice(s===JSON.stringify(w),sq+": riaprirlo non cambia altro");
   if(w.live){C.finoAllaFine(w);C.chiudi(w,L)}while(!w.fine)C.settimana(w,L);
   if(C.deveScegliere(w))w.mio.fine.scelta=w.mio.fine.off[0];C.prossima(w,L);C.settimana(w,L);
