@@ -100,7 +100,7 @@ Nelle gare a eliminazione in parità (contando l'andata) la partita dell'utente 
 
 Richiesti dall'utente il 22 dicembre 2026: elenco dei giocatori nella schermata della partita, con voti che cambiano a ogni blocco di 15 minuti, subentrati compresi. Prove: `node src/voti_test.js` (circa 25 secondi).
 
-- **Cosa si vede**: le due squadre affiancate (sul telefono una alla volta, la propria per prima); per ognuno ruolo, nome, minuto di entrata o uscita, gol, cartellini, infortunio, una barretta per quarto d'ora e il voto con ▲ o ▼ rispetto al blocco prima. Chi entra sta sotto chi sostituisce; in fondo la panchina. I club esteri delle coppe non hanno una rosa: lo si dice.
+- **Cosa si vede**: le due squadre affiancate (sul telefono una alla volta, la propria per prima); per ognuno ruolo, nome, minuto di entrata o uscita, gol, cartellini, infortunio. Chi entra sta sotto chi sostituisce; in fondo la panchina. I club esteri delle coppe non hanno una rosa: lo si dice.
 - **Dati**: `Carriera.pagelle(W)` → `Campo.pagella`. Non modifica la partita e non salva nulla: i voti si ricalcolano dallo stato, sempre uguali.
 - **Formula** (`Rosa.votoOra`): quella di `daiVoti`, sui soli minuti giocati. Risultato rispetto all'atteso e livello pesano 0,15 + 0,85 × parte di partita giocata (stima). La giornata buona o cattiva è un numero per quarto d'ora che si somma ai precedenti. Con 90 minuti giocati coincide con `daiVoti`.
 - **Chi esce** tiene il voto del momento. **Senza voto** (s.v.) sotto i 18 minuti, salvo gol o rosso; i titolari ancora in campo ce l'hanno dal 15'.
