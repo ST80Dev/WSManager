@@ -425,7 +425,7 @@ function carica(fine){
     grezzo(CH[posto],function(tx){var r=tx?interpreta(tx):{};if(r.w&&!IND[posto])IND[posto]=riassunto(r.w);fine(r.w||null)})});
 }
 function riprendi(w,dove,msg){
-  posto=dove;W=w;vista={};Prova=null;nuovaCar=false;sceltaSq=null;eurT=null;daMin=null;schedaCar="sett";collega();if(W.mio)cur=Carriera.trova(W,W.mio.n).id;dopo();if(view==="camp"&&W.mio||view==="car"&&!W.mio)setView("home");rinfresca();avviso(msg);
+  posto=dove;W=w;vista={};Prova=null;nuovaCar=false;sceltaSq=null;eurT=null;daMin=null;schedaCar="sett";collega();if(W.mio)cur=Carriera.trova(W,W.mio.n).id;dopo();if(view==="car"&&!W.mio)setView("home");rinfresca();avviso(msg);
 }
 function avviso(t){msgS=t||"";$("salMsg").textContent=msgS;var e=$("hMsg");if(e)e.textContent=msgS}
 /* mette da parte la carriera del posto i: si può ripristinare dalla Home. Le scritture vanno in fila, quindi un salva() subito dopo non la tocca */
@@ -540,11 +540,11 @@ function renderTabs(){
   schede();
 }
 var view="camp";
-/* due modi alternativi: Carriera (W.mio) o Campionati (nessuna squadra). campi = scelti i Campionati, anche se non è ancora stato giocato niente */
+/* due modi alternativi: Carriera (W.mio), dove i Campionati si guardano soltanto, o Campionati (nessuna squadra), dove si simulano. campi = scelti i Campionati, anche se non è ancora stato giocato niente */
 var campi=false;
 function soloCampi(){return !W.mio&&(campi||W.sett>0||W.anno>0)}
 function schede(){
-  var c=view==="car",k=!c&&soloCampi();$("vCar").hidden=!W.mio&&!c;$("vCamp").hidden=!k;$("vEur").hidden=!W.mio&&!k;$("vHome").parentNode.hidden=!W.mio&&!k&&!c;
+  var c=view==="car",k=!c&&soloCampi();$("vCar").hidden=!W.mio&&!c;$("vCamp").hidden=$("vEur").hidden=!W.mio&&!k;$("controls").hidden=view!=="camp"||!!W.mio;$("dSal").hidden=!!W.mio;$("vHome").parentNode.hidden=!W.mio&&!k&&!c;
 }
 /* apre i Campionati: la storia senza squadra già salvata, se c'è, se no una nuova in un posto libero. La carriera aperta resta nel suo posto */
 function apriCampi(){
@@ -558,7 +558,7 @@ function apriCampi(){
 function setView(v){
   if(v!==view)avviso("");view=v;schede();
   $("vHome").setAttribute("aria-selected",v==="home");$("viewHome").hidden=v!=="home";if(v==="home")renderHome();$("vCar").setAttribute("aria-selected",v==="car");$("vCamp").setAttribute("aria-selected",v==="camp");
-  $("viewCar").hidden=v!=="car";$("vEur").setAttribute("aria-selected",v==="eur");$("viewEur").hidden=v!=="eur";if(v==="eur")renderEur();$("nations").hidden=$("leagues").hidden=v==="car"||v==="home"||v==="eur";if(v==="car")renderCar();$("viewCamp").hidden=v!=="camp";$("controls").hidden=v!=="camp";
+  $("viewCar").hidden=v!=="car";$("vEur").setAttribute("aria-selected",v==="eur");$("viewEur").hidden=v!=="eur";if(v==="eur")renderEur();$("nations").hidden=$("leagues").hidden=v==="car"||v==="home"||v==="eur";if(v==="car")renderCar();$("viewCamp").hidden=v!=="camp";
 }
 /* righe della classifica t della lega L; da, a = solo le posizioni comprese */
 function righe(L,t,da,a){
@@ -997,7 +997,7 @@ function renderEur(){
     var cam=mio?Coppe.cammino(W,mio):null;if(!eurC)eurC=cam?cam.c:"CL";
     var T=turniEu(eurC),i;if(eurT===null){eurT=0;for(i=0;i<T.length;i++)if(T[i].s<=eu.sett)eurT=i}eurT=Math.max(0,Math.min(T.length-1,eurT));
     h+=scegliCoppa()
-      +'<div class="controls" style="margin:0"><button id="eAva" class="primary"'+(W.live||eu.sett>=48||W.fine?" disabled":"")+'>Prossimo turno europeo</button><div class="stato">Stagione '+st+' · '+(eu.sett<9?ed.vera?"preliminari già giocati nella realtà":"preliminari":eu.sett<11?"fasce sorteggiate":eu.sett<33?"fase campionato":eu.sett<48?"eliminazione diretta":"conclusa")+'</div></div>';
+      +'<div class="controls" style="margin:0">'+(W.mio?'':'<button id="eAva" class="primary"'+(W.live||eu.sett>=48||W.fine?" disabled":"")+'>Prossimo turno europeo</button>')+'<div class="stato">Stagione '+st+' · '+(eu.sett<9?ed.vera?"preliminari già giocati nella realtà":"preliminari":eu.sett<11?"fasce sorteggiate":eu.sett<33?"fase campionato":eu.sett<48?"eliminazione diretta":"conclusa")+'</div></div>';
     if(mio)h+='<p style="margin:0">'+(cam?'<b>'+esc(mio)+'</b>: '+Coppe.NOMI[cam.c]+', '+(cam.v&&cam.t==="FI"?"coppa vinta":Coppe.TURNI[cam.t].toLowerCase()+(cam.pos&&ed.fase[cam.c].ris.length?", "+cam.pos+"ª":"")+(cam.fuori?" · eliminata":"")):esc(mio)+" non gioca le coppe europee in questa stagione.")+'</p>';
     var b=eu.albo[eu.albo.length-1];if(b&&b.anno===W.anno)h+='<section class="card"><h2>'+Coppe.NOMI[eurC]+' '+st+'</h2><p style="font-size:18px;margin:0">'+Stemmi.di(b.c[eurC][0])+' <b>'+esc(b.c[eurC][0])+'</b> batte '+Stemmi.di(b.c[eurC][1],"p")+esc(b.c[eurC][1])+' '+esc(b.c[eurC][2].replace("-","–"))+' in finale</p></section>';
     h+=tabelloneEu(eurC)+'<div class="cols"><section><h2>Classifica</h2>';
@@ -1047,7 +1047,7 @@ function renderNaz(){
   else{
     if(eurT===null){eurT=0;for(i=0;i<T.length;i++)if(T[i].s<=eu.sett)eurT=i}eurT=Math.max(0,Math.min(T.length-1,eurT));
     var ult=T[T.length-1],fin=Coppe.trovaB(W,c,ult.t,"").g[0].v&&ult.t==="FI",w=Coppe.sett(c,ult.t).filter(function(s){return s>eu.sett})[0];
-    h+='<div class="controls" style="margin:0"><button id="eAva" class="primary"'+(W.live||fin||W.fine?" disabled":"")+'>Prossimo turno</button><div class="stato">Stagione '+st+' · '+(fin?"conclusa":Coppe.TURNI[ult.t].toLowerCase()+", settimana "+w)+'</div></div><p style="margin:0;font-size:14px;color:var(--muted)">'+REGOLE_NAZ[c]+'</p>';
+    h+='<div class="controls" style="margin:0">'+(W.mio?'':'<button id="eAva" class="primary"'+(W.live||fin||W.fine?" disabled":"")+'>Prossimo turno</button>')+'<div class="stato">Stagione '+st+' · '+(fin?"conclusa":Coppe.TURNI[ult.t].toLowerCase()+", settimana "+w)+'</div></div><p style="margin:0;font-size:14px;color:var(--muted)">'+REGOLE_NAZ[c]+'</p>';
     if(mio){var cam=Coppe.camminoNaz(W,mio),en=Coppe.entra(W,mio);
       if(cam&&cam.c===c)h+='<p style="margin:0"><b>'+esc(mio)+'</b>: '+(cam.v&&cam.t==="FI"?"coppa vinta":Coppe.TURNI[cam.t].toLowerCase()+(cam.fuori?" · eliminata":cam.v?" · turno superato":" · in corsa"))+'</p>';
       else if(en&&en.c===c)h+='<p style="margin:0"><b>'+esc(mio)+'</b>: entra '+({OT:"agli ottavi",SE:"ai sedicesimi",QF:"ai quarti"}[en.t]||"al "+Coppe.TURNI[en.t].toLowerCase())+', settimana '+Coppe.sett(c,en.t)[0]+'</p>'}
