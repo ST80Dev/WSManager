@@ -2,12 +2,12 @@
    Entrata: USCITA/righe.txt, "## nome_file" e righe a 10 campi più il valore voluto; USCITA/norma.json = ultima riga di SQ=- node tara.js. Uso: USCITA=cartella node studi/rose_reali/porta.js ENG_1 */
 const fs=require("fs"),D=__dirname+"/",S=(process.env.USCITA||require("os").tmpdir())+"/",R=require(D+"scala.js")(true),L=require("../../src/leagues.js")()[process.argv[2]];
 const NORMA=JSON.parse(fs.readFileSync(S+"norma.json")),EL={};fs.readFileSync(D+"moduli.txt","utf8").trim().split("\n").forEach(l=>{const e=l.split("|");EL[e[0].toLowerCase().replace(/ /g,"_")]=e});
-const FERMI=/(Haaland|Lamine Yamal|Mbappé|Raphinha|Michael Olise|Harry Kane|Niclas Füllkrug|Luis Díaz)$/;
+const FERMI=/(Haaland|Lamine Yamal|Mbappé|Raphinha|Michael Olise|Harry Kane|Niclas Füllkrug|Luis Díaz|Ousmane Dembélé|Vitinha|Kvaratskhelia|Marquinhos|Willian Pacho|Matvey Safonov)$/;
 const passo=sq=>{const v=R.LIV((sq.attAbs+sq.difAbs)/2);return R.AMPV(v)/R.PEN(v)},seconda=q=>R._m(q,null,R._m(q).t.filter(y=>y.g.r!=="P").map(y=>y.g.id));
 // nessuna caratteristica si allontana troppo dal profilo scritto a mano: 3 punti, 2 per Velocità e Fisico; oltre, si rinuncia al valore voluto
 const metti=(o,v)=>{const {st,a0,r}=o,p0=o.b0||a0,ok=(j,x)=>Math.abs(x-p0[j])<=(j>4?2:3),a=o.a=a0.slice(),val=()=>R._v({r,l:"C",a,m:50}),J=(r==="P"?[2,1,6,0]:r==="A"?[4,3,2,5,6]:[1,2,3,6,5,4]).filter(j=>r==="P"||R.TIPO[r][j]!=="e"),lib=J.filter(j=>!st[j]);
  for(let n=0;n<70&&Math.abs(v-val())>.5;n++){const su=v>val(),K=n<18?lib.filter(j=>su?a0[j]>=13:1):n<45?lib:J,j=K[n%K.length],x=a[j],w=Math.abs(v-val());a[j]=Math.max(1,Math.min(st[j]||p0[j]>=18?20:18,x+Math.sign(v-val())));if(!ok(j,a[j])||Math.abs(v-val())>=w)a[j]=x}};
-for(const b of fs.readFileSync(S+"righe.txt","utf8").split("## ").slice(1)){const l=b.trim().split("\n"),f=l.shift(),e=EL[f],sq=L.teams.find(t=>t.n===e[0]),p=passo(sq),lv=R.LIV((sq.attAbs+sq.difAbs)/2);
+for(const b of fs.readFileSync(S+"righe.txt","utf8").split("## ").slice(1)){const l=b.trim().split("\n"),f=l.shift(),e=EL[f],sq=(x=>{const [A,F]=(e[3]||"0 0").split(" ").map(Number);return A||F?{...x,attAbs:x.attAbs+A,difAbs:x.difAbs+F,qualAbs:x.qualAbs+(A+F)/2}:x})(L.teams.find(t=>t.n===e[0])),p=passo(sq),lv=R.LIV((sq.attAbs+sq.difAbs)/2);
  const g=l.map((x,i)=>{const t=x.split("|"),v=+t.pop(),o={id:"r"+i,t,vv:v,v0:v,r:t[3],m:50,eta:25,st:t[6].split(" ").map(z=>z.endsWith("*")),a0:t[6].split(" ").map(z=>parseInt(z))};if(t[4])o.r2=t[4];if(t[5])o.l=t[5];metti(o,v);return o}),q={n:e[0],modulo:e[2],g};
  const E=()=>{const m=R._m(q),a=R._e(m,sq),c=R._e(seconda(q),sq);return a.map((z,i)=>z+.176*((c[i]-z)-(i<2?NORMA[i]*p:NORMA[i])))};
  const i0=E();let z=i0,ru=0,til=0,car=0;const cl=(x,a,b)=>Math.max(a,Math.min(b,x));

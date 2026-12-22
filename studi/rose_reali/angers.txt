@@ -1,0 +1,24 @@
+Anthony Lopes|POR|2000-01-01|P|||15 11 9 1 1 1 13 17*|||S
+Melvin Zinga|CGO|2000-01-01|P|||12 9 8 1 1 1 11 10|||
+Oumar Pona|MLI|2000-01-01|P|||11 8 8 1 1 1 13 9|||R
+Carlens Arcus|HAI|2000-01-01|D||D|1 12 10 10 6 14 13 14|g1||S
+Ousmane Camara|MLI|2000-01-01|D||C|1 13 9 9 6 12 15 10|||S
+Jordan Lefort|MTN|2000-01-01|D||CS|1 14 11 9 7 9 14 16|||S
+Emmanuel Biumla|FRA|2000-01-01|D||CD|1 12 9 9 5 13 12 11|||
+Joseph Kalulu|FRA|2000-01-01|D||DC|1 11 8 9 4 13 11 10|||
+Lilian Raolisoa|FRA|2000-01-01|D||DS|1 11 10 10 5 12 12 12|g1||
+Marius Louër|FRA|2000-01-01|D|C|S|1 11 10 10 5 14 10 10|||
+Maël Gernigon|FRA|2000-01-01|D||C|1 10 8 8 4 11 11 9|||R
+Haris Belkebla|ALG|2000-01-01|C||C|1 16 14 12 7 9 11 17*|||S
+Branco van den Boomen|NED|2000-01-01|C||C|1 10 16* 16 11 6 9 12|||
+Yassin Belkhdim|MAR|2000-01-01|C||C|1 12 16 12 9 12 10 11|||S
+Louis Mouton|FRA|2000-01-01|C||C|1 12 12 11 7 11 11 11|||
+Bané Diatta|FRA|2000-01-01|C||C|1 12 11 9 4 11 11 9|||R
+Jules Bouffandeau|FRA|2000-01-01|C||C|1 10 11 11 6 11 8 9|||R
+Jim Allevinah|GAB|2000-01-01|A|C|SD|1 9 11 12 11 14 11 13|||
+Amine El Ouazzani|MAR|2000-01-01|A||C|1 6 9 10 15 11 13 13|g2||S
+Amine Sbaï|MAR|2000-01-01|A|C|SC|1 7 11 14 12 13 9 11|||S
+Prosper Peter|FRA|2000-01-01|A||C|1 6 8 11 11 13 12 10|||
+Harouna Djibirin|CMR|2000-01-01|A||S|1 6 9 12 9 15 10 9|||
+Anthony Bermont|FRA|2000-01-01|A||D|1 6 9 11 9 13 8 10|||
+Usman Simbakoli|CTA|2000-01-01|A||C|1 5 8 9 10 12 10 8|||R

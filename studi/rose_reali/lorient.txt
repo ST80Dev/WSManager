@@ -1,0 +1,27 @@
+Yvon Mvogo|SUI|2000-01-01|P|||17* 12 13 1 1 1 14 15|||S
+Benjamin Leroy|FRA|2000-01-01|P|||13 12 11 1 1 1 13 14|||
+Bingourou Kamara|SEN|2000-01-01|P|||13 10 11 1 1 1 15 11|||R
+Montassar Talbi|TUN|2000-01-01|D||C|1 17 13 10 8 11 17* 16|||S
+Isaak Touré|FRA|2000-01-01|D||C|1 15 11 10 8 12 18 11|||
+Formose Mendy|SEN|2000-01-01|D||CD|1 15 10 8 6 14 15 11|||
+Nathaniel Adjei|GHA|2000-01-01|D||CS|1 15 11 9 5 15 15 13|||
+Srđan Kuzmić|SVN|2000-01-01|D|C|S|1 15 11 10 6 13 14 13|||
+Nosa Edward Obaretin|ITA|2000-01-01|D||CS|1 15 8 8 5 12 16 13|||
+Alec Georgen|FRA|2000-01-01|D||D|1 14 11 10 6 12 13 14|||
+Arsène Kouassi|BFA|2000-01-01|D|C|S|1 15 12 12 8 16 14 13|||
+Dembo Sylla|GUI|2000-01-01|D|C|D|1 14 10 10 8 15 15 12|||
+Panos Katseris|GRE|2000-01-01|C|D|D|1 15 14 12 9 17 14 13|||
+Théo Le Bris|FRA|2000-01-01|C|D|DS|1 16 13 12 10 16 14 15|||
+Arthur Avom|CMR|2000-01-01|C||C|1 17 17 14 10 12 15 14|||S
+Noah Cadiou|GLP|2000-01-01|C||C|1 17 17 12 9 12 12 15|g1||
+Jean-Victor Makengo|FRA|2000-01-01|C|A|CS|1 14 15 15 11 15 15 12|||
+Bandiougou Fadiga|FRA|2000-01-01|C||C|1 14 13 13 11 13 14 12|||
+Noah Mbamba|COD|2000-01-01|C|D|C|1 17 13 13 8 12 17 11|g1||
+Daniel Semedo|POR|2000-01-01|C||C|1 14 13 12 8 13 14 11|||
+Gabin Bernardeau|FRA|2000-01-01|C|A|C|1 12 12 17 12 15 11 12|g2||
+Aiyegun Tosin|BEN|2000-01-01|A|C|CS|1 10 14 14 12 14 13 14|||
+Mohamed Bamba|CIV|2000-01-01|A||C|1 7 10 14 15 16 14 13|||S
+Souleymane Faye|SEN|2000-01-01|A||SD|1 8 12 16 10 16 10 11|||
+Isak Jensen|DEN|2000-01-01|A||DS|1 9 12 15 11 15 10 12|||
+Ibrahima Baldé|FRA|2000-01-01|A||C|1 7 9 11 11 16 16 11|||
+Mamadou Koné|CIV|2000-01-01|A||C|1 6 8 11 10 17 14 10|||R

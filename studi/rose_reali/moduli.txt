@@ -76,3 +76,22 @@ SC Paderborn|GER_1|3-4-3
 Schalke 04|GER_1|3-5-2
 Union Berlin|GER_1|3-4-3
 Borussia Mönchengladbach|GER_1|4-4-2
+
+Paris Saint-Germain|FRA_1|4-3-3|5 2
+Marseille|FRA_1|4-4-2
+Paris FC|FRA_1|4-3-3
+Lyon|FRA_1|4-3-3
+Monaco|FRA_1|3-4-3
+Rennes|FRA_1|3-4-3
+Lille|FRA_1|4-5-1
+Lorient|FRA_1|3-4-3
+Brest|FRA_1|4-3-3
+Lens|FRA_1|3-4-3
+Nice|FRA_1|4-4-2
+Toulouse|FRA_1|3-4-3
+Le Mans|FRA_1|4-4-2
+Troyes|FRA_1|4-3-3
+Strasbourg|FRA_1|4-3-3
+Auxerre|FRA_1|4-3-3
+Angers|FRA_1|4-4-2
+Le Havre|FRA_1|4-3-3

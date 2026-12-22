@@ -1,0 +1,26 @@
+Brice Samba|FRA|1994-04-25|P|||16 12 12 1 1 1 15 14||Goalkeeper|S
+Gonçalo Oliveira|POR|2006-07-04|P|||12 10 11 1 1 1 14 10||Defender|R
+Nicolas Lemaître|FRA|1997-01-12|P|||11 10 10 1 1 1 12 11||Goalkeeper|R
+Kilian Belazzoug|ALG|2000-01-01|P|||11 10 9 1 1 1 12 10|||R
+Charlie Cresswell|ENG|2002-08-17|D||C|1 16 12 9 11 11 17* 15||Centre-back|S
+Anthony Rouault|FRA|2001-05-29|D||CD|1 15 14 11 10 13 15 14||Centre-back|S
+Abdelhamid Aït Boudlal|MAR|2006-04-16|D||CS|1 15 15 11 8 13 15 13||Centre-back|S
+Bryan Reynolds|USA|2001-06-28|D|C|D|1 11 13 12 9 17* 15 12||Right-back|
+Quentin Merlin|FRA|2002-05-16|D|C|S|1 13 18 14 11 17 12 13||Left-back, left wing-back|
+Aboubakar Nagida|CMR|2005-06-28|D|C|SC|1 12 11 12 8 15 15 11||Left-back|
+Valentin Rongier|FRA|1994-12-07|C||C|1 17 18 16 10 12 11 17*|g1|Midfielder|S
+Mahdi Camara|FRA|1998-06-30|C||C|1 15 15 14 13 13 16 15||Midfielder|
+Djaoui Cissé|FRA|2004-01-31|C||C|1 15 15 15 14 12 15 12||Midfielder|
+Adrien Thomasson|FRA|1993-12-10|C|A|CS|1 11 18 17 16 11 11 17|g2|Midfielder|
+Sebastian Szymański|POL|1999-05-10|C|A|C|1 12 17* 18 18 14 11 15|g3|Attacking midfielder, winger|S
+Ludovic Blas|MTQ|1997-12-31|C|A|CD|1 8 17 18 17 15 11 11||Winger|
+Przemysław Frankowski|POL|1995-04-12|C|D|DS|1 12 17 15 12 15 12 15|g1|Wing-back|
+Ayanda Sishuba|BEL|2000-01-01|C|A|C|1 7 16 17 11 15 8 10||Midfielder|
+Henrick Do Marcolino|GAB|2006-03-21|C||C|1 12 13 13 9 13 13 10||Attacking midfielder|R
+Esteban Lepaul|FRA|2000-04-18|A||C|1 7 14 15 18* 16 13 16|g12|Forward|S
+Musa Al-Taamari|JOR|1997-06-10|A||DS|1 9 14 17 14 18* 12 13||Right winger|S
+Boulaye Dia|SEN|1996-11-16|A||C|1 7 12 14 18 14 13 13|g7|Forward|
+Eliezer Mayenda|ESP|2005-05-08|A||CS|1 7 11 15 15 16 14 13|g1|Forward, left midfielder|
+Arnaud Nordin|FRA|1998-06-17|A||DS|1 9 12 15 12 16 11 12|g1|Forward, winger|
+Issa Soumaré|SEN|2000-10-10|A||SD|1 7 11 15 12 17 12 11||Forward|
+Elías Legendre|ECU|2008-04-22|A||C|1 5 10 12 12 15 11 10||Winger|R

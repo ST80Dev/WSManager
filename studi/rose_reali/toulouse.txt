@@ -1,0 +1,24 @@
+Guillaume Restes|FRA|2000-01-01|P|||17* 12 16 1 1 1 16 13|||S
+Mathys Niflore|FRA|2000-01-01|P|||12 10 11 1 1 1 13 10|||R
+Naïme Saïd Mchindra|COM|2000-01-01|P|||11 10 11 1 1 1 15 9|||R
+Rasmus Nicolaisen|DEN|2000-01-01|D||C|1 17 11 9 8 10 17* 15|||S
+Christ Tapé|CIV|2000-01-01|D||CD|1 15 11 9 5 14 15 11|||
+David Odogu|GER|2000-01-01|D||C|1 16 10 10 5 14 15 10|||S
+Rafik Messali|ALG|2000-01-01|D|C|DC|1 15 11 11 8 13 15 11|||
+Seny Koumbassa|FRA|2000-01-01|D||C|1 14 10 8 5 13 15 10|||
+Ismaïl Diallo|FRA|2000-01-01|D||CS|1 14 8 8 4 13 15 9|||R
+Niko Sigur|CAN|2000-01-01|C|D|CD|1 17 16 14 9 14 14 13|||S
+Cristian Cásseres Jr.|VEN|2000-01-01|C||C|1 17 17 15 11 11 14 14|||S
+Abu Francis|GHA|2000-01-01|C||C|1 16 12 16 9 16 15 11|||
+Mathis Amougou|FRA|2000-01-01|C||C|1 15 14 14 11 14 15 10|||
+Thomas Jørgensen|DEN|2000-01-01|C|A|C|1 12 15 15 14 14 14 12|||
+Niklas Schmidt|GER|2000-01-01|C|A|C|1 12 17 15 15 8 14 11|||
+Alexis Vossah|FRA|2000-01-01|C||C|1 15 14 13 10 15 13 11|||
+Aymen Amaaouch|FRA|2000-01-01|C||C|1 13 12 12 8 13 12 9|||R
+Aron Dønnum|NOR|2000-01-01|A|C|DS|1 12 15 16 12 15 12 14|||S
+Santiago Hidalgo|ARG|2000-01-01|A||CS|1 9 12 14 14 14 12 12|||
+Julián Vignolo|ARG|2000-01-01|A|C|SC|1 8 12 16 12 13 9 11|||
+Jacen Russell-Rowe|CAN|2000-01-01|A||C|1 8 11 12 14 14 14 12|||
+Casper Tengstedt|DEN|2000-01-01|A||C|1 9 14 15 16 15 11 13|g6||S
+Sion Oppong|SWE|2000-01-01|A||SD|1 7 10 15 11 15 10 10|g1||
+Ilyas Azizi|FRA|2000-01-01|A||D|1 7 10 15 10 14 9 10|||R

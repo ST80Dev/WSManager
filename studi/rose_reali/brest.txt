@@ -1,0 +1,24 @@
+Egil Selvik|NOR|2000-01-01|P|||16 13 12 1 1 1 14 13|||S
+Mathieu Patouillet|FRA|2000-01-01|P|||13 11 12 1 1 1 15 9|||
+Romain Cagnon|FRA|2000-01-01|P|||11 10 11 1 1 1 13 9|||R
+Noé Poillion|FRA|2000-01-01|P|||11 10 10 1 1 1 12 8|||R
+Brendan Chardonnet|FRA|2000-01-01|D||C|1 17 11 9 9 10 16 18*|||S
+Gautier Lloris|FRA|2000-01-01|D||C|1 15 11 9 8 13 17 13|||S
+Bradley Locko|FRA|2000-01-01|D|C|SD|1 14 13 13 9 17* 14 13|||S
+Kenny Lala|MTQ|2000-01-01|D|C|D|1 14 18 13 13 12 13 14|||
+Luck Zogbé|CIV|2000-01-01|D||D|1 12 11 11 7 16 15 9|g1||
+Raphaël Le Guen|FRA|2000-01-01|D||S|1 12 11 11 6 15 13 10|||
+Justin Bourgault|FRA|2000-01-01|D||C|1 13 11 9 7 13 13 9|||
+Hugo Magnetti|FRA|2000-01-01|C||C|1 16 16 15 10 14 12 16*|||S
+Joris Chotard|FRA|2000-01-01|C||C|1 17 16 14 12 15 12 15|||S
+Lucas Tousart|FRA|2000-01-01|C|D|C|1 18 16 11 11 8 17 14|||
+Kamory Doumbia|MLI|2000-01-01|C|A|CS|1 10 18 17* 18 16 11 12|g2||S
+Joseph Nonge|BEL|2000-01-01|C||C|1 11 15 16 10 14 12 9|||
+Mamady Diambou|MLI|2000-01-01|C||C|1 15 15 12 7 15 11 10|||
+Noah Edjouma|FRA|2000-01-01|A|C|D|1 7 12 15 14 15 11 9|g1||
+Giovani Versini|FRA|2000-01-01|A||DS|1 7 12 15 14 14 10 10|||
+Mama Baldé|GNB|2000-01-01|A||DS|1 8 12 14 15 15 13 11|g1||
+Ludovic Ajorque|FRA|2000-01-01|A||C|1 9 17 14 18* 8 18* 16*|g6||S
+Mathis Lainé|FRA|2000-01-01|A||S|1 6 11 15 11 15 9 9|||
+Djylian N'Guessan|FRA|2000-01-01|A||C|1 5 10 15 14 14 13 9|||
+Pathé Mboup|SEN|2000-01-01|A||S|1 7 11 14 14 15 13 10|||

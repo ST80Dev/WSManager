@@ -1,0 +1,30 @@
+Filip Jörgensen|DEN|2000-01-01|P|||16 13 14 1 1 1 13 12|||S
+Miłosz Piekutowski|POL|2000-01-01|P|||12 9 10 1 1 1 12 10|||R
+Ismaël Doukouré|FRA|2000-01-01|D|C|CD|1 15 13 12 9 14 15 14|||S
+Lucas Høgsberg|DEN|2000-01-01|D||C|1 15 13 11 9 13 16 13|||S
+Karim Coulibaly|GER|2000-01-01|D||SC|1 15 13 12 9 14 15 11|||
+Jeyland Mitchell|CRC|2000-01-01|D||C|1 12 10 9 6 15 15 11|||
+Mateo Del Blanco|ARG|2000-01-01|D|C|S|1 12 12 12 8 17 13 13|||
+Genesis Antwi|SWE|2000-01-01|D||D|1 11 12 11 6 16 13 10|||
+Hermann Malonga|FRA|2000-01-01|D||C|1 10 9 8 4 12 13 9|||R
+Oso|ESP|2000-01-01|D|C|S|1 12 17 13 9 15 13 13|||
+Maxi Oyedele|POL|2000-01-01|C||C|1 16 16 12 8 11 15 11|||
+Gio Reyna|USA|2000-01-01|C|A|C|1 10 18 17* 17 12 12 9|g1||
+Dário Essugo|POR|2000-01-01|C||C|1 18 14 13 8 13 18 14|||S
+Pape Demba Diop|SEN|2000-01-01|C||C|1 16 16 12 8 12 12 11|||
+Diogo Sousa|POR|2000-01-01|C||C|1 10 17 15 11 12 12 11|||
+Omari Kellyman|ENG|2000-01-01|C|A|CS|1 8 16 17 12 15 12 11|||
+Tyrese Noubissie|FRA|2000-01-01|C||C|1 13 13 13 9 13 13 10|||
+Samir El Mourabet|MAR|2000-01-01|C||C|1 12 17 15 10 12 14 12|||
+Benjamin Brantlind|SWE|2000-01-01|C||C|1 11 17 15 9 12 11 13|||
+Joaquín Panichelli|ARG|2000-01-01|A||C|1 8 12 15 18* 12 16 16|||S
+Sam Amo-Ameyaw|ENG|2000-01-01|A|C|DS|1 7 12 17 12 17 9 11|||
+Sebastian Nanasi|SWE|2000-01-01|A|C|SC|1 8 14 16 15 13 9 13|||
+Fábio Baldé|POR|2000-01-01|A||S|1 7 11 18 11 18* 10 11|||
+Martial Godo|CIV|2000-01-01|A||SD|1 8 12 16 16 17* 12 12|||S
+Jacobo Ortega|ESP|2000-01-01|A||C|1 6 10 12 15 12 14 11|||
+Conrad Harder|DEN|2000-01-01|A||C|1 7 12 13 17 14 15 13|||
+Deivid Washington|BRA|2000-01-01|A||C|1 6 10 15 12 16 15 9|||
+Gessime Yassine|MAR|2000-01-01|A|C|DS|1 8 14 17* 12 16 9 11|||
+Sékou Mara|FRA|2000-01-01|A||C|1 5 9 12 15 15 14 9|||
+Ghianny Kodia|FRA|2000-01-01|A||S|1 5 9 13 10 16 10 9|||R

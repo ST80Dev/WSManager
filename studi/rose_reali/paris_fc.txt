@@ -1,0 +1,25 @@
+Kevin Trapp|GER|1990-07-08|P|||16 15 14 1 1 1 13 16*||Goalkeeper|S
+Obed Nkambadio|FRA|2003-02-07|P|||15 11 12 1 1 1 15 9||Goalkeeper|
+Hamari Traoré|MLI|1992-01-27|D||D|1 16 12 11 7 12 15 14||Right-back|
+Nhoa Sangui|FRA|2006-08-29|D|C|SD|1 14 11 10 7 15 15 9||Left-back|
+Moustapha Mbow|SEN|2000-03-08|D||C|1 16 10 9 6 13 18 12||Centre-back|
+Otávio|BRA|2002-04-21|D||C|1 18* 14 11 6 13 14 14||Centre-back|S
+Diego Coppola|ITA|2003-12-28|D||C|1 17 9 9 9 12 18* 13|g1|Centre-back|S
+Samir Chergui|ALG|1999-02-06|D||CS|1 16 11 9 6 13 14 11|g1|Centre-back|
+Emmanuel Mbemba|FRA|2000-01-01|D||CD|1 14 9 8 5 13 14 9|||R
+Thibault De Smet|BEL|1998-06-05|D|C|S|1 15 14 11 8 14 15 12||Left-back|
+Yoan Koré|FRA|2004-11-16|D||C|1 13 8 8 4 13 14 8||Centre-back|R
+Maxime Lopez|FRA|1997-12-04|C||C|1 16 18* 18 12 12 10 15|g3|Defensive midfielder|S
+Pierre Lees-Melou|FRA|1993-05-25|C||C|1 17 17 15 12 11 16 16*||Midfielder|S
+Vincent Marchetti|FRA|1997-07-04|C||C|1 16 16 11 11 11 16 14|g1|Defensive midfielder|
+Ilan Kebbal|ALG|1998-07-10|C|A|CD|1 11 18 19* 18 16 10 13|g1|Attacking Midfielder|S
+Adama Camara|MLI|1996-10-18|C||C|1 17 14 12 9 13 16 10||Right Back|
+Patrick Zabi|CIV|2006-09-24|C||C|1 16 13 12 9 15 16 9|g1|Midfielder|
+Rudy Matondo|FRA|2008-03-13|C|A|C|1 12 12 17 11 16 11 9||Midfielder|
+Pablo Pagis|FRA|2002-12-29|A|C|CS|1 8 14 16 15 13 10 11|g2|Forward|
+Lassine Sinayoko|MLI|1999-12-08|A||C|1 8 14 15 15* 16 17 14|g9|Forward|S
+Jean-Philippe Krasso|CIV|1997-07-17|A||C|1 7 12 14 15 11 15 11||Forward|
+Luca Koleosho|ITA|2004-09-15|A||SD|1 9 11 17 11 17* 11 9|g2|Winger, wide midfielder|
+Omar Sissoko|FRA|2006-08-18|A||C|1 6 9 11 11 16 14 9||Forward|R
+Moses Simon|NGA|1995-07-12|A|C|S|1 11 15 15 12 18* 11 13||Forward, left winger|
+Jonathan Ikoné|FRA|1998-05-02|A|C|D|1 9 15 16 11 16 11 8||Forward, wide midfielder|
