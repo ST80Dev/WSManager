@@ -25,6 +25,7 @@ File principali
 - campo.js      formazioni, cambi, cartellini, infortuni e vita delle rose nella stagione (prove: node campo_test.js)
 - assist_test.js  prove di assist e statistiche dei portieri
 - agenda.js      partite, notizie e bilanci della carriera settimana per settimana (prove: node agenda_test.js)
+- formazione.js  grafica della scheda Formazione: campo, tessere, panchinari
 - logo.js       titolo del gioco con il mondo di bandiere e il pallone, inserito da build.js
 - world.js      stato di gioco: settimane, spareggi, promozioni, passaggio d'anno, controllo dei salvataggi
 - coppe.js      coppe europee: accesso, preliminari, fasce, calendario, tabellone, ranking (prove: node coppe_test.js)

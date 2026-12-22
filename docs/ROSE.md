@@ -113,16 +113,16 @@ Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella d
 
 | Prestazione (4.000 prove) | Voto medio | 80% dei casi |
 |---|---|---|
-| Tripletta, 3-1 | 9,8 | 9-10 |
-| Doppietta, 2-0 | 9,3 | 8-10 |
-| Un gol, 1-1 | 7,5 | 6-9 |
-| Difensore, 1-0 | 7,9 | 6-9 |
-| Attaccante a secco, 0-1 | 4,8 | 3-6 |
-| Difensore, 0-4 | 4,2 | 2-6 |
-| Difensore espulso, 0-4 | 2,4 | 1-4 |
+| Tripletta, 3-1 | 9,5 | 9-10 |
+| Doppietta, 2-0 | 8,9 | 8-10 |
+| Un gol, 1-1 | 7,6 | 7-9 |
+| Difensore, 1-0 | 7,1 | 6-8 |
+| Attaccante a secco, 0-1 | 5,3 | 4-7 |
+| Difensore, 0-4 | 5,2 | 4-6 |
+| Difensore espulso, 0-4 | 2,9 | 2-4 |
 
-- Distribuzione: 1-3 nel 6,5% dei casi, 4 nell'11%, 5 nel 17,5%, 6 nel 20%, 7 nel 18,5%, 8 nel 17%, 9 nell'8%, 10 nell'1,7%. Tra il migliore e il peggiore della stessa squadra ci sono in media 4,4 punti.
-- Media dell'anno 6,21 ± 0,56; il migliore del campionato 7,8. Inter 6,59, Lecce 5,99. Correlazione con il valore 0,81.
+- Distribuzione, con i pesi ridotti su richiesta dell'utente (`PESI_VOTO`, 22 dicembre 2026: con un 2-0 i voti erano troppo estremi): 3 nello 0,6% dei casi, 4 nel 5%, 5 nel 19%, 6 nel 32%, 7 nel 26%, 8 nel 13%, 9 nel 3%, 10 nello 0,2%. Tra il migliore e il peggiore della stessa squadra ci sono in media 3,3 punti.
+- Media dell'anno 6,30 ± 0,38; il migliore del campionato 7,4. Correlazione con il valore 0,78.
 - Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
 - **Espulsioni**: gli id vanno in `espulsi` (§6 bis).
 - Capocannoniere 28 gol: alto, perché nella prova i titolari giocano tutte le 38 partite.
@@ -191,6 +191,7 @@ Richieste dall'utente (dicembre 2026): automatiche, con criteri coerenti; quando
 - **Ordinari** (circa 46'-63', 65'-76', 78'-88', momenti sorteggiati): uomo per uomo nello stesso ruolo, al massimo due per volta, dove il guadagno è maggiore. Escono prima gli stanchi, gli ammoniti e, con più di due gol di scarto, un po' tutti. A parità, chi entra è più offensivo o difensivo secondo l'atteggiamento.
 - **Obbligati**: infortunio; portiere espulso (entra il secondo, esce una punta); meno di tre difensori dopo un rosso. Finiti i cambi si resta in meno.
 - **Tattici**: per attaccare, un attaccante al posto di un difensore o di un centrocampista; per difendere il contrario; tornando all'equilibrio si torna all'assetto di partenza. Almeno 3 difensori, 2 centrocampisti, 1 attaccante; al massimo due spostamenti nello stesso verso; nessuna proposta se in panchina non c'è un uomo adatto. Effetto: ogni spostamento alza un po' i gol propri e quelli subiti (`PESO_FORMA`).
+  - **Solo moduli veri** (22 dicembre 2026, richiesta dell'utente): in undici ogni cambio tattico, anche dell'avversaria, porta da un modulo all'altro di `Rosa.MODULI`; prima poteva uscire un 3-3-4. Tornando all'equilibrio ci si riavvicina al modulo di partenza, mai con più attaccanti di quelli previsti. Se l'assetto non deve cambiare, all'utente si propone un cambio uomo per uomo (il più stanco); se la panchina è di almeno 5 punti peggiore non si propone nulla e la schermata lo dice; per tornare al modulo di partenza si accettano fino a 15 punti in meno. `proposta` restituisce anche `modulo: {da, a}` se cambia; `S.m` resta il modulo di partenza (affiatamento e salvataggi non cambiano). Prova: `src/proposte_test.js`.
   - **Squadra dell'utente**: `Carriera.proposta(W, att)` dà il cambio suggerito senza farlo, `Carriera.sostituisci(W, att)` lo fa. Fino al terzo momento i cambi ordinari gli lasciano almeno un cambio.
   - **Senza seguire la partita** o con «Fino alla fine»: si fa da solo. Così anche l'avversaria.
 - **A mano**: `Carriera.campo(W)` dà chi è in campo e in panchina, `Carriera.cambio(W, esce, entra, reparto?)` fa il cambio e restituisce `null` o il motivo del rifiuto. Chi entra prende il reparto di chi esce se è anche il suo, altrimenti il proprio, e l'assetto cambia (almeno 3 difensori, 2 centrocampisti, 1 attaccante). Finché `W.mio.regole.cambi` è vero (predefinito) i cambi ordinari li fa il gioco; con `false` li decide solo l'utente, tranne infortuni e portiere espulso. **Va messo a `false` quando ci sarà la schermata dei cambi.**
