@@ -95,7 +95,7 @@ function gioca(W,s,lim,ora,suo,k,c,r,rg){
     var q=totale(v);if(Campo.fatto(W,v,x,ora(s.t),q[0]-q[1],v.casa?{h:v.att,a:c}:{h:c,a:v.att},mia))return"rosso";
   }
 }
-function gol(W,chi,t,rg){var v=W.live,e={t:t,k:"gol",c:chi,p:totale(v).join("-")},m=Campo.marcatore(W,v,chi,t,rg);if(m){e.g=m.g;e.n=m.n}v.ev.push(e)}
+function gol(W,chi,t,rg){var v=W.live,e={t:t,k:"gol",c:chi,p:totale(v).join("-")},m=Campo.marcatore(W,v,chi,t,rg);for(var k in m)e[k]=m[k];v.ev.push(e)}
 /* atteggiamento per il prossimo tratto. solo = nessuno a cui chiedere: il cambio che lo accompagna si fa da sé */
 function prendi(W,att,solo){var v=W.live;if(!ATT[att])return;if(solo&&att!==v.att&&tempo(v)>0)Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att}
 /* pagelle fin qui: {h, a}, ognuna null se la squadra non ha una rosa */
@@ -237,7 +237,7 @@ function controlla(W,LEGHE){
     if(M.fine&&!(europa(M.fine.eu)&&int(M.fine.pos)&&int(M.fine.pt)&&num(M.fine.delta)&&M.fine.off.every(function(n){return !!trova(W,n)})&&(M.fine.scelta===null||M.fine.off.indexOf(M.fine.scelta)>=0)))return "carriera non valida";
     if(v){var P=prossimaPartita(W),s=v.st;
       if(!P||P.id!==v.id||!!P.eu!==!!v.eu||(P.eu&&["c","t","p","g","k","h","a","leg","sett"].some(function(k){return P.eu[k]!==v.eu[k]}))||P.g!==v.g||P.k!==v.k||P.casa!==v.casa||P.sett!==W.sett+1||!ATT[v.att]||!ATT[v.cpu]||!int(v.passi)||!["lh","la","q","t","u"].every(function(k){return num(s[k])})||!int(s.gh)||!int(s.ga)||s.t<0||s.t>1||!num(v.press)||!v.tiri.every(int)
-        ||!v.ev.every(function(x){return num(x.t)&&str(x.k)&&[x.p,x.g,x.n,x.e,x.x].every(function(y){return y===undefined||str(y)})})||v.altre.length!==(P.eu?Coppe.stessoTurno(W,P.eu,P.sett).length:W.leghe[v.id].teams.length/2)||!v.altre.every(function(a){return a.every(function(x){return num(x.t)})}))return "partita in corso non valida";
+        ||!v.ev.every(function(x){return num(x.t)&&str(x.k)&&[x.p,x.g,x.n,x.e,x.x,x.as,x.an,x.pp,x.pn].every(function(y){return y===undefined||str(y)})})||v.altre.length!==(P.eu?Coppe.stessoTurno(W,P.eu,P.sett).length:W.leghe[v.id].teams.length/2)||!v.altre.every(function(a){return a.every(function(x){return num(x.t)})}))return "partita in corso non valida";
       var u=v.sup,z=v.rig,bit=function(a){return Array.isArray(a)&&a.length>0&&a.length<60&&a.every(function(x){return x===0||x===1})};
       if(u!==undefined){v.sup=undefined;var era=pari(v)&&s.fine;v.sup=u;if(!era||!u||!["lh","la","q","t","u"].every(function(k){return num(u[k])})||!int(u.gh)||!int(u.ga)||u.t<0||u.t>1||typeof u.fine!=="boolean"||!v.stat)return "supplementari non validi"}
       if(z!==undefined&&!(u&&u.fine&&pari(v)&&z&&(z.p==="h"||z.p==="a")&&bit(z.h)&&bit(z.a)&&somma(z.h)!==somma(z.a)))return "rigori non validi";
