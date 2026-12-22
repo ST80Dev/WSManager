@@ -238,6 +238,7 @@ Dalle fonti pubbliche (nessuna analisi del codice, che è proprietario):
 
 ### Giocatori singoli e database
 - **Deciso (dicembre 2026): giocatori inventati e coerenti**, nomi in un file separato e sostituibile. **Varianza ampia dentro ogni squadra**: anche una piccola può avere un giocatore migliore di molti titolari di una grande; è la media a rispecchiare la forza. 20 giocatori, 6 attributi 1-20.
+- **In studio (dicembre 2026, chiesto dall'utente): modalità con rose reali** per le prime serie dei cinque grandi campionati, in aggiunta ai giocatori inventati. Esempi pronti: Inter, Arsenal, Real Madrid. Regole, scala e passi in `studi/rose_reali/LEGGIMI.md`; nulla è ancora nel gioco.
 - Gli attributi reali non esistono come dato: vanno generati (per ruolo, età, importanza in rosa).
 - **Dati di partenza** in JSON distribuiti col gioco (come i "data disk" di CM); **salvataggio** in IndexedDB, tre carriere, con versione dello schema.
 - Schema indicativo: giocatori, contratti, squadre, stagioni_squadra, stagioni_giocatore, partite ed eventi, trasferimenti. Una carriera di 20 stagioni < 10 MB.

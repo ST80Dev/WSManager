@@ -1,0 +1,26 @@
+Thibaut Courtois|BEL|1992-05-11|P|||20* 17 14 1 1 1 15 16*|17|Goalkeeper|S
+Andriy Lunin|UKR|1999-02-11|P|||15 14 14 1 1 1 14 14|1|Goalkeeper|
+Éder Militão|BRA|1998-01-18|D||C|1 17* 15 14 10 18* 17 13|2|Centre-back|
+Dean Huijsen|ESP|2005-04-14|D||C|1 16 18* 16 11 14 16 12|15|Centre-back|
+Ibrahima Konaté|FRA|1999-05-25|D||C|1 16 14 12 8 17* 19* 12|14|Centre-back|
+Antonio Rüdiger|GER|1993-03-03|D||C|1 16 14 13 11 15 18* 17*|8|Centre-back|
+Raúl Asencio|ESP|2003-02-13|D||C|1 15 13 12 6 16 16 13|0|Centre-back|R
+Marc Cucurella|ESP|1998-07-22|D||S|1 17* 16 15 9 16 15 16*|17|Left-back, left wing-back|
+Álvaro Carreras|ESP|2003-03-23|D||S|1 15 15 15 11 17* 15 14|8|Left-back|
+Ferland Mendy|FRA|1995-06-08|D||S|1 16* 13 13 8 16 15 13|1|Left-back|R
+Denzel Dumfries|NED|1996-04-18|D|C|D|1 14 13 13 14 17* 18* 13|11|Right-back, wing-back|
+Trent Alexander-Arnold|ENG|1998-10-07|D|C|D|1 13 20* 18 16 14 14 14|9|Right-back, midfielder|
+Aurélien Tchouaméni|FRA|2000-01-27|C|D|C|1 18* 16 15 14 14 18* 13|12|Defensive mid., centre-back|
+Eduardo Camavinga|FRA|2002-11-10|C|D|SC|1 16 16 17* 11 17* 16 14|16|Central mid., defensive mid.|
+Federico Valverde|URU|1998-07-22|C|D|CD|1 16 17 16 17* 18* 19* 17*|17|Central mid., right-back|
+Jude Bellingham|ENG|2003-06-29|C|A|C|1 16 17* 18* 18* 16 18 17*|17|Attacking midfielder|S
+Bernardo Silva|POR|1994-08-10|C|A|CD|1 14 18* 18* 14 12 13 18*|15|Midfielder|
+Thiago Pitarch|ESP|2007-08-03|C||C|1 13 15 15 11 14 14 13|2|Midfielder|R
+Arda Güler|TUR|2005-02-25|A|C|DC|1 10 19* 18* 17 14 12 11|18|Attacking mid., winger|
+Vinícius Júnior|BRA|2000-07-12|A||S|1 5 17 19* 17 20* 15 12|14|Left winger|S
+Kylian Mbappé|FRA|1998-12-20|A||CS|1 4 16 18* 20* 20* 16 13|18|Forward|S
+Rodrygo|BRA|2001-01-09|A|C|DS|1 9 16 18* 16 17 13 12|0|Winger|
+Yan Diomande|CIV|2006-11-14|A|C|DS|1 9 15 17* 15 19* 15 12|17|Winger|
+Brahim Díaz|MAR|1999-08-03|A|C|DC|1 9 16 18* 15 17 12 12|8|Attacking mid., winger|
+Endrick|BRA|2006-07-21|A||C|1 5 12 15 16 17* 17* 13|7|Striker|
+Carlos Espí|ESP|2005-07-24|A||C|1 5 12 14 16 14 17* 14|12|Striker|R
