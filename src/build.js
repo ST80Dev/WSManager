@@ -17,7 +17,7 @@ p=p.replace("/*CAMPO*/",()=>["nomi","bandiere","rosa","campo","formazione"].map(
 p=p.replace("/*DATA*/",()=>JSON.stringify(L));
 p=p.replace("/*FUORI*/",()=>JSON.stringify(require("./blasone.json").fuori));
 p=p.replace("/*QUANTE*/",()=>Object.keys(L).length+" leghe · "+Object.values(L).reduce((s,l)=>s+l.teams.length,0)+" squadre");
-const FL={"Italia":"it","Inghilterra":"gb-eng","Brasile":"br","San Marino":"sm","Spagna":"es","Germania":"de","Francia":"fr","Portogallo":"pt","Olanda":"nl"},FO={};
+const FL={"Italia":"it","Inghilterra":"gb-eng","Brasile":"br","San Marino":"sm","Spagna":"es","Germania":"de","Francia":"fr","Portogallo":"pt","Olanda":"nl","Turchia":"tr","Belgio":"be","Polonia":"pl","Norvegia":"no","Arabia Saudita":"sa"},FO={};
 for(const [c,f] of Object.entries(FL)){let svg=fs.readFileSync(__dirname+"/flags/"+f+".svg","utf8").trim();
   svg=svg.replace(/^<svg /,'<svg class="flag" aria-hidden="true" ').replace(/ id="([^"]+)"/g,(m,i)=>' id="'+f+'-'+i+'"').replace(/url\(#([^)]+)\)/g,(m,i)=>'url(#'+f+'-'+i+')').replace(/href="#([^"]+)"/g,(m,i)=>'href="#'+f+'-'+i+'"');
   FO[c]=svg;}
