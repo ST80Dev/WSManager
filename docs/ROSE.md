@@ -50,9 +50,11 @@ Generatore di 22 giocatori inventati per squadra, coerenti con la forza tarata. 
 
 - **Secondo reparto** (`g.r2`): il 25% dei giocatori di movimento, solo D-C e C-A. Fuori dal proprio reparto si perdono in media 3,3 punti di valore se è il secondo reparto, 9,9 se no; di più da difesa ad attacco. Il portiere non si sposta.
 - **Lati** (`g.l`, il primo è quello naturale: `S`, `C`, `D`): un lato solo il 63%, due contigui il 33%, tutti e tre il 3,4%. Mai sinistra e destra senza centro. Sul lato sbagliato si perdono 1,5 punti di valore.
+- **Centro-sinistra e centro-destra** (`s`, `d` nei posti; richiesto dall'utente, dicembre 2026): i posti centrali che hanno un altro centrale accanto. Perde solo chi tende dalla parte opposta: 1 punto se copre anche il centro (C/R a centro-sinistra), 2 se no. `NORMA` è stata rimisurata: i moduli hanno tra loro lo stesso equilibrio di prima.
 - **Posti**: `Rosa.POSTI[modulo]` = 11 posti `{p, l}`. L'assegnazione automatica è quella di somma massima (metodo ungherese).
 - **Indole dei moduli** (`INDOLE`, punti interni spostati tra attacco e difesa): 4-4-2 0; 4-3-3 +1,5; 3-5-2 +0,5; 4-5-1 −1,5; 5-3-2 −2; 3-4-3 +2,5. Chi attacca di più concede di più.
-- **Affiatamento** (`rosa.k`, da 0 a 100 per modulo): 100 con il modulo della squadra, 40 con uno nuovo; sale del 12% di ciò che manca a partita, cala di 0,6 quando non lo si usa. A zero costa 2,5 punti interni in attacco e in difesa, a 40 costa 1,5.
+- **Affiatamento** (rivisto a dicembre 2026 su richiesta dell'utente): dipende da chi si schiera, non solo dal modulo. Si parte da 100 e si tolgono l'abitudine al modulo che manca (`rosa.k`: 100 con quello della squadra, 80 con uno nuovo, sale del 12% di ciò che manca a partita, cala di 0,6 quando non lo si usa, mai sotto 80), 8 punti per ogni uomo fuori ruolo, 3 nel secondo ruolo, 2 sul lato sbagliato. Sulla forza agisce solo l'abitudine (al massimo 1 punto interno in attacco e in difesa): i fuori posto sono già nel valore dei giocatori e non si contano due volte.
+- **Moduli delle squadre del computer** (`rosa.o`): ognuna ha il suo e due alternative che cambiano ogni anno; gioca il suo il 55% delle volte. Quello dell'avversaria non si dichiara prima della partita (deciso dall'utente).
 - **Modulo contro modulo** (`SCONTRO`, solo nella partita seguita): fino a ±1,2 punti interni. Tabella scritta a mano, è una stima: per esempio il 3-5-2 soffre il 4-3-3 e dà fastidio al 4-4-2.
 - **Modulo a partita in corso**: con una mossa tattica, o con un cambio a mano che porta a un altro modulo esistente, `S.m` diventa il modulo nuovo: valgono la sua indole e il suo modulo contro modulo, e ognuno prende il lato del posto nuovo. L'affiatamento resta quello del modulo di partenza. Regole delle proposte in § 6 quater.
 - **Quanto vale scegliere** (56 stagioni per caso): scegliere ogni volta il modulo migliore invece di tenere sempre lo stesso vale +2,9 punti a stagione per l'Inter, +0,6 per il Torino, +1,9 per il Lecce, con errore di ±1,6. Piccolo, come richiesto.
@@ -110,19 +112,26 @@ La prima versione aveva un effetto doppio (±1,5): nemmeno con la forma a 2,5 la
 
 Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella dei quotidiani. Il voto deve far vedere la diversità delle prestazioni.
 
-`daiVoti` dà il voto ai titolari dopo la partita: risultato rispetto all'atteso, gol segnati (+1,35 il primo, +1 i successivi), gol subiti (soprattutto P e D), valore rispetto al livello dell'avversaria, espulsione (−2), attaccante a secco (−0,6) e giornata casuale (più costante con Carattere alto). Sopra l'8 si sale a fatica. `g.s = [presenze, somma voti, gol, assist]`; `mediaVoto(g)` dà la media, `invecchia` la azzera.
+**Rivisti il 22 dicembre 2026 su richiesta dell'utente**: il risultato deve contare sulla media della squadra e sui cali di un reparto, senza essere l'unico fattore. Prima la giornata casuale del singolo pesava quasi quanto un 5-0: perdendo di quattro la media era 5,6 e il 55% prendeva almeno 6.
 
-| Prestazione (4.000 prove) | Voto medio | 80% dei casi |
-|---|---|---|
-| Tripletta, 3-1 | 9,5 | 9-10 |
-| Doppietta, 2-0 | 8,9 | 8-10 |
-| Un gol, 1-1 | 7,6 | 7-9 |
-| Difensore, 1-0 | 7,1 | 6-8 |
-| Attaccante a secco, 0-1 | 5,3 | 4-7 |
-| Difensore, 0-4 | 5,2 | 4-6 |
-| Difensore espulso, 0-4 | 2,9 | 2-4 |
+Il voto (`comune` + parti personali, pesi in `PESI_VOTO`) somma:
+- **per tutta la squadra**: punti rispetto all'atteso e differenza reti rispetto all'attesa (a favore vale metà); nella partita seguita anche i tiri fatti e concessi, fino a ±0,3, così chi perde una gara equilibrata paga meno di chi è dominato;
+- **per reparto**: gol subiti (portiere e difesa), gol fatti (attacco) e una giornata comune ai compagni di reparto;
+- **personali**: gol (+1,35 il primo, +1 i successivi), assist, parate e papere, valore rispetto all'avversaria, espulsione (−2,35), attaccante a secco (−0,6), giornata del singolo (più costante con Carattere alto). Sopra l'8 si sale a fatica.
 
-- Distribuzione, con i pesi ridotti su richiesta dell'utente (`PESI_VOTO`, 22 dicembre 2026: con un 2-0 i voti erano troppo estremi): 3 nello 0,6% dei casi, 4 nel 5%, 5 nel 19%, 6 nel 32%, 7 nel 26%, 8 nel 13%, 9 nel 3%, 10 nello 0,2%. Tra il migliore e il peggiore della stessa squadra ci sono in media 3,3 punti.
+`g.s = [presenze, somma voti, gol, assist]`; `mediaVoto(g)` dà la media, `invecchia` la azzera.
+
+| Scarto (partite seguite) | Media squadra | Almeno 6 | 4 o meno | 8 o più |
+|---|---|---|---|---|
+| perde di 4 | 5,0 | 28% | 28% | 1% |
+| perde di 3 | 5,3 | 42% | 12% | 0% |
+| perde di 2 | 5,5 | 51% | 8% | 1% |
+| perde di 1 | 5,8 | 65% | 6% | 2% |
+| pareggia | 6,2 | 84% | 1% | 7% |
+| vince di 1 | 6,8 | 95% | 0% | 20% |
+| vince di 2 | 7,1 | 98% | 0% | 31% |
+| vince di 4 | 7,5 | 99% | 0% | 48% |
+
 - Media dell'anno 6,30 ± 0,38; il migliore del campionato 7,4. Correlazione con il valore 0,78.
 - Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
 - **Espulsioni**: gli id vanno in `espulsi` (§6 bis).
@@ -246,8 +255,8 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 ## 8. Limiti
 
 - **Le assenze pesano molto, per scelta.** È la conseguenza della compressione: con rose che si sovrappongono, un punto di valore in un titolare vale circa 0,3 punti interni. Riserve più vicine ai titolari ridurrebbero l'effetto (da 6,3 a circa 4 per il migliore), ma anche la varietà: proposta valutata e scartata dall'utente, si resta a 6,3.
-- **Cambiare modulo può convenire**: ad affiatamento pieno il migliore degli altri cinque vale in media +1,3 punti interni, uno a caso −0,4. L'affiatamento da costruire e il modulo avversario frenano i cambi continui.
-- **La mano nei cambi e nel modulo vale solo per l'utente**: le squadre del computer tengono il loro modulo e non lo adattano all'avversaria.
+- **Cambiare modulo può convenire**: ad affiatamento pieno il migliore degli altri cinque vale in media +1,3 punti interni, uno a caso −0,4. L'abitudine da costruire frena i cambi continui, meno di prima (1 punto interno invece di 1,5).
+- **La mano nei cambi e nel modulo vale solo per l'utente**: le squadre del computer cambiano modulo tra i loro tre a caso, senza adattarlo all'avversaria.
 - Tre reparti e tre lati: niente terzini, mediani o trequartisti distinti nelle caratteristiche.
 - `riallinea` crea i nuovi arrivati dal nulla: non c'è ancora un mercato in cui un giocatore passa da una squadra all'altra.
 - Nomi: gli elenchi sono scritti a memoria, non da una fonte statistica, e nessuno di madrelingua li ha controllati. L'elenco di esclusione (`ESCLUSI`) è scritto a memoria e copre i casi ovvi; qualche omonimo di un calciatore reale può sfuggire. I brasiliani hanno nome e cognome, senza soprannomi.
@@ -257,11 +266,11 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 
 **Collegamento già applicato** su questo ramo e unito a `main` (35edc14).
 
-- **Leggere la squadra dell'utente**: `Carriera.rosa(W, prova?)` → `{modulo, suo, mano, scelta, moduli, aff, att, dif, avv, avvModulo, contro, undici:[{id, p, l, v}], g:[{id, n, naz, eta, r, r2, l, v, a, oggi, cond, morale, umore, media, pres, gol, gialli, diffida, squal, stop, abile}]}`. È la squadra come si presenterà alla prossima partita, riposo compreso; non modifica nulla. `null` se le rose non ci sono ancora (salvataggio vecchio): chiamare prima `Campo.assicura(W, LEGHE)`.
-- **Provare senza salvare**: `prova = {m: modulo, t: ids}` dà la stessa risposta come se fosse scelta, per confrontare `att` e `dif` (affiatamento compreso). `aff` = affiatamento per modulo, `contro` = punti interni a favore o contro il modulo avversario `avvModulo`.
+- **Leggere la squadra dell'utente**: `Carriera.rosa(W, prova?)` → `{modulo, suo, mano, scelta, moduli, aff:{v, modulo, ruolo, secondo, lato}, att, dif, avv, undici:[{id, p, l, v, lato, meno}], g:[{id, n, naz, eta, r, r2, l, v, a, oggi, cond, morale, umore, media, pres, gol, gialli, diffida, squal, stop, abile}]}`. È la squadra come si presenterà alla prossima partita, riposo compreso; non modifica nulla. `null` se le rose non ci sono ancora (salvataggio vecchio): chiamare prima `Campo.assicura(W, LEGHE)`.
+- **Provare senza salvare**: `prova = {m: modulo, t: ids}` dà la stessa risposta come se fosse scelta, per confrontare `att` e `dif` (affiatamento compreso). `aff.v` = affiatamento dell'undici, le altre voci dicono che cosa lo abbassa.
 - **Bandiere**: `Bandiere.svg(g.naz)` nell'elenco, nella scheda (al posto della sigla) e in partita; `Nomi.etichetta(g.naz)` per il nome del paese.
-- **Lati nel campo**: ogni posto ha `l` (`S`, `C`, `D`); `Campo.latiDi(modulo)` li dà nell'ordine dei posti.
-- **Formazione a mano**: `Carriera.schiera(W, modulo, ids)`, 11 id nell'ordine di `Campo.posti(modulo)`; `""` = posto deciso dal gioco. Resta valida finché non si cambia. Chi manca viene sostituito solo per quella partita, poi riprende il posto. `Carriera.schiera(W, null)` torna all'automatico. Restituisce `null` se va bene, altrimenti il motivo; a partita in corso rifiuta. Sta in `W.rose[nome].f`.
+- **Lati nel campo**: ogni posto ha `l` (`S`, `C`, `D`, `s` = centro-sinistra, `d` = centro-destra); `Campo.latiDi(modulo)` li dà nell'ordine dei posti.
+- **Formazione a mano**: `Carriera.schiera(W, modulo, ids)`, 11 id nell'ordine di `Campo.posti(modulo)`; `""` = posto deciso dal gioco. Resta valida finché non si cambia. Chi manca viene sostituito solo per quella partita, poi riprende il posto; se però l'utente ritocca l'undici mentre lui è fuori, vale quello che si vede. `Carriera.riordina(W, modulo, ids)` = gli stessi uomini nei posti di un altro modulo. `Carriera.schiera(W, null)` torna all'automatico. Restituisce `null` se va bene, altrimenti il motivo; a partita in corso rifiuta. Sta in `W.rose[nome].f`.
 - **Novità della settimana**: `W.mio.nov`, una voce per partita (coppa prima del campionato): `{pr, eu, casa, avv, gf, gs, gol:[[id, minuto]], voti:{id: voto}, am:[id], es:[id], inf:{id: settimane}, squal:{id: {q, per}}}`; la settimana è `pr >> 1`. Assente finché non si gioca e all'inizio di ogni stagione.
 - `World.inForma` somma `t.oa` e `t.od`, lo scarto di chi manca oggi: assenze, Condizione e morale contano in campionato, coppe e spareggi.
 - Le rose nascono in `Carriera.scegli` (o alla prima partita di un salvataggio vecchio, anche con una partita in corso) e stanno in `W.rose`. Senza carriera il mondo resta com'era.

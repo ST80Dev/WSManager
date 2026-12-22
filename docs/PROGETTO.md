@@ -101,7 +101,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 ### Mondo di gioco (`src/world.js`)
 - Stato in un oggetto JSON, senza accesso alla pagina; ogni casualità nasce da (seed, anno, lega, giornata).
 - Annata di **50 settimane**, ognuna con un fine settimana (campionati) e un turno infrasettimanale (coppe europee). 12 fine settimana sono di sosta per le leghe fino a 38 giornate; Championship, League One e Two (46) ne usano 8.
-- **Coppe europee: 25 turni infrasettimanali** già collocati (`SETT` e `FASE` in `src/coppe.js`): 8 di preliminari + 17 di Champions (8 di fase campionato, spareggi, ottavi, quarti, semifinali in due gare, finale; formato 2026-27). Ne restano 25 per le coppe nazionali. Tutte finiscono alla settimana 50 e giocano in parallelo.
+- **Coppe europee: 25 turni infrasettimanali** già collocati (`SETT` e `FASE` in `src/coppe.js`): 8 di preliminari + 17 di Champions (8 di fase campionato, spareggi, ottavi, quarti, semifinali in due gare, finale; formato 2026-27). Le altre 25 sono delle coppe nazionali (`docs/COPPE_NAZIONALI.md`). Tutte finiscono alla settimana 50 e giocano in parallelo.
 - **Scambi**: Serie A 3 retrocesse; Serie B 2 + playoff 3ª-8ª, 3 retrocesse + playout; Premier 3; Championship 2 + playoff 3ª-8ª (formato nuovo dal 2026-27); League One 2 + playoff, 4 retrocesse; League Two 3 + playoff, 2 retrocesse; Brasile 4 su e 4 giù (2 dirette + due spareggi 3ª-6ª e 4ª-5ª).
 - **Spagna**: 3 retrocesse; Segunda 2 + playoff 3ª-6ª, 4 retrocesse. **Germania**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto (vale anche tra 2. Bundesliga e 3. Liga), 4 retrocesse dalla 3. Liga. **Francia**: 2 retrocesse + spareggio della 16ª contro chi vince i playoff 3ª-5ª di Ligue 2; la 16ª di Ligue 2 sfida un club delle serie non simulate.
 - **Portogallo**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto, in entrambe le serie. **Olanda**: 2 retrocesse + la 16ª contro chi vince la nacompetitie (3ª-8ª di Eerste Divisie); Eerste Divisie senza retrocessioni; playoff per il posto in Conference League. Stime e semplificazioni in `docs/NUOVO_PAESE.md`.
@@ -175,10 +175,15 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Formato 2026-27: 53-55 federazioni, preliminari in quattro turni con percorso campioni e piazzate, retrocessioni da una coppa all'altra, fase campionato a 36 (4 fasce da 9 e 8 partite; in Conference 6 fasce da 6 e 6 partite), spareggi, ottavi, quarti, semifinali, finale neutra.
 - **2026-27**: partecipanti e fasce vere, sorteggio del gioco. Dalla stagione dopo tutto nasce dalle classifiche simulate; per le altre federazioni ci sono circa 290 club con forza ClubElo, che evolvono di anno in anno e hanno una classifica stimata (non un campionato giocato).
 - **Calendario**: cinque modelli per Champions/Europa League e uno per la Conference, calcolati da `studi/europa/calendario.js` (due avversarie per fascia, casa e fuori alternate, mai tre di fila uguali). Il sorteggio assegna i posti rispettando le federazioni: mai derby; una terza avversaria della stessa federazione resta in circa lo 0,4% delle squadre (42 su 10.908), quasi solo in Champions.
-- **Semplificazioni**: niente coppe nazionali (il posto della vincitrice va a chi segue in campionato); coefficienti delle stagioni passate esatti per i primi 25 club, per gli altri il totale diviso in cinque; supplementari e rigori giocati a tratti nella partita dell'utente, automatici nelle altre; nessuna stanchezza da doppio impegno.
+- **Semplificazioni**: coefficienti delle stagioni passate esatti per i primi 25 club, per gli altri il totale diviso in cinque; supplementari e rigori giocati a tratti nella partita dell'utente, automatici nelle altre; nessuna stanchezza da doppio impegno.
 - Taratura: 3,2 gol a partita (vero 3,24 su 324 partite), vittorie in casa 44% (vero 48%), pareggi 23% (vero 18%). Tra le coppe la differenza di gol è minore del vero (3,2 / 3,1 / 3,2 contro 3,69 / 3,16 / 2,87).
 - Nella Carriera la partita europea si gioca come quelle di campionato; il cammino europeo può solo aiutare la fiducia della società.
 - Prove: `node src/coppe_test.js [anni] [storie]`.
+
+### Coppe nazionali — FATTE (dicembre 2026, `src/nazionali.js`, dettagli in `docs/COPPE_NAZIONALI.md`)
+- **Deciso dall'utente**: una sola per paese, quella nazionale, con i turni veri a partire da quello per cui bastano le squadre del gioco, più qualche nome per completare il tabellone.
+- La vincitrice prende il primo posto europeo dopo quelli di Champions. Nella Carriera si giocano come le altre partite e il cammino può solo aiutare la fiducia della società.
+- Prove: `node src/nazionali_test.js [anni] [storie]`.
 
 ### Prima versione manageriale — FATTA (dicembre 2026, `src/carriera.js`)
 - **Partita a tratti** (`liveInizio`, `liveAvanti`, `liveRecupero` in `engine.js`): a ogni pausa si simula il resto della partita e se ne tiene solo il tratto giocato, quindi senza interventi i risultati sono distribuiti come nel motore tarato.

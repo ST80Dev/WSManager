@@ -59,7 +59,7 @@ ok("manomissioni rifiutate "+g.map(f=>{const w=cl(a);f(w);return !!C.controlla(w
  C.schiera(w,null);ok("ritorno all'automatico",!C.rosa(w).mano&&C.rosa(w).modulo===w.rose[w.mio.n].modulo)}
 // cambi liberi dell'utente e affiatamento
 {const w=World.nuovo(L,F,44);C.scegli(w,L,"Roma");w.mio.regole.cambi=false;let er="",fatti=0,spost=0,gare=0;const K=require(S+"campo.js");
- C.schiera(w,Object.keys(require(S+"rosa.js").POSTI).find(m=>m!==w.rose.Roma.modulo));const m=C.rosa(w).modulo,a0=C.rosa(w).aff[m],s0=C.rosa(w).aff[w.rose.Roma.modulo];
+ C.schiera(w,Object.keys(require(S+"rosa.js").POSTI).find(m=>m!==w.rose.Roma.modulo));const m=C.rosa(w).modulo,ab=x=>K.affiatamento(w.rose.Roma,x),a0=ab(m),s0=ab(w.rose.Roma.modulo);
  for(let i=0;i<14;i++){C.inizia(w,L);const c=w.live.casa?"h":"a";let k=0;gare++;
   while(!C.finita(w)){const q=C.campo(w),per=k++===1?5:0; /* cinque cambi tutti nella stessa pausa: nessun limite di interruzioni */
    if(k===1&&(!C.cambio(w,"x",q.panchina[0].id)||!C.cambio(w,q.campo[0].id,q.panchina.find(x=>x.r!=="P").id)))er="cambio impossibile accettato";
@@ -68,9 +68,20 @@ ok("manomissioni rifiutate "+g.map(f=>{const w=cl(a);f(w);return !!C.controlla(w
    const n=C.campo(w).campo;for(const [r,mn] of [["D",3],["C",2],["A",1]])if(n.length===11&&n.filter(y=>y.p===r).length<mn)er="reparto scoperto";
    if(C.controlla(cl(w),L))er=C.controlla(cl(w),L);C.passo(w,"e")}
   const mie=w.live.ev.filter(e=>e.k==="cambio"&&e.c===c).length;if(mie>5+!!w.live.sup)er="troppi cambi";C.chiudi(w,L)}
- const a1=C.rosa(w).aff;ok(`cambi liberi: ${fatti} in ${gare} gare, ${spost} con cambio d'assetto ${er}`,!er&&fatti>40&&spost>0);
- ok(`affiatamento con il modulo nuovo ${a0} -> ${a1[m]}, con quello della squadra ${s0} -> ${a1[w.rose.Roma.modulo]}`,a1[m]>a0+20&&a1[w.rose.Roma.modulo]<s0);
- const pre=JSON.stringify(w),p=C.rosa(w,{m:"4-3-3"});ok("prova di un modulo senza cambiarlo: "+[p.att,p.dif,p.avvModulo,p.contro["4-3-3"]],p.modulo==="4-3-3"&&JSON.stringify(w)===pre);
+ const a1={[m]:ab(m),[w.rose.Roma.modulo]:ab(w.rose.Roma.modulo)};ok(`cambi liberi: ${fatti} in ${gare} gare, ${spost} con cambio d'assetto ${er}`,!er&&fatti>40&&spost>0);
+ ok(`affiatamento con il modulo nuovo ${a0} -> ${a1[m]}, con quello della squadra ${s0} -> ${a1[w.rose.Roma.modulo]}`,a1[m]>a0+15&&a1[w.rose.Roma.modulo]<s0);
+ const pre=JSON.stringify(w),p=C.rosa(w,{m:"4-3-3"});ok("prova di un modulo senza cambiarlo: "+[p.att,p.dif,p.aff.v],p.modulo==="4-3-3"&&JSON.stringify(w)===pre);
+ // con tutti al loro posto un modulo nuovo vale 80; ogni uomo fuori posto toglie qualcosa
+ {const v=World.nuovo(L,F,45);C.scegli(v,L,"Roma");const R=v.rose.Roma,nu=Object.keys(require(S+"rosa.js").POSTI).filter(x=>x!==R.modulo),q0=C.rosa(v),t=q0.undici.map(x=>x.id),i=q0.undici.findIndex(x=>x.p==="D"),j=q0.undici.findIndex(x=>x.p==="A");
+  const P=K.posti(R.modulo),o=P.map(()=>""),us={};q0.undici.forEach(x=>{const z=P.findIndex((p,k)=>p===x.p&&!o[k]);o[z]=x.id});const d=P.indexOf("D"),a=P.indexOf("A");[o[d],o[a]]=[o[a],o[d]];const s=C.rosa(v,{m:R.modulo,t:o}).aff,n=nu.map(x=>C.rosa(v,{m:x}).aff);
+  ok("affiatamento: undici dello staff "+q0.aff.v+", un difensore e un attaccante scambiati "+s.v+", moduli nuovi "+n.map(x=>x.v),q0.aff.v>=90&&s.ruolo+s.secondo>=2&&s.v<q0.aff.v-5&&n.every(x=>x.modulo===20&&x.v>=60))}
+ // centro-sinistra a tre: chi copre centro e destra perde un punto, affiatamento e media calano; cambiando modulo gli uomini scelti restano
+ {const Rx=require(S+"rosa.js"),g=l=>({r:"C",l});ok("centro-sinistra: punti persi per lati",[["C",0],["S",0],["SC",0],["CD",1],["DC",1],["D",2]].every(([l,x])=>Rx.fuoriLato(g(l),"s")===x)&&Rx.fuoriLato(g("CS"),"d")===1&&Rx.POSTI["4-3-3"].filter(x=>x.p==="C").map(x=>x.l).join("")==="sCd");
+  const v=World.nuovo(L,F,47);C.scegli(v,L,"Roma");const P=K.posti("4-3-3"),q=C.rosa(v,{m:"4-3-3"}),t=P.map(()=>"");q.undici.forEach(x=>{t[P.findIndex((p,k)=>p===x.p&&!t[k])]=x.id});C.schiera(v,"4-3-3",t);const t2=C.riordina(v,"3-5-2",t),e=C.schiera(v,"3-5-2",t2),u=C.rosa(v).undici.map(x=>x.id);
+  ok("cambio di modulo: stessi uomini",!e&&u.slice().sort().join()===t.slice().sort().join())}
+ // le squadre del computer cambiano modulo, quella dell'utente no
+ {const v=World.nuovo(L,F,46);C.scegli(v,L,"Roma");const u={},T={};let n=0,s=0;while(v.sett<30){C.settimana(v,L);for(const k in v.rose){const R=v.rose[k],x=R.o||R.modulo;if(k==="Roma"){if(R.o)u.Roma=9;continue}(u[k]=u[k]||new Set()).add(x);T[x]=(T[x]||0)+1;n++;s+=!R.o}}
+  const c=Object.values(u).map(x=>x.size);ok("moduli delle avversarie: il solito "+Math.round(100*s/n)+"%, a testa "+Math.min(...c)+"-"+Math.max(...c)+", in tutto "+Object.keys(T).map(x=>x+" "+Math.round(100*T[x]/n)+"%").join(", "),!u.Roma&&Math.min(...c)>=2&&Math.max(...c)<=3&&Math.max(...Object.values(T))/n<.35&&!C.controlla(cl(v),L))}
  // senza la regola "cambi" nessun cambio ordinario automatico
  C.inizia(w,L);const c=w.live.casa?"h":"a";while(!C.passo(w,"e"));const obb=w.live.ev.filter(e=>e.c===c&&(e.k==="infortunio"||e.k==="rosso")).length;ok("cambi solo dell'utente",w.live.ev.filter(e=>e.k==="cambio"&&e.c===c).length<=2*obb)}
 process.exit(ko?1:0);

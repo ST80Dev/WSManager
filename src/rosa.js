@@ -36,7 +36,9 @@ var PV={};RUOLI.forEach(function(r){PV[r]=OFF[r].map(function(x,i){return (1-P_C
 var MODULI={"4-4-2":{P:1,D:4,C:4,A:2},"4-3-3":{P:1,D:4,C:3,A:3},"3-5-2":{P:1,D:3,C:5,A:2},"4-5-1":{P:1,D:4,C:5,A:1},"5-3-2":{P:1,D:5,C:3,A:2},"3-4-3":{P:1,D:3,C:4,A:3}};
 /* posti di ogni modulo, da sinistra a destra: lati S, C, D per reparto */
 var LATI={"4-4-2":{D:"SCCD",C:"SCCD",A:"CC"},"4-3-3":{D:"SCCD",C:"CCC",A:"SCD"},"3-5-2":{D:"CCC",C:"SCCCD",A:"CC"},"4-5-1":{D:"SCCD",C:"SCCCD",A:"C"},"5-3-2":{D:"SCCCD",C:"CCC",A:"CC"},"3-4-3":{D:"CCC",C:"SCCD",A:"SCD"}};
-var POSTI={};Object.keys(LATI).forEach(function(m){POSTI[m]=[{p:"P",l:"C"}];["D","C","A"].forEach(function(r){LATI[m][r].split("").forEach(function(l){POSTI[m].push({p:r,l:l})})})});
+var POSTI={};Object.keys(LATI).forEach(function(m){POSTI[m]=[{p:"P",l:"C"}];["D","C","A"].forEach(function(r){var c=LATI[m][r].split("");c.forEach(function(l,i){
+  /* i posti centrali accanto a un altro: s = centro-sinistra, d = centro-destra; C resta quello di mezzo */
+  var a=c.indexOf("C"),z=c.lastIndexOf("C");if(l==="C"&&a<z)l=i===a?"s":i===z?"d":"C";POSTI[m].push({p:r,l:l})})})});
 /* rosa: 22 giocatori, uguale per tutti così ogni modulo è giocabile; il 22° è un difensore o un centrocampista (genera) */
 var ROSTER={P:3,D:7,C:6,A:5}, QUOTA_LATI={D:"SSCCCDD",C:"SCCCCD",A:"SCCCD"};
 var VICINO={D:["C"],C:["D","A"],A:["C"]};
@@ -45,7 +47,7 @@ var MISTI=.26, DUE_LATI=.33, TRE_LATI=.035; /* quanti hanno un secondo reparto; 
 var FUORI={due:[4,1],vicino:8,lontano:16,lato:1.5}; /* secondo reparto: tra -4 e -1; reparto vicino: almeno -8; lontano: almeno -16; ogni lato di distanza: -1,5 */
 /* indole del modulo: punti interni in più in attacco e in meno in difesa. NORMA toglie l'effetto del solo conteggio degli uomini sulla media (misurato su 1.288 rose, facendo giocare a ognuna tutti i moduli) */
 var INDOLE={"4-4-2":0,"4-3-3":1.5,"3-5-2":.5,"4-5-1":-1.5,"5-3-2":-2,"3-4-3":2.5};
-var NORMA={"4-4-2":[.87,-.21],"4-3-3":[-1.48,1.82],"3-5-2":[.02,-.49],"4-5-1":[1.56,-2.35],"5-3-2":[.67,-.76],"3-4-3":[-1.63,1.99]};
+var NORMA={"4-4-2":[1.10,-.31],"4-3-3":[-1.25,1.93],"3-5-2":[.48,-.11],"4-5-1":[1.55,-2.43],"5-3-2":[1.22,-.53],"3-4-3":[-1.57,2.51]};
 
 /* ---- utilità ---- */
 function gauss(rng){var u=1-rng(),v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
@@ -66,9 +68,11 @@ function fuoriRuolo(g,p,x){
   if(p===g.r||p==="P"||g.r==="P")return 0;var v=grezzo(g,g.r);
   return (p===g.r2?lim(x-1,v-FUORI.due[0],v-FUORI.due[1]):Math.min(x,v-(VICINO[g.r].indexOf(p)>=0?FUORI.vicino:FUORI.lontano)))-x;
 }
-/* lati coperti: g.l, il primo è quello naturale. Punti persi a giocare sul lato l */
+/* lati coperti: g.l, il primo è quello naturale. Punti persi a giocare sul lato l.
+   Nei posti di centro-sinistra e centro-destra (s, d) perde solo chi tende dalla parte opposta: 1 punto se copre anche il centro, 2 se no */
 function fuoriLato(g,l){
   if(!l||!g.l||g.r==="P"||g.l.indexOf(l)>=0)return 0;
+  if(l==="s"||l==="d"){var qui=l==="s"?"S":"D",la=l==="s"?"D":"S";return g.l.indexOf(qui)>=0||g.l.indexOf(la)<0?0:g.l.indexOf("C")>=0?1:2}
   return FUORI.lato*(l==="C"||g.l.indexOf("C")>=0?1:2);
 }
 /* rendimento nel reparto p e, se indicato, sul lato l */
@@ -249,6 +253,9 @@ function ritocca(rosa,sq,rng){
 /* di quanto spostare un giocatore se alla squadra mancano ea in attacco ed ed in difesa (punti di livello) */
 function quota(r,ea,ed){return COMP*(PA[r]*ea+PD[r]*ed)/(PA[r]+PD[r])}
 
+/* un modulo secondo la diffusione reale, esclusi quelli in no */
+var DIFFUSI={"4-4-2":25,"4-3-3":27,"3-5-2":18,"4-5-1":15,"5-3-2":7,"3-4-3":8};
+function pescaModulo(rng,no){var p={};for(var m in DIFFUSI)if(!no||no.indexOf(m)<0)p[m]=DIFFUSI[m];return pesca(p,rng)}
 /* lati naturali di un reparto: prima i titolari, secondo il modulo, poi le riserve a coprire gli altri */
 function lar(r,modulo,Q,rng){
   if(r==="P")return [];var t=LATI[modulo][r].split(""),q=(QUOTA_LATI[r]+(Q>ROSTER[r]?"SCCD"[Math.floor(4*rng())]:"")).split("");
@@ -261,7 +268,7 @@ function lar(r,modulo,Q,rng){
 /* o = {giovani:true} per le squadre B */
 function genera(sq,paese,rng,o){
   var B=!!(o&&o.giovani);
-  var modulo=pesca({"4-4-2":25,"4-3-3":27,"3-5-2":18,"4-5-1":15,"5-3-2":7,"3-4-3":8},rng);
+  var modulo=pescaModulo(rng);
   var F=forza(sq),base=LIV0+COMP*(sq.attAbs+sq.difAbs)/2,usati={},g=[],M=MODULI[modulo],piu=M.C===5&&rng()<.5?"C":"DCA"[Math.floor(3*rng())],i;
   RUOLI.forEach(function(r){
     var z=[];for(i=0;i<M[r];i++)z.push(SD_TIT*lim(gauss(rng),-2.3,2.3));
@@ -419,36 +426,41 @@ function segna(g,v,gol,ass){var s=g.s||[0,0,0,0];g.s=[s[0]+1,s[1]+v,s[2]+gol,(s[
 function segnaPorta(g,o){var s=g.p||[0,0,0,0];g.p=[s[0]+(!o.gs&&o.d>=.66?1:0),s[1]+o.gs,s[2]+o.par,s[3]+o.pap]}
 /* gol, assist e lavoro del portiere nel voto. o = {gol, ass, par: parate, att: parate attese, pap: papere} */
 function gesti(o){return (o.gol?.35+o.gol:0)+.6*(o.ass||0)+(o.att===undefined?0:.2*lim(o.par-o.att,-4,6))-1.5*(o.pap||0)}
-/* pesi del voto di chi non segna, non serve e non para: quanto contano risultato, gol subiti, gol fatti e livello. Ridotti il 22 dicembre 2026 su
-   richiesta dell'utente: con un 2-0 mezza squadra vincente prendeva 8 o più */
-var PESI_VOTO={RIS:.24,DIF:.38,ATT:.2,LIV:.035,CASO:.7,ROSSO:2.35};
+/* pesi del voto di chi non segna, non serve e non para. Rivisti il 22 dicembre 2026 su richiesta dell'utente: il risultato sposta la media della squadra
+   ma non decide da solo, e un reparto può andare giù tutto insieme. RIS = punti rispetto all'atteso, SCARTO = differenza reti rispetto all'attesa (uguali per tutti; se è a favore vale metà, se no con un 2-0 fioccano gli 8);
+   DIF e ATT = gol subiti e fatti, secondo il reparto; GIOCO = tiri fatti e concessi, solo nella partita seguita; REP = giornata del reparto; CASO = giornata del singolo */
+var PESI_VOTO={RIS:.22,SCARTO:.17,DIF:.3,ATT:.2,GIOCO:.3,LIV:.035,REP:.3,CASO:.42,ROSSO:2.35};
+/* la parte comune del voto. p.rep = {D, C, A}: giornata dei reparti, il portiere segue la difesa */
+function comune(pos,p,w){
+  var s=lim(p.gf-p.gs-p.lf+p.ls,-5,4),punti=p.gf>p.gs?3:p.gf===p.gs?1:0,q=PD[pos]/(PA[pos]+PD[pos]),K=PESI_VOTO;
+  return VOTO0+0.1+w*K.RIS*(punti-puntiAttesi(p.lf,p.ls))+K.SCARTO*(s>0?.5*s:s)+K.DIF*q*lim(p.ls-p.gs,-5,2)+K.ATT*(1-q)*lim(p.gf-p.lf,-3,4)
+    +K.GIOCO*lim(p.gioco||0,-1,1)+K.REP*(p.rep?p.rep[pos==="P"?"D":pos]*(pos==="P"?.5:1):0);
+}
+function chiudiVoto(v){if(v>8)v=8+(v-8)*0.6;return Math.round(lim(v,1,10))} /* in cima si sale a fatica: 9 e 10 restano speciali */
 /* quanto conta la giornata: chi ha carattere è più costante; per il portiere parlano gol e parate */
 function caso(g,p){return PESI_VOTO.CASO*(1.65-0.035*g.a[CRT])*(p==="P"?.55:1)}
 function quanti(l,id){var n=0;(l||[]).forEach(function(x){if(x===id)n++});return n}
 /* p = {gf, gs, lf, ls (gol attesi fatti e subiti), marcatori:[id], assist:[id], porta:{id:{par,att,pap}}, espulsi:[id] facoltativo, avv: forza complessiva dell'avversaria}
    Restituisce {id:voto intero} e aggiorna la stagione di ciascuno */
 function daiVoti(f,p,rng){
-  var punti=p.gf>p.gs?3:p.gf===p.gs?1:0,sq=PESI_VOTO.RIS*(punti-puntiAttesi(p.lf,p.ls)),liv=LIV0+COMP*p.avv,voti={};
+  var liv=LIV0+COMP*p.avv,voti={},c={gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,rep:{D:gauss(rng),C:gauss(rng),A:gauss(rng)}};
   f.t.forEach(function(x){
-    var g=x.g,q=PD[x.p]/(PA[x.p]+PD[x.p]),n=quanti(p.marcatori,g.id),a=quanti(p.assist,g.id),k=p.porta&&p.porta[g.id]||{};
-    var v=VOTO0+0.1+sq+PESI_VOTO.LIV*lim(valEsatto(g,x.p,x.l)-liv,-30,30)
-      +PESI_VOTO.DIF*q*lim(p.ls-p.gs,-5,2)+PESI_VOTO.ATT*(1-q)*lim(p.gf-p.lf,-3,4)
+    var g=x.g,n=quanti(p.marcatori,g.id),a=quanti(p.assist,g.id),k=p.porta&&p.porta[g.id]||{};
+    var v=comune(x.p,c,1)+PESI_VOTO.LIV*lim(valEsatto(g,x.p,x.l)-liv,-30,30)
       +gesti({gol:n,ass:a,par:k.par,att:k.att,pap:k.pap})-(x.p==="A"&&!n&&!a?0.6:0)-((p.espulsi||[]).indexOf(g.id)>=0?PESI_VOTO.ROSSO:0)
       +caso(g,x.p)*gauss(rng);
-    if(v>8)v=8+(v-8)*0.6; /* in cima si sale a fatica: 9 e 10 restano speciali */
-    v=Math.round(lim(v,1,10));voti[g.id]=v;
+    v=chiudiVoto(v);voti[g.id]=v;
     segna(g,v,n,a);
   });
   return voti;
 }
 /* voto in corso d'opera: la stessa formula di daiVoti, ma sui soli minuti giocati.
-   p = {gf, gs, lf, ls: gol e gol attesi mentre era in campo; d: parte di partita giocata; gol e ass: segnati e serviti da lui; par, att, pap: parate, attese e papere; rosso; avv}; z = giornata buona o cattiva fin qui.
+   p = {gf, gs, lf, ls: gol e gol attesi mentre era in campo; d: parte di partita giocata; gol e ass: segnati e serviti da lui; par, att, pap: parate, attese e papere; rosso; avv; gioco: tiri fatti meno concessi, da -1 a 1; rep: giornata dei reparti}; z = giornata buona o cattiva fin qui.
    Con d = 1 coincide con daiVoti */
 function votoOra(g,pos,p,z){
-  var punti=p.gf>p.gs?3:p.gf===p.gs?1:0,d=Math.min(1,p.d),w=.15+.85*d,q=PD[pos]/(PA[pos]+PD[pos]);
-  var v=VOTO0+0.1+w*(PESI_VOTO.RIS*(punti-puntiAttesi(p.lf,p.ls))+PESI_VOTO.LIV*lim(valEsatto(g,pos)-LIV0-COMP*p.avv,-30,30))
-    +PESI_VOTO.DIF*q*lim(p.ls-p.gs,-5,2)+PESI_VOTO.ATT*(1-q)*lim(p.gf-p.lf,-3,4)+gesti(p)-(pos==="A"&&!p.gol&&!p.ass?0.6*d:0)-(p.rosso?PESI_VOTO.ROSSO:0)+caso(g,pos)*z;
-  if(v>8)v=8+(v-8)*0.6;return Math.round(lim(v,1,10));
+  var d=Math.min(1,p.d),w=.15+.85*d;
+  var v=comune(pos,p,w)+w*PESI_VOTO.LIV*lim(valEsatto(g,pos)-LIV0-COMP*p.avv,-30,30)+gesti(p)-(pos==="A"&&!p.gol&&!p.ass?0.6*d:0)-(p.rosso?PESI_VOTO.ROSSO:0)+caso(g,pos)*z;
+  return chiudiVoto(v);
 }
 /* registra voti già dati: v = {id: voto}, gol e ass = [id] */
 function segnaVoti(rosa,v,gol,ass){rosa.g.forEach(function(g){if(v[g.id]!==undefined)segna(g,v[g.id],quanti(gol,g.id),quanti(ass,g.id))});return v}
@@ -498,6 +510,7 @@ function controlla(rosa){
   }
   if(!portieri)er.push("nessun portiere");
   var F=rosa.f;if(F!==undefined&&!(ogg(F)&&typeof F.m==="string"&&ha(MODULI,F.m)&&Array.isArray(F.t)&&F.t.length===11&&F.t.every(function(x,k){return x===""||typeof x==="string"&&ha(ids,x)&&F.t.indexOf(x)===k})))er.push("formazione scelta non valida");
+  if(rosa.o!==undefined&&!ha(MODULI,rosa.o))er.push("modulo di oggi non valido");
   var A=rosa.k;if(A!==undefined&&!(ogg(A)&&Object.keys(A).every(function(m){return ha(MODULI,m)&&num(A[m],0,100)})))er.push("affiatamento non valido");
   return er;
 }
@@ -631,7 +644,7 @@ function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j]
 /* settimane di stop ancora da passare, 0 se sta bene */
 function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
 
-return {POSTI:POSTI,INDOLE:INDOLE,NORMA:NORMA,assegna:assegna,fuoriLato:fuoriLato,PAESI:Object.keys(QUOTE),NAZIONI:function(p){var q=quote(p);return [q.loc].concat(Object.keys(q.altri))},CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
+return {pescaModulo:pescaModulo,POSTI:POSTI,INDOLE:INDOLE,NORMA:NORMA,assegna:assegna,fuoriLato:fuoriLato,PAESI:Object.keys(QUOTE),NAZIONI:function(p){var q=quote(p);return [q.loc].concat(Object.keys(q.altri))},CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
   invecchia:invecchia,riallinea:riallinea,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
   config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();

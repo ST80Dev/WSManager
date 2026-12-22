@@ -30,6 +30,7 @@ Promosse, retrocesse, spareggi (chi gioca il ritorno in casa), criteri a pari pu
 - `src/leagues.js`: `META` (nome, regola, mu, fattore campo, zone, prima retrocessa, spareggio), `SIG`, `SRCLBL`. Le zone europee seguono `posti()` di `coppe.js`.
 - `src/blasone.js`: `SOTTO` (stima) e, se serve, `AGGIUNTE`.
 - `src/coppe.js`: `SIM` e `ALLUNGO` (`node studi/europa/allungo.js 4`). `studi/europa/coppe_dati.py`: `SIM`; togliere da `AGG` i club che ora sono simulati.
+- `src/nazionali.js`: la coppa nazionale del paese (ultima sezione di `docs/COPPE_NAZIONALI.md`).
 - `src/build.js`: `FL`; bandiera in `src/flags/` da flag-icons (4x3).
 - `src/page.html`: solo `ORDER`. Il conto di leghe e squadre e la tabella delle qualificate sono automatici.
 - `src/colori.js`: due lettere per squadra, anche per quelle fuori dalle serie. `studi/stemmi/voci.json`: voce Wikipedia di ognuna; per le squadre B quella della prima squadra.

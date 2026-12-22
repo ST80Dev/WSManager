@@ -9,14 +9,14 @@ function parita(W){const v=W.live,s=v.st,a=v.eu.and||[0,0];s.gh=Math.max(0,a[1]-
 const leggera=seed=>Object.assign({},base,{seed,live:cl(base.live)});
 const W=World.nuovo(L,F,+process.argv[3]||21),basi=[];C.scegli(W,L,"Inter");let sc=0;
 while(basi.length<2&&sc++<400){if(W.fine){if(C.deveScegliere(W))W.mio.fine.scelta=W.mio.fine.off[0];C.prossima(W,L);continue}const P=C.prossimaPartita(W);if(!P){C.settimana(W,L);continue}C.inizia(W,L);
-  if(P.eu&&P.eu.leg!==1&&P.eu.t!=="FC")basi.push(cl(W));while(!C.passo(W,"e"));C.chiudi(W,L)}
+  if(P.eu&&P.eu.leg!==1&&P.eu.t!=="FC"&&!P.eu.dir)basi.push(cl(W));while(!C.passo(W,"e"));C.chiudi(W,L)}
 ok("trovate gare a eliminazione: "+basi.map(b=>b.live.eu.t),basi.length===2);
 if(process.env.DIAG)console.log("  in sospeso prima del salto al 90':",JSON.stringify({rossi:basi[0].live.rossi,inf:basi[0].live.inf}));
 /* rossi e infortuni già sorteggiati per i 90 minuti saltati scatterebbero tutti insieme all'inizio dei supplementari, uguali in ogni prova */
 for(const b of basi)b.live.rossi=b.live.inf=[];
 const base=parita(cl(basi[0]));
 ok("al 90' in parità non è finita e si va ai supplementari",C.manca(base)==="sup"&&!C.finita(base)&&!C.chiudi(cl(base),L));
-let err="",g=0,dec=0,rig=0,vh=0,tiri=0,segn=0,ga=0,da=0,lungo=0,v1=0;const r=E.mulberry32(4),I=Q.indice(base),e=base.live.eu,x=Q.attesi(I,e.h,e.a,e.neutro);
+let err="",g=0,dec=0,rig=0,vh=0,tiri=0,segn=0,ga=0,da=0,lungo=0,v1=0;const r=E.mulberry32(4),I=Q.indice(base),e=base.live.eu,x=Q.attesi(I,e.h,e.a,e.neutro,e.c);
 /* le prime 60 con le formazioni in campo, le altre senza: il paragone con il calcolo automatico non deve dipendere dai moduli di questa gara */
 for(let i=0;i<N;i++){const w=leggera(1000+i);if(i>=60)delete w.live.campo;while(!C.finita(w)){C.passo(w,"e");if(i<60){const q=C.controlla(cl(w),L);if(q)err=q}}
   const v=w.live,s=v.sup;if(Stat.controlla(v)||v.stat.mo.length!==124||C.adesso(w)!==124)err=err||"statistiche "+v.stat.mo.length;g+=s.gh+s.ga;if(s.gh!==s.ga){dec++;if(v.rig)err="rigori di troppo"}
