@@ -1,0 +1,89 @@
+# Grafica della partita seguita
+
+Aggiornato al 21 dicembre 2026. Codice: `src/partita_stat.js` (dati), `src/partita_vista.js` (grafica), `src/colori.js`, `src/stemmi.js`. Prove: `node src/partita_test.js` (pochi secondi).
+
+## Principio
+
+Le statistiche **raccontano** la partita, non la decidono. Il motore stabilisce i gol; possesso, territorio, tiri, angoli, falli e gialli si ricavano dopo, da gol attesi (`st.lh`, `st.la`), atteggiamenti, punteggio e gol usciti. Usano generatori propri (`World.gen` con chiavi `stat…` e `stile`), mai quello della partita. Conseguenza da ricordare: il giocatore vede l'effetto delle sue scelte su queste barre, ma le barre non anticipano il prossimo gol più di quanto facciano forze e atteggiamenti.
+
+Verificato confrontando il `carriera.js` precedente e il nuovo su 6 carriere di una stagione (228 partite seguite con atteggiamenti variati): gol, minuti, classifiche e carriera identici. `partita_test.js` ripete la prova confrontando statistiche vere e statistiche finte.
+
+## Che cosa si vede
+
+- **Tabellone**: competizione, turno, punteggio, minuto, minuti dei gol.
+- **Andamento**: una barra al minuto, in alto spinge la squadra di casa, in basso l'ospite; sopra e sotto le icone di gol, gialli e cambi di atteggiamento. Toccando una barra si legge il minuto.
+- **Campo**: cinque fasce con la quota di gioco e i tiri (gol, parati, fuori). Casa attacca sempre verso destra.
+- **Numeri**: possesso, predominanza territoriale, tiri, in porta, occasioni nitide, angoli, falli, ammoniti. Campo e numeri si leggono su tutta la partita o sugli ultimi 15 minuti.
+- **Cronaca** con icone, **altri campi**, **riepilogo finale** in due o tre frasi ricavate dai numeri.
+- **Tempo che scorre**: circa 0,1 secondi al minuto, al massimo 5 secondi più una breve sosta a ogni gol; tasto "Salta", casella per spegnerlo (ricordata nel browser), spento con `prefers-reduced-motion`. La partita è salvata prima che parta l'animazione.
+
+**Colori delle squadre** (`src/colori.js`): riquadri, barre, campo e icone prendono i colori tipici delle due squadre. Nel confronto a occhio con gli stemmi scaricati i colori risultano coerenti. `Colori.coppia` sceglie, separatamente per tema chiaro e scuro:
+1. il primo colore di entrambe; se si somigliano, il secondo degli ospiti; poi il secondo della squadra di casa; poi i secondi di entrambe;
+2. se hanno gli stessi colori, gli ospiti cambiano luminosità.
+
+Due colori "si somigliano" sotto 18 di distanza OKLab, o sotto 9 per chi non distingue rosso e verde. Ogni tinta si scurisce o schiarisce fino a un contrasto di 3 a 1 con lo sfondo; il bianco si usa solo nel tema scuro, il nero solo in quello chiaro. Verificato su tutti gli abbinamenti di campionato (`node src/colori_test.js`). I colori delle squadre, comprese le 306 che giocano solo le coppe, sono inseriti a memoria: per correggerne uno si cambiano due lettere. Posizione (sinistra/destra, sopra/sotto) e nomi ripetono sempre l'informazione del colore.
+
+**Stemmi** (`src/stemmi.js`, cartella `stemmi/`): file separati dalla pagina, scelta dell'utente (dicembre 2026) che ha accettato la questione dei diritti. Presenti 827 stemmi su 839 (mancano Juvenes/Dogana, Pennarossa, sei club di riserva e quattro che giocano solo le coppe: Brann, Hradec Králové, KF Malisheva, FK Maxline Vitebsk); peso totale 5,5 MB, ognuno caricato solo quando serve. Dove manca il file c'è uno scudetto disegnato con i colori della squadra. Compaiono in partita, prossima partita, scelta della squadra, classifica, risultati e scheda Europa (`nomeEu` in `page.html`). `STEMMI_DENTRO=file.html node src/build.js` scrive anche una copia unica con gli stemmi incorporati, da aprire senza la cartella.
+
+Icone: 20 disegni propri in SVG, griglia 24, tratto 2.
+
+## Formule
+
+**Misurate** su 8.049 partite vere (football-data.co.uk, stagioni 2023-24, 2024-25 e 2025-26 di Serie A e B, Premier, Championship, Liga, Bundesliga, Ligue 1). I gol attesi vengono dalle quote medie. Si rifanno con `node studi/partita/tara.js cartella-csv` (i CSV non sono nel repository). Regressione di Poisson, ln media = a + b·ln(gol attesi propri) + c·ln(gol attesi avversari):
+
+| | a | b | c |
+|---|---|---|---|
+| Tiri | 2,409 | 0,531 | −0,126 |
+| Angoli | 1,489 | 0,496 | −0,202 |
+| Falli | 2,630 | −0,332 | −0,219 |
+
+Tra i tiri che non sono gol, il 26% è in porta. I tiri si moltiplicano per 0,94, perché nel gioco si aggiungono la spinta di chi è sotto e le mosse dell'avversaria. I gol sono sempre anche tiri in porta. Ogni fallo vale un giallo con probabilità media 17%, crescente nella partita.
+
+**Stimate da me, senza una misura dietro**:
+- Possesso: 49 + 17,6·tanh(ln(lh/la)/1,6) + dominio della giornata (deviazione 6,8) + stile delle squadre (±4, fisso per stagione) ± atteggiamento − 2,5 a chi è avanti. Tra 17 e 83.
+- Atteggiamento su tiri propri, tiri avversari, possesso: offensivo ×1,20, ×1,18, +3; difensivo ×0,72, ×0,95, −7.
+- Territorio: dipende da possesso, rapporto tra i tiri, atteggiamento e caso. Percentuale mostrata = fasce nella metà avversaria più metà di quella centrale.
+- Posizione dei tiri, occasioni nitide, andamento al minuto.
+
+Espulsioni: assenti di proposito. Un rosso senza effetto sul gioco sarebbe falso.
+
+## Numeri ottenuti
+
+6.000 partite con atteggiamento equilibrato, tra parentesi il vero:
+
+| | Casa | Ospiti | Deviazione | Correlazione casa-ospiti |
+|---|---|---|---|---|
+| Tiri | 13,6 (13,9) | 11,7 (11,3) | 5,2 (5,2) | −0,35 (−0,31) |
+| In porta | 4,7 (4,7) | 4,0 (3,9) | 2,4 (2,4) | −0,15 (−0,13) |
+| Angoli | 5,7 (5,4) | 4,8 (4,3) | 2,8 (2,8) | −0,28 (−0,26) |
+| Falli | 11,9 (11,8) | 12,3 (12,2) | 4,0 (4,0) | 0,20 (0,13) |
+| Gialli | 2,0 (1,9) | 2,1 (2,2) | 1,5 (1,4) | 0,02 (0,17) |
+
+- Chi vince ha tirato di più nel 64% dei casi (vero 59%); chi vince ha avuto meno possesso nel 42%.
+- Possesso di casa: media 51, 90% delle partite tra 35 e 67. Non confrontato con dati reali: la fonte non lo riporta.
+- Casa sempre difensiva / equilibrata / offensiva: possesso 44 / 51 / 54, territorio 43 / 51 / 55, tiri 9,6 / 13,3 / 16,2.
+
+Limiti: angoli degli ospiti 11% sopra il vero; i gialli delle due squadre sono quasi indipendenti, nella realtà un po' legati; stesse formule per tutti i campionati, mentre in Serie B i falli veri sono 14,4 a squadra e in Bundesliga 10,8.
+
+## Stato e salvataggio
+
+`W.live.stat` (circa 4 KB al massimo, sparisce a fine partita): struttura in testa a `partita_stat.js`. Lo verifica `PartitaStat.controlla`, chiamata da `Carriera.controlla`. Nelle partite salvate senza `stat` il già giocato si ricostruisce da gol e punteggio, supponendo atteggiamento equilibrato. `W.live.tiri` e `W.live.press` restano e si ricavano da qui.
+
+## Agganci
+
+- `carriera.js`: `passo` chiama `Stat.tratto` alla fine; nuova `Carriera.statistiche(W)`; una riga in `controlla`.
+- `page.html`: `renderLive` prepara i dati e chiama `PartitaVista.mostra`; `daMin` è il minuto da cui far scorrere il tempo.
+- `build.js`: incorpora i file nuovi e l'elenco degli stemmi presenti.
+- `page.html`: `Stemmi.di(nome, "p")` in classifica, risultati e scheda del club.
+
+### Supplementari e rigori
+Nelle gare a eliminazione in parità (contando l'andata) la partita dell'utente prosegue, scelta sua del 21 dicembre 2026. Codice: `oltre`, `manca`, `rigori` in `carriera.js`; prove: `node src/supplementari_test.js`.
+- **Supplementari** (`W.live.sup`): stesso motore, con un terzo dei gol attesi come nel calcolo automatico di `coppe.js`. Pause al 90', al 105', al 120' e dopo i gol. L'avversaria usa le sue due regole solo nel secondo tempo supplementare.
+- **Rigori** (`W.live.rig`): cinque a testa, fermandosi quando la serie è decisa, poi a oltranza. Comincia una squadra a caso. Ogni tiro entra nel 75% dei casi (stima, in linea con il 70-75% delle fonti trovate), uguale per tutte. Si mostrano uno alla volta; l'utente non ha scelte da fare.
+- Il risultato dei 90 minuti non cambia. Cambiano, rispetto a prima, gli esiti delle parità dell'utente, che ora si giocano.
+- Su 3.000 supplementari equilibrati: 1,04 gol (automatico 1,02), 53% decisi prima dei rigori (53%), ai rigori 51% alla squadra di casa, 75% di tiri segnati.
+- `Coppe.gioca` riceve in più `s` (supplementari) e `d` (rigori). Nelle gare delle altre squadre tutto resta come prima.
+- Nel ritorno l'avversaria e le regole automatiche dell'utente (avanti difendi, sotto attacca) decidono sul risultato complessivo, `vantaggio` in `carriera.js` (corretto il 21 dicembre 2026: prima guardavano solo la partita).
+
+### Per i giocatori
+Campo facoltativo `n` (nome) nei gol di `W.live.ev`, nei tiri `ti` e nei gialli `gi`: tabellone e cronaca lo mostrano già, con escape. Il nome nei gol va aggiunto al controllo di `ev`. Icone pronte ma non ancora usate: `rosso`, `cambio`.
