@@ -55,11 +55,13 @@ function tratto(v,gen,T){
   var z=cento(FASCE.map(function(f,i){return f*Math.exp(.42*ter*(i-2))*(1+.05*gauss(r))}));
   var dm=(T.m1-T.m0)/DUR,nuovi=[];
   [["h",nh],["a",na]].forEach(function(q){for(var k=pois(q[1]*T.dt,r);k>0;k--){nuovi.push(tiro(r,T.m0+(T.m1-T.m0)*r(),q[0],r()<PORTA?"p":"f"))}});
-  T.gol.forEach(function(g){nuovi.push(tiro(r,g.m,g.c,"g"))});
+  T.gol.forEach(function(g){var t=tiro(r,g.m,g.c,"g");if(g.n)t.n=g.n;nuovi.push(t)});
   nuovi.sort(function(x,y){return x.m-y.m});S.ti=S.ti.concat(nuovi);
   var an=[pois(media(ANGOLI,st.lh,st.la)*kh*Math.exp(dom)*T.dt,r),pois(media(ANGOLI,st.la,st.lh)*ka*Math.exp(-dom)*T.dt,r)];
   var fa=[pois(media(FALLI,st.lh,st.la)*piglio*dm,r),pois(media(FALLI,st.la,st.lh)*piglio*dm,r)],gi=[];
   fa.forEach(function(n,s){for(var k=0;k<n;k++){var m=T.m0+(T.m1-T.m0)*r();if(r()<GIALLO*(.5+1.0*m/DUR))gi.push({m:su2(m),c:s?"a":"h"})}});
+  /* le squadre con una rosa hanno gialli veri, con il nome: T.gialli = [{m,c,n}], T.veri = {h,a} */
+  if(T.gialli){gi=gi.filter(function(x){return !T.veri[x.c]}).concat(T.gialli.map(function(x){return {m:su2(x.m),c:x.c,n:x.n}}));["h","a"].forEach(function(c,i){fa[i]=Math.max(fa[i],gi.filter(function(x){return x.c===c}).length)})}
   gi.sort(function(x,y){return x.m-y.m});S.gi=S.gi.concat(gi);
   /* andamento: il territorio del tratto, un'onda che si trascina da un minuto all'altro, i tiri del minuto */
   var onda=S.mo.length?S.mo[S.mo.length-1]/100-.6*ter:0,ini=S.mo.length;

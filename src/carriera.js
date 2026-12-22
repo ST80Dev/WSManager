@@ -1,6 +1,6 @@
 /* Carriera dell'utente: squadra scelta, partita a tratti, atteggiamento, obiettivo della società, fiducia, esonero e offerte.
    Stato in W.mio (carriera) e W.live (partita in corso), salvati insieme al mondo. Nessun accesso alla pagina. */
-var Carriera=(function(E,World,Stat,Coppe){
+var Carriera=(function(E,World,Stat,Coppe,Campo){
 "use strict";
 /* effetto dell'atteggiamento: [ritmo dei propri gol, ritmo di quelli avversari]. Tarato con carriera_test.js:
    adattarsi alla situazione vale 2-4 punti a stagione, ripetere sempre la stessa scelta non rende */
@@ -40,7 +40,8 @@ function obiettivo(W,LEGHE,n){
 }
 function scegli(W,LEGHE,n){
   if(!trova(W,n))return false;
-  W.live=null;W.mio={n:n,fid:FID0,ob:obiettivo(W,LEGHE,n),att:"e",regole:{avanti:false,sotto:false},pausaGol:true,storia:[],fine:null};return true;
+  Campo.assicura(W,LEGHE);W.live=null;if(W.mio)Campo.imposta(W,W.mio.n,null);
+  W.mio={n:n,fid:FID0,ob:obiettivo(W,LEGHE,n),att:"e",regole:{avanti:false,sotto:false},pausaGol:true,storia:[],fine:null};return true;
 }
 
 /* ---- partita ---- */
@@ -54,21 +55,26 @@ function diLega(W){
   var q=trova(W,W.mio.n);if(!q)return null;var l=W.leghe[q.id];if(l.played>=l.cal.length)return null;
   var g=l.cal[l.played];for(var k=0;k<g.length;k++)if(g[k].h===q.i||g[k].a===q.i)return {id:q.id,g:l.played,k:k,m:g[k],casa:g[k].h===q.i,sett:l.sett[l.played]};
 }
+/* rosa, formazione prevista e disponibilità della squadra dell'utente per la prossima partita (Campo.squadra). Non modifica nulla */
+function rosa(W){var q=trova(W,W.mio.n),P=prossimaPartita(W);return q&&Campo.squadra(W,W.mio.n,P?2*P.sett+(P.eu?0:1):W.pr,q.id,W.leghe[q.id].played)}
+/* formazione scelta a mano (Campo.imposta): resta valida finché l'utente non la cambia. m null = di nuovo automatica. null se va bene, altrimenti il motivo */
+function schiera(W,m,ids){return Campo.imposta(W,W.mio.n,m,ids)}
 /* porta il mondo alla vigilia della partita e la fa cominciare */
 function inizia(W,LEGHE){
   var P=prossimaPartita(W);if(!P||W.live)return false;
-  while(W.sett<P.sett-1)World.settimana(W,LEGHE);
-  if(P.eu)return iniziaEuropa(W,P);
+  Campo.assicura(W,LEGHE);while(W.sett<P.sett-1)Campo.settimana(W,LEGHE);
+  if(P.eu){Campo.prepara(W,2*P.sett);return iniziaEuropa(W,P)}
+  Campo.coppa(W,P.sett);Campo.prepara(W,2*P.sett+1); /* le coppe della settimana vengono prima: stancano chi gioca */
   var l=W.leghe[P.id],H=l.teams[P.m.h],A=l.teams[P.m.a],L=LEGHE[P.id],e=E.expected(World.inForma(H),World.inForma(A),{mu:L.mu,homeRatio:L.homeRatio});
   W.live={id:P.id,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,P.id,"mia"+P.g),E.edge(H,A)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,
     altre:World.turno(W,LEGHE,P.id).map(function(x,k){return minutiAltre(World.gen(W,P.id,"altre"+P.g,k),x)})};
-  return true;
+  Campo.entra(W,W.live,H.n,A.n,P.id,genCampo(W));return true;
 }
 function iniziaEuropa(W,P){
   var m=P.eu,I=Coppe.indice(W),e=Coppe.attesi(I,m.h,m.a,m.neutro),c="eu"+m.c;
   W.live={id:P.id,eu:m,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,c,"mia"+P.g),E.edge(I[m.h].t,I[m.a].t)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,
     altre:Coppe.stessoTurno(W,m,m.sett).map(function(x,k){return minutiAltre(World.gen(W,c,"altre"+P.g,k),Coppe.risultato(W,I,x,m.sett))})};
-  return true;
+  Campo.entra(W,W.live,m.h,m.a,"eu",genCampo(W));return true;
 }
 /* chiave dei generatori casuali della partita: la lega, o la coppa */
 function chiave(v){return v.eu?"eu"+v.eu.c:v.id}
@@ -78,25 +84,47 @@ function minutiAltre(r,x){var o=[],i;for(i=0;i<x[0]+x[1];i++)o.push({t:+r().toFi
 function sceltaCpu(d,t){return t<FINE[4]-1e-9?"e":d>0?"o":d===-1?"d":"e"}
 /* statistiche della partita (partita_stat.js): casualità con chiavi proprie, non toccano il risultato */
 function genStat(W){var v=W.live;return function(k){return World.gen(W,chiave(v),"stat"+v.g,k)}}
+function genCampo(W){var v=W.live;return function(k){return World.gen(W,chiave(v),k+v.g)}}
+/* gioca s (90 minuti o supplementari) fino a lim, a un gol o a un rosso. ora = dal tempo di s a quello della partita (0-4/3), suo = il contrario.
+   Lungo la strada escono gialli, infortuni e cambi, senza fermarsi. Restituisce "h", "a", "rosso" o "" */
+function gioca(W,s,lim,ora,suo,k,c,r,rg){
+  var v=W.live,mia=v.casa?"h":"a";
+  for(;;){
+    var x=Campo.prossimo(v,ora(lim)),t=x?Math.max(s.t,Math.min(lim,suo(x.t))):lim,f=Campo.effetti(W,v,(ora(s.t)+ora(t))/2),chi=E.liveAvanti(s,t,r,k[0]*f[0],k[1]*f[1]);
+    Campo.gialli(W,v,ora(s.t));if(chi){gol(W,chi,ora(s.t),rg);return chi}if(!x)return"";
+    var q=totale(v);if(Campo.fatto(W,v,x,ora(s.t),q[0]-q[1],v.casa?{h:v.att,a:c}:{h:c,a:v.att},mia))return"rosso";
+  }
+}
+function gol(W,chi,t,rg){var v=W.live,e={t:t,k:"gol",c:chi,p:totale(v).join("-")},m=Campo.marcatore(W,v,chi,t,rg);if(m){e.g=m.g;e.n=m.n}v.ev.push(e)}
+/* atteggiamento per il prossimo tratto. solo = nessuno a cui chiedere: il cambio che lo accompagna si fa da sé */
+function prendi(W,att,solo){var v=W.live;if(!ATT[att])return;if(solo&&att!==v.att)Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att}
+function tempo(v){return v.sup?1+v.sup.t/3:v.st.t}
+/* cambio da proporre all'utente se sceglie att: {esce:{id,n,p,v}, entra:{id,n,p,v}} oppure null. Non modifica nulla */
+function proposta(W,att){var v=W.live;return v&&ATT[att]&&!finita(W)&&manca(W)!=="rig"?Campo.proposta(W,v,v.casa?"h":"a",tempo(v),att):null}
+/* l'utente accetta: atteggiamento e cambio insieme */
+function sostituisci(W,att){if(!proposta(W,att))return false;var v=W.live;Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att;return true}
+/* l'avversaria cambia piano e, dall'intervallo in poi, anche un uomo */
+function mossaCpu(W,c){var v=W.live,t=tempo(v);if(c===v.cpu)return;v.cpu=c;if(c!=="e")v.ev.push({t:t,k:c==="o"?"cpuo":"cpud"});if(t>.5)Campo.tattica(W,v,v.casa?"a":"h",t,c)}
+/* dati dei cartellini e dei gol appena usciti, per le statistiche */
+function perStat(v,ng,min){var n=v.ev.slice(ng),f=function(k){return n.filter(function(e){return e.k===k}).map(function(e){return {m:min(e.t),c:e.c,n:e.n}})};return {gol:f("gol"),gialli:f("giallo"),veri:{h:!!(v.campo&&v.campo.h),a:!!(v.campo&&v.campo.a)}}}
 function stili(W){var v=W.live;if(v.eu)return [v.eu.h,v.eu.a].map(function(n){return 8*World.gen(W,"stile",n)()-4});if(!W.leghe[v.id])return undefined;var m=W.leghe[v.id].cal[v.g][v.k],T=W.leghe[v.id].teams;return [m.h,m.a].map(function(i){return 8*World.gen(W,"stile",T[i].n)()-4})}
 function statistiche(W){var v=W.live;return v.stat||(v.st.t>0?Stat.ricostruisci(v,genStat(W),FINE,stili(W)):v.stat={tr:[],ti:[],gi:[],mo:[]})}
 /* vantaggio dell'utente in questo momento: nel ritorno di coppa conta il risultato complessivo */
 function vantaggio(v){var an=v.eu&&v.eu.and||[0,0],s=v.sup||{gh:0,ga:0};return (v.st.gh+s.gh+an[0]-v.st.ga-s.ga-an[1])*(v.casa?1:-1)}
 /* gioca fino alla prossima pausa: fine del tratto, oppure un gol. Restituisce true se la partita è finita */
-function passo(W,att){
-  var v=W.live,st=v.st;if(finita(W))return true;statistiche(W);if(st.fine)return oltre(W,att);var ng=v.ev.length;
-  if(ATT[att])v.att=att;
-  var r=World.gen(W,chiave(v),"mia"+v.g,"p"+v.passi),np=v.passi,i=0;v.passi++;
+function passo(W,att,solo){
+  var v=W.live,st=v.st;if(finita(W))return true;statistiche(W);if(st.fine)return oltre(W,att,solo);var ng=v.ev.length;
+  prendi(W,att,solo);
+  var r=World.gen(W,chiave(v),"mia"+v.g,"p"+v.passi),rg=World.gen(W,chiave(v),"gol"+v.g,v.passi),np=v.passi,i=0;v.passi++;
   while(i<5&&st.t>=FINE[i]-1e-9)i++;
   var d=vantaggio(v),c=sceltaCpu(d,st.t);
-  if(c!==v.cpu){v.cpu=c;if(c!=="e")v.ev.push({t:st.t,k:c==="o"?"cpuo":"cpud"})}
+  mossaCpu(W,c);
   var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],kh=v.casa?mio:suo,ka=v.casa?suo:mio,t0=st.t,d0=st.gh-st.ga;
-  var chi=E.liveAvanti(st,FINE[i],r,kh,ka);
-  if(chi)v.ev.push({t:st.t,k:"gol",c:chi,p:st.gh+"-"+st.ga});
-  if(!chi&&st.t>=1){chi=E.liveRecupero(st,r);if(chi){v.ev.push({t:1,k:"gol",c:chi,p:st.gh+"-"+st.ga})}}
-  var min=function(t){return Stat.orologio(t,FINE)};
+  var id=function(t){return t},chi=gioca(W,st,FINE[i],id,id,[kh,ka],c,r,rg);
+  if(!chi&&st.t>=1){chi=E.liveRecupero(st,r);if(chi)gol(W,chi,1,rg)}
+  var min=function(t){return Stat.orologio(t,FINE)},P=perStat(v,ng,min);
   Stat.tratto(v,genStat(W),{i:np,m0:min(t0),m1:min(st.t),dt:st.t-t0,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),
-    gol:v.ev.slice(ng).filter(function(e){return e.k==="gol"}).map(function(e){return {m:min(e.t),c:e.c}})});
+    gol:P.gol,gialli:P.gialli,veri:P.veri});
   return finita(W);
 }
 /* ---- dopo il 90' nelle gare a eliminazione ----
@@ -113,15 +141,16 @@ function totale(v){return [v.st.gh+(v.sup?v.sup.gh:0),v.st.ga+(v.sup?v.sup.ga:0)
 /* chi passa il turno, "h" o "a"; "" se la gara non lo decide o non è finita */
 function passa(W){var v=W.live,e=v.eu;if(!e||e.t==="FC"||e.leg===1||!finita(W))return"";var s=totale(v),d=s[0]-s[1]+(e.and?e.and[0]-e.and[1]:0);if(!d)d=somma(v.rig.h)-somma(v.rig.a);return d>0?"h":"a"}
 function somma(a){return a.reduce(function(x,y){return x+y},0)}
-function oltre(W,att){
-  var v=W.live,e=v.eu;if(ATT[att])v.att=att;
+function oltre(W,att,solo){
+  var v=W.live,e=v.eu;if(manca(W)!=="rig")prendi(W,att,solo);
   if(manca(W)==="rig"){v.rig=rigori(World.gen(W,chiave(v),"rigori"+v.g));v.passi++;return true}
-  if(!v.sup){var x=Coppe.attesi(Coppe.indice(W),e.h,e.a,e.neutro);v.sup=E.liveInizio(x[0]/3,x[1]/3,World.gen(W,chiave(v),"sup"+v.g))}
+  if(!v.sup){var x=Coppe.attesi(Coppe.indice(W),e.h,e.a,e.neutro);v.sup=E.liveInizio(x[0]/3,x[1]/3,World.gen(W,chiave(v),"sup"+v.g));Campo.supplementari(W,v,genCampo(W))}
   var s=v.sup,ng=v.ev.length,np=v.passi++,r=World.gen(W,chiave(v),"mia"+v.g,"p"+np),t0=s.t,d0=s.gh-s.ga,d=v.casa?d0:-d0;
-  var c=t0<.5-1e-9?"e":d>0?"o":d===-1?"d":"e";if(c!==v.cpu){v.cpu=c;if(c!=="e")v.ev.push({t:1+t0/3,k:c==="o"?"cpuo":"cpud"})}
-  var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],chi=E.liveAvanti(s,t0<.5-1e-9?.5:1,r,v.casa?mio:suo,v.casa?suo:mio),m=function(t){return Stat.DUR+30*t};
-  if(chi)v.ev.push({t:1+s.t/3,k:"gol",c:chi,p:totale(v).join("-")});else if(s.t>=1)s.fine=true;
-  Stat.tratto(v,genStat(W),{i:np,m0:m(t0),m1:m(s.t),dt:(s.t-t0)/3,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),gol:v.ev.slice(ng).filter(function(e){return e.k==="gol"}).map(function(e){return {m:m(s.t),c:e.c}})});
+  var c=t0<.5-1e-9?"e":d>0?"o":d===-1?"d":"e";mossaCpu(W,c);
+  var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],m=function(t){return Stat.DUR+30*t};
+  var chi=gioca(W,s,t0<.5-1e-9?.5:1,function(t){return 1+t/3},function(t){return 3*(t-1)},v.casa?[mio,suo]:[suo,mio],c,r,World.gen(W,chiave(v),"gol"+v.g,np)),P=perStat(v,ng,function(t){return Math.max(m(t0),Math.min(m(s.t),m(3*(t-1))))});
+  if(!chi&&s.t>=1)s.fine=true;
+  Stat.tratto(v,genStat(W),{i:np,m0:m(t0),m1:m(s.t),dt:(s.t-t0)/3,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),gol:P.gol,gialli:P.gialli,veri:P.veri});
   return finita(W);
 }
 /* cinque a testa fermandosi quando è già decisa, poi a oltranza. Ogni rigore entra nel 75% dei casi: nessuna delle due è favorita */
@@ -138,20 +167,21 @@ function auto(W){
   if(R.sotto&&d<0&&st.t>=FINE[3]-1e-9)return"o";
   return W.mio.att;
 }
-function finoAllaFine(W){while(!passo(W,auto(W)));}
+function finoAllaFine(W){while(!passo(W,auto(W),true));}
 /* registra il risultato: la settimana si completa per tutte le leghe. In Europa si passano anche supplementari e rigori */
 function chiudi(W,LEGHE){
   var v=W.live;if(!v||!finita(W))return false;
-  if(v.eu){W.live=null;Coppe.gioca(W,{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null});return true} /* la settimana finisce con il campionato */
-  W.live=null;World.settimana(W,LEGHE,{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga});giudizio(W,LEGHE);return true;
+  if(v.eu){W.live=null;Campo.coppa(W,v.eu.sett,{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null},v);return true} /* la settimana finisce con il campionato */
+  W.live=null;Campo.settimana(W,LEGHE,{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga},v);giudizio(W,LEGHE);return true;
 }
 /* una settimana senza fermarsi: se c'è la partita dell'utente la gioca con le regole automatiche */
 function settimana(W,LEGHE){
-  if(!W.mio)return World.settimana(W,LEGHE);
+  if(!W.mio)return Campo.settimana(W,LEGHE);
+  Campo.assicura(W,LEGHE);
   for(;;){var P=W.live||prossimaPartita(W),eu;
     if(!W.live&&!(P&&P.sett===W.sett+1))break;
     if(!W.live)inizia(W,LEGHE);eu=W.live.eu;finoAllaFine(W);chiudi(W,LEGHE);if(!eu)return true}
-  var x=World.settimana(W,LEGHE);giudizio(W,LEGHE);return x;
+  var x=Campo.settimana(W,LEGHE);giudizio(W,LEGHE);return x;
 }
 
 /* ---- giudizio di fine stagione ---- */
@@ -185,6 +215,7 @@ function deveScegliere(W){var f=W.mio&&W.mio.fine;return !!(f&&(f.es||f.via)&&!f
 function prossima(W,LEGHE){
   if(!W.fine||deveScegliere(W))return false;
   var M=W.mio;if(!World.prossima(W,LEGHE))return false;
+  Campo.annata(W,LEGHE);
   if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;M.ob=obiettivo(W,LEGHE,M.n)}
   return true;
 }
@@ -192,6 +223,7 @@ function prossima(W,LEGHE){
 /* controllo dei dati letti da file */
 function controlla(W,LEGHE){
   var e=World.controlla(W,LEGHE);if(e)return e;
+  try{e=Campo.controlla(W)}catch(x){e="rose non valide"}if(e)return e;
   function num(x){return typeof x==="number"&&isFinite(x)}function int(x){return num(x)&&x>=0&&x===Math.floor(x)}function str(x){return typeof x==="string"&&x.length<120}
   function europa(x){return !x||!!(Coppe.NOMI[x.c]&&Coppe.TURNI[x.t])}
   try{
@@ -203,7 +235,7 @@ function controlla(W,LEGHE){
     if(M.fine&&!(europa(M.fine.eu)&&int(M.fine.pos)&&int(M.fine.pt)&&num(M.fine.delta)&&M.fine.off.every(function(n){return !!trova(W,n)})&&(M.fine.scelta===null||M.fine.off.indexOf(M.fine.scelta)>=0)))return "carriera non valida";
     if(v){var P=prossimaPartita(W),s=v.st;
       if(!P||P.id!==v.id||!!P.eu!==!!v.eu||(P.eu&&["c","t","p","g","k","h","a","leg","sett"].some(function(k){return P.eu[k]!==v.eu[k]}))||P.g!==v.g||P.k!==v.k||P.casa!==v.casa||P.sett!==W.sett+1||!ATT[v.att]||!ATT[v.cpu]||!int(v.passi)||!["lh","la","q","t","u"].every(function(k){return num(s[k])})||!int(s.gh)||!int(s.ga)||s.t<0||s.t>1||!num(v.press)||!v.tiri.every(int)
-        ||!v.ev.every(function(x){return num(x.t)&&str(x.k)&&(x.p===undefined||str(x.p))})||v.altre.length!==(P.eu?Coppe.stessoTurno(W,P.eu,P.sett).length:W.leghe[v.id].teams.length/2)||!v.altre.every(function(a){return a.every(function(x){return num(x.t)})}))return "partita in corso non valida";
+        ||!v.ev.every(function(x){return num(x.t)&&str(x.k)&&[x.p,x.g,x.n,x.e,x.x].every(function(y){return y===undefined||str(y)})})||v.altre.length!==(P.eu?Coppe.stessoTurno(W,P.eu,P.sett).length:W.leghe[v.id].teams.length/2)||!v.altre.every(function(a){return a.every(function(x){return num(x.t)})}))return "partita in corso non valida";
       var u=v.sup,z=v.rig,bit=function(a){return Array.isArray(a)&&a.length>0&&a.length<60&&a.every(function(x){return x===0||x===1})};
       if(u!==undefined){v.sup=undefined;var era=pari(v)&&s.fine;v.sup=u;if(!era||!u||!["lh","la","q","t","u"].every(function(k){return num(u[k])})||!int(u.gh)||!int(u.ga)||u.t<0||u.t>1||typeof u.fine!=="boolean"||!v.stat)return "supplementari non validi"}
       if(z!==undefined&&!(u&&u.fine&&pari(v)&&z&&(z.p==="h"||z.p==="a")&&bit(z.h)&&bit(z.a)&&somma(z.h)!==somma(z.a)))return "rigori non validi";
@@ -212,6 +244,6 @@ function controlla(W,LEGHE){
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
-})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe);
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
+})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo);
 if(typeof module!=="undefined")module.exports=Carriera;

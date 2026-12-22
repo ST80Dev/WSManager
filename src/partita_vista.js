@@ -30,6 +30,7 @@ var ICO={
   intervallo:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
   supplementari:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.500 2h5"/>',
   rigore:'<path d="M4 13V4h16v9"/><circle cx="12" cy="19" r="2" fill="currentColor"/><path d="M12 14.500V9M9.500 11L12 8.500l2.500 2.500"/>',
+  infortunio:'<path d="M12 5v14M5 12h14" stroke="var(--rel)" stroke-width="3"/>',
   cambio:'<path d="M7 20V5M3.500 8.500L7 5l3.500 3.500M17 4v15M13.500 15.500L17 19l3.500-3.500"/>',
   si:'<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',
   no:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'
@@ -110,7 +111,7 @@ function andamento(D,m){
   var linee=[15,30,45,60,75,90].concat(n>100?[105,120]:[]);
   linee.forEach(function(q){var X=q>90?q+4:q;g+='<path d="M'+X+' 0V100" stroke="var(--line)" stroke-width="'+(q===45||q===90?1.5:1)+'" vector-effect="non-scaling-stroke"/>'});
   function corsia(c){
-    var e=golDi(D,m).filter(function(e){return e.c===c}).map(function(e){return {m:e.m,k:"gol",t:"gol"}})
+    var e=golDi(D,m).filter(function(e){return e.c===c}).map(function(e){return {m:e.m,k:"gol",t:"gol"}}).concat(D.ev.filter(function(e){return e.k==="rosso"&&e.c===c&&e.m<=m}).map(function(e){return {m:e.m,k:"rosso"}}))
       .concat(D.S.gi.filter(function(e){return e.c===c&&e.m<=m}).map(function(e){return {m:e.m,k:"giallo"}}),cambi(D).filter(function(e){return e.c===c&&e.m<m-1e-9||e.c===c&&e.m===0&&m>0}).map(function(e){return {m:e.m,k:e.k}}))
       .sort(function(a,b){return a.m-b.m});
     /* niente icone una sull'altra: distanza minima, prima da sinistra e poi rientrando da destra */
@@ -158,6 +159,7 @@ function cronaca(D,m,corre){
   cambi(D).forEach(function(e){p(e.m,e.k,e.c===io?(e.m?"Cambi atteggiamento: ":"Si parte con atteggiamento ")+ATTT[e.k][0].toLowerCase():esc(nomeDi(D,e.c))+{o:" si getta in avanti",d:" si chiude a difendere il vantaggio",e:" torna a giocare come al solito"}[e.k],e.c===io?"mia "+e.c:"",2)});
   D.S.ti.forEach(function(s){if(s.o&&s.e!=="g")p(s.m,s.e==="p"?"porta":"tiro","Occasione per "+esc(nomeDi(D,s.c))+(s.n?", "+esc(s.n):"")+(s.e==="p"?": il portiere para":": palla fuori"))});
   D.S.gi.forEach(function(s){p(s.m,"giallo","Ammonito "+(s.n?esc(s.n)+", ":"un giocatore di ")+esc(nomeDi(D,s.c)))});
+  D.ev.forEach(function(e){if(!e.n)return;var s=esc(e.n),q=" ("+esc(nomeDi(D,e.c))+")";if(e.k==="cambio")p(e.m,"cambio",e.x?"Entra "+s+", esce "+esc(e.x)+q:"Entra "+s+q);if(e.k==="rosso")p(e.m,"rosso","Espulso "+s+q,"",1);if(e.k==="infortunio")p(e.m,"infortunio","Si fa male "+s+q)});
   if(m>45||m===45&&!corre)p(45,"intervallo","Intervallo","",3);
   if(D.durata>Stat.DUR&&(m>Stat.DUR||m===Stat.DUR&&!corre))p(Stat.DUR,"supplementari","Parità: si va ai supplementari","",3);
   if(D.poi==="rig"&&!corre||D.rigori&&!corre)p(D.m,"rigore","Ancora parità: si va ai rigori","",4);
@@ -215,10 +217,18 @@ function mostra(box,D,Az){
         +(c?'<button class="primary" data-z="salta">Salta</button>':'<button class="primary" data-z="riprendi">'+(D.poi==="rig"?"Tira i rigori":"Si riprende")+'</button>'+(D.poi==="rig"?"":'<button data-z="finoAllaFine">Fino alla fine</button>'))
         +'<label><input type="checkbox" data-anim'+(animato()?" checked":"")+'> Fai scorrere i minuti</label></div>');
     Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(b){b.onclick=function(){D.att=b.getAttribute("data-att");Az.att(D.att);
-      Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)})}});
+      Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)});consiglia(D.att)}});
     Array.prototype.forEach.call(pv.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="salta")arrivo();else Az[z]()}});
     var an=P.scelte.querySelector("[data-anim]");if(an)an.onchange=function(){try{localStorage.setItem("simcamp_tempo",an.checked?"si":"no")}catch(e){}if(c&&!an.checked)arrivo()};
     if(fuoco){var b=(D.fine&&!c?P.riep:P.scelte).querySelector(".primary");if(b)b.focus({preventScroll:true})}
+  }
+  /* a chi cambia atteggiamento si propone il cambio che lo accompagna: decide lui */
+  function consiglia(a){
+    var q=Az.proposta&&Az.proposta(a),d=P.scelte.querySelector(".consiglio");if(d)d.remove();if(!q)return;
+    var R={P:"portiere",D:"difensore",C:"centrocampista",A:"attaccante"};d=document.createElement("div");d.className="consiglio";d.style.margin="12px 0";d.setAttribute("role","status");
+    d.innerHTML='<p>'+ico("cambio")+'Vuoi anche un cambio? Entra <b>'+esc(q.entra.n)+'</b> ('+R[q.entra.p]+', '+q.entra.v+'), esce <b>'+esc(q.esce.n)+'</b> ('+R[q.esce.p]+', '+q.esce.v+').</p><div class="azioni"><button class="primary" data-si>Fai il cambio</button><button data-no>Solo atteggiamento</button></div>';
+    P.scelte.querySelector(".att").insertAdjacentElement("afterend",d);
+    d.querySelector("[data-si]").onclick=function(){Az.sostituisci(a)};d.querySelector("[data-no]").onclick=function(){d.remove()};
   }
   var arrivato=false;
   function arrivo(){
