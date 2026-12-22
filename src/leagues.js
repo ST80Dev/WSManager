@@ -12,7 +12,7 @@ const META={
     real:{season:"2026",gpm:2.35,champ:73,last:15},
     tags:{"Criciúma":"SC","Novorizontino":"SP","Juventude":"RS","Vila Nova":"GO","Fortaleza":"CE","CRB":"AL","Atlético Goianiense":"GO","Sport":"PE","Náutico":"PE","Operário Ferroviário":"PR","Athletic":"MG","Goiás":"GO","Cuiabá":"MT","São Bernardo":"SP","Botafogo-SP":"SP","Avaí":"SC","Ceará":"CE","Londrina":"PR","América Mineiro":"MG","Ponte Preta":"SP"}},
   ITA_A:{name:"Serie A",country:"Italia",season:"2026-27",rule:"ITA",mu:1.27,homeRatio:1.18,
-    zones:[{to:4,cls:"z1",label:"Champions League"},{to:5,cls:"z2",label:"Europa League"},{to:6,cls:"z3",label:"Conference League"}],relFrom:18,playout:null,
+    zones:[{to:4,cls:"z1",label:"Champions League"},{to:6,cls:"z2",label:"Europa League"},{to:7,cls:"z3",label:"Conference League"}],relFrom:18,playout:null,
     real:{season:"2025-26",gpm:2.43,champ:87,last:18},
     tags:{"Inter":"MI","Lazio":"RM","Roma":"RM","Cagliari":"CA","Milan":"MI","Juventus":"TO","Como":"CO","Napoli":"NA","Frosinone":"FR","Atalanta":"BG","Sassuolo":"MO","Torino":"TO","Lecce":"LE","Bologna":"BO","Udinese":"UD","Monza":"MB","Genoa":"GE","Parma":"PR","Fiorentina":"FI","Venezia":"VE"}},
   ITA_B:{name:"Serie B",country:"Italia",season:"2026-27",rule:"ITA",mu:1.29,homeRatio:1.25,
@@ -21,29 +21,29 @@ const META={
     tags:{"Palermo":"PA","Mantova":"MN","Modena":"MO","Südtirol":"BZ","Ascoli":"AP","Avellino":"AV","Pisa":"PI","Benevento":"BN","Hellas Verona":"VR","Cesena":"FC","Padova":"PD","Arezzo":"AR","Empoli":"FI","Virtus Entella":"GE","Cremonese":"CR","Vicenza":"VI","Carrarese":"MS","Sampdoria":"GE","Catanzaro":"CZ","Juve Stabia":"NA"}}
 };
 META.SMR={name:"Campionato",country:"San Marino",season:"2026-27",rule:"ITA",mu:1.41,homeRatio:1.05,
-    zones:[{to:1,cls:"z1",label:"Champions League (preliminari)"},{to:11,cls:"z2",label:"Playoff Conference League"}],relFrom:99,playout:null,
+    zones:[{to:1,cls:"z1",label:"Champions League (preliminari)"},{to:3,cls:"z3",label:"Conference League (preliminari)"}],relFrom:99,playout:null,
     real:{season:"2025-26",gpm:2.82,champ:73,last:7},
     tags:{}};
 const ENGZ={promo:(d,p)=>[{to:d,cls:"z1",label:"Promozione diretta"},{to:p,cls:"z2",label:"Playoff promozione"}]};
 META.ENG_1={name:"Premier League",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.4,homeRatio:1.2,
-    zones:[{to:4,cls:"z1",label:"Champions League"},{to:5,cls:"z2",label:"Europa League"},{to:6,cls:"z3",label:"Conference League"}],relFrom:18,playout:null,
+    zones:[{to:4,cls:"z1",label:"Champions League"},{to:6,cls:"z2",label:"Europa League"},{to:7,cls:"z3",label:"Conference League"}],relFrom:18,playout:null,
     real:{season:"2025-26",gpm:2.75,champ:85,last:20},tags:{}};
-META.ENG_2={name:"Championship",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.3,homeRatio:1.2,
+META.ENG_2={name:"Championship",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.3,homeRatio:1.26,
     zones:ENGZ.promo(2,8),relFrom:22,playout:null,real:{season:"2025-26",gpm:2.61,champ:95,last:18},tags:{}};
-META.ENG_3={name:"League One",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.3,homeRatio:1.2,
+META.ENG_3={name:"League One",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.3,homeRatio:1.22,
     zones:ENGZ.promo(2,6),relFrom:21,playout:null,real:{season:"2025-26",gpm:2.63,champ:103,last:35},tags:{}};
-META.ENG_4={name:"League Two",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.3,homeRatio:1.2,
+META.ENG_4={name:"League Two",country:"Inghilterra",season:"2026-27",rule:"ENG",mu:1.3,homeRatio:1.21,
     zones:ENGZ.promo(3,7),relFrom:23,playout:null,real:{season:"2025-26",gpm:2.58,champ:87,last:36},tags:{}};
 // Spagna, Germania, Francia. Fattore campo dai tabelloni 2021-2026 (gol in casa / fuori). spar = posto dello spareggio contro la serie sotto
 const EUR=(name,country,rule,mu,homeRatio,zones,relFrom,spar)=>({name,country,season:"2026-27",rule,mu,homeRatio,zones,relFrom,playout:spar?[spar,spar]:null,playoutNome:spar?"Spareggio salvezza":null,tags:{}});
 const EU3=(a,b,c)=>[{to:a,cls:"z1",label:"Champions League"},{to:b,cls:"z2",label:"Europa League"},{to:c,cls:"z3",label:"Conference League"}];
 const SPA3=[{to:2,cls:"z1",label:"Promozione diretta"},{to:3,cls:"z2",label:"Spareggio promozione"}];
-META.ESP_1=EUR("La Liga","Spagna","ITA",1.3,1.30,EU3(4,5,6),18);
+META.ESP_1=EUR("La Liga","Spagna","ITA",1.3,1.30,EU3(4,6,7),18);
 META.ESP_2=EUR("Segunda División","Spagna","ITA",1.2,1.35,ENGZ.promo(2,6),19);
-META.GER_1=EUR("Bundesliga","Germania","ENG",1.5,1.27,EU3(4,5,6),17,16);
+META.GER_1=EUR("Bundesliga","Germania","ENG",1.5,1.27,EU3(4,6,7),17,16);
 META.GER_2=EUR("2. Bundesliga","Germania","ENG",1.5,1.23,SPA3,17,16);
 META.GER_3=EUR("3. Liga","Germania","ENG",1.5,1.20,SPA3,17);
-META.FRA_1=EUR("Ligue 1","Francia","ENG",1.4,1.20,[{to:3,cls:"z1",label:"Champions League"},{to:4,cls:"z4",label:"Champions League (preliminari)"},{to:5,cls:"z2",label:"Europa League"},{to:6,cls:"z3",label:"Conference League"}],17,16);
+META.FRA_1=EUR("Ligue 1","Francia","ENG",1.4,1.20,[{to:3,cls:"z1",label:"Champions League"},{to:4,cls:"z4",label:"Champions League (preliminari)"},{to:6,cls:"z2",label:"Europa League"},{to:7,cls:"z3",label:"Conference League"}],17,16);
 META.FRA_2=EUR("Ligue 2","Francia","ENG",1.2,1.20,ENGZ.promo(2,5),17,16);
 {const X=require("./eur_data.js");for(const id of Object.keys(META))if(X[id+"_26"]){const r=X[id+"_26"].rows,p=r.map(t=>t[4]);
   META[id].real={season:"2025-26",gpm:+(2*r.reduce((s,t)=>s+t[2],0)/r.reduce((s,t)=>s+t[1],0)).toFixed(2),champ:Math.max(...p),last:Math.min(...p)};}}

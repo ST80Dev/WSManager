@@ -3,6 +3,9 @@
 const W=require("./world.js"),L=require("./leagues.js")(),F=require("./blasone.json").fuori,E=require("./engine.js");
 let ko=0;const ok=(n,c)=>{console.log((c?"ok  ":"KO  ")+n);if(!c)ko++};
 for(const G of [30,38,46]){const s=W.settimane(G);ok(`${G} giornate: settimane distinte, crescenti, ultima = ${W.SETT}`,s.length===G&&s[G-1]===W.SETT&&s.every((x,i)=>!i||x>s[i-1]));}
+{let mx=0,bene=true;for(const n of [16,18,20,24])for(let s=0;s<100;s++){const q=Array(n).fill(""),v=new Set();E.schedule(n,E.mulberry32(s)).forEach(g=>g.forEach(m=>{q[m.h]+="C";q[m.a]+="F";v.add(m.h+"-"+m.a)}));
+  if(v.size!==n*(n-1)||q.some(x=>x.length!==2*n-2||x.replace(/F/g,"").length!==n-1))bene=false;q.forEach(x=>x.match(/C+|F+/g).forEach(y=>mx=Math.max(mx,y.length)))}
+ ok("calendario: ogni coppia andata e ritorno, casa e fuori alternate, al massimo 3 di fila (trovate "+mx+")",bene&&mx<=3)}
 const fine=w=>{while(W.settimana(w,L));return w},cl=x=>JSON.parse(JSON.stringify(x));
 const a=W.nuovo(L,F,123),b=W.nuovo(L,F,123);const n0=Object.keys(L).map(k=>L[k].teams.length).join();
 let giusti=true,unici=true,catena=true;const visti=new Set();
