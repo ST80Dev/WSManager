@@ -56,7 +56,7 @@ Classifiche aggiornate al **21 dicembre 2026** (Wikipedia in inglese): 16 giorna
 ### Indice 0-100
 - Scala interna logaritmica: `gol attesi = mu × exp((attacco − difesa avversaria)/40)`.
 - Indice mostrato = trasformazione lineare con `IDX_LO = −88.2`, `IDX_HI = 110`: l'ultima di San Marino (Murata) ≈ 15, la squadra più forte al mondo ≈ 100. 10 punti di indice ≈ gol attesi ×1,64.
-- **Overall** = 40% forza dai gol (media di attacco e difesa) + 60% Qualità.
+- **Overall** = 40% forza dai gol (media di attacco e difesa) + 60% Qualità. Nella carriera resta fermo per tutta la stagione: il prepartita mostra anche il **valore medio dell'undici di oggi** delle due squadre (22 dicembre 2026, chiesto dall'utente), su una scala più stretta (`COMP` in `rosa.js`): si confronta tra le due squadre, non con l'Overall. Il fattore campo non è più scritto nel prepartita.
 - Ricordare: se cambiano i livelli o la squadra più debole, `IDX_LO` in `page.html` va ricalcolato perché Murata resti ≈ 15.
 
 ---

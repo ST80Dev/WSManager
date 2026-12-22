@@ -771,7 +771,7 @@ function carRosa(c){
   function th(k,t,ti,cl){return '<th class="'+(cl||"")+'"'+(ordRosa===k?' aria-sort="'+((k==="n"?-1:1)*versoR>0?"descending":"ascending")+'"':'')+'><button data-ord="'+k+'" aria-pressed="'+(ordRosa===k)+'" title="'+ti+'. Tocca per ordinare">'+t+'</button></th>'}
   function gru(t){return '<tr class="gru"><th colspan="'+(COLR.length+2)+'" scope="colgroup"><span>'+t+'</span></th></tr>'}
   var eta=l.reduce(function(s,g){return s+g.eta},0)/l.length,via=l.filter(function(g){return !g.abile}).length;
-  c.innerHTML='<section class="rosal"><div class="rosat"><h2>Rosa · '+l.length+' giocatori</h2><p>Età media <b>'+fmt(eta)+'</b> · indisponibili <b>'+via+'</b> · valore medio dell\'undici <b>'+n0(mediaUndici(Q))+'</b></p><button data-vai="for">Scegli la formazione</button></div>'
+  c.innerHTML='<section class="rosal"><div class="rosat"><h2>Rosa · '+l.length+' giocatori</h2><p>Età media <b>'+fmt(eta)+'</b> · indisponibili <b>'+via+'</b> · valore medio dell\'undici <b>'+fmt(mediaUndici(Q))+'</b></p><button data-vai="for">Scegli la formazione</button></div>'
     +'<div class="tablebox"><table class="ros tutta"><thead><tr>'+th("r","Ruolo","Ruoli e lati","l q")+th("n","Giocatore","Nome","l")+COLR.map(function(x){return th(x[0],x[1],x[2],x[5]==="sta"?"sta":"")}).join("")+'</tr></thead><tbody>'
     +l.map(function(g,i){return (ordRosa==="r"&&(!i||!in_[g.id]&&in_[l[i-1].id])?gru(i?"Riserve":"Titolari"+(Q.mano&&Q.scelta.some(Boolean)?" scelti da te":" scelti dallo staff")):'')
       +'<tr data-gi="'+esc(g.id)+'"><td class="q'+(in_[g.id]?" tit":"")+'">'+Formazione.sigle(g)+'</td><td class="club"><button title="'+esc(Formazione.descrivi(g).replace(/, condizione .*/,""))+'">'+Bandiere.svg(g.naz)+' '+nomeG(g,S)+'</button>'+stato(g)+'</td>'
@@ -846,7 +846,7 @@ function squadraOggi(){
   var Q=Carriera.rosa(W),I=perId(Q),P=Carriera.prossimaPartita(W),no=Q.g.filter(function(g){return !g.abile}),di=P&&P.eu?[]:Q.g.filter(function(g){return g.abile&&g.diffida}),st=Q.undici.map(function(x){return I[x.id]}).filter(function(g){return g.cond<75});
   function el(l,f){return l.map(f).join(", ")}
   function voce(cl,t,x){return '<dt class="'+cl+'">'+t+'</dt><dd>'+x+'</dd>'}
-  return '<section class="card squ"><div class="testa"><div><h2>La tua squadra</h2><div class="modu">'+esc(Q.modulo)+'<small>'+(Q.mano&&Q.scelta.some(Boolean)?"undici scelto da te":"undici dello staff")+' · valore medio '+n0(mediaUndici(Q))+' · affiatamento '+Q.aff.v+'%</small></div></div><button data-vai="for">Formazione</button></div><dl>'
+  return '<section class="card squ"><div class="testa"><div><h2>La tua squadra</h2><div class="modu">'+esc(Q.modulo)+'<small>'+(Q.mano&&Q.scelta.some(Boolean)?"undici scelto da te":"undici dello staff")+' · valore medio '+fmt(mediaUndici(Q))+' · affiatamento '+Q.aff.v+'%</small></div></div><button data-vai="for">Formazione</button></div><dl>'
     +(no.length?voce("no","Fuori",el(no,function(g){return esc(g.n)+' ('+(g.stop?"infortunio, "+settim(g.stop):"squalifica, "+giornate(g.squal))+')'})):voce("ok","Rosa","Tutti disponibili"))
     +(di.length?voce("gi","Diffidati",el(di,function(g){return esc(g.n)})):"")+(st.length?voce("","Stanchi",el(st,function(g){return esc(g.n)+' ('+g.cond+')'})):"")+'</dl></section>';
 }
@@ -881,7 +881,8 @@ function carSocieta(c){
 /* presentazione della partita x: solo dati che il gioco ha davvero. note = righe sotto il confronto */
 function presenta(x,note){
   function dati(n){
-    var q=Agenda.trova(W,n),o={n:n,ovr:Math.round(ovr(q?W.leghe[q.id].teams[q.i]:Coppe.indice(W)[n].t)),f:"",s:""};
+    var q=Agenda.trova(W,n),o={n:n,ovr:Math.round(ovr(q?W.leghe[q.id].teams[q.i]:Coppe.indice(W)[n].t)),f:"",s:""},Q=n===W.mio.n?Carriera.rosa(W):Campo.squadra(W,n,x.slot,q&&q.id,q&&W.leghe[q.id].played,undefined,x.eu?1:0);
+    if(Q)o.un=mediaUndici(Q); /* undici che andrebbe in campo oggi: assenti, condizione e posti compresi. Le squadre estere senza rosa non ce l'hanno */
     if(x.eu)o.s=esc(Coppe.nazionali[x.eu.c]||x.eu.slot?serieDi(n):Coppe.NAZ[Coppe.indice(W)[n].c]);
     if(q){var p=Agenda.posto(W,LEAGUES,n),r=p.r;if(r.pg){o.s=p.p+"ª, "+r.pt+(r.pt===1?" punto":" punti")+(x.eu?" in "+esc(LEAGUES[q.id].name):"");o.f=r.f.slice(-5).map(pill).join("");o.gf=r.gf/r.pg;o.gs=r.gs/r.pg}}
     return o}
@@ -891,7 +892,7 @@ function presenta(x,note){
     return '<div class="tv-r"><em>'+t+'</em><b'+(d>0?' class="su"':'')+'>'+f(h)+'</b><i aria-hidden="true"><u><s style="--w:'+w(h)+'"></s></u><u><s style="--w:'+w(a)+'"></s></u></i><b'+(d<0?' class="su"':'')+'>'+f(a)+'</b></div>'}
   var h=dati(x.h),a=dati(x.a),C=Colori.coppia(x.h,x.a).scuro,t=gara(x).split(" · ");
   return '<section class="tv" style="--c1:'+C[0]+';--c2:'+C[1]+'" aria-label="Prossima partita"><div class="tv-n"><b>'+esc(t[0])+'</b><span>'+esc(t.slice(1).join(" · "))+'</span><span>Settimana '+x.sett+' · '+luogoL(x)+'</span></div>'
-    +'<div class="tv-s">'+lato(h)+'<div class="tv-v">VS</div>'+lato(a)+'</div><div class="tv-c">'+riga("Overall",h.ovr,a.ovr,30,100,String)+riga("Gol fatti a partita",h.gf,a.gf,0,3,fmt)+riga("Gol subiti a partita",h.gs,a.gs,0,3,fmt,true)+'</div>'
+    +'<div class="tv-s">'+lato(h)+'<div class="tv-v">VS</div>'+lato(a)+'</div><div class="tv-c">'+riga("Undici di oggi, valore medio",h.un,a.un,20,90,fmt)+riga("Overall a inizio stagione",h.ovr,a.ovr,30,100,String)+riga("Gol fatti a partita",h.gf,a.gf,0,3,fmt)+riga("Gol subiti a partita",h.gs,a.gs,0,3,fmt,true)+'</div>'
     +note.filter(Boolean).map(function(y){return '<p class="tv-i">'+y+'</p>'}).join("")
     +'<div class="tv-a"><button id="cGio" class="vai">Vai alla partita</button><button id="cSim">Solo il risultato</button></div></section>';
 }
@@ -904,10 +905,9 @@ function carSettimana(c){
   var h='<div class="cols"><div class="colonna">';
   if(u&&u.sett>=W.sett)h+='<section class="card fatto" role="status"><h2>Appena giocata · settimana '+u.sett+'</h2><p><b>'+esc(u.h)+' '+u.gh+'–'+u.ga+' '+esc(u.a)+'</b> '+pill(u.e)+'</p><p style="color:var(--muted);font-size:13px">'+esc(gara(u)+coda(u))+(u.passa===undefined?'':u.eu.t==="FI"?(u.passa?" · coppa vinta":" · finale persa"):u.eu.slot?(u.passa?" · passate voi":" · passano gli avversari"):u.passa?" · turno superato":" · eliminati")+'</p>'+pagelle(u)+'</section>';
   if(gioca){
-    var campo=x.eu?x.neutro?0:Coppe.campo(x.eu.c):LEAGUES[x.id].homeRatio,prec=A.filter(function(p){return p.fatta&&avv(p)===avv(x)}),altra=s.mezza.concat(s.fine||[]).filter(function(p){return p!==fuoco&&!p.fatta})[0];
+    var prec=A.filter(function(p){return p.fatta&&avv(p)===avv(x)}),altra=s.mezza.concat(s.fine||[]).filter(function(p){return p!==fuoco&&!p.fatta})[0];
     h+=presenta(x,[x.eu&&x.eu.and?'Andata: '+x.eu.and[1]+'–'+x.eu.and[0]+' in casa di '+esc(x.a)+'.':'',x.eu&&x.eu.pz?'A parità'+(x.eu.dir?'':' dopo i supplementari')+' passa chi gioca in casa.':'',
       prec.length&&!(x.eu&&x.eu.and)?'Già affrontata quest\'anno: '+prec.map(function(p){return esc(p.h)+' '+ris(p)+' '+esc(p.a)}).join("; ")+'.':'',
-      campo?'Fattore campo '+(x.casa?'a favore':'contro')+': a parità di forza chi gioca in casa segna circa il '+Math.round(100*(campo-1))+'% in più.':'',
       altra?'Settimana piena: '+(altra.slot%2?'nel fine settimana':'poi')+' anche '+esc(altra.h)+'–'+esc(altra.a)+' ('+esc(garaBreve(altra))+').':''])
       +squadraOggi()
       +'<details class="scat"><summary>Opzioni della partita</summary><div class="inner"><label class="check"><input type="checkbox" id="cGol"'+(M.pausaGol?" checked":"")+'> Fermati dopo ogni gol</label><label class="check"><input type="checkbox" id="cCam"'+(M.regole.cambi===false?"":" checked")+'> I cambi ordinari li fa lo staff (se no li decidi tu; infortuni esclusi)</label><p><b>Quando non segui la partita</b>: atteggiamento di partenza e regole dello staff.</p>'
