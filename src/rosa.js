@@ -1,0 +1,507 @@
+var Rosa=(function(){
+"use strict";
+/* Rose di giocatori inventati, coerenti con la forza tarata della squadra. Scelte e numeri in docs/ROSE.md.
+   Tutto è lineare: caratteristiche -> contributo del giocatore nella sua posizione -> attacco e difesa della squadra.
+   Per questo la forza si ricava dalla formazione schierata. Ogni casualità passa dal rng ricevuto. */
+var N=typeof Nomi!=="undefined"?Nomi:require("./nomi.js");
+
+/* ---- caratteristiche (1-20), uguali per tutti i ruoli ---- */
+var CAR=["Parata","Difesa","Passaggio","Tecnica","Tiro","Velocità","Fisico","Carattere"];
+var PAR=0,DIF=1,PAS=2,TEC=3,TIR=4,VEL=5,FIS=6,CRT=7;
+/* k = chiave, u = utile, e = estranea; ordine come CAR */
+var TIPO={P:"kuueeeuu",D:"ekueeuku",C:"eukkuuuu",A:"eeukkuuu"};
+
+/* ---- scala ----
+   livello dei giocatori (0-100) = LIV0 + COMP x forza in punti interni: COMP < 1 è la compressione che fa sovrapporre le rose */
+var COMP=0.30, LIV0=44;
+var SD_TIT=8.6, RIS=5.5;    /* ampiezza dentro la squadra; quanto una riserva sta di norma sotto un titolare */
+var AMP=10;                 /* bersaglio della spinta che tiene viva la varietà: si assesta più in basso, sui 7 punti di deviazione */
+var CAR0=10.5, K_CAR=2;     /* punti oltre i gol = K_CAR x (Carattere medio dei titolari - CAR0) */
+var P_CAR=0.08;             /* peso del Carattere nel valore complessivo */
+var SOGLIA_E=11, P_EXTRA=0.10; /* le estranee contano solo oltre la soglia: è il premio dei giocatori completi */
+var ROSSO={suo:0.55,avv:1.45}; /* in dieci: ritmo dei propri gol e di quelli avversari */
+var MAL_P=0.6;              /* portiere schierato in campo: rende il 60% */
+var CON={SOGLIA:85,CALO:.20}; /* Condizione: sotto la soglia ogni punto toglie 0,20 punti di livello */
+var MOR_MAX=0.75;           /* morale 0 o 100 = -/+ 0,75 punti di livello */
+
+/* quanto pesa ogni posizione nell'attacco e nella difesa della squadra */
+var PA={P:0.10,D:0.45,C:1.25,A:2.05}, PD={P:1.90,D:1.55,C:0.75,A:0.10};
+/* con quali caratteristiche (somma 1): PAR DIF PAS TEC TIR VEL FIS */
+var OFF={P:[0,0,1,0,0,0,0],D:[0,0,.5,0,0,.25,.25],C:[0,0,.35,.35,.15,.15,0],A:[0,0,.08,.27,.40,.15,.10]};
+var DFE={P:[.62,.23,0,0,0,0,.15],D:[0,.55,0,0,0,.20,.25],C:[0,.5,.1,0,0,.1,.3],A:[0,0,0,0,0,.4,.6]};
+var RUOLI=["P","D","C","A"];
+/* peso di ogni caratteristica nel valore complessivo: media dei due contributi */
+var PV={};RUOLI.forEach(function(r){PV[r]=OFF[r].map(function(x,i){return (1-P_CAR)*(PA[r]*x+PD[r]*DFE[r][i])/(PA[r]+PD[r])});PV[r].push(P_CAR)});
+
+var MODULI={"4-4-2":{P:1,D:4,C:4,A:2},"4-3-3":{P:1,D:4,C:3,A:3},"3-5-2":{P:1,D:3,C:5,A:2},"4-5-1":{P:1,D:4,C:5,A:1},"5-3-2":{P:1,D:5,C:3,A:2},"3-4-3":{P:1,D:3,C:4,A:3}};
+var ROSTER={"4-4-2":{P:2,D:7,C:7,A:4},"4-3-3":{P:2,D:7,C:6,A:5},"3-5-2":{P:2,D:6,C:8,A:4},"4-5-1":{P:2,D:7,C:8,A:3},"5-3-2":{P:2,D:8,C:6,A:4},"3-4-3":{P:2,D:6,C:7,A:5}};
+
+/* ---- utilità ---- */
+function gauss(rng){var u=1-rng(),v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function lim(x,a,b){return x<a?a:x>b?b:x}
+function pesca(o,rng){var s=0,k;for(k in o)s+=o[k];var x=rng()*s,u;for(k in o){u=k;x-=o[k];if(x<0)break}return u}
+/* seme per squadra: stesso seme di partenza + stesso nome = stessa rosa, qualunque sia l'ordine */
+function seme(base,testo){var h=(base|0)^2166136261;for(var i=0;i<testo.length;i++){h^=testo.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function forza(t){return 0.4*(t.attAbs+t.difAbs)/2+0.6*t.qualAbs}
+function copia(g){var c={};for(var k in g)c[k]=g[k];c.a=g.a.slice();return c}
+
+/* ---- valore dei giocatori ---- */
+function extra(a,p){var s=0;for(var j=1;j<7;j++)if(TIPO[p][j]==="e"&&a[j]>SOGLIA_E)s+=a[j]-SOGLIA_E;return 5*P_EXTRA*s}
+function resa(g,p){return g.r==="P"&&p!=="P"?MAL_P:1}
+/* valore 0-100 nella posizione p (se manca, nel suo ruolo) */
+function valEsatto(g,p){p=p||g.r;var s=0;for(var j=0;j<8;j++)s+=PV[p][j]*g.a[j];return Math.min(100,(5*s+extra(g.a,p))*resa(g,p))}
+function valore(g,p){return Math.round(valEsatto(g,p))}
+function aggiorna(g){g.v=valore(g);return g}
+/* giocatore completo: almeno una caratteristica estranea sopra la soglia; a centrocampo, dove non ce ne sono, tutto da 14 in su tranne il Carattere */
+function completo(g){for(var j=1;j<7;j++)if(TIPO[g.r][j]==="e"&&g.a[j]>SOGLIA_E)return true;return g.r==="C"&&g.a.slice(1,7).every(function(x){return x>=14})}
+
+/* ---- formazione ---- */
+/* undici titolari: i migliori di ogni ruolo; se mancano uomini, chi rende di più fuori ruolo.
+   assenti = elenco facoltativo di id non disponibili.
+   Questa non guarda squalifiche, infortuni e Condizione (salvo oggi = vero): serve a taratura e invecchiamento, che non devono dipendere da un rosso */
+function migliore(rosa,modulo,assenti,oggi){
+  var m=modulo||rosa.modulo,M=MODULI[m],t=[],liberi=rosa.g.filter(function(g){return !assenti||assenti.indexOf(g.id)<0});
+  var buchi=[];function resta(g){return oggi?calo(g):0}
+  RUOLI.forEach(function(r){
+    var l=liberi.filter(function(g){return g.r===r}).map(function(g){return{g:g,x:valEsatto(g)-resta(g)}}).sort(function(a,b){return b.x-a.x||(a.g.id<b.g.id?-1:1)});
+    for(var i=0;i<M[r];i++){if(l[i])t.push({g:l[i].g,p:r});else buchi.push(r)}
+  });
+  buchi.forEach(function(r){
+    var best=null,bx=-1;liberi.forEach(function(g){if(t.some(function(x){return x.g===g}))return;var x=valEsatto(g,r)-resta(g);if(x>bx){bx=x;best=g}});
+    if(best)t.push({g:best,p:r});
+  });
+  return {modulo:m,t:t};
+}
+/* chi oggi non può giocare: squalificato (g.q) o infortunato (g.i) */
+function fuori(g){return g.q>0||g.i>0}
+/* la formazione da mandare in campo: senza squalificati e infortunati, scegliendo chi rende di più con la Condizione di oggi */
+function migliorFormazione(rosa,modulo,assenti){
+  return migliore(rosa,modulo,rosa.g.filter(fuori).map(function(g){return g.id}).concat(assenti||[]),true);
+}
+/* attacco, difesa e qualità equivalenti di una formazione {t:[{g,p}]}, nella scala interna del motore.
+   Il morale (50 = neutro) e la Condizione (100 = riposato) spostano di poco il livello di ciascuno; k (facoltativo) = punti di livello persi per la stanchezza a partita in corso. */
+function forzaDa(f){
+  var sa=0,sd=0,wa=0,wd=0,c=0,n=f.t.length;
+  for(var i=0;i<n;i++){
+    var g=f.t[i].g,p=f.t[i].p,o=0,d=0,a=g.a,k=resa(g,p),b=extra(a,p)+MOR_MAX*((g.m===undefined?50:g.m)-50)/50-calo(g)-(f.t[i].k||0);
+    for(var j=0;j<7;j++){o+=OFF[p][j]*a[j];d+=DFE[p][j]*a[j]}
+    sa+=PA[p]*(5*o*k+b);sd+=PD[p]*(5*d*k+b);wa+=PA[p];wd+=PD[p];c+=a[CRT];
+  }
+  /* in inferiorità numerica: stesso effetto di un'espulsione per ogni uomo in meno (40 = scala del motore) */
+  var k0=Math.max(0,11-n), A=(sa/wa-LIV0)/COMP+k0*40*Math.log(ROSSO.suo), D=(sd/wd-LIV0)/COMP-k0*40*Math.log(ROSSO.avv), qr=K_CAR*(c/n-CAR0);
+  return {attAbs:A,difAbs:D,qualAbs:(A+D)/2+qr,qr:qr};
+}
+
+/* ---- creazione di un giocatore ---- */
+var QUOTE={
+ Italia:{loc:"ITA",min:.42,max:.85,altri:{BRA:6,ARG:8,FRA:8,ESP:6,GER:3,POR:4,NED:4,BEL:3,NGA:4,SEN:5,CIV:4,GHA:4,MAR:4,SRB:5,CRO:5,ALB:6,POL:4,SWE:3,DEN:4,URU:3}},
+ Inghilterra:{loc:"ENG",min:.38,max:.80,altri:{SCO:9,IRL:12,WAL:10,FRA:8,NED:5,BEL:4,GER:4,POR:6,ESP:6,BRA:6,ARG:4,NGA:5,SEN:3,CIV:3,GHA:4,MAR:2,DEN:5,SWE:4,SRB:2,CRO:2,POL:3,URU:2}},
+ Brasile:{loc:"BRA",min:.86,max:.95,altri:{ARG:10,URU:7,POR:1}},
+ Spagna:{loc:"ESP",min:.50,max:.82,altri:{ARG:10,FRA:8,POR:7,BRA:7,URU:5,COL:4,MAR:5,SEN:3,NGA:2,GHA:2,CIV:2,GER:2,NED:2,BEL:2,CRO:2,SRB:2,ITA:2,ENG:1,DEN:1,SWE:1}},
+ Germania:{loc:"GER",min:.42,max:.80,altri:{AUT:10,FRA:8,TUR:7,NED:5,DEN:5,CRO:4,BEL:4,POL:4,ESP:3,BRA:3,SWE:3,SRB:3,ALB:3,CIV:3,GHA:3,NGA:3,SEN:2,MAR:2,ENG:2,POR:2,ITA:2}},
+ Francia:{loc:"FRA",min:.42,max:.72,altri:{SEN:10,CIV:8,MAR:6,MLI:7,BRA:6,POR:5,BEL:5,GHA:4,NGA:4,ESP:3,ARG:4,DEN:3,NED:3,ENG:2,CRO:2,SRB:2,SWE:2,URU:1,COL:2,ITA:1}},
+ "San Marino":{loc:"SMR",min:.40,max:.40,altri:{ITA:50,ALB:3,ARG:2,SEN:1,MAR:1}}
+};
+function nazionalita(paese,F,rng){
+  var q=QUOTE[paese]||QUOTE.Italia,x=lim((F-40)/50,0,1);
+  return rng()<q.max+(q.min-q.max)*x?q.loc:pesca(q.altri,rng);
+}
+/* profilo = scarti delle caratteristiche dal livello del giocatore: è ciò che lo rende diverso dagli altri a parità di valore */
+function profilo(r,liv,rng){
+  var d=[],u=[],j,compl=rng()<0.012+0.10*lim((liv-72)/12,0,1);
+  for(j=0;j<8;j++){var T=TIPO[r][j];
+    if(j===CRT)d.push(0);
+    else if(T==="k")d.push(0.8+1.3*gauss(rng));
+    else if(T==="u"){u.push(j);d.push(compl?0.5+1.2*gauss(rng):-0.6+2.6*gauss(rng))}
+    else d.push(0);
+  }
+  if(!compl&&u.length)d[u[Math.floor(rng()*u.length)]]-=2.5+3.5*rng(); /* almeno un punto debole */
+  return {d:d,compl:compl};
+}
+/* caratteristiche per arrivare al valore voluto: si cerca il livello di base che, con quel profilo, dà quel valore */
+function caratteristiche(g,liv){
+  var lo=-12,hi=34,a=g.a,r=g.r,d=g._p.d,j;
+  for(var i=0;i<18;i++){var x=(lo+hi)/2,s=0;
+    for(j=0;j<7;j++)if(TIPO[r][j]!=="e")s+=PV[r][j]*(a[j]=lim(x+d[j],1,20));
+    if(5*s/(1-P_CAR)<liv)lo=x;else hi=x}
+}
+function mediaChiave(g){var s=0,n=0;for(var j=0;j<7;j++)if(TIPO[g.r][j]==="k"){s+=g.a[j];n++}return s/n}
+/* estranee: non dipendono dal livello (di solito 2-8, mai oltre 11), salvo i completi. Mai sopra le chiave. */
+function estranee(g,rng){
+  var k=mediaChiave(g),e=[],j;
+  for(j=1;j<7;j++)if(TIPO[g.r][j]==="e"){e.push(j);g.a[j]=Math.round(lim(5+2.2*gauss(rng),1,Math.max(2,Math.min(SOGLIA_E,k-2))))}
+  if(TIPO[g.r][PAR]==="e")g.a[PAR]=1+Math.floor(3*rng());
+  if(g._p.compl&&e.length&&k>=14){var q=e[Math.floor(rng()*e.length)];g.a[q]=Math.round(lim(13+4*rng(),12,k-1))}
+}
+/* squadre B (rosa.b = 1): quasi tutti sotto i 23 anni */
+function eta0(rng,b){var z=gauss(rng);return Math.round(b?lim(20.3+1.8*z,17,25):lim(26+4.6*z,17,37))}
+function giocatore(r,naz,eta,liv,rng,usati){
+  var g={id:Math.floor(rng()*1048576).toString(36)+"-"+Math.floor(rng()*1073741824).toString(36),n:N.crea(naz,rng,usati),naz:naz,eta:eta,r:r,a:[1,1,1,1,1,1,1,1],v:0,m:50};
+  liv=lim(liv,8,97);g._p=profilo(r,liv,rng);g._l=liv;
+  g.a[CRT]=lim(CAR0+3.6*gauss(rng),1,20);
+  caratteristiche(g,liv);
+  return g;
+}
+/* da scarti continui a numeri interi, con le estranee */
+function chiudi(g,rng){
+  for(var j=0;j<8;j++)if(TIPO[g.r][j]!=="e")g.a[j]=lim(Math.floor(g.a[j]+rng()),1,20);
+  estranee(g,rng);delete g._p;delete g._l;return aggiorna(g);
+}
+
+/* ---- adattamento alla forza voluta ---- */
+function errori(f,sq){var x=forzaDa(f);return [sq.attAbs-x.attAbs,sq.difAbs-x.difAbs,sq.qualAbs-(sq.attAbs+sq.difAbs)/2-x.qr]}
+/* le stesse formazioni con morale neutro: la forza tarata è quella a morale 50 */
+function neutra(rosa){return {modulo:rosa.modulo,g:rosa.g.map(function(g){if(g.m===50&&g.c===undefined)return g;var c={};for(var k in g)c[k]=g[k];c.m=50;delete c.c;return c})}}
+/* ritocchi di +/-1 sui titolari finché la formazione migliore dà la forza voluta. a[] è condiviso con i giocatori veri. */
+function ritocca(rosa,sq,rng){
+  var R=neutra(rosa),f=migliore(R),e=errori(f,sq),toccati={},blocco={},giro;
+  var firma=function(f){return f.t.map(function(x){return x.g.id}).sort().join()};
+  function norma(e){return e[0]*e[0]+e[1]*e[1]+e[2]*e[2]}
+  for(giro=0;giro<260;giro++){
+    var n0=norma(e);if(n0<0.02)break;
+    var wa=0,wd=0,mosse=[];f.t.forEach(function(x){wa+=PA[x.p];wd+=PD[x.p]});
+    f.t.forEach(function(x){for(var j=0;j<8;j++){
+      if(TIPO[x.p][j]==="e"||TIPO[x.g.r][j]==="e")continue;
+      for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=x.g.id+j+s;if(v<1||v>20||blocco[k])continue;
+        var ea=e[0],ed=e[1],eq=e[2];
+        if(j===CRT)eq-=s*K_CAR/f.t.length;else{ea-=s*5*PA[x.p]*OFF[x.p][j]/wa/COMP;ed-=s*5*PD[x.p]*DFE[x.p][j]/wd/COMP}
+        var n1=ea*ea+ed*ed+eq*eq;
+        if(n1<n0-1e-9)mosse.push({x:x,j:j,s:s,k:k,n:n1,c:toccati[x.g.id+j]||0});
+      }}});
+    if(!mosse.length)break;
+    /* lontano dal bersaglio: mossa a caso tra le utili, per non caricare sempre le stesse caratteristiche; vicino: la migliore */
+    var m;
+    if(n0>1.5){var mn=Math.min.apply(null,mosse.map(function(q){return q.c}));var l=mosse.filter(function(q){return q.c===mn});m=l[Math.floor(rng()*l.length)]}
+    else{mosse.sort(function(a,b){return a.n-b.n});m=mosse[0]}
+    var prima=firma(f);m.x.g.a[m.j]+=m.s;
+    var f2=migliore(R),e2=errori(f2,sq);
+    if(firma(f2)!==prima&&norma(e2)>=n0){m.x.g.a[m.j]-=m.s;blocco[m.k]=1;continue}
+    toccati[m.x.g.id+m.j]=(toccati[m.x.g.id+m.j]||0)+1;f=f2;e=e2;
+  }
+  rosa.g.forEach(aggiorna);
+  return Math.sqrt(norma(e));
+}
+/* di quanto spostare un giocatore se alla squadra mancano ea in attacco ed ed in difesa (punti di livello) */
+function quota(r,ea,ed){return COMP*(PA[r]*ea+PD[r]*ed)/(PA[r]+PD[r])}
+
+/* ---- generazione della rosa ---- */
+/* o = {giovani:true} per le squadre B */
+function genera(sq,paese,rng,o){
+  var B=!!(o&&o.giovani);
+  var modulo=pesca({"4-4-2":25,"4-3-3":27,"3-5-2":18,"4-5-1":15,"5-3-2":7,"3-4-3":8},rng);
+  var F=forza(sq),base=LIV0+COMP*(sq.attAbs+sq.difAbs)/2,usati={},g=[],M=MODULI[modulo],Q=ROSTER[modulo],i;
+  RUOLI.forEach(function(r){
+    var z=[];for(i=0;i<M[r];i++)z.push(SD_TIT*lim(gauss(rng),-2.3,2.3));
+    var peggio=Math.min.apply(null,z);
+    /* riserve: sotto la media dei titolari, ma non sopra il titolare più debole del reparto */
+    for(i=M[r];i<Q[r];i++)z.push(Math.min(-RIS+4.5*gauss(rng),peggio-0.5-2.5*rng()));
+    z.forEach(function(x){g.push(giocatore(r,nazionalita(paese,F,rng),Math.max(eta0(rng,B),x>3?(B?19:21):17),base+x,rng,usati))});
+  });
+  var rosa={n:sq.n,paese:paese,modulo:modulo,g:g};if(B)rosa.b=1;
+  for(i=0;i<14;i++){ /* tutto continuo: si spostano i livelli finché attacco e difesa tornano */
+    var e=errori(migliore(rosa),sq);if(Math.abs(e[0])+Math.abs(e[1])<0.3)break;
+    g.forEach(function(x){x._l=lim(x._l+1.1*quota(x.r,e[0]+0.5*(e[0]-e[1]),e[1]+0.5*(e[1]-e[0])),6,99);caratteristiche(x,x._l)});
+  }
+  g.forEach(function(x){chiudi(x,rng)});
+  ritocca(rosa,sq,rng);
+  return rosa;
+}
+
+/* ---- passaggio di stagione ---- */
+/* variazione media annua del livello, in punti su 100, all'età data (portieri: tutto tre anni più tardi) */
+function curva(eta){return eta<=18?4.5:eta<=20?3.2:eta<=22?2.2:eta<=24?1.3:eta<=26?0.6:eta<=29?0:eta<=31?-1.4:eta<=33?-2.8:-4.5}
+/* fisico e velocità calano prima, passaggio e tecnica reggono */
+var USURA=[1,0.8,0.4,0.6,0.9,1.8,1.4];
+function ritiro(eta){return eta<33?0:eta===33?.10:eta===34?.22:eta===35?.40:eta===36?.60:eta===37?.80:1}
+function arrivo(rosa,r,liv,giovane,rng){
+  var usati={};rosa.g.forEach(function(x){usati[x.n.slice(x.n.indexOf(" ")+1)]=1});
+  var F=(liv-LIV0)/COMP,naz=nazionalita(rosa.paese,F,rng);
+  return chiudi(giocatore(r,naz,giovane?17+Math.floor(4*rng()):Math.round(lim(24.5+3*gauss(rng),20,31)),liv,rng,usati),rng);
+}
+function mediaDi(l){return l.reduce(function(s,g){return s+valEsatto(g)},0)/Math.max(1,l.length)}
+/* un anno in più: crescita, declino, ritiri e giovani al loro posto. Restituisce una rosa nuova con ritirati e giovani (elenchi di giocatori) */
+function invecchia(rosa,rng){
+  var out={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:[]},B=rosa.b===1,via=[],nuovi=[],rm=mediaDi(rosa.g);if(B)out.b=1;
+  /* senza correzione ricambi e ritocchi appiattiscono la rosa negli anni: se i titolari si somigliano troppo, i forti crescono un po' di più e i deboli un po' meno */
+  var ti={},tt=migliore(rosa).t.map(function(x){ti[x.g.id]=1;return valEsatto(x.g)}),tm=tt.reduce(function(a,b){return a+b},0)/tt.length;
+  var ds=Math.sqrt(tt.reduce(function(a,b){return a+(b-tm)*(b-tm)},0)/tt.length),apre=lim((AMP-ds)*0.11,0,0.45);
+  rosa.g.forEach(function(g0){
+    var g=copia(g0);g.eta++;g.m=Math.round(50+(g.m-50)*0.5);
+    var e=g.r==="P"?g.eta-3:g.eta;
+    if(rng()<(B?(g.eta>=25?1:g.eta>=23?.6:0):ritiro(e))){via.push(g0);return} /* nelle squadre B chi cresce va altrove */
+    var v0=valEsatto(g0),d=curva(e)+2.2*gauss(rng)+(ti[g0.id]?apre*lim(v0-tm,-12,12):0.2*lim(tm-10.5-v0,-10,10)); /* le riserve restano a distanza costante */
+    for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"){var x=d/5*(d<0?USURA[j]:1);g.a[j]=lim(Math.floor(g.a[j]+x+rng()),1,20)}
+    if(rng()<0.15)g.a[CRT]=lim(g.a[CRT]+(g.eta<30||rng()<.5?1:-1),1,20); /* il Carattere matura piano */
+    if(v0>=74&&g.eta<=28&&!completo(g)&&rng()<0.10){ /* qualche campione giovane diventa completo */
+      var es=[];for(j=1;j<7;j++)if(TIPO[g.r][j]==="e")es.push(j);
+      if(es.length)g.a[es[Math.floor(rng()*es.length)]]=Math.round(lim(13+4*rng(),12,Math.max(12,mediaChiave(g)-1)));
+    }
+    if(g.i>2*PAUSA)g.i-=2*PAUSA;else delete g.i; /* gli infortuni lunghi proseguono */
+    delete g.c;delete g.s;delete g.y; /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
+    out.g.push(aggiorna(g));
+  });
+  via.forEach(function(g){var y=arrivo(out,g.r,rm-6+6*gauss(rng),true,rng);nuovi.push(y);out.g.push(y)});
+  out.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)});
+  return {rosa:out,ritirati:via,giovani:nuovi};
+}
+/* porta la rosa alla nuova forza della squadra: da 1 a 4 cambi, poi piccoli ritocchi a tutti.
+   Restituisce {rosa,partiti,arrivati,errore}; la rosa ricevuta non viene modificata. */
+function riallinea(rosa,sq,rng){
+  var R={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:rosa.g.map(copia)},partiti=[],arrivati=[];if(rosa.b===1)R.b=1;
+  var base=LIV0+COMP*(sq.attAbs+sq.difAbs)/2;
+  var e=errori(migliore(neutra(R)),sq),k=Math.min(4,1+Math.floor((Math.abs(e[0])+Math.abs(e[1]))/2/6+rng()));
+  for(var i=0;i<k;i++){
+    e=errori(migliore(neutra(R)),sq);
+    var ids=migliore(R).t.map(function(x){return x.g.id}),ea=e[0],ed=e[1],tot=ea+ed;
+    var l=R.g.filter(function(g){return arrivati.indexOf(g)<0}).map(function(g){
+      var tit=ids.indexOf(g.id)>=0,x=valEsatto(g)-base,q=quota(g.r,ea,ed);
+      /* se serve crescere esce chi rende meno del dovuto, se serve scendere chi vale di più; le riserve vecchie escono comunque */
+      return{g:g,tit:tit,s:(q>0?-x:x)*Math.abs(q)*(tit?1:.4)+(g.eta>(rosa.b===1?22:31)?3:0)+(tit?0:2)+5*rng()}}).sort(function(a,b){return b.s-a.s});
+    var c=l[0];if(!c)break;
+    /* il sostituto: titolari sparsi quanto i titolari veri, riserve vicine al livello delle riserve */
+    var spinta=lim(4*quota(c.g.r,ea,ed),-9,9),liv=c.tit?base+spinta+SD_TIT*lim(gauss(rng),-2,2):base-RIS-3+4*gauss(rng);
+    R.g.splice(R.g.indexOf(c.g),1);partiti.push(c.g);
+    var y=arrivo(R,c.g.r,lim(liv,8,97),rosa.b===1||rng()<(c.tit?.1:.4),rng);arrivati.push(y);R.g.push(y);
+  }
+  /* il resto della distanza, un po' a tutti: +/-1 su alcune caratteristiche a caso */
+  for(i=0;i<3;i++){
+    e=errori(migliore(neutra(R)),sq);if(Math.abs(e[0])+Math.abs(e[1])<3)break;
+    R.g.forEach(function(g){var q=quota(g.r,e[0],e[1])/5;for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"&&rng()<Math.abs(q)%1)g.a[j]=lim(g.a[j]+(q>0?1:-1)*Math.ceil(Math.abs(q)),1,20)});
+  }
+  var err=ritocca(R,sq,rng);
+  R.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)});
+  return {rosa:R,partiti:partiti,arrivati:arrivati,errore:err};
+}
+
+/* ---- morale (0-100, 50 = neutro) ----
+   Non è una caratteristica: cambia durante l'anno. Conta il risultato rispetto a quello atteso, non la vittoria in sé,
+   e ogni settimana torna un po' verso 50: così chi è forte non si gonfia da solo. */
+var MOR={SQ:3.5,TIT:0,PANCA:-0.5,ESCLUSO:-1.5,VOTO:0.75,RIENTRO:0.10};
+/* punti attesi dalla squadra con gol attesi lf contro la squadra con ls */
+function puntiAttesi(lf,ls){
+  var a=[Math.exp(-lf)],b=[Math.exp(-ls)],v=0,x=0,cb=0,M=Math.max(12,Math.ceil(Math.max(lf,ls)*2+10));
+  for(var i=1;i<=M;i++){a.push(a[i-1]*lf/i);b.push(b[i-1]*ls/i)}
+  for(i=0;i<=M;i++){x+=a[i]*b[i];v+=a[i]*cb;cb+=b[i]}
+  return 3*v+x;
+}
+/* dopo una partita, modifica il morale dei giocatori della rosa.
+   p = {punti, attesi, titolari:[id], voti:{id:voto} facoltativo} */
+function aggiornaMorale(rosa,p){
+  var minimo={};
+  rosa.g.forEach(function(g){if(p.titolari.indexOf(g.id)>=0){var v=valEsatto(g);if(minimo[g.r]===undefined||v<minimo[g.r])minimo[g.r]=v}});
+  rosa.g.forEach(function(g){
+    var tit=p.titolari.indexOf(g.id)>=0,d=MOR.SQ*(p.punti-p.attesi)*(tit?1:.6);
+    d+=tit?MOR.TIT:fuori(g)||calo(g)>0?0:valEsatto(g)>(minimo[g.r]===undefined?101:minimo[g.r])?MOR.ESCLUSO:MOR.PANCA; /* chi meriterebbe il posto e resta fuori la prende peggio; squalificati, infortunati e stanchi sanno perché sono fuori */
+    if(p.voti&&p.voti[g.id])d+=MOR.VOTO*(p.voti[g.id]-VOTO0);
+    if(d<0)d*=1.5-g.a[CRT]/20; /* chi ha carattere regge meglio i momenti brutti */
+    g.m=Math.round(10*lim(50+(g.m-50)*(1-MOR.RIENTRO)+d,0,100))/10;
+  });
+  return rosa;
+}
+
+/* ---- voti (1-10, interi) ----
+   Scala volutamente larga: tripletta e vittoria valgono 9-10, un espulso in una difesa travolta 2-3.
+   Il voto racconta la partita già giocata: non cambia il risultato. Dipende da risultato rispetto all'atteso, gol segnati e subiti,
+   livello del giocatore rispetto all'avversaria e giornata buona o cattiva. */
+var VOTO0=6.2, PESO_GOL={P:0,D:1,C:3,A:6};
+/* chi segna: un id per ogni gol, estratto per posizione e Tiro (posizioni e abilità contano più del caso) */
+function marcatori(f,gol,rng){
+  var w={},i,o=[];f.t.forEach(function(x){w[x.g.id]=PESO_GOL[x.p]*x.g.a[TIR]});
+  for(i=0;i<gol;i++)o.push(pesca(w,rng));
+  return o;
+}
+/* p = {gf, gs, lf, ls (gol attesi fatti e subiti), marcatori:[id], espulsi:[id] facoltativo, avv: forza complessiva dell'avversaria}
+   Restituisce {id:voto intero} e aggiorna la stagione di ciascuno: g.s = [presenze, somma dei voti, gol] */
+function daiVoti(f,p,rng){
+  var punti=p.gf>p.gs?3:p.gf===p.gs?1:0,sq=0.6*(punti-puntiAttesi(p.lf,p.ls)),liv=LIV0+COMP*p.avv,voti={};
+  f.t.forEach(function(x){
+    var g=x.g,q=PD[x.p]/(PA[x.p]+PD[x.p]),n=0;(p.marcatori||[]).forEach(function(id){if(id===g.id)n++});
+    var v=VOTO0+0.1+sq+0.06*lim(valEsatto(g,x.p)-liv,-30,30)
+      +0.65*q*lim(p.ls-p.gs,-5,2)+0.35*(1-q)*lim(p.gf-p.lf,-3,4)
+      +(n?0.35+n:0)-(x.p==="A"&&!n?0.6:0)-((p.espulsi||[]).indexOf(g.id)>=0?2:0)
+      +(1.65-0.035*g.a[CRT])*gauss(rng); /* chi ha carattere è più costante */
+    if(v>8)v=8+(v-8)*0.6; /* in cima si sale a fatica: 9 e 10 restano speciali */
+    v=Math.round(lim(v,1,10));voti[g.id]=v;
+    if(!g.s)g.s=[0,0,0];g.s[0]++;g.s[1]+=v;g.s[2]+=n;
+  });
+  return voti;
+}
+/* media voto della stagione, null se non ha giocato */
+function mediaVoto(g){return g.s&&g.s[0]?Math.round(100*g.s[1]/g.s[0])/100:null}
+function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"buono":"alle stelle"}
+
+/* ---- controllo di una rosa letta da file ----
+   Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
+function controlla(rosa){
+  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,q:1,y:1,c:1,i:1},portieri=0;
+  function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+  function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
+  function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
+  function int(x,a,b){return num(x,a,b)&&Math.floor(x)===x}
+  function testo(x,l){return typeof x==="string"&&x.length>0&&x.length<=l&&!/[<>"`\u0000-\u001f]/.test(x)}
+  if(!ogg(rosa))return ["rosa mancante"];
+  if(!testo(rosa.n,60))er.push("nome della squadra non valido");
+  if(!testo(rosa.paese,40))er.push("paese non valido");
+  if(typeof rosa.modulo!=="string"||!ha(MODULI,rosa.modulo))er.push("modulo non valido");
+  if(rosa.b!==undefined&&rosa.b!==1)er.push("indicazione di squadra B non valida");
+  if(!Array.isArray(rosa.g)||rosa.g.length<11||rosa.g.length>40){er.push("numero di giocatori non valido");return er}
+  for(var i=0;i<rosa.g.length;i++){
+    var g=rosa.g[i],q="giocatore "+(i+1)+": ",k;
+    if(!ogg(g)){er.push(q+"mancante");continue}
+    for(k in g)if(!ha(ch,k)){er.push(q+"campo sconosciuto");break}
+    if(typeof g.id!=="string"||!/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(g.id))er.push(q+"id non valido");
+    else if(ids[g.id])er.push(q+"id doppio");else ids[g.id]=1;
+    if(!testo(g.n,60))er.push(q+"nome non valido");
+    if(typeof g.naz!=="string"||!/^[A-Z]{3}$/.test(g.naz))er.push(q+"nazionalità non valida");
+    if(!int(g.eta,14,50))er.push(q+"età non valida");
+    if(!num(g.m,0,100))er.push(q+"morale non valido");
+    if(g.s!==undefined&&!(Array.isArray(g.s)&&g.s.length===3&&int(g.s[0],0,200)&&int(g.s[1],g.s[0],10*g.s[0])&&int(g.s[2],0,1000)))er.push(q+"voti non validi");
+    if(g.q!==undefined&&!int(g.q,1,GIORNATE.length))er.push(q+"squalifica non valida");
+    if(g.y!==undefined&&!int(g.y,1,99))er.push(q+"ammonizioni non valide");
+    if(g.c!==undefined&&!int(g.c,0,99))er.push(q+"condizione non valida");
+    if(g.i!==undefined&&!int(g.i,1,2*FERMO[FERMO.length-1][2]+1))er.push(q+"infortunio non valido");
+    var okR=RUOLI.indexOf(g.r)>=0,okA=Array.isArray(g.a)&&g.a.length===8;
+    for(var j=0;okA&&j<8;j++)okA=int(g.a[j],1,20);
+    if(!okR)er.push(q+"ruolo non valido");
+    if(!okA)er.push(q+"caratteristiche non valide");
+    if(okR&&okA&&g.v!==valore(g))er.push(q+"valore non coerente con le caratteristiche");
+    if(g.r==="P")portieri++;
+  }
+  if(!portieri)er.push("nessun portiere");
+  return er;
+}
+
+/* ---- espulsioni ----
+   Tempo da 0 a 1 come nella partita a tratti del motore. Da quel momento la squadra in dieci segna meno e l'altra di più.
+   Frequenza = espulsioni per squadra a partita, da 24.675 partite 2021-2026 (studi/rossi). Leghe senza dati: ROSSI_ALTRI, la media mondiale. */
+var ROSSI={ITA_A:.097,ITA_B:.123,ENG_1:.058,ENG_2:.056,ENG_3:.068,ENG_4:.075,GER_1:.075,GER_2:.092,FRA_1:.125,FRA_2:.114,ESP_1:.129,ESP_2:.127}, ROSSI_ALTRI=.125;
+var DOPPIO=.55; /* quanto è probabile il secondo rosso rispetto al primo: doppi reali una volta ogni 108 partite */
+var PESO_ROSSO={P:.5,D:3,C:2.2,A:1.3};
+/* a cose fatte: chi perde ha più rossi, chi vince largo quasi nessuno. Rapporti con la media, stessi dati, per scarto da -3 a +3 */
+/* a partita in corso: quanto è più probabile un rosso secondo il punteggio del momento, da -3 a +3 */
+var ROSSO_ORA=[1.03,1.09,1.35,0.99,0.68,0.48,0.13];
+var ROSSO_ESITO=[1.75,1.49,1.33,1.00,0.71,0.47,0.20];
+function chiEspulso(f,fuori,rng){
+  var w={};f.t.forEach(function(x){if(fuori.indexOf(x.g.id)<0)w[x.g.id]=PESO_ROSSO[x.p]*(1.8-0.08*x.g.a[CRT])}); /* poco Carattere = più rischio */
+  return pesca(w,rng);
+}
+/* p = probabilità del primo rosso; il secondo ha DOPPIO x p */
+function estraiRossi(f,p,rng){
+  var o=[],fuori=[];
+  for(var i=0;i<2;i++){
+    if(rng()>=(i?DOPPIO*p:p))break;
+    var id=chiEspulso(f,fuori,rng);fuori.push(id);
+    o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.55)))/1e4,id:id,u:Math.round(1e4*rng())/1e4}); /* più spesso nel finale */
+  }
+  return o.sort(function(a,b){return a.t-b.t});
+}
+/* partita a tratti: rossi POSSIBILI di una squadra, [{t,id,u}] in ordine di tempo. Ne escono più del vero:
+   al minuto t decide scatta(), guardando il punteggio. u è il caso già estratto, così la ripresa da un salvataggio non cambia nulla. */
+function espulsioni(f,lega,rng){var p=(ROSSI[lega]||ROSSI_ALTRI)*Math.max.apply(null,ROSSO_ORA);return estraiRossi(f,p,rng)}
+/* il rosso possibile x diventa vero? scarto = gol fatti meno subiti in quel momento dalla squadra di x */
+function scatta(x,scarto){return x.u<ROSSO_ORA[lim(scarto,-3,3)+3]/Math.max.apply(null,ROSSO_ORA)}
+/* partite già decise (sampleScore): espulsioni [{t,id,u}] coerenti col risultato, senza cambiarlo; valgono tutte */
+function espulsioniDopo(f,lega,gf,gs,rng){var p=(ROSSI[lega]||ROSSI_ALTRI)*ROSSO_ESITO[lim(gf-gs,-3,3)+3];return estraiRossi(f,p/(1+DOPPIO*p),rng)}
+/* moltiplicatori [casa, ospiti] dei ritmi di gol con nc uomini in meno in casa e no tra gli ospiti: da moltiplicare a kh e ka */
+function effettoRossi(nc,no){return [Math.pow(ROSSO.suo,nc)*Math.pow(ROSSO.avv,no),Math.pow(ROSSO.suo,no)*Math.pow(ROSSO.avv,nc)]}
+
+/* ---- squalifiche ----
+   Giornate dopo un rosso: quasi sempre una, sempre più rare due, tre e quattro. Quote stimate. */
+var GIORNATE=[.78,.15,.05,.02];
+function giornate(rng){var u=rng(),i=0;while(i<GIORNATE.length-1&&(u-=GIORNATE[i])>=0)i++;return i+1}
+
+/* ---- ammonizioni ----
+   GIALLI = ammoniti per squadra a partita, stesse 24.675 partite dei rossi (studi/rossi/gialli.js). Un solo giallo a testa per partita: il secondo è un rosso. */
+var GIALLI={ITA_A:2.11,ITA_B:2.50,ENG_1:1.90,ENG_2:1.88,ENG_3:1.84,ENG_4:1.83,GER_1:1.95,GER_2:2.21,FRA_1:1.87,FRA_2:1.85,ESP_1:2.38,ESP_2:2.43}, GIALLI_ALTRI=2.05;
+var TITOLARI_G=.85; /* parte dei gialli che tocca ai titolari, quando non si seguono le sostituzioni. Con tutti = true si estrae il 100%:
+   chi chiama passa al subentrato il giallo di chi è già uscito (campo.js) */
+var PESO_GIALLO={P:.5,D:2,C:2.2,A:1.5};
+/* quanto cambiano i gialli secondo lo scarto finale, da -3 a +3: poco, tranne per chi vince largo */
+var GIALLO_ESITO=[.92,1.00,1.05,1.04,1.07,.91,.71];
+function estraiGialli(f,m,rng,tutti){
+  var w=f.t.map(function(x){return PESO_GIALLO[x.p]*(1.4-0.04*x.g.a[CRT])}),s=w.reduce(function(a,b){return a+b},0),o=[];
+  f.t.forEach(function(x,i){if(rng()<Math.min(.7,(tutti?1:TITOLARI_G)*m*w[i]/s))o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.7)))/1e4,id:x.g.id})});
+  return o.sort(function(a,b){return a.t-b.t});
+}
+/* partita a tratti: ammoniti di una squadra [{t,id}] in ordine di tempo; si salta chi in quel momento è già stato espulso */
+function ammonizioni(f,lega,rng,tutti){return estraiGialli(f,GIALLI[lega]||GIALLI_ALTRI,rng,tutti)}
+/* partite già decise */
+function ammonizioniDopo(f,lega,gf,gs,rng,tutti){return estraiGialli(f,(GIALLI[lega]||GIALLI_ALTRI)*GIALLO_ESITO[lim(gf-gs,-3,3)+3],rng,tutti)}
+/* somma di gialli: giornate di squalifica quando un giocatore arriva a n gialli in campionato e la squadra ha giocato pg partite.
+   a = scaglioni, poi uno ogni `poi` gialli; fino = entro quale partita vale lo scaglione; q = giornate (1 se manca) */
+var SOMMA={ITA:{a:[5,10,14,17,19],poi:1},SMR:{a:[4,8,11,13],poi:1},BRA:{a:[],poi:3},
+  ENG_1:{a:[5,10,15],fino:[19,32,99],q:[1,2,3]},ENG:{a:[5,10,15],fino:[19,37,99],q:[1,2,3]}}, SOMMA_ALTRI={a:[],poi:5};
+function perGialli(lega,n,pg){
+  var R=SOMMA[lega]||SOMMA[lega.slice(0,3)]||SOMMA_ALTRI,i=R.a.indexOf(n),u=R.a.length?R.a[R.a.length-1]:0;
+  if(i>=0)return R.fino&&pg>R.fino[i]?0:R.q?R.q[i]:1;
+  return R.poi&&n>u&&(n-u)%R.poi===0?1:0;
+}
+/* in diffida: con un giallo nella prossima partita salta quella dopo. pg = partite già giocate dalla squadra */
+function diffidato(g,lega,pg){return perGialli(lega,(g.y||0)+1,pg+1)>0}
+
+/* dopo OGNI partita di campionato della squadra, anche senza cartellini: chi era fuori sconta una giornata, poi si aggiungono i nuovi.
+   p = {espulsi:[id], ammoniti:[id], lega, pg: partite giocate dalla squadra, questa compresa}.
+   Il giallo di chi è stato espulso nella stessa partita non entra nella somma. Modifica g.q (giornate da scontare) e g.y (gialli in campionato);
+   restituisce {id:{q:giornate,per:"rosso"|"gialli"}} dei nuovi squalificati */
+function squalifiche(rosa,p,rng){
+  var nuovi={};
+  rosa.g.forEach(function(g){
+    if(g.q>1)g.q--;else delete g.q;
+    var n=0,per="rosso";
+    if(p.espulsi.indexOf(g.id)>=0)n=giornate(rng);
+    else if(p.ammoniti.indexOf(g.id)>=0){g.y=(g.y||0)+1;n=perGialli(p.lega,g.y,p.pg);per="gialli"}
+    if(n){g.q=n;nuovi[g.id]={q:n,per:per}}
+  });
+  return nuovi;
+}
+
+/* ---- condizione e infortuni ----
+   g.c = Condizione da 0 a 100 (campo assente = 100). Cala giocando, risale ogni mezza settimana: bene da giovani, meno con l'età; il Fisico aiuta.
+   g.i = mezze settimane di infortunio ancora da passare. Soglie, rischi e durate sono stime. */
+var PAUSA=8; /* settimane di pausa estiva scontate dagli infortuni */
+var FERMO=[[.60,1,2],[.28,3,6],[.10,8,15],[.02,20,34]]; /* quota, settimane minime e massime */
+function cond(g){return g.c===undefined?100:g.c}
+function calo(g){return CON.CALO*Math.max(0,CON.SOGLIA-cond(g))}
+function mettiCond(g,c){c=Math.round(lim(c,0,100));if(c>=100)delete g.c;else g.c=c}
+/* rischio di infortunio in una partita: più alto da stanchi, con l'età e con poco Fisico; il portiere rischia la metà */
+function rischio(g){return .0155*(1+.05*Math.max(0,g.eta-24))*(1.25-.02*g.a[FIS])*(1+Math.max(0,CON.SOGLIA-cond(g))/15)*(g.r==="P"?.5:1)}
+/* mezza settimana di riposo: per TUTTE le rose, prima del turno infrasettimanale e prima del fine settimana, anche se non si gioca */
+function riposo(rosa){
+  rosa.g.forEach(function(g){
+    if(g.i>1)g.i--;else delete g.i;
+    if(g.c!==undefined)mettiCond(g,g.c+(100-g.c)*lim(.55-.018*Math.max(0,g.eta-24)+.012*(g.a[FIS]-11),.25,.7));
+  });
+  return rosa;
+}
+/* condizione persa in una partita intera */
+function sforzo(g){return (22-.5*(g.a[FIS]-11))*(g.r==="P"?.5:1)}
+function durata(rng){var u=rng(),k=0;while(k<FERMO.length-1&&(u-=FERMO[k][0])>=0)k++;return FERMO[k][1]+Math.floor(rng()*(FERMO[k][2]-FERMO[k][1]+1))}
+/* infortuni possibili durante una partita a tratti: [{t, id, s: settimane di stop}] in ordine di tempo; vale solo chi in quel momento è in campo */
+function infortuni(f,rng){
+  var o=[];f.t.forEach(function(x){if(rng()<rischio(x.g))o.push({t:Math.round(1e4*(.02+.96*rng()))/1e4,id:x.g.id,s:durata(rng)})});
+  return o.sort(function(a,b){return a.t-b.t});
+}
+/* dopo ogni partita, anche di coppa: stanca chi ha giocato e sorteggia gli infortuni.
+   giocato = elenco di id (partita intera) oppure {id: parte dei 90 minuti}. gia (facoltativo) = {id: settimane} per gli infortuni già decisi in partita: allora non se ne sorteggiano altri.
+   Restituisce {id:settimane di stop} */
+function fatica(rosa,giocato,rng,gia){
+  var nuovi={},el=Array.isArray(giocato);
+  rosa.g.forEach(function(g){
+    var q=el?(giocato.indexOf(g.id)>=0?1:0):giocato[g.id]||0,n=0;if(!q)return;
+    if(gia)n=gia[g.id]||0;else if(rng()<rischio(g)*q)n=durata(rng);
+    if(n){nuovi[g.id]=n;g.i=2*n+1}
+    mettiCond(g,cond(g)-sforzo(g)*q);
+  });
+  return nuovi;
+}
+/* quanto rende oggi nella posizione p, Condizione compresa; e quanto è più da attacco che da difesa (punti di livello) */
+function oggi(g,p){return valEsatto(g,p)-calo(g)}
+function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j];return 5*s}
+/* settimane di stop ancora da passare, 0 se sta bene */
+function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
+
+return {PAESI:Object.keys(QUOTE),NAZIONI:function(p){return QUOTE[p]?[QUOTE[p].loc].concat(Object.keys(QUOTE[p].altri)):[]},CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
+  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
+  config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
+})();
+if(typeof module!=="undefined")module.exports=Rosa;
