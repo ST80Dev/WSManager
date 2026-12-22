@@ -1,0 +1,25 @@
+Álvaro Valles|ESP|1997-07-25|P|||17* 15 16* 1 1 1 14 14||Goalkeeper|S
+Diego Conde|ESP|1998-10-28|P|||15 14 14 1 1 1 14 14||Goalkeeper|
+Natan|BRA|2001-02-06|D||SC|1 16 12 11 8 15 18 14|g1|Centre-back|
+Marc Bartra|ESP|1991-01-15|D||C|1 18 15 12 11 10 15 17|g3|Centre-back|
+Diego Llorente|ESP|1993-08-16|D||C|1 17 15 11 9 12 16 15||Centre-back|
+Valentín Gómez|ARG|2003-06-26|D||SC|1 16 13 11 7 15 15 15|g1|Centre-back|
+Héctor Bellerín|ESP|1995-03-19|D||D|1 16 16 13 7 15 12 17||Right-back, wing-back|
+Ángel Ortiz|ESP|2004-07-25|D|C|D|1 14 12 12 10 17 15 14||Right-back|
+Fran García|ESP|1999-08-14|D|C|S|1 15 15 12 8 19* 12 15||Left-back|
+Junior Firpo|DOM|2000-01-01|D|C|S|1 14 12 12 11 16 16 13|||
+Giovanni Lo Celso|ARG|2000-01-01|C|A|C|1 13 18* 18* 18 13 13 14|||
+Isco|ESP|2000-01-01|C|A|C|1 12 20* 20* 18 9 13 15|g3||S
+Pablo Fornals|ESP|1996-02-22|C|A|C|1 16 18 17 15 14 12 17*|g1|Attacking midfielder|S
+Álvaro Fidalgo|MEX|1997-04-09|C||C|1 15 18 16 11 12 12 16||Midfielder|
+Dani Ceballos|ESP|2000-01-01|C||C|1 16 17* 18 9 13 12 15|||
+Marc Roca|ESP|2000-01-01|C||C|1 17 17 15 10 8 15 15|||
+Nelson Deossa|COL|2000-02-06|C||C|1 16 14 14 14 14 18 14|g1|Central midfielder|
+Facundo Bernal|URU|2003-08-21|C||C|1 18 14 13 9 13 16 15||Defensive midfielder|
+Antony|BRA|2000-02-24|A|C|D|1 11 16 18* 16 16 11 15|g1|Right winger|S
+Abde Ezzalzouli|MAR|2001-12-17|A|C|S|1 10 14 19* 15 19* 12 14|g5|left winger|S
+Cucho Hernández|COL|1999-04-20|A||C|1 9 13 16 15 15 15 16|g3|Striker, winger|
+Troy Parrott|IRL|2002-02-04|A||C|1 9 12 13 17* 14 15 16|g2|Striker|
+Rodrigo Riquelme|ESP|2000-04-02|A|C|S|1 10 15 16 13 15 10 14|g3|Winger, attacking midfielder|
+Aitor Ruibal|ESP|2000-01-01|A|D|D|1 13 12 14 11 16 13 17|||
+Iker Losada|ESP|2001-08-01|A|C|C|1 8 13 14 14 13 11 13||Forward|

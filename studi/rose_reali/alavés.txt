@@ -1,0 +1,25 @@
+Antonio Sivera|ESP|2000-01-01|P|||17* 14 13 1 1 1 14 14|||S
+Adrián Rodríguez|ARG|2000-01-01|P|||14 12 12 1 1 1 15 10|||
+Grégoire Świderski|CAN|2000-01-01|P|||11 10 10 1 1 1 13 8|||R
+Nahuel Tenaglia|ARG|2000-01-01|D||CD|1 17 15 11 10 12 15 15|||S
+Facundo Garcés|ARG|2000-01-01|D||C|1 17 10 9 8 11 16 12|||
+Nicolás Valentini|ARG|2000-01-01|D||SC|1 17 11 10 6 12 15 12|||
+Ville Koski|FIN|2000-01-01|D||C|1 16 11 10 5 13 14 10|||
+Jonny Otto|ESP|2000-01-01|D||DS|1 17 11 11 8 14 12 15*|||
+Hugo Novoa|ESP|2000-01-01|D|C|D|1 13 13 12 10 18 13 11|||
+Yusi|MAR|2000-01-01|D||S|1 15 11 12 7 16 14 11|||
+Xanet Olaiz Ibarzabal|ESP|2000-01-01|D||C|1 14 9 8 4 12 12 9|||R
+Antonio Blanco|ESP|2000-01-01|C||C|1 18* 18 15 10 12 15 16*|||S
+Pablo Ibáñez|ESP|2000-01-01|C||C|1 15 14 14 13 14 16 12|g1||
+Ander Guevara|ESP|2000-01-01|C||C|1 17 18 13 8 9 13 13|||
+Denis Suárez|ESP|2000-01-01|C|A|CS|1 11 17* 18 14 12 11 11|||
+Carles Aleñá|ESP|2000-01-01|C|A|CD|1 10 18 18 14 11 12 10|||
+Carlos Protesoni|URU|2000-01-01|C||C|1 17 14 12 9 13 16 12|||
+Ángel Pérez|ESP|2000-01-01|C|A|D|1 12 15 16 12 17 14 12|g1||
+Abde Rebbach|ALG|2000-01-01|C|A|S|1 12 13 18 10 18 13 11|||
+Miguel Rodríguez|ESP|2000-01-01|C|A|DS|1 11 13 18 12 17 11 10|||
+Mikel Rodríguez|ESP|2000-01-01|C||C|1 11 16 15 8 11 11 10|||R
+Lucas Boyé|ARG|2000-01-01|A||C|1 8 14 16 17* 11 18* 14|g8||S
+Toni Martínez|ESP|2000-01-01|A||C|1 8 11 12 17* 15 18 16*|g2||S
+Mariano Díaz|DOM|2000-01-01|A||C|1 6 8 12 15 14 15 10|g2||
+Aitor Mañas|ESP|2000-01-01|A||S|1 7 10 16 10 16 10 9|||

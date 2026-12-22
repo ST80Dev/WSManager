@@ -1,0 +1,25 @@
+Augusto Batalla|ARG|2000-01-01|P|||17* 13 13 1 1 1 14 15|||S
+Emil Audero|IDN|2000-01-01|P|||15 12 12 1 1 1 13 13|||
+Daniel Cárdenas|ESP|2000-01-01|P|||12 11 11 1 1 1 13 12|||R
+Florian Lejeune|FRA|2000-01-01|D||C|1 17 18* 12 13 6 17 16|||S
+Luiz Felipe|ITA|2000-01-01|D||C|1 16 12 10 6 12 16 13|||
+Marash Kumbulla|ALB|2000-01-01|D||C|1 15 11 9 7 11 17 13|||
+Mujaid Sadick|ESP|2000-01-01|D||C|1 15 9 9 5 13 15 12|||
+Pelayo Fernández|ESP|2000-01-01|D||C|1 13 10 8 4 12 14 12|||R
+Andrei Rațiu|ROU|2000-01-01|D|C|D|1 15 13 14 11 19* 13 16|||S
+Iván Balliu|ALB|2000-01-01|D||D|1 16 10 10 7 12 12 17|||
+Adrià Pedrosa|ESP|2000-01-01|D|C|S|1 14 15 12 8 16 12 13|||
+Jozhua Vertrouwd|NED|2000-01-01|D||SC|1 14 12 11 6 14 14 12|||
+Pathé Ciss|SEN|2000-01-01|C|D|C|1 18 13 11 13 13 18* 15|||
+Óscar Valentín|ESP|2000-01-01|C||C|1 18* 13 11 9 14 15 18*|||
+Unai López|ESP|2000-01-01|C||C|1 16 18 16 10 9 12 15|||S
+Pedro Díaz|ESP|2000-01-01|C||C|1 15 15 14 13 11 13 14|||
+Álvaro García|ESP|2000-01-01|C|A|S|1 12 16 15 16 18* 12 17*|g2||S
+Giorgi Tsitaishvili|GEO|2000-01-01|C|A|S|1 11 12 17 11 17 10 13|||
+Gnangoro Bouare|ESP|2000-01-01|C||C|1 14 11 10 8 12 14 11|||R
+Jorge de Frutos|ESP|2000-01-01|A|C|D|1 10 14 15 16 16 11 15|g1||S
+Isi Palazón|ESP|2000-01-01|A|C|DC|1 9 17* 15 13 10 10 14|||
+Sergio Camello|ESP|2000-01-01|A||C|1 8 12 14 14 14 12 14|g4||
+Alemão|BRA|2000-01-01|A||C|1 8 11 12 14 10 18* 13|||
+Fran Pérez|ESP|2000-01-01|A||D|1 9 14 14 11 15 10 12|||
+Randy Nteka|ANG|2000-01-01|A|C|C|1 9 11 10 13 10 18 11|||

@@ -1,5 +1,4 @@
 Inter|ITA_A|3-5-2
-Real Madrid|ESP_1|4-4-2
 Lazio|ITA_A|4-3-3
 Milan|ITA_A|3-4-3
 Roma|ITA_A|3-4-3
@@ -39,3 +38,23 @@ Sunderland|ENG_1|4-3-3
 Crystal Palace|ENG_1|3-4-3
 Coventry City|ENG_1|4-3-3
 Ipswich Town|ENG_1|4-3-3
+Real Madrid|ESP_1|4-4-2
+Barcelona|ESP_1|4-3-3
+Atlético Madrid|ESP_1|4-4-2
+Villarreal|ESP_1|4-4-2
+Athletic Bilbao|ESP_1|4-3-3
+Real Betis|ESP_1|4-3-3
+Sevilla|ESP_1|4-3-3
+Celta Vigo|ESP_1|3-4-3
+Espanyol|ESP_1|4-4-2
+Alavés|ESP_1|4-4-2
+Real Sociedad|ESP_1|4-3-3
+Rayo Vallecano|ESP_1|4-3-3
+Valencia|ESP_1|4-4-2
+Levante|ESP_1|4-4-2
+Getafe|ESP_1|5-3-2
+Elche|ESP_1|3-5-2
+Osasuna|ESP_1|4-3-3
+Deportivo La Coruña|ESP_1|4-4-2
+Racing Santander|ESP_1|4-3-3
+Málaga|ESP_1|4-4-2

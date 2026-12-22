@@ -55,6 +55,6 @@ Forza di squadra e risultati non cambiano: cambia solo quanto valgono i giocator
 - Portare in `src/` la curva, i fuori categoria e i pesi di stanchezza, morale e assenze. `NORMA` dei moduli va rimisurata se la scala entra nel gioco.
 - Quando la modalità entra nel gioco, portare la stessa regola in `ritocca` di `rosa.js` (oggi tara solo sull'undici).
 - Promosse e squadre senza dati: giocatori inventati. Scelta «reali / inventati» a inizio carriera.
-- Serie A **approvata dall'utente** (22 dicembre 2026). Premier League pronta, in attesa dell'approvazione; poi Liga, Bundesliga, Ligue 1, una alla volta.
+- Serie A **approvata dall'utente** (22 dicembre 2026). Premier League **approvata dall'utente** (22 dicembre 2026). Liga in prima stesura, età ancora provvisorie per chi ha data 2000-01-01. Poi Bundesliga, Ligue 1, una alla volta.
 - Bandiere di UZB, MOZ e HAI: per ora solo in `pagina.js`, da portare in `src/bandiere.js`.
 - Età stimate, date non trovate: Thomas Pompei, Raphael Kofler, Marlon Ubani, Alex Borto.

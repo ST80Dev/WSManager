@@ -1,0 +1,24 @@
+Julen Agirrezabala|ESP|2000-01-01|P|||15* 12 12 1 1 1 14 12|||S
+Simon Eriksson|SWE|2000-01-01|P|||13 11 11 1 1 1 13 14|||
+Jeanuël Belocian|FRA|2000-01-01|D||SC|1 14 12 11 5 13 13 13|||
+Pablo Ramón|ESP|2000-01-01|D||C|1 13 10 8 6 12 15 13|||
+Facundo González|URU|2000-01-01|D||SC|1 13 11 9 5 10 15 13|||
+Manu Hernando|ESP|2000-01-01|D||C|1 14 10 8 6 9 15 13|||
+Pedro Felipe|BRA|2000-01-01|D||C|1 13 9 8 5 12 15 12|||
+Álvaro Mantilla|ESP|2000-01-01|D||D|1 14 12 11 7 13 13 14|||S
+Jorge Salinas|ESP|2000-01-01|D||S|1 12 11 11 6 15 12 12|||
+Aarón Martín|ESP|2000-01-01|D|C|S|1 14 18 12 9 13 12 14|||S
+Sergio Canales|ESP|2000-01-01|C|A|C|1 12 18* 18 18 8 10 17*|g2||S
+Iñigo Vicente|ESP|2000-01-01|C|A|S|1 10 19* 18 17 13 9 16|||S
+André Almeida|POR|2000-01-01|C||C|1 15 16 15 11 12 10 14|||
+Iván Martín|ESP|2000-01-01|C|A|C|1 14 15 15 14 12 11 14|||
+Matteo Prati|ITA|2000-01-01|C||C|1 16 17 10 7 10 12 14|||
+Maguette Gueye|SEN|2000-01-01|C||C|1 16 12 10 8 13 16 13|g1||
+Íñigo Sainz-Maza|ESP|2000-01-01|C||C|1 15 12 10 8 10 15 14|||R
+Yassir Zabiri|MAR|2000-01-01|A||C|1 7 12 16 18* 17 14 15|g13||S
+Andrés Martín|ESP|2000-01-01|A|C|D|1 9 14 15 16 15 11 15|g1||S
+Pablo García|ESP|2000-01-01|A|C|DS|1 8 15 14 13 13 10 15|g1||
+Asier Villalibre|ESP|2000-01-01|A||C|1 8 11 11 15 7 17 16|||
+Juan Carlos Arana|ESP|2000-01-01|A||C|1 8 10 12 13 14 13 14|||
+Giorgi Guliashvili|GEO|2000-01-01|A||SC|1 7 11 14 12 14 9 13|||
+Iker Luque|ESP|2000-01-01|A||S|1 7 11 13 11 14 8 11|||R

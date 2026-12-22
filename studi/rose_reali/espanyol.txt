@@ -1,0 +1,25 @@
+Marko Dmitrović|SRB|2000-01-01|P|||18* 13 13 1 1 1 14 14|||S
+Ángel Fortuño|ESP|2000-01-01|P|||14 12 12 1 1 1 13 10|||
+Leandro Cabrera|URU|2000-01-01|D||SC|1 18 13 10 10 8 18* 16*|||S
+Clemens Riedel|GER|2000-01-01|D||C|1 16 13 10 6 13 16 12|||
+Unai Nuñez|ESP|2000-01-01|D||C|1 17 10 9 7 11 16 12|||
+Vanja Drkušić|SVN|2000-01-01|D||C|1 15 11 9 7 12 17 11|||
+Omar El Hilali|MAR|2000-01-01|D||D|1 17* 13 13 6 16 13 16*|||S
+Andoni Gorosabel|ESP|2000-01-01|D||D|1 16 11 11 6 13 14 13|||
+Quilindschy Hartman|NED|2000-01-01|D|C|S|1 15 13 12 10 16 15 12|||
+Roger Hinojo|ESP|2000-01-01|D||S|1 14 11 11 5 16 11 10|||R
+Urko González de Zárate|ESP|2000-01-01|C|D|C|1 18* 16 13 11 13 18 14|||S
+Edu Expósito|ESP|2000-01-01|C||C|1 15 18* 17 12 11 14 14|||S
+Pol Lozano|ESP|2000-01-01|C||C|1 17 16 14 8 12 14 15*|||
+Gabriel Moscardo|BRA|2000-01-01|C||C|1 18 14 12 8 13 16 10|||
+Álex Calatrava|ESP|2000-01-01|C|A|C|1 11 16 15 15 15 10 12|g1||
+Rafel Bauzà|ESP|2000-01-01|C||C|1 15 13 13 8 13 12 11|||R
+Tyrhys Dolan|ENG|2000-01-01|C|A|DS|1 12 15 17 11 18 10 14|g1||
+Jofre Carreras|ESP|2000-01-01|C|A|DS|1 13 14 14 13 17 13 11|||
+Pere Milla|ESP|2000-01-01|A|C|SC|1 10 11 12 15 12 16 14|||
+Bryan Zaragoza|ESP|2000-01-01|A|C|S|1 7 13 18* 9 18* 6 9|||
+Javi Puado|ESP|2000-01-01|A|C|SC|1 9 14 13 15 14 13 14|||
+Roberto Fernández|ESP|2000-01-01|A||C|1 8 11 14 17* 16 18* 14|g9||S
+Kike García|ESP|2000-01-01|A||C|1 8 10 10 17 6 18 14|||
+Marcos Fernández|ESP|2000-01-01|A||C|1 7 9 11 14 12 16 10|g1||
+Javi Hernández|ESP|2000-01-01|A||C|1 7 10 14 12 13 11 9|||R

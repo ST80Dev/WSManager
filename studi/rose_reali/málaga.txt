@@ -1,0 +1,28 @@
+Alfonso Herrero|ESP|2000-01-01|P|||14* 12 12 1 1 1 11 14|||S
+Carlos López|ESP|2000-01-01|P|||11 10 10 1 1 1 14 10|||
+Juan Berrocal|ESP|2000-01-01|D||C|1 13 11 9 6 9 14 12|||
+Diego Murillo|ESP|2000-01-01|D||C|1 13 11 9 7 10 14 12|||S
+Fernando Calero|ESP|2000-01-01|D||C|1 13 11 9 6 7 14 13|||
+Einar Galilea|ESP|2000-01-01|D||SC|1 13 10 9 6 8 14 11|||
+Álex Pastor|ESP|2000-01-01|D||C|1 12 10 8 5 10 13 11|||
+Ángel Recio|ESP|2000-01-01|D||C|1 11 8 8 4 10 12 9|||R
+Carlos Puga|ESP|2000-01-01|D||D|1 12 11 11 7 15 11 14|||S
+Rafita|ESP|2000-01-01|D||S|1 12 11 11 6 12 11 11|||
+José Salinas|ESP|2000-01-01|D|C|S|1 11 11 11 6 15 11 11|||
+Adam Aznou|MAR|2000-01-01|D|C|S|1 12 11 14 7 16 10 10|||
+Sergio Akieme|ESP|2000-01-01|D||S|1 11 11 11 6 16 10 10|||
+Jens Cajuste|SWE|2000-01-01|C||C|1 15 13 13 9 12 16 11|g1||S
+Izan Merino|ESP|2000-01-01|C||C|1 14 14 11 7 10 12 12|||
+Carlos Dotor|ESP|2000-01-01|C||C|1 13 12 11 10 11 15 12|g1||
+Dani Lorenzo|ESP|2000-01-01|C||C|1 12 16 11 9 9 10 12|||
+Juan Cruz|ESP|2000-01-01|C|A|C|1 9 14 14 11 10 9 11|||
+Ramón Enríquez|ESP|2000-01-01|C||C|1 10 15 12 9 9 10 11|||
+Pablo Martínez|ESP|2000-01-01|C||C|1 13 13 10 10 9 12 13|g1||
+Aarón Ochoa|IRL|2000-01-01|C|A|C|1 9 11 15 10 12 10 10|||
+Rafa|ESP|2000-01-01|C||C|1 12 12 11 7 10 11 10|||R
+David Larrubia|ESP|2000-01-01|C|A|D|1 9 15 17 12 16 8 13|||S
+Joaquín Muñoz|ESP|2000-01-01|C|A|SD|1 9 12 16 11 16 8 11|||
+Julen Lobete|ESP|2000-01-01|A|C|S|1 8 12 13 10 13 7 11|||
+Adrián Niño|ESP|2000-01-01|A||C|1 6 9 11 16* 15 15 14|g9||S
+Chupete|ESP|2000-01-01|A||C|1 6 9 11 14 12 14 13|||S
+Eneko Jauregi|ESP|2000-01-01|A||C|1 6 8 9 12 10 12 10|||

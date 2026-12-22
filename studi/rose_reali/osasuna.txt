@@ -1,0 +1,23 @@
+Sergio Herrera|ESP|2000-01-01|P|||17* 13 11 1 1 1 12 15|||S
+Aitor Fernández|ESP|2000-01-01|P|||14 12 12 1 1 1 11 12|||
+Flavien Enzo Boyomo|CMR|2000-01-01|D||C|1 15 12 11 7 15 17* 13|||S
+Alejandro Catena|ESP|2000-01-01|D||C|1 17 15 11 10 6 18 16|g1||S
+Jorge Herrando|ESP|2000-01-01|D||SC|1 15 11 9 7 11 15 12|||
+Valentin Rosier|FRA|2000-01-01|D||D|1 15 11 12 8 15 14 12|||
+Abel Bretones|ESP|2000-01-01|D|C|S|1 14 12 11 10 16 15 12|||
+Diego Rico|ESP|2000-01-01|D||S|1 15 17 10 9 8 13 14|||
+Iñigo Arguibide|ESP|2000-01-01|D||D|1 13 9 10 6 16 12 11|||R
+Rockson Yeboah|GHA|2000-01-01|D||C|1 13 9 8 4 12 14 9|||R
+Aimar Oroz|ESP|2000-01-01|C|A|C|1 11 18 18 17 12 10 14|g1||S
+Jon Moncayola|ESP|2000-01-01|C||C|1 16 16 12 10 15 15 16|||S
+Lucas Torró|ESP|2000-01-01|C||C|1 18 14 12 12 7 18* 14|||
+Iker Muñoz|ESP|2000-01-01|C||C|1 17 15 15 6 11 12 13|||
+Moi Gómez|ESP|2000-01-01|C|A|CS|1 14 16 16 10 10 9 13|||
+Rubén García|ESP|2000-01-01|C|A|DS|1 11 17 16 12 10 10 16*|||
+Asier Osambela|ESP|2000-01-01|C||C|1 15 12 13 6 12 14 11|||R
+Ante Budimir|CRO|2000-01-01|A||C|1 10 13 14 19* 8 19* 20*|g10||S
+Raúl Moro|ESP|2000-01-01|A||S|1 8 12 15 11 18* 9 11|||
+Romain Del Castillo|FRA|2000-01-01|A|C|D|1 8 15 15 13 12 8 11|||
+Jonathan Dubasin|BEL|2000-01-01|A|C|SC|1 8 11 12 14 14 12 11|||
+Raúl García|ESP|2000-01-01|A||C|1 8 9 11 14 12 14 14|g1||
+Kike Barja|ESP|2000-01-01|A||D|1 9 12 12 11 16 9 12|g1||

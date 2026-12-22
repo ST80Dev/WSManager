@@ -1,0 +1,24 @@
+Mathew Ryan|AUS|2000-01-01|P|||16* 14 14 1 1 1 11 15|||S
+Pablo Campos|ESP|2000-01-01|P|||13 12 14 1 1 1 14 10|||
+Alejandro Primo|ESP|2000-01-01|P|||11 10 10 1 1 1 12 8|||R
+Adrián de la Fuente|ESP|2000-01-01|D||C|1 16 11 10 9 11 16 12|g2||S
+Aïssa Mandi|ALG|2000-01-01|D||CD|1 16 15 11 7 8 14 14|||
+Jorge Cabello|ESP|2000-01-01|D||C|1 14 14 10 6 12 14 11|||
+Ifeanyi Ndukwe|AUT|2000-01-01|D||C|1 14 10 9 7 11 17* 9|g1||
+Axel Tape|FRA|2000-01-01|D|C|CD|1 14 12 11 6 13 14 9|||
+Jeremy Toljan|GER|2000-01-01|D||D|1 14 15 12 10 14 14 12|||
+Manu Sánchez|ESP|2000-01-01|D|C|S|1 14 14 12 10 14 14 13|||
+Víctor García|ESP|2000-01-01|D||D|1 12 13 12 8 16 12 10|||
+Nacho Pérez|ESP|2000-01-01|D||S|1 12 11 11 7 15 12 9|g1||R
+Hugo Sotelo|ESP|2000-01-01|C||C|1 16 17 15 9 11 11 11|||
+Oriol Rey|ESP|2000-01-01|C||C|1 17 17 12 8 9 15 13|||
+Jon Ander Olasagasti|ESP|2000-01-01|C||C|1 12 17 17 16 12 11 13|g1||S
+Enzo Bardeli|FRA|2000-01-01|C||C|1 14 15 14 14 12 14 10|g1||
+Thiago Fernández|ARG|2000-01-01|C|A|S|1 9 16 18 12 16 8 10|||
+Dani Requena|ESP|2000-01-01|C||C|1 11 15 15 11 15 9 10|g1||
+Paco Cortés|ESP|2000-01-01|C|A|D|1 10 13 16 13 15 10 9|||
+Roger Brugué|ESP|2000-01-01|C|A|SD|1 13 14 17 18 18 12 15|g5||S
+Karl Etta Eyong|CMR|2000-01-01|A||C|1 7 11 13 16 18 16 12|g1||S
+Iván Romero|ESP|2000-01-01|A||C|1 8 11 13 15 15 14 15*|g3||
+Petar Ratkov|SRB|2000-01-01|A||C|1 6 11 12 18 12 18* 12|||S
+Yanis Musuayi|BEL|2000-01-01|A||C|1 5 9 11 14 15 14 8|||
