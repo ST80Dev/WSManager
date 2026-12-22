@@ -8,6 +8,7 @@ Disegno deciso con l'utente il 22 dicembre 2026. Non ancora nel gioco. Vale per 
 - In cima la curva resta piatta: anche i migliori del mondo devono restare raggiungibili.
 - La fama è già assegnata all'inizio ai giocatori reali famosi.
 - Prezzo chiesto tra 0,8 e 1,6 volte il valore.
+- Mercato: settimane 1-4 e, a metà anno, 25-28 (la rivalutazione della settimana 24 arriva appena prima).
 - Rivalutazione ogni 4 settimane, anche per il mercato di metà anno. Chi fa una stagione sorprendente deve avere un aumento riconoscibile, basato sull'andamento medio recente.
 
 ## Formula
@@ -48,6 +49,5 @@ Il giocatore mostra il valore; il club chiede da 0,8 (riserva, club che deve ven
 - 30 anni: Premier, Serie A e San Marino senza deriva. Serie B raddoppia e League Two sale da 2 a 6 volte, in una prova senza promozioni e retrocessioni: da ricontrollare nel gioco.
 
 ## Aperto
-- **Bilanci**: ricavi per lega, piazzamento e coppe, in proporzione ai valori.
-- Settimane del mercato di metà anno.
+- **Bilanci**: sessione a parte sulla sezione finanze (sponsor, premi, stipendi, stadio), ramo `claude/finanze`.
 - Mercato tra le squadre del computer: i club ricchi devono comprare i fuori categoria delle serie basse (nella prova uno da 92 milioni in League Two).
