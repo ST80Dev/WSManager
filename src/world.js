@@ -226,7 +226,11 @@ function prossima(W,LEGHE){
     function in_(id){return Object.keys(nuove).filter(function(n){return dove[n]===id}).map(function(n){return nuove[n]})}
     s.forEach(function(id){W.leghe[id].teams=in_(id)});W.fuori[p]=in_("");
     var d=W.rif[p]-media(W.leghe[s[0]].teams.map(E.forza));
-    Object.keys(nuove).forEach(function(n){E.sposta(nuove[n],d)});});
+    Object.keys(nuove).forEach(function(n){E.sposta(nuove[n],d)});
+    /* freno (solo dove la lega ha un divario massimo): neopromosse deboli e media tenuta ferma gonfiano le grandi anno dopo anno.
+       Se le forze della prima serie sono più sparse del divario di partenza, ogni squadra si riavvicina alla media in proporzione. Il blasone non si tocca */
+    var mx=LEGHE[s[0]].divario,T=W.leghe[s[0]].teams;
+    if(mx){var v=Math.sqrt(media(T.map(function(t){return Math.pow(E.forza(t)-W.rif[p],2)})));if(v>mx)T.forEach(function(t){var b=t.blas;E.sposta(t,(mx/v-1)*(E.forza(t)-W.rif[p]));t.blas=b})}});
   W.anno++;avvia(W,LEGHE);Coppe.poi(W,A);return true;
 }
 /* controlla un salvataggio letto da file: restituisce null se va bene, altrimenti il motivo */

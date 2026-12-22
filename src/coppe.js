@@ -1,6 +1,6 @@
 /* Coppe europee, formato 2026-27: preliminari, fase campionato a 36 con fasce, spareggi, ottavi, quarti, semifinali, finale.
    Stato in W.eu: {sett, naz:{cod:[5 stagioni]}, club:{nome:[5 stagioni]}, est:{cod:[squadre]}, vinc:{CL,EL,CO}, ed:edizione in corso, albo}.
-   Ordine delle federazioni (posti) fisso a quello 2026-27; posti extra in Champions alle due federazioni migliori della stagione prima. */
+   Ordine delle federazioni (posti) fisso a quello 2026-27, con Portogallo e Olanda scambiati (ordine vero dal 2027-28); posti extra in Champions alle due federazioni migliori della stagione prima. */
 var Coppe=(function(E,D){
 "use strict";
 var X=null; /* funzioni di World: gen, inForma, PIRAMIDI, classifica */
@@ -12,6 +12,8 @@ var MU=1.45,CAMPO=1.25;
 /* le nostre forze, ricavate dai campionati, schiacciano o allargano le grandi rispetto a ClubElo: correzione della distanza dalla media della lega, solo in Europa (si calcola con studi/europa/allungo.js 4) */
 var ALLUNGO={ENG:0.91,ITA:0.95,ESP:1.14,GER:1.05,FRA:1.19,POR:1.11,NED:1.12};
 var SIM={ENG:"Inghilterra",ITA:"Italia",ESP:"Spagna",GER:"Germania",FRA:"Francia",POR:"Portogallo",NED:"Olanda",SMR:"San Marino"};
+/* squadre iscritte davvero nel 2026-27, dove non coincidono con i posti usati dalla stagione dopo */
+var VERE={NED:6,POR:5};
 var RANGO={},NAZ={};D.naz.forEach(function(x,i){RANGO[x[0]]=i+1;NAZ[x[0]]=x[1]});
 
 function somma(a){return a.reduce(function(x,y){return x+y},0)}
@@ -263,7 +265,7 @@ function punti(W){
     classifica(W,c).forEach(function(t,i){var p=i+1,b=c==="CL"?6:0;if(fatta){if(c==="CO")b+=p<=8?2+(9-p)*.25:p<=24?(25-p)*.125:0;else if(p<=24)b+=(25-p)*.25}piu(club,t.n,b);piu(nz,z[t.n],b);
       if(fatta&&c!=="CL")min[t.n]=c==="EL"?3:2.5})});
   Object.keys(min).forEach(function(n){club[n]=Math.max(club[n]||0,min[n])});
-  if(ed.vera)D.naz.forEach(function(x,i){num[x[0]]=posti(i+1,x[0]).length+(x[0]==="ENG"||x[0]==="ESP"?1:0)});else for(var n in z)piu(num,z[n],1);
+  if(ed.vera)D.naz.forEach(function(x,i){num[x[0]]=VERE[x[0]]||posti(i+1,x[0]).length+(x[0]==="ENG"||x[0]==="ESP"?1:0)});else for(var n in z)piu(num,z[n],1);
   D.naz.forEach(function(x){c=x[0];naz[c]=num[c]?tre((nz[c]||0)/num[c]):0;if(ed.vera)naz[c]=Math.max(naz[c],x[3]||0)}); /* 2026-27: i preliminari veri sono nel dato UEFA */
   return {club:club,naz:naz};
 }

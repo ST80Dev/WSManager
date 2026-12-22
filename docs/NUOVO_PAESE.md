@@ -51,7 +51,7 @@ node src/build.js
 - `node studi/europa/salvataggi_vecchi.js prova $C/salv`: ogni salvataggio si apre, riceve il paese, tiene le coppe in corso e va avanti due stagioni.
 - `node studi/europa/pagina.js $C/img Belgio --salvataggio $C/salv/salv_3_22.json`: computer e telefono. Guardare le immagini, non solo l'esito.
 - `ratings.json` e `blasone.json` dei paesi già presenti devono restare identici.
-- `check.js`: il rango simulato deve stare un po' sopra quello reale tra una stagione e l'altra. `decenni.js`: confrontare con le 20 stagioni vere (campioni diversi, titoli della più vincente).
+- `check.js`: il rango simulato deve stare un po' sopra quello reale tra una stagione e l'altra. `decenni.js`: confrontare con le 20 stagioni vere. Per titoli e campioni usare `node studi/europa/dominio.js Paese`, 120 storie o più: con 12 il rumore inganna.
 - Aggiornare `docs/PROGETTO.md` (§2, §4, §6) e riportare dimensione di pagina e salvataggio.
 
 ## Trappole incontrate
@@ -72,6 +72,7 @@ node src/build.js
 - **Stimato**: livello di chi viene da fuori (`SOTTO` 9 punti sotto la seconda serie), forza di Jong Sparta e Jong Almere City, forma stagionale (4 nelle prime serie, 5 nelle seconde), colori (a memoria).
 - **Nacompetitie olandese**: tabellone del 2025-26 (terza e quarta saltano il primo turno, la 16ª di Eredivisie gioca solo la finale). Per il 2026-27 lo conferma una fonte sola (Ziggo); il regolamento KNVB non è stato letto. Al posto delle quattro vincitrici di periodo entrano le classificate dalla terza all'ottava, senza le Jong.
 - **Eerste Divisie senza retrocessioni**: vero per le prime squadre. Lo scambio possibile tra l'ultima Jong e una Jong della Tweede Divisie non è simulato.
-- **Playoff per la Conference League**: le quattro squadre dall'ultimo posto europeo in giù (6ª-9ª, senza coppa nazionale), gara secca in casa della meglio piazzata.
-- **Posti europei**: quelli della lista d'accesso 2026-27 (Olanda sesta, Portogallo settimo), tenuti fissi come deciso. Nella realtà dal 2027-28 i due paesi si scambiano: due posti diretti in Champions al Portogallo, uno all'Olanda.
+- **Playoff per la Conference League**: le quattro squadre dall'ultimo posto europeo in giù (5ª-8ª, senza coppa nazionale), gara secca in casa della meglio piazzata.
+- **Posti europei**: lista d'accesso 2026-27 con i due paesi scambiati, come dal 2027-28 nella realtà (deciso dall'utente). Portogallo: due posti diretti in Champions, uno ai preliminari, due in Europa League, uno in Conference. Olanda: uno, uno, due e il playoff.
+- **Eredivisie**: freno sui divari e scossa 2,4 (`docs/PROGETTO.md` §4).
 - **Salvataggi vecchi**: i due paesi entrano con le forze iniziali, non con quelle che i loro club avevano raggiunto come esteri; il ranking europeo resta.

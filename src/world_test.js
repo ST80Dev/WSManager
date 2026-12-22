@@ -22,6 +22,8 @@ for(let y=0;y<30;y++){for(let i=0;i<23;i++)W.settimana(b,L);const c=cl(b);fine(a
   const t=Object.values(a.leghe).flatMap(l=>l.teams.map(t=>t.n)).concat(Object.values(a.fuori).flat().map(t=>t.n));if(new Set(t).size!==t.length)unici=false;}
 ok("30 annate: serie sempre complete, scambi pari",giusti);ok("nessuna squadra doppia, nessuna squadra B con la prima squadra",unici);ok("salvataggio a metà stagione e stesso seme = stessa storia",catena);
 ok("nessuna squadra B nelle prime serie",!salgonoB);ok("chi vince il playoff europeo olandese va nelle coppe",postoEu);
+{const w=fine(W.nuovo(L,F,31)),x=c=>Q.accesso(w,L).extra.includes(c)?1:0,A=Q.accesso(w,L),cl=c=>A.CL.filter(y=>y.c===c&&[1,2].includes(y.pos)).length;
+ ok("posti europei: due diretti in Champions al Portogallo, uno all'Olanda (extra "+A.extra+")",cl("POR")===2&&(cl("NED")===1||x("NED")===1||A.P.every(y=>y.c!=="NED"))&&Q.quantiPosti(w,"POR")===6+x("POR")&&Q.quantiPosti(w,"NED")===5+x("NED"))}
 // Olanda, serie chiusa: retrocedono insieme le prime squadre di due Jong; al loro posto entrano altre squadre B
 {const w=W.nuovo(L,F,6);["Ajax","PSV Eindhoven","Utrecht"].forEach(n=>{const t=w.leghe.NED_1.teams.find(x=>x.n===n);t.attAbs=t.difAbs=t.qualAbs=-60});fine(w);const z=w.fine,jong=z.leghe.NED_2.giu.slice(),e=z.entrate["Olanda"].slice();W.prossima(w,L);const n=w.leghe.NED_2.teams.map(t=>t.n);
  ok("Olanda: "+z.leghe.NED_1.giu.join(", ")+" retrocesse, escono "+jong.join(", ")+", entrano "+e.join(", "),jong.length>=2&&jong.every(x=>W.RISERVE[x])&&n.length===20&&!n.some(x=>n.includes(W.RISERVE[x]))&&!W.controlla(cl(w),L))}
