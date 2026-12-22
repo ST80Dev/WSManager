@@ -210,6 +210,7 @@ function entra(W,v,h,a,lega,gen){
 function ordina(v){[v.rossi,v.gialli,v.inf].forEach(function(l){l.sort(function(a,b){return a.t-b.t})})}
 /* supplementari: un cambio in più e i cartellini di mezz'ora */
 function supplementari(W,v,gen){
+  if(!v.campo)return; /* partita salvata prima delle rose */
   var r=gen("campo2");
   lati(v).forEach(function(x){var S=x[1];if(!S)return;S.r++;var f=formazione(indice(rosaDi(W,S.n)),S,1);
     Rosa.espulsioni(f,"eu",r).forEach(function(y){if(r()<1/3&&v.rossi.length<8)v.rossi.push({t:+(1+y.t/3).toFixed(4),c:x[0],g:y.id,u:y.u})});
