@@ -55,12 +55,14 @@ function diLega(W){
   var q=trova(W,W.mio.n);if(!q)return null;var l=W.leghe[q.id];if(l.played>=l.cal.length)return null;
   var g=l.cal[l.played];for(var k=0;k<g.length;k++)if(g[k].h===q.i||g[k].a===q.i)return {id:q.id,g:l.played,k:k,m:g[k],casa:g[k].h===q.i,sett:l.sett[l.played]};
 }
-/* rosa, formazione prevista e disponibilità della squadra dell'utente per la prossima partita (Campo.squadra), con avversaria, suo modulo e vantaggio di ogni modulo contro quello.
+/* rosa, formazione prevista e disponibilità della squadra dell'utente per la prossima partita (Campo.squadra) e l'avversaria.
    prova = {m, t} facoltativo: come sarebbe con quella scelta. Non modifica nulla */
 function rosa(W,prova){var q=trova(W,W.mio.n),P=prossimaPartita(W),o=q&&Campo.squadra(W,W.mio.n,P?2*P.sett+(P.eu?0:1):W.pr,q.id,W.leghe[q.id].played,prova);
-  if(o){o.avv=P?P.eu?P.eu.h===o.n?P.eu.a:P.eu.h:W.leghe[P.id].teams[P.casa?P.m.a:P.m.h].n:"";var a=o.avv&&Campo.rosaDi(W,o.avv);o.avvModulo=a?a.modulo:"";o.contro={};o.moduli.forEach(function(m){o.contro[m]=Campo.scontro(m,o.avvModulo)})}
+  if(o){o.avv=P?P.eu?P.eu.h===o.n?P.eu.a:P.eu.h:W.leghe[P.id].teams[P.casa?P.m.a:P.m.h].n:""}
   return o}
 /* formazione scelta a mano (Campo.imposta): resta valida finché l'utente non la cambia. m null = di nuovo automatica. null se va bene, altrimenti il motivo */
+/* gli stessi undici nei posti di un altro modulo, ognuno dove rende di più */
+function riordina(W,m,ids){return Campo.riordina(W,W.mio.n,m,ids)}
 function schiera(W,m,ids){return Campo.imposta(W,W.mio.n,m,ids)}
 /* porta il mondo alla vigilia della partita e la fa cominciare */
 function inizia(W,LEGHE){
@@ -257,6 +259,6 @@ function controlla(W,LEGHE){
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,campo:campo,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo);
 if(typeof module!=="undefined")module.exports=Carriera;
