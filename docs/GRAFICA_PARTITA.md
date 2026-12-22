@@ -14,8 +14,8 @@ Schermata rifatta il 22 dicembre 2026 su richiesta dell'utente: su tablet e comp
 
 - **Tabellone**: una striscia con stemmi, nomi, marcatori, risultato, minuto, competizione e turno.
 - **Comandi**: atteggiamento a sinistra (icona e una parola), a destra tempo animato, "Fino alla fine" e **Avanti**. Qui compaiono anche il cambio proposto, con il modulo che ne risulta, e a fine partita il commento con "Continua". Sul telefono la barra resta fissa in basso.
-- **Giocatori e voti** delle due squadre affiancate (sul telefono una alla volta). Freccia verde in su = entrato, rossa in giù = uscito, con il minuto. Panchina richiudibile.
-- **Cronaca** con il colore della squadra a sinistra; riempie l'altezza disponibile e scorre dentro.
+- **Giocatori e voti** delle due squadre affiancate (sul telefono una alla volta). Freccia verde in su = entrato, rossa in giù = uscito, con il minuto. Solo chi è in campo ha la sigla del ruolo: chi esce, per cambio, rosso o infortunio, la perde. Panchina richiudibile.
+- **Cronaca**: ogni riga ha minuto, icona, sigla di tre lettere della squadra (`src/sigle.js`, sempre diverse nella stessa partita) e testo; il nome intero del club resta solo per i lettori di schermo. Il nome proprio dei giocatori sparisce nelle righe in cui non ci sta (`accorcia`). Colore della squadra a sinistra; riempie l'altezza disponibile e scorre dentro.
 - **Andamento**, **numeri** in righe singole con barre a farfalla, **campo** con fasce e tiri, **altri campi**.
 - **Disposizione**: tre colonne da 960 px, due da 600, una sul telefono. Senza una proposta di cambio aperta, la griglia finisce a 885 px di altezza su 1440x900, 764 su 1180x820, 752 su 1024x768. In verticale (820x1180) restano sotto campo e altri risultati.
 - **Tempo che scorre**: circa 0,1 secondi al minuto, al massimo 5 secondi più una sosta a ogni gol; tasto "Salta"; spento con `prefers-reduced-motion`. La partita è salvata prima che parta l'animazione.
