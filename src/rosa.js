@@ -79,11 +79,11 @@ function migliorFormazione(rosa,modulo,assenti){
   return migliore(rosa,modulo,rosa.g.filter(fuori).map(function(g){return g.id}).concat(assenti||[]),true);
 }
 /* attacco, difesa e qualità equivalenti di una formazione {t:[{g,p}]}, nella scala interna del motore.
-   Il morale (50 = neutro) e la Condizione (100 = riposato) spostano di poco il livello di ciascuno. */
+   Il morale (50 = neutro) e la Condizione (100 = riposato) spostano di poco il livello di ciascuno; k (facoltativo) = punti di livello persi per la stanchezza a partita in corso. */
 function forzaDa(f){
   var sa=0,sd=0,wa=0,wd=0,c=0,n=f.t.length;
   for(var i=0;i<n;i++){
-    var g=f.t[i].g,p=f.t[i].p,o=0,d=0,a=g.a,k=resa(g,p),b=extra(a,p)+MOR_MAX*((g.m===undefined?50:g.m)-50)/50-calo(g);
+    var g=f.t[i].g,p=f.t[i].p,o=0,d=0,a=g.a,k=resa(g,p),b=extra(a,p)+MOR_MAX*((g.m===undefined?50:g.m)-50)/50-calo(g)-(f.t[i].k||0);
     for(var j=0;j<7;j++){o+=OFF[p][j]*a[j];d+=DFE[p][j]*a[j]}
     sa+=PA[p]*(5*o*k+b);sd+=PD[p]*(5*d*k+b);wa+=PA[p];wd+=PD[p];c+=a[CRT];
   }
@@ -413,19 +413,20 @@ function giornate(rng){var u=rng(),i=0;while(i<GIORNATE.length-1&&(u-=GIORNATE[i
 /* ---- ammonizioni ----
    GIALLI = ammoniti per squadra a partita, stesse 24.675 partite dei rossi (studi/rossi/gialli.js). Un solo giallo a testa per partita: il secondo è un rosso. */
 var GIALLI={ITA_A:2.11,ITA_B:2.50,ENG_1:1.90,ENG_2:1.88,ENG_3:1.84,ENG_4:1.83,GER_1:1.95,GER_2:2.21,FRA_1:1.87,FRA_2:1.85,ESP_1:2.38,ESP_2:2.43}, GIALLI_ALTRI=2.05;
-var TITOLARI_G=.85; /* parte dei gialli che tocca ai titolari: il resto va ai subentrati, che il gioco non ha */
+var TITOLARI_G=.85; /* parte dei gialli che tocca ai titolari, quando non si seguono le sostituzioni. Con tutti = true si estrae il 100%:
+   chi chiama passa al subentrato il giallo di chi è già uscito (campo.js) */
 var PESO_GIALLO={P:.5,D:2,C:2.2,A:1.5};
 /* quanto cambiano i gialli secondo lo scarto finale, da -3 a +3: poco, tranne per chi vince largo */
 var GIALLO_ESITO=[.92,1.00,1.05,1.04,1.07,.91,.71];
-function estraiGialli(f,m,rng){
+function estraiGialli(f,m,rng,tutti){
   var w=f.t.map(function(x){return PESO_GIALLO[x.p]*(1.4-0.04*x.g.a[CRT])}),s=w.reduce(function(a,b){return a+b},0),o=[];
-  f.t.forEach(function(x,i){if(rng()<Math.min(.7,TITOLARI_G*m*w[i]/s))o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.7)))/1e4,id:x.g.id})});
+  f.t.forEach(function(x,i){if(rng()<Math.min(.7,(tutti?1:TITOLARI_G)*m*w[i]/s))o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.7)))/1e4,id:x.g.id})});
   return o.sort(function(a,b){return a.t-b.t});
 }
 /* partita a tratti: ammoniti di una squadra [{t,id}] in ordine di tempo; si salta chi in quel momento è già stato espulso */
-function ammonizioni(f,lega,rng){return estraiGialli(f,GIALLI[lega]||GIALLI_ALTRI,rng)}
+function ammonizioni(f,lega,rng,tutti){return estraiGialli(f,GIALLI[lega]||GIALLI_ALTRI,rng,tutti)}
 /* partite già decise */
-function ammonizioniDopo(f,lega,gf,gs,rng){return estraiGialli(f,(GIALLI[lega]||GIALLI_ALTRI)*GIALLO_ESITO[lim(gf-gs,-3,3)+3],rng)}
+function ammonizioniDopo(f,lega,gf,gs,rng,tutti){return estraiGialli(f,(GIALLI[lega]||GIALLI_ALTRI)*GIALLO_ESITO[lim(gf-gs,-3,3)+3],rng,tutti)}
 /* somma di gialli: giornate di squalifica quando un giocatore arriva a n gialli in campionato e la squadra ha giocato pg partite.
    a = scaglioni, poi uno ogni `poi` gialli; fino = entro quale partita vale lo scaglione; q = giornate (1 se manca) */
 var SOMMA={ITA:{a:[5,10,14,17,19],poi:1},SMR:{a:[4,8,11,13],poi:1},BRA:{a:[],poi:3},
@@ -472,25 +473,35 @@ function riposo(rosa){
   });
   return rosa;
 }
-/* dopo ogni partita, anche di coppa: stanca chi ha giocato (titolari = id) e sorteggia gli infortuni.
-   L'infortunato finisce la partita. Restituisce {id:settimane di stop} */
-function fatica(rosa,titolari,rng){
-  var nuovi={};
+/* condizione persa in una partita intera */
+function sforzo(g){return (22-.5*(g.a[FIS]-11))*(g.r==="P"?.5:1)}
+function durata(rng){var u=rng(),k=0;while(k<FERMO.length-1&&(u-=FERMO[k][0])>=0)k++;return FERMO[k][1]+Math.floor(rng()*(FERMO[k][2]-FERMO[k][1]+1))}
+/* infortuni possibili durante una partita a tratti: [{t, id, s: settimane di stop}] in ordine di tempo; vale solo chi in quel momento è in campo */
+function infortuni(f,rng){
+  var o=[];f.t.forEach(function(x){if(rng()<rischio(x.g))o.push({t:Math.round(1e4*(.02+.96*rng()))/1e4,id:x.g.id,s:durata(rng)})});
+  return o.sort(function(a,b){return a.t-b.t});
+}
+/* dopo ogni partita, anche di coppa: stanca chi ha giocato e sorteggia gli infortuni.
+   giocato = elenco di id (partita intera) oppure {id: parte dei 90 minuti}. gia (facoltativo) = {id: settimane} per gli infortuni già decisi in partita: allora non se ne sorteggiano altri.
+   Restituisce {id:settimane di stop} */
+function fatica(rosa,giocato,rng,gia){
+  var nuovi={},el=Array.isArray(giocato);
   rosa.g.forEach(function(g){
-    if(titolari.indexOf(g.id)<0)return;
-    if(rng()<rischio(g)){
-      var u=rng(),k=0;while(k<FERMO.length-1&&(u-=FERMO[k][0])>=0)k++;
-      var n=FERMO[k][1]+Math.floor(rng()*(FERMO[k][2]-FERMO[k][1]+1));nuovi[g.id]=n;g.i=2*n+1;
-    }
-    mettiCond(g,cond(g)-(22-.5*(g.a[FIS]-11))*(g.r==="P"?.5:1));
+    var q=el?(giocato.indexOf(g.id)>=0?1:0):giocato[g.id]||0,n=0;if(!q)return;
+    if(gia)n=gia[g.id]||0;else if(rng()<rischio(g)*q)n=durata(rng);
+    if(n){nuovi[g.id]=n;g.i=2*n+1}
+    mettiCond(g,cond(g)-sforzo(g)*q);
   });
   return nuovi;
 }
+/* quanto rende oggi nella posizione p, Condizione compresa; e quanto è più da attacco che da difesa (punti di livello) */
+function oggi(g,p){return valEsatto(g,p)-calo(g)}
+function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j];return 5*s}
 /* settimane di stop ancora da passare, 0 se sta bene */
 function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
 
 return {PAESI:Object.keys(QUOTE),NAZIONI:function(p){return QUOTE[p]?[QUOTE[p].loc].concat(Object.keys(QUOTE[p].altri)):[]},CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
+  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
   config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;

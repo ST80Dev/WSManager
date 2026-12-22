@@ -1,6 +1,6 @@
 # Rose dei giocatori
 
-Generatore di 20 giocatori inventati per squadra, coerenti con la forza tarata. File: `src/rosa.js` (generatore), `src/nomi.js` (nomi), `src/rosa_test.js` (verifiche). Non ancora collegato alla pagina.
+Generatore di 20 giocatori inventati per squadra, coerenti con la forza tarata. File: `src/rosa.js` (generatore), `src/nomi.js` (nomi), `src/rosa_test.js` (verifiche), `src/campo.js` (chi è in campo: cartellini, infortuni e cambi in partita, vita delle rose nella stagione), `src/campo_test.js`. Collegamento alla carriera e alla pagina pronto in `docs/innesto_campo.diff`, non ancora applicato.
 
 ## 1. Decisioni dell'utente (dicembre 2026)
 
@@ -123,7 +123,7 @@ Approvate dall'utente (dicembre 2026), con effetto vero: dal minuto del rosso la
   - Le giornate da scontare stanno in `g.q` (campo assente = disponibile). `migliorFormazione` esclude da sola gli squalificati; `invecchia` e `riallinea` non ne tengono conto per la taratura.
   - Le giornate non scontate passano alla stagione dopo. Chi è squalificato non perde morale per l'esclusione.
 - **Ammonizioni** (richieste dall'utente, dicembre 2026). Frequenza dalle stesse 24.675 partite (`studi/rossi/gialli.js`), ammoniti per squadra a partita: Serie A 2,11; Serie B 2,50; Premier 1,90; Championship 1,88; League One 1,84; League Two 1,83; Bundesliga 1,95; 2. Bundesliga 2,21; Ligue 1 1,87; Ligue 2 1,85; Liga 2,38; Segunda 2,43. Leghe senza dati: 2,05, la media.
-  - Ai titolari ne tocca l'85% (`TITOLARI_G`, stima): il resto nella realtà va ai subentrati, che il gioco non ha.
+  - Senza seguire i cambi, ai titolari ne tocca l'85% (`TITOLARI_G`, stima). Nella carriera i cambi si seguono: si estrae il 100% (`tutti`) e il giallo di chi è già uscito tocca a chi è entrato per lui.
   - Più esposti centrocampisti e difensori e chi ha poco Carattere; più spesso nella ripresa (stime). Il giallo non cambia la partita.
   - Il punteggio finale conta poco: da 0,92 (sconfitta larga) a 1,07 volte la media, 0,71 per chi vince con 3 o più gol di scarto. Vale solo nelle partite già decise.
   - Un giocatore ammonito e poi espulso si legge come doppia ammonizione; quel giallo non entra nella somma.
@@ -139,7 +139,6 @@ Approvate dall'utente (dicembre 2026), con effetto vero: dal minuto del rosso la
 | San Marino | 4, 8, 11, 13, poi ognuno | 4+4+3 da un comunicato FSGC del 2022 per un altro torneo; il resto è supposto |
 
 - **Peso in Serie A**: a squadra per stagione 3,7 squalifiche per rosso e 8,8 per somma di gialli; almeno un assente nel 29% delle partite, costo medio 3,5 punti interni in quelle e 1,0 su tutte. Le squalifiche per gialli sono probabilmente più del vero, perché nel gioco i titolari non riposano mai: scenderanno con turnover e infortuni. Il Brasile, con la soglia a 3, arriva a 17,5; la Premier si ferma a 1,9.
-- Manca la sostituzione dopo il rosso.
 
 ## 6 ter. Condizione e infortuni
 
@@ -151,11 +150,28 @@ Approvati dall'utente (dicembre 2026). Un solo stato nuovo, la **Condizione** da
 - **Condizione a regime** (Fisico 11), una / due gare a settimana: 20 anni 95 / 82; 28 anni 92 / 77; 32 anni 88 / 69; 36 anni 83 / 57.
 - **Infortuni** (`g.i`, in mezze settimane): 1,55% a partita per un giovane riposato; più rischio con età, poco Fisico e stanchezza. A 32 anni 2,2% con una gara a settimana, 4,6% con due. Il portiere rischia la metà.
 - **Durata**: 1-2 settimane 60%, 3-6 28%, 8-15 10%, 20-34 2% (`FERMO`). Conta il tempo, non le partite: con le coppe se ne saltano di più. Gli infortuni lunghi proseguono la stagione dopo, meno 8 settimane di pausa estiva.
-- L'infortunato finisce la partita e si ferma dalla successiva: il gioco non ha sostituzioni.
+- Nella partita seguita l'infortunato esce subito e viene sostituito (§6 quater). Nelle partite tra gli altri si ferma dalla successiva.
 - `migliorFormazione` esclude gli infortunati e sceglie chi rende di più **oggi**: anche le squadre del computer fanno riposare chi è stanco. Infortunati e stanchi non perdono morale per l'esclusione. Taratura e invecchiamento ignorano la Condizione.
 - **Serie A, con cartellini e squalifiche** (400 stagioni): 7,1 infortuni a squadra, stop medio 3,8 settimane; 10,3 se tutte giocassero anche 15 turni di coppa. La forza in campo è in media 2,2 punti interni sotto quella piena (3,2 con le coppe), per tutte allo stesso modo: dispersione dei punti 17,9 come prima, campione 84,2 contro 84,8, gol invariati.
 - Nella realtà gli infortuni sono molti di più, circa 50 a stagione con rose da 25 (studio UEFA 2001-2008, allenamenti compresi): con 20 giocatori non sarebbero sostenibili.
 - **Il turnover conta poco**: in una prova preliminare far riposare gli stanchi valeva 0,1 punti interni in media. Pesa per gli over 30 e nelle settimane di coppa.
+
+## 6 quater. Sostituzioni
+
+Richieste dall'utente (dicembre 2026): automatiche, con criteri coerenti; quando cambia strategia il gioco gli chiede se fare anche un cambio in quel senso. L'utente dà l'indirizzo, non fa l'allenatore in tutto. Soglie e pesi sono stime. File: `src/campo.js`.
+
+- **Quanti**: 5 cambi in 3 interruzioni, uno in più nei supplementari. Medie nella partita seguita: 3,9-4,6 a squadra.
+- **Stanchezza in partita**: oltre 11 punti di Condizione spesi, ognuno toglie 0,5 punti di livello. Per un giocatore medio pesa da metà gara. È misurata rispetto a una squadra normale che fa i suoi cambi, così la media gol non cambia.
+- **Ordinari** (circa 46'-63', 65'-76', 78'-88', momenti sorteggiati): uomo per uomo nello stesso ruolo, al massimo due per volta, dove il guadagno è maggiore. Escono prima gli stanchi, gli ammoniti e, con più di due gol di scarto, un po' tutti. A parità, chi entra è più offensivo o difensivo secondo l'atteggiamento.
+- **Obbligati**: infortunio; portiere espulso (entra il secondo, esce una punta); meno di tre difensori dopo un rosso. Finiti i cambi si resta in meno.
+- **Tattici**: per attaccare, un attaccante al posto di un difensore o di un centrocampista; per difendere il contrario; tornando all'equilibrio si torna all'assetto di partenza. Almeno 3 difensori, 2 centrocampisti, 1 attaccante; al massimo due spostamenti nello stesso verso; nessuna proposta se in panchina non c'è un uomo adatto. Effetto: ogni spostamento alza un po' i gol propri e quelli subiti (`PESO_FORMA`).
+  - **Squadra dell'utente**: `Carriera.proposta(W, att)` dà il cambio suggerito senza farlo, `Carriera.sostituisci(W, att)` lo fa. Fino al terzo momento i cambi ordinari gli lasciano almeno un cambio e un'interruzione.
+  - **Senza seguire la partita** o con «Fino alla fine»: si fa da solo. Così anche l'avversaria.
+- **Effetto misurato** (950-2.280 partite per squadra, errore circa ±1-1,5 punti): adattare l'atteggiamento vale da +1 a +5 punti a stagione; accettare anche i cambi ne aggiunge da 1 a 3. Attaccare sempre non rende.
+- **Rossi e gialli** di chi è già uscito toccano a chi è entrato per lui: le frequenze totali non cambiano.
+- **Stagioni intere** con tutto attivo (42 contro 200 senza rose): Serie A dispersione 18,0 contro 17,8, campione 85,3 contro 84,5, gol 2,74 contro 2,72; differenze dentro l'errore anche in Serie B, Premier, Brasile e San Marino. Per squadra: 19 giocatori con almeno un voto; capocannoniere di squadra 15 gol; al massimo 42 presenze.
+- **Coppe**: chi le gioca perde in media 0,2 punti interni in più degli altri e fa 0,4 punti in meno in campionato, dentro l'errore (±0,4). La stanchezza da coppe esiste ma pesa poco.
+- I **club esteri senza rosa** ricevono lo scarto medio delle squadre con rosa (circa −2,6), altrimenti nelle coppe partirebbero avvantaggiati.
 
 ## 7. Interfaccia
 
@@ -183,8 +199,9 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | `Rosa.diffidato(g, lega, pg)` | vero se con un giallo nella prossima partita salta quella dopo; `pg` = partite già giocate |
 | `Rosa.perGialli(lega, n, pg)` | giornate di squalifica all'n-esimo giallo |
 | `Rosa.riposo(rosa)` | mezza settimana di recupero: per **tutte** le rose, due volte a settimana (prima del turno infrasettimanale e prima del fine settimana), anche se non si gioca |
-| `Rosa.fatica(rosa, titolari, rng)` | dopo ogni partita, **anche di coppa**: abbassa la Condizione e sorteggia gli infortuni; `{id: settimane di stop}` |
+| `Rosa.fatica(rosa, giocato, rng, gia?)` | dopo ogni partita, **anche di coppa**; `giocato` = elenco di id o `{id: parte dei 90'}`; `gia` = infortuni già decisi in partita: abbassa la Condizione e sorteggia gli infortuni; `{id: settimane di stop}` |
 | `Rosa.condizione(g)`, `Rosa.settimaneFuori(g)`, `Rosa.rischio(g)` | Condizione 0-100; settimane di stop rimaste (0 = sta bene); probabilità di infortunio nella prossima partita |
+| `Rosa.infortuni(formazione, rng)` | infortuni possibili `[{t, id, s: settimane}]` per la partita a tratti |
 | `Rosa.aggiornaMorale(rosa, {punti, attesi, titolari, voti})` | modifica `g.m` nella rosa |
 | `Rosa.mediaVoto(g)`, `Rosa.parolaMorale(m)` | media o `null`; parola da mostrare |
 | `Rosa.controlla(rosa)` | elenco dei problemi di una rosa letta da file; vuoto = valida. Verifica tipi, limiti, id doppi, campi sconosciuti, valore coerente, niente `<`, `>` o virgolette nei testi |
@@ -205,21 +222,28 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?, c?
 - Un solo tipo di difensore e di centrocampista: niente terzini, mediani o trequartisti.
 - `riallinea` crea i nuovi arrivati dal nulla: non c'è ancora un mercato in cui un giocatore passa da una squadra all'altra.
 - Nomi: l'elenco di esclusione (`ESCLUSI`) è scritto a memoria e copre i casi ovvi; qualche omonimo di un calciatore reale può sfuggire. I brasiliani hanno nome e cognome, senza soprannomi.
-- I voti non considerano ammonizioni e stanchezza; i subentrati non esistono nel gioco.
+- I voti non considerano ammonizioni e stanchezza.
 
 ## 9. Richieste alla sessione principale
 
-**Attenzione**: `docs/innesto_espulsioni.diff` vale solo per `src/carriera.js` del commit 354b6e6. Va rifatto sulla versione con coppe, supplementari e rigori, aggiungendo `riposo` e `fatica`: lo farà questa sessione quando quella versione sarà pronta.
+**Collegamento pronto**: `docs/innesto_campo.diff`, fatto sul commit 7177a1f di `claude/grafica-partita` (coppe, supplementari, rigori e regole sul ritorno). Si applica con `patch -p1` dalla radice, dopo aver portato `nomi.js`, `rosa.js`, `campo.js` e `campo_test.js`. Sostituisce `innesto_espulsioni.diff`. Tocca `carriera.js`, `world.js` (due righe), `partita_stat.js`, `partita_vista.js`, `page.html` e `build.js`.
+
+- `World.inForma` somma `t.oa` e `t.od`, lo scarto di chi manca oggi: assenze, Condizione e morale contano in campionato, coppe e spareggi.
+- Le rose nascono in `Carriera.scegli` (o alla prima partita di un salvataggio vecchio, anche con una partita in corso) e stanno in `W.rose`. Senza carriera il mondo resta com'era.
+- `Campo.settimana` prende il posto di `World.settimana`: riposo, coppe, riposo, campionato, poi voti, morale, squalifiche (solo campionato) e fatica per tutte le squadre. Nelle settimane con entrambe, il turno di coppa si gioca prima di cominciare la partita di campionato.
+- Con le rose la forma stagionale si moltiplica per 0,875 (3,5 invece di 4 in Serie A) per compensare il morale: i punti 3 e 4 qui sotto sono già dentro.
+- Se una squadra non ha rosa (`campo.h` o `campo.a` null) la partita funziona lo stesso; i suoi gialli restano quelli statistici. Per le altre le statistiche usano i gialli di Rosa, con il nome.
+- `passo(W, att, solo)`: `solo` = vero quando non c'è nessuno a cui chiedere, e il cambio tattico si fa da sé.
+- Eventi nuovi in `W.live.ev`: `{t, k:"rosso"|"giallo"|"infortunio"|"cambio", c, g: id, n: nome}`; nei cambi anche `e` e `x`, id e nome di chi esce. I gol hanno `g` e `n`.
+- **Costi**: una stagione simulata passa da circa 0,05 a 1,3 secondi sul computer di prova; il salvataggio da 320 a 1.244 KB (316 compressi). `carriera_test.js` dura diversi minuti: conviene dividerlo in processi paralleli o ridurre le stagioni.
+- **Prove su copia**: `campo_test`, `carriera_test`, `supplementari_test`, `partita_test`, `coppe_test` e `world_test` superate; pagina provata in Chromium a 390 pixel, nessun errore.
+- Restano fuori: cartellini e fatica negli spareggi, e una schermata della rosa.
 
 **Nuovo paese**: aggiungere la voce in `QUOTE` (`rosa.js`) e, se manca, l'elenco in `nomi.js`. Senza voce si ripiega su Italia, ma `rosa_test.js` fallisce.
 
-1. `src/build.js`: incorporare `nomi.js` e `rosa.js` come `engine.js`, in quest'ordine, togliendo la riga `if(typeof module...`.
+1. `src/build.js`: già nel diff.
 2. Salvare le rose nello stato della carriera: dopo la prima stagione non si ricostruiscono dal solo seme.
 3. **Doppio conteggio**: se si attiva il morale, abbassare la forma stagionale (`sigma`). In Serie A 3,5 al posto di 4 riporta il campione ai valori senza morale. Nelle altre leghe non è stato verificato: togliere 0,5 è solo il punto di partenza.
 4. La forma stagionale va sommata al risultato di `forzaDa`, non alla forza tarata.
-5. **Espulsioni** (approvate dall'utente): applicare `docs/innesto_espulsioni.diff` a `src/carriera.js` (fatto sul commit 001ce13). Serve una funzione `formazione(W, LEGHE, squadra)` che dia la formazione dalla rosa salvata, e `Rosa` tra le dipendenze. Provato su una copia: `carriera_test.js` superato, 456 partite senza rossi persi né pause a vuoto, ripresa da salvataggio identica. L'innesto è cambiato dopo il commit 22afec8: usare questa versione. In pagina va mostrato l'evento `{t, k:"rosso", c, g}`. Le partite in corso nei salvataggi vecchi non hanno `rossi`: vanno rifiutate o completate con `[]`. Contare l'uomo in meno una volta sola: o `effettoRossi` o `forzaDa` con dieci giocatori, non entrambi.
-6. **Ammonizioni e squalifiche** (richieste dall'utente): sono nello stesso `docs/innesto_espulsioni.diff`, che sostituisce le versioni precedenti e si applica a `src/carriera.js` fino al commit 354b6e6. La nuova funzione `avanza` prende il posto di `World.settimana` e, dopo ogni giornata, assegna cartellini e squalifiche in tutte le partite, anche tra squadre del computer. Oltre a `formazione` serve `rosaDi(W, squadra)`, che dà la rosa salvata: deve coprire anche le squadre che entrano da fuori con le promozioni. Prova su una copia: 228 partite dell'utente in tre campionati, nessun cartellino perso, conti esatti, nessuna pausa a vuoto; `carriera_test.js` superato.
-   - **Perché l'assenza pesi, la forza in partita deve venire da `forzaDa(formazione(...))` più la forma**, sia in `inizia` sia in `World.partita`. Con la forza tarata lo squalificato resta fuori solo sulla carta.
-   - Gli spareggi si giocano dentro `World.chiudi`: lì cartellini e squalifiche non sono contati.
-   - In pagina: mostrare l'evento `{t, k:"giallo", c, g}`, segnare gli squalificati con `g.q` e i diffidati con `Rosa.diffidato`, non far schierare i primi. Le partite in corso salvate prima non hanno `gialli`: rifiutarle o completarle con `[]`.
-7. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.
+5. In pagina: segnare gli squalificati (`g.q`), gli infortunati (`Rosa.settimaneFuori`) e i diffidati (`Rosa.diffidato`).
+6. `docs/PROGETTO.md` §7: aggiornare "5-6 attributi" a 8 caratteristiche e aggiungere morale e voti.
