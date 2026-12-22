@@ -1,27 +1,27 @@
 Mark Flekken|NED|1993-06-13|P|||17* 16 16* 1 1 1 15 14|10|Goalkeeper|S
 Janis Blaswich|GER|1991-05-02|P|||15 14 14 1 1 1 13 13|0|Goalkeeper|
-Niklas Lomb|GER|1993-07-28|P|||12 11 11 1 1 1 15 12|0|Goalkeeper|R
+Niklas Lomb|GER|1993-07-28|P|||12 12 12 1 1 1 15 12|0|Goalkeeper|R
 Edmond Tapsoba|BFA|1999-02-02|D||C|1 18* 15 14 9 14 17 14|10|Centre-back|S
-Jarell Quansah|ENG|2003-01-29|D||CD|1 18 14 13 9 14 17 14|9+1 g1|Centre-back|S
-Loïc Badé|FRA|2000-04-11|D||C|1 17 10 10 7 15 18 13|2+3|Centre-back|
-Facundo Medina|ARG|1999-05-28|D||SC|1 17 16 12 10 13 16 16|8+1 g1|Centre-back, left-back|
-Tim Oermann|GER|2003-10-06|D||CD|1 15 11 10 6 14 16 13||Defender|
+Jarell Quansah|ENG|2003-01-29|D||CD|1 18 15 13 9 14 17 14|9+1 g1|Centre-back|S
+Loïc Badé|FRA|2000-04-11|D||C|1 17 11 10 7 15 18 13|2+3|Centre-back|
+Facundo Medina|ARG|1999-05-28|D||SC|1 18 15 12 10 13 16 16|8+1 g1|Centre-back, left-back|
+Tim Oermann|GER|2003-10-06|D||CD|1 16 11 10 6 14 15 13||Defender|
 Miguel Gutiérrez|ESP|2001-07-27|D|C|S|1 16 19* 16 11 17 14 15|10 g1|Left-back, left wing-back|S
-Guéla Doué|CIV|2002-10-17|D|C|D|1 16 12 13 10 15 16 14|0+1|Right-back, centre-back, defensive midfielder|
-Lucas Vázquez|ESP|1991-07-01|D|C|D|1 16 18 13 11 12 13 18*|2+3|Right-back, winger|
-Aleix García|ESP|1997-06-28|C||C|1 17 20* 18 18 9 12 17*|10 g1|Central midfielder|S
-Equi Fernández|ARG|2002-07-25|C||C|1 18 18 17 11 14 16 16|9+1 g3|Midfielder|S
-Robert Andrich|GER|1994-09-22|C|D|C|1 18 17 11 17 9 18 17|1+6 g1|Defensive midfielder, centre-back|
-Ibrahim Maza|ALG|2005-11-24|C|A|C|1 15 18 18* 16 15 15 15|9 g3|Attacking Midfielder|S
-Malik Tillman|USA|2002-05-28|C|A|C|1 14 16 18 17 14 16 14|4+5 g1|Attacking midfielder|
-Kennet Eichhorn|GER|2009-07-27|C||C|1 18 16 14 9 12 15 14|0|Defensive midfielder|
-Jonas Hofmann|GER|1992-07-14|C|A|CD|1 12 18 17 16 11 11 15|0+7|Right winger|
+Guéla Doué|CIV|2002-10-17|D|C|D|1 16 12 13 10 16 16 14|0+1|Right-back, centre-back, defensive midfielder|
+Lucas Vázquez|ESP|1991-07-01|D|C|D|1 16 18 13 11 13 13 18*|2+3|Right-back, winger|
+Aleix García|ESP|1997-06-28|C||C|1 17 20* 18 18 10 12 17*|10 g1|Central midfielder|S
+Equi Fernández|ARG|2002-07-25|C||C|1 18 18 18 11 14 16 16|9+1 g3|Midfielder|S
+Robert Andrich|GER|1994-09-22|C|D|C|1 18 17 12 17 9 18 17|1+6 g1|Defensive midfielder, centre-back|
+Ibrahim Maza|ALG|2005-11-24|C|A|C|1 15 18 18* 16 16 15 15|9 g3|Attacking Midfielder|S
+Malik Tillman|USA|2002-05-28|C|A|C|1 14 16 18 17 15 16 14|4+5 g1|Attacking midfielder|
+Kennet Eichhorn|GER|2009-07-27|C||C|1 18 16 15 9 12 15 14|0|Defensive midfielder|
+Jonas Hofmann|GER|1992-07-14|C|A|CD|1 12 18 17 17 11 11 15|0+7|Right winger|
 Montrell Culbreath|GER|2007-08-29|C|D|D|1 14 13 14 11 17 13 12|0|Right wing-back|
-Patrik Schick|CZE|1996-01-24|A||C|1 9 14 18 20* 14 17* 16|9+1 g14|Striker|S
+Patrik Schick|CZE|1996-01-24|A||C|1 8 14 18 18* 13 17* 15|9+1 g14|Striker|S
 Afonso Moreira|POR|2005-03-19|A|C|SD|1 9 15 17* 16 18* 12 14|9+1 g5|Left winger, left midfielder|S
-Moussa Diaby|FRA|1999-07-07|A|C|D|1 8 14 16 13 20* 10 12|5+2 g1|Winger, wide midfielder|
-Nathan Tella|NGA|1999-07-05|A|C|D|1 11 12 15 14 17 13 15|2+2 g1|Right winger, forward|
-Christian Kofane|CMR|2006-07-26|A||C|1 8 10 13 16 15 17* 14|1+4 g3|Forward|
-Martin Terrier|FRA|1997-03-04|A||SC|1 10 14 14 16 12 13 13|0+2|Winger, forward|
-Eliesse Ben Seghir|MAR|2005-02-16|A|C|SC|1 8 14 17* 13 14 9 12|0|Left winger, left midfielder|
-Victor Boniface|NGA|2000-12-23|A||C|1 7 11 16 14 13 18* 11|0+2|Striker|
+Moussa Diaby|FRA|1999-07-07|A|C|D|1 8 14 16 14 20* 10 12|5+2 g1|Winger, wide midfielder|
+Nathan Tella|NGA|1999-07-05|A|C|D|1 11 12 15 14 18 13 15|2+2 g1|Right winger, forward|
+Christian Kofane|CMR|2006-07-26|A||C|1 8 10 14 16 14 17* 14|1+4 g3|Forward|
+Martin Terrier|FRA|1997-03-04|A||SC|1 10 13 15 16 12 13 13|0+2|Winger, forward|
+Eliesse Ben Seghir|MAR|2005-02-16|A|C|SC|1 8 14 17* 14 14 9 12|0|Left winger, left midfielder|
+Victor Boniface|NGA|2000-12-23|A||C|1 7 11 15 15 13 18* 11|0+2|Striker|
