@@ -1,4 +1,4 @@
-Lorenzo Palmisani|ITA|2004-06-12|P|||13 12 12 1 1 1 14 12||Goalkeeper|
+Lorenzo Palmisani|ITA|2004-06-12|P|||13 14 15 1 1 1 17 12||Goalkeeper|S
 Sebastiano Desplanches|ITA|2003-03-11|P|||12 12 11 1 1 1 14 11||Goalkeeper|
 Matteo Pisseri|ITA|1991-11-21|P|||10 10 9 1 1 1 12 13||Goalkeeper|R
 Ilario Monterisi|ITA|2001-12-19|D||CD|1 14 11 10 8 13 14 16*||Centre-back|
@@ -23,6 +23,6 @@ Farès Ghedjemis|ALG|2002-09-06|A||D|1 7 15 17* 16 18* 10 14||Right winger|S
 Giorgi Kvernadze|GEO|2003-02-07|A||S|1 6 14 16* 14 17 11 13||Left winger|
 Alessio Zerbin|ITA|1999-03-03|A|C|SD|1 9 13 15 14 16 13 13||Winger|
 Daniel Bîrligea|ROU|2000-04-19|A||C|1 6 11 13 16* 15 16 14||Striker|
-Antonio Raimondo|ITA|2004-03-18|A||C|1 6 11 14 15 14 15 13||Striker|
+Antonio Raimondo|ITA|2004-03-18|A||C|1 6 12 15 17 15 16 13||Striker|S
 Tomáš Bobček|SVK|2001-09-08|A||C|1 5 10 14 17 14 16 13||Striker|S
 Seydou Fini|ITA|2006-06-02|A||SD|1 5 12 14 12 17 9 11||Winger|R

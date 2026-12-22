@@ -21,7 +21,7 @@ Marco Libra|VEN|2008-03-21|C||C|1 10 13 14 11 13 10 11||Midfielder|R
 Riccardo Orsolini|ITA|1997-01-24|A||D|1 7 15 17* 18* 15 12 14||Right winger|S
 Federico Bernardeschi|ITA|1994-02-16|A|C|CD|1 10 16 16* 14 13 13 13||Right winger, attacking mid.|
 Nicolò Cambiaghi|ITA|2000-12-28|A||SC|1 10 14 15 13 17* 13 14||Left winger|
-Samuel Mbangula|BEL|2004-01-16|A||S|1 7 14 16 13 16 11 12||Left winger|
+Samuel Mbangula|BEL|2004-01-16|A||S|1 7 14 17 14 16 11 12||Left winger|S
 Jens Odgaard|DEN|1999-03-31|A|C|CD|1 9 15 14 14 13 16 13||Attacking mid., striker|
 Artem Dovbyk|UKR|1997-06-21|A||C|1 5 10 12 17* 13 18* 12||Centre-forward|
 Roberto Piccoli|ITA|2001-01-27|A||C|1 6 11 12 15 15 17 14||Centre-forward|

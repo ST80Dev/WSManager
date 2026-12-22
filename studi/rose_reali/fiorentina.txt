@@ -17,7 +17,7 @@ Christ Inao Oulaï|CIV|2006-04-06|C||C|1 13 13 13 8 14 12 12|8+3|Midfielder|
 Arthur Atta|FRA|2003-01-14|C||C|1 12 15 16 11 14 14 12|6+3|Midfielder|
 Pedro Gonçalves|POR|1998-06-28|A|C|SC|1 8 16 15 14 12 8 12|5+7|Left winger, attacking mid.|
 Franco Mastantuono|ARG|2007-08-14|A|C|D|1 8 16 17* 16 14 11 13|15+1|Right winger|S
-Mateo Pellegrino|ARG|2001-10-22|A||C|1 6 10 12 17* 11 19* 15|14+2|Striker|S
+Mateo Pellegrino|ARG|2001-10-22|A||C|1 6 11 13 17* 12 19* 15|14+2|Striker|S
 Alieu Njie|SWE|2005-05-14|A||SC|1 6 12 15 11 17* 12 12|9+4|Left winger, striker|
 Wilfried Gnonto|ITA|2003-11-05|A||SCD|1 7 12 14 11 16* 10 12|3+9|Winger|
 Beto|GNB|1998-01-31|A||C|1 5 9 9 13 17* 18* 12|2+12|Striker|
