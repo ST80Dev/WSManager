@@ -353,8 +353,9 @@ function aggiornaVecchia(rosa,sq,rng){
   if(rosa.g.some(function(g){return g.l||g.r2}))return false;
   var su={},base=LIV0+COMP*(sq.attAbs+sq.difAbs)/2;
   RUOLI.forEach(function(r){
-    var l=rosa.g.filter(function(g){return g.r===r}),piu=r==="C"&&rosa.g.filter(function(g){return g.r==="D"}).length<=ROSTER.D;
-    for(var n=ROSTER[r]+(piu?1:0)-l.length;n>0&&rosa.g.length<22;n--){
+    var l=rosa.g.filter(function(g){return g.r===r});
+    /* almeno ROSTER uomini per reparto; se non si arriva a 22, un attaccante in più. Con troppi centrocampisti si arriva a 23-24 */
+    for(var n=ROSTER[r]-l.length+(r==="A"&&rosa.g.length+Math.max(0,ROSTER.A-l.length)<22?1:0);n>0;n--){
       var y=arrivo(rosa,r,lim(Math.min.apply(null,l.map(function(g){return valEsatto(g)}).concat(base-RIS))-(r==="P"?4:1),8,97),rosa.b===1||rng()<.4,rng);rosa.g.push(y);su[y.id]=1}});
   rosa.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)});
   RUOLI.forEach(function(r){if(r==="P")return;

@@ -273,7 +273,7 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 - Restano fuori: cartellini e fatica negli spareggi, e le sostituzioni a mano nella pagina.
 
 - **Schermate**: bandiere, secondo reparto, lati, affiatamento e modulo avversario sono in Rosa e Formazione. Manca la schermata dei cambi a mano: restano automatici.
-- **Salvataggi vecchi**: `Carriera.aggiorna(W, LEGHE, fuori)` prende il posto di `World.aggiorna` nella pagina. Porta le rose da 20 a 22 giocatori, dà lati e secondo reparto, ritara sulla forza della squadra (valore dei giocatori cambiato in media di 0,5 punti, al massimo 6 nei casi provati) e crea le rose dei paesi aggiunti dopo. I giocatori restano gli stessi. Prova: `salvataggi_test.js`.
+- **Salvataggi vecchi**: `Carriera.aggiorna(W, LEGHE, fuori)` prende il posto di `World.aggiorna` nella pagina. Porta le rose da 20 ad almeno 22 giocatori (3-7-6-5 come minimo per reparto), dà lati e secondo reparto, ritara sulla forza della squadra (valore dei giocatori cambiato in media di 0,5 punti, al massimo 6 nei casi provati) e crea le rose dei paesi aggiunti dopo. I giocatori restano gli stessi. Prova: `salvataggi_test.js`.
 
 **Nuovo paese**: aggiungere la voce in `QUOTE` (`rosa.js`) e, se manca, l'elenco in `nomi.js`. Senza voce si ripiega su Italia, ma `rosa_test.js` fallisce.
 
