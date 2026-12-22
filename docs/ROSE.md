@@ -113,16 +113,16 @@ Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella d
 
 | Prestazione (4.000 prove) | Voto medio | 80% dei casi |
 |---|---|---|
-| Tripletta, 3-1 | 9,8 | 9-10 |
-| Doppietta, 2-0 | 9,3 | 8-10 |
-| Un gol, 1-1 | 7,5 | 6-9 |
-| Difensore, 1-0 | 7,9 | 6-9 |
-| Attaccante a secco, 0-1 | 4,8 | 3-6 |
-| Difensore, 0-4 | 4,2 | 2-6 |
-| Difensore espulso, 0-4 | 2,4 | 1-4 |
+| Tripletta, 3-1 | 9,5 | 9-10 |
+| Doppietta, 2-0 | 8,9 | 8-10 |
+| Un gol, 1-1 | 7,6 | 7-9 |
+| Difensore, 1-0 | 7,1 | 6-8 |
+| Attaccante a secco, 0-1 | 5,3 | 4-7 |
+| Difensore, 0-4 | 5,2 | 4-6 |
+| Difensore espulso, 0-4 | 2,9 | 2-4 |
 
-- Distribuzione: 1-3 nel 6,5% dei casi, 4 nell'11%, 5 nel 17,5%, 6 nel 20%, 7 nel 18,5%, 8 nel 17%, 9 nell'8%, 10 nell'1,7%. Tra il migliore e il peggiore della stessa squadra ci sono in media 4,4 punti.
-- Media dell'anno 6,21 ± 0,56; il migliore del campionato 7,8. Inter 6,59, Lecce 5,99. Correlazione con il valore 0,81.
+- Distribuzione, con i pesi ridotti su richiesta dell'utente (`PESI_VOTO`, 22 dicembre 2026: con un 2-0 i voti erano troppo estremi): 3 nello 0,6% dei casi, 4 nel 5%, 5 nel 19%, 6 nel 32%, 7 nel 26%, 8 nel 13%, 9 nel 3%, 10 nello 0,2%. Tra il migliore e il peggiore della stessa squadra ci sono in media 3,3 punti.
+- Media dell'anno 6,30 ± 0,38; il migliore del campionato 7,4. Correlazione con il valore 0,78.
 - Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
 - **Espulsioni**: gli id vanno in `espulsi` (§6 bis).
 - Capocannoniere 28 gol: alto, perché nella prova i titolari giocano tutte le 38 partite.
