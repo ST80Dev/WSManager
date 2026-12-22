@@ -1,26 +1,26 @@
-Joan Garcia|ESP|2001-05-04|P|||19* 15 14 1 1 1 15 15||Goalkeeper|S
-Dominik Livaković|CRO|1995-01-09|P|||16 11 10 1 1 1 14 14||Goalkeeper|
+Joan Garcia|ESP|2001-05-04|P|||19* 15 13 1 1 1 15 15||Goalkeeper|S
+Dominik Livaković|CRO|1995-01-09|P|||15 13 11 1 1 1 15 14||Goalkeeper|
 Wojciech Szczęsny|POL|1990-04-18|P|||14 13 13 1 1 1 12 14||Goalkeeper|
 Pau Cubarsí|ESP|2007-01-22|D||C|1 18 19* 15 7 13 15 16*||Centre-back|S
 Eric Garcia|ESP|2001-01-08|D|C|CD|1 17 17* 13 9 13 14 15|g1|Defender, defensive midfielder|
-Jules Koundé|FRA|1998-11-12|D||DC|1 18 14 15 10 16 15 14|g1|Defender|S
-Alejandro Balde|ESP|2003-10-18|D|C|S|1 14 14 15 8 20* 15 12||Left-back|
-João Cancelo|POR|1994-05-27|D|C|DS|1 15 17* 17* 13 15 14 12|g2|Full-back|
+Jules Koundé|FRA|1998-11-12|D||DC|1 17 16 15 10 16 15 14|g1|Defender|S
+Alejandro Balde|ESP|2003-10-18|D|C|S|1 14 13 15 8 20* 15 12||Left-back|
+João Cancelo|POR|1994-05-27|D|C|DS|1 15 17* 17* 13 16 13 12|g2|Full-back|
 Andreas Christensen|DEN|1996-04-10|D||C|1 17 15 12 6 11 15 12||Centre-back|
 Gerard Martín|ESP|2002-02-26|D||SC|1 15 14 11 8 13 17 14|g1|Defender|
-Xavi Espart|ESP|2007-05-21|D|C|D|1 15 14 13 8 15 12 14|g1|Full-back, defensive midfielder|
+Xavi Espart|ESP|2007-05-21|D|C|D|1 15 13 13 8 15 12 14|g1|Full-back, defensive midfielder|
 Pedri|ESP|2002-11-25|C||C|1 17 20* 20* 13 14 13 17*|g1|Midfielder|S
 Rodri|ESP|1996-06-22|C||C|1 19* 19* 17 14 8 18 17*|g1|Defensive midfielder|S
 Frenkie de Jong|NED|1997-05-12|C||C|1 16 19* 19* 9 15 14 14||Central-midfielder, Centre-back|S
 Fermín López|ESP|2003-05-11|C|A|CS|1 15 17 18 18* 17 16 17*|g10|Attacking midfielder, winger|S
 Dani Olmo|ESP|1998-05-07|C|A|C|1 13 18 19* 18* 16 13 13|g2|Attacking midfielder, winger|S
-Gavi|ESP|2004-08-05|C||C|1 17 14 15 10 13 14 19*|g1|Central midfielder|
+Gavi|ESP|2004-08-05|C||C|1 17 15 16 11 14 15 19*|g1|Central midfielder|
 Marc Bernal|ESP|2007-05-26|C||C|1 18 15 13 8 12 17 12||Defensive midfielder|
-Brian Fariñas|ESP|2006-02-09|C||C|1 15 15 14 11 13 12 11||Central midfielder, right-back|
+Brian Fariñas|ESP|2006-02-09|C||C|1 13 14 14 11 13 12 11||Central midfielder, right-back|R
 Lamine Yamal|ESP|2007-07-13|A|C|D|1 7 20* 20* 19 19 13 18|g12|Right winger|S
 Raphinha|BRA|1996-12-14|A|C|SD|1 12 18* 16 20* 18 14 20*|g24|Striker, winger|S
 Anthony Gordon|ENG|2001-02-24|A||SC|1 11 14 16 15 19* 14 16*|g3|Winger|S
-Gabriel Jesus|BRA|1997-04-03|A||C|1 12 14 16 12 13 13 16*|g5|Striker|
+Gabriel Jesus|BRA|1997-04-03|A||C|1 13 15 16 14 15 15 17*|g5|Striker|S
 Karim Adeyemi|GER|2002-01-18|A||SD|1 7 13 15 13 20* 12 10|g3|Winger, forward|
 Roony Bardghji|SWE|2005-11-15|A||D|1 7 12 15 14 13 11 11||Winger|
 Jesse Bisiwu|BEL|2008-01-22|A||S|1 7 11 13 10 18* 11 10||winger|
