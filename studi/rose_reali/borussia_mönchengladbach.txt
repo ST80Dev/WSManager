@@ -1,0 +1,27 @@
+Moritz Nicolas|GER|2000-01-01|P|||16* 12 10 1 1 1 13 12|||S
+Jan Olschowsky|GER|2000-01-01|P|||13 11 10 1 1 1 12 9|||
+Tobias Sippel|GER|2000-01-01|P|||10 10 10 1 1 1 8 12|||R
+Kō Itakura|JPN|2000-01-01|D|C|C|1 15 15 13 10 12 14 15|||S
+Kevin Diks|IDN|2000-01-01|D||CD|1 14 14 12 14 13 14 13|g1||S
+Fabio Chiarodia|ITA|2000-01-01|D||SC|1 14 10 10 5 11 13 10|||
+Jan Leszczyński|POL|2000-01-01|D||C|1 13 9 9 5 12 13 10|||
+Yukhym Konoplya|UKR|2000-01-01|D|C|D|1 14 12 12 8 15 10 11|||
+Joe Scally|USA|2000-01-01|D||DC|1 14 10 10 9 14 13 12|g2||
+Daiki Hashioka|JPN|2000-01-01|D|C|D|1 14 11 11 8 13 14 14|||S
+Lukas Ullrich|GER|2000-01-01|D|C|S|1 15 14 13 9 14 11 13|||S
+David Herold|GER|2000-01-01|D|C|S|1 12 12 11 9 17 11 10|||
+Philipp Sander|GER|2000-01-01|C||C|1 17 16 12 8 11 12 15|||S
+Enzo Leopold|GER|2000-01-01|C||C|1 13 14 13 11 11 13 12|||
+Jens Castrop|KOR|2000-01-01|C|D|CD|1 15 11 13 10 15 14 13|||
+Kevin Stöger|AUT|2000-01-01|C|A|C|1 11 18* 18 12 9 9 14|||S
+Florian Neuhaus|GER|2000-01-01|C||C|1 13 14 14 13 9 13 10|g2||
+Zento Uno|JPN|2000-01-01|C|A|C|1 11 14 15 11 13 9 10|||
+Wael Mohya|GER|2000-01-01|C|A|CS|1 9 16 18 15 16 8 12|g4||S
+Franck Honorat|FRA|2000-01-01|A|C|D|1 9 17* 13 12 16 9 13|g2||S
+Hugo Bolin|SWE|2000-01-01|A|C|CS|1 9 12 14 12 12 10 11|g2||
+Robin Hack|GER|2000-01-01|A|C|SC|1 9 13 14 15 14 10 13|g1||S
+Nicolas Kühn|GER|2000-01-01|A|C|D|1 8 12 14 11 16 9 11|||
+Tim Kleindienst|GER|2000-01-01|A||C|1 10 12 13 17* 8 17* 17*|g1||S
+Shūto Machino|JPN|2000-01-01|A||C|1 8 11 12 14 12 12 11|g2||
+Isac Lidberg|SWE|2000-01-01|A||C|1 8 9 11 12 13 14 11|g1||
+Fritz Henri Fleck|GER|2000-01-01|C||C|1 11 10 12 8 11 12 9|||R

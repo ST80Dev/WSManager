@@ -1,0 +1,27 @@
+Loris Karius|GER|2000-01-01|P|||17* 11 10 1 1 1 12 12|||S
+Kevin Müller|GER|2000-01-01|P|||13 11 10 1 1 1 10 11|||
+Johannes Siebeking|GER|2000-01-01|P|||10 8 8 1 1 1 10 8|||R
+Nikola Katić|BIH|2000-01-01|D||C|1 17* 9 9 8 6 18* 16*|||S
+Timo Becker|GER|2000-01-01|D||CD|1 15 11 11 8 13 13 15|||S
+Maximilian Wöber|AUT|2000-01-01|D||SC|1 16 13 11 8 10 15 13|g1||S
+Hasan Kuruçay|TUR|2000-01-01|D||C|1 14 9 8 8 8 16 12|||
+Mertcan Ayhan|TUR|2000-01-01|D||C|1 13 9 9 5 12 15 10|g1||
+Vitalie Becker|GER|2000-01-01|D|C|S|1 12 11 11 7 14 12 10|||
+Adrian Gantenbein|SUI|2000-01-01|D|C|D|1 12 11 11 9 14 13 11|g1||
+Robin Gosens|GER|2000-01-01|C|D|S|1 15 15 13 14 11 16 16*|g1||S
+Ron Schallenberg|GER|2000-01-01|C|D|C|1 17* 16 10 8 9 17 15|||S
+Soufiane El-Faouzi|MAR|2000-01-01|C||C|1 15 14 14 9 14 14 15|||S
+Janik Bachmann|GER|2000-01-01|C||C|1 16 11 11 11 10 19* 12|||
+Satoshi Tanaka|JPN|2000-01-01|C||C|1 17 12 11 8 13 13 13|||
+Dejan Ljubičić|AUT|2000-01-01|C||C|1 14 15 13 13 12 14 12|||S
+Adil Aouchiche|ALG|2000-01-01|C|A|C|1 10 15 15 12 14 9 10|g2||
+Junior Dina Ebimbe|CMR|2000-01-01|C|A|D|1 13 11 12 12 14 16 9|||
+Finn Porath|GER|2000-01-01|C|D|DC|1 13 12 11 10 12 11 12|||
+Luca Vozar|GER|2000-01-01|C||C|1 12 11 11 8 11 12 9|||R
+Hwang Hee-chan|KOR|1996-01-26|A|C|SC|1 9 13 14 13 16 13 13|g2||S
+Kenan Karaman|TUR|2000-01-01|A|C|C|1 11 13 14 13 11 14 16*|g1||S
+Edin Džeko|BIH|2000-01-01|A||C|1 6 13 12 16* 2 14 14|||
+Moussa Sylla|MLI|2000-01-01|A||C|1 8 8 11 12 16 13 11|g1||
+Junior Adamu|AUT|2000-01-01|A||C|1 10 9 10 11 15 15 12|g1||
+Emil Højlund|DEN|2000-01-01|A||C|1 6 8 10 12 13 12 9|||
+Bryan Lasme|FRA|2000-01-01|A||C|1 8 9 9 10 15 13 9|||R

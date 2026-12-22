@@ -58,3 +58,21 @@ Osasuna|ESP_1|4-3-3
 Deportivo La Coruña|ESP_1|4-4-2
 Racing Santander|ESP_1|4-3-3
 Málaga|ESP_1|4-4-2
+Bayer Leverkusen|GER_1|3-4-3
+SC Freiburg|GER_1|4-4-2
+Borussia Dortmund|GER_1|3-5-2
+Bayern München|GER_1|4-3-3
+RB Leipzig|GER_1|4-3-3
+FC Augsburg|GER_1|3-4-3
+SV Elversberg|GER_1|4-4-2
+Eintracht Frankfurt|GER_1|4-3-3
+Werder Bremen|GER_1|4-3-3
+TSG Hoffenheim|GER_1|4-4-2
+1. FC Köln|GER_1|3-4-3
+Mainz 05|GER_1|3-5-2
+VfB Stuttgart|GER_1|4-4-2
+Hamburger SV|GER_1|3-4-3
+SC Paderborn|GER_1|3-4-3
+Schalke 04|GER_1|3-5-2
+Union Berlin|GER_1|3-4-3
+Borussia Mönchengladbach|GER_1|4-4-2

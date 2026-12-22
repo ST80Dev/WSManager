@@ -1,0 +1,26 @@
+Oliver Baumann|GER|2000-01-01|P|||17* 14* 11 1 1 1 11 16|||S
+Luca Philipp|GER|2000-01-01|P|||13 11 11 1 1 1 14 11|||
+Lúkas Petersson|ISL|2000-01-01|P|||12 11 10 1 1 1 14 10|||R
+Ozan Kabak|TUR|2000-01-01|D||C|1 16 12 11 11 12 17* 14|||S
+Robin Hranáč|CZE|2000-01-01|D||C|1 15 12 11 8 13 17 13|||S
+Albian Hajdari|KOS|2000-01-01|D||SC|1 13 15 13 9 13 15 13|||
+Kōki Machida|JPN|2000-01-01|D||SC|1 13 15 12 9 12 16 12|||
+Bernardo|BRA|2000-01-01|D||SC|1 13 15 13 9 13 14 15|||
+Vladimír Coufal|CZE|2000-01-01|D|C|D|1 14 16 11 8 14 14 17*|||S
+Valentin Gendrey|FRA|2000-01-01|D|C|D|1 12 14 13 10 15 14 12|||
+Mats Rots|NED|2000-01-01|D|C|S|1 11 17 14 11 17 12 13|||
+Alexander Prass|AUT|2000-01-01|D|C|S|1 12 18 14 14 17 14 14|g2||S
+Natnael Abraha|GER|2000-01-01|D||C|1 11 11 10 7 13 13 10|||R
+Leon Avdullahu|KOS|2000-01-01|C||C|1 17 17 16 11 14 15 14|g1||S
+Wouter Burger|NED|2000-01-01|C||C|1 15 16 14 16 14 17 13|||S
+Nathan De Cat|BEL|2000-01-01|C||C|1 12 18 16 13 12 14 12|||
+Cajetan Lenz|GER|2000-01-01|C||C|1 12 16 15 13 14 12 12|||
+Luis Engelns|GER|2000-01-01|C||C|1 10 16 14 12 14 10 11|||
+Patrick Wimmer|AUT|2000-01-01|C|A|DS|1 10 16 16 15 16 14 15|||
+Bambasé Conté|GER|2000-01-01|C|A|SC|1 8 16 18 16 16 10 12|g2||
+Andrej Kramarić|CRO|2000-01-01|A|C|C|1 7 17* 17* 18 10 12 13|g1||S
+Fisnik Asllani|KOS|2000-01-01|A||C|1 7 13 16 18 15 15 13|g2||S
+Tim Lemperle|GER|2000-01-01|A||C|1 8 12 15 17 15 14 15|g2||S
+Adam Hložek|CZE|2000-01-01|A|C|CS|1 7 13 14 18* 14 14 12|g4||
+Adam Daghim|DEN|2000-01-01|A|C|DS|1 6 12 15 15 17* 11 12|g1||
+Max Moerstedt|GER|2000-01-01|A||C|1 5 9 11 17 11 17* 11|g1||

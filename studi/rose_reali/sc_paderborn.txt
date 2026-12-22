@@ -1,0 +1,28 @@
+Nahuel Noll|GER|2000-01-01|P|||15* 12 13 1 1 1 13 12|||S
+Markus Schubert|GER|2000-01-01|P|||13 12 12 1 1 1 13 9|||
+Florian Pruhs|GER|2000-01-01|P|||11 9 8 1 1 1 11 9|||R
+Laurin Curda|GER|2000-01-01|D|C|DC|1 15 12 12 9 15 13 13|||S
+Tjark Scheller|GER|2000-01-01|D||SC|1 15 13 11 7 13 14 13|||S
+Felix Götze|GER|2000-01-01|D|C|C|1 16 13 12 10 11 14 12|g1||S
+Jonah Sticker|GER|2000-01-01|D||C|1 14 9 9 5 14 15 10|||
+Marcel Hoffmeier|GER|2000-01-01|D||C|1 14 11 9 6 11 14 12|||
+Tristan Zobel|GER|2000-01-01|D||C|1 12 9 8 5 12 14 9|||
+Ruben Müller|GER|2000-01-01|D||C|1 13 10 9 6 12 14 11|||
+Jano ter Horst|GER|2000-01-01|D|C|DC|1 14 11 11 10 14 13 10|g2||
+Clemens Lippmann|GER|2000-01-01|D|C|S|1 12 11 10 8 15 13 10|||
+Niklas Mohr|GER|2000-01-01|D||S|1 12 10 10 8 15 12 10|||R
+Raphael Obermair|PHI|2000-01-01|C|D|DS|1 13 16 13 10 18 12 15|g1||S
+Santiago Castañeda|USA|2000-01-01|C||C|1 18 14 14 9 12 16 14|||S
+Mattes Hansen|GER|2000-01-01|C||C|1 15 14 14 11 12 16 13|||S
+Tom Baack|GER|2000-01-01|C||C|1 16 13 12 8 12 16 11|||
+Laurin Ulrich|GER|2000-01-01|C|A|C|1 10 16 17 14 14 9 11|||
+Sebastian Klaas|GER|2000-01-01|C|A|C|1 11 16 15 12 11 10 10|||
+Luka Đurić|BIH|2000-01-01|C||C|1 14 12 12 10 12 13 10|||
+Oliver Batista Meier|GER|2000-01-01|C|A|CS|1 9 16 17 12 11 9 10|||
+Gabriel Vidović|CRO|2000-01-01|A|C|C|1 8 14 15 15 12 10 11|g1||S
+Rayan Philippe|FRA|2000-01-01|A|C|SD|1 8 14 14 15 15 10 12|||S
+Marvin Pieringer|GER|2000-01-01|A||C|1 9 11 12 14 10 17* 14|g2||
+Deniz Zeitler|GER|2000-01-01|A|C|S|1 8 12 14 12 14 12 10|g2||
+Stefano Marino|GER|2000-01-01|A||C|1 8 10 14 15* 15 15 13|g3||S
+Steffen Tigges|GER|2000-01-01|A||C|1 9 10 11 15 8 18* 13|g2||
+Sven Michel|GER|2000-01-01|A||C|1 8 11 12 15 6 10 12|||R

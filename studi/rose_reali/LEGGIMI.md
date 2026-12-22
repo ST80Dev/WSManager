@@ -56,6 +56,7 @@ Forza di squadra e risultati non cambiano: cambia solo quanto valgono i giocator
 - Portare in `src/` la curva, i fuori categoria e i pesi di stanchezza, morale e assenze. `NORMA` dei moduli va rimisurata se la scala entra nel gioco.
 - Quando la modalità entra nel gioco, portare la stessa regola in `ritocca` di `rosa.js` (oggi tara solo sull'undici).
 - Promosse e squadre senza dati: giocatori inventati. Scelta «reali / inventati» a inizio carriera.
-- Serie A **approvata dall'utente** (22 dicembre 2026). Premier League **approvata dall'utente** (22 dicembre 2026). Liga **approvata dall'utente** (22 dicembre 2026), con Gavi e Gabriel Jesus alzati e Fariñas abbassato su sua richiesta. Prima della Bundesliga si decide con lui quali altri paesi avranno rose reali. Poi Bundesliga, Ligue 1, una alla volta.
+- Serie A **approvata dall'utente** (22 dicembre 2026). Premier League **approvata dall'utente** (22 dicembre 2026). Liga **approvata dall'utente** (22 dicembre 2026), con Gavi e Gabriel Jesus alzati e Fariñas abbassato su sua richiesta. Bundesliga in prima stesura (chi ha data 2000-01-01 è da completare).
+- **Limite deciso dall'utente** (22 dicembre 2026): dopo la Bundesliga la Ligue 1 completa, poi Olanda 5 (PSV, Ajax, Twente, Feyenoord, AZ), Portogallo 4 (Porto, Benfica, Sporting, Braga), Brasile 4 (Flamengo, Palmeiras, Cruzeiro, Fluminense). Solo dopo che la sessione dei campionati li avrà creati: Turchia 4, Belgio 3, Grecia 3, Scozia, Norvegia, Rep. Ceca e Danimarca 2, Croazia, Serbia, Polonia, Ucraina e Austria 1; paesi extraeuropei da decidere (Argentina sì).
 - Bandiere di UZB, MOZ e HAI: per ora solo in `pagina.js`, da portare in `src/bandiere.js`.
 - Età stimate, date non trovate: Thomas Pompei, Raphael Kofler, Marlon Ubani, Alex Borto.

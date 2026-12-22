@@ -1,0 +1,27 @@
+Karl Hein|EST|2000-01-01|P|||16* 11 11 1 1 1 13 12|12||S
+Alexander Schlager|AUT|2000-01-01|P|||14 11 10 1 1 1 12 13|0||
+Markus Kolke|GER|2000-01-01|P|||11 9 8 1 1 1 11 12|||R
+Marco Friedl|AUT|2000-01-01|D||SC|1 16 15 12 8 11 14 15|12 g1||S
+Amos Pieper|GER|2000-01-01|D||C|1 15 11 10 6 12 16 13|12||S
+Niklas Stark|GER|2000-01-01|D||C|1 14 11 9 8 9 17 13|||
+Olivier Deman|BEL|2000-01-01|D|C|S|1 14 15 13 10 15 12 13|12||S
+Arthur|BRA|2000-01-01|D|C|D|1 14 15 14 10 17 11 12|10||S
+Felix Agu|NGA|2000-01-01|D||DS|1 13 11 12 7 15 13 10|||
+Mitchell Weiser|GER|2000-01-01|D|C|D|1 12 18 14 12 15 12 13|3+5 g1||
+Moussa N'Diaye|SEN|2000-01-01|D||S|1 13 10 11 6 15 14 11|||
+Oskar Wójcik|POL|2000-01-01|D||C|1 13 8 8 5 12 14 10|0+4||
+Mick Schmetgens|GER|2000-01-01|D||DC|1 12 9 10 8 13 14 11|2+7 g1||
+Senne Lynen|BEL|2000-01-01|C||C|1 18 14 11 9 10 14 15|2+3||
+Ludovit Reis|SVK|2000-01-01|C||C|1 15 15 14 13 14 15 13|12 g2||S
+Jens Stage|DEN|2000-01-01|C||C|1 15 14 14 16 12 16 16*|0||S
+Youri Regeer|NED|2000-01-01|C|D|C|1 16 15 14 9 13 14 14|11||S
+Chuki|ESP|2000-01-01|C|A|C|1 11 18 18 11 12 10 12|11+1||S
+Dariusz Stalmach|POL|2000-01-01|C||C|1 13 11 11 11 12 14 11|0+8 g1||
+Skelly Alvero|FRA|2000-01-01|C||C|1 15 11 11 10 8 19* 10|||
+Eren Dinkçi|TUR|2000-01-01|A|C|D|1 9 12 15 14 16 13 12|9+2 g4||S
+Marco Grüll|AUT|2000-01-01|A|C|S|1 10 13 14 14 15 12 14|9+1 g2||S
+Niclas Füllkrug|GER|2000-01-01|A||C|1 8 16 16 18* 7 18* 18*|12 g11||S
+Justin Njinmah|GER|2000-01-01|A||SC|1 7 11 12 13 18* 10 11|2+1 g2||
+Cedric Itten|SUI|2000-01-01|A||C|1 8 10 10 13 9 16 12|0+8||
+Salim Musah|GER|2000-01-01|A||C|1 6 9 10 11 12 14 10|0+3||
+Keke Topp|GER|2000-01-01|A||C|1 7 10 10 12 11 15 10|||

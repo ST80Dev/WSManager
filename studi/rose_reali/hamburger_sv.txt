@@ -1,0 +1,27 @@
+Daniel Heuer Fernandes|POR|2000-01-01|P|||15* 14* 11 1 1 1 10 16|||S
+Sander Tangvik|NOR|2000-01-01|P|||12 10 10 1 1 1 12 14|||
+Fernando Dickes|GER|2000-01-01|P|||10 7 7 1 1 1 10 13|||R
+Sebastiaan Bornauw|BEL|2000-01-01|D||C|1 15 10 9 8 11 15 14|g1||S
+Jordan Torunarigha|NGA|2000-01-01|D||SC|1 14 12 11 8 13 14 13|||S
+Warmed Omari|COM|2000-01-01|D||C|1 14 11 10 5 14 13 13|||S
+Mario Vušković|CRO|2000-01-01|D||C|1 14 9 10 9 10 15 16|||
+David Møller Wolfe|NOR|2000-01-01|D|C|S|1 12 12 12 10 14 14 16|||
+Miro Muheim|SUI|2000-01-01|D|C|S|1 13 17* 14 11 15 12 16|g2||S
+Zakaria El Ouahdi|MAR|2000-01-01|D|C|D|1 12 15 14 12 18 11 15|||S
+Louis Lemke|GER|2000-01-01|D|C|D|1 11 9 10 7 13 11 13|||
+Shafiq Nandja|GER|2000-01-01|D||C|1 11 7 8 4 12 12 13|g1||R
+Nicolás Capaldo|ARG|2000-01-01|C|D|CD|1 17 13 12 10 13 15 18*|g1||S
+Albert Sambi Lokonga|BEL|2000-01-01|C||C|1 15 15 15 12 11 15 14|||S
+Nicolai Remberg|GER|2000-01-01|C||C|1 17 10 10 8 12 18* 18|||
+Kofi Amoako|GER|2000-01-01|C||C|1 15 10 11 7 12 15 15|||
+Fábio Vieira|POR|2000-01-01|C|A|C|1 9 18* 18* 18 12 9 14|||S
+Albert Grønbæk|DEN|2000-01-01|C|A|CS|1 10 13 14 13 14 12 15|g1||
+Bilal Nadir|MAR|2000-01-01|C|A|C|1 10 13 13 11 13 12 14|||
+Martin Adeline|FRA|2000-01-01|C|A|C|1 10 12 14 12 12 11 14|||
+Immanuel Pherai|SUR|2000-01-01|C|A|C|1 9 13 14 11 11 10 13|||
+Patson Daka|ZAM|2000-01-01|A||C|1 8 10 12 13 18* 12 14|||S
+Terem Moffi|NGA|2000-01-01|A||C|1 7 9 12 14 15 14 13|g2||S
+Yussuf Poulsen|DEN|2000-01-01|A||C|1 10 10 10 12 8 17* 19|g2||
+Bakery Jatta|GAM|2000-01-01|A|C|DS|1 10 10 10 9 15 13 16|||
+Otto Stange|GER|2000-01-01|A||C|1 7 8 9 11 12 13 14|||
+Alexander Røssing-Lelesiit|NOR|2000-01-01|A||S|1 7 10 12 9 14 6 13|||

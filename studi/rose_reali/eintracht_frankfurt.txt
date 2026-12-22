@@ -1,0 +1,26 @@
+Noah Atubolu|GER|2000-01-01|P|||17* 12 10 1 1 1 15 13|13||S
+Kauã Santos|BRA|2000-01-01|P|||14 11 10 1 1 1 15 11|1||
+Jens Grahl|GER|2000-01-01|P|||11 10 10 1 1 1 11 12|0||R
+Robin Koch|GER|2000-01-01|D||C|1 16 14 12 10 12 16 16|11||S
+Lilian Brassier|TOG|2000-01-01|D||C|1 15 12 11 7 14 16 13|13||S
+Nnamdi Collins|GER|2000-01-01|D||DC|1 13 10 12 7 15 16 12|3+3||
+Jeremiaha Maluze|GER|2000-01-01|D||C|1 13 11 10 8 13 14 12|4+1 g1||
+Otávio|BRA|2000-01-01|D||C|1 13 11 10 6 13 15 12|0+1||
+Elias Baum|GER|2000-01-01|D|C|D|1 14 16 13 9 16 12 14|11+2||S
+Keita Kosugi|JPN|2000-01-01|D|C|S|1 14 15 13 9 17 12 15|8+1||S
+Timothy Chandler|USA|2000-01-01|D||DS|1 12 11 10 8 10 13 15|0+2||R
+Raphael Onyedika|NGA|2000-01-01|C||C|1 17* 16 15 10 14 17 16|14 g1||S
+Farès Chaïbi|ALG|2000-01-01|C|A|CS|1 14 18 16 14 12 12 15|10+1 g1||S
+Noël Aséko|GER|2000-01-01|C||C|1 15 15 15 12 15 14 14|10+2 g1||S
+Oscar Højlund|DEN|2000-01-01|C||C|1 14 15 13 12 13 13 13|0+4||
+Mario Götze|GER|2000-01-01|C|A|C|1 12 17* 18* 16 7 9 15|4+5||
+Can Uzun|TUR|2000-01-01|C|A|C|1 10 17 19* 19* 15 13 13|10+1 g2||S
+Niko Iličević|GER|2000-01-01|C||C|1 10 12 16 10 12 10 12|0+5||R
+Love Arrhov|SWE|2000-01-01|C|A|C|1 8 16 15 12 14 9 12|0+4||
+Ritsu Dōan|JPN|2000-01-01|A|C|D|1 11 15 17 15 14 12 17*|11+1||S
+Ansgar Knauff|GER|2000-01-01|A|C|SD|1 10 12 14 14 18* 12 14|7+4 g1||
+Jonathan Burkardt|GER|2000-01-01|A||C|1 9 12 14 18* 16 14 15|13+1 g6||S
+Younes Ebnoutalib|GER|2000-01-01|A||C|1 7 11 15 18* 14 16 14|10+4 g8||S
+Ayoube Amaimouni|MAR|2000-01-01|A|C|D|1 7 12 14 14 15 10 12|1+7||
+Malik Pimpong|DEN|2000-01-01|A||S|1 6 11 13 13 15 11 11|0+5 g1||
+Jessic Ngankam|GER|2000-01-01|A||C|1 6 9 11 14 12 15 11|0||R

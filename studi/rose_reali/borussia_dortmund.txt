@@ -1,0 +1,28 @@
+Gregor Kobel|SUI|1997-12-06|P|||19* 15 13 1 1 1 17 15|12|Goalkeeper|S
+Alexander Meyer|GER|1991-04-13|P|||15 13 12 1 1 1 14 13|2|Goalkeeper|
+Patrick Drewes|GER|1993-02-04|P|||12 11 11 1 1 1 14 11|0|Goalkeeper|R
+Nico Schlotterbeck|GER|1999-12-01|D||SC|1 18* 18* 15 12 15 16 16|12 g1|Centre-back|S
+Waldemar Anton|GER|1996-07-20|D||CD|1 18* 14 12 9 13 17 17|12+1|Centre-back|S
+Joane Gadou|FRA|2007-01-17|D||C|1 17 12 12 8 15 17 13|13+1|Centre-back|S
+Ramy Bensebaini|ALG|1995-04-16|D||SC|1 16 15 12 15 12 15 13|3+5|Left-back, centre-back|
+Filippo Mane|ITA|2005-03-08|D||CD|1 15 11 10 6 14 14 12||Centre-back|
+Luca Reggiani|ITA|2008-01-09|D||C|1 15 11 10 6 13 15 11|0+1|Centre-back|
+Emre Can|GER|1994-01-12|D|C|C|1 16 14 12 12 10 16 13|0|Defensive midfielder, centre-back|
+Kauã Prates|BRA|2008-08-12|D|C|S|1 12 16 14 9 17 13 11|0+2|Left-back|
+Jan-Luca Riedl|GER|2000-01-01|D||C|1 14 11 10 6 12 13 11|0+2|Defender|R
+Daniel Svensson|SWE|2002-02-12|C|D|S|1 18 16 15 14 16 15 18*|11+1 g1|Wing-back, full-back|S
+Julian Ryerson|NOR|1997-11-17|C|D|DS|1 18 17* 13 13 16 16 18*|9+3|Full-back, wing-back|S
+Felix Nmecha|GER|2000-10-10|C||C|1 16 17 18 17* 15 18 14|12+1 g7|Midfielder|S
+Joey Veerman|NED|1998-11-19|C||C|1 16 20* 18 13 9 12 12|9+4|Central midfielder|
+Jobe Bellingham|ENG|2005-09-23|C||C|1 17 15 16 14 15 18 16|12+2|Midfielder, forward|S
+Marcel Sabitzer|AUT|1994-03-17|C||C|1 16 16 15 15 12 14 15|2+8|Midfielder, forward|
+Carney Chukwuemeka|AUT|2003-10-20|C|A|C|1 11 16 17* 16 17 15 11|3+5|Attacking midfielder, left winger|
+Ethan Nwaneri|ENG|2007-03-21|C|A|CD|1 9 18 18* 18 16 10 12|4+6|Attacking midfielder, winger|
+Konstantinos Karetsas|GRE|2007-11-19|C|A|CD|1 10 18 18* 15 16 9 12|5+5|Attacking midfielder, right winger|
+Giannis Konstantelias|GRE|2003-03-05|C|A|C|1 9 18 18* 17 16 11 12|1 g1|Attacking midfielder, left winger|
+Justin Lerma|ECU|2008-05-05|C||C|1 11 15 14 10 14 12 11|0|Attacking Midfielder|R
+Serhou Guirassy|GUI|1996-03-12|A||C|1 7 12 17 19* 12 18* 14|12 g5|Striker|S
+Maximilian Beier|GER|2002-10-17|A|C|CS|1 10 14 16 16 18* 12 17|11+3 g2|Left winger, left wing-back, forward|S
+Fábio Silva|POR|2002-07-19|A||C|1 9 14 16 16 14 14 15|7+6 g4|Forward|
+Samuele Inácio|ITA|2008-04-02|A|C|C|1 8 14 16 14 13 9 11|0 g2|Forward, attacking midfielder, winger|
+Mathis Albert|USA|2009-05-21|A|C|S|1 8 12 15 12 16 9 11|0+4||
