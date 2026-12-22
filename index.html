@@ -4051,7 +4051,7 @@ function carSettimana(c){
       +(campo?'<p style="color:var(--muted);font-size:13px">Fattore campo '+(x.casa?'a favore':'contro')+': a parità di forza chi gioca in casa segna circa il '+Math.round(100*(campo-1))+'% in più.</p>':'')
       +squadraOggi()+'<p style="margin-top:14px"><b>Come vuoi cominciare?</b></p>'+bottoniAtt(M.att)
       +'<div class="rowact" style="margin-top:12px"><button id="cGio" class="primary">Gioca la partita</button><button id="cSim">Solo il risultato</button></div>'
-      +'<details class="scat"><summary>Opzioni della partita</summary><label class="check"><input type="checkbox" id="cGol"'+(M.pausaGol?" checked":"")+'> Fermati dopo ogni gol</label><p style="margin-top:10px"><b>Quando non segui la partita</b></p>'
+      +'<details class="scat"><summary>Opzioni della partita</summary><label class="check"><input type="checkbox" id="cGol"'+(M.pausaGol?" checked":"")+'> Fermati dopo ogni gol</label><label class="check"><input type="checkbox" id="cCam"'+(M.regole.cambi===false?"":" checked")+'> I cambi ordinari li fa lo staff (se no li decidi tu; infortuni esclusi)</label><p style="margin-top:10px"><b>Quando non segui la partita</b></p>'
       +'<label class="check"><input type="checkbox" id="cAva"'+(M.regole.avanti?" checked":"")+'> Se siamo avanti dopo il 60\', difendi</label><label class="check"><input type="checkbox" id="cSot"'+(M.regole.sotto?" checked":"")+'> Se siamo sotto dopo il 60\', attacca</label></details>';
   }else h+='<p style="margin-top:12px">'+(s.eu?"Gli impegni della settimana sono finiti.":"Questa settimana la squadra riposa.")+(x?' Si torna in campo nella settimana '+x.sett+': '+esc(x.h)+'–'+esc(x.a)+'.':'')+'</p><div class="rowact" style="margin-top:12px"><button id="cAva1" class="primary">Vai alla settimana successiva</button></div>';
   var N=Agenda.notizie(W,LEAGUES,M.n,M.ob),pr=A.filter(function(p){return !p.fatta&&p!==(gioca?x:null)}).slice(0,5),ul=A.filter(function(p){return p.fatta}).slice(-5).reverse();
@@ -4063,7 +4063,7 @@ function carSettimana(c){
   legaAtt(function(a){M.att=a;salva();renderCar()});
   vai(c);
   function opz(id,f){var e=$(id);if(e)e.onchange=function(){f(this.checked);salva()}}
-  opz("cGol",function(v){M.pausaGol=v});opz("cAva",function(v){M.regole.avanti=v});opz("cSot",function(v){M.regole.sotto=v});
+  opz("cGol",function(v){M.pausaGol=v});opz("cAva",function(v){M.regole.avanti=v});opz("cSot",function(v){M.regole.sotto=v});opz("cCam",function(v){M.regole.cambi=v});
   su("cGio",function(){if(Carriera.inizia(W,LEAGUES))vaiAvanti(M.att)});
   su("cSim",function(){Carriera.inizia(W,LEAGUES);Carriera.finoAllaFine(W);finita()});
   su("cAva1",function(){Carriera.settimana(W,LEAGUES);dopo();renderCar();scrollTo(0,0)});

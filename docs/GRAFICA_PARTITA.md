@@ -20,7 +20,7 @@ Schermata rifatta il 22 dicembre 2026 su richiesta dell'utente: su tablet e comp
 - **Disposizione**: tre colonne da 960 px, due da 600, una sul telefono. Senza una proposta di cambio aperta, la griglia finisce a 885 px di altezza su 1440x900, 764 su 1180x820, 752 su 1024x768. In verticale (820x1180) restano sotto campo e altri risultati.
 - **Tempo che scorre**: circa 0,1 secondi al minuto, al massimo 5 secondi più una sosta a ogni gol; tasto "Salta"; spento con `prefers-reduced-motion`. La partita è salvata prima che parta l'animazione.
 
-**Cambi a mano**: si tocca un proprio giocatore nell'elenco e si sceglie chi entra; prima chi gioca nello stesso reparto, poi i più in forma. `Carriera.campo` e `Carriera.cambio` (docs/ROSE.md, § 6 quater). I cambi ordinari li fa ancora anche il gioco (`W.mio.regole.cambi`).
+**Cambi a mano**: si tocca un proprio giocatore nell'elenco e si sceglie chi entra; prima chi gioca nello stesso reparto, poi i più in forma. `Carriera.campo` e `Carriera.cambio` (docs/ROSE.md, § 6 quater). I cambi ordinari li fa anche lo staff, finché non si toglie la spunta nelle istruzioni della carriera (`W.mio.regole.cambi`).
 
 **Proposta di cambio**: `Carriera.proposta` può restituire anche `modulo: {da, a}` e `altri: [{esce, entra}]`; se manca `modulo`, la vista lo conta dai reparti.
 
