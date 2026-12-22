@@ -270,7 +270,10 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 - Eventi nuovi in `W.live.ev`: `{t, k:"rosso"|"giallo"|"infortunio"|"cambio", c, g: id, n: nome}`; nei cambi anche `e` e `x`, id e nome di chi esce. I gol hanno `g` e `n`.
 - **Costi**: una stagione simulata passa da circa 0,05 a 3 secondi sul computer di prova; il salvataggio da 217 KB appena creato a circa 1.370 (340 compressi). `carriera_test.js` dura diversi minuti: conviene dividerlo in processi paralleli o ridurre le stagioni.
 - **Prove**: `campo_test`, `carriera_test`, `supplementari_test`, `partita_test`, `coppe_test` e `world_test` superate; pagina provata in Chromium a 390 pixel, nessun errore.
-- Restano fuori: cartellini e fatica negli spareggi, e una schermata della rosa.
+- Restano fuori: cartellini e fatica negli spareggi, e le sostituzioni a mano nella pagina.
+
+- **Schermate**: bandiere, secondo reparto, lati, affiatamento e modulo avversario sono in Rosa e Formazione. Manca la schermata dei cambi a mano: restano automatici.
+- **Salvataggi vecchi**: `Carriera.aggiorna(W, LEGHE, fuori)` prende il posto di `World.aggiorna` nella pagina. Porta le rose da 20 a 22 giocatori, dà lati e secondo reparto, ritara sulla forza della squadra (valore dei giocatori cambiato in media di 0,5 punti, al massimo 6 nei casi provati) e crea le rose dei paesi aggiunti dopo. I giocatori restano gli stessi. Prova: `salvataggi_test.js`.
 
 **Nuovo paese**: aggiungere la voce in `QUOTE` (`rosa.js`) e, se manca, l'elenco in `nomi.js`. Senza voce si ripiega su Italia, ma `rosa_test.js` fallisce.
 
