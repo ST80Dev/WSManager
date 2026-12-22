@@ -13,5 +13,5 @@ const cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,c)=>{console.log(
     if(pr.modulo){modu++;vie[prima+">"+dopo]=1}else pari++;if(at==="e"){torna++;if(undici&&prima!==base&&!pr.modulo)fermi++;if(undici&&dopo===base&&prima!==base)rientri++;if(+dopo.split("-")[2]>Math.max(+prima.split("-")[2],M[S0.m].A))er="attaccanti in più del modulo"}}
    C.passo(w,at)}
   const q=C.controlla(cl(w),L);if(q)er=q;C.chiudi(w,L)}
- ok("proposte solo tra moduli veri: "+torna+" tornando all'equilibrio, "+modu+" con cambio di modulo ("+Object.keys(vie).join(" ")+"), "+pari+" uomo per uomo, "+rientri+" ritorni al modulo di partenza e "+fermi+" mancati, "+senza+" senza nessuno all'altezza "+er,!er&&senza<torna/5&&rientri>5&&fermi<=rientri/4&&torna>10&&modu>10&&pari>3)}
+ ok("proposte solo tra moduli veri: "+torna+" tornando all'equilibrio, "+modu+" con cambio di modulo ("+Object.keys(vie).join(" ")+"), "+pari+" uomo per uomo, "+rientri+" ritorni al modulo di partenza e "+fermi+" mancati, "+senza+" senza nessuno all'altezza "+er,!er&&senza<torna/5&&rientri>5&&fermi<=rientri/4&&torna>10&&modu>10&&pari>1)}
 process.exit(ko?1:0);

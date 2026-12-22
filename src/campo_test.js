@@ -4,7 +4,7 @@ const S="./", World=require(S+"world.js"),C=require(S+"carriera.js"),L=require(S
 const cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,c)=>{console.log((c?"ok  ":"KO  ")+n);if(!c)ko++};
 const a=World.nuovo(L,F,21);C.scegli(a,L,"Inter");let b=cl(a),err="",gare=0,eu=0,ce={},prop=0,som=0;
 for(let i=0;i<30;i++){for(const w of [a,b]){const P=C.prossimaPartita(w);C.inizia(w,L);if(w===a){gare++;eu+=!!P.eu}
-   let k=0;while(!C.finita(w)){const at=["e","o","d"][(i+k++)%3];const p=C.proposta(w,at);if(p){const pre=JSON.stringify(w);C.proposta(w,at);if(pre!==JSON.stringify(w))err="la proposta modifica la partita";if(k%2&&at!==w.live.att){C.sostituisci(w,at);if(w===a)prop++;if(!w.live.ev.some(e=>e.k==="cambio"&&e.g===p.entra.id&&e.e===p.esce.id))err="cambio diverso dalla proposta"}}
+   let k=0;while(!C.finita(w)){const at=["e","o","d"][(i+k++)%3];const p=C.proposta(w,at);if(p){const pre=JSON.stringify(w);C.proposta(w,at);if(pre!==JSON.stringify(w))err="la proposta modifica la partita";if(k%2&&at!==w.live.att){C.sostituisci(w,at);if(w===a)prop++;if(p.entra&&!w.live.ev.some(e=>e.k==="cambio"&&e.g===p.entra.id&&e.e===p.esce.id))err="cambio diverso dalla proposta"}}
      C.passo(w,at);if(w===b)b=b;const c=C.controlla(cl(w),L);if(c)err=c;if(w===b){const z=cl(b);for(const q in b)delete b[q];Object.assign(b,z)}}
    if(w===a){const v=w.live;w.live.ev.forEach((e,j,l)=>{ce[e.k]=(ce[e.k]||0)+1;if(j&&e.t<l[j-1].t-1e-9)err="ordine eventi "+l[j-1].k+" "+e.k});
      for(const c of ["h","a"])if(v.campo[c]){const s=v.campo[c],cam=v.ev.filter(e=>e.k==="cambio"&&e.c===c).length,ros=v.ev.filter(e=>e.k==="rosso"&&e.c===c).length;if(cam>5+!!v.sup||s.r+cam!==5+!!v.sup)err="numero cambi";if(s.t.length<11-ros-1)err="uomini";
@@ -16,6 +16,24 @@ console.log(gare,"gare,",eu,"europee, avversarie senza rosa",som,"proposte accet
 C.inizia(a,L);C.passo(a,"e");C.passo(a,"e");
 const g=[w=>w.live.campo.h.t[0][0]="x",w=>w.live.campo.h=null,w=>w.live.campo.h.r=99,w=>delete w.rose,w=>delete w.rose.Inter,w=>w.rose.Inter.g[0].n="<b>",w=>w.live.rossi=[{t:.5,c:"h",g:"zz",u:.1}],w=>w.live.inf=5,w=>w.leghe.ITA_A.teams[0].oa="a",w=>w.live.ev.push({t:.1,k:"gol",c:"h",n:{}})];
 ok("manomissioni rifiutate "+g.map(f=>{const w=cl(a);f(w);return !!C.controlla(w,L)}).join(),!C.controlla(cl(a),L)&&g.every(f=>{const w=cl(a);f(w);return !!C.controlla(w,L)}));
+// proposte: anche tornando all'equilibrio, sempre dentro un modulo esistente
+{const w0=World.nuovo(L,F,8),R=require(S+"rosa.js");C.scegli(w0,L,"Torino");let er="",n={o:0,d:0,e:0},pr={o:0,d:0,e:0},mo={o:0,d:0,e:0},sp=0,fuori=0,rientri=0,torna=0,via=0;
+ const K=t=>["D","C","A"].map(r=>t.filter(x=>x[1]===r).length),dentro=x=>K(x.t).every((k,i)=>k<=R.MODULI[x.m]["DCA"[i]]);
+ for(let i=0;i<200;i++){const w=w0,M=Object.keys(R.MODULI)[i%6];if(!C.prossimaPartita(w)){if(C.deveScegliere(w))w.mio.fine.scelta=w.mio.n;while(!w.fine)C.settimana(w,L);if(w.mio.fine&&C.deveScegliere(w))w.mio.fine.scelta=w.mio.fine.off[0];C.prossima(w,L);continue}
+  C.schiera(w,M,[]);C.inizia(w,L);const v=w.live,x=v.campo[v.casa?"h":"a"],q=w.rose[x.n];if(!v.eu&&x.t.some(z=>q.g.find(g=>g.id===z[0]).q>0))er="squalificato in campionato";
+  C.passo(w,"e");C.passo(w,"e");C.passo(w,"e");
+  for(const at of i%2?["o","e"]:["d","e"]){if(C.finita(w))break;const prima=x.m,rossi=v.rossi.some(z=>z.ok===1)||v.inf.some(z=>z.ok===1),p=C.proposta(w,at);n[at]++;if(at==="e"&&x.m!==M&&!rossi){fuori++;if(p&&p.modulo)rientri++}if(p){pr[at]++;if(p.modulo)mo[at]++;if(p.sposta)sp++;C.sostituisci(w,at);
+     if(p.modulo&&!rossi&&(x.m!==p.modulo.a||prima!==p.modulo.da)||!p.modulo&&x.m!==prima)er="modulo diverso dalla proposta";
+     if(!rossi&&!dentro(x))er="troppi uomini in un reparto "+x.m+" "+K(x.t);if(at==="e"&&p.modulo&&prima!==M){via++;torna+=x.m===M}
+     const c=C.controlla(cl(w),L);if(c)er=c}
+   C.passo(w,at)}
+  while(!C.passo(w,w.live.att));C.chiudi(w,L)}
+ console.log("     proposte su richieste",JSON.stringify(pr),JSON.stringify(n),"con modulo nuovo",JSON.stringify(mo),"solo spostamento",sp,"ritorni al modulo di partenza",torna+"/"+via,"proposte di rientro",rientri+"/"+fuori);
+ ok("proposte coerenti con i moduli "+er,!er&&rientri>.6*fuori&&torna===via)}
+// squalifica: fuori in campionato, disponibile in coppa
+{const w=World.nuovo(L,F,8);C.scegli(w,L,"Inter");let e=0,l=0,er=0;const S0=w.rose.Inter;while(!(e&&l)&&C.prossimaPartita(w)){const P=C.prossimaPartita(w),g=S0.g.find(x=>x.id===C.rosa(w).undici[5].id);g.q=1;const x=C.rosa(w).g.find(y=>y.id===g.id).abile;C.inizia(w,L);
+  const c=w.live.campo[w.live.casa?"h":"a"],d=C.campo(w),in_=d.campo.concat(d.panchina).some(y=>y.id===g.id);if(!!P.eu!==in_&&!g.i||x!==!!P.eu&&!g.i)er++;P.eu?e++:l++;if(C.controlla(cl(w),L))er++;C.finoAllaFine(w);C.chiudi(w,L)}
+ ok("squalificati fuori in campionato e disponibili in coppa "+[l,e,er],e&&l&&!er)}
 // salvataggio di prima delle rose, con partita in corso
 {const w=cl(a);delete w.rose;delete w.pr;delete w.live.campo;delete w.live.rossi;delete w.live.gialli;delete w.live.inf;for(const id in w.leghe)w.leghe[id].teams.forEach(t=>{delete t.oa;delete t.od});const c=C.controlla(cl(w),L);while(!C.passo(w,"e",true));C.chiudi(w,L);const m=!!w.rose;for(let i=0;i<4;i++)C.settimana(w,L);ok("salvataggio vecchio con partita in corso "+c+" "+C.controlla(cl(w),L)+" "+m,!c&&!C.controlla(cl(w),L)&&w.rose)}
 // formazione a mano, squadra prevista e novità della settimana
