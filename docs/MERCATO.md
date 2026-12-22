@@ -1,0 +1,53 @@
+# Valori di mercato
+
+Disegno deciso con l'utente il 22 dicembre 2026. Non ancora nel gioco. Vale per la curva dei valori nuova (`studi/rose_reali/LEGGIMI.md`, ramo `claude/rose-giocatori`), non per la scala di oggi.
+
+## Decisioni dell'utente
+- Yamal circa 150 milioni; un campione di 30 anni (87-90) circa 80-100; in basso curva molto piatta: i migliori di San Marino qualche decina di migliaia di euro, minimo 2.500.
+- Kane ha 33 anni: 60-75 milioni.
+- In cima la curva resta piatta: anche i migliori del mondo devono restare raggiungibili.
+- La fama è già assegnata all'inizio ai giocatori reali famosi.
+- Prezzo chiesto tra 0,8 e 1,6 volte il valore.
+- Rivalutazione ogni 4 settimane, anche per il mercato di metà anno. Chi fa una stagione sorprendente deve avere un aumento riconoscibile, basato sull'andamento medio recente.
+
+## Formula
+`valore = max(2500, tabella(v + a x (gioventù + fama + forma)) x età x ruolo)`
+
+I tre numeri qui sotto sono punti aggiunti a `v`: dove la tabella è piatta (in cima) spostano poco, nelle fasce medie molto. Come moltiplicatori portavano i campioni a 189 milioni.
+
+- **Tabella** (interpolata sul logaritmo): 9 = 2.500; 18 = 4 mila; 30 = 25 mila; 42 = 150 mila; 58 = 1,2 mln; 66 = 4; 74 = 13; 82 = 42; 88 = 85; 92 = 106; 96 = 124; 100 = 140; 104 = 155 (oltre resta 155).
+- **a** = ampiezza della fascia / 6 (`AMPV` di `scala.js`): 1 da 72 in su, 0,67 a quota 40, circa 0,4 a San Marino.
+- **Gioventù**: 17 anni +6; 19 +4,5; 21 +3; 23 +1,5; 25 +0,5; da 26 zero.
+- **Età** (moltiplica): fino a 28 anni 1; 29 0,97; 30 0,93; 31 0,85; 32 0,75; 33 0,65; 34 0,5; 35 0,35; 37 0,18; 39 0,1. Portieri: tre anni più tardi.
+- **Ruolo** (moltiplica): portiere 0,65; difensore 0,88; centrocampista e attaccante 1.
+- **Fama**, da -1,5 a +4: stagioni passate (`g.h`). Cambia solo a fine stagione.
+- **Forma**, da -2,5 a +5: ultimi mesi della stagione in corso. Cambia ogni 4 settimane.
+- Fama e forma insieme: da -3 a +6.
+
+### Fama
+MoM per presenza e media voto rispetto al ruolo, attenuate se ha giocato poco: `1,6 x ln(MoM/atteso) + 0,8 x scarto della media voto in deviazioni`, con 15 gare fittizie nella media. All'inizio: a mano per i reali famosi (Yamal +3, Kane +4), scritta come stagioni passate finte in `g.h` così si consuma da sé; per gli altri il valore tipico di chi si stacca così dai compagni.
+
+### Forma (ogni 4 settimane)
+1. Presenze, voti e MoM recenti: `recente = 0,75 x recente + ultime 4 settimane`. Pesano soprattutto gli ultimi 3-4 mesi.
+2. `resa = (MoM - n x m) / radice(n x m + 1) + (media voto - media del ruolo) / deviazione x n / (n + 8)`, con n = presenze recenti e m = MoM per presenza del ruolo.
+3. `sorpresa = resa - 0,13 - 0,50 x stacco`, stacco = quanto vale più dei compagni, in ampiezze, tra -2 e 3. Così il campione che gioca da campione non sale: sale chi fa meglio del previsto.
+4. `forma = 2 x sorpresa x min(1, presenze in stagione / 8)`, con al massimo 1,5 punti di cambiamento per volta.
+
+Medie misurate (MoM per presenza; voto; deviazione): P 0,031; 6,26; 0,35. D 0,018; 6,31; 0,31. C 0,039; 6,41; 0,36. A 0,070; 6,18; 0,48.
+
+A fine stagione la forma si azzera: quello che ha fatto passa nella fama.
+
+## Valore e prezzo chiesto
+Il giocatore mostra il valore; il club chiede da 0,8 (riserva, club che deve vendere) a 1,6 volte (titolare chiave, club che non ha bisogno). I pesi si fissano con i bilanci.
+
+## Numeri misurati
+- Rose inventate, totale di lega: Premier 10,7 mld; Serie A 6,7; Serie B 625 mln; Serie C 118; League Two 69; San Marino 1,6. Serie A con le rose reali: 5,7 mld (Inter 609 mln, Lecce 63).
+- Esempi: Yamal 142-153 mln (96), Kane 62-75 (90), Lautaro 73, Barella 41; titolare medio di A 13, B 1,2, C 170 mila, San Marino circa 4 mila.
+- Forma, due stagioni di tutte le leghe, giocatori con almeno 12 presenze a metà anno: metà sta tra -12% e +11%; uno su 20 sale almeno del 40%, uno su 100 almeno del 73%, uno su 20 scende almeno del 23%. In 4 settimane di solito tra -5% e +4%, uno su 20 almeno +19%. Over 88: massimo 155 mln.
+- Variazione tipica in un anno per età: +24% a 17-19, circa 0 a 26-28, -20% a 29-31, -40% a 32-34.
+- 30 anni: Premier, Serie A e San Marino senza deriva. Serie B raddoppia e League Two sale da 2 a 6 volte, in una prova senza promozioni e retrocessioni: da ricontrollare nel gioco.
+
+## Aperto
+- **Bilanci**: ricavi per lega, piazzamento e coppe, in proporzione ai valori.
+- Settimane del mercato di metà anno.
+- Mercato tra le squadre del computer: i club ricchi devono comprare i fuori categoria delle serie basse (nella prova uno da 92 milioni in League Two).
