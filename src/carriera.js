@@ -41,7 +41,7 @@ function obiettivo(W,LEGHE,n){
 function scegli(W,LEGHE,n){
   if(!trova(W,n))return false;
   Campo.assicura(W,LEGHE);W.live=null;if(W.mio)Campo.imposta(W,W.mio.n,null);
-  W.mio={n:n,fid:FID0,ob:obiettivo(W,LEGHE,n),att:"e",regole:{avanti:false,sotto:false},pausaGol:true,storia:[],fine:null};return true;
+  W.mio={n:n,fid:FID0,ob:obiettivo(W,LEGHE,n),att:"e",regole:{avanti:false,sotto:false,cambi:true},pausaGol:true,storia:[],fine:null};return true;
 }
 
 /* ---- partita ---- */
@@ -55,8 +55,11 @@ function diLega(W){
   var q=trova(W,W.mio.n);if(!q)return null;var l=W.leghe[q.id];if(l.played>=l.cal.length)return null;
   var g=l.cal[l.played];for(var k=0;k<g.length;k++)if(g[k].h===q.i||g[k].a===q.i)return {id:q.id,g:l.played,k:k,m:g[k],casa:g[k].h===q.i,sett:l.sett[l.played]};
 }
-/* rosa, formazione prevista e disponibilità della squadra dell'utente per la prossima partita (Campo.squadra). Non modifica nulla */
-function rosa(W){var q=trova(W,W.mio.n),P=prossimaPartita(W);return q&&Campo.squadra(W,W.mio.n,P?2*P.sett+(P.eu?0:1):W.pr,q.id,W.leghe[q.id].played)}
+/* rosa, formazione prevista e disponibilità della squadra dell'utente per la prossima partita (Campo.squadra), con avversaria, suo modulo e vantaggio di ogni modulo contro quello.
+   prova = {m, t} facoltativo: come sarebbe con quella scelta. Non modifica nulla */
+function rosa(W,prova){var q=trova(W,W.mio.n),P=prossimaPartita(W),o=q&&Campo.squadra(W,W.mio.n,P?2*P.sett+(P.eu?0:1):W.pr,q.id,W.leghe[q.id].played,prova);
+  if(o){o.avv=P?P.eu?P.eu.h===o.n?P.eu.a:P.eu.h:W.leghe[P.id].teams[P.casa?P.m.a:P.m.h].n:"";var a=o.avv&&Campo.rosaDi(W,o.avv);o.avvModulo=a?a.modulo:"";o.contro={};o.moduli.forEach(function(m){o.contro[m]=Campo.scontro(m,o.avvModulo)})}
+  return o}
 /* formazione scelta a mano (Campo.imposta): resta valida finché l'utente non la cambia. m null = di nuovo automatica. null se va bene, altrimenti il motivo */
 function schiera(W,m,ids){return Campo.imposta(W,W.mio.n,m,ids)}
 /* porta il mondo alla vigilia della partita e la fa cominciare */
@@ -87,12 +90,12 @@ function genStat(W){var v=W.live;return function(k){return World.gen(W,chiave(v)
 function genCampo(W){var v=W.live;return function(k){return World.gen(W,chiave(v),k+v.g)}}
 /* gioca s (90 minuti o supplementari) fino a lim, a un gol o a un rosso. ora = dal tempo di s a quello della partita (0-4/3), suo = il contrario.
    Lungo la strada escono gialli, infortuni e cambi, senza fermarsi. Restituisce "h", "a", "rosso" o "" */
-function gioca(W,s,lim,ora,suo,k,c,r,rg){
-  var v=W.live,mia=v.casa?"h":"a";
+function gioca(W,s,lim,ora,suo,k,c,r,rg,solo){
+  var v=W.live,mia=v.casa?"h":"a",chi0=solo?"":W.mio.regole.cambi===false?"-"+mia:mia; /* senza la regola "cambi" i cambi ordinari li fa solo l'utente */
   for(;;){
     var x=Campo.prossimo(v,ora(lim)),t=x?Math.max(s.t,Math.min(lim,suo(x.t))):lim,f=Campo.effetti(W,v,(ora(s.t)+ora(t))/2),chi=E.liveAvanti(s,t,r,k[0]*f[0],k[1]*f[1]);
     Campo.gialli(W,v,ora(s.t));if(chi){gol(W,chi,ora(s.t),rg);return chi}if(!x)return"";
-    var q=totale(v);if(Campo.fatto(W,v,x,ora(s.t),q[0]-q[1],v.casa?{h:v.att,a:c}:{h:c,a:v.att},mia))return"rosso";
+    var q=totale(v);if(Campo.fatto(W,v,x,ora(s.t),q[0]-q[1],v.casa?{h:v.att,a:c}:{h:c,a:v.att},chi0))return"rosso";
   }
 }
 function gol(W,chi,t,rg){var v=W.live,e={t:t,k:"gol",c:chi,p:totale(v).join("-")},m=Campo.marcatore(W,v,chi,t,rg);if(m){e.g=m.g;e.n=m.n}v.ev.push(e)}
@@ -103,6 +106,10 @@ function tempo(v){return v.sup?1+v.sup.t/3:v.st.t}
 function proposta(W,att){var v=W.live;return v&&ATT[att]&&!finita(W)&&manca(W)!=="rig"?Campo.proposta(W,v,v.casa?"h":"a",tempo(v),att):null}
 /* l'utente accetta: atteggiamento e cambio insieme */
 function sostituisci(W,att){if(!proposta(W,att))return false;var v=W.live;Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att;return true}
+/* chi è in campo e chi può entrare, adesso (Campo.distinta); null senza rosa */
+function campo(W){var v=W.live;return v&&Campo.distinta(W,v,v.casa?"h":"a",tempo(v))}
+/* cambio voluto dall'utente, a ogni pausa: al massimo 5, uno in più nei supplementari. null se fatto, altrimenti il motivo */
+function cambio(W,esce,entra,p){var v=W.live;return !v||finita(W)||manca(W)==="rig"?"partita finita":Campo.cambio(W,v,v.casa?"h":"a",tempo(v),esce,entra,p)}
 /* l'avversaria cambia piano e, dall'intervallo in poi, anche un uomo */
 function mossaCpu(W,c){var v=W.live,t=tempo(v);if(c===v.cpu)return;v.cpu=c;if(c!=="e")v.ev.push({t:t,k:c==="o"?"cpuo":"cpud"});if(t>.5)Campo.tattica(W,v,v.casa?"a":"h",t,c)}
 /* dati dei cartellini e dei gol appena usciti, per le statistiche */
@@ -120,7 +127,7 @@ function passo(W,att,solo){
   var d=vantaggio(v),c=sceltaCpu(d,st.t);
   mossaCpu(W,c);
   var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],kh=v.casa?mio:suo,ka=v.casa?suo:mio,t0=st.t,d0=st.gh-st.ga;
-  var id=function(t){return t},chi=gioca(W,st,FINE[i],id,id,[kh,ka],c,r,rg);
+  var id=function(t){return t},chi=gioca(W,st,FINE[i],id,id,[kh,ka],c,r,rg,solo);
   if(!chi&&st.t>=1){chi=E.liveRecupero(st,r);if(chi)gol(W,chi,1,rg)}
   var min=function(t){return Stat.orologio(t,FINE)},P=perStat(v,ng,min);
   Stat.tratto(v,genStat(W),{i:np,m0:min(t0),m1:min(st.t),dt:st.t-t0,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),
@@ -148,7 +155,7 @@ function oltre(W,att,solo){
   var s=v.sup,ng=v.ev.length,np=v.passi++,r=World.gen(W,chiave(v),"mia"+v.g,"p"+np),t0=s.t,d0=s.gh-s.ga,d=v.casa?d0:-d0;
   var c=t0<.5-1e-9?"e":d>0?"o":d===-1?"d":"e";mossaCpu(W,c);
   var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],m=function(t){return Stat.DUR+30*t};
-  var chi=gioca(W,s,t0<.5-1e-9?.5:1,function(t){return 1+t/3},function(t){return 3*(t-1)},v.casa?[mio,suo]:[suo,mio],c,r,World.gen(W,chiave(v),"gol"+v.g,np)),P=perStat(v,ng,function(t){return Math.max(m(t0),Math.min(m(s.t),m(3*(t-1))))});
+  var chi=gioca(W,s,t0<.5-1e-9?.5:1,function(t){return 1+t/3},function(t){return 3*(t-1)},v.casa?[mio,suo]:[suo,mio],c,r,World.gen(W,chiave(v),"gol"+v.g,np),solo),P=perStat(v,ng,function(t){return Math.max(m(t0),Math.min(m(s.t),m(3*(t-1))))});
   if(!chi&&s.t>=1)s.fine=true;
   Stat.tratto(v,genStat(W),{i:np,m0:m(t0),m1:m(s.t),dt:(s.t-t0)/3,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),gol:P.gol,gialli:P.gialli,veri:P.veri});
   return finita(W);
@@ -244,6 +251,6 @@ function controlla(W,LEGHE){
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,campo:campo,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo);
 if(typeof module!=="undefined")module.exports=Carriera;
