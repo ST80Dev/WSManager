@@ -434,7 +434,7 @@ function coppa(W,s,esito,v){
   if(!W.rose){if(W.eu)while(W.eu.sett<s)Coppe.gioca(W,W.eu.sett+1===s?esito:undefined);return}
   prepara(W,2*s);if(!W.eu)return;
   while(W.eu.sett<s){
-    var q=W.eu.sett+1,L=Coppe.partite(W,q),I=L.length?Coppe.indice(W):null,x=L.map(function(m){return Coppe.attesi(I,m.h,m.a,m.neutro)}),f=function(n){var t=I[n].t;return E.forza(t)+(t.oa+t.od)/2||E.forza(t)};
+    var q=W.eu.sett+1,L=Coppe.partite(W,q),I=L.length?Coppe.indice(W):null,x=L.map(function(m){return Coppe.attesi(I,m.h,m.a,m.neutro,m.c)}),f=function(n){var t=I[n].t;return E.forza(t)+(t.oa+t.od)/2||E.forza(t)};
     var avv=L.map(function(m){return [f(m.h),f(m.a)]}),mia=-1;L.forEach(function(m,k){if(esito&&q===s&&m.h===esito.h&&m.a===esito.a)mia=k});
     Coppe.gioca(W,q===s?esito:undefined);
     L.forEach(function(m,k){

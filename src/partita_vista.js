@@ -283,7 +283,7 @@ function mostra(box,D,Az){
   function scelte(c){
     var tira=c&&D.rigori&&D.da>=D.m-.01;
     var att='<div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'" title="'+ATTT[k][1]+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'</button>'}).join("")+'</div>',rig=D.poi==="rig";
-    var testo=D.fine&&!c?riepilogo(D):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?"Dopo 120 minuti è ancora parità: cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
+    var testo=D.fine&&!c?riepilogo(D):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?(D.diretti?"Parità, niente supplementari":"Dopo 120 minuti è ancora parità")+": cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
     P.scelte.innerHTML=(D.fine&&!c||tira||rig&&!c?"":att)+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'
       +(D.fine&&!c?"":'<button class="muto" data-anim aria-pressed="'+animato()+'" title="Fai scorrere i minuti">'+ico("supplementari")+'<span class="sr">Fai scorrere i minuti</span></button>')
       +(D.fine&&!c?'<button class="primary" data-z="continua">Continua'+ico("avanti")+'</button>':c?'<button class="primary" data-z="salta">Salta'+ico("fine")+'</button>'

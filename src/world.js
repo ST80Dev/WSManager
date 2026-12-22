@@ -3,7 +3,7 @@
    Ogni casualità nasce da (seme, anno, lega, giornata): stesso seme = stessa storia, anche dopo un salvataggio. */
 var World=(function(E,Coppe){
 "use strict";
-/* Ogni settimana ha un turno infrasettimanale (coppe europee, coppe.js) e poi un fine settimana (campionati).
+/* Ogni settimana ha un turno infrasettimanale (coppe, coppe.js e nazionali.js) e poi un fine settimana (campionati).
    SOSTE: fine settimana senza le leghe fino a 38 giornate (nazionali, finali); chi ne ha 46 ne usa alcune. */
 var VERSIONE=1, SETT=50, SOSTE=[6,10,14,18,22,26,30,34,38,41,44,47];
 /* piramidi: serie dall'alto in basso e regole di scambio. giu = retrocesse dirette, po = spareggi promozione, pout = playout,
@@ -71,8 +71,7 @@ function aggiorna(W,LEGHE,fuori){
   try{
     if(!W||W.v!==VERSIONE||!W.leghe||!(W.sett>=0&&W.sett<=SETT))return W;
     aggiornaPaesi(W,LEGHE,fuori);
-    Coppe.aggiorna(W);
-    if(!W.eu)Coppe.nuovo(W,W.anno===0&&W.sett===0); /* storie già cominciate: coppe dalla stagione dopo */
+    if(!W.eu)Coppe.nuovo(W,W.anno===0&&W.sett===0);else Coppe.aggiorna(W); /* storie già cominciate: coppe dalla stagione dopo */
   }catch(e){}
   return W;
 }
@@ -180,8 +179,8 @@ function chiudiPaese(W,LEGHE,p,F,alb){
       var N=function(nm,a,b){if(ord.indexOf(a)>ord.indexOf(b)){var c=a;a=b;b=c}var g=doppia(nm,a,b,L,r,"rigori");gare.push(g);return g.vince},
         n1=N("Primo turno",puo[4],puo[7]),n2=N("Primo turno",puo[5],puo[6]),n3=N("Quarto di finale",puo[2],n2),n4=N("Quarto di finale",puo[3],n1);sfida=N("Semifinale",n3,n4)}
     if(R.eu){ /* gare secche in casa della meglio piazzata; il posto in palio è l'ultimo europeo della federazione */
-      var e0=Coppe.quantiPosti(W,PIRAMIDI[p].c)-1,Z=function(nm,a,b){if(ord.indexOf(a)>ord.indexOf(b)){var c=a;a=b;b=c}var g=secca(nm,a,b,L,r,false,"rigori");gare.push(g);return g.vince};
-      eu=Z("Finale playoff Conference League",Z("Playoff Conference League",ord[e0],ord[e0+3]),Z("Playoff Conference League",ord[e0+1],ord[e0+2]))}
+      var e0=Coppe.quantiPosti(W,PIRAMIDI[p].c)-1,qe=Coppe.conCoppa(W,PIRAMIDI[p].c,ord.map(nome)).slice(e0,e0+4).map(function(n){return ord.filter(function(t){return t.n===n})[0]}),Z=function(nm,a,b){if(ord.indexOf(a)>ord.indexOf(b)){var c=a;a=b;b=c}var g=secca(nm,a,b,L,r,false,"rigori");gare.push(g);return g.vince};
+      eu=Z("Finale playoff Conference League",Z("Playoff Conference League",qe[0],qe[3]),Z("Playoff Conference League",qe[1],qe[2]))}
     if(R.pout){var a=n-R.giu-2,b=a+1; /* quartultima contro quintultima, salvo 5 o più punti di distacco */
       if(tab[a].pt-tab[b].pt>4)giu=[ord[b]].concat(giu);
       else{var d=doppia("Playout",ord[a],ord[b],L,r,"piazzata");gare.push(d);giu=[d.vince===ord[a]?ord[b]:ord[a]].concat(giu)}}
@@ -254,7 +253,7 @@ function controlla(W,LEGHE){
     return Coppe.controlla(W);
   }catch(e){return "file incompleto o danneggiato"}
 }
-Coppe.usa({gen:gen,inForma:inForma,PIRAMIDI:PIRAMIDI,classifica:classifica});
+Coppe.usa({gen:gen,inForma:inForma,PIRAMIDI:PIRAMIDI,RISERVE:RISERVE,classifica:classifica});
 return {SETT:SETT,SOSTE:SOSTE,gen:gen,turno:turno,PIRAMIDI:PIRAMIDI,REGOLE:REGOLE,settimane:settimane,nuovo:nuovo,aggiorna:aggiorna,RISERVE:RISERVE,settimana:settimana,classifica:classifica,prossima:prossima,controlla:controlla,inForma:inForma};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./coppe.js"):Coppe);
 if(typeof module!=="undefined")module.exports=World;
