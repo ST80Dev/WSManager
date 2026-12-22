@@ -1,0 +1,28 @@
+Arijanet Muric|KOS|1998-11-07|P|||14 13 14 1 1 1 16* 11||Goalkeeper|
+Stefano Turati|ITA|2001-09-05|P|||13 12 11 1 1 1 14 12||Goalkeeper|
+Giacomo Satalino|ITA|1999-05-20|P|||10 10 10 1 1 1 12 11||Goalkeeper|R
+Jay Idzes|IDN|2000-06-02|D||C|1 14 14 11 7 11 15 16||Centre-back|S
+Sebastian Walukiewicz|POL|2000-04-05|D||CD|1 13 13 11 5 13 13 12||Centre-back, right-back|
+Duje Ćaleta-Car|CRO|1996-09-17|D||C|1 13 11 9 7 9 17* 13||Centre-back|
+Cas Odenthal|NED|2000-09-26|D||SC|1 13 12 11 7 11 15 12||Centre-back|
+Fedde Leysen|BEL|2003-07-09|D||SC|1 13 12 10 6 13 14 12||Centre-back|
+Josh Doig|SCO|2002-05-18|D|C|S|1 12 13 12 9 17* 14 12||Left-back|
+Rafael Obrador|ESP|2004-02-24|D|C|S|1 11 13 12 9 15 12 12||Left-back|
+Fali Candé|GNB|1998-01-24|D||SC|1 12 11 11 7 14 14 11||Left-back, centre-back|R
+Ignace Van Der Brempt|BEL|2002-04-01|D|C|D|1 12 12 12 8 16 14 11||Right-back|
+Yeferson Paz|COL|2002-06-13|D||D|1 11 9 10 6 16 13 11||Right-back|R
+Nemanja Matić|SRB|1988-08-01|C||C|1 14 17* 14 10 5 15 18*||Defensive midfielder|S
+Kristian Thorstvedt|NOR|1999-03-13|C||C|1 12 14 14 14 13 16 13||Midfielder|
+Ismaël Koné|CAN|2002-06-16|C||C|1 13 13 15 12 15 16 11||Midfielder|
+Daniel Boloca|ROU|1998-12-22|C||C|1 13 13 14 10 13 13 13||Midfielder|
+Ibrahim Sulemana|GHA|2003-05-22|C||C|1 14 12 12 9 13 14 11||Midfielder|
+Luca Lipani|ITA|2005-05-18|C||C|1 13 12 13 9 12 12 12||Midfielder|
+Vasilije Adžić|MNE|2006-05-12|C|A|C|1 9 13 15 14 13 13 12||Attacking midfielder|
+Darryl Bakola|FRA|2007-11-30|C|A|SC|1 9 12 14 11 14 12 11||Midfielder|R
+Domenico Berardi|ITA|1994-08-01|A||D|1 8 18* 17* 18* 11 11 13||Right winger|S
+Armand Laurienté|FRA|1998-12-04|A||S|1 6 14 16* 15 18* 11 11||Left winger|S
+Sebastiano Esposito|ITA|2002-07-02|A||SC|1 7 15 16 14 12 11 13||Forward|
+Kieron Bowie|SCO|2002-09-21|A||C|1 6 11 12 14 15 16 13||Striker|
+Laurs Skjellerup|DEN|2002-08-12|A||C|1 6 10 12 14 13 14 13||Striker|
+Benjamín Domínguez|ARG|2003-09-19|A||SD|1 7 13 16 11 16 10 12||Winger|
+Cristian Volpato|AUS|2003-11-15|A|C|CD|1 6 14 16 13 12 9 11||Attacking mid., winger|

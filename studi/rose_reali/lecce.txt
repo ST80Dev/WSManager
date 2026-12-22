@@ -1,0 +1,27 @@
+Wladimiro Falcone|ITA|1995-04-12|P|||16* 13 13 1 1 1 16 17*||Goalkeeper|S
+Alexandru Borbei|ROU|2003-06-27|P|||11 11 10 1 1 1 14 12||Goalkeeper|
+Marco Bleve|ITA|1995-10-18|P|||9 9 8 1 1 1 12 13||Goalkeeper|R
+Tiago Gabriel|POR|2004-12-26|D||C|1 15 12 10 7 13 17* 14||Centre-back|S
+Kialonda Gaspar|ANG|1997-09-27|D||C|1 14 10 8 6 13 18* 13||Centre-back|
+Jamil Siebert|GER|2002-04-02|D||C|1 13 11 9 6 13 15 12||Centre-back|
+Gaby Jean|FRA|2000-02-19|D||C|1 12 11 10 5 12 14 11||Centre-back|R
+Corrie Ndaba|IRL|1999-12-25|D||SC|1 12 11 10 6 14 14 12||Left-back, centre-back|
+Antonino Gallo|ITA|2000-01-05|D|C|S|1 12 14 12 8 14 11 14||Left-back|
+Danilo Veiga|POR|2002-09-25|D|C|D|1 12 11 12 8 16 13 14||Right-back|
+Ali Dembélé|FRA|2004-01-05|D|C|SD|1 11 11 12 7 16 12 12||Full-back|
+Marlon Ubani|GER|2005-01-01|D||D|1 11 10 10 6 14 13 11||Right-back|R
+Lassana Coulibaly|MLI|1996-04-10|C||C|1 14 11 11 11 13 16 15||Midfielder|S
+Ivan Ilić|SRB|2001-03-17|C||C|1 12 16* 14 11 9 13 11||Midfielder|
+Medon Berisha|ALB|2003-10-21|C|A|C|1 11 14 14 13 12 10 13||Midfielder|
+Youssef Maleh|MAR|1998-08-22|C||SC|1 13 12 12 9 12 12 14||Midfielder|
+Mohamed Kaba|GUI|2001-10-27|C||C|1 13 11 12 10 13 14 11||Midfielder|
+Oumar Ngom|MTN|2004-03-09|C||C|1 13 11 11 8 12 15 11||Midfielder|
+Omri Gandelman|ISR|2000-05-16|C|A|C|1 11 12 12 14 11 15 12||Midfielder|
+Olaf Gorter|NED|2005-01-31|C||C|1 11 13 13 10 11 11 11||Midfielder|
+Sadik Fofana|TOG|2003-05-16|C||C|1 12 11 11 8 12 14 11||Midfielder|R
+Santiago Pierotti|ARG|2001-04-03|A|C|D|1 9 12 13 12 14 14 14||Right winger|
+Konan N'Dri|NIG|2000-08-27|A||SD|1 6 10 14 11 17* 12 12||Winger|
+Joël Monteiro|SUI|1999-08-05|A||SD|1 6 12 14 13 17* 12 12||Winger|
+Willem Geubbels|FRA|2001-08-16|A||C|1 5 10 13 14 15 14 12||Striker|
+Nikola Štulić|SRB|2001-09-08|A||C|1 5 9 11 14 11 16 12||Striker|
+Paco Esteban|ESP|2006-05-02|A||C|1 5 9 12 12 14 11 11||Striker|R

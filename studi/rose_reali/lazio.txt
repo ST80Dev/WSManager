@@ -1,0 +1,25 @@
+Christos Mandas|GRE|2001-09-17|P|||16* 15 13 1 1 1 16 13|16|Goalkeeper|
+Edoardo Motta|ITA|2005-01-13|P|||13 12 12 1 1 1 14 12||Goalkeeper|
+Alessio Furlanetto|ITA|2002-02-07|P|||10 10 11 1 1 1 13 11||Goalkeeper|R
+Oliver Provstgaard|DEN|2003-06-04|D||SC|1 15 15 12 7 14 16 13|14|Centre-back|
+Danilho Doekhi|NED|1998-06-30|D||C|1 16 12 11 10 13 18* 14|7+1|Centre-back|
+Josip Šutalo|CRO|2000-02-28|D||C|1 15 15 12 6 13 16 13|7+1|Centre-back|
+Diogo Leite|POR|1999-01-23|D||SC|1 15 13 11 6 13 16 13|4+6|Centre-back|
+Nuno Tavares|POR|2000-01-26|D|C|S|1 13 16* 15 12 19* 16 11|12+1|Left-back|S
+Luca Pellegrini|ITA|1999-03-07|D||S|1 13 14 13 9 14 13 13|0+2|Left-back, left wing-back|R
+Alfonso Pedraza|ESP|1996-04-09|D|C|S|1 13 14 14 12 16 14 13|4+9|Left-back, winger|
+Romano Floriani Mussolini|ITA|2003-01-27|D|C|D|1 14 14 13 10 16 14 15|15+1|Right-back, right midfielder|
+Adam Marušić|MNE|1992-10-17|D||SD|1 14 13 12 9 15 15 15|1|Right-back|
+Manuel Lazzari|ITA|1993-11-29|D|C|D|1 12 13 14 9 17* 9 13|0+10|Right midfielder, right-back|
+Nicolò Rovella|ITA|2001-12-04|C||C|1 14 17* 15 10 11 12 14|3+4|Midfielder|
+Davide Frattesi|ITA|1999-09-22|C||C|1 14 14 15 17* 16* 15 15|14+2|Central midfielder|S
+Kenneth Taylor|NED|2002-05-16|C||C|1 14 16 16 14 14 13 13|13|Midfielder|
+Reda Belahyane|MAR|2004-06-01|C||C|1 16 16 15 9 15 11 14|14+1|Defensive midfielder|
+Fisayo Dele-Bashiru|NGA|2001-02-06|C||C|1 13 13 14 14 15 16 12|4+7|Central midfielder|
+Danilo Cataldi|ITA|1994-08-06|C||C|1 13 15 13 13 10 12 14|0+1|Central midfielder, defensive mid.|R
+Mattia Zaccagni|ITA|1995-06-16|A|C|S|1 10 16 18* 15 16 12 16|14|Left winger, attacking midfielder|S
+Gustav Isaksen|DEN|2001-04-19|A||D|1 8 14 17* 15 17* 12 12|12+4|Right winger|
+Tijjani Noslin|NED|1999-07-07|A||SC|1 7 13 15 16 17 14 13|13+2|Forward|
+Andrea Pinamonti|ITA|1999-05-19|A||C|1 6 12 13 16 12 16 13|3+10|Striker|
+Matteo Cancellieri|ITA|2002-02-12|A||SD|1 7 12 15 14 18* 12 11|4+8|Winger|
+Albert Guðmundsson|ISL|1997-06-15|A|C|SC|1 7 16 17* 16 13 11 12|0+7|Forward|

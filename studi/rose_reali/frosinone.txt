@@ -1,0 +1,28 @@
+Lorenzo Palmisani|ITA|2004-06-12|P|||13 12 12 1 1 1 14 12||Goalkeeper|
+Sebastiano Desplanches|ITA|2003-03-11|P|||12 12 11 1 1 1 14 11||Goalkeeper|
+Matteo Pisseri|ITA|1991-11-21|P|||10 10 9 1 1 1 12 13||Goalkeeper|R
+Ilario Monterisi|ITA|2001-12-19|D||CD|1 14 12 11 8 13 14 16*||Centre-back|
+Kevin Akpoguma|NGA|1995-04-19|D||CD|1 14 11 10 5 14 16 13||Centre-back, right-back|
+Giorgio Cittadini|ITA|2002-04-18|D||C|1 13 12 10 5 12 15 12||Centre-back|
+Gabriele Calvani|ITA|2004-01-12|D||C|1 13 11 10 6 12 14 12||Centre-back|
+Wisdom Amey|ITA|2005-08-11|D||CD|1 12 10 10 5 15 14 11||Centre-back|R
+Omar Fayed|EGY|2003-07-04|D||C|1 12 10 9 6 12 16 12||Centre-back|R
+Gabriele Bracaglia|ITA|2003-07-19|D||SC|1 13 13 12 8 15 12 13||Left-back|
+Aleksa Terzić|SRB|1999-08-17|D|C|S|1 12 14 13 10 16 12 12||Left-back|
+Anthony Oyono|GAB|2001-04-12|D||SD|1 13 12 13 8 17* 13 12||Full-back|
+Enzo Tchato|CMR|2002-11-23|D|C|D|1 12 13 13 8 16 13 12||Right-back|
+Giacomo Calò|ITA|1997-02-05|C||C|1 11 19* 15 15* 9 10 14||Midfielder|S
+Florian Grillitsch|AUT|1995-08-07|C|D|C|1 14 16 15 10 9 14 13||Defensive midfielder|
+Romano Schmid|AUT|2000-01-27|C|A|CD|1 9 17 17* 14 15 8 14||Attacking midfielder|S
+Patrizio Masini|ITA|2001-01-27|C||C|1 14 13 13 11 14 14 14||Midfielder|
+Ben Lhassine Kone|CIV|2000-03-14|C||C|1 14 13 14 10 13 16 13||Midfielder|
+Matteo Cichella|ITA|2005-10-04|C||C|1 12 13 13 11 13 11 12||Midfielder|
+Anouar El Azzouzi|MAR|2001-05-29|D|C|C|1 13 12 11 7 12 15 12||Centre-back|
+Francesco Gelli|ITA|1996-10-15|C||C|1 12 12 12 10 12 13 13||Midfielder|R
+Farès Ghedjemis|ALG|2002-09-06|A||D|1 7 15 17* 16 18* 10 14||Right winger|S
+Giorgi Kvernadze|GEO|2003-02-07|A||S|1 6 14 17* 15 17 11 13||Left winger|
+Alessio Zerbin|ITA|1999-03-03|A|C|SD|1 9 13 15 14 16 13 13||Winger|
+Daniel Bîrligea|ROU|2000-04-19|A||C|1 6 11 14 17* 15 16 14||Striker|
+Antonio Raimondo|ITA|2004-03-18|A||C|1 6 11 14 15 14 15 13||Striker|
+Tomáš Bobček|SVK|2001-09-08|A||C|1 5 10 13 16 14 16 13||Striker|
+Seydou Fini|ITA|2006-06-02|A||SD|1 5 12 14 12 17 9 11||Winger|R

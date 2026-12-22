@@ -1,3 +1,22 @@
 Inter|ITA_A|3-5-2
 Arsenal|ENG_1|4-3-3
 Real Madrid|ESP_1|4-4-2
+Lazio|ITA_A|4-3-3
+Milan|ITA_A|3-4-3
+Roma|ITA_A|3-4-3
+Como|ITA_A|4-3-3
+Juventus|ITA_A|4-3-3
+Frosinone|ITA_A|4-3-3
+Bologna|ITA_A|4-3-3
+Atalanta|ITA_A|4-3-3
+Napoli|ITA_A|4-3-3
+Torino|ITA_A|4-3-3
+Monza|ITA_A|3-5-2
+Cagliari|ITA_A|4-3-3
+Genoa|ITA_A|3-5-2
+Sassuolo|ITA_A|4-3-3
+Lecce|ITA_A|4-3-3
+Fiorentina|ITA_A|4-3-3
+Udinese|ITA_A|3-5-2
+Venezia|ITA_A|3-5-2
+Parma|ITA_A|3-5-2

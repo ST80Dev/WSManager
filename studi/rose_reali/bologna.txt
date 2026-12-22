@@ -1,0 +1,27 @@
+Łukasz Skorupski|POL|1991-05-05|P|||16 15 12 1 1 1 14 15||Goalkeeper|
+Massimo Pessina|ITA|2007-12-25|P|||13 12 12 1 1 1 14 12||Goalkeeper|
+Ukko Happonen|FIN|2007-03-13|P|||10 10 10 1 1 1 13 11||Goalkeeper|R
+Arthur Theate|BEL|2000-05-25|D||SC|1 16 15 13 11 14 16 16||Centre-back, left-back|S
+Torbjørn Heggem|NOR|1999-01-12|D||SC|1 15 13 12 6 14 16 13||Centre-back, left-back|
+Martin Vitík|CZE|2003-01-21|D||C|1 14 12 11 10 15 17* 12||Centre-back|
+Eivind Helland|NOR|2005-04-25|D||C|1 14 12 11 7 15 14 12||Centre-back|
+Nicolò Casale|ITA|1998-02-14|D||C|1 14 11 10 7 13 15 12||Centre-back|R
+Juan Miranda|ESP|2000-01-19|D||S|1 14 17* 15 10 14 12 13||Left-back|
+Rahim Alhassane|NIG|2002-01-01|D||SC|1 13 12 13 7 17 14 12||Left-back, centre-back|
+Emil Holm|SWE|2000-05-13|D|C|D|1 14 14 13 11 16 16 12||Right-back|
+Nadir Zortea|ITA|1999-06-19|D|C|D|1 13 14 13 13 16 13 14||Right-back, wing-back|
+Matteo Darmian|ITA|1989-12-02|D||CD|1 14 13 13 10 10 12 17*||Right-back, centre-back|
+Lorenzo De Silvestri|ITA|1988-05-23|D||D|1 12 10 9 10 8 14 18*||Right-back|R
+Lewis Ferguson|SCO|1999-08-24|C||C|1 15 15 15 16* 13 16 17*||Central mid., attacking mid.|S
+Nikola Moro|CRO|1998-03-12|C||C|1 14 17* 15 13 11 12 14||Midfielder|
+Tommaso Pobega|ITA|1999-07-15|C||C|1 14 13 12 14 13 17* 13||Midfielder|
+Mikel Amondarain|ARG|2005-01-06|C||C|1 15 14 14 9 13 13 14||Midfielder|
+Oussama El Azzouzi|MAR|2001-05-29|C||C|1 14 13 12 10 13 16 12||Defensive midfielder|
+Marco Libra|VEN|2008-03-21|C||C|1 10 13 14 11 13 10 11||Midfielder|R
+Riccardo Orsolini|ITA|1997-01-24|A||D|1 7 15 17* 18* 15 12 14||Right winger|S
+Federico Bernardeschi|ITA|1994-02-16|A|C|CD|1 10 16 17* 15 13 13 13||Right winger, attacking mid.|
+Nicolò Cambiaghi|ITA|2000-12-28|A||SC|1 10 14 15 13 17* 13 14||Left winger|
+Samuel Mbangula|BEL|2004-01-16|A||S|1 7 14 16 13 16 11 12||Left winger|
+Jens Odgaard|DEN|1999-03-31|A|C|CD|1 9 15 15 15 13 16 13||Attacking mid., striker|
+Artem Dovbyk|UKR|1997-06-21|A||C|1 5 10 12 17* 13 18* 12||Centre-forward|
+Roberto Piccoli|ITA|2001-01-27|A||C|1 6 11 12 15 15 17 14||Centre-forward|

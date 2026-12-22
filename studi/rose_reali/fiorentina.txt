@@ -1,0 +1,23 @@
+David de Gea|ESP|1990-11-07|P|||18* 14 11 1 1 1 13 16|16|Goalkeeper|S
+Oliver Christensen|DEN|1999-03-22|P|||12 12 11 1 1 1 14 12|0+1|Goalkeeper|
+Luca Lezzerini|ITA|1995-03-24|P|||10 10 9 1 1 1 13 12|0|Goalkeeper|R
+Radu Drăgușin|ROU|2002-02-03|D||C|1 14 11 9 9 14 17* 14|16|Centre-back|
+Viery|BRA|2005-01-02|D||SC|1 14 12 11 7 14 14 12|9+3|Centre-back|
+Marin Pongračić|CRO|1997-09-11|D||C|1 14 13 11 5 12 15 11|3+2|Centre-back|
+Luca Ranieri|ITA|1999-04-23|D||SC|1 14 12 11 8 12 13 16|7+1|Centre-back, left-back|
+Víctor Valdepeñas|ESP|2006-10-20|D||SC|1 13 12 11 8 13 14 12|5+6|Centre-back, left-back|
+Fabiano Parisi|ITA|2000-11-09|D|C|S|1 12 13 14 9 15 9 13|0|Left-back|
+Álex Jiménez|ESP|2005-05-08|D|C|SD|1 13 13 15 9 18* 12 12|14+1|Full-back|
+Dodô|BRA|1998-11-17|D|C|D|1 13 14 14 9 17* 11 13|2+4|Right-back|
+João Mário|POR|2000-01-03|D|C|D|1 12 13 14 8 15 10 12|8+4|Right-back|
+Nicolò Fagioli|ITA|2001-02-12|C||C|1 12 17* 16* 12 11 9 11|10+3|Midfielder|S
+Cher Ndour|ITA|2004-07-27|C||C|1 14 13 13 13 13 16 13|14+2|Midfielder|
+Marco Brescianini|ITA|2000-01-20|C||C|1 13 13 13 13 13 14 13|9+4|Midfielder|
+Christ Inao Oulaï|CIV|2006-04-06|C||C|1 13 13 14 9 14 12 12|8+3|Midfielder|
+Arthur Atta|FRA|2003-01-14|C||C|1 12 14 16 12 14 14 12|6+3|Midfielder|
+Pedro Gonçalves|POR|1998-06-28|A|C|SC|1 8 16 16 16 12 8 12|5+7|Left winger, attacking mid.|
+Franco Mastantuono|ARG|2007-08-14|A|C|D|1 8 16 17* 16 14 11 13|15+1|Right winger|S
+Mateo Pellegrino|ARG|2001-10-22|A||C|1 6 10 12 17* 11 19* 15|14+2|Striker|S
+Alieu Njie|SWE|2005-05-14|A||SC|1 6 12 16 13 17* 12 13|9+4|Left winger, striker|
+Wilfried Gnonto|ITA|2003-11-05|A||SCD|1 7 13 15 12 16* 10 12|3+9|Winger|
+Beto|GNB|1998-01-31|A||C|1 5 9 10 14 17* 18* 13|2+12|Striker|

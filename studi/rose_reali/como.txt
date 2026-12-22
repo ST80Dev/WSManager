@@ -1,0 +1,26 @@
+Jean Butez|FRA|1995-06-08|P|||16 16 16* 1 1 1 15 13|13|Goalkeeper|
+Robert Sánchez|ESP|1997-11-18|P|||15 14 13 1 1 1 17 12|3|Goalkeeper|
+Mauro Vigorito|ITA|1990-05-22|P|||9 9 8 1 1 1 11 12|0|Goalkeeper|R
+Trevoh Chalobah|ENG|1999-07-05|D||CD|1 17 14 13 9 15 17* 14|10|Centre-back, right-back|S
+Jacobo Ramón|ESP|2005-01-06|D||C|1 16 13 12 12 14 18* 14|14+2|Centre-back|
+Marc-Oliver Kempf|GER|1995-01-28|D||SC|1 15 13 12 9 11 16 13|8+3|Centre-back|
+Willy Kambwala|COD|2004-08-25|D||CD|1 14 11 10 5 15 16 12|1+1|Centre-back, right-back|
+Edoardo Goldaniga|ITA|1993-11-02|D||C|1 13 11 10 7 10 14 14|0|Centre-back|R
+Alberto Dossena|ITA|1998-10-13|D||C|1 13 11 10 8 11 16 12|0|Centre-back|R
+Álex Valle|ESP|2004-04-25|D|C|S|1 15 16 15 8 16 13 13|10+3|Left-back, wing-back|
+Kaiki Bruno|BRA|2003-03-08|D|C|S|1 13 14 14 10 16 13 12|6+8|Left-back|
+Yan Couto|BRA|2002-06-03|D|C|D|1 14 16 16 9 18* 12 12|13+2|Right-back, wing-back|
+Ivan Smolčić|CRO|2000-08-17|D||CD|1 14 12 12 9 15 14 13|1+10|Right-back, centre-back|
+Máximo Perrone|ARG|2003-01-07|C||C|1 16 17 17 10 13 13 15|10+6|Defensive midfielder|
+Lucas Da Cunha|FRA|2001-06-09|C|A|SC|1 14 16 16 14 14 12 14|15+1|Central mid., left winger|
+Maxence Caqueret|FRA|2000-02-15|C||C|1 15 16 16 11 15 11 14|6+6|Midfielder|
+Luis Milla|ESP|1994-10-07|C||C|1 14 19* 16 12 11 12 14|9+5|Midfielder|
+Samuele Ricci|ITA|2001-08-21|C||C|1 15 16 16 10 13 11 13|5+8|Defensive midfielder|
+Martin Baturina|CRO|2003-02-16|C|A|SC|1 9 17 18* 15 15 10 13|12+3|Attacking midfielder|
+Nico Paz|ARG|2004-09-08|C|A|C|1 12 19* 19* 18* 15 14 14|14+1|Attacking mid., striker|S
+Assane Diao|SEN|2005-09-07|A||SCD|1 8 13 16 15 18* 14 13|6+3|Winger, striker|
+Jesús Rodríguez|ESP|2005-11-21|A||SD|1 8 15 16* 13 17* 10 12|1+3|Winger|
+Anastasios Douvikas|GRE|1999-08-02|A||C|1 6 12 14 18* 16 15 15|15+1|Striker|S
+Moise Kean|ITA|2000-02-28|A||SCD|1 5 11 14 17* 16 16* 11|1+2|Striker, winger|
+Jayden Addai|NED|2005-08-26|A||SD|1 7 13 16 14 17 11 12|1+4|Winger|
+Mattia Liberali|ITA|2007-04-06|A|C|CD|1 5 14 16 13 13 8 12|2+5|Attacking mid., winger|R

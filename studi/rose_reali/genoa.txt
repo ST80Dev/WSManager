@@ -1,0 +1,26 @@
+Justin Bijlow|NED|1998-01-22|P|||14 13 14 1 1 1 14 13||Goalkeeper|
+Franz Stolz|AUT|2001-02-14|P|||11 11 11 1 1 1 13 12||Goalkeeper|
+Daniele Sommariva|ITA|1997-07-18|P|||9 9 9 1 1 1 12 12||Goalkeeper|R
+Johan Vásquez|MEX|1998-10-22|D||SC|1 15 13 11 10 13 14 17*||Centre-back|S
+Leo Østigård|NOR|1999-11-28|D||C|1 14 10 9 11 11 17* 17*||Centre-back|S
+Alessandro Marcandalli|ITA|2002-10-25|D||CD|1 13 12 11 7 14 16 12||Centre-back|
+Sebastian Otoa|DEN|2004-05-13|D||C|1 13 12 10 6 13 16 12||Centre-back|
+Stefano Sabelli|ITA|1993-01-13|D|C|D|1 13 12 11 7 13 12 15||Right-back|
+Mario Mitaj|ALB|2003-08-06|D|C|S|1 12 13 12 8 15 12 12||Left-back|
+David Puczka|AUT|2005-01-25|D|C|S|1 11 13 12 10 14 11 11||Left-back|R
+Cody Drameh|ENG|2001-12-08|D|C|SD|1 12 11 12 7 15 12 12||Full-back|
+Kingsley Ehizibue|NED|1995-05-25|C|D|D|1 12 11 12 9 17* 14 12||Right wing-back|
+Mikael Egill Ellertsson|ISL|2002-03-11|C|D|S|1 13 12 12 11 15 13 13||Midfielder, wing-back|
+Morten Frendrup|DEN|2001-04-07|C|D|CD|1 17* 13 13 11 15 13 17*||Midfielder|S
+Djibril Sow|SUI|1997-02-06|C||C|1 13 15 14 11 13 13 13||Midfielder|
+Alex Amorim|BRA|2005-05-18|C||C|1 14 13 13 9 12 13 12||Midfielder|
+Ethan Meichtry|SUI|2005-07-08|C||C|1 10 13 13 11 12 10 12||Midfielder|R
+Tommaso Baldanzi|ITA|2003-23-89|C|A|CD|1 9 15 17* 13 14 7 13||Attacking midfielder|
+Hamed Traorè|CIV|2000-02-16|C|A|C|1 9 14 16 14 13 10 11||Attacking midfielder|
+Junior Messias|BRA|1991-05-13|C|A|CD|1 9 14 15 13 11 11 13||Winger, attacking mid.|
+Stephan El Shaarawy|ITA|1992-10-27|A|C|S|1 10 14 15 14 11 11 16||Left winger|
+Lorenzo Colombo|ITA|2002-03-08|A||C|1 6 10 12 15 12 16 13||Striker|
+Milutin Osmajić|MNE|1999-07-25|A||C|1 6 10 12 14 16 15 14||Striker|
+Vitinha|POR|2000-03-15|A||SC|1 7 13 15 13 14 12 13||Forward|
+Elias Havel|AUT|2003-04-16|A||C|1 6 10 12 13 14 12 12||Striker|
+Lorenzo Venturino|ITA|2006-06-22|A||SD|1 5 11 13 12 15 9 11||Winger|R
