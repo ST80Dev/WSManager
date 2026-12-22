@@ -11,7 +11,7 @@ Pipeline (Node.js, nessuna dipendenza esterna):
 Verifiche: `node test.js` (banco di prova per lega), `node scorestats.js ITA_A 400` (0-0, gol/gol...),
 `LG=ITA_A node check.js` (rimescolamento tra stagioni), `node world_test.js` (calendario, scambi, salvataggi), `node decenni.js` (decenni di fila; circa 30 secondi), `node tails.js 0.72` (goleade).
 
-Per aggiungere un paese: ../docs/NUOVO_PAESE.md. Tutte le prove insieme: `bash ../studi/europa/prove.sh cartella POR NED`.
+Per aggiungere un paese: ../docs/NUOVO_PAESE.md. Prova normale: `node rapida_test.js` (20 secondi). Giro completo, solo su richiesta: `bash ../studi/europa/prove.sh cartella POR NED`.
 
 File principali
 - carriera.js   carriera dell'utente: partita a tratti, atteggiamento, obiettivo, fiducia, offerte (prove: node carriera_test.js)

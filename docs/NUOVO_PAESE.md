@@ -48,7 +48,7 @@ node src/build.js
 ```
 
 ## 5. Controlli finali
-- `bash studi/europa/prove.sh $C/prove BEL`: tutte le prove in parallelo, più `check.js` e `decenni.js` del paese (circa 2 minuti senza rose; con le rose `carriera_test` ne chiede parecchi).
+- Di norma basta `node src/rapida_test.js`; solo per un paese nuovo e se l'utente è d'accordo: `bash studi/europa/prove.sh $C/prove BEL`: tutte le prove in parallelo, più `check.js` e `decenni.js` del paese (circa 2 minuti senza rose; con le rose `carriera_test` ne chiede parecchi).
 - `node studi/europa/salvataggi_vecchi.js prova $C/salv`: ogni salvataggio si apre, riceve il paese, tiene le coppe in corso e va avanti due stagioni.
 - `node studi/europa/pagina.js $C/img Belgio --salvataggio $C/salv/salv_3_22.json`: computer e telefono. Guardare le immagini, non solo l'esito.
 - `ratings.json` e `blasone.json` dei paesi già presenti devono restare identici.

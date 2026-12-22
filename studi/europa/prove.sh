@@ -1,4 +1,5 @@
 #!/bin/bash
+# NON lanciarlo di norma: basta node src/rapida_test.js (vedi CLAUDE.md). Solo se lo chiede l'utente.
 # Tutte le prove del progetto in parallelo, quattro alla volta. Uso: bash prove.sh cartella_uscita [POR NED ...]
 # Per i paesi elencati lancia anche check.js su ogni serie e decenni.js. Stampa l'esito di ognuna; il dettaglio è nei file della cartella.
 O=$(realpath -m "$1"); shift; mkdir -p "$O"; rm -f "$O"/*.log; cd "$(dirname "$0")/../../src" || exit 1
