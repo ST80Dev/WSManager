@@ -126,3 +126,9 @@ Richiesti dall'utente il 22 dicembre 2026: elenco dei giocatori nella schermata 
 - **«Vai alla partita» non gioca nulla**: apre la schermata al minuto 0 (`D.via`, `Carriera.daIniziare`) con le formazioni e «Come vuoi cominciare?». «Calcio d'inizio» gioca il primo tratto. La scelta resta l'abitudine della squadra (`W.mio.att`).
 - **«Cambia formazione»** annulla l'ingresso in campo (`Carriera.annulla`) solo prima del calcio d'inizio; rientrando con lo stesso undici la partita è identica.
 - L'atteggiamento nelle «Opzioni della partita» serve solo per «Solo il risultato» e per le settimane simulate.
+
+## Cambi e portieri (22 dicembre 2026, chiesto dall'utente)
+
+- **Proposte e cambi a mano**: di ogni giocatore si vedono ruoli e lati suoi, il posto che prende davvero, l'avviso «2º ruolo / fuori lato / fuori ruolo» con i punti persi, il valore in quel posto e la differenza con chi esce. I dati vengono da `Campo.candidati` e `Campo.proposta`, che provano il cambio su una copia dell'assetto.
+- **Secondo portiere**: se il titolare è espulso entra la riserva e lascia il campo un attaccante o un centrocampista. La cronaca lo dice («serviva un portiere») e nell'elenco il secondo portiere sta sotto il primo. Se tra i pali va un giocatore di movimento, la cronaca lo segnala.
+- **Senza voto**: chi gioca meno di 18 minuti compare nei voti finali con «s.v.» (`nov.sv`).

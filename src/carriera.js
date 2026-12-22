@@ -115,6 +115,7 @@ function proposta(W,att){var v=W.live;return v&&ATT[att]&&!finita(W)&&manca(W)!=
 function sostituisci(W,att){if(!proposta(W,att))return false;var v=W.live;Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att,true);v.att=att;return true}
 /* chi è in campo e chi può entrare, adesso (Campo.distinta); null senza rosa */
 function campo(W){var v=W.live;return v&&Campo.distinta(W,v,v.casa?"h":"a",tempo(v))}
+function candidati(W,esce){var v=W.live;return v&&Campo.candidati(W,v,v.casa?"h":"a",tempo(v),esce)}
 /* cambio voluto dall'utente, a ogni pausa: al massimo 5, uno in più nei supplementari. null se fatto, altrimenti il motivo */
 function cambio(W,esce,entra,p){var v=W.live;return !v||finita(W)||manca(W)==="rig"?"partita finita":Campo.cambio(W,v,v.casa?"h":"a",tempo(v),esce,entra,p)}
 /* l'avversaria cambia piano e, dall'intervallo in poi, anche un uomo */
@@ -268,6 +269,6 @@ function controlla(W,LEGHE){
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,daIniziare:daIniziare,annulla:annulla,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,daIniziare:daIniziare,annulla:annulla,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,candidati:candidati,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./spareggi.js"):Spareggi);
 if(typeof module!=="undefined")module.exports=Carriera;

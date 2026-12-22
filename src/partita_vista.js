@@ -64,7 +64,7 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 /* comandi: una riga, Avanti a destra */
 +'.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ctl .att{display:inline-flex;gap:0;margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ctl .att button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:0;padding:8px 13px;font-size:13px;white-space:nowrap}.ctl .att button+button{border-left:1px solid var(--line)}.ctl .att button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}'
 +'.ctl .txt{flex:1 1 200px;min-width:0;margin:0;font-size:14px;line-height:1.35}.ctl .dx{display:flex;gap:6px;margin-left:auto;align-items:center}.ctl .dx button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:13px}.ctl .dx .primary{font-size:15px;padding:8px 18px}.ctl .dx .muto{padding:8px;color:var(--muted)}.ctl .dx .muto[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}'
-+'.consiglio{flex:1 1 100%;order:9;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;border-top:1px solid var(--line);padding-top:6px;font-size:13.5px}.consiglio>span{display:inline-flex;align-items:center;gap:4px}.consiglio .pi{width:15px;height:15px}.consiglio .mod{font-family:var(--font-display);font-size:15px}.consiglio small{color:var(--muted)}.consiglio .bt{display:flex;gap:6px;margin-left:auto}.consiglio button{padding:5px 11px;font-size:13px}.consiglio .scelta{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 60%}.consiglio .scelta button{display:inline-flex;align-items:center;gap:5px;padding:4px 8px}.consiglio .scelta i{font-style:normal;font-size:10px;border-radius:3px;padding:0 4px;background:color-mix(in srgb,var(--c) 22%,var(--surface))}.consiglio .scelta b{font-family:var(--font-display);font-weight:500;color:var(--muted)}.consiglio .err{color:var(--rel);flex-basis:100%}'
++'.consiglio{flex:1 1 100%;order:9;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;border-top:1px solid var(--line);padding-top:6px;font-size:13.5px}.consiglio>span{display:inline-flex;align-items:center;gap:4px}.consiglio .pi{width:15px;height:15px}.consiglio .mod{font-family:var(--font-display);font-size:15px}.consiglio small{color:var(--muted)}.consiglio .bt{display:flex;gap:6px;margin-left:auto}.consiglio button{padding:5px 11px;font-size:13px}.consiglio .scelta{flex:1 1 100%;display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));max-height:250px;overflow-y:auto}.uomo,.consiglio .scelta button{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.5fr) 26px 28px;gap:0 8px;align-items:center;text-align:left;font-weight:400;font-size:13px}.uomo{flex:1 1 380px;grid-template-columns:15px minmax(0,1fr) auto minmax(0,1.5fr) 26px 28px}.consiglio .scelta button{padding:5px 9px;min-width:0}.consiglio .nu{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.consiglio .si{display:inline-flex;gap:3px;align-items:center}.consiglio .do{color:var(--muted);font-size:12px}.consiglio .do em{font-style:normal;font-weight:600;white-space:nowrap;border-radius:3px;padding:0 5px;background:var(--surface-2);color:var(--fg)}.consiglio .do .me{background:var(--po);color:#16211C}.consiglio .do .no{background:var(--rel);color:var(--on-accent)}.consiglio strong{font-family:var(--font-display);font-size:17px;font-weight:600;text-align:right}.uomo i,.consiglio .scelta i{font-style:normal;font-size:12px;font-weight:600;text-align:right;color:var(--muted)}.consiglio .piu{color:var(--z1)!important}.consiglio .men{color:var(--rel)!important}.consiglio .chi{flex:1 1 100%;margin:2px 0 0;font-size:12.5px;color:var(--muted)}.consiglio .err{color:var(--rel);flex-basis:100%}'
 /* prima del calcio d'inizio: formazioni e scelta del piano, in grande */
 +'.pv.via .o1,.pv.via .o3,.pv.via .o4,.pv.via .o5,.pv.via .o6,.pv.via .legf{display:none}.pv.via .quadro{grid-template-columns:minmax(0,1fr);grid-template-areas:"pag";grid-template-rows:auto}.pv.via .str,.pv.via .vt{display:none}.pv.via .gio{grid-template-columns:17px minmax(0,1fr)}.pv.via .ctl{position:static;order:0;display:block;margin:0;padding:16px!important;box-shadow:none;border-top:4px solid var(--gold)}'
 +'.via-t{margin:0;font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;line-height:1.15}.via-s{margin:2px 0 12px;font-size:13.5px;color:var(--muted)}.via .ctl .att{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;overflow:visible}.via .ctl .att button,.via .ctl .att button+button{display:flex;flex-direction:column;gap:3px;align-items:center;white-space:normal;padding:14px 8px;font-size:15px;line-height:1.25;border:2px solid var(--line);border-radius:10px}'
@@ -105,7 +105,7 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 /* telefono */
 +'@media(max-width:599px){.schede{display:flex!important;flex:1 1 auto;max-width:250px}.schede button{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;padding:5px 7px;font-size:12.5px}.schede button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.schede .stemma.p{width:15px;height:15px;margin-right:4px}.pagd{grid-template-columns:minmax(0,1fr)}.pagd>[data-lato]{display:none}.pagd>.vista{display:block}.pagd h3{display:none}.gio{height:28px;font-size:14px}'
 +'.tab-r{gap:0 6px}.tab-s{flex-direction:column;align-items:flex-start;gap:3px}.tab-s.a{flex-direction:column;align-items:flex-end}.tab-s .stemma.g{width:32px;height:32px}.tab-n{font-size:14px}.tab-g{font-size:11px;gap:0 5px}.tab-p{font-size:36px;padding:0 2px}.tab-m,.tab-c{display:block;margin:0 auto}.tab-c{font-size:10.5px;max-width:130px}'
-+'.ctl{position:sticky;bottom:0;z-index:15;order:9;box-shadow:0 -4px 14px rgba(0,0,0,.14);margin-inline:-8px}.ctl{padding:7px 8px!important}.ctl .att button{flex-direction:column;gap:1px;padding:4px 5px;font-size:10px}.ctl .dx{gap:4px}.ctl .dx button,.ctl .dx .muto{padding:9px 6px}.ctl .dx .primary{padding:9px 11px;font-size:14px}.ctl .dx .primary .pi{display:none}.ctl .dx .lungo{display:none}.ctl .txt{flex-basis:100%}.consiglio .scelta{flex:1 1 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:172px;overflow-y:auto}.consiglio .scelta button{min-width:0;overflow:hidden;white-space:nowrap}.consiglio .scelta b{margin-left:auto}.crn{position:static;max-height:260px}.cro{min-height:0}.o5{order:2}.o1{order:3}.o3{order:4}.o4{order:5}.o6{order:6}.opag{order:1}.legf{order:8}}'
++'.ctl{position:sticky;bottom:0;z-index:15;order:9;box-shadow:0 -4px 14px rgba(0,0,0,.14);margin-inline:-8px}.ctl{padding:7px 8px!important}.ctl .att button{flex-direction:column;gap:1px;padding:4px 5px;font-size:10px}.ctl .dx{gap:4px}.ctl .dx button,.ctl .dx .muto{padding:9px 6px}.ctl .dx .primary{padding:9px 11px;font-size:14px}.ctl .dx .primary .pi{display:none}.ctl .dx .lungo{display:none}.ctl .txt{flex-basis:100%}.uomo{flex-basis:100%}.uomo,.consiglio .scelta button{grid-template-columns:minmax(0,1fr) auto 26px 28px;gap:1px 7px}.uomo{grid-template-columns:15px minmax(0,1fr) auto 26px 28px}.consiglio .do{grid-row:2;grid-column:1/-1}.uomo .do{grid-column:2/-1}.consiglio .scelta{max-height:215px}.crn{position:static;max-height:260px}.cro{min-height:0}.o5{order:2}.o1{order:3}.o3{order:4}.o4{order:5}.o6{order:6}.opag{order:1}.legf{order:8}}'
 +'@media(prefers-reduced-motion:reduce){.gol-ora .tab-p{animation:none}.st u i{transition:none}}';
 
 /* ---- stato della vista (non della partita) ---- */
@@ -197,12 +197,15 @@ function nomeCro(n){var i=n.indexOf(" ");return i<1?esc(n):'<span class="np">'+e
 function cronaca(D,m,corre){
   var L=[],io=D.mia,SG=Sigle.coppia(D.casa,D.ospiti);
   function p(m,k,t,cl,pr,c){L.push({m:m,k:k,t:t,cl:cl||"",pr:pr||0,c:c||""})}
+  /* sigla del ruolo in cui ha giocato */
+  function ruo(c,n){var x=D.pag&&D.pag[c]&&D.pag[c].g.filter(function(y){return y.n===n})[0];return x?' <small>'+RUO[x.r][0]+'</small>':""}
   p(0,"fischio","Calcio d'inizio","",-9);
   D.ev.forEach(function(e){if(e.k==="gol")p(e.m,"gol",(e.c===io?"GOL!"+(e.n?" "+nomeCro(e.n):""):e.n?"Gol di "+nomeCro(e.n):"Gol subìto")+(e.p?" ("+esc(e.p)+")":"")+(e.pn?", papera di "+nomeCro(e.pn):e.an?", assist "+nomeCro(e.an):""),"gol "+e.c,1,e.c)});
   cambi(D).forEach(function(e){p(e.m,e.k,(e.m?{o:"Ora all'attacco",d:"Ora in difesa",e:"Ora in equilibrio"}:{o:"Si parte all'attacco",d:"Si parte in difesa",e:"Si parte in equilibrio"})[e.k],e.c,2,e.c)});
   D.S.ti.forEach(function(s){if(s.o&&s.e!=="g")p(s.m,s.e==="p"?"porta":"tiro","Occasione"+(s.n?" "+nomeCro(s.n):"")+(s.e==="p"?", parata":", fuori"),s.c,0,s.c)});
   D.S.gi.forEach(function(s){p(s.m,"giallo",s.n?"Ammonito "+nomeCro(s.n):"Un ammonito",s.c,0,s.c)});
-  D.ev.forEach(function(e){if(!e.n)return;var s=nomeCro(e.n);if(e.k==="cambio")p(e.m,"cambio",ico("su")+'<span class="sr">entra </span>'+s+(e.x?" "+ico("giu")+'<span class="sr">esce </span>'+nomeCro(e.x):""),e.c,0,e.c);if(e.k==="rosso")p(e.m,"rosso","Espulso "+s,e.c,1,e.c);if(e.k==="infortunio")p(e.m,"infortunio","Si fa male "+s,e.c,0,e.c)});
+  D.ev.forEach(function(e){if(!e.n)return;var s=nomeCro(e.n);
+    if(e.k==="cambio")p(e.m,"cambio",(e.por?"Va in porta ":"")+ico("su")+'<span class="sr">entra </span>'+s+ruo(e.c,e.n)+(e.x?" "+ico("giu")+'<span class="sr">esce </span>'+nomeCro(e.x)+ruo(e.c,e.x):"")+(e.por?": serviva un portiere":""),e.c,0,e.c);if(e.k==="porta")p(e.m,"porta","Senza portiere: tra i pali va "+s,e.c,0,e.c);if(e.k==="rosso")p(e.m,"rosso","Espulso "+s,e.c,1,e.c);if(e.k==="infortunio")p(e.m,"infortunio","Si fa male "+s,e.c,0,e.c)});
   if(m>45||m===45&&!corre)p(45,"intervallo","Intervallo","",3);
   if(D.durata>Stat.DUR&&(m>Stat.DUR||m===Stat.DUR&&!corre))p(Stat.DUR,"supplementari","Parità: si va ai supplementari","",3);
   if(D.poi==="rig"&&!corre||D.rigori&&!corre)p(D.m,"rigore","Ancora parità: si va ai rigori","",4);
@@ -240,10 +243,12 @@ function nomeCorto(n,tutti){var i=n.indexOf(" "),k=n.slice(i);return i<1?esc(n):
 /* schieramento di chi è in campo al minuto m, per reparti: "4-4-2" */
 function schieramento(P,m){var k={D:0,C:0,A:0};P.g.forEach(function(x){if(x.da<=m+1e-6&&(x.a===null||x.a>m+1e-6)&&k[x.r]!==undefined)k[x.r]++});return k}
 function mod(k){return k.D+"-"+k.C+"-"+k.A}
-var RUO={P:["G","portiere"],D:["D","difensore"],C:["M","centrocampista"],A:["A","attaccante"]};
+var LATI={S:"sinistra",C:"centro",D:"destra",s:"centro-sinistra",d:"centro-destra"},RUO={P:["G","portiere"],D:["D","difensore"],C:["M","centrocampista"],A:["A","attaccante"]};
 function squadra(D,c,m){
   var P=D.pag[c];if(!P)return '<h3>'+Stemmi.di(nomeDi(D,c),"p")+esc(nomeDi(D,c))+'</h3><p class="nota">Di questo club non si conoscono i giocatori.</p>';
   var h="",dentro=P.g.filter(function(x){return !x.per||x.da<=m+1e-6}),usati={},tutti=P.g.concat(P.p).map(function(x){return x.n});
+  /* sotto chi va la riga di chi è entrato: di norma chi ha sostituito; il secondo portiere sempre sotto il primo, anche se per farlo entrare è uscito un altro */
+  function sotto(y){var q=y.r==="P"&&y.per&&dentro.filter(function(z){return z.id===y.per})[0];if(!q||q.r==="P")return y.per;var k=dentro.filter(function(z){return z.r==="P"&&z!==y&&z.a!==null}).pop();return k?k.id:y.per}
   function riga(x,sub){
     if(usati[x.id])return;usati[x.id]=1;
     var v=x.v.filter(function(y){return y[0]<=m+1e-6}),u=v.length?v[v.length-1][1]:undefined,pr=v.length>1?v[v.length-2][1]:null,es=x.a!==null&&x.a<=m+1e-6;
@@ -257,7 +262,7 @@ function squadra(D,c,m){
     var t=u===undefined?"–":u===null?"s.v.":u,cl=u===undefined||u===null?"sv":u>=8?"top":u>=7?"su":u<=4?"giu":"";
     var det=esc(x.n)+", "+RUO[x.r][1]+(q.length?", "+q.join(", "):"")+", voto "+(u===undefined?"non ancora assegnato":u===null?"senza voto":u)+(d?d>0?", in salita":", in calo":"")+(gi?", ammonito":"")+(x.gol.length&&ics?", "+x.gol.filter(function(y){return y<=m+1e-6}).length+" gol":"")+(x.ass.some(function(y){return y<=m+1e-6})?", "+x.ass.filter(function(y){return y<=m+1e-6}).length+" assist":"")+(x.pap.some(function(y){return y<=m+1e-6})?", papera":"");
     h+='<div class="gio'+(sub?" ris":"")+(es?" fuori":"")+'" role="listitem" aria-label="'+det+'">'+(es?'<i class="via"></i>':'<i>'+RUO[x.r][0]+'</i>')+(puoi?'<button class="nm" data-esce="'+esc(x.id)+'"':'<span class="nm"')+' title="'+esc(x.n)+(q.length?" · "+q.join(" · "):"")+(puoi?" · tocca per sostituirlo":"")+'"><span>'+nomeCorto(x.n,tutti)+'</span>'+fr+(puoi?"</button>":"</span>")+'<span class="ic">'+ics+'</span><span class="str" aria-hidden="true">'+str+'</span><span class="vt '+cl+'">'+t+(d?'<em>'+(d>0?"▲":"▼")+'</em>':"")+'</span></div>';
-    dentro.forEach(function(y){if(y.per===x.id)riga(y,true)});
+    dentro.forEach(function(y){if(sotto(y)===x.id)riga(y,true)});
   }
   "PDCA".split("").forEach(function(r){dentro.forEach(function(x){if(!x.per&&x.r===r)riga(x,false)})});dentro.forEach(function(x){riga(x,!!x.per)});
   var pan=P.g.filter(function(x){return x.per&&x.da>m+1e-6}).concat(P.p).sort(function(a,b){return "PDCA".indexOf(a.r)-"PDCA".indexOf(b.r)});
@@ -317,6 +322,11 @@ function mostra(box,D,Az){
     var an=P.scelte.querySelector("[data-anim]");if(an)an.onclick=function(){var si=!animato();try{localStorage.setItem("simcamp_tempo",si?"si":"no")}catch(e){}an.setAttribute("aria-pressed",si);if(c&&!si)arrivo()};
     if(fuoco){var b=P.scelte.querySelector(".primary");if(b)b.focus({preventScroll:true})}
   }
+  /* un giocatore in una proposta di cambio: ruoli e lati suoi, posto in cui gioca, avviso se non è il suo, valore lì e differenza con chi sostituisce */
+  function corpo(x,df){
+    var t={"":["ok","suo ruolo"],due:["me","2º ruolo"],lato:["me","fuori lato"],fuori:["no","fuori ruolo"]}[x.come];
+    return '<b class="nu">'+esc(x.n)+'</b><span class="si">'+Az.sigle(x)+'</span><span class="do">'+(x.p==="P"?"in porta":"da "+RUO[x.p][1]+", "+LATI[x.lp])+' <em class="'+t[0]+'">'+t[1]+(x.meno?" −"+x.meno:"")+'</em>'+(x.modulo?' <em>si passa al '+esc(x.modulo.a)+'</em>':"")+'</span><strong>'+x.v+'</strong>'+(df===undefined?'<i></i>':'<i class="'+(df>0?"piu":df<0?"men":"")+'">'+(df>0?"+"+df:df<0?"−"+-df:"=")+'</i>')}
+  function uomo(k,x,df){return '<div class="uomo">'+ico(k)+'<span class="sr">'+{su:"entra",giu:"esce",cambio:"si sposta"}[k]+' </span>'+corpo(x,df)+'</div>'}
   /* a chi cambia atteggiamento si propone il cambio che lo accompagna: decide lui */
   function consiglia(a){
     var q=Az.proposta&&Az.proposta(a),d=P.scelte.querySelector(".consiglio");if(d)d.remove();
@@ -325,20 +335,20 @@ function mostra(box,D,Az){
     var Q=D.pag&&D.pag[D.mia],mo=q.modulo||null,L=(q.esce&&q.entra?[q]:[]).concat(q.altri||[]);
     if(!mo&&Q){var k=schieramento(Q,D.m),da=mod(k);L.forEach(function(y){if(k[y.esce.p]!==undefined)k[y.esce.p]--;if(k[y.entra.p]!==undefined)k[y.entra.p]++});if(mod(k)!==da)mo={da:da,a:mod(k)}}
     d=document.createElement("div");d.className="consiglio";d.setAttribute("role","status");
-    d.innerHTML=L.map(function(y){return '<span>'+ico("su")+'<span class="sr">entra</span><b>'+esc(y.entra.n)+'</b><small>'+RUO[y.entra.p][1]+", "+y.entra.v+'</small></span><span>'+ico("giu")+'<span class="sr">esce</span><b>'+esc(y.esce.n)+'</b><small>'+RUO[y.esce.p][1]+", "+y.esce.v+'</small></span>'}).join("")
-      +(q.sposta?'<span>'+ico("cambio")+'<b>'+esc(q.sposta.n)+'</b><small>da '+RUO[q.sposta.da][1]+" a "+RUO[q.sposta.p][1]+'</small></span>':"")
+    d.innerHTML=L.map(function(y){return uomo("su",y.entra,y.entra.v-y.esce.v)+uomo("giu",y.esce)}).join("")
+      +(q.sposta?uomo("cambio",q.sposta,q.sposta.v-q.sposta.prima):"")
       +(mo?'<span class="mod">'+ico("campo")+esc(mo.da)+' → '+esc(mo.a)+'</span>':"")+'<div class="bt"><button data-no>No</button><button class="primary" data-si>'+(L.length?"Fai il cambio":"Cambia modulo")+'</button></div>';
     P.scelte.appendChild(d);
     d.querySelector("[data-si]").onclick=function(){Az.sostituisci(a)};d.querySelector("[data-no]").onclick=function(){d.remove()};
   }
   /* cambio a mano: si tocca chi esce nell'elenco, poi chi entra tra i panchinari. Prima chi gioca nello stesso reparto, poi il più in forma */
   function sostituto(id){
-    var q=Az.distinta(),e=q&&q.campo.filter(function(x){return x.id===id})[0],d=P.scelte.querySelector(".consiglio");if(d)d.remove();if(!e)return;
-    function suo(x){return x.r===e.p?2:x.r2===e.p?1:0}
-    var B=q.panchina.filter(function(x){return (x.r==="P")===(e.p==="P")}).sort(function(a,b){return suo(b)-suo(a)||b.v-a.v});
+    var q=Az.candidati(id),e=q&&q.esce,d=P.scelte.querySelector(".consiglio");if(d)d.remove();if(!e)return;
+    function suo(x){return x.modulo?0:x.come===""?3:x.come==="fuori"?1:2}
+    var B=q.entra.sort(function(a,b){return suo(b)-suo(a)||b.v-a.v});
     d=document.createElement("div");d.className="consiglio "+D.mia;d.setAttribute("role","group");d.setAttribute("aria-label","Chi entra al posto di "+e.n);
-    d.innerHTML='<span>'+ico("giu")+'<span class="sr">esce</span><b>'+esc(e.n)+'</b><small>'+RUO[e.p][1]+", "+e.v+'</small></span><span>'+ico("su")+(B.length?"Chi entra?":"Nessuno in panchina per questo ruolo.")+'</span><div class="scelta">'
-      +B.map(function(x){return '<button data-entra="'+esc(x.id)+'"><i>'+RUO[x.r][0]+(x.r2?"/"+RUO[x.r2][0]:"")+'</i>'+esc(x.n)+'<b>'+x.v+'</b></button>'}).join("")+'</div><div class="bt"><button data-no>Annulla</button></div>';
+    d.innerHTML=uomo("giu",e)+'<p class="chi">'+(B.length?"Chi entra? Il numero è quanto vale nel posto che prende.":"Nessuno in panchina per questo ruolo.")+'</p><div class="scelta">'
+      +B.map(function(x){return '<button data-entra="'+esc(x.id)+'">'+corpo(x,x.v-e.v)+'</button>'}).join("")+'</div><div class="bt"><button data-no>Annulla</button></div>';
     P.scelte.appendChild(d);d.querySelector("[data-no]").onclick=function(){d.remove()};
     Array.prototype.forEach.call(d.querySelectorAll("[data-entra]"),function(b){b.onclick=function(){var x=Az.cambio(id,b.getAttribute("data-entra"));if(x){var y=d.querySelector(".err")||d.appendChild(document.createElement("span"));y.className="err";y.setAttribute("role","alert");y.textContent="Cambio non possibile: "+x+"."}}});
     var f=d.querySelector("button");if(f)f.focus({preventScroll:true});

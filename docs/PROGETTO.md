@@ -47,6 +47,7 @@ Classifiche aggiornate al **21 dicembre 2026** (Wikipedia in inglese): 16 giorna
 
 ### Pagina
 - In alto: nazione (con bandiera, flag-icons MIT, incorporate) → serie.
+- **Formazione** (rifatta il 22 dicembre 2026, chiesto dall'utente): campo stretto e alto a sinistra, con le tessere dello stesso reparto sfalsate, a destra tutti i giocatori, prima i titolari e poi le riserve, con condizione, valore, presenze, voto medio, gol e assist. Si cambia toccando due giocatori, sul campo o nell'elenco, in qualunque ordine. Le tabelle con più di 12 righe tengono ferma l'intestazione (`intestazioni` in `page.html`).
 - Vista **Campionato**: classifica, risultati per giornata (con la settimana), comandi (giornata, +5, fino alla fine, stagione successiva), spareggi e promozioni a fine anno, sezioni chiuse "Albo d'oro e movimenti", "Partita salvata" e "Overall delle squadre".
 - Vista **Test e metodo**: banco di prova 1000 stagioni, partita tra due squadre qualsiasi di leghe diverse, spiegazione del metodo.
 - Un seed per tutta la storia: stesso seed = stessi calendari, risultati e stagioni, anche dopo aver ricaricato un salvataggio.
