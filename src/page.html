@@ -867,7 +867,7 @@ function presenta(x,note){
     return '<div class="tv-r"><em>'+t+'</em><b'+(d>0?' class="su"':'')+'>'+f(h)+'</b><i aria-hidden="true"><u><s style="--w:'+w(h)+'"></s></u><u><s style="--w:'+w(a)+'"></s></u></i><b'+(d<0?' class="su"':'')+'>'+f(a)+'</b></div>'}
   var h=dati(x.h),a=dati(x.a),C=Colori.coppia(x.h,x.a).scuro,t=gara(x).split(" · ");
   return '<section class="tv" style="--c1:'+C[0]+';--c2:'+C[1]+'" aria-label="Prossima partita"><div class="tv-n"><b>'+esc(t[0])+'</b><span>'+esc(t.slice(1).join(" · "))+'</span><span>Settimana '+x.sett+' · '+luogoL(x)+'</span></div>'
-    +'<div class="tv-s">'+lato(h)+'<div class="tv-v">VS</div>'+lato(a)+'</div><div class="tv-c">'+riga("Undici di oggi, valore medio",h.un,a.un,20,90,fmt)+riga("Overall a inizio stagione",h.ovr,a.ovr,30,100,String)+riga("Gol fatti a partita",h.gf,a.gf,0,3,fmt)+riga("Gol subiti a partita",h.gs,a.gs,0,3,fmt,true)+'</div>'
+    +'<div class="tv-s">'+lato(h)+'<div class="tv-v">VS</div>'+lato(a)+'</div><div class="tv-c">'+riga("Undici di oggi, valore medio",h.un,a.un,10,95,fmt)+riga("Overall a inizio stagione",h.ovr,a.ovr,30,100,String)+riga("Gol fatti a partita",h.gf,a.gf,0,3,fmt)+riga("Gol subiti a partita",h.gs,a.gs,0,3,fmt,true)+'</div>'
     +note.filter(Boolean).map(function(y){return '<p class="tv-i">'+y+'</p>'}).join("")
     +'<div class="tv-a"><button id="cGio" class="vai">Vai alla partita</button><button id="cSim">Solo il risultato</button></div></section>';
 }
