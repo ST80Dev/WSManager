@@ -1,4 +1,4 @@
-<title>Simulatore Campionati</title>
+<title>World Soccer Manager</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /* Layout: testata fissa con selettore lega; tabellone + risultati affiancati da 860px; strumenti di analisi a scomparsa sotto */
@@ -26,7 +26,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-heig
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding:10px 16px}
 .brandrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h1{font-family:var(--font-display);font-weight:700;font-size:clamp(21px,5.5vw,28px);letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1}
-h1 .yr{color:var(--accent)}
+.logo{font-size:clamp(21px,7.4vw,38px);letter-spacing:.015em;white-space:nowrap;position:relative;--lw:#1D5FAE;--ls:#0B7A50;--lm:#B3450F}
+.logo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.logo .lw{color:var(--lw)}.logo .ls{color:var(--ls)}.logo .lm{color:var(--lm)}
+.logo .lo{width:.86em;height:.86em;vertical-align:-.045em;margin:0 .035em}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{--lw:#6FB1F5;--ls:#4CC695;--lm:#F2A541}}
+:root[data-theme="dark"] .logo{--lw:#6FB1F5;--ls:#4CC695;--lm:#F2A541}
 .sub{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 
 .topnav{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -192,7 +197,7 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
 <header class="top">
   <div class="topnav">
     <div class="brandrow">
-      <h1>Simulatore <span class="yr">Campionati</span></h1>
+      <h1 class="logo"><span class="sr">World Soccer Manager</span><span aria-hidden="true"><span class="lw">W<svg class="lo" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="lo-c"><circle cx="12" cy="12" r="11"/></clipPath><radialGradient id="lo-g" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#04122B" stop-opacity=".55"/></radialGradient></defs><g clip-path="url(#lo-c)"><path d="M0 0h24v24H0z" fill="#12356B"/><g transform="rotate(-9 12 12)"><g transform="translate(0.25 0.25) scale(.94)"><path d="M0 0h8v8H0z" fill="#1F5FA8"/><path d="M2.600 0h1.600v8H2.600zM0 3.200h8v1.600H0z" fill="#FFCD00"/></g><g transform="translate(8.25 0.25) scale(.94)"><path d="M0 0.00h8v2.72H0z" fill="#1B1B1B"/><path d="M0 2.67h8v2.72H0z" fill="#D9202E"/><path d="M0 5.33h8v2.72H0z" fill="#FFCC00"/></g><g transform="translate(16.25 0.25) scale(.94)"><path d="M0 0h8v8H0z" fill="#fff"/><path d="M3.200 0h1.600v8H3.200zM0 3.200h8v1.600H0z" fill="#D01C33"/></g><g transform="translate(0.25 8.25) scale(.94)"><path d="M0.00 0h2.72v8h-2.72z" fill="#0B8F4D"/><path d="M2.67 0h2.72v8h-2.72z" fill="#fff"/><path d="M5.33 0h2.72v8h-2.72z" fill="#D3283A"/></g><g transform="translate(8.25 8.25) scale(.94)"><path d="M0 0h8v8H0z" fill="#0A9A48"/><path d="M4 .8L7.500 4 4 7.200.5 4z" fill="#FFDD00"/><circle cx="4" cy="4" r="1.500" fill="#20408F"/></g><g transform="translate(16.25 8.25) scale(.94)"><path d="M0 0h8v8H0z" fill="#fff"/><circle cx="4" cy="4" r="2.300" fill="#C8102E"/></g><g transform="translate(0.25 16.25) scale(.94)"><path d="M0 0h8v8H0z" fill="#C8152B"/><path d="M0 2h8v4H0z" fill="#FFC61E"/></g><g transform="translate(8.25 16.25) scale(.94)"><path d="M0.00 0h2.72v8h-2.72z" fill="#1F3F94"/><path d="M2.67 0h2.72v8h-2.72z" fill="#fff"/><path d="M5.33 0h2.72v8h-2.72z" fill="#E0303C"/></g><g transform="translate(16.25 16.25) scale(.94)"><path d="M0 0.00h8v2.72H0z" fill="#74ACDF"/><path d="M0 2.67h8v2.72H0z" fill="#fff"/><path d="M0 5.33h8v2.72H0z" fill="#74ACDF"/></g></g><path d="M12 1v22M1 12h22M12 1C5.500 6 5.500 18 12 23M12 1c6.500 5 6.500 17 0 22M2.600 6.200c5 2.600 13.800 2.600 18.800 0M2.600 17.800c5-2.600 13.800-2.600 18.800 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".55"/><circle cx="12" cy="12" r="11" fill="url(#lo-g)"/></g><circle cx="12" cy="12" r="11" fill="none" stroke="#1D5FAE" stroke-width="1.600"/></svg>rld</span> <span class="ls">S<svg class="lo" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="lo-p"><circle cx="12" cy="12" r="11"/></clipPath><radialGradient id="lo-h" cx=".36" cy=".3" r=".8"><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0B1A14" stop-opacity=".35"/></radialGradient></defs><circle cx="12" cy="12" r="11" fill="#fff"/><g clip-path="url(#lo-p)"><path d="M12.00 8.00L15.80 10.76L14.35 15.24L9.65 15.24L8.20 10.76ZM12.00 5.00L8.01 2.10L9.53 -2.60L14.47 -2.60L15.99 2.10ZM18.66 9.84L20.18 5.14L25.12 5.14L26.65 9.84L22.65 12.74ZM16.11 17.66L21.05 17.66L22.58 22.36L18.58 25.26L14.59 22.36ZM7.89 17.66L9.41 22.36L5.42 25.26L1.42 22.36L2.95 17.66ZM5.34 9.84L1.35 12.74L-2.65 9.84L-1.12 5.14L3.82 5.14Z" fill="#16211C"/><path d="M12.00 8.00L12.00 4.80M15.80 10.76L18.85 9.78M14.35 15.24L16.23 17.82M9.65 15.24L7.77 17.82M8.20 10.76L5.15 9.78" stroke="#16211C" stroke-width="1"/></g><circle cx="12" cy="12" r="11" fill="url(#lo-h)"/><circle cx="12" cy="12" r="11" fill="none" stroke="#16211C" stroke-width="1.400"/></svg>ccer</span> <span class="lm">Manager</span></span></h1>
       <div class="sub">16 leghe · 322 squadre</div>
     </div>
     <div class="views" role="tablist" aria-label="Sezioni">

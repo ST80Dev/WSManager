@@ -1,4 +1,4 @@
-<title>Simulatore Campionati</title>
+<title>World Soccer Manager</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /* Layout: testata fissa con selettore lega; tabellone + risultati affiancati da 860px; strumenti di analisi a scomparsa sotto */
@@ -26,7 +26,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-heig
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding:10px 16px}
 .brandrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h1{font-family:var(--font-display);font-weight:700;font-size:clamp(21px,5.5vw,28px);letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1}
-h1 .yr{color:var(--accent)}
+.logo{font-size:clamp(21px,7.4vw,38px);letter-spacing:.015em;white-space:nowrap;position:relative;--lw:#1D5FAE;--ls:#0B7A50;--lm:#B3450F}
+.logo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.logo .lw{color:var(--lw)}.logo .ls{color:var(--ls)}.logo .lm{color:var(--lm)}
+.logo .lo{width:.86em;height:.86em;vertical-align:-.045em;margin:0 .035em}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{--lw:#6FB1F5;--ls:#4CC695;--lm:#F2A541}}
+:root[data-theme="dark"] .logo{--lw:#6FB1F5;--ls:#4CC695;--lm:#F2A541}
 .sub{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 
 .topnav{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -192,7 +197,7 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
 <header class="top">
   <div class="topnav">
     <div class="brandrow">
-      <h1>Simulatore <span class="yr">Campionati</span></h1>
+      <h1 class="logo"><!--LOGO--></h1>
       <div class="sub">16 leghe · 322 squadre</div>
     </div>
     <div class="views" role="tablist" aria-label="Sezioni">
