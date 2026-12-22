@@ -1,4 +1,4 @@
-// Classifiche di Spagna, Germania e Francia, generate da studi/europa/genera.py (fonte: Wikipedia, 21 dicembre 2026).
+// Classifiche dei campionati europei aggiunti dopo Italia e Inghilterra, generate da studi/europa/genera.py (fonte: Wikipedia, 21 dicembre 2026).
 // Squadra,P,V,N,S,GF,GS. I punti si ricavano da vittorie e pareggi: penalizzazioni escluse.
 const T={
 ESP_1_27:`Barcelona,18,17,0,1,71,18
@@ -539,6 +539,302 @@ Troyes,38,9,14,15,42,50
 Quevilly-Rouen,38,7,17,14,51,55
 Concarneau,38,10,8,20,39,57
 Valenciennes,38,6,11,21,26,54`,
+POR_1_27:`Porto,15,14,1,0,38,12
+Benfica,15,13,1,1,46,14
+Sporting CP,14,9,3,2,31,15
+Santa Clara,15,7,5,3,21,13
+Gil Vicente,15,7,3,5,15,14
+Arouca,15,6,5,4,17,13
+Braga,14,6,3,5,19,17
+Académico de Viseu,14,6,3,5,18,19
+Alverca,15,5,3,7,21,21
+Famalicão,15,4,5,6,23,25
+Nacional,15,5,2,8,15,25
+Moreirense,15,4,4,7,18,27
+Vitória Guimarães,15,3,6,6,15,15
+Estrela da Amadora,15,3,6,6,22,27
+Rio Ave,15,3,3,9,15,32
+Casa Pia,15,2,5,8,10,25
+Marítimo,14,2,3,9,14,29
+Estoril,13,1,3,9,8,23`,
+POR_1_26:`Porto,34,28,4,2,66,18
+Sporting CP,34,25,7,2,89,24
+Benfica,34,23,11,0,74,25
+Braga,34,16,11,7,64,36
+Famalicão,34,15,11,8,42,29
+Gil Vicente,34,13,11,10,47,38
+Moreirense,34,12,7,15,37,49
+Vitória Guimarães,34,12,6,16,39,51
+Arouca,34,12,6,16,47,64
+Estoril,34,10,9,15,54,57
+Alverca,34,10,9,15,35,52
+Santa Clara,34,9,9,16,32,41
+Rio Ave,34,8,12,14,35,57
+Nacional,34,9,7,18,37,45
+Estrela da Amadora,34,6,12,16,38,56
+Casa Pia,34,6,12,16,31,57
+Tondela,34,6,10,18,27,55
+AVS,34,3,12,19,27,67`,
+POR_1_25:`Sporting CP,34,25,7,2,88,27
+Benfica,34,25,5,4,84,28
+Porto,34,22,5,7,65,30
+Braga,34,19,9,6,55,30
+Santa Clara,34,17,6,11,36,32
+Vitória Guimarães,34,14,12,8,47,37
+Famalicão,34,12,11,11,44,39
+Estoril,34,12,10,12,48,53
+Casa Pia,34,12,9,13,39,44
+Moreirense,34,10,10,14,42,50
+Arouca,34,9,11,14,35,49
+Rio Ave,34,9,11,14,39,55
+Gil Vicente,34,8,10,16,34,47
+Nacional,34,9,7,18,32,50
+Estrela da Amadora,34,7,8,19,24,50
+Farense,34,6,9,19,25,46
+AVS,34,5,12,17,25,60
+Boavista,34,6,6,22,24,59`,
+POR_1_24:`Sporting CP,34,29,3,2,96,29
+Benfica,34,25,5,4,77,28
+Porto,34,22,6,6,63,27
+Braga,34,21,5,8,71,50
+Vitória Guimarães,34,19,6,9,52,38
+Moreirense,34,16,7,11,36,35
+Arouca,34,13,7,14,54,50
+Famalicão,34,10,12,12,37,41
+Casa Pia,34,10,8,16,38,50
+Farense,34,10,7,17,46,51
+Rio Ave,34,6,19,9,38,43
+Gil Vicente,34,9,9,16,42,52
+Estoril,34,9,6,19,49,58
+Estrela da Amadora,34,7,12,15,33,53
+Boavista,34,7,11,16,39,62
+Portimonense,34,8,8,18,39,72
+Vizela,34,5,11,18,36,66
+Chaves,34,5,8,21,31,72`,
+POR_2_27:`Lusitânia Lourosa,14,8,5,1,25,13
+Benfica B,14,8,4,2,21,12
+Sporting CP B,14,8,2,4,23,16
+Penafiel,15,7,4,4,27,17
+Académica,15,7,4,4,22,17
+Farense,15,6,3,6,19,19
+Tondela,15,6,3,6,19,19
+AVS,15,4,7,4,18,18
+União de Leiria,14,5,4,5,19,19
+Vizela,15,5,4,6,20,21
+Leixões,15,5,4,6,20,22
+Portimonense,14,5,4,5,9,12
+Torreense,14,3,7,4,15,17
+Chaves,14,4,3,7,18,27
+Amarante,15,3,5,7,14,19
+Felgueiras,14,1,9,4,17,20
+Porto B,13,3,3,7,14,24
+Feirense,15,2,5,8,8,16`,
+POR_2_26:`Marítimo,34,20,6,8,50,29
+Académico de Viseu,34,17,8,9,58,33
+Torreense,34,18,5,11,46,33
+Porto B,34,15,6,13,41,42
+Vizela,34,14,9,11,39,40
+União de Leiria,34,13,11,10,52,46
+Leixões,34,15,5,14,46,55
+Feirense,34,12,10,12,37,40
+Chaves,34,13,6,15,42,40
+Benfica B,34,11,11,12,43,44
+Felgueiras,34,11,11,12,34,38
+Lusitânia Lourosa,34,11,10,13,44,52
+Sporting CP B,34,13,3,18,41,34
+Penafiel,34,11,8,15,37,39
+Farense,34,10,10,14,31,37
+Portimonense,34,11,7,16,39,49
+Paços de Ferreira,34,9,12,13,34,48
+Oliveirense,34,8,10,16,34,49`,
+POR_2_25:`Tondela,34,17,13,4,58,35
+Alverca,34,17,12,5,58,34
+Vizela,34,17,11,6,50,30
+Benfica B,34,15,10,9,53,38
+Torreense,34,15,9,10,49,42
+União de Leiria,34,15,7,12,49,37
+Chaves,34,14,9,11,40,34
+Feirense,34,13,10,11,35,34
+Felgueiras,34,11,13,10,43,38
+Académico de Viseu,34,11,12,11,43,41
+Penafiel,34,12,9,13,45,47
+Marítimo,34,10,13,11,42,48
+Leixões,34,10,11,13,37,42
+Porto B,34,8,11,15,36,47
+Portimonense,34,9,7,18,38,54
+Paços de Ferreira,34,9,6,19,34,50
+Oliveirense,34,7,8,19,30,64
+Mafra,34,6,9,19,29,54`,
+POR_2_24:`Santa Clara,34,21,10,3,48,19
+Nacional,34,21,8,5,66,35
+Marítimo,34,18,10,6,52,29
+AVS,34,20,4,10,47,31
+Paços de Ferreira,34,14,10,10,42,35
+Tondela,34,12,13,9,46,43
+Torreense,34,13,9,12,40,37
+Benfica B,34,12,9,13,48,48
+Porto B,34,12,8,14,51,51
+Mafra,34,11,11,12,37,39
+Académico de Viseu,34,9,16,9,36,38
+União de Leiria,34,11,9,14,44,40
+Penafiel,34,11,6,17,31,39
+Leixões,34,7,16,11,29,38
+Oliveirense,34,8,10,16,37,54
+Feirense,34,8,7,19,31,49
+Länk Vilaverdense,34,8,4,22,30,59
+Belenenses,34,6,8,20,28,59`,
+NED_1_27:`PSV Eindhoven,17,13,2,2,55,18
+Ajax,17,10,6,1,43,18
+Heerenveen,17,10,4,3,34,19
+Twente,16,10,3,3,39,17
+AZ,17,9,3,5,34,22
+Feyenoord,17,7,5,5,45,32
+Fortuna Sittard,17,6,6,5,23,25
+NEC,17,6,5,6,28,26
+Groningen,17,6,5,6,40,39
+Go Ahead Eagles,17,5,6,6,28,38
+Excelsior,16,6,2,8,23,34
+Cambuur,17,5,4,8,33,37
+Utrecht,17,5,4,8,28,44
+PEC Zwolle,17,4,5,8,17,29
+Sparta Rotterdam,16,4,4,8,26,40
+Telstar,17,3,5,9,23,35
+ADO Den Haag,16,2,4,10,19,35
+Willem II,17,1,5,11,15,45`,
+NED_1_26:`PSV Eindhoven,34,27,3,4,101,45
+Feyenoord,34,19,8,7,70,44
+NEC,34,16,11,7,77,53
+Twente,34,15,13,6,59,40
+Ajax,34,14,14,6,62,41
+Utrecht,34,15,8,11,55,42
+AZ,34,14,10,10,58,51
+Heerenveen,34,14,9,11,57,53
+Groningen,34,14,6,14,49,45
+Sparta Rotterdam,34,12,7,15,40,62
+Fortuna Sittard,34,11,6,17,49,63
+Go Ahead Eagles,34,8,14,12,54,53
+Excelsior,34,10,8,16,43,56
+Telstar,34,9,10,15,49,55
+PEC Zwolle,34,9,10,15,44,71
+Volendam,34,8,8,18,35,55
+NAC Breda,34,6,11,17,35,58
+Heracles Almelo,34,5,4,25,35,85`,
+NED_1_25:`PSV Eindhoven,34,25,4,5,103,39
+Ajax,34,24,6,4,67,32
+Feyenoord,34,20,8,6,76,38
+Utrecht,34,18,10,6,62,45
+AZ,34,16,9,9,58,37
+Twente,34,15,9,10,62,49
+Go Ahead Eagles,34,14,9,11,57,55
+NEC,34,12,7,15,51,46
+Heerenveen,34,12,7,15,42,57
+PEC Zwolle,34,10,11,13,43,51
+Fortuna Sittard,34,11,8,15,37,54
+Sparta Rotterdam,34,9,12,13,39,43
+Groningen,34,10,9,15,40,53
+Heracles Almelo,34,9,11,14,42,63
+NAC Breda,34,8,9,17,34,58
+Willem II,34,6,8,20,34,56
+RKC Waalwijk,34,6,7,21,44,74
+Almere City,34,4,10,20,23,64`,
+NED_1_24:`PSV Eindhoven,34,29,4,1,111,21
+Feyenoord,34,26,6,2,92,26
+Twente,34,21,6,7,69,36
+AZ,34,19,8,7,70,39
+Ajax,34,15,11,8,74,61
+NEC,34,14,11,9,68,51
+Utrecht,34,13,11,10,49,47
+Sparta Rotterdam,34,14,7,13,51,48
+Go Ahead Eagles,34,12,10,12,47,46
+Fortuna Sittard,34,9,11,14,37,56
+Heerenveen,34,10,7,17,53,70
+PEC Zwolle,34,9,9,16,45,67
+Almere City,34,7,13,14,33,59
+Heracles Almelo,34,9,6,19,41,74
+RKC Waalwijk,34,7,8,19,38,56
+Excelsior,34,6,11,17,50,73
+Vitesse,34,6,6,22,30,74
+Volendam,34,4,7,23,34,88`,
+NED_2_27:`Heracles Almelo,20,16,3,1,66,21
+NAC Breda,20,12,4,4,43,27
+Almere City,20,11,1,8,44,27
+RKC Waalwijk,20,8,8,4,44,25
+VVV-Venlo,20,10,2,8,45,39
+Roda JC Kerkrade,20,9,4,7,25,24
+TOP Oss,20,9,2,9,33,26
+Volendam,20,9,2,9,41,34
+Emmen,20,9,2,9,35,43
+Jong Ajax,20,7,6,7,38,44
+De Graafschap,20,8,3,9,27,36
+MVV Maastricht,20,8,2,10,26,47
+Vitesse,20,7,3,10,26,29
+Helmond Sport,20,7,3,10,38,45
+Den Bosch,20,6,6,8,31,39
+Jong AZ,20,7,2,11,38,41
+Jong PSV,20,6,5,9,29,36
+Eindhoven,20,7,2,11,26,41
+Jong FC Utrecht,20,6,2,12,34,45
+Dordrecht,20,5,4,11,26,46`,
+NED_2_26:`ADO Den Haag,38,29,2,7,90,37
+Cambuur,38,23,9,6,75,48
+Willem II,38,20,8,10,59,42
+De Graafschap,38,18,9,11,74,58
+Almere City,38,18,4,16,78,63
+RKC Waalwijk,38,16,10,12,71,59
+Vitesse,38,15,11,12,64,55
+Jong PSV,38,17,5,16,66,64
+Roda JC Kerkrade,38,14,13,11,59,54
+Den Bosch,38,14,9,15,65,69
+Dordrecht,38,12,11,15,48,56
+Eindhoven,38,14,5,19,51,69
+Jong FC Utrecht,38,12,10,16,58,62
+VVV-Venlo,38,13,6,19,50,58
+Emmen,38,12,9,17,58,72
+TOP Oss,38,11,11,16,54,64
+Jong AZ,38,12,4,22,61,76
+Helmond Sport,38,10,9,19,42,62
+MVV Maastricht,38,9,11,18,41,73
+Jong Ajax,38,9,8,21,50,73`,
+NED_2_25:`Volendam,38,26,4,8,87,48
+Excelsior,38,22,8,8,74,38
+Cambuur,38,22,5,11,63,42
+ADO Den Haag,38,20,10,8,69,47
+Dordrecht,38,20,8,10,69,46
+De Graafschap,38,19,8,11,73,50
+Telstar,38,17,10,11,69,47
+Emmen,38,17,5,16,56,53
+Den Bosch,38,15,10,13,53,48
+Jong AZ,38,14,10,14,69,63
+Eindhoven,38,14,9,15,58,64
+Roda JC Kerkrade,38,13,10,15,49,57
+Helmond Sport,38,12,10,16,52,60
+Vitesse,38,11,11,16,54,73
+VVV-Venlo,38,11,8,19,43,69
+MVV Maastricht,38,10,10,18,52,59
+TOP Oss,38,8,14,16,31,60
+Jong Ajax,38,9,9,20,37,52
+Jong PSV,38,8,6,24,55,86
+Jong FC Utrecht,38,4,11,23,31,82`,
+NED_2_24:`Willem II,38,23,10,5,77,35
+Groningen,38,22,9,7,71,30
+Roda JC Kerkrade,38,21,12,5,69,34
+Dordrecht,38,18,15,5,74,51
+ADO Den Haag,38,17,12,9,72,50
+De Graafschap,38,19,6,13,61,52
+Emmen,38,17,6,15,59,60
+NAC Breda,38,15,11,12,63,56
+MVV Maastricht,38,16,8,14,64,60
+Jong AZ,38,16,8,14,62,61
+Helmond Sport,38,14,9,15,52,55
+VVV-Venlo,38,13,9,16,53,58
+Cambuur,38,13,8,17,71,74
+Eindhoven,38,9,16,13,45,57
+Jong Ajax,38,10,10,18,54,69
+Jong PSV,38,11,7,20,63,81
+Telstar,38,9,8,21,47,68
+TOP Oss,38,10,4,24,32,66
+Den Bosch,38,8,9,21,38,68
+Jong FC Utrecht,38,5,11,22,32,74`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};

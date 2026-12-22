@@ -226,7 +226,7 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
   <div class="topnav">
     <div class="brandrow">
       <h1 class="logo"><!--LOGO--></h1>
-      <div class="sub">16 leghe · 322 squadre</div>
+      <div class="sub">/*QUANTE*/</div>
     </div>
     <div class="views" role="tablist" aria-label="Sezioni">
       <button role="tab" id="vHome" aria-selected="true">Home</button>
@@ -371,7 +371,7 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
 "use strict";
 var LEAGUES=/*DATA*/;
 var FUORI=/*FUORI*/;
-var ORDER=["ITA_A","ITA_B","ENG_1","ENG_2","ENG_3","ENG_4","ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2","BRA_A","BRA_B","SMR"];
+var ORDER=["ITA_A","ITA_B","ENG_1","ENG_2","ENG_3","ENG_4","ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2","POR_1","POR_2","NED_1","NED_2","BRA_A","BRA_B","SMR"];
 /* indice 0-100: 0 = livello teorico sotto qualunque campionato reale (l'ultima di San Marino vale circa 15), 100 = migliore squadra al mondo (stima). Lineare sulla scala interna */
 var IDX_LO=-88.2, IDX_HI=110, IDX_K=(IDX_HI-IDX_LO)/100;
 function idx(R){return Math.max(0,Math.min(100,(R-IDX_LO)/IDX_K))}
@@ -424,7 +424,7 @@ function salva(){
 function carica(fine){
   if(!DB)return fine(null);
   try{var q=DB.transaction("partite").objectStore("partite").get("auto");
-    q.onsuccess=function(){var w=null;try{w=q.result?World.aggiorna(JSON.parse(q.result),origini(),FUORI):null}catch(e){}fine(w&&!Carriera.controlla(w,LEAGUES)?w:null)};q.onerror=function(){fine(null)};
+    q.onsuccess=function(){var w=null;try{w=q.result?Carriera.aggiorna(JSON.parse(q.result),origini(),FUORI):null}catch(e){}fine(w&&!Carriera.controlla(w,LEAGUES)?w:null)};q.onerror=function(){fine(null)};
   }catch(e){fine(null)}
 }
 function infoSalva(){$("salInfo").textContent=salvaOk===false?"Questo browser non permette il salvataggio automatico: usa «Salva su file» prima di chiudere la pagina."
@@ -437,7 +437,7 @@ function esporta(){
 function importa(file){
   if(file.size>5e6){$("salMsg").textContent="File troppo grande: non è un salvataggio del gioco.";return}
   var r=new FileReader();r.onload=function(){
-    var w=null,err;try{w=World.aggiorna(JSON.parse(r.result),origini(),FUORI)}catch(e){}
+    var w=null,err;try{w=Carriera.aggiorna(JSON.parse(r.result),origini(),FUORI)}catch(e){}
     err=w?Carriera.controlla(w,LEAGUES):"non è un salvataggio del gioco";
     if(err){$("salMsg").textContent="File non caricato: "+err+".";return}
     W=w;vista={};Prova=null;nuovaCar=false;collega();dopo();rinfresca();$("salMsg").textContent="Partita ripresa.";};
@@ -876,7 +876,7 @@ function renderEur(){
     var te=function(l){return '<div class="tablebox"><table><thead><tr><th></th><th class="l" style="padding-left:7px">'+l+'</th>'+an.map(function(x){return '<th class="opt">'+x+'</th>'}).join("")+'<th>Totale</th></tr></thead><tbody>'};
     var pc=R.club.map(function(x){return x.n}).indexOf(mio),el=R.club.slice(0,30).map(function(x,i){return tr(x,i,Stemmi.di(x.n,"p")+esc(x.n)+'<small>'+x.c+'</small>',x.n===mio)}).join("")+(pc>=30?tr(R.club[pc],pc,Stemmi.di(mio,"p")+esc(mio)+'<small>'+R.club[pc].c+'</small>',true):"");
     h+=det("eRan","Ranking","club e federazioni, ultime cinque stagioni",'<p>Il ranking dei club decide le fasce; le due federazioni migliori della stagione portano una squadra in più in Champions l\'anno dopo. Gli altri posti restano quelli del 2026-27. Per i club fuori dai primi 25 le stagioni passate sono il totale vero diviso in parti uguali.</p><div class="cols pari"><section><h2>Club</h2>'+te("Club")+el+'</tbody></table></div></section><section><h2>Federazioni</h2>'+te("Federazione")+R.naz.slice(0,30).map(function(x,i){return tr(x,i,esc(x.nome),false)}).join("")+'</tbody></table></div></section></div>');
-    if(W.fine){var A=Coppe.accesso(W,LEAGUES),noi=["ITA","ENG","ESP","GER","FRA","SMR"],righe=noi.map(function(c){function el(l){return l.filter(function(x){return x.c===c}).map(function(x){return '<span style="white-space:nowrap">'+Stemmi.di(x.n,"p")+esc(x.n)+'</span>'}).join("<br>")||"–"}
+    if(W.fine){var A=Coppe.accesso(W,LEAGUES),noi=Coppe.simulate(),righe=noi.map(function(c){function el(l){return l.filter(function(x){return x.c===c}).map(function(x){return '<span style="white-space:nowrap">'+Stemmi.di(x.n,"p")+esc(x.n)+'</span>'}).join("<br>")||"–"}
         return '<tr><td class="club">'+esc(Coppe.NAZ[c])+'</td><td class="l" style="white-space:normal">'+el(A.CL)+'</td><td class="l" style="white-space:normal">'+el(A.C.concat(A.P))+'</td><td class="l" style="white-space:normal">'+el(A.EL.concat(A.E))+'</td><td class="l" style="white-space:normal">'+el(A.K)+'</td></tr>'}).join("");
       h+=det("eQua","Qualificate per la prossima stagione","posto in più in Champions: "+A.extra.map(function(c){return esc(Coppe.NAZ[c])}).join(" e "),'<div class="tablebox"><table><thead><tr><th class="l">Federazione</th><th class="l">Champions League</th><th class="l">Champions, preliminari</th><th class="l">Europa League</th><th class="l">Conference League</th></tr></thead><tbody>'+righe+'</tbody></table></div><p>Le coppe nazionali non ci sono ancora: il posto della vincitrice va a chi segue in campionato.</p>')}
     if(eu.albo.length)h+=det("eAlb","Albo d\'oro","vincitrici e finaliste",'<div class="tablebox"><table><thead><tr><th class="l">Stagione</th>'+Coppe.COPPE.map(function(c){return '<th class="l">'+Coppe.NOMI[c]+'</th>'}).join("")+'</tr></thead><tbody>'+eu.albo.slice().reverse().map(function(x){return '<tr><td class="l">'+annoDi("ITA_A",x.anno)+'</td>'+Coppe.COPPE.map(function(c){return '<td class="l" style="white-space:normal">'+Stemmi.di(x.c[c][0],"p")+'<b>'+esc(x.c[c][0])+'</b> <small>su '+esc(x.c[c][1])+' '+esc(x.c[c][2])+'</small></td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>')}
@@ -964,7 +964,7 @@ function renderForze(){
   var rows=L.teams.map(function(t,i){return{t:t,f:st.teams[i]}}).sort(function(a,b){return ovr(b.t)-ovr(a.t)});
   function sg(x){x=Math.round(x/IDX_K);return'<span class="'+(x>0?"posv":(x<0?"neg":""))+'">'+(x>0?"+":"")+x+'</span>'}
   var tb=rows.map(function(r){var t=r.t,f=r.f;
-    var base=!t.gcur?(W.anno?"evoluzione simulata, stagione "+(W.anno+1):""):t.curLbl?(t.gcur+" partite "+t.curLbl):(t.gcur+" partite "+L.season+(t.prev?" + "+t.gprev+" "+t.prev:" + stima neopromossa dalla C")+(t.older?" + "+t.older+(t.older>1?" stagioni":" stagione")+" precedenti":""));
+    var base=!t.gcur?(W.anno?"evoluzione simulata, stagione "+(W.anno+1):""):t.curLbl?(t.gcur+" partite "+t.curLbl):(t.gcur+" partite "+L.season+(t.prev?" + "+t.gprev+" "+t.prev:" + stima neopromossa dalla serie inferiore")+(t.older?" + "+t.older+(t.older>1?" stagioni":" stagione")+" precedenti":""));
     return'<tr><td class="club">'+esc(t.n)+'</td><td class="pt">'+n0(ovr(t))+'</td><td>'+n0(idx(t.attAbs))+'</td><td>'+n0(idx(t.difAbs))+'</td>'
       +'<td>'+n0(idx(t.qualAbs))+'</td><td>'+(t.blas===undefined?'–':n0(idx(t.blas)))+'</td><td class="opt">'+sg(t.qr)+'</td><td>'+sg(f.fa)+' / '+sg(f.fd)+'</td><td class="l opt" style="font-size:12px;color:var(--muted)">'+esc(base)+'</td></tr>'}).join("");
   $("ovrOut").innerHTML='<div class="tablebox"><table><thead><tr><th class="l" style="padding-left:7px">'+esc(lgName(L))+'</th><th>Overall</th><th>Attacco</th><th>Difesa</th><th>Qualità</th><th title="Forza storica del club">Blasone</th><th class="opt">Punti oltre i gol</th><th>Forma stagione</th><th class="l opt">Base dati</th></tr></thead><tbody>'+tb+'</tbody></table></div>'
