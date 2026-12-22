@@ -47,7 +47,7 @@ node src/build.js
 ```
 
 ## 5. Controlli finali
-- `bash studi/europa/prove.sh $C/prove BEL`: tutte le prove in parallelo, più `check.js` e `decenni.js` del paese (circa 2 minuti).
+- `bash studi/europa/prove.sh $C/prove BEL`: tutte le prove in parallelo, più `check.js` e `decenni.js` del paese (circa 2 minuti senza rose; con le rose `carriera_test` ne chiede parecchi).
 - `node studi/europa/salvataggi_vecchi.js prova $C/salv`: ogni salvataggio si apre, riceve il paese, tiene le coppe in corso e va avanti due stagioni.
 - `node studi/europa/pagina.js $C/img Belgio --salvataggio $C/salv/salv_3_22.json`: computer e telefono. Guardare le immagini, non solo l'esito.
 - `ratings.json` e `blasone.json` dei paesi già presenti devono restare identici.
@@ -64,6 +64,9 @@ node src/build.js
 - **football-data.co.uk** risponde con un reindirizzamento: `curl -L`.
 - **Rete**: `knvb.nl`, `vi.nl` e `commons.wikimedia.org` non sono raggiungibili dalla sessione cloud.
 - **page.html non ha charset né viewport**: servita da un server che non dichiara UTF-8 gli accenti si rompono e i salvataggi vengono rifiutati.
+
+- **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
+- **`supplementari_test.js`** (dicembre 2026, con le rose): il confronto tra supplementari giocati e calcolo automatico passa solo con il seme scritto nel file; su main fallisce con cinque semi su sei. Un paese nuovo cambia i sorteggi, quindi la prova può fallire senza che c'entri. Non allargare la tolleranza: va corretta la causa.
 
 ## Portogallo e Olanda: scelte, stime, semplificazioni
 - **Stimato**: livello di chi viene da fuori (`SOTTO` 9 punti sotto la seconda serie), forza di Jong Sparta e Jong Almere City, forma stagionale (4 nelle prime serie, 5 nelle seconde), colori (a memoria).
