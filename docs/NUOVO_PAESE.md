@@ -64,6 +64,7 @@ node src/build.js
 - **football-data.co.uk** risponde con un reindirizzamento: `curl -L`.
 - **Rete**: `knvb.nl`, `vi.nl` e `commons.wikimedia.org` non sono raggiungibili dalla sessione cloud.
 
+- **Salvataggi con le rose**: le squadre del paese nuovo devono ricevere la rosa all'apertura (`Carriera.aggiorna`, usata dalla pagina, non `World.aggiorna`). Provare sempre salvataggi fatti con la versione **pubblicata**, con una carriera e una partita a metà: `salvataggi_vecchi.js scrivi` li crea. La prima volta la prova usava salvataggi senza rose e non vedeva che il gioco si bloccava.
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
@@ -73,5 +74,6 @@ node src/build.js
 - **Eerste Divisie senza retrocessioni**: vero per le prime squadre. Lo scambio possibile tra l'ultima Jong e una Jong della Tweede Divisie non è simulato.
 - **Playoff per la Conference League**: le quattro squadre dall'ultimo posto europeo in giù (5ª-8ª, senza coppa nazionale), gara secca in casa della meglio piazzata.
 - **Posti europei**: lista d'accesso 2026-27 con i due paesi scambiati, come dal 2027-28 nella realtà (deciso dall'utente). Portogallo: due posti diretti in Champions, uno ai preliminari, due in Europa League, uno in Conference. Olanda: uno, uno, due e il playoff.
+- **Nazionalità**: due righe `QUOTE` in `rosa.js` con i valori calcolati dal ramo delle rose; si tolgono quando quel ramo arriva, perché ricava i paesi da solo.
 - **Eredivisie**: freno sui divari e scossa 2,4 (`docs/PROGETTO.md` §4).
 - **Salvataggi vecchi**: i due paesi entrano con le forze iniziali, non con quelle che i loro club avevano raggiunto come esteri; il ranking europeo resta.
