@@ -13,6 +13,7 @@ var TIPICO=.62;            /* la stanchezza si misura rispetto a quella di una s
 var PESO_FORMA=.4;         /* quanto un attaccante al posto di un difensore apre la partita, da una parte e dall'altra */
 var FORMA_STAG=.875;       /* con il morale attivo la forma stagionale si riduce: 3,5 invece di 4 in Serie A */
 var QUANDO=[[.47,.64],[.66,.80],[.82,.96]]; /* i tre momenti dei cambi ordinari: circa 46'-63', 65'-76', 78'-88' */
+var FRESCO=95; /* nei cambi ordinari e in quelli tattici decisi dallo staff entra solo chi ha almeno questa Condizione: chi è in panchina per riposare riposa davvero. Infortuni ed espulsioni a parte */
 var SOGLIE=[-1,-2.5,-5];   /* quanto si accetta di perdere, in punti di livello, cambiando un uomo per uomo in quel momento */
 var FINE=[.135,.28,.445,.605,.78,1];
 
@@ -124,6 +125,7 @@ function scarti(I,S,t){
 function alPosto(S,id){for(var n=0;n<30;n++){if(cera(S.t,id))return id;var u=S.u.filter(function(x){return x[0]===id})[0];if(!u||!u[4])return null;id=u[4]}return null}
 function cera(l,id){for(var i=0;i<l.length;i++)if(l[i][0]===id)return true;return false}
 function panchina(rosa,S){var o=[],i,g;for(i=0;i<rosa.g.length;i++){g=rosa.g[i];if(abile(g,S.eu)&&!cera(S.t,g.id)&&!cera(S.u,g.id))o.push(g)}return o}
+function freschi(B){return B.filter(function(g){return Rosa.condizione(g)>=FRESCO})}
 function togli(S,i,t){var x=S.t[i];S.u.push([x[0],x[1],x[2],t,""]);S.t.splice(i,1)}
 /* cambio: esce il posto i, entra g in posizione p. L'assetto lo aggiorna chi chiama (sistema) */
 function cambia(S,i,g,p,t){
@@ -174,7 +176,7 @@ function stanco(I,S,t,o,B){
 function ordinari(rosa,I,S,t,o){
   var fatti=[],B,n;
   if(S.r<=(o.tieni||0))return fatti;
-  B=panchina(rosa,S);
+  B=freschi(panchina(rosa,S));
   for(n=0;n<2&&S.r>(o.tieni||0);n++){
     var x=stanco(I,S,t,o,B);if(!x||x.v<SOGLIE[o.k])break;
     fatti.push(cambia(S,x.i,x.g,x.p,t));B.splice(B.indexOf(x.g),1);
@@ -188,6 +190,7 @@ function ordinari(rosa,I,S,t,o){
 function tattico(rosa,I,S,t,att,chiesto,am){
   var v=verso(att),K=reparti(S),M=Rosa.MODULI,casa=partenza(rosa),qui=Rosa.INDOLE[S.m],B=S.r>0?panchina(rosa,S):[],c=[],z=[],mete=Object.keys(M).filter(function(m){
     return m===S.m?!v&&(S.s[0]||S.s[1]):v?(Rosa.INDOLE[m]-qui)*v>0:lontano(M[m],M[casa])<lontano(M[S.m],M[casa])}),PIU={DA:2,AD:2,CA:1,AC:1,CD:1,DC:0};
+  if(!chiesto)B=freschi(B);
   mete.forEach(function(m){["D","C","A"].forEach(function(da){["D","C","A"].forEach(function(a){
     if(da===a||K[a]+1>M[m][a])return;var n={D:K.D,C:K.C,A:K.A};n[da]--;n[a]++;if(n.D>M[m].D||n.C>M[m].C||n.A>M[m].A||n[da]<{D:3,C:2,A:1}[da])return;
     S.t.forEach(function(x,i){if(x[1]!==da)return;var g=I[x[0]],f=fiato(g,x[2],t),q=Rosa.oggi(g,da,x[3])-f,piu=PIU[da+a]-.1*Math.abs(Rosa.INDOLE[m]-qui);
@@ -320,7 +323,7 @@ function parati(v,c){return (v.stat?v.stat.ti:[]).filter(function(x){return x.e=
 function uomo(I,S,y,t){
   var g=I[y[0]],o=Rosa.oggi(g,y[1],y[3]),m=y[1]==="P";
   return {id:g.id,n:g.n,r:g.r,r2:g.r2||"",l:g.l||"",p:y[1],lp:y[3],v:Math.round(o-(y[2]<t&&!m?fiato(g,y[2],t):0)),
-    come:y[1]===g.r?!m&&Rosa.fuoriLato(g,y[3])>0?"lato":"":y[1]===g.r2?"due":"fuori",meno:Math.max(0,Math.round(Rosa.oggi(g,g.r)-o))};
+    come:y[1]===g.r?!m&&Rosa.fuoriLato(g,y[3])>0?"lato":"":y[1]===g.r2?"due":"fuori",cond:Math.round(Math.max(0,Rosa.condizione(g)-(y[2]<t?Rosa.sforzo(g)*(min(t)-min(y[2]))/Stat.DUR:0))),meno:Math.max(0,Math.round(Rosa.oggi(g,g.r)-o))};
 }
 function copia(S){return JSON.parse(JSON.stringify(S))}
 function trovaPosto(S,id){return S.t.filter(function(y){return y[0]===id})[0]}

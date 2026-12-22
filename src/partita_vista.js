@@ -331,7 +331,7 @@ function mostra(box,D,Az){
   function posto(x){return x.p==="P"?"in porta":"da "+RUO[x.p][1]+", "+LATI[x.lp]}
   function avviso(x){var t={due:["me","2º ruolo"],lato:["me","fuori lato"],fuori:["no","fuori ruolo"]}[x.come];return t?'<em class="'+t[0]+'">'+t[1]+(x.meno?", perde "+x.meno:"")+'</em>':'<em>nel suo ruolo</em>'}
   function uomo(k,x){var t={entra:["su","Entra","Giocherà "],esce:["giu","Esce","Gioca "],resta:["cambio","Si sposta","Giocherà "]}[k];
-    return '<div class="uomo '+k+'"><span class="tit">'+ico(t[0])+t[1]+'</span><b class="nu">'+esc(x.n)+'</b><span class="si">'+Az.sigle(x)+'</span><span class="do">'+t[2]+posto(x)+'</span>'+avviso(x)+'<span class="va">Valore lì<strong>'+x.v+'</strong></span></div>'}
+    return '<div class="uomo '+k+'"><span class="tit">'+ico(t[0])+t[1]+'</span><b class="nu">'+esc(x.n)+'</b><span class="si">'+Az.sigle(x)+'</span><span class="do">'+t[2]+posto(x)+'</span>'+avviso(x)+(x.cond===undefined?"":'<span class="do">Condizione '+x.cond+'</span>')+'<span class="va">Valore lì<strong>'+x.v+'</strong></span></div>'}
   function scarto(d,con){return d?'<b class="'+(d>0?"piu":"men")+'">'+Math.abs(d)+(Math.abs(d)===1?" punto":" punti")+(d>0?" in più":" in meno")+'</b>'+con:"Stesso valore"+con}
   function finestra(h,nome){
     var d=P.scelte.querySelector(".dcam");if(d)d.remove();d=document.createElement("dialog");d.className="dcam";d.setAttribute("aria-label",nome);d.innerHTML=h;P.scelte.appendChild(d);
@@ -357,7 +357,7 @@ function mostra(box,D,Az){
     function suo(x){return x.modulo?0:x.come===""?3:x.come==="fuori"?1:2}
     var B=q.entra.sort(function(a,b){return suo(b)-suo(a)||b.v-a.v});
     var d=finestra('<h3>Chi entra per '+esc(e.n)+'?</h3><p><span class="si">'+Az.sigle(e)+'</span> Gioca '+posto(e)+' e lì vale <b style="color:var(--fg)">'+e.v+'</b></p><p class="chi">'+(B.length?"Tocca chi entra":"Nessuno in panchina per questo ruolo")+'</p><div class="scelta">'
-      +B.map(function(x){var f=x.v-e.v;return '<button data-entra="'+esc(x.id)+'"><span class="nu">'+esc(x.n)+'<span class="si">'+Az.sigle(x)+'</span></span><span class="do">'+posto(x)+' '+avviso(x)+(x.modulo?' <em>modulo '+esc(x.modulo.a)+'</em>':"")+'</span><span class="va">Valore<strong>'+x.v+'</strong><b class="'+(f>0?"piu":f<0?"men":"")+'">'+(f?(f>0?f+" in più":-f+" in meno"):"uguale")+'</b></span></button>'}).join("")
+      +B.map(function(x){var f=x.v-e.v;return '<button data-entra="'+esc(x.id)+'"><span class="nu">'+esc(x.n)+'<span class="si">'+Az.sigle(x)+'</span></span><span class="do">'+posto(x)+' '+avviso(x)+(x.cond<95?' <em'+(x.cond<85?' class="me"':'')+'>condizione '+x.cond+'</em>':"")+(x.modulo?' <em>modulo '+esc(x.modulo.a)+'</em>':"")+'</span><span class="va">Valore<strong>'+x.v+'</strong><b class="'+(f>0?"piu":f<0?"men":"")+'">'+(f?(f>0?f+" in più":-f+" in meno"):"uguale")+'</b></span></button>'}).join("")
       +'</div><div class="bt"><button data-no>Annulla</button></div>',"Chi entra al posto di "+e.n);
     Array.prototype.forEach.call(d.querySelectorAll("[data-entra]"),function(b){b.onclick=function(){var x=Az.cambio(id,b.getAttribute("data-entra"));if(x){var y=d.querySelector(".err");if(!y){y=document.createElement("p");y.className="err";y.setAttribute("role","alert");d.insertBefore(y,d.querySelector(".bt"))}y.textContent="Cambio non possibile: "+x+"."}}});
   }

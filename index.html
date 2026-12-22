@@ -2057,7 +2057,7 @@ function mostra(box,D,Az){
   function posto(x){return x.p==="P"?"in porta":"da "+RUO[x.p][1]+", "+LATI[x.lp]}
   function avviso(x){var t={due:["me","2º ruolo"],lato:["me","fuori lato"],fuori:["no","fuori ruolo"]}[x.come];return t?'<em class="'+t[0]+'">'+t[1]+(x.meno?", perde "+x.meno:"")+'</em>':'<em>nel suo ruolo</em>'}
   function uomo(k,x){var t={entra:["su","Entra","Giocherà "],esce:["giu","Esce","Gioca "],resta:["cambio","Si sposta","Giocherà "]}[k];
-    return '<div class="uomo '+k+'"><span class="tit">'+ico(t[0])+t[1]+'</span><b class="nu">'+esc(x.n)+'</b><span class="si">'+Az.sigle(x)+'</span><span class="do">'+t[2]+posto(x)+'</span>'+avviso(x)+'<span class="va">Valore lì<strong>'+x.v+'</strong></span></div>'}
+    return '<div class="uomo '+k+'"><span class="tit">'+ico(t[0])+t[1]+'</span><b class="nu">'+esc(x.n)+'</b><span class="si">'+Az.sigle(x)+'</span><span class="do">'+t[2]+posto(x)+'</span>'+avviso(x)+(x.cond===undefined?"":'<span class="do">Condizione '+x.cond+'</span>')+'<span class="va">Valore lì<strong>'+x.v+'</strong></span></div>'}
   function scarto(d,con){return d?'<b class="'+(d>0?"piu":"men")+'">'+Math.abs(d)+(Math.abs(d)===1?" punto":" punti")+(d>0?" in più":" in meno")+'</b>'+con:"Stesso valore"+con}
   function finestra(h,nome){
     var d=P.scelte.querySelector(".dcam");if(d)d.remove();d=document.createElement("dialog");d.className="dcam";d.setAttribute("aria-label",nome);d.innerHTML=h;P.scelte.appendChild(d);
@@ -2083,7 +2083,7 @@ function mostra(box,D,Az){
     function suo(x){return x.modulo?0:x.come===""?3:x.come==="fuori"?1:2}
     var B=q.entra.sort(function(a,b){return suo(b)-suo(a)||b.v-a.v});
     var d=finestra('<h3>Chi entra per '+esc(e.n)+'?</h3><p><span class="si">'+Az.sigle(e)+'</span> Gioca '+posto(e)+' e lì vale <b style="color:var(--fg)">'+e.v+'</b></p><p class="chi">'+(B.length?"Tocca chi entra":"Nessuno in panchina per questo ruolo")+'</p><div class="scelta">'
-      +B.map(function(x){var f=x.v-e.v;return '<button data-entra="'+esc(x.id)+'"><span class="nu">'+esc(x.n)+'<span class="si">'+Az.sigle(x)+'</span></span><span class="do">'+posto(x)+' '+avviso(x)+(x.modulo?' <em>modulo '+esc(x.modulo.a)+'</em>':"")+'</span><span class="va">Valore<strong>'+x.v+'</strong><b class="'+(f>0?"piu":f<0?"men":"")+'">'+(f?(f>0?f+" in più":-f+" in meno"):"uguale")+'</b></span></button>'}).join("")
+      +B.map(function(x){var f=x.v-e.v;return '<button data-entra="'+esc(x.id)+'"><span class="nu">'+esc(x.n)+'<span class="si">'+Az.sigle(x)+'</span></span><span class="do">'+posto(x)+' '+avviso(x)+(x.cond<95?' <em'+(x.cond<85?' class="me"':'')+'>condizione '+x.cond+'</em>':"")+(x.modulo?' <em>modulo '+esc(x.modulo.a)+'</em>':"")+'</span><span class="va">Valore<strong>'+x.v+'</strong><b class="'+(f>0?"piu":f<0?"men":"")+'">'+(f?(f>0?f+" in più":-f+" in meno"):"uguale")+'</b></span></button>'}).join("")
       +'</div><div class="bt"><button data-no>Annulla</button></div>',"Chi entra al posto di "+e.n);
     Array.prototype.forEach.call(d.querySelectorAll("[data-entra]"),function(b){b.onclick=function(){var x=Az.cambio(id,b.getAttribute("data-entra"));if(x){var y=d.querySelector(".err");if(!y){y=document.createElement("p");y.className="err";y.setAttribute("role","alert");d.insertBefore(y,d.querySelector(".bt"))}y.textContent="Cambio non possibile: "+x+"."}}});
   }
@@ -3172,6 +3172,7 @@ var TIPICO=.62;            /* la stanchezza si misura rispetto a quella di una s
 var PESO_FORMA=.4;         /* quanto un attaccante al posto di un difensore apre la partita, da una parte e dall'altra */
 var FORMA_STAG=.875;       /* con il morale attivo la forma stagionale si riduce: 3,5 invece di 4 in Serie A */
 var QUANDO=[[.47,.64],[.66,.80],[.82,.96]]; /* i tre momenti dei cambi ordinari: circa 46'-63', 65'-76', 78'-88' */
+var FRESCO=95; /* nei cambi ordinari e in quelli tattici decisi dallo staff entra solo chi ha almeno questa Condizione: chi è in panchina per riposare riposa davvero. Infortuni ed espulsioni a parte */
 var SOGLIE=[-1,-2.5,-5];   /* quanto si accetta di perdere, in punti di livello, cambiando un uomo per uomo in quel momento */
 var FINE=[.135,.28,.445,.605,.78,1];
 
@@ -3283,6 +3284,7 @@ function scarti(I,S,t){
 function alPosto(S,id){for(var n=0;n<30;n++){if(cera(S.t,id))return id;var u=S.u.filter(function(x){return x[0]===id})[0];if(!u||!u[4])return null;id=u[4]}return null}
 function cera(l,id){for(var i=0;i<l.length;i++)if(l[i][0]===id)return true;return false}
 function panchina(rosa,S){var o=[],i,g;for(i=0;i<rosa.g.length;i++){g=rosa.g[i];if(abile(g,S.eu)&&!cera(S.t,g.id)&&!cera(S.u,g.id))o.push(g)}return o}
+function freschi(B){return B.filter(function(g){return Rosa.condizione(g)>=FRESCO})}
 function togli(S,i,t){var x=S.t[i];S.u.push([x[0],x[1],x[2],t,""]);S.t.splice(i,1)}
 /* cambio: esce il posto i, entra g in posizione p. L'assetto lo aggiorna chi chiama (sistema) */
 function cambia(S,i,g,p,t){
@@ -3333,7 +3335,7 @@ function stanco(I,S,t,o,B){
 function ordinari(rosa,I,S,t,o){
   var fatti=[],B,n;
   if(S.r<=(o.tieni||0))return fatti;
-  B=panchina(rosa,S);
+  B=freschi(panchina(rosa,S));
   for(n=0;n<2&&S.r>(o.tieni||0);n++){
     var x=stanco(I,S,t,o,B);if(!x||x.v<SOGLIE[o.k])break;
     fatti.push(cambia(S,x.i,x.g,x.p,t));B.splice(B.indexOf(x.g),1);
@@ -3347,6 +3349,7 @@ function ordinari(rosa,I,S,t,o){
 function tattico(rosa,I,S,t,att,chiesto,am){
   var v=verso(att),K=reparti(S),M=Rosa.MODULI,casa=partenza(rosa),qui=Rosa.INDOLE[S.m],B=S.r>0?panchina(rosa,S):[],c=[],z=[],mete=Object.keys(M).filter(function(m){
     return m===S.m?!v&&(S.s[0]||S.s[1]):v?(Rosa.INDOLE[m]-qui)*v>0:lontano(M[m],M[casa])<lontano(M[S.m],M[casa])}),PIU={DA:2,AD:2,CA:1,AC:1,CD:1,DC:0};
+  if(!chiesto)B=freschi(B);
   mete.forEach(function(m){["D","C","A"].forEach(function(da){["D","C","A"].forEach(function(a){
     if(da===a||K[a]+1>M[m][a])return;var n={D:K.D,C:K.C,A:K.A};n[da]--;n[a]++;if(n.D>M[m].D||n.C>M[m].C||n.A>M[m].A||n[da]<{D:3,C:2,A:1}[da])return;
     S.t.forEach(function(x,i){if(x[1]!==da)return;var g=I[x[0]],f=fiato(g,x[2],t),q=Rosa.oggi(g,da,x[3])-f,piu=PIU[da+a]-.1*Math.abs(Rosa.INDOLE[m]-qui);
@@ -3479,7 +3482,7 @@ function parati(v,c){return (v.stat?v.stat.ti:[]).filter(function(x){return x.e=
 function uomo(I,S,y,t){
   var g=I[y[0]],o=Rosa.oggi(g,y[1],y[3]),m=y[1]==="P";
   return {id:g.id,n:g.n,r:g.r,r2:g.r2||"",l:g.l||"",p:y[1],lp:y[3],v:Math.round(o-(y[2]<t&&!m?fiato(g,y[2],t):0)),
-    come:y[1]===g.r?!m&&Rosa.fuoriLato(g,y[3])>0?"lato":"":y[1]===g.r2?"due":"fuori",meno:Math.max(0,Math.round(Rosa.oggi(g,g.r)-o))};
+    come:y[1]===g.r?!m&&Rosa.fuoriLato(g,y[3])>0?"lato":"":y[1]===g.r2?"due":"fuori",cond:Math.round(Math.max(0,Rosa.condizione(g)-(y[2]<t?Rosa.sforzo(g)*(min(t)-min(y[2]))/Stat.DUR:0))),meno:Math.max(0,Math.round(Rosa.oggi(g,g.r)-o))};
 }
 function copia(S){return JSON.parse(JSON.stringify(S))}
 function trovaPosto(S,id){return S.t.filter(function(y){return y[0]===id})[0]}
@@ -4589,7 +4592,7 @@ function carFormazione(c){
     +'<p role="status" style="font-size:13px;color:var(--muted)">'+(erroreF?'<b style="color:var(--rel)">'+esc(erroreF.charAt(0).toUpperCase()+erroreF.slice(1))+'.</b> ':'')+guida+'</p>'
     +(Q.mano?'<div class="rowact"><button id="fStaff">Lascia decidere allo staff</button></div>':'')+'</section>'
     +'<section class="card"><h2>Tutti i giocatori</h2><p class="fguida">'+guida+'</p><div class="tablebox"><table class="ros fros"><thead><tr><th title="Ruoli e lati">Ruolo</th><th class="l">Giocatore</th><th title="Condizione">Co<span class="lu">nd</span></th><th title="Valore di oggi'+(ps?" nel posto scelto":"")+'">Val</th><th title="Presenze con voto in questa stagione">Pr<span class="lu">es</span></th><th title="Media voto">Voto</th><th title="Gol; per i portieri i gol subiti">Gol</th><th title="Assist">As<span class="lu">s</span></th></tr></thead><tbody>'
-    +gru("Titolari")+t.map(function(x,i){return rigaF(I[x.id],x,i)}).join("")+gru("Riserve")+fuori.map(function(g){return rigaF(g)}).join("")+'</tbody></table></div><p style="color:var(--muted);font-size:12.5px;margin-top:8px">Cond è la condizione: quando cala si rende meno e ci si infortuna di più. Val è il valore di oggi'+(ps?" delle riserve da "+RUOLO[ps].toLowerCase():"")+'. Pres, Voto, Gol e Ass riguardano questa stagione; per i portieri Gol sono quelli subiti.</p>'+Formazione.LEGENDA+'</section></div>';
+    +gru("Titolari")+t.map(function(x,i){return rigaF(I[x.id],x,i)}).join("")+gru("Riserve")+fuori.map(function(g){return rigaF(g)}).join("")+'</tbody></table></div><p style="color:var(--muted);font-size:12.5px;margin-top:8px">Cond è la condizione prevista alla prossima partita: da 85 in su si rende al massimo, sotto si perde 1 punto di valore ogni 5 e ci si infortuna di più. Chi salta una partita recupera di solito più di metà di quel che gli manca, e sotto 95 lo staff non lo fa entrare dalla panchina, salvo infortuni o espulsioni. Val è il valore di oggi'+(ps?" delle riserve da "+RUOLO[ps].toLowerCase():"")+'. Pres, Voto, Gol e Ass riguardano questa stagione; per i portieri Gol sono quelli subiti.</p>'+Formazione.LEGENDA+'</section></div>';
   erroreF="";
   function scrivi(m,ids){postoSel=panSel=null;erroreF=Carriera.schiera(W,m,ids)||"";salva();carFormazione(c)}
   /* si salva l'undici che si vede: se restasse il posto a chi manca oggi, al suo posto potrebbe rientrare proprio chi è appena stato tolto */
@@ -4608,7 +4611,7 @@ function carFormazione(c){
 }
 /* nella scheda Settimana: chi manca, chi rischia, chi decide l'undici */
 function squadraOggi(){
-  var Q=Carriera.rosa(W),I=perId(Q),P=Carriera.prossimaPartita(W),no=Q.g.filter(function(g){return !g.abile}),di=P&&P.eu?[]:Q.g.filter(function(g){return g.abile&&g.diffida}),st=Q.undici.map(function(x){return I[x.id]}).filter(function(g){return g.cond<75});
+  var Q=Carriera.rosa(W),I=perId(Q),P=Carriera.prossimaPartita(W),no=Q.g.filter(function(g){return !g.abile}),di=P&&P.eu?[]:Q.g.filter(function(g){return g.abile&&g.diffida}),st=Q.undici.map(function(x){return I[x.id]}).filter(function(g){return g.cond<85});
   function el(l,f){return l.map(f).join(", ")}
   function voce(cl,t,x){return '<dt class="'+cl+'">'+t+'</dt><dd>'+x+'</dd>'}
   return '<section class="card squ"><div class="testa"><div><h2>La tua squadra</h2><div class="modu">'+esc(Q.modulo)+'<small>'+(Q.mano&&Q.scelta.some(Boolean)?"undici scelto da te":"undici dello staff")+' · valore medio '+fmt(mediaUndici(Q))+' · affiatamento '+Q.aff.v+'%</small></div></div><button data-vai="for">Formazione</button></div><dl>'
