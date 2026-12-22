@@ -178,7 +178,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Avversaria**: dal 75' attacca se perde, si chiude se è avanti di uno (solo nelle partite dell'utente: per chi resta passivo costa 1-2 punti a stagione).
 - **Regole automatiche** per le partite non seguite: avanti dopo il 60' difendi, sotto dopo il 60' attacca.
 - **Obiettivo**: il traguardo più alto con almeno il 50% di probabilità su 200 stagioni simulate (la salvezza basta il 20%).
-- **Fiducia** 0-100, parte da 60; esonero sotto 25. Senza interventi: obiettivo centrato nel 68% delle stagioni, esonero nell'8%. Dopo l'esonero tre offerte da squadre più deboli; dopo una stagione molto sopra le attese, offerte da più forti.
+- **Fiducia** 0-100, parte da 60; esonero sotto 25. Senza interventi: obiettivo centrato nel 64% delle stagioni, esonero nell'11% (240 stagioni, con le rose). Dopo l'esonero tre offerte da squadre più deboli; dopo una stagione molto sopra le attese, offerte da più forti.
 - Prove: `node src/carriera_test.js` (4 processi insieme, qualche minuto con le rose).
 - **Carriera a settimane (dicembre 2026, chiesta dall'utente)**: si avanza una settimana alla volta, comprese quelle senza partite; prima il turno europeo, poi il campionato. Testata fissa con settimana, posizione, fiducia e striscia delle settimane vicine; schede Settimana (impegni, confronto con l'avversaria, notizie, prossime, ultime, mini classifica), Calendario, Classifica, Società. Da aggiungere Rosa e Formazione con il collegamento delle rose.
   - `src/agenda.js` ricava tutto dallo stato del mondo: non salva nulla e non cambia i risultati. Prova: `node src/agenda_test.js`.
