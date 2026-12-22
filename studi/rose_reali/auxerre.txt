@@ -1,7 +1,7 @@
 Paul Nardi|FRA|1994-05-18|P|||14 12 12 1 1 1 13 14||Goalkeeper|S
 Louis Mezerette|FRA|2000-01-01|P|||11 8 7 1 1 1 11 10|||R
 Mamadou Diop|MTN|2000-01-03|P|||12 8 9 1 1 1 12 10||Goalkeeper|R
-Clément Akpa|CIV|2000-01-01|D|C|CS|1 14 11 10 7 14 13 13|||S
+Clément Akpa|CIV|2001-11-24|D|C|CS|1 14 11 10 7 14 13 13||Left-back|S
 Sinaly Diomandé|CIV|2001-04-09|D||C|1 15 10 10 6 12 14 12||Center-back, right-back|S
 Axel Tuanzebe|COD|1997-11-14|D||CD|1 14 9 8 4 12 13 12||defender|
 Christ Makosso|CGO|2004-05-09|D||CD|1 12 8 8 4 14 14 9||Defender|
@@ -12,14 +12,14 @@ Lamine Sy|SEN|2000-01-01|D|C|D|1 13 10 10 8 13 12 13||Right-back, Midfielder|
 Marvin Senaya|GHA|2001-01-28|D|C|D|1 14 12 12 9 14 11 12||Right-back|S
 Elikya Legros|FRA|2008-06-06|D||S|1 11 9 8 3 14 11 9||Centre-back|R
 Salimou Danfakha|FRA|2000-01-01|D||C|1 11 6 7 3 11 12 9|||R
-Sékou Fofana|CIV|2000-01-01|D||S|1 12 8 8 4 13 11 10|||R
+Sékou Fofana|CIV|2003-03-25|D||S|1 12 8 8 4 13 11 10||Left-back|R
 Kévin Danois|FRA|2000-01-01|C||C|1 14 15 14 10 12 12 13||Midfielder|S
 Naouirou Ahamada|FRA|2002-03-29|C||C|1 14 12 13 8 13 14 10||Central midfielder, wide midfielder|
 Pierre Ekwah|FRA|2002-01-15|C||C|1 15 14 12 9 9 16 11||Central midfielder, centre-back|
 Assane Dioussé|SEN|1997-09-20|C||C|1 16 13 11 5 8 15 13||Defensive midfielder|
 Romain Faivre|FRA|1998-07-14|C|A|DC|1 9 16 16 12 11 11 10|g1|Attacking midfielder, right midfielder|
-Arthur Piedfort|BEL|2000-01-01|C||C|1 16 12 11 6 11 16 12|||
-Aristide Zossou|CIV|2000-01-01|C|A|C|1 10 11 16 8 12 10 9|||
+Arthur Piedfort|BEL|2005-02-01|C||C|1 16 12 11 6 11 16 12||Defensive midfielder|
+Aristide Zossou|CIV|2005-06-14|C|A|C|1 10 11 16 8 12 10 9||Winger|
 Lamfia Dioubaté|FRA|2000-01-01|C||C|1 12 11 10 5 12 12 9|||R
 Tidiane Devernois|FRA|2007-10-18|C|A|C|1 10 12 13 8 11 10 10||Midfielder|R
 Cameron Archer|ENG|2001-12-09|A||C|1 6 11 13 16* 15 11 13|g7|Forward, left winger|S
@@ -27,4 +27,4 @@ Rémy Labeau Lascary|GLP|2003-03-03|A|C|SC|1 9 11 12 11 14 12 11||Forward|
 Danny Namaso|CMR|2000-08-28|A||CS|1 8 12 13 14 14 13 11||Forward|S
 Ryan Rodin|FRA|2006-03-02|A||D|1 6 9 11 9 13 9 9||Forward|R
 Rayan Mandengue|CMR|2000-01-01|A||C|1 5 8 10 9 13 11 9|||R
-Wei Xiangxin|CHN|2000-01-01|A||C|1 6 9 12 10 13 10 10|||
+Wei Xiangxin|CHN|2008-03-05|A||C|1 6 9 12 10 13 10 10||Forward|
