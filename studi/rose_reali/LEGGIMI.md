@@ -7,10 +7,11 @@ Obiettivo: modalità con giocatori reali per le 96 squadre di ITA_A, ENG_1, ESP_
 - Riferimenti: Messi e Yamal al top 95-97, Lautaro 85-88, Barella 79-82, Bellingham almeno 85.
 - Doti tipiche esaltate (Lautaro: Carattere 20, Velocità 16, Fisico 18).
 - Spiccano solo 3-4 giocatori per rosa; gli altri ravvicinati.
+- Centrocampisti alzati in Serie A (22 dicembre 2026): i titolari erano in media 68,9 contro 71-74 degli altri ruoli, ora circa 71. Controllare questa media per ruolo in ogni nuovo campionato.
 - Prima si fissano le stelle, poi si adattano gli altri. Le ultime riserve (sconosciuti, giovani, a fine carriera) possono scendere.
 
 ## Regole
-1. Profili a mano in `<squadra>.txt`: `nome|naz|nato|ruolo|2° ruolo|lati|8 caratteristiche|presenze|posizione|segno`. Caratteristiche: PAR DIF PAS TEC TIR VEL FIS CAR; `*` = dote tipica (si sposta al massimo di 1). Segno `S` = stella (il valore quasi non si muove), `R` = ultima riserva.
+1. Profili a mano in `<squadra>.txt`: `nome|naz|nato|ruolo|2° ruolo|lati|8 caratteristiche|presenze|posizione|segno`. Caratteristiche: PAR DIF PAS TEC TIR VEL FIS CAR; `*` = dote tipica (si sposta al massimo di 1). Segno `S` = stella (il valore quasi non si muove), `R` = ultima riserva, `T` = tenuto (titolare da non abbassare, meno rigido di `S`).
 2. Centrali puri solo `C` nei lati: con `CD` o `SC` il gioco li mette terzini.
 3. **La forza si tara su titolari e riserve** (deciso dall'utente): i titolari pesano l'82,4%, la prima riserva di ogni ruolo il 17,6%, portiere escluso. È la quota di minuti misurata su una stagione di tutte le squadre (16.659 gare, uguale con due semi). Il confronto è con lo stacco normale di una panchina inventata: riserve forti = titolari un po' più bassi, riserve deboli = titolari più alti. Panchina 20 punti più debole = circa 6,5 di forza in meno (65 Elo).
    - Ordine: stelle `S` quasi ferme, poi si muovono soprattutto le riserve (penalità un quarto), infine gli altri titolari.

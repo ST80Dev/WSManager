@@ -2,22 +2,22 @@ Mike Maignan|FRA|1995-07-03|P|||18* 16 16* 1 1 1 17 16|16|Goalkeeper|S
 Pietro Terracciano|ITA|1990-03-08|P|||13 12 11 1 1 1 13 13|0|Goalkeeper|
 Lorenzo Torriani|ITA|2005-01-31|P|||11 11 13 1 1 1 13 11|0|Goalkeeper|R
 Strahinja Pavlović|SRB|2001-05-24|D||SC|1 16 12 12 11 14 19* 15|12+2|Centre-back|S
-Mario Gila|ESP|2000-08-29|D||C|1 16 15 13 7 16 14 13|13|Centre-back, right-back|
-Koni De Winter|BEL|2002-06-12|D||CD|1 15 14 12 9 15 16 13|15+1|Centre-back|
-Fikayo Tomori|ENG|1997-12-19|D||CD|1 15 13 11 6 17* 14 13|4+3|Centre-back, right-back|
-Matteo Gabbia|ITA|1999-10-21|D||C|1 16 13 11 8 11 15 15|1+2|Centre-back|
+Mario Gila|ESP|2000-08-29|D||C|1 16 15 13 7 16 14 13|13|Centre-back, right-back|T
+Koni De Winter|BEL|2002-06-12|D||CD|1 16 14 12 9 15 16 13|15+1|Centre-back|T
+Fikayo Tomori|ENG|1997-12-19|D||CD|1 15 12 10 6 17* 14 13|4+3|Centre-back, right-back|
+Matteo Gabbia|ITA|1999-10-21|D||C|1 14 13 11 8 11 15 15|1+2|Centre-back|
 Sankhoun Diawara|FRA|2006-01-13|D||SC|1 14 13 12 6 15 15 12|6+3|Centre-back, left-back|
 Pervis Estupiñán|ECU|1998-01-21|D|C|S|1 13 15 13 10 17 14 12|6+5|Left-back|
-Davide Bartesaghi|ITA|2005-12-29|D|C|S|1 14 14 13 10 15 15 13|6+4|Left-back, left wing-back|
+Davide Bartesaghi|ITA|2005-12-29|D|C|S|1 14 13 12 10 15 15 13|6+4|Left-back, left wing-back|
 Filippo Terracciano|ITA|2003-02-08|D|C|CD|1 13 12 12 8 13 14 12|0+4|Full-back, midfielder|R
-Diego Moreira|BEL|2004-08-06|C|A|S|1 13 15 16 13 19* 12 13|10+2|Left winger, wing-back|S
+Diego Moreira|BEL|2004-08-06|C|A|S|1 14 16 17 13 19* 12 13|10+2|Left winger, wing-back|S
 Adrien Rabiot|FRA|1995-04-03|C||C|1 16 16 16 16 15 18* 16|10+2|Midfielder|S
 Luka Modrić|CRO|1985-09-09|C||C|1 14 20* 19* 14 9 9 19*|12+3|Central midfielder|S
-Yunus Musah|USA|2002-11-29|C|D|CD|1 15 15 15 9 17* 14 13|14+3|Midfielder, right wing-back|
-Ardon Jashari|SUI|2002-07-30|C||C|1 14 15 14 11 13 13 13|4+10|Central midfielder|
-Ruben Loftus-Cheek|ENG|1996-01-23|C||C|1 12 12 14 13 13 18* 12|3+4|Midfielder|
-Alexis Saelemaekers|BEL|1999-06-27|C|A|D|1 13 13 14 11 14 12 14|2+2|Winger, right wing-back|
-Samuel Chukwueze|NGA|1999-05-22|C|A|D|1 9 12 15 12 17 11 12|6+1|Winger, right wing-back|
+Yunus Musah|USA|2002-11-29|C|D|CD|1 16 16 16 9 17* 14 13|14+3|Midfielder, right wing-back|T
+Ardon Jashari|SUI|2002-07-30|C||C|1 14 16 14 11 13 13 13|4+10|Central midfielder|
+Ruben Loftus-Cheek|ENG|1996-01-23|C||C|1 12 13 14 13 13 18* 12|3+4|Midfielder|
+Alexis Saelemaekers|BEL|1999-06-27|C|A|D|1 13 14 14 11 14 12 14|2+2|Winger, right wing-back|
+Samuel Chukwueze|NGA|1999-05-22|C|A|D|1 9 13 15 12 17 11 12|6+1|Winger, right wing-back|
 Christian Comotto|ITA|2008-04-25|C||C|1 11 12 13 9 13 11 12|0+3|Central midfielder|R
 Christian Pulisic|USA|1998-09-18|A|C|CD|1 8 17 17 18* 17* 11 13|11+2|Attacking midfielder, winger|S
 Gonçalo Ramos|POR|2001-06-20|A||C|1 9 13 15 18* 14 15 14|16|Striker|S

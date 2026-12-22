@@ -29,7 +29,7 @@ for(const [n,lg,mod] of ELENCO){
  // ultime riserve (R): 1 punto in meno nelle caratteristiche chiave, prima della taratura
  g.forEach((q,i)=>{if(T[i][9]==='R'&&!un0.includes(i))CH[q.r].forEach(j=>raw[i][j]=--q.a[j])});
  let e=E(),mosse=0;const s0=e.map(z=>z.toFixed(1)).join(" "),to={};
- const v0=g.map(q=>R._v(q)),tot=()=>{let c=N(E());g.forEach((q,i)=>{const d=R._v(q)-v0[i];c+=PEN*(T[i][9]==='S'?20:un0.includes(i)?1:.25)*d*d;for(let j=0;j<8;j++)c+=(un0.includes(i)?.12:.04)*(q.a[j]-raw[i][j])**2});return c};
+ const v0=g.map(q=>R._v(q)),tot=()=>{let c=N(E());g.forEach((q,i)=>{const d=R._v(q)-v0[i];c+=PEN*(T[i][9]==='S'?20:T[i][9]==='T'?6:un0.includes(i)?1:.25)*d*d;for(let j=0;j<8;j++)c+=(un0.includes(i)?.12:.04)*(q.a[j]-raw[i][j])**2});return c};
  {let c=tot();for(let k=0;k<150;k++){let b=null;const t=[...new Set([...R._m(rosa).t,...seconda(rosa).t].map(y=>g.indexOf(y.g)))];for(const i of t)for(let j=0;j<8;j++){if(g[i].r==="P"&&j>2&&j<6||j===0&&g[i].r!=="P")continue;for(const s of [-1,1]){const w=g[i].a[j]+s;if(w>20||Math.abs(w-raw[i][j])>(fix[i][j]?1:un0.includes(i)?2:3))continue;g[i].a[j]=w;const m=tot();if(!b||m<b.m)b={m,i,j,s};g[i].a[j]-=s}}if(!b||b.m>=c-1e-6)break;g[b.i].a[b.j]+=b.s;c=b.m;mosse++}e=E()}
  {const c=g.map(q=>q.a.slice()),u=R._m(rosa).t.map(y=>y.g),z=E();g.forEach(q=>{if(!u.includes(q))q.a=q.a.map(v=>Math.max(1,v-4))});const k=E();g.forEach((q,i)=>q.a=c[i]);console.log("\npanchina -20 punti: la squadra perde",((k[0]+k[1]-z[0]-z[1])/2).toFixed(1),"di forza")}
  val();const f=R._m(rosa),ti={};f.t.forEach(q=>ti[q.g.id]=q.p+q.l);

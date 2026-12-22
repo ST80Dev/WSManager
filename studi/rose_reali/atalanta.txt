@@ -1,25 +1,25 @@
 Marco Carnesecchi|ITA|2000-07-01|P|||17* 16 13 1 1 1 16 15|11|Goalkeeper|S
 Marco Sportiello|ITA|1992-05-10|P|||13 13 12 1 1 1 13 12|5|Goalkeeper|
 Thomas Pompei|ITA|2007-01-01|P|||9 9 10 1 1 1 12 11|0|Goalkeeper|R
-Giorgio Scalvini|ITA|2003-12-11|D|C|CD|1 16 16* 14 12 13 16 12|13+2|Centre-back|
+Giorgio Scalvini|ITA|2003-12-11|D|C|CD|1 16 15* 13 12 13 16 12|13+2|Centre-back|
 Thomas Thiesson Kristensen|DEN|2002-01-17|D||C|1 15 12 11 9 12 19* 12|9|Centre-back|
-Odilon Kossounou|CIV|2001-01-04|D||CD|1 14 13 12 5 18* 15 12|4|Centre-back|
-Isak Hien|SWE|1999-01-13|D||C|1 15 11 10 5 16* 17* 12|0|Centre-back|
+Odilon Kossounou|CIV|2001-01-04|D||CD|1 14 12 11 5 18* 15 12|4|Centre-back|
+Isak Hien|SWE|1999-01-13|D||C|1 15 10 9 5 16* 17* 12|0|Centre-back|
 Sead Kolašinac|BIH|1993-06-20|D||SC|1 14 13 11 9 11 18* 16|6+5|Centre-back, left-back|
 Relja Obrić|SVN|2006-04-11|D||C|1 13 12 11 6 13 14 12|3+2|Centre-back|R
-Davide Zappacosta|ITA|1992-06-11|D|C|SD|1 14 15 15 14 16 13 14|13+2|Wing-back|
+Davide Zappacosta|ITA|1992-06-11|D|C|SD|1 14 14 14 14 16 13 14|13+2|Wing-back|
 Lorenzo Bernasconi|ITA|2003-11-16|D|C|S|1 13 14 14 9 15 12 12|6+4|Left-back|
-Raoul Bellanova|ITA|2000-05-17|D|C|D|1 13 14 12 9 20* 16 12|12+1|Right wing-back|
-Éderson|BRA|1999-07-07|C||C|1 17* 14 15 13 15 17* 15|12+4|Midfielder|S
-Mario Pašalić|CRO|1995-02-09|C|A|C|1 13 14 14 17* 13 15 15|9+5|Midfielder|
-Franck Kessié|CIV|1996-12-19|C||C|1 15 13 13 14 12 18* 14|8+2|Midfielder|
-Gianluca Gaetano|ITA|2000-05-05|C|A|C|1 10 16 16 14 11 11 12|5+6|Attacking midfielder|
-Eljif Elmas|MKD|1999-09-24|C|A|SC|1 13 14 16 13 15 13 13|10+4|Midfielder, winger|
-Nicola Zalewski|POL|2002-01-23|C|A|SD|1 11 15 16 12 17* 10 12|9+5|Wing-back, winger|
-Lazar Samardžić|SRB|2002-02-24|C|A|CD|1 9 16 17* 16 13 11 10|4+6|Attacking midfielder|
+Raoul Bellanova|ITA|2000-05-17|D|C|D|1 13 13 11 9 20* 16 12|12+1|Right wing-back|
+Éderson|BRA|1999-07-07|C||C|1 18* 15 16 13 16 18* 15|12+4|Midfielder|S
+Mario Pašalić|CRO|1995-02-09|C|A|C|1 14 16 15 17* 13 15 15|9+5|Midfielder|T
+Franck Kessié|CIV|1996-12-19|C||C|1 15 14 13 14 12 18* 14|8+2|Midfielder|
+Gianluca Gaetano|ITA|2000-05-05|C|A|C|1 10 17 16 14 11 11 12|5+6|Attacking midfielder|
+Eljif Elmas|MKD|1999-09-24|C|A|SC|1 14 15 17 13 15 13 13|10+4|Midfielder, winger|T
+Nicola Zalewski|POL|2002-01-23|C|A|SD|1 11 16 16 12 17* 10 12|9+5|Wing-back, winger|
+Lazar Samardžić|SRB|2002-02-24|C|A|CD|1 9 17 17* 16 13 11 10|4+6|Attacking midfielder|
 Charles De Ketelaere|BEL|2001-03-10|A||CD|1 9 17* 18* 14 14 16 13|15+1|Attacking mid., forward|S
 Nikola Krstović|MNE|2000-04-05|A||C|1 6 12 15 18* 14 18* 15|12+4|Striker|S
 Gianluca Scamacca|ITA|1999-01-01|A||C|1 5 13 15 17* 10 17 12|4+6|Striker|
 Giacomo Raspadori|ITA|2000-02-18|A||SC|1 8 15 16 16 14 10 13|2+3|Forward|
-Jonathan Rowe|ENG|2003-04-30|A||SD|1 7 13 17 15 18* 11 12|6+7|Winger|
+Jonathan Rowe|ENG|2003-04-30|A||SD|1 7 13 16 14 18* 11 12|6+7|Winger|
 Kamaldeen Sulemana|GHA|2002-02-15|A||SD|1 6 12 16 12 19* 10 11|0+3|Winger|

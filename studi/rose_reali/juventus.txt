@@ -2,26 +2,26 @@ Guglielmo Vicario|ITA|1996-10-07|P|||17* 16 11 1 1 1 13 13|16|Goalkeeper|
 Kamil Grabara|POL|1999-01-08|P|||15 14 13 1 1 1 16 12|0|Goalkeeper|
 Carlo Pinsoglio|ITA|1990-03-16|P|||8 8 9 1 1 1 11 13|0|Goalkeeper|R
 Gleison Bremer|BRA|1997-03-18|D||C|1 18* 13 13 9 16* 18* 15|16|Centre-back|S
-Pierre Kalulu|FRA|2000-06-05|D|C|CD|1 16 13 13 8 17* 15 13|15|Centre-back, right-back|
-Jhon Lucumí|COL|1998-06-26|D||SC|1 16 16 14 6 15 15 12|13|Centre-back|
+Pierre Kalulu|FRA|2000-06-05|D|C|CD|1 16 12 12 8 17* 15 13|15|Centre-back, right-back|
+Jhon Lucumí|COL|1998-06-26|D||SC|1 16 15 13 6 15 15 12|13|Centre-back|
 Federico Gatti|ITA|1998-06-24|D||C|1 15 11 9 11 12 16* 14|2+8|Centre-back|
 Lloyd Kelly|ENG|1998-10-06|D||SC|1 14 13 12 6 14 16 12|3+5|Centre-back, left-back|
 Juan Cabal|COL|2001-01-08|D||SC|1 14 12 13 9 15 15 12|3+3|Centre-back, left-back|
 Daniele Rugani|ITA|1994-07-29|D||C|1 14 13 11 7 9 13 12|0|Centre-back|R
 Andrea Cambiaso|ITA|2000-02-20|D|C|SD|1 15 17* 16 12 15 13 12|6+6|Full-back, wing-back|
-Zeki Çelik|TUR|1997-02-17|D||SCD|1 15 13 12 10 15 15 14|12+1|Right-back, centre-back|
-Manuel Locatelli|ITA|1998-01-08|C||C|1 16 18* 15 11 9 14 14|3|Midfielder|
-Khéphren Thuram|FRA|2001-03-26|C||C|1 16 14 16 12 16 18* 13|0|Central midfielder|S
-Weston McKennie|USA|1998-08-28|C|D|CD|1 15 14 14 13 15 17* 14|13|Midfielder, right-back|
-Teun Koopmeiners|NED|1998-02-28|C||C|1 14 15 14 13 10 14 12|9+6|Midfielder|
-Douglas Luiz|BRA|1998-05-09|C||C|1 13 16 15 13 11 13 11|12|Central midfielder|
-Pape Matar Sarr|SEN|2002-09-14|C||C|1 14 13 14 12 17 14 12|4+6|Midfielder|
+Zeki Çelik|TUR|1997-02-17|D||SCD|1 15 12 11 10 15 15 14|12+1|Right-back, centre-back|
+Manuel Locatelli|ITA|1998-01-08|C||C|1 17 19* 16 11 9 14 14|3|Midfielder|T
+Khéphren Thuram|FRA|2001-03-26|C||C|1 17 15 17 12 17 19* 13|0|Central midfielder|S
+Weston McKennie|USA|1998-08-28|C|D|CD|1 16 15 15 13 15 17* 14|13|Midfielder, right-back|T
+Teun Koopmeiners|NED|1998-02-28|C||C|1 14 16 14 13 10 14 12|9+6|Midfielder|
+Douglas Luiz|BRA|1998-05-09|C||C|1 13 17 15 13 11 13 11|12|Central midfielder|
+Pape Matar Sarr|SEN|2002-09-14|C||C|1 14 14 14 12 17 14 12|4+6|Midfielder|
 Kenan Yıldız|TUR|2005-05-04|A|C|SC|1 8 17 20* 17* 16* 12 15|1+1|Attacking mid., left winger|S
 Francisco Conceição|POR|2002-12-14|A||SD|1 9 14 18* 12 18* 8 14|8+3|Winger|S
 Kerim Alajbegović|BIH|2007-09-21|A|C|S|1 7 14 16 14 15 11 12|9+6|Left winger, attacking mid.|
 Nico González|ARG|1998-04-06|A|C|SCD|1 12 13 15 13 15 16 15*|6+3|Winger, attacking mid.|
 Edon Zhegrova|KOS|1999-03-31|A||SD|1 5 13 17* 12 16 9 11|1+9|Winger|
 Jérémie Boga|CIV|1997-01-03|A||S|1 6 13 16* 12 16 9 12|2+9|Left winger|
-Randal Kolo Muani|FRA|1998-12-05|A||C|1 7 13 15 14 18* 16 12|14|Striker|
+Randal Kolo Muani|FRA|1998-12-05|A||C|1 7 13 14 13 18* 16 12|14|Striker|
 Nick Woltemade|GER|2002-02-14|A||C|1 6 13 16 14 9 17* 12|7+7|Striker, attacking mid.|
 Jeff Ekhator|ITA|2006-11-11|A||CD|1 5 10 12 12 16 14 12|0+4|Striker, winger|R
