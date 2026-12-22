@@ -157,7 +157,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 
 1. **Annata a turni comuni** — FATTO (dicembre 2026, `world.js`). I turni di coppa sono collocati ma ancora vuoti.
 2. **Stagioni che si susseguono** — FATTO: promozioni, retrocessioni, playoff, playout, cuscinetto, blasone.
-3. **Salvataggi** — FATTO: automatico in IndexedDB, esportazione e importazione su file con controllo dei dati.
+3. **Salvataggi** — FATTO: tre carriere in IndexedDB con salvataggio automatico, gestite dalla Home (deciso dall'utente il 22 dicembre 2026). La carriera sostituita o eliminata resta da parte, una per posto, e si può ripristinare. Copia fuori dal browser in un file `.txt` (`WSM1:` + gzip in base64, circa 0,5 MB): sul telefono apre il menu Condividi, sul computer scarica; il file si mette nel cloud a mano. Alla ripresa si vede che cosa contiene e se è più vecchio della carriera presente. Nessun collegamento diretto a un cloud: accessi e conflitti tra dispositivi non valgono la complicazione.
 4. **Nuove nazioni, una alla volta**, con la stessa procedura (classifiche dalle ultime 3-4 stagioni da Wikipedia, livello ClubElo, taratura, verifiche). Proposta di profondità, **da confermare con l'utente**:
    - 3-4 livelli: Inghilterra, Italia
    - Spagna (2), Germania (3), Francia (2): **FATTE** (dicembre 2026, dati in `studi/europa/`)
@@ -237,7 +237,7 @@ Dalle fonti pubbliche (nessuna analisi del codice, che è proprietario):
 ### Giocatori singoli e database
 - **Deciso (dicembre 2026): giocatori inventati e coerenti**, nomi in un file separato e sostituibile. **Varianza ampia dentro ogni squadra**: anche una piccola può avere un giocatore migliore di molti titolari di una grande; è la media a rispecchiare la forza. 20 giocatori, 6 attributi 1-20.
 - Gli attributi reali non esistono come dato: vanno generati (per ruolo, età, importanza in rosa).
-- **Dati di partenza** in JSON distribuiti col gioco (come i "data disk" di CM); **salvataggio** in IndexedDB, uno per carriera, con versione dello schema.
+- **Dati di partenza** in JSON distribuiti col gioco (come i "data disk" di CM); **salvataggio** in IndexedDB, tre carriere, con versione dello schema.
 - Schema indicativo: giocatori, contratti, squadre, stagioni_squadra, stagioni_giocatore, partite ed eventi, trasferimenti. Una carriera di 20 stagioni < 10 MB.
 - Ciclo dei giocatori: crescita, picco 27-29 anni, declino, ritiro, nuovi giocatori generati; mercato delle squadre CPU. Verifica: 30 stagioni di fila senza deriva (gol, punti del campione stabili).
 - Sincronizzazione su Supabase solo in un secondo momento, se serve.

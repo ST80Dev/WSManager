@@ -219,6 +219,11 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
 .tabel{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}.tabel>div{flex:1 0 168px;display:flex;flex-direction:column}.tabel .nodi{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:8px;margin-top:6px}.tabel h3{margin:0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;flex:none}
 .nodo{border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:12.5px;padding:5px 8px}.nodo div{display:flex;justify-content:space-between;gap:6px}.nodo .passa{font-weight:700}.nodo b{white-space:nowrap}@media(max-width:560px){.views{width:100%}.views button{flex:1 1 auto;padding:7px 4px;font-size:12.5px}}.nodo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .legz{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}.legz i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* carriere salvate */
+.salv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.salv .card{display:flex;flex-direction:column;gap:9px}.salv .card>*{margin:0}.salv .qui{border-left:4px solid var(--accent)}.salv .vuoto{border-style:dashed;background:none}.salv .rowact{gap:7px}.salv .via{border-color:transparent;background:none;color:var(--muted)}.salv-r{font-size:12px;color:var(--muted)}.salv-r button{padding:2px 8px;font-size:12px}
+.salv-t{display:flex;align-items:center;gap:11px}.salv-t .stemma{width:42px;height:42px}.salv-t b{font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.2}.salv-t small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}.salv-n{font-size:12.5px;border-left:3px solid var(--line);padding-left:8px}.salv-n.gi{border-color:var(--po)}.salv-n.ok{border-color:var(--z1)}.salv-n.no{border-color:var(--rel)}
+#hMsg{margin:0;font-weight:600}#hMsg:empty{display:none}
+#dImp{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);padding:18px;width:min(420px,calc(100vw - 32px));box-sizing:border-box}#dImp::backdrop{background:rgba(0,0,0,.55)}.salv-p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.salv-p button small{display:block;font-weight:400;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.salv-p button[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 /* home e scelta della squadra */
 .home{display:grid;gap:14px;margin-top:18px}
 .home h2.grande,.sceg h2.grande{font-family:var(--font-display);font-size:clamp(22px,6vw,30px);letter-spacing:.02em;text-transform:uppercase;color:var(--fg);margin:0 0 4px;line-height:1.1}
@@ -236,6 +241,7 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
 @media(max-width:720px){.scegcols{grid-template-columns:minmax(0,1fr)}.scheda{order:-1}.sqlist{grid-template-columns:repeat(2,minmax(0,1fr))}.sqlist button span{overflow:hidden;text-overflow:ellipsis}}
 </style>
 
+<dialog id="dImp" aria-label="Riprendi da file"></dialog>
 <div class="wrap">
 <header class="top">
   <div class="topnav">
@@ -306,8 +312,8 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
   <summary>Partita salvata<small>copia su file, ripresa, nuova storia</small></summary>
   <div class="inner">
     <p id="salInfo"></p>
-    <div class="rowact"><button id="besp">Salva su file</button><button id="bimp">Riprendi da file</button><input type="file" id="fimp" accept=".json,application/json" hidden><button id="bric">Ricomincia da capo</button></div>
-    <div class="rowact" id="ricConf" hidden><span>La storia attuale andrà persa.</span><button id="bricSi" class="primary">Sì, ricomincia</button><button id="bricNo">Annulla</button></div>
+    <div class="rowact"><button id="besp">Esporta una copia</button><button id="bimp">Riprendi da file</button><input type="file" id="fimp" accept=".txt,.json,text/plain,application/json" hidden><button id="bric">Ricomincia da capo</button></div>
+    <div class="rowact" id="ricConf" hidden><span>La carriera aperta viene messa da parte: si può ripristinare dalla Home.</span><button id="bricSi" class="primary">Sì, ricomincia</button><button id="bricNo">Annulla</button></div>
     <p id="salMsg" role="status"></p>
   </div>
 </details>
@@ -424,42 +430,132 @@ function dopo(){ORDER.forEach(function(id){vista[id]=Math.max(1,W.leghe[id].play
 function nuovaStoria(seed){W=World.nuovo(origini(),FUORI,seed);vista={};collega();salva()}
 function origini(){var o={};ORDER.forEach(function(id){o[id]={};for(var k in LEAGUES[id])o[id][k]=LEAGUES[id][k];o[id].teams=ORIG[id]});return o}
 
-/* ---------- salvataggio: IndexedDB nel browser, file per le copie ---------- */
-var DB=null,salvaOk=null;
+/* ---------- salvataggi: tre carriere in IndexedDB, file di testo compresso per le copie fuori dal browser ----------
+   CH = chiavi delle tre carriere, "prec0".."prec2" = l'ultima sostituita o eliminata in quel posto, "indice" = {posto, ind, prec}: i riassunti mostrati nella Home */
+var DB=null,salvaOk=null,CH=["auto","p2","p3"],posto=0,IND=[null,null,null],PREC=[null,null,null],nuovoPosto=null,msgS="";
+var TOCCO=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches),COPIA=TOCCO?"Salva nel cloud":"Scarica una copia";
 function apriDB(fine){
   try{var q=indexedDB.open("wsmanager",1);
     q.onupgradeneeded=function(){q.result.createObjectStore("partite")};
     q.onsuccess=function(){DB=q.result;fine()};q.onerror=function(){fine()};q.onblocked=function(){fine()};
   }catch(e){fine()}
 }
+/* riassunto di una carriera; null se non è ancora cominciato niente. esp = ultima copia portata fuori dal browser */
+function riassunto(w){
+  var M=w.mio,q=M&&Carriera.trova(w,M.n);if(!M&&!w.anno&&!w.sett)return null;
+  return {s:w.seed,n:M?M.n:null,l:q?q.id:null,a:w.anno,w:w.sett,t:Date.now(),live:!!w.live};
+}
+function scriviIndice(o){o.put({posto:posto,ind:IND,prec:PREC},"indice")}
 function salva(){
+  var x=riassunto(W),v=IND[posto];if(x&&v&&v.s===x.s)x.esp=v.esp;IND[posto]=x;
   if(!DB){salvaOk=false;infoSalva();return}
-  try{var t=DB.transaction("partite","readwrite");t.objectStore("partite").put(JSON.stringify(W),"auto");
+  try{var t=DB.transaction("partite","readwrite"),o=t.objectStore("partite");o.put(JSON.stringify(W),CH[posto]);scriviIndice(o);
     t.oncomplete=function(){salvaOk=true;infoSalva()};t.onerror=t.onabort=function(){salvaOk=false;infoSalva()};
   }catch(e){salvaOk=false;infoSalva()}
 }
-function carica(fine){
+/* testo salvato sotto una chiave, o null */
+function grezzo(k,fine){
   if(!DB)return fine(null);
-  try{var q=DB.transaction("partite").objectStore("partite").get("auto");
-    q.onsuccess=function(){var w=null;try{w=q.result?Carriera.aggiorna(JSON.parse(q.result),origini(),FUORI):null}catch(e){}fine(w&&!Carriera.controlla(w,LEAGUES)?w:null)};q.onerror=function(){fine(null)};
-  }catch(e){fine(null)}
+  try{var q=DB.transaction("partite").objectStore("partite").get(k);q.onsuccess=function(){fine(q.result||null)};q.onerror=function(){fine(null)}}catch(e){fine(null)}
 }
-function infoSalva(){$("salInfo").textContent=salvaOk===false?"Questo browser non permette il salvataggio automatico: usa «Salva su file» prima di chiudere la pagina."
-  :"La partita si salva da sola in questo browser. Per spostarla su un altro dispositivo, o per tenerne una copia, usa il file."}
-function esporta(){
-  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(W)],{type:"application/json"}));
-  a.download="wsmanager-"+annoDi("ITA_A",W.anno)+"-settimana-"+W.sett+".json";document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);$("salMsg").textContent="Copia salvata su file.";
+/* dal testo al mondo: {w} se va bene, {err} se no */
+function interpreta(tx){
+  var w=null;try{w=Carriera.aggiorna(JSON.parse(tx),origini(),FUORI)}catch(e){}
+  var err=w?Carriera.controlla(w,LEAGUES):"non è un salvataggio del gioco";return err?{err:err}:{w:w};
+}
+function carica(fine){
+  grezzo("indice",function(x){
+    if(x){posto=x.posto||0;IND=x.ind;PREC=x.prec}
+    grezzo(CH[posto],function(tx){var r=tx?interpreta(tx):{};if(r.w&&!IND[posto])IND[posto]=riassunto(r.w);fine(r.w||null)})});
+}
+function riprendi(w,dove,msg){
+  posto=dove;W=w;vista={};Prova=null;nuovaCar=false;sceltaSq=null;eurT=null;daMin=null;schedaCar="sett";collega();if(W.mio)cur=Carriera.trova(W,W.mio.n).id;dopo();rinfresca();avviso(msg);
+}
+function avviso(t){msgS=t||"";$("salMsg").textContent=msgS;var e=$("hMsg");if(e)e.textContent=msgS}
+/* mette da parte la carriera del posto i: si può ripristinare dalla Home. Le scritture vanno in fila, quindi un salva() subito dopo non la tocca */
+function archivia(i,via){
+  if(!DB||!IND[i])return;PREC[i]=IND[i];if(via)IND[i]=null;
+  var o=DB.transaction("partite","readwrite").objectStore("partite"),q=o.get(CH[i]);q.onsuccess=function(){if(q.result)o.put(q.result,"prec"+i);if(via)o.delete(CH[i]);scriviIndice(o)};
+}
+function apriPosto(i){grezzo(CH[i],function(tx){var r=interpreta(tx);if(r.err)return avviso("Carriera non aperta: "+r.err+".");riprendi(r.w,i,"Ora giochi con "+nomeS(IND[i])+".")})}
+function elimina(i){
+  var n=nomeS(IND[i]);archivia(i,true);if(i===posto){W=World.nuovo(origini(),FUORI);vista={};Prova=null;collega();dopo()}
+  rinfresca();avviso(n+": carriera eliminata. Puoi ancora ripristinarla.");
+}
+/* scambia la carriera del posto i con quella messa da parte */
+function ripristina(i){
+  grezzo("prec"+i,function(tx){var r=interpreta(tx);if(r.err)return avviso("Carriera non ripristinata: "+r.err+".");
+    var v=PREC[i];if(IND[i])archivia(i);else PREC[i]=null;IND[i]=v;riprendi(r.w,i,nomeS(v)+": carriera ripristinata.")});
+}
+function nomeS(x){return x.n||"storia senza squadra"}
+function doveS(x){return (x.l?LEAGUES[x.l].name+" "+annoDi(x.l,x.a):"stagione "+annoDi("ITA_A",x.a))+", settimana "+x.w+(x.live?", partita in corso":"")}
+function quandoS(t){var d=new Date(t);return (d.toDateString()===new Date().toDateString()?"oggi":d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}))+" alle "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}
+/* "" se la copia fuori dal browser è recente (stagione in corso, meno di dieci settimane fa) */
+function copiaVecchia(x){return !x?"":!x.esp?"mai":(x.a-x.esp.a)*World.SETT+x.w-x.esp.w>=10?"vecchia":""}
+function infoSalva(){$("salInfo").textContent=salvaOk===false?"Questo browser non permette il salvataggio automatico: esporta una copia prima di chiudere la pagina."
+  :"La carriera si salva da sola in questo browser. Per passare a un altro dispositivo, o per sicurezza, tieni una copia nel tuo cloud. Le tre carriere si gestiscono dalla Home."}
+
+/* ---- file: "WSM1:" + gzip in base64. È testo (.txt) perché i telefoni accettano di condividere solo pochi tipi di file ---- */
+function base64(blob){return new Promise(function(si,no){var r=new FileReader();r.onload=function(){si(r.result.slice(r.result.indexOf(",")+1))};r.onerror=no;r.readAsDataURL(blob)})}
+function impacca(tx){return typeof CompressionStream==="undefined"?Promise.resolve(tx):new Response(new Blob([tx]).stream().pipeThrough(new CompressionStream("gzip"))).blob().then(base64).then(function(b){return "WSM1:"+b})}
+function spacca(tx){
+  tx=tx.trim();if(tx.slice(0,5)!=="WSM1:")return Promise.resolve(tx);
+  if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("questo browser è troppo vecchio per leggerlo"));
+  var b=atob(tx.slice(5)),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+}
+function scarica(f){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+/* i = posto da copiare. Sul telefono apre il menu Condividi, sul computer (o se il menu non va) scarica */
+function esporta(i,fine){
+  function vai(tx){
+    var x=i===posto?riassunto(W)||{n:"storia nuova",a:W.anno,w:W.sett,l:null}:IND[i];if(!tx)return avviso("Copia non riuscita.");
+    impacca(tx).then(function(t){
+      var f=new File([t],("WSM "+nomeS(x)+" "+annoDi(x.l||"ITA_A",x.a)+" sett "+x.w).replace(/[\\/:*?"<>|]/g,"-")+".txt",{type:"text/plain"});
+      function fatto(m){if(IND[i])IND[i].esp={t:Date.now(),a:x.a,w:x.w};if(DB)scriviIndice(DB.transaction("partite","readwrite").objectStore("partite"));if(fine)fine();else if(view==="home")renderHome();avviso(m)}
+      function giu(){scarica(f);fatto("Copia scaricata: "+f.name+". Mettila nel tuo cloud.")}
+      if(TOCCO&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).then(function(){fatto("Copia inviata: "+f.name+".")},function(e){if(e&&e.name==="AbortError")avviso("Copia annullata.");else giu()});
+      else giu();
+    }).catch(function(){avviso("Copia non riuscita.")});
+  }
+  if(i===posto)vai(JSON.stringify(W));else grezzo(CH[i],vai);
 }
 function importa(file){
-  if(file.size>5e6){$("salMsg").textContent="File troppo grande: non è un salvataggio del gioco.";return}
-  var r=new FileReader();r.onload=function(){
-    var w=null,err;try{w=Carriera.aggiorna(JSON.parse(r.result),origini(),FUORI)}catch(e){}
-    err=w?Carriera.controlla(w,LEAGUES):"non è un salvataggio del gioco";
-    if(err){$("salMsg").textContent="File non caricato: "+err+".";return}
-    W=w;vista={};Prova=null;nuovaCar=false;collega();dopo();rinfresca();$("salMsg").textContent="Partita ripresa.";};
-  r.readAsText(file);
+  if(file.size>1.5e7)return avviso("File troppo grande: non è un salvataggio del gioco.");
+  file.text().then(spacca).then(function(tx){var r=interpreta(tx);if(r.err)return avviso("File non caricato: "+r.err+".");chiediPosto(r.w,file)}).catch(function(e){avviso("File non caricato: "+(e&&/troppo vecchio/.test(e.message)?e.message:"è rovinato o non è un salvataggio del gioco")+".")});
 }
+/* mostra che cosa c'è nel file e chiede dove metterlo: di norma sopra la stessa carriera, se no nel primo posto libero */
+function chiediPosto(w,file){
+  var x=riassunto(w),D=$("dImp"),k;if(!x)return avviso("File non caricato: la storia non è ancora cominciata.");
+  function stessa(y){return y&&y.s===x.s&&!!y.n===!!x.n}
+  k=IND.map(stessa).indexOf(true);if(k<0)k=IND.indexOf(null);if(k<0)k=posto;
+  function testo(){var y=IND[k],d=y?(x.a-y.a)*World.SETT+x.w-y.w:0;
+    return !y?["","Il posto è libero."]:!stessa(y)?["gi","Prende il posto di "+nomeS(y)+", che viene messa da parte e si può ripristinare dalla Home."]:d<0?["no","Attenzione: il file è più vecchio. Qui hai già "+doveS(y)+"."]:d>0?["ok","Il file è più avanti della carriera che hai qui ("+doveS(y)+")."]:["","Stessa settimana della carriera che hai qui."]}
+  function disegna(){var a=testo();
+    D.innerHTML='<h2>Dal file</h2><div class="salv-t">'+(x.n?Stemmi.di(x.n):"")+'<div><b>'+esc(nomeS(x))+'</b><small>'+esc(doveS(x))+'<br>Data del file: '+quandoS(file.lastModified)+'</small></div></div><p>Dove la metto?</p><div class="salv-p" role="group" aria-label="Posto">'
+      +(DB?[0,1,2]:[posto]).map(function(i){return '<button data-k="'+i+'" aria-pressed="'+(i===k)+'">'+(i+1)+'<small>'+esc(IND[i]?nomeS(IND[i]):"libero")+'</small></button>'}).join("")+'</div><p class="salv-n '+a[0]+'" role="status">'+esc(a[1])+'</p><div class="rowact"><button class="primary" data-si>Riprendi questa carriera</button><button data-no>Annulla</button></div>';
+    Array.prototype.forEach.call(D.querySelectorAll("[data-k]"),function(b){b.onclick=function(){k=+b.getAttribute("data-k");disegna();D.querySelector('[data-k="'+k+'"]').focus()}});
+    D.querySelector("[data-no]").onclick=function(){D.close()};
+    D.querySelector("[data-si]").onclick=function(){D.close();archivia(k);IND[k]=x;x.esp={t:file.lastModified,a:x.a,w:x.w};riprendi(w,k,nomeS(x)+": carriera ripresa dal file.")}}
+  disegna();D.showModal();
+}
+/* le tre carriere nella Home */
+function carriere(){
+  if(!DB)return IND[posto]?'<section class="card"><h2>Salvataggio</h2><p>Questo browser non permette il salvataggio automatico: esporta una copia prima di chiudere la pagina.</p><button data-s="esp" data-i="'+posto+'">'+COPIA+'</button></section>':"";
+  if(!IND.concat(PREC).some(Boolean))return"";
+  function b(k,i,t,cl){return '<button data-s="'+k+'" data-i="'+i+'"'+(cl?' class="'+cl+'"':'')+'>'+esc(t)+'</button>'}
+  return '<section><h2>Le tue carriere</h2><div class="salv">'+[0,1,2].map(function(i){
+    var x=IND[i],p=PREC[i],rip=p?'<div class="salv-r">Messa da parte: '+esc(nomeS(p))+', '+esc(doveS(p))+' '+b("rip",i,"Ripristina")+'</div>':"";
+    if(!x)return '<div class="card vuoto"><div class="salv-t"><div><b>Posto libero</b></div></div><div class="rowact">'+b("nuo",i,"Nuova carriera")+'</div>'+rip+'</div>';
+    var v=copiaVecchia(x);
+    return '<div class="card'+(i===posto?" qui":"")+'"><div class="salv-t">'+(x.n?Stemmi.di(x.n):"")+'<div><b>'+esc(nomeS(x))+(i===posto?' <span class="stt">aperta</span>':'')+'</b><small>'+esc(doveS(x))+'<br>Salvata '+quandoS(x.t)+'</small></div></div><p class="salv-n'+(v?" gi":" ok")+'">'+(x.esp?"Ultima copia fuori dal browser: "+quandoS(x.esp.t)+", settimana "+x.esp.w:"Nessuna copia fuori dal browser")+'</p>'
+      +'<div class="rowact">'+(i===posto?"":b("apr",i,"Apri","primary"))+b("esp",i,COPIA)+b("eli",i,"Elimina","via")+'</div>'+rip+'</div>'}).join("")+'</div></section>';
+}
+function legaCarriere(box){
+  var F={apr:apriPosto,esp:esporta,eli:elimina,rip:ripristina,nuo:function(i){nuovoPosto=i;nuovaCar=true;setView("car")}};
+  Array.prototype.forEach.call(box.querySelectorAll("[data-s]"),function(b){b.onclick=function(){F[b.getAttribute("data-s")](+b.getAttribute("data-i"))}});
+}
+/* dove va una carriera nuova: il posto scelto, quello aperto se è vuoto, il primo libero, se no quello aperto */
+function postoNuovo(){if(!DB)return posto;if(nuovoPosto!==null)return nuovoPosto;if(!IND[posto])return posto;var i=IND.indexOf(null);return i<0?posto:i}
 function playedMatches(st){var out=[];for(var r=0;r<st.played;r++)out=out.concat(st.cal[r]);return out}
 function zoneOf(L,pos){
   for(var z=0;z<L.zones.length;z++)if(pos<=L.zones[z].to)return L.zones[z].cls;
@@ -489,7 +585,7 @@ function renderTabs(){
 }
 var view="camp";
 function setView(v){
-  view=v;
+  if(v!==view)avviso("");view=v;
   $("vHome").setAttribute("aria-selected",v==="home");$("viewHome").hidden=v!=="home";if(v==="home")renderHome();$("vCar").setAttribute("aria-selected",v==="car");$("vCamp").setAttribute("aria-selected",v==="camp");$("vTest").setAttribute("aria-selected",v==="test");
   $("viewCar").hidden=v!=="car";$("vEur").setAttribute("aria-selected",v==="eur");$("viewEur").hidden=v!=="eur";if(v==="eur")renderEur();$("nations").hidden=$("leagues").hidden=v==="car"||v==="home"||v==="eur";if(v==="car")renderCar();$("viewCamp").hidden=v!=="camp";$("viewTest").hidden=v!=="test";$("controls").hidden=v!=="camp";
 }
@@ -836,9 +932,9 @@ function renderFine(box){
     +(f.off.length?'<p>'+(obbligo?"Ti vogliono queste squadre: scegline una per continuare.":"Una squadra più forte ti ha notato. Puoi accettare o restare.")+'</p><div class="rowact">'
       +f.off.map(function(n){var q=Carriera.trova(W,n),t=W.leghe[q.id].teams[q.i];return '<button data-off="'+esc(n)+'" aria-pressed="'+(f.scelta===n)+'"'+(f.scelta===n?' class="primary"':'')+'>'+esc(n)+' · '+esc(LEAGUES[q.id].name)+' · '+n0(ovr(t))+'</button>'}).join("")
       +(obbligo?'':'<button data-off=""'+(f.scelta===null?' class="primary"':'')+'>Resto a '+esc(M.n)+'</button>')+'</div>':'')
-    +'<div class="rowact" style="margin-top:16px"><button id="cAnno" class="primary"'+(Carriera.deveScegliere(W)?" disabled":"")+'>Stagione successiva</button></div></section>'+schedaClub()+storiaCar()+'</div>';
+    +'<div class="rowact" style="margin-top:16px"><button id="cAnno" class="primary"'+(Carriera.deveScegliere(W)?" disabled":"")+'>Stagione successiva</button></div>'+(!IND[posto]||IND[posto].esp&&IND[posto].esp.a===W.anno&&!copiaVecchia(IND[posto])?'':'<p class="salv-n gi">Di questa stagione non hai una copia fuori dal browser. <button id="cCopia">'+COPIA+'</button></p>')+'</section>'+schedaClub()+storiaCar()+'</div>';
   Array.prototype.forEach.call(box.querySelectorAll("[data-off]"),function(b){b.onclick=function(){f.scelta=b.getAttribute("data-off")||null;salva();renderCar()}});
-  su("cAnno",function(){cambiaAnno()});
+  su("cAnno",function(){cambiaAnno()});su("cCopia",function(){esporta(posto,renderCar)});
 }
 /* la scelta guarda la storia che sta per cominciare: quella attuale se è ancora ferma alla prima settimana, altrimenti una nuova */
 function mondoScelta(){if(W.sett===0&&W.anno===0&&!W.mio)return W;return Prova||(Prova=World.nuovo(origini(),FUORI))}
@@ -848,7 +944,7 @@ function renderScelta(box){
   if(t){var k=P.seed+t.n,ob=obiettivi[k]=obiettivi[k]||Carriera.obiettivo(P,origini(),t.n),pos=T.indexOf(t)+1,q=(pos-1)/(T.length-1);
     sch=Stemmi.di(t.n,"g")+'<h2 style="margin-top:8px">'+esc(t.n)+'</h2><p>'+esc(lgName(LEAGUES[sceltaLega]))+'</p><p><b>Overall '+n0(ovr(t))+'</b> · '+pos+'ª più forte su '+T.length+'</p><p><b>Obiettivo della società:</b> '+esc(ob.testo)+'</p>'
       +'<p>'+(q<=.2?"Ci si aspetta che tu vinca: ogni passo falso pesa.":q<=.6?"Squadra di metà classifica: c'è spazio per sorprendere.":"Si parte da dietro: qui si lotta su ogni punto.")+'</p>'
-      +(nuova?'<p style="color:var(--rel)">'+(W.mio?"La carriera attuale con "+esc(W.mio.n)+" andrà persa.":"La storia in corso andrà persa: la carriera parte dalla prima giornata.")+'</p>':'')
+      +(IND.every(Boolean)&&DB?'<p><label class="fld">I tre posti sono occupati: quale carriera sostituisco?<select id="cPosto">'+IND.map(function(x,i){return '<option value="'+i+'"'+(i===postoNuovo()?" selected":"")+'>'+(i+1)+". "+esc(nomeS(x)+", "+doveS(x))+'</option>'}).join("")+'</select></label><small>Quella sostituita viene messa da parte e si può ripristinare dalla Home.</small></p>':nuova&&!DB?'<p style="color:var(--rel)">La carriera attuale andrà persa.</p>':'')
       +'<button id="cVia" class="primary">Comincia con '+esc(t.n)+'</button>'}
   else sch='<h2>Nessuna squadra scelta</h2><p>Tocca una squadra per vedere quanto è forte e che cosa ti chiederà la società.</p>';
   box.innerHTML='<div class="sceg"><h2 class="grande">Scegli la tua squadra</h2><div class="nations" role="group" aria-label="Nazione">'
@@ -860,7 +956,8 @@ function renderScelta(box){
   ogni("data-naz",function(c){sceltaLega=ORDER.filter(function(id){return LEAGUES[id].country===c})[0];sceltaSq=null;renderCar()});
   ogni("data-lg",function(id){sceltaLega=id;sceltaSq=null;renderCar()});
   ogni("data-sq",function(n){sceltaSq=n;renderCar();if(innerWidth<=720)box.querySelector(".scheda").scrollIntoView({block:"center"})});
-  su("cVia",function(){if(nuova){W=P;vista={}}Prova=null;Carriera.scegli(W,origini(),t.n);nuovaCar=false;sceltaSq=null;cur=Carriera.trova(W,t.n).id;collega();salva();rinfresca();scrollTo(0,0)});
+  var sp=$("cPosto");if(sp)sp.onchange=function(){nuovoPosto=+this.value};
+  su("cVia",function(){var dove=postoNuovo();archivia(dove);posto=dove;nuovoPosto=null;try{navigator.storage.persist()}catch(e){}if(nuova){W=P;vista={}}Prova=null;Carriera.scegli(W,origini(),t.n);nuovaCar=false;sceltaSq=null;cur=Carriera.trova(W,t.n).id;collega();salva();rinfresca();scrollTo(0,0)});
 }
 /* ---------- coppe ---------- */
 var eurC=null,eurT=null;
@@ -978,15 +1075,15 @@ function renderHome(){
   if(M){var q=Carriera.trova(W,M.n),l=W.leghe[q.id],x=posizione(q.id,M.n);
     h+='<div><h2 class="grande">Bentornato in panchina</h2></div><div class="porte">'
       +porta("hCont","Continua con "+esc(M.n),esc(lgName(LEAGUES[q.id]))+' '+anno(q.id),W.live?"Partita in corso":l.played?x.p+"ª in classifica dopo "+l.played+(l.played===1?" giornata":" giornate"):"La stagione deve cominciare",true)
-      +porta("hNuova","Nuova carriera","Scegli un'altra squadra. La carriera attuale resta finché non confermi.")
+      +porta("hNuova","Nuova carriera","Scegli un'altra squadra. Le altre carriere restano dove sono.")
       +porta("hCamp","Guarda i campionati","Classifiche, risultati e albo d'oro di tutte le leghe.")
       +porta("hEur","Coppe","Champions, Europa e Conference League, più la coppa nazionale di ogni paese.")+'</div>'}
   else h+='<div><h2 class="grande">Da dove vuoi cominciare?</h2></div><div class="porte">'
       +porta("hNuova","Allena una squadra","Scegli un club, segui le partite, cambia atteggiamento in corsa e raggiungi l'obiettivo della società.","Scegli la squadra →",true)
       +porta("hCamp","Guarda i campionati","Nessuna squadra da guidare: simula le stagioni e guarda come va a finire.")
       +porta("hEur","Coppe","Champions, Europa e Conference League, più la coppa nazionale di ogni paese.")+'</div>';
-  box.innerHTML=h+'<p style="color:var(--muted);font-size:13px;margin:0">Hai una partita salvata su file? <button id="hFile">Riprendi da file</button></p></div>';
-  su("hCont",function(){nuovaCar=false;setView("car")});su("hNuova",function(){nuovaCar=true;setView("car")});su("hCamp",function(){setView("camp")});su("hEur",function(){eurT=null;setView("eur")});su("hFile",function(){$("fimp").click()});
+  box.innerHTML=h+'<p id="hMsg" role="status">'+esc(msgS)+'</p>'+carriere()+'<p style="color:var(--muted);font-size:13px;margin:0">Hai una carriera nel tuo cloud? <button id="hFile">Riprendi da file</button></p></div>';
+  legaCarriere(box);su("hCont",function(){nuovaCar=false;setView("car")});su("hNuova",function(){nuovoPosto=null;nuovaCar=true;setView("car")});su("hCamp",function(){setView("camp")});su("hEur",function(){eurT=null;setView("eur")});su("hFile",function(){$("fimp").click()});
 }
 
 /* ---------- banco di prova ---------- */
@@ -1070,10 +1167,10 @@ $("b1").onclick=function(){avanza(1)};
 $("b5").onclick=function(){avanza(5)};
 $("ball").onclick=function(){avanza(99)};
 $("bnew").onclick=function(){cambiaAnno()};
-$("besp").onclick=esporta;$("bimp").onclick=function(){$("fimp").click()};
+$("besp").textContent=COPIA;$("besp").onclick=function(){esporta(posto)};$("bimp").onclick=function(){$("fimp").click()};
 $("fimp").onchange=function(){if(this.files[0])importa(this.files[0]);this.value=""};
 $("bric").onclick=function(){$("ricConf").hidden=false};$("bricNo").onclick=function(){$("ricConf").hidden=true};
-$("bricSi").onclick=function(){$("ricConf").hidden=true;nuovaStoria();rinfresca();$("salMsg").textContent="Nuova storia cominciata."};
+$("bricSi").onclick=function(){$("ricConf").hidden=true;archivia(posto);nuovaStoria();rinfresca();avviso("Nuova storia cominciata.")};
 $("rprev").onclick=function(){vista[cur]--;renderRound()};
 $("rnext").onclick=function(){vista[cur]++;renderRound()};
 $("bmc").onclick=runMc;
