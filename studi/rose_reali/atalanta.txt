@@ -1,4 +1,4 @@
-Marco Carnesecchi|ITA|2000-07-01|P|||17* 16 13 1 1 1 16 15|11|Goalkeeper|S
+Marco Carnesecchi|ITA|2000-07-01|P|||17* 16 12 1 1 1 16 15|11|Goalkeeper|S
 Marco Sportiello|ITA|1992-05-10|P|||13 13 12 1 1 1 13 12|5|Goalkeeper|
 Thomas Pompei|ITA|2007-01-01|P|||9 9 10 1 1 1 12 11|0|Goalkeeper|R
 Giorgio Scalvini|ITA|2003-12-11|D|C|CD|1 16 15* 13 12 13 16 12|13+2|Centre-back|

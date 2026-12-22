@@ -1,5 +1,5 @@
-Guglielmo Vicario|ITA|1996-10-07|P|||17* 16 11 1 1 1 13 13|16|Goalkeeper|
-Kamil Grabara|POL|1999-01-08|P|||15 14 13 1 1 1 16 12|0|Goalkeeper|
+Guglielmo Vicario|ITA|1996-10-07|P|||17* 16 12 1 1 1 13 13|16|Goalkeeper|S
+Kamil Grabara|POL|1999-01-08|P|||15 14 13 1 1 1 16 12|0|Goalkeeper|S
 Carlo Pinsoglio|ITA|1990-03-16|P|||8 8 9 1 1 1 11 13|0|Goalkeeper|R
 Gleison Bremer|BRA|1997-03-18|D||C|1 18* 13 13 9 16* 18* 15|16|Centre-back|S
 Pierre Kalulu|FRA|2000-06-05|D|C|CD|1 16 12 12 8 17* 15 13|15|Centre-back, right-back|

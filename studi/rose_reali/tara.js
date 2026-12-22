@@ -23,14 +23,20 @@ for(const [n,lg,mod] of ELENCO){
  // ultime riserve (R): 1 punto in meno nelle caratteristiche chiave, prima della taratura
  g.forEach((q,i)=>{if(T[i][9]==='R'&&!un0.includes(i))CH[q.r].forEach(j=>raw[i][j]=--q.a[j])});
  // i profili sono scritti per la vecchia scala lineare: prima della taratura tutta la rosa, stelle escluse, si sposta insieme di quanto manca in media (riserve comprese, anche chi non gioca)
+ const porta=(q,i,w,k)=>{const J=[1,2,3,4,5,6].filter(j=>R.TIPO[q.r][j]!=="e"&&!fix[i][j]);if(q.r==="P")J.push(0);const o=(i+k)%J.length;
+  for(let n=0;n<12&&Math.abs(w-R._v(q))>.6;n++){const j=J[(o+n)%J.length],x=q.a[j]+Math.sign(w-R._v(q));if(x<1||x>19)continue;const p=q.a[j],u=Math.abs(w-R._v(q));q.a[j]=x;if(Math.abs(w-R._v(q))>u)q.a[j]=p}raw[i]=q.a.slice()};
  const ini=E().map(z=>z.toFixed(1)).join(" ");let spinta=0;
  for(let k=0;k<4;k++){const z=E(),lv=R.LIV((sq.attAbs+sq.difAbs)/2),s1=R.PEN(lv)*(z[0]+z[1])/2,s2=R.AMPV(lv)/13*(z[0]-z[1])/2;if(Math.abs(s1)<.3)break;spinta+=s1;
-  g.forEach((q,i)=>{if(T[i][9]==="S")return;const d=s1+s2*{P:-.3,D:-.4,C:.15,A:.5}[q.r],J=[1,2,3,4,5,6].filter(j=>R.TIPO[q.r][j]!=="e"&&!fix[i][j]);if(q.r==="P")J.push(0);const w=R._v(q)+d,o=(i+k)%J.length;
-   for(let n=0;n<12&&Math.abs(w-R._v(q))>.6;n++){const j=J[(o+n)%J.length],x=q.a[j]+Math.sign(w-R._v(q));if(x<1||x>19)continue;const p=q.a[j],u=Math.abs(w-R._v(q));q.a[j]=x;if(Math.abs(w-R._v(q))>u)q.a[j]=p}raw[i]=q.a.slice()})}
+  g.forEach((q,i)=>{if(T[i][9]==="S")return;const d=s1+s2*{P:-.3,D:-.4,C:.15,A:.5}[q.r];porta(q,i,R._v(q)+d,k)})}
  let e=E(),mosse=0;const s0=e.map(z=>z.toFixed(1)).join(" "),to={};
- const v0=g.map(q=>R._v(q)),MOL=Math.min(1.3,(.5/R.PEN(R.LIV((sq.attAbs+sq.difAbs)/2)))**2),tot=()=>{let c=0;g.forEach((q,i)=>{const d=R._v(q)-v0[i];c+=PEN*(T[i][9]==='S'?20:T[i][9]==='T'?6:un0.includes(i)?1:.25)*d*d;for(let j=0;j<8;j++)c+=(un0.includes(i)?.12:.04)*(q.a[j]-raw[i][j])**2});return N(E())+MOL*c};
+ // panchine vere più forti di quelle inventate: chi non è titolare né ultima riserva recupera il 35% della distanza dalla media dell'undici, senza superare il titolare più debole del suo ruolo
+ {const m=R._m(rosa).t.map(y=>y.g),me=m.reduce((a,q)=>a+R._v(q),0)/11,lo={};m.forEach(q=>lo[q.r]=Math.min(lo[q.r]||99,R._v(q)));
+  g.forEach((q,i)=>{const v=R._v(q);if(m.includes(q)||q.r==="P"||T[i][9])return;const w=Math.min(v+.35*(me-v),(lo[q.r]||99)-.5);if(w>v+.6)porta(q,i,w,2)})}
+ // oltre 2,5 punti dal profilo il costo sale in fretta: lo scarto non si scarica su un giocatore solo
+ const v0=g.map(q=>R._v(q)),MOL=Math.min(1.3,(.5/R.PEN(R.LIV((sq.attAbs+sq.difAbs)/2)))**2),tot=()=>{let c=0;g.forEach((q,i)=>{const d=R._v(q)-v0[i];c+=PEN*(T[i][9]==='S'?20:T[i][9]==='T'?6:un0.includes(i)?1:.25)*d*d+2*Math.max(0,Math.abs(d)-2.5)**2;for(let j=0;j<8;j++)c+=(un0.includes(i)?.12:.04)*(q.a[j]-raw[i][j])**2});return N(E())+MOL*c};
  {let c=tot();for(let k=0;k<150;k++){let b=null;const t=[...new Set([...R._m(rosa).t,...seconda(rosa).t].map(y=>g.indexOf(y.g)))];for(const i of t)for(let j=0;j<8;j++){if(g[i].r==="P"&&j>2&&j<6||j===0&&g[i].r!=="P")continue;for(const s of [-1,1]){const w=g[i].a[j]+s;if(w>20||Math.abs(w-raw[i][j])>(fix[i][j]?1:un0.includes(i)?2:3))continue;g[i].a[j]=w;const m=tot();if(!b||m<b.m)b={m,i,j,s};g[i].a[j]-=s}}if(!b||b.m>=c-1e-6)break;g[b.i].a[b.j]+=b.s;c=b.m;mosse++}e=E()}
  {const c=g.map(q=>q.a.slice()),u=R._m(rosa).t.map(y=>y.g),z=E();g.forEach(q=>{if(!u.includes(q))q.a=q.a.map(v=>Math.max(1,v-4))});const k=E();g.forEach((q,i)=>q.a=c[i]);console.log("\npanchina -20 punti: la squadra perde",((k[0]+k[1]-z[0]-z[1])/2).toFixed(1),"di forza")}
+ console.log("stacco finale",stacco(rosa,sq).map((z,i)=>(i<2?z/passo(sq):z).toFixed(2)).join(" "));
  val();const f=R._m(rosa),ti={};f.t.forEach(q=>ti[q.g.id]=q.p+q.l);
  console.log("\n##",n,"| scarto profili",ini,"spinta",spinta.toFixed(1),"dopo",s0,"| ritocchi",mosse,"resto",E().map(z=>z.toFixed(1)).join(" "),"errore",Math.sqrt(N(e)).toFixed(2),"|",f.modulo,"media",(f.t.reduce((a,q)=>a+R._v(q.g,q.p,q.l),0)/11).toFixed(1));
  console.log(g.map(q=>(ti[q.id]?"*":"")+q.n.split(" ").pop()+" "+q.v+(process.argv[2]?" ("+q.a.join(" ")+")":"")).join(process.argv[2]?"\n":", "));
