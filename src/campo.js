@@ -124,7 +124,7 @@ function giocato(S,fine){var o={},i;for(i=0;i<S.u.length;i++)o[S.u[i][0]]=parte(
 function registra(rosa,S,p,r){
   var q=giocato(S,p.fine),I=indice(rosa),ids=[],f={t:[]};
   S.u.concat(S.t).forEach(function(x){var id=x[0];ids.push(id);if(q[id]>=.2||p.gol.indexOf(id)>=0||p.es.indexOf(id)>=0)f.t.push({g:I[id],p:x[1]})}); /* sotto i 18 minuti niente voto */
-  var voti=Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:p.gol,espulsi:p.es,avv:p.avv},r);
+  var voti=p.voti?Rosa.segnaVoti(rosa,p.voti,p.gol):Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:p.gol,espulsi:p.es,avv:p.avv},r);
   Rosa.aggiornaMorale(rosa,{punti:p.gf>p.gs?3:p.gf===p.gs?1:0,attesi:Rosa.puntiAttesi(p.lf,p.ls),titolari:ids,voti:voti});
   if(p.lega)Rosa.squalifiche(rosa,{espulsi:p.es,ammoniti:p.am,lega:p.lega,pg:p.pg},r);
   Rosa.fatica(rosa,q,r,p.inf);
@@ -197,13 +197,48 @@ function tattica(W,v,c,t,att){
   var S=v.campo&&v.campo[c];if(!S)return false;var rosa=rosaDi(W,S.n),I=indice(rosa),x=tattico(rosa,I,S,t,att);if(!x)return false;
   S.w--;mostra(v,I,t,c,[cambia(S,x.i,x.g,x.p,t,true)]);return true;
 }
+/* ---- pagelle della partita seguita ---- */
+/* forza delle avversarie {h, a}: quella che affronta la squadra di casa e quella che affronta l'ospite */
+function avversarie(W,v){
+  function f(t){return E.forza(t)+(t.oa+t.od)/2||E.forza(t)}var H,A;
+  if(v.eu){var I=Coppe.indice(W);H=I[v.eu.h].t;A=I[v.eu.a].t}else{var l=W.leghe[v.id],m=l.cal[v.g][v.k];H=l.teams[m.h];A=l.teams[m.a]}
+  return {h:f(A),a:f(H)};
+}
+function blocco(m){return m<75?m/15:m<=Stat.DUR?5+(m-75)/19:6+(m-Stat.DUR)/15}
+/* chi ha giocato nel lato c fino al tempo t, con il voto a ogni blocco di 15 minuti. gen(chiave) = generatore della partita.
+   {n, modulo, g: [{id, n, r, da, a, per, gol, am, es, inf, v: [[minuto, voto o null]]}], p: [panchina {n, r}]}; per = id di chi ha sostituito, a = null se è in campo.
+   La giornata di ognuno è un numero casuale per blocco: il voto cammina, ma è già scritto e un salvataggio non lo cambia */
+function pagella(W,v,c,t,gen){
+  var S=v.campo&&v.campo[c];if(!S)return null;
+  var rosa=rosaDi(W,S.n),I=indice(rosa),avv=avversarie(W,v)[c],io=c==="h",lf=io?v.st.lh:v.st.la,ls=io?v.st.la:v.st.lh,ora=min(t);
+  var tagli=FINE.map(min).concat(v.sup?[Stat.DUR+15,Stat.DUR+30]:[]).filter(function(x){return x<ora-1e-6});if(ora>0)tagli.push(ora);
+  var gol=v.ev.filter(function(e){return e.k==="gol"}).map(function(e){return {m:min(e.t),c:e.c,g:e.g}}),per={};
+  S.u.forEach(function(x){if(x[4])per[x[4]]=x[0]});
+  function mie(l,id){return l.some(function(x){return x.c===c&&x.g===id&&x.ok===1})}
+  var g=S.u.map(function(x){return [x[0],x[1],x[2],x[3]]}).concat(S.t.map(function(x){return [x[0],x[1],x[2],null]})).map(function(x){
+    var G=I[x[0]],da=min(x[2]),a=x[3]===null?null:min(x[3]),es=mie(v.rossi,x[0]),r=gen("voti"+x[0]),z=[],i;for(i=0;i<8;i++)z.push(Rosa.gauss(r));
+    function voto(m){
+      var fino=a===null?m:Math.min(a,m),d=(fino-da)/Stat.DUR,o={gf:0,gs:0,lf:lf*d,ls:ls*d,d:d,gol:0,rosso:es&&a<=m,avv:avv},s=0;if(fino<=da+1e-6)return null;
+      gol.forEach(function(y){if(y.m>fino+1e-6||da>0&&y.m<=da+1e-6)return;if(y.c===c)o.gf++;else o.gs++;if(y.c===c&&y.g===x[0])o.gol++});
+      /* meno di 18 minuti: senza voto, tranne chi segna, chi viene espulso e i titolari ancora in campo */
+      if(d<.2&&!o.gol&&!o.rosso&&!(da===0&&fino===m&&m<18.8))return null;
+      for(i=0;i<8;i++)s+=z[i]*Math.max(0,Math.min(blocco(fino),i+1)-Math.max(blocco(da),i))/Math.sqrt(6);
+      return Rosa.votoOra(G,x[1],o,s);
+    }
+    return {id:x[0],n:G.n,r:x[1],da:da,a:a,per:per[x[0]]||"",gol:gol.filter(function(y){return y.c===c&&y.g===x[0]}).map(function(y){return y.m}),am:mie(v.gialli,x[0]),es:es,inf:mie(v.inf,x[0]),
+      v:tagli.map(function(m){return [m,voto(m)]})};
+  });
+  return {n:S.n,modulo:S.m,g:g,p:panchina(rosa,S).map(function(y){return {n:y.n,r:y.r}})};
+}
+/* voti finali {h: {id: voto}, a}, da registrare a partita chiusa */
+function votiFinali(W,v,gen){var o={};["h","a"].forEach(function(c){var p=pagella(W,v,c,v.sup?4/3:1,gen);o[c]={};if(p)p.g.forEach(function(x){var y=x.v[x.v.length-1][1];if(y!==null)o[c][x.id]=y})});return o}
 /* partita dell'utente finita: aggiorna le due rose. lega e pg solo in campionato; s = [gol casa, gol ospiti] */
 function chiudi(W,v,s,forze,lega,pg,r){
   lati(v).forEach(function(x,k){if(!x[1])return;var c=x[0];
     function miei(l){return l.filter(function(z){return z.c===c&&z.ok===1})}function id(z){return z.g}
     var inf={};miei(v.inf).forEach(function(z){inf[z.g]=z.s});
     registra(rosaDi(W,x[1].n),x[1],{gf:s[k],gs:s[1-k],lf:k?v.st.la:v.st.lh,ls:k?v.st.lh:v.st.la,avv:forze[1-k],gol:v.ev.filter(function(e){return e.k==="gol"&&e.c===c&&e.g}).map(id),
-      es:miei(v.rossi).map(id),am:miei(v.gialli).map(id),inf:inf,fine:v.sup?4/3:1,lega:lega,pg:pg},r)});
+      es:miei(v.rossi).map(id),am:miei(v.gialli).map(id),inf:inf,voti:v.voti&&v.voti[c],fine:v.sup?4/3:1,lega:lega,pg:pg},r)});
 }
 
 /* ---- le partite tra gli altri: risultato già deciso ---- */
@@ -301,6 +336,6 @@ function controlla(W){
   return null;
 }
 return {assicura:assicura,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
-  proposta:proposta,tattica:tattica,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
+  proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat);
 if(typeof module!=="undefined")module.exports=Campo;

@@ -327,6 +327,7 @@ footer code{font-family:var(--font-display);letter-spacing:.06em;color:var(--fg)
 /*PARTITA_VISTA*/
 </script>
 <script>
+/*CAMPO*/
 /*CARRIERA*/
 </script>
 <script>
@@ -576,10 +577,11 @@ function renderLive(box){
     casa:m.h,ospiti:m.a,comp:e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno:e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length,
     andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,durata:sup||st.fine&&k?124:undefined,poi:st.fine?k:"",rigori:v.rig,passa:Carriera.passa(W),coppa:!!e&&e.t==="FI",
     fase:v.rig?"Dopo i rigori":fine&&sup?"Dopo i supplementari":k==="rig"?"Si va ai rigori":st.fine&&k&&!sup?"Si va ai supplementari":undefined,
-    ev:v.ev.map(function(e){return {m:minuti(e.t),k:e.k,c:e.c,p:e.p,n:e.n}}),
+    pag:v.campo?Carriera.pagelle(W):null,
+    ev:v.ev.map(function(e){return {m:minuti(e.t),k:e.k,c:e.c,p:e.p,n:e.n,x:e.x}}),
     altre:g.map(function(x,k){return {h:x.h,a:x.a,gol:v.altre[k].map(function(e){return {m:minuti(e.t),c:e.c}})}}).filter(function(x,k){return k!==v.k})},
-   {att:function(a){v.att=a;salva()},riprendi:function(){vaiAvanti(v.att)},continua:finita,
-    finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a));salva();renderCar()}});
+   {att:function(a){v.att=a;salva()},proposta:function(a){return Carriera.proposta(W,a)},sostituisci:function(a){Carriera.sostituisci(W,a);salva();renderCar()},riprendi:function(){vaiAvanti(v.att)},continua:finita,
+    finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a,true));salva();renderCar()}});
 }
 function renderFine(box){
   var M=W.mio,f=M.fine,id=Carriera.trova(W,M.n).id,obbligo=f.es||f.via;

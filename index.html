@@ -947,7 +947,7 @@ function avviaLeghe(W,LEGHE,ids){
       var t=l.teams[i];t.fa=f.fa;t.fd=f.fd;return t}); /* la forza resta pulita: la forma si somma solo in partita */
     l.cal=E.schedule(l.teams.length,r);l.sett=settimane(l.cal.length);l.played=0;});
 }
-function inForma(t){return {attAbs:t.attAbs+t.fa,difAbs:t.difAbs+t.fd,qr:t.qr}}
+function inForma(t){return {attAbs:t.attAbs+t.fa+(t.oa||0),difAbs:t.difAbs+t.fd+(t.od||0),qr:t.qr} /* oa, od: chi manca oggi (campo.js) */}
 function partita(H,A,L,r,neutro){
   var e=E.expected(inForma(H),inForma(A),{mu:L.mu,homeRatio:L.homeRatio,neutral:neutro});
   return {e:e,s:E.sampleScore(e[0],e[1],r,undefined,undefined,E.edge(H,A))};
@@ -1078,7 +1078,7 @@ function prossima(W,LEGHE){
 function controlla(W,LEGHE){
   function num(x){return typeof x==="number"&&isFinite(x)}
   function int(x){return num(x)&&x===Math.floor(x)&&x>=0}
-  function sq(t){return t&&typeof t.n==="string"&&t.n.length<60&&typeof t.tag==="string"&&["attAbs","difAbs","qualAbs","qr","fa","fd"].every(function(k){return num(t[k])})&&(t.blas===undefined||num(t.blas))}
+  function sq(t){return t&&typeof t.n==="string"&&t.n.length<60&&typeof t.tag==="string"&&["attAbs","difAbs","qualAbs","qr","fa","fd"].every(function(k){return num(t[k])})&&(t.blas===undefined||num(t.blas))&&(t.oa===undefined||num(t.oa)&&num(t.od))}
   try{
     if(!W||W.v!==VERSIONE)return "versione del salvataggio non riconosciuta";
     if(!int(W.seed)||!int(W.anno)||!int(W.sett)||W.sett>SETT||!Array.isArray(W.albo))return "dati generali non validi";
@@ -1249,11 +1249,13 @@ function tratto(v,gen,T){
   var z=cento(FASCE.map(function(f,i){return f*Math.exp(.42*ter*(i-2))*(1+.05*gauss(r))}));
   var dm=(T.m1-T.m0)/DUR,nuovi=[];
   [["h",nh],["a",na]].forEach(function(q){for(var k=pois(q[1]*T.dt,r);k>0;k--){nuovi.push(tiro(r,T.m0+(T.m1-T.m0)*r(),q[0],r()<PORTA?"p":"f"))}});
-  T.gol.forEach(function(g){nuovi.push(tiro(r,g.m,g.c,"g"))});
+  T.gol.forEach(function(g){var t=tiro(r,g.m,g.c,"g");if(g.n)t.n=g.n;nuovi.push(t)});
   nuovi.sort(function(x,y){return x.m-y.m});S.ti=S.ti.concat(nuovi);
   var an=[pois(media(ANGOLI,st.lh,st.la)*kh*Math.exp(dom)*T.dt,r),pois(media(ANGOLI,st.la,st.lh)*ka*Math.exp(-dom)*T.dt,r)];
   var fa=[pois(media(FALLI,st.lh,st.la)*piglio*dm,r),pois(media(FALLI,st.la,st.lh)*piglio*dm,r)],gi=[];
   fa.forEach(function(n,s){for(var k=0;k<n;k++){var m=T.m0+(T.m1-T.m0)*r();if(r()<GIALLO*(.5+1.0*m/DUR))gi.push({m:su2(m),c:s?"a":"h"})}});
+  /* le squadre con una rosa hanno gialli veri, con il nome: T.gialli = [{m,c,n}], T.veri = {h,a} */
+  if(T.gialli){gi=gi.filter(function(x){return !T.veri[x.c]}).concat(T.gialli.map(function(x){return {m:su2(x.m),c:x.c,n:x.n}}));["h","a"].forEach(function(c,i){fa[i]=Math.max(fa[i],gi.filter(function(x){return x.c===c}).length)})}
   gi.sort(function(x,y){return x.m-y.m});S.gi=S.gi.concat(gi);
   /* andamento: il territorio del tratto, un'onda che si trascina da un minuto all'altro, i tiri del minuto */
   var onda=S.mo.length?S.mo[S.mo.length-1]/100-.6*ter:0,ini=S.mo.length;
@@ -1326,6 +1328,7 @@ return {DUR:DUR,orologio:orologio,etichetta:etichetta,tratto:tratto,ricostruisci
             facoltativi per le coppe: andata: {gh,ga} (gol della squadra di casa e ospite di OGGI nella gara di andata), fase: testo al posto del minuto,
             durata: minuti totali (124 con i supplementari), poi: "sup"|"rig" se dopo questa pausa si va ai supplementari o ai rigori,
             rigori: {p: chi comincia, h:[1,0,…], a:[…]}, passa: "h"|"a" se la gara decide il turno, coppa: true se è la finale
+            pag: {h, a} da Carriera.pagelle: giocatori con il voto a ogni blocco; null se la squadra non ha una rosa
      azioni att(k), riprendi(), finoAllaFine(), continua() */
 var PartitaVista=(function(Stat,Colori,Stemmi){
 "use strict";
@@ -1350,6 +1353,7 @@ var ICO={
   intervallo:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
   supplementari:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.500 2h5"/>',
   rigore:'<path d="M4 13V4h16v9"/><circle cx="12" cy="19" r="2" fill="currentColor"/><path d="M12 14.500V9M9.500 11L12 8.500l2.500 2.500"/>',
+  infortunio:'<path d="M12 5v14M5 12h14" stroke="var(--rel)" stroke-width="3"/>',
   cambio:'<path d="M7 20V5M3.500 8.500L7 5l3.500 3.500M17 4v15M13.500 15.500L17 19l3.500-3.500"/>',
   si:'<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',
   no:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'
@@ -1384,11 +1388,19 @@ var CSS='.pv{display:grid;gap:14px;margin-top:16px;--ch:var(--hc);--ca:var(--ac)
 +'.st .bar{display:flex;gap:2px;height:6px;margin-top:3px}.st.gr .bar{height:12px}.st .bar i{display:block;border-radius:3px;background:var(--c);min-width:2px;transition:flex-grow .25s}.st .bar .vuota{background:var(--surface-2)}'
 +'.crn{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px;max-height:330px;overflow-y:auto}.crn li{display:grid;grid-template-columns:44px 20px minmax(0,1fr);gap:6px;align-items:start}.crn b{font-family:var(--font-display);font-weight:500;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}.crn .pi{margin-top:2px;vertical-align:0}.crn .gol{font-weight:600}.crn .gol .pi,.crn .mia .pi{color:var(--c)}'
 +'.riep{border-left:4px solid var(--gold)}.pv .azioni{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pv .azioni label{font-size:12.5px;color:var(--muted);display:inline-flex;gap:6px;align-items:center;margin-left:auto}'
-+'@media(max-width:859px){.pv .col{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}}@media(min-width:860px){.pv .due{grid-template-columns:minmax(0,3fr) minmax(0,2.3fr);align-items:start}}'
++'.pagd{display:grid;gap:18px}.pagd h3{display:flex;align-items:center;font-size:15px;margin:0 0 4px}.pagd h3 small{margin-left:auto;font-weight:400;color:var(--muted);font-size:12.5px}'
++'.gio{display:grid;grid-template-columns:22px minmax(0,1fr) auto 46px 40px;gap:4px 8px;align-items:center;min-height:32px;border-bottom:1px solid var(--line);font-size:14px;padding:2px 0}.gio>i{font-style:normal;font-size:11px;text-align:center;border-radius:4px;background:color-mix(in srgb,var(--c) 22%,var(--surface));line-height:20px}'
++'.gio .nm{min-width:0;display:flex;align-items:baseline;white-space:nowrap}.gio .nm span{min-width:0;overflow:hidden;text-overflow:ellipsis}.gio .nm small{flex:none;color:var(--muted);font-size:11.5px;margin-left:6px;font-variant-numeric:tabular-nums}.gio.ris .nm{padding-left:14px}.gio.ris .nm:before{content:"";display:inline-block;width:7px;height:9px;border:solid var(--muted);border-width:0 0 1.5px 1.5px;margin-right:6px;flex:none;align-self:center;position:relative;top:-3px}.gio.fuori .nm{color:var(--muted)}'
++'.gio .ic{display:flex;gap:2px;align-items:center}.gio .ic .pi{width:14px;height:14px}.gio .str{display:flex;align-items:flex-end;gap:2px;height:20px}.gio .str b{flex:1;max-width:6px;background:var(--muted);border-radius:1px;opacity:.55}.gio .str b:last-child{opacity:1;background:var(--c)}'
++'.vt{font-family:var(--font-display);font-size:17px;font-weight:600;text-align:center;border-radius:5px;line-height:26px;background:var(--surface-2);position:relative;font-variant-numeric:tabular-nums}.vt.su{background:color-mix(in srgb,var(--z1) 24%,var(--surface))}.vt.top{background:var(--z1);color:var(--on-accent)}.vt.giu{background:color-mix(in srgb,var(--rel) 24%,var(--surface))}.vt.sv{font-size:12px;font-weight:400;color:var(--muted)}.vt em{position:absolute;right:2px;top:-1px;font:700 9px/12px var(--font-body);font-style:normal}'
++'.pan{font-size:12.5px;color:var(--muted);margin:8px 0 0}.schede button{display:inline-flex;align-items:center;max-width:42vw;overflow:hidden;white-space:nowrap}'
++'@media(min-width:860px){.pagd{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.schede{display:none}}@media(max-width:480px){.gio{grid-template-columns:20px minmax(0,1fr) auto 34px 36px;gap:4px 6px}.gio.ris .nm{padding-left:4px}.gio .nm small{margin-left:4px;font-size:11px}}@media(max-width:859px){.pagd>[data-lato]{display:none}.pagd>.vista{display:block}.pagd h3{display:none}}'
++'@media(max-width:859px){.pv>.due{display:contents}.pv>*{order:0}.pv .opag{order:3}.pv .col{display:contents}.o1{order:1}.o2{order:2}.o3{order:4}.o4{order:5}.o5{order:6}.o6{order:7}}@media(min-width:860px){.pv .due{grid-template-columns:minmax(0,3fr) minmax(0,2.3fr);align-items:start}}'
 +'@media(prefers-reduced-motion:reduce){.gol-ora .tab-p{animation:none}.st .bar i{transition:none}}';
 
 /* ---- stato della vista (non della partita) ---- */
-var NOTA="Tocca una barra per vedere il minuto.",corsa=0,finestra="tot",annuncio=null,VEL=105;
+/* squadra mostrata sul telefono: "" = la tua */
+var sqVista="",NOTA="Tocca una barra per vedere il minuto.",corsa=0,finestra="tot",annuncio=null,VEL=105;
 function preparaPagina(){
   if(document.getElementById("pvcss"))return;
   var s=document.createElement("style");s.id="pvcss";s.textContent=CSS;document.head.appendChild(s);
@@ -1430,7 +1442,7 @@ function andamento(D,m){
   var linee=[15,30,45,60,75,90].concat(n>100?[105,120]:[]);
   linee.forEach(function(q){var X=q>90?q+4:q;g+='<path d="M'+X+' 0V100" stroke="var(--line)" stroke-width="'+(q===45||q===90?1.5:1)+'" vector-effect="non-scaling-stroke"/>'});
   function corsia(c){
-    var e=golDi(D,m).filter(function(e){return e.c===c}).map(function(e){return {m:e.m,k:"gol",t:"gol"}})
+    var e=golDi(D,m).filter(function(e){return e.c===c}).map(function(e){return {m:e.m,k:"gol",t:"gol"}}).concat(D.ev.filter(function(e){return e.k==="rosso"&&e.c===c&&e.m<=m}).map(function(e){return {m:e.m,k:"rosso"}}))
       .concat(D.S.gi.filter(function(e){return e.c===c&&e.m<=m}).map(function(e){return {m:e.m,k:"giallo"}}),cambi(D).filter(function(e){return e.c===c&&e.m<m-1e-9||e.c===c&&e.m===0&&m>0}).map(function(e){return {m:e.m,k:e.k}}))
       .sort(function(a,b){return a.m-b.m});
     /* niente icone una sull'altra: distanza minima, prima da sinistra e poi rientrando da destra */
@@ -1478,6 +1490,7 @@ function cronaca(D,m,corre){
   cambi(D).forEach(function(e){p(e.m,e.k,e.c===io?(e.m?"Cambi atteggiamento: ":"Si parte con atteggiamento ")+ATTT[e.k][0].toLowerCase():esc(nomeDi(D,e.c))+{o:" si getta in avanti",d:" si chiude a difendere il vantaggio",e:" torna a giocare come al solito"}[e.k],e.c===io?"mia "+e.c:"",2)});
   D.S.ti.forEach(function(s){if(s.o&&s.e!=="g")p(s.m,s.e==="p"?"porta":"tiro","Occasione per "+esc(nomeDi(D,s.c))+(s.n?", "+esc(s.n):"")+(s.e==="p"?": il portiere para":": palla fuori"))});
   D.S.gi.forEach(function(s){p(s.m,"giallo","Ammonito "+(s.n?esc(s.n)+", ":"un giocatore di ")+esc(nomeDi(D,s.c)))});
+  D.ev.forEach(function(e){if(!e.n)return;var s=esc(e.n),q=" ("+esc(nomeDi(D,e.c))+")";if(e.k==="cambio")p(e.m,"cambio",e.x?"Entra "+s+", esce "+esc(e.x)+q:"Entra "+s+q);if(e.k==="rosso")p(e.m,"rosso","Espulso "+s+q,"",1);if(e.k==="infortunio")p(e.m,"infortunio","Si fa male "+s+q)});
   if(m>45||m===45&&!corre)p(45,"intervallo","Intervallo","",3);
   if(D.durata>Stat.DUR&&(m>Stat.DUR||m===Stat.DUR&&!corre))p(Stat.DUR,"supplementari","Parità: si va ai supplementari","",3);
   if(D.poi==="rig"&&!corre||D.rigori&&!corre)p(D.m,"rigore","Ancora parità: si va ai rigori","",4);
@@ -1498,6 +1511,8 @@ function riepilogo(D){
   else if(a>10&&b>10)f.push("Avete spinto di più in entrambi i tempi.");else if(a<-10&&b<-10)f.push("Avversari più pericolosi in entrambi i tempi.");
   var u=D.ev.filter(function(e){return e.k==="gol"}).pop();if(u&&u.m>80&&Math.abs(d)<2)f.push(d===0?"Il gol del pari è arrivato al "+Stat.etichetta(u.m)+"'.":Math.abs(d)===1&&(u.c===D.mia)===(d>0)?"Decisivo il gol al "+Stat.etichetta(u.m)+"'.":"");
   if(D.rigori){var c=conta,ri=c(D.rigori[D.mia]),av=c(D.rigori[D.mia==="h"?"a":"h"]);f.push((ri>av?"Rigori vinti ":"Rigori persi ")+ri+"–"+av+".")}
+  var mi=D.pag&&D.pag[D.mia],top=mi&&mi.g.map(function(x){return {n:x.n,v:x.v.length?x.v[x.v.length-1][1]:null,g:x.gol.length}}).filter(function(x){return x.v!==null}).sort(function(a,b){return b.v-a.v||b.g-a.g})[0];
+  if(top)f.push("Migliore dei vostri: "+top.n+", voto "+top.v+".");
   if(D.passa)f.push(D.passa===D.mia?(D.coppa?"La coppa è vostra!":"Passate il turno."):D.coppa?"La coppa va agli avversari.":"Siete eliminati.");
   return f.filter(Boolean).join(" ");
 }
@@ -1505,6 +1520,31 @@ function riepilogo(D){
 /* riscrive un riquadro riusando gli stemmi già caricati, che altrimenti sfarfallano a ogni minuto */
 function cambia(e,h){if(e._h===h)return;var v=Array.prototype.slice.call(e.querySelectorAll(".stemma"));e.innerHTML=e._h=h;
   if(v.length)Array.prototype.forEach.call(e.querySelectorAll(".stemma"),function(n,i){if(v[i])n.parentNode.replaceChild(v[i],n)})}
+/* ---- giocatori e voti ----
+   Titolari per ruolo; sotto ognuno chi è entrato al suo posto. Il voto mostrato è quello dell'ultimo blocco già passato */
+var RUO={P:["P","portiere"],D:["D","difensore"],C:["C","centrocampista"],A:["A","attaccante"]};
+function squadra(D,c,m){
+  var P=D.pag[c];if(!P)return '<h3>'+Stemmi.di(nomeDi(D,c),"p")+esc(nomeDi(D,c))+'</h3><p class="nota">Di questo club non si conoscono i giocatori.</p>';
+  var h="",dentro=P.g.filter(function(x){return !x.per||x.da<=m+1e-6}),usati={};
+  function riga(x,sub){
+    if(usati[x.id])return;usati[x.id]=1;
+    var v=x.v.filter(function(y){return y[0]<=m+1e-6}),u=v.length?v[v.length-1][1]:undefined,pr=v.length>1?v[v.length-2][1]:null,es=x.a!==null&&x.a<=m+1e-6;
+    var d=u!==null&&u!==undefined&&pr!==null&&!(es&&v[v.length-2][0]>=x.a)?u-pr:0,ics=x.gol.filter(function(y){return y<=m+1e-6}).map(function(){return ico("gol")}).join("");
+    var gi=D.S.gi.filter(function(y){return y.c===c&&y.n===x.n&&y.m<=m+.01}).length,q=[];
+    if(gi)ics+=ico("giallo");if(es&&x.es)ics+=ico("rosso");else if(es&&x.inf)ics+=ico("infortunio");
+    if(x.per)q.push("dal "+Stat.etichetta(x.da)+"'");if(es)q.push((x.es?"espulso ":"fuori ")+Stat.etichetta(x.a)+"'");
+    var str=v.filter(function(y){return y[1]!==null&&(x.a===null||y[0]<=x.a+18)}).map(function(y){return '<b style="height:'+(y[1]*10)+'%"></b>'}).join("");
+    var t=u===undefined?"–":u===null?"s.v.":u,cl=u===undefined||u===null?"sv":u>=8?"top":u>=7?"su":u<=4?"giu":"";
+    var det=esc(x.n)+", "+RUO[x.r][1]+(q.length?", "+q.join(", "):"")+", voto "+(u===undefined?"non ancora assegnato":u===null?"senza voto":u)+(d?d>0?", in salita":", in calo":"")+(gi?", ammonito":"")+(x.gol.length&&ics?", "+x.gol.filter(function(y){return y<=m+1e-6}).length+" gol":"");
+    h+='<div class="gio'+(sub?" ris":"")+(es?" fuori":"")+'" role="listitem" aria-label="'+det+'"><i>'+RUO[x.r][0]+'</i><span class="nm" title="'+esc(x.n)+'"><span>'+esc(x.n)+'</span>'+(q.length?'<small>'+q.join(" · ")+'</small>':"")+'</span><span class="ic">'+ics+'</span><span class="str" aria-hidden="true">'+str+'</span><span class="vt '+cl+'">'+t+(d?'<em>'+(d>0?"▲":"▼")+'</em>':"")+'</span></div>';
+    dentro.forEach(function(y){if(y.per===x.id)riga(y,true)});
+  }
+  "PDCA".split("").forEach(function(r){dentro.forEach(function(x){if(!x.per&&x.r===r)riga(x,false)})});dentro.forEach(function(x){riga(x,!!x.per)});
+  var pan=P.g.filter(function(x){return x.per&&x.da>m+1e-6}).concat(P.p).sort(function(a,b){return "PDCA".indexOf(a.r)-"PDCA".indexOf(b.r)});
+  return '<h3>'+Stemmi.di(nomeDi(D,c),"p")+esc(nomeDi(D,c))+'<small>'+esc(P.modulo)+'</small></h3><div role="list" aria-label="Giocatori di '+esc(nomeDi(D,c))+'">'+h+'</div>'
+    +(pan.length?'<p class="pan"><b>In panchina:</b> '+pan.map(function(x){return esc(x.n)+" ("+x.r+")"}).join(", ")+'</p>':"");
+}
+function pagelle(D,m){var s=sqVista||D.mia;return ["h","a"].map(function(c){return '<div data-lato="'+c+'" class="'+c+(c===s?" vista":"")+'">'+squadra(D,c,m)+'</div>'}).join("")}
 function altri(D,m){return D.altre.map(function(x){var h=0,a=0;x.gol.forEach(function(e){if(e.m<=m+1e-9){if(e.c==="h")h++;else a++}});return '<div><span>'+Stemmi.di(x.h,"p")+esc(x.h)+'–'+esc(x.a)+' '+Stemmi.di(x.a,"p")+'</span><b>'+h+'–'+a+'</b></div>'}).join("")}
 
 /* ---- montaggio ---- */
@@ -1516,9 +1556,11 @@ function mostra(box,D,Az){
       +'<section class="card riep" data-p="riep" hidden><h2>Com\'è andata</h2><p data-p="riept"></p><div class="azioni" style="margin-top:12px"><button class="primary" data-z="continua">Continua</button></div></section>'
       +'<section class="card o1"><h2>Andamento</h2><div class="leg" style="margin:0 0 4px"><span class="h"><i></i>in alto spinge '+esc(D.casa)+'</span><span class="a"><i></i>in basso '+esc(D.ospiti)+'</span></div><div class="and" data-p="and" role="img"></div><p class="nota" data-p="nota">'+NOTA+'</p></section>'
       +'<section class="card o2" data-p="scelte"></section>'
-      +'<section class="card o5"><h2>Cronaca</h2><div data-p="cro"></div></section>'
-      +(D.altre&&D.altre.length?'<section class="card o6"><h2>Sugli altri campi</h2><div class="altre" data-p="altre"></div></section>':"")+'</div>'
-    +'<div class="col"><section class="card o3"><h2>Il campo<span class="sel" role="group" aria-label="Periodo"><button data-f="tot">Partita</button><button data-f="ult">Ultimi 15\'</button></span></h2><div data-p="campo"></div>'+LEG+'</section>'
++'</div>'
+    +'<div class="col"><section class="card o3"><h2>Il campo<span class="sel" role="group" aria-label="Periodo"><button data-f="tot">Partita</button><button data-f="ult">Ultimi 15\'</button></span></h2><div data-p="campo"></div>'+LEG+'</section></div></div>'
+    +(D.pag&&(D.pag.h||D.pag.a)?'<section class="card opag"><h2>I giocatori<span class="sel schede" role="group" aria-label="Squadra"><button data-sq="h">'+Stemmi.di(D.casa,"p")+esc(D.casa)+'</button><button data-sq="a">'+Stemmi.di(D.ospiti,"p")+esc(D.ospiti)+'</button></span></h2><div class="pagd" data-p="pag"></div><p class="nota">Il voto cambia a ogni pausa. Le barrette sono i voti di ogni quarto d\'ora; s.v. = senza voto, meno di 18 minuti in campo.</p></section>':"")
+    +'<div class="due"><div class="col"><section class="card o5"><h2>Cronaca</h2><div data-p="cro"></div></section>'
+      +(D.altre&&D.altre.length?'<section class="card o6"><h2>Sugli altri campi</h2><div class="altre" data-p="altre"></div></section>':"")+'</div><div class="col">'
       +'<section class="card o4"><h2>I numeri</h2><div data-p="barre"></div></section>'+'</div></div></div>';
   var pv=box.firstChild,P={};Array.prototype.forEach.call(pv.querySelectorAll("[data-p]"),function(e){P[e.getAttribute("data-p")]=e});
   function pannelli(m){var R=finestra==="ult"?Stat.intervallo(S,Math.max(0,m-15),m):Stat.riassunto(S,m);
@@ -1527,7 +1569,7 @@ function mostra(box,D,Az){
   var crn="";
   function disegna(m,c){
     ora=m;cambia(P.tab,tabellone(D,m,c));P.and.innerHTML=andamento(D,m);P.and.setAttribute("aria-label",testoAndamento(D,m));pannelli(m);
-    var x=cronaca(D,m,c);if(x!==crn)P.cro.innerHTML=crn=x;if(P.altre)cambia(P.altre,altri(D,m));
+    var x=cronaca(D,m,c);if(x!==crn)P.cro.innerHTML=crn=x;if(P.altre)cambia(P.altre,altri(D,m));if(P.pag)cambia(P.pag,pagelle(D,m));
   }
   function scelte(c){
     var tira=c&&D.rigori&&D.da>=D.m-.01;
@@ -1535,10 +1577,18 @@ function mostra(box,D,Az){
         +(c?'<button class="primary" data-z="salta">Salta</button>':'<button class="primary" data-z="riprendi">'+(D.poi==="rig"?"Tira i rigori":"Si riprende")+'</button>'+(D.poi==="rig"?"":'<button data-z="finoAllaFine">Fino alla fine</button>'))
         +'<label><input type="checkbox" data-anim'+(animato()?" checked":"")+'> Fai scorrere i minuti</label></div>');
     Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(b){b.onclick=function(){D.att=b.getAttribute("data-att");Az.att(D.att);
-      Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)})}});
+      Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)});consiglia(D.att)}});
     Array.prototype.forEach.call(pv.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="salta")arrivo();else Az[z]()}});
     var an=P.scelte.querySelector("[data-anim]");if(an)an.onchange=function(){try{localStorage.setItem("simcamp_tempo",an.checked?"si":"no")}catch(e){}if(c&&!an.checked)arrivo()};
     if(fuoco){var b=(D.fine&&!c?P.riep:P.scelte).querySelector(".primary");if(b)b.focus({preventScroll:true})}
+  }
+  /* a chi cambia atteggiamento si propone il cambio che lo accompagna: decide lui */
+  function consiglia(a){
+    var q=Az.proposta&&Az.proposta(a),d=P.scelte.querySelector(".consiglio");if(d)d.remove();if(!q)return;
+    var R={P:"portiere",D:"difensore",C:"centrocampista",A:"attaccante"};d=document.createElement("div");d.className="consiglio";d.style.margin="12px 0";d.setAttribute("role","status");
+    d.innerHTML='<p>'+ico("cambio")+'Vuoi anche un cambio? Entra <b>'+esc(q.entra.n)+'</b> ('+R[q.entra.p]+', '+q.entra.v+'), esce <b>'+esc(q.esce.n)+'</b> ('+R[q.esce.p]+', '+q.esce.v+').</p><div class="azioni"><button class="primary" data-si>Fai il cambio</button><button data-no>Solo atteggiamento</button></div>';
+    P.scelte.querySelector(".att").insertAdjacentElement("afterend",d);
+    d.querySelector("[data-si]").onclick=function(){Az.sostituisci(a)};d.querySelector("[data-no]").onclick=function(){d.remove()};
   }
   var arrivato=false;
   function arrivo(){
@@ -1547,6 +1597,8 @@ function mostra(box,D,Az){
     if(D.da!==null&&D.da!==undefined)annuncio.textContent=(D.fine?"Fine partita":Math.abs(D.m-45)<1e-6?"Intervallo":Stat.etichetta(D.m)+"'")+". "+D.casa+" "+D.gh+", "+D.ospiti+" "+D.ga+"."+(D.fine?" "+riepilogo(D):"");
   }
   Array.prototype.forEach.call(pv.querySelectorAll("[data-f]"),function(b){b.onclick=function(){finestra=b.getAttribute("data-f");pannelli(ora)}});
+  function scheda(){var s=sqVista||D.mia;Array.prototype.forEach.call(pv.querySelectorAll("[data-sq]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-sq")===s)})}
+  Array.prototype.forEach.call(pv.querySelectorAll("[data-sq]"),function(b){b.onclick=function(){sqVista=b.getAttribute("data-sq")===D.mia?"":b.getAttribute("data-sq");scheda();cambia(P.pag,pagelle(D,ora))}});scheda();
   /* lettura del grafico al passaggio del dito o del mouse */
   P.and.onpointermove=P.and.onpointerdown=function(ev){var q=P.and.getBoundingClientRect(),i=Math.floor((ev.clientX-q.left)/q.width*durata(D));if(i<0||i>=Math.ceil(ora)||i>=S.mo.length){P.nota.textContent=NOTA;return}
     var x=S.mo[i],t=S.ti.filter(function(t){return Math.ceil(t.m-1e-9)===i+1&&t.m<=ora}).map(function(t){return {g:"gol",p:"tiro parato",f:"tiro fuori o respinto"}[t.e]+" ("+nomeDi(D,t.c)+")"});
@@ -1579,9 +1631,1013 @@ return {mostra:mostra,ico:ico,ICO:ICO,riepilogo:riepilogo};
 
 </script>
 <script>
+var Nomi=(function(){
+"use strict";
+/* Nomi e cognomi per nazionalità, separati dal generatore delle rose: con sostituisci() si può caricare un file dell'utente.
+   Sono nomi e cognomi comuni, abbinati a caso. Le combinazioni che coincidono con calciatori noti stanno in ESCLUSI. */
+function L(s){return s.split(",")}
+var DATI={
+ITA:{l:"Italia",
+ n:L("Alberto,Alessio,Andrea,Antonio,Carlo,Claudio,Cristian,Daniele,Dario,Davide,Diego,Domenico,Edoardo,Elia,Emanuele,Enrico,Fabio,Federico,Filippo,Francesco,Gabriele,Giacomo,Gianluca,Giorgio,Giovanni,Giulio,Giuseppe,Jacopo,Leonardo,Lorenzo,Luca,Luigi,Manuel,Marco,Mario,Martino,Massimo,Matteo,Mattia,Michele,Mirko,Nicola,Nicolò,Paolo,Pietro,Raffaele,Riccardo,Roberto,Samuele,Saverio,Sergio,Simone,Stefano,Thomas,Tommaso,Umberto,Valerio,Vincenzo"),
+ c:L("Agostini,Amato,Antonelli,Arcuri,Baldini,Barone,Basile,Bellini,Benedetti,Bernardi,Bertolini,Bianchi,Bonetti,Bruni,Bruno,Caputo,Carbone,Caruso,Castelli,Cattaneo,Cavalli,Colombo,Conti,Coppola,Costa,D'Amico,D'Angelo,De Angelis,De Luca,De Santis,Fabbri,Farina,Ferrara,Ferrari,Ferretti,Ferri,Fiore,Fontana,Franchi,Fusco,Galli,Gallo,Garofalo,Gatti,Gentile,Giordano,Giuliani,Grassi,Grasso,Greco,Guerra,Guidi,Landi,Leone,Lombardi,Longo,Mancini,Mariani,Marinelli,Marini,Marino,Martelli,Martinelli,Martini,Mazza,Melis,Messina,Milani,Monti,Morelli,Moretti,Morandi,Napolitano,Negri,Neri,Orlando,Pagano,Palmieri,Palumbo,Parisi,Pellegrino,Piras,Poli,Ricci,Rinaldi,Riva,Rizzi,Rizzo,Romano,Rosati,Rossetti,Rossi,Ruggiero,Russo,Sala,Sanna,Santoro,Serra,Silvestri,Sorrentino,Testa,Valente,Valentini,Villa,Vitale,Vitali,Volpe,Zanetti")},
+SMR:{l:"San Marino",
+ n:L("Alessandro,Alex,Andrea,Cristian,Danilo,Davide,Elia,Enrico,Fabio,Filippo,Giacomo,Lorenzo,Luca,Manuel,Marco,Matteo,Mattia,Michele,Mirko,Nicola,Pietro,Samuele,Simone,Tommaso"),
+ c:L("Bacciocchi,Belluzzi,Benedettini,Berti,Bollini,Bucci,Casadei,Casali,Cecchetti,Ceccoli,Cervellini,Conti,Fabbri,Francini,Gasperoni,Giardi,Gobbi,Guidi,Lonfernini,Macina,Mularoni,Muccioli,Pasolini,Pelliccioni,Raschi,Renzi,Rossini,Santi,Stefanelli,Terenzi,Tura,Ugolini,Valli,Venturini,Zafferani,Zanotti")},
+ENG:{l:"Inghilterra",
+ n:L("Aaron,Adam,Alex,Alfie,Archie,Ashley,Ben,Billy,Brandon,Callum,Cameron,Charlie,Chris,Connor,Curtis,Daniel,Danny,Dean,Dominic,Edward,Elliot,Ethan,Finley,Freddie,George,Harry,Harvey,Isaac,Jack,Jacob,Jake,James,Jamie,Jay,Joe,Jordan,Josh,Kieran,Kyle,Lewis,Liam,Louis,Luke,Mark,Matthew,Max,Michael,Nathan,Oliver,Ollie,Owen,Paul,Reece,Rhys,Robbie,Ryan,Sam,Scott,Sean,Theo,Thomas,Toby,Tyler,Will,Zach"),
+ c:L("Abbott,Allen,Armstrong,Atkins,Bailey,Baker,Barker,Barnett,Bates,Bennett,Bishop,Booth,Bradley,Briggs,Brooks,Burton,Carter,Chambers,Chapman,Clarke,Coleman,Cooke,Cox,Dawson,Dixon,Doyle,Elliott,Ellis,Fisher,Fletcher,Ford,Foster,Fox,Freeman,Gibson,Gill,Goodwin,Graham,Grant,Green,Griffiths,Hall,Harding,Harper,Harris,Hart,Hawkins,Hayes,Holland,Holmes,Hopkins,Howard,Hudson,Hughes,Hunt,Hunter,Jackson,Jennings,Kelly,King,Knight,Lane,Lawrence,Lawson,Lloyd,Marsh,Marshall,Mason,Matthews,Mills,Mitchell,Moore,Morris,Murray,Newton,Nicholls,Norris,Oakley,Osborne,Palmer,Parker,Payne,Pearce,Perry,Porter,Powell,Reid,Reynolds,Rhodes,Richards,Russell,Saunders,Simpson,Slater,Spencer,Stevens,Stone,Taylor,Thompson,Turner,Walsh,Ward,Warren,Watkins,Watson,Webb,Wells,West,Wheeler,Wilkinson,Wood,Wright,Young")},
+BRA:{l:"Brasile",
+ n:L("Alan,Alex,Alexandre,Anderson,André,Antônio,Arthur,Augusto,Breno,Bruno,Caio,Carlos,César,Cláudio,Cristiano,Daniel,Danilo,Davi,Diego,Douglas,Edson,Eduardo,Everton,Fabrício,Felipe,Fernando,Flávio,Gabriel,Guilherme,Gustavo,Henrique,Hugo,Igor,Jean,João,Jonas,Jorge,José,Júlio,Kauã,Leandro,Leonardo,Lucas,Luís,Marcelo,Marcos,Mateus,Matheus,Maurício,Murilo,Natan,Nicolas,Otávio,Patrick,Paulo,Pedro,Rafael,Renan,Renato,Ricardo,Roberto,Rodrigo,Ruan,Samuel,Thiago,Tiago,Vinícius,Vitor,Wagner,Wesley,William,Yuri"),
+ c:L("Abreu,Aguiar,Albuquerque,Almeida,Alves,Amaral,Andrade,Antunes,Araújo,Assis,Azevedo,Barbosa,Barros,Batista,Bezerra,Borges,Braga,Brandão,Brito,Bueno,Cabral,Camargo,Campos,Cardoso,Carneiro,Carvalho,Castro,Cavalcanti,Chaves,Coelho,Correia,Costa,Cruz,Cunha,Dantas,Dias,Duarte,Esteves,Farias,Fernandes,Ferreira,Figueiredo,Fonseca,Franco,Freitas,Furtado,Garcia,Gomes,Gonçalves,Guedes,Guimarães,Leal,Leite,Lima,Lopes,Macedo,Machado,Maciel,Magalhães,Maia,Marques,Martins,Medeiros,Melo,Mendes,Menezes,Miranda,Monteiro,Moraes,Moreira,Moura,Nascimento,Neves,Nogueira,Novaes,Nunes,Oliveira,Pacheco,Peixoto,Pereira,Pinheiro,Pinto,Pires,Queiroz,Ramos,Rezende,Ribeiro,Rocha,Rodrigues,Sales,Sampaio,Santana,Santos,Siqueira,Soares,Souza,Tavares,Teixeira,Toledo,Torres,Valente,Vargas,Vasconcelos,Vieira,Xavier")},
+ARG:{l:"Argentina",
+ n:L("Agustín,Alejo,Bruno,Cristian,Damián,Elías,Ezequiel,Facundo,Federico,Franco,Gastón,Gonzalo,Ignacio,Iván,Joaquín,Juan,Leandro,Lucas,Marcos,Martín,Matías,Maximiliano,Nahuel,Nicolás,Pablo,Ramiro,Santiago,Sebastián,Tomás,Valentín"),
+ c:L("Acosta,Aguirre,Arias,Benítez,Bravo,Bustos,Cabrera,Cáceres,Castillo,Domínguez,Escobar,Farías,Ferreyra,Figueroa,Gauna,Giménez,Godoy,Herrera,Ibarra,Ledesma,Leiva,Luna,Maldonado,Medina,Molina,Moyano,Navarro,Ojeda,Olivera,Paz,Peralta,Quiroga,Ríos,Roldán,Sosa,Toledo,Vega,Villalba,Zárate")},
+URU:{l:"Uruguay",
+ n:L("Agustín,Bruno,Diego,Emiliano,Facundo,Federico,Gastón,Gonzalo,Joaquín,Maicol,Martín,Mathías,Matías,Nicolás,Rodrigo,Santiago,Sebastián"),
+ c:L("Acuña,Barrios,Bentos,Cardozo,Correa,De León,Etcheverry,Fagúndez,Ferreira,Larrosa,Machado,Méndez,Olivera,Pereyra,Píriz,Rodales,Silveira,Techera,Viera")},
+ESP:{l:"Spagna",
+ n:L("Alejandro,Andrés,Arnau,Asier,Biel,César,Cristian,Dani,Eduardo,Enrique,Eric,Francisco,Gabriel,Gorka,Ignacio,Ismael,Jaime,Jesús,Joel,José,Julián,Lucas,Manuel,Marc,Mikel,Nicolás,Óscar,Pau,Pedro,Rafael,Ramón,Roberto,Rodrigo,Samuel,Santiago,Tomás,Unai,Xavier,Adrián,Aitor,Alberto,Álex,Álvaro,Antonio,Borja,Carlos,Daniel,David,Diego,Fernando,Gonzalo,Guillermo,Héctor,Hugo,Iker,Iván,Javier,Jorge,Juan,Luis,Marcos,Mario,Miguel,Pablo,Raúl,Rubén,Sergio,Víctor"),
+ c:L("Alonso,Álvarez,Arroyo,Aranda,Barrios,Beltrán,Bermejo,Bravo,Caballero,Cabrera,Carmona,Cortés,Díez,Domingo,Durán,Escudero,Espinosa,Ferrer,Flores,Franco,Galán,Gallardo,Giménez,Guerrero,Heredia,Ibáñez,Izquierdo,Lara,León,Lorenzo,Luna,Manzano,Márquez,Merino,Miralles,Mora,Moya,Navarro,Olmos,Otero,Pardo,Parra,Pastor,Peña,Plaza,Pons,Redondo,Rivas,Robles,Roldán,Román,Rueda,Salas,Sanz,Segura,Serrano,Sierra,Soto,Trujillo,Valero,Vargas,Vicente,Zamora,Aguilar,Blanco,Cano,Calvo,Campos,Carrasco,Castro,Crespo,Cuesta,Delgado,Esteban,Fuentes,Gallego,Garrido,Gil,Herrero,Hidalgo,Iglesias,Lozano,Marín,Medina,Méndez,Molina,Montero,Nieto,Ortega,Ortiz,Pascual,Prieto,Reyes,Rubio,Sáez,Santos,Soler,Vega,Vidal")},
+FRA:{l:"Francia",
+ n:L("Alexandre,Alan,Arnaud,Aurélien,Bastien,Bryan,Cédric,Christophe,Damien,Dorian,Elliot,Esteban,Fabien,Gabin,Guillaume,Jonathan,Killian,Léo,Ludovic,Malik,Martin,Mathieu,Matthieu,Mehdi,Noah,Olivier,Paul,Pierre,Rémi,Rémy,Robin,Samuel,Sébastien,Simon,Steven,Sofiane,Timothée,Tom,Victor,Vincent,William,Yann,Adrien,Alexis,Anthony,Antoine,Arthur,Axel,Baptiste,Benjamin,Clément,Corentin,Dylan,Enzo,Florian,Gaël,Hugo,Jérémy,Jordan,Jules,Julien,Kévin,Loïc,Louis,Lucas,Mathis,Maxime,Moussa,Nathan,Nicolas,Quentin,Romain,Théo,Thomas,Valentin,Yanis"),
+ c:L("Adam,Arnaud,Bailly,Baron,Benoît,Berger,Besson,Boulanger,Bouvier,Brun,Brunet,Caron,Charpentier,Clément,Collet,Cousin,Da Silva,David,Delorme,Denis,Dembélé,Deschamps,Dumas,Dumont,Fabre,Faure,Ferrand,Fleury,François,Gaillard,Garnier,Gautier,Germain,Gérard,Gomis,Guillot,Hamel,Henry,Hubert,Huet,Jacquet,Joly,Keita,Lacroix,Lebrun,Lecomte,Leclercq,Lefèvre,Lemaire,Lemoine,Leroux,Lucas,Maillard,Marchal,Marty,Masson,Mendy,Michaud,Millet,Olivier,Paris,Payet,Pelletier,Petit,Philippe,Picard,Poirier,Prévost,Rey,Rivière,Rodrigues,Royer,Schmitt,Tessier,Vasseur,Vidal,Weber,Aubert,Barbier,Bertrand,Blanchard,Bonnet,Boucher,Bourgeois,Camara,Carpentier,Chevalier,Cissé,Colin,Coulibaly,Dacourt,Diallo,Dubois,Dufour,Dupont,Durand,Fontaine,Fournier,Gauthier,Girard,Guérin,Lambert,Leclerc,Lefebvre,Legrand,Marchand,Mercier,Meunier,Moreau,Morel,Noël,Perrin,Renard,Roche,Rousseau,Roussel,Traoré,Vincent")},
+GER:{l:"Germania",
+ n:L("Aaron,Andreas,Anton,Bastian,Ben,Björn,Can,Constantin,Elias,Emil,Erik,Fabio,Finn,Hannes,Hendrik,Jakob,Janik,Jannis,Joel,Johannes,Jonathan,Joshua,Justin,Kilian,Leonard,Linus,Louis,Luca,Luis,Malte,Manuel,Marco,Marius,Marlon,Matthias,Maurice,Maximilian,Michael,Mika,Nils,Noah,Oliver,Oskar,Pascal,René,Robert,Robin,Sascha,Stefan,Steffen,Sven,Theo,Thomas,Tom,Yannick,Alexander,Benedikt,Christian,Daniel,David,Dennis,Dominik,Fabian,Felix,Florian,Jan,Jannik,Jonas,Julian,Kevin,Lars,Leon,Lukas,Marcel,Marvin,Max,Moritz,Nico,Niklas,Patrick,Paul,Philipp,Sebastian,Simon,Tim,Tobias"),
+ c:L("Adler,Bach,Barth,Berger,Bergmann,Beyer,Binder,Blum,Böttcher,Brandt,Brinkmann,Büttner,Decker,Diehl,Dörr,Ebert,Eckert,Ernst,Fiedler,Förster,Franke,Freund,Friedrich,Fritz,Fuchs,Geiger,Gerlach,Giese,Götz,Groß,Günther,Hein,Heinrich,Heinze,Heller,Hermann,Hesse,Hoffmann,Horn,Jahn,Jansen,Jung,Kaiser,Karl,Kern,Kirchner,Klein,Kluge,Kolb,Kramer,Krause,Krüger,Kuhn,Kunz,Lindner,Link,Ludwig,Marx,Maurer,Mayer,Meier,Menzel,Metz,Michel,Möller,Nagel,Neumann,Otto,Paul,Pfeiffer,Reich,Reinhardt,Reuter,Ritter,Rose,Sander,Schenk,Schilling,Schlegel,Schmitz,Scholz,Schröder,Schramm,Schubert,Schumacher,Schütz,Schwarz,Seifert,Sommer,Stahl,Stark,Stein,Steiner,Thiel,Ulrich,Voigt,Wagner,Walter,Wegner,Weiß,Wendt,Werner,Wild,Wirth,Witt,Zimmer,Zimmermann,Albrecht,Arnold,Bauer,Baumann,Beck,Becker,Böhm,Braun,Busch,Dietrich,Engel,Fischer,Frank,Graf,Haas,Hahn,Hartmann,Herrmann,Huber,Jäger,Keller,Koch,König,Krämer,Kraus,Kühn,Lang,Lehmann,Lorenz,Peters,Pohl,Richter,Roth,Sauer,Schäfer,Schreiber,Schulz,Schuster,Seidel,Simon,Vogel,Weber,Winkler,Wolf,Ziegler")},
+POR:{l:"Portogallo",
+ n:L("Afonso,André,António,Bernardo,Daniel,David,Diogo,Duarte,Fábio,Filipe,Francisco,Gonçalo,Henrique,Hugo,João,Jorge,Miguel,Nélson,Nuno,Pedro,Ricardo,Rúben,Rui,Tiago,Tomás,Vasco"),
+ c:L("Abrantes,Almeida,Antunes,Baptista,Barreto,Borges,Brito,Caldeira,Carvalho,Coelho,Cordeiro,Correia,Domingues,Esteves,Faria,Figueira,Fonseca,Freitas,Gaspar,Henriques,Lopes,Lourenço,Machado,Marques,Matos,Morais,Mota,Neves,Pinheiro,Pinto,Quaresma,Reis,Rocha,Sequeira,Simões,Soares,Tavares,Teixeira,Vaz,Vieira")},
+NED:{l:"Olanda",
+ n:L("Bas,Bram,Daan,Danny,Dennis,Finn,Jasper,Jeroen,Joris,Kevin,Lars,Luuk,Mark,Mats,Niels,Rick,Rob,Ruben,Sander,Sem,Stijn,Sven,Thijs,Tim,Tom,Wouter"),
+ c:L("Bakker,Bos,Brouwer,Dekker,De Graaf,De Groot,De Vos,Dijkstra,Driessen,Hendriks,Hoekstra,Jacobs,Jansen,Koster,Kuipers,Maas,Meijer,Mulder,Peters,Postma,Prins,Schouten,Smit,Timmermans,Van Dam,Van den Berg,Van Leeuwen,Veenstra,Verhoeven,Vermeer,Visser,Willems,Zijlstra")},
+BEL:{l:"Belgio",
+ n:L("Arne,Arnaud,Bram,Brecht,Dries,Jelle,Jonas,Julien,Lander,Louis,Lucas,Maxime,Nicolas,Pieter,Robbe,Senne,Siebe,Thibault,Tom,Wout"),
+ c:L("Claes,Cools,De Backer,De Clercq,De Smet,Declercq,Delvaux,Denis,Dumont,Goossens,Hermans,Janssens,Lambert,Leroy,Lemmens,Maes,Martens,Mertens,Michiels,Peeters,Renard,Smets,Thys,Van Damme,Vandenberghe,Verstraete,Willems,Wouters")},
+SCO:{l:"Scozia",
+ n:L("Aidan,Alan,Andrew,Blair,Callum,Cameron,Craig,Duncan,Ewan,Finlay,Fraser,Gary,Gordon,Greg,Innes,Jamie,Kenny,Lewis,Liam,Logan,Murray,Ross,Rory,Scott,Stuart"),
+ c:L("Aitken,Baird,Black,Boyd,Buchanan,Burns,Cairns,Campbell,Crawford,Cunningham,Docherty,Douglas,Drummond,Duncan,Findlay,Forbes,Fraser,Hamilton,Henderson,Innes,Irvine,Kerr,Lindsay,MacDonald,Mackay,Maclean,McIntyre,McKenzie,Muir,Munro,Paterson,Ramsay,Reid,Ritchie,Sinclair,Sutherland,Wallace")},
+IRL:{l:"Irlanda",
+ n:L("Aidan,Barry,Brendan,Brian,Cian,Ciarán,Colm,Conor,Darragh,Declan,Dermot,Donal,Eoin,Fergal,Fionn,Gavin,Jack,Kevin,Niall,Oisín,Pádraig,Rory,Seán,Shane,Stephen"),
+ c:L("Brennan,Buckley,Burke,Byrne,Carroll,Casey,Cullen,Daly,Donnelly,Doyle,Dunne,Farrell,Fitzgerald,Flanagan,Flynn,Foley,Gallagher,Healy,Hogan,Kavanagh,Kearney,Kennedy,Lynch,Maguire,McCarthy,Moran,Murphy,Nolan,O'Brien,O'Connor,O'Neill,O'Sullivan,Power,Quinn,Ryan,Sheehan,Sweeney,Whelan")},
+WAL:{l:"Galles",
+ n:L("Aled,Alun,Bryn,Carwyn,Dafydd,Dylan,Emyr,Evan,Gareth,Geraint,Gethin,Huw,Iestyn,Ieuan,Iwan,Llyr,Morgan,Osian,Owain,Rhodri,Rhys,Sion,Tomos"),
+ c:L("Bevan,Bowen,Davies,Edwards,Evans,Griffiths,Gwyn,Howells,Hughes,James,Jenkins,John,Jones,Lewis,Llewellyn,Lloyd,Morgan,Morris,Owen,Parry,Phillips,Powell,Price,Pritchard,Prosser,Pugh,Rees,Richards,Roberts,Rowlands,Thomas,Vaughan,Watkins,Williams")},
+NGA:{l:"Nigeria",
+ n:L("Abiodun,Adebayo,Ayodele,Babatunde,Chidi,Chinedu,Chukwudi,Daniel,David,Ebuka,Emeka,Emmanuel,Femi,Ibrahim,Ifeanyi,Kelechi,Kunle,Musa,Obinna,Samuel,Segun,Tunde,Uche"),
+ c:L("Abubakar,Adebayo,Adeleke,Adeyemi,Afolabi,Agbaje,Akande,Bello,Chukwu,Danjuma,Eze,Ezeani,Ibe,Igwe,Lawal,Nnamdi,Nwachukwu,Nwosu,Obiora,Ogunleye,Okafor,Okeke,Okoro,Okonkwo,Oladipo,Olawale,Onyeka,Sanni,Yakubu")},
+SEN:{l:"Senegal",
+ n:L("Abdou,Abdoulaye,Alioune,Amadou,Assane,Babacar,Boubacar,Cheikh,Djibril,El Hadji,Ibrahima,Lamine,Mamadou,Modou,Moustapha,Omar,Oumar,Ousmane,Papa,Pape,Serigne,Souleymane"),
+ c:L("Ba,Badji,Camara,Cissé,Coly,Dia,Diagne,Diallo,Diatta,Dieng,Diop,Diouf,Fall,Faye,Gaye,Gning,Kane,Lô,Mbaye,Mbengue,Ndiaye,Ndour,Niang,Sané,Sarr,Seck,Sène,Sow,Sy,Thiam,Touré,Wade")},
+CIV:{l:"Costa d'Avorio",
+ n:L("Abdoul,Adama,Arsène,Aristide,Cédric,Christian,Didier,Drissa,Éric,Fabrice,Hervé,Ibrahim,Issa,Jean,Lacina,Moussa,Olivier,Serge,Seydou,Yves"),
+ c:L("Aka,Assamoi,Bamba,Coulibaly,Dembélé,Diabaté,Diarra,Diomandé,Doumbia,Fofana,Gnagne,Kanga,Koffi,Konan,Konaté,Koné,Kouadio,Kouakou,Kouamé,Kouassi,N'Dri,N'Guessan,Ouattara,Sanogo,Soro,Touré,Traoré,Yao")},
+GHA:{l:"Ghana",
+ n:L("Abdul,Benjamin,Daniel,Ebenezer,Emmanuel,Ernest,Felix,Francis,Isaac,Joseph,Kofi,Kojo,Kwabena,Kwadwo,Kwame,Kwasi,Prince,Richmond,Samuel,Yaw"),
+ c:L("Acheampong,Addo,Adjei,Agyemang,Amankwah,Amoako,Ampofo,Annan,Ansah,Antwi,Appiah,Asante,Baah,Boakye,Boateng,Darko,Donkor,Frimpong,Mensah,Nkrumah,Ofori,Opoku,Osei,Owusu,Sarpong,Tetteh,Yeboah")},
+MAR:{l:"Marocco",
+ n:L("Abdelhak,Adil,Amine,Anas,Ayoub,Bilal,Hamza,Hicham,Ilias,Ismail,Karim,Khalid,Mehdi,Mohamed,Nabil,Omar,Othmane,Reda,Soufiane,Walid,Yassine,Youssef,Zakaria"),
+ c:L("Alaoui,Amrani,Bakkali,Benali,Benjelloun,Bennani,Berrada,Bouazza,Chakir,Cherkaoui,El Amrani,El Fassi,El Idrissi,El Mansouri,Filali,Haddad,Hamdaoui,Idrissi,Kadiri,Lahlou,Mansouri,Naciri,Ouali,Rachidi,Sabri,Saidi,Tazi,Zeroual")},
+SRB:{l:"Serbia",
+ n:L("Aleksandar,Andrija,Bojan,Bogdan,Darko,Dejan,Dragan,Filip,Goran,Igor,Ivan,Lazar,Luka,Marko,Milan,Miloš,Miroslav,Nemanja,Nikola,Petar,Predrag,Saša,Slobodan,Stefan,Uroš,Vladimir,Vuk"),
+ c:L("Antić,Babić,Bogdanović,Cvetković,Đorđević,Ilić,Janković,Jovanović,Kostić,Lazić,Lukić,Marinković,Marković,Milošević,Mitrović,Nikolić,Obradović,Pavlović,Perić,Petrović,Popović,Radić,Ristić,Savić,Simić,Stanković,Stojanović,Todorović,Vasić,Vuković,Živković")},
+CRO:{l:"Croazia",
+ n:L("Ante,Antonio,Bruno,Dario,Davor,Domagoj,Duje,Filip,Fran,Goran,Hrvoje,Igor,Ivan,Josip,Karlo,Krešimir,Luka,Marin,Mario,Marko,Mate,Mislav,Petar,Roko,Stipe,Tomislav,Zvonimir"),
+ c:L("Babić,Barišić,Blažević,Božić,Bošnjak,Filipović,Grgić,Horvat,Jukić,Jurić,Katić,Knežević,Kolar,Kovač,Kovačević,Lončar,Marić,Marković,Matić,Novak,Pavić,Pavlović,Perković,Petrović,Radić,Šarić,Šimić,Tomić,Vidović,Vuković")},
+ALB:{l:"Albania",
+ n:L("Agim,Albi,Altin,Andi,Ardit,Arben,Besnik,Blerim,Dritan,Elton,Endri,Ergys,Erion,Florian,Gent,Ilir,Klaus,Kristi,Ledian,Lorik,Marash,Redon,Sokol,Taulant"),
+ c:L("Basha,Beqiri,Berisha,Bushi,Çela,Cani,Dervishi,Doda,Duka,Gashi,Gjoka,Gjoni,Hasani,Hoti,Hoxha,Krasniqi,Kola,Kuqi,Leka,Lleshi,Marku,Muça,Murati,Ndoja,Prifti,Shala,Shehu,Toska,Vata,Zeneli")},
+POL:{l:"Polonia",
+ n:L("Adam,Adrian,Bartosz,Damian,Dawid,Dominik,Grzegorz,Jakub,Jan,Kacper,Kamil,Karol,Krzysztof,Łukasz,Maciej,Marcin,Mateusz,Michał,Paweł,Piotr,Przemysław,Rafał,Sebastian,Szymon,Tomasz,Wojciech"),
+ c:L("Adamczyk,Baran,Borkowski,Czarnecki,Dąbrowski,Dudek,Górski,Jabłoński,Jankowski,Kaczmarek,Kamiński,Kowalczyk,Kowalski,Kozłowski,Krawczyk,Król,Kubiak,Lis,Majewski,Malinowski,Mazur,Nowak,Nowicki,Olszewski,Pawlak,Pietrzak,Sikora,Szewczyk,Walczak,Wieczorek,Witkowski,Wójcik,Wróbel,Zając,Zawadzki")},
+SWE:{l:"Svezia",
+ n:L("Albin,Alexander,Anders,Anton,Axel,Carl,David,Elias,Emil,Erik,Filip,Gustav,Hampus,Isak,Jesper,Joel,Johan,Jonathan,Linus,Ludvig,Magnus,Marcus,Mattias,Oscar,Pontus,Simon,Viktor"),
+ c:L("Åkesson,Andersson,Axelsson,Bengtsson,Berglund,Bergström,Björk,Carlsson,Danielsson,Ekström,Eriksson,Gustafsson,Hansson,Hedlund,Henriksson,Holm,Jansson,Johansson,Jonsson,Karlsson,Lindberg,Lindgren,Lindqvist,Lundberg,Magnusson,Mattsson,Nilsson,Norberg,Nyström,Olsson,Persson,Sandberg,Sjöberg,Svensson,Wikström")},
+DEN:{l:"Danimarca",
+ n:L("Anders,Andreas,Christian,Emil,Frederik,Jacob,Jeppe,Jens,Jonas,Kasper,Lasse,Lucas,Mads,Magnus,Malthe,Mathias,Mikkel,Morten,Nicolai,Oliver,Rasmus,Simon,Søren,Tobias,Victor"),
+ c:L("Andersen,Andreasen,Bach,Bertelsen,Bruun,Christensen,Christiansen,Dahl,Frandsen,Frederiksen,Hansen,Holm,Iversen,Jacobsen,Jensen,Jeppesen,Johansen,Jørgensen,Kjær,Knudsen,Kristensen,Larsen,Laursen,Lund,Madsen,Mikkelsen,Mortensen,Møller,Nielsen,Olsen,Petersen,Poulsen,Rasmussen,Schmidt,Simonsen,Sørensen,Thomsen,Vestergaard")},
+AUT:{l:"Austria",
+ n:L("Andreas,Bernhard,Christoph,Clemens,Daniel,Dominik,Elias,Fabian,Felix,Florian,Georg,Gerald,Jakob,Johannes,Lukas,Manfred,Manuel,Markus,Mathias,Maximilian,Moritz,Paul,Philipp,Raphael,Simon,Stefan,Thomas,Tobias,Wolfgang"),
+ c:L("Aigner,Auer,Bauer,Berger,Binder,Brunner,Eder,Egger,Fischer,Fuchs,Gruber,Haas,Haider,Hofer,Holzer,Huber,Koller,Lackner,Lechner,Leitner,Maier,Mayr,Moser,Pichler,Reiter,Riegler,Schmid,Schwarz,Steiner,Strasser,Wallner,Wimmer,Winkler,Wolf")},
+TUR:{l:"Turchia",
+ n:L("Ahmet,Alper,Barış,Berk,Burak,Can,Cem,Deniz,Emirhan,Emre,Enes,Eren,Furkan,Halil,Hasan,Hüseyin,İbrahim,Kaan,Kerem,Mehmet,Mert,Murat,Mustafa,Oğuz,Okan,Onur,Ozan,Serdar,Tolga,Umut,Volkan,Yusuf"),
+ c:L("Acar,Aksoy,Aktaş,Arslan,Aslan,Aydın,Bulut,Çelik,Çetin,Demir,Doğan,Erdoğan,Güneş,Güler,Kaplan,Karaca,Kaya,Keskin,Kılıç,Koç,Korkmaz,Kurt,Öz,Özdemir,Özkan,Özer,Polat,Şahin,Şen,Şimşek,Taş,Tekin,Turan,Ünal,Yalçın,Yavuz,Yıldırım,Yıldız,Yılmaz")},
+COL:{l:"Colombia",
+ n:L("Alejandro,Andrés,Camilo,Carlos,Cristian,Daniel,David,Edwin,Esteban,Fabián,Felipe,Hernán,Jaime,Jefferson,Jhon,Jorge,José,Juan,Julián,Luis,Mateo,Miguel,Óscar,Santiago,Sebastián,Víctor,Yeison"),
+ c:L("Agudelo,Angulo,Arboleda,Ardila,Asprilla,Barrera,Bedoya,Bermúdez,Caicedo,Cardona,Castaño,Córdoba,Escobar,Giraldo,Gómez,Hinestroza,Hurtado,Jaramillo,Londoño,Mejía,Mina,Montoya,Mosquera,Murillo,Ospina,Palacios,Perea,Quintero,Rentería,Restrepo,Rincón,Rojas,Salazar,Valencia,Zapata,Zuluaga")},
+MLI:{l:"Mali",
+ n:L("Abdoulaye,Adama,Aliou,Amadou,Bakary,Boubacar,Cheick,Drissa,Fousseni,Hamidou,Ibrahima,Issa,Kalifa,Lassana,Mahamadou,Mamadou,Modibo,Moussa,Oumar,Salif,Sékou,Seydou,Souleymane,Yacouba"),
+ c:L("Bagayoko,Ballo,Berthé,Camara,Cissé,Coulibaly,Dembélé,Diabaté,Diakité,Diallo,Diarra,Dicko,Doumbia,Fofana,Haïdara,Kanté,Keïta,Konaté,Koné,Kouyaté,Maïga,Niakaté,Samaké,Sangaré,Sanogo,Sidibé,Sissoko,Tounkara,Touré,Traoré")}
+};
+/* calciatori (e qualche allenatore) noti le cui combinazioni potrebbero uscire dagli elenchi qui sopra */
+var ESCLUSI=L("Paolo Rossi,Marco Rossi,Fausto Rossi,Gianluca Mancini,Roberto Mancini,Alessio Romano,Luca Pellegrino,Domenico Caputo,Francesco Caputo,Andrea Conti,Bruno Conti,Daniele Conti,Andrea Costa,Alessandro Costa,Filippo Costa,Andrea Poli,Fabio Poli,Gianluca Caprari,Paolo Negri,Marco Parisi,Fabio Parisi,Matteo Ricci,Samuele Ricci,Federico Ricci,Manuel Ricci,Gianluigi Lentini,Stefano Fiore,Luigi Riva,Filippo Galli,Giovanni Galli,Emanuele Orlando,Alessandro Orlando,Massimo Orlando,Matteo Gatti,Federico Gatti,Riccardo Orsolini,Matteo Ferrari,Davide Ferrari,Antonio Cassano,Matteo Guidi,Simone Romano,Antonio Romano,Francesco Romano,Stefano Rossini,Giovanni Leone,Matteo Ruggeri,Andrea Colombo,Lorenzo Colombo,Angelo Colombo,Roberto Colombo,Paolo Zanetti,Luca Rossetti,Mattia Caldara,Antonio Conte,Giuseppe Rossi,Mattia Valentini,Nahuel Valentini,Giuseppe Bruno,Alessandro Bruno,Claudio Gentile,Antonio Gentile,Simone Bentivoglio,Andrea Carboni,Franco Carbone,Benito Carbone,Paolo Ferretti,Simone Russo,Alessandro Russo,Raffaele Russo,Giacomo Ferri,Riccardo Ferri,Michele Ferri,Nicola Amoruso,Lorenzo Amato,Gabriele Grassi,Alberto Grassi,Gianluca Grassi,Giuseppe Greco,Leandro Greco,Daniele Greco,Giuseppe Giordano,Bruno Giordano,Simone Lombardi,Cristiano Lombardi,Attilio Lombardi,Mattia Vitale,Antonio Vitali,Domenico Marino,Raffaele Palladino,Raffaele Palumbo,Antonio Palumbo,Martin Palumbo,Salvatore Sirigu,Michele Serena,Riccardo Marchizza,Luca Marini,Davide Moro,Emanuele Testa,Marco Silvestri,Tommaso Silvestri,Luigi Silvestri,Stefano Sorrentino,Paolo Sala,Marco Sala,Jacopo Sala,Andrea Sala,Alessandro Gallo,Fabio Gallo,Roberto Vitale,Emanuele Valeri,Federico Valente,Luca Valente,Michele Fusco,Luca Marrone,Federico Melis,Marco Villa,Matteo Villa,Emanuele Villa,Daniele Baldini,Silvio Baldini,Francesco Baldini,Simone Basile,Simone Barone,Enrico Annoni,Matteo Bruno,Mattia Zanetti,Luca Antonelli,Roberto Antonelli,Fabio Bonetti,Dario Bonetti,Ivano Bonetti,Andrea Rizzo,Luca Rizzo,Giuseppe Rizzo,Nicola Leali,Marco Moretti,Federico Moretti,Emiliano Moretti,Andrea Rossi,Leonardo Morosini,Stefano Moreo,Andrea Franchi,Federico Marchetti,Andrea Silvestri,Marco Benassi,Marco Ferrari,Andrea Belotti,Samuele Longo,Alessandro Longo,Moreno Longo,Giuseppe Longo,"+
+"Danilo Rinaldi,Mirko Palazzi,Matteo Vitaioli,Nicola Berardi,Marco Macina,Alessandro Della Valle,Cristian Brolli,Davide Simoncini,Michele Cervellini,Danilo Ezequiel Rinaldi,Filippo Berardi,Marco Berardi,Mattia Stefanelli,Manuel Marani,Simone Bacciocchi,Alex Gasperoni,Alessandro Giardi,Lorenzo Gasperoni,Luca Ceccaroli,Andrea Grandoni,Enrico Golinucci,Alessandro Golinucci,Nicola Nanni,Matteo Casadei,"+
+"Adam Armstrong,Stuart Armstrong,Joe Allen,Ryan Allen,Ben White,Ben Foster,Harry Clarke,Matthew Clarke,Jack Clarke,Josh Clarke,Dominic Matthews,Lewis Baker,Lewis Cook,Lewis Hall,Lewis Dunk,Harvey Elliott,Harvey Barnes,Matthew Elliott,Sam Baker,Leon Bailey,Danny Ward,Danny Rose,Joel Ward,James Ward,Stephen Ward,Ashley Ward,Ashley Barnes,Ashley Young,Ashley Cole,Luke Young,Kyle Walker,Harry Kane,Harry Wilson,Chris Wood,John Stone,Ollie Watkins,Ben Watson,Dave Watson,Dominic Solanke,Mark Wright,Shaun Wright,Ian Wright,Billy Wright,Josh Wright,Jordan Wright,Joe Cole,Joe Hart,Michael Hart,Paul Hart,Michael Dawson,Craig Dawson,Kevin Dawson,James Dawson,Danny Mills,Danny Murphy,Danny Webb,Danny Graham,George Graham,George Hall,George Thompson,Jordan Graham,Jordan Gibson,Ben Gibson,Ben Davies,Ben Mitchell,Aaron Mitchell,Alex Mitchell,Tyler Mitchell,Luke Murphy,Louis Thompson,Ben Thompson,Curtis Thompson,Jordan Thompson,Nathan Thompson,Adam Thompson,Alan Hudson,Luke Freeman,Dean Holmes,Lee Holmes,Duncan Holmes,Dean Henderson,Jordan Henderson,Cole Palmer,Alex Palmer,Ollie Palmer,Matthew Palmer,Carlton Palmer,Kasey Palmer,Scott Parker,Garry Parker,Josh Parker,Ben Parker,Paul Parker,Tyler Walker,Tom Carroll,Michael Carrick,Matthew Mills,Alex Scott,Chris Powell,Luke Chambers,Calum Chambers,Callum Chambers,Curtis Jones,Reece James,Reece Oxford,Reece Burke,Ryan Fraser,Matthew Taylor,Charlie Taylor,Jack Taylor,Joe Taylor,Paul Taylor,Lyle Taylor,Ash Taylor,Kieran Lee,Jack Marshall,Ben Marshall,Mark Marshall,Kyle Bennett,Joe Bennett,Ryan Bennett,Elliott Bennett,Elliot Bennett,Alan Bennett,Will Hughes,Mark Hughes,Aaron Hughes,Andy King,Josh King,Tom King,Ledley King,Joe Lewis,Jamal Lewis,Jack Payne,Josh Payne,Lewis Payne,Stefan Payne,Jason Pearce,Stuart Pearce,Alex Pearce,Tom Pearce,Luke Moore,Liam Moore,Simeon Moore,Byron Moore,Taylor Moore,Kieffer Moore,Bobby Moore,Isaac Hayden,Tyler Adams,James Morris,Jody Morris,Ben Morris,Lewis Morris,Josh Morris,Aaron Morris,James Norris,Luke Norris,David Norris,Michael Turner,Ben Turner,Matt Turner,Chris Turner,Jake Turner,Michael Jackson,Matt Jackson,Ben Jackson,Nicolas Jackson,Simeon Jackson,Chris Porter,Harry Souttar,Jonathan Spector,James Spencer,Scott Spencer,Sean Dyche,Max Clark,Max Clarke,Ethan Coleman,Joel Coleman,Lewis Coleman,Ryan Jackson,Billy Jones,Billy Kellermann,Ethan Ampadu,Michael Keane,Michael Kelly,Liam Kelly,Martin Kelly,Stephen Kelly,Sean Kelly,Josh Kelly,Jack Hunt,Jack Harrison,Rob Hunt,Nicky Hunt,Steve Hunt,Roger Hunt,Jack Simpson,Danny Simpson,Tyrese Simpson,Jay Simpson,Jordan Simpson,Connor Simpson,Ellis Harrison,Alex Hunt,Josh Harris,Louis Harris,Will Harris,Kadeem Harris,Mark Harris,Luke Harris,Sam Hutchinson,James Harper,Jack Harper,Rekeem Harper,Alex Bradley,Sonny Bradley,Conor Bradley,Jack Grealish,Archie Gray,Alex Fletcher,Ashley Fletcher,Carl Fletcher,Steven Fletcher,Jordan Fletcher,Chris Armstrong,Tom Lawrence,Jamie Lawrence,Liam Lawrence,Henri Lansbury,Jamie Reid,Bobby Reid,Winston Reid,Kyle Reid,Craig Reid,Tyrese Reid,Josh Reid,Harry Winks,James Bree,Charlie Lakin,Max Lowe,Jamie Paterson,Jamie Mackie,Callum Paterson,Martin Paterson,Matthew Lowton,Ben Chapman,Aaron Chapman,Mark Chapman,Harry Chapman,Ellis Chapman,Tom Nicholls,Lee Nicholls,Mark Nicholls,Alex Nicholls,Paul Nicholls,Marcus Bent,Scott Carson,Scott Dobie,Lewis Ward,Grant Ward,Elliott Ward,Elliot Ward,Darren Ward,Lewis Holmes,Rico Henry,Callum Hudson,Mark Hudson,Matthew Hudson,Ryan Watson,Tom Watson,Louis Watson,Luke Ayling,Rob Holding,Joe Ralls,Max Watters,Harry Lewis,Chris Smalling,Paul Dixon,Lee Dixon,Kerry Dixon,Joe Dixon,Sam Allardyce,Kieran Dowell,James Maddison,James Milner,Charlie Wood,Nathan Wood,Connor Wood,Richard Wood,Jamie Ward,George Friend,James Hayter,George Harris,Jay Matthews,Matthew Holmes,Jacob Greaves,Jacob Murphy,Josh Murphy,Jacob Murray,Glenn Murray,Matt Murray,Scott Murray,Paul Murray,Sean Murray,Adam Murray,Freddie Ladapo,Daniel Ayala,"+
+"Lucas Moura,Lucas Lima,Lucas Leiva,Lucas Silva,Lucas Fernandes,Lucas Ribeiro,Lucas Evangelista,Lucas Mendes,Gabriel Magalhães,Gabriel Barbosa,Gabriel Jesus,Gabriel Menino,Gabriel Martinelli,Gabriel Pires,Gabriel Pereira,Gabriel Moscardo,Gabriel Pec,Gabriel Teixeira,Felipe Melo,Felipe Anderson,Felipe Santana,Felipe Augusto,Felipe Campos,Felipe Alves,Bruno Guimarães,Bruno Fernandes,Bruno Henrique,Bruno Alves,Bruno Pereira,Bruno Rodrigues,Bruno Tabata,Bruno Peres,Bruno Uvini,Bruno Méndez,Bruno Gomes,Diego Alves,Diego Costa,Diego Ribas,Diego Souza,Diego Tardelli,Diego Carlos,Diego Barbosa,Rafael Carioca,Rafael Cabral,Rafael Santos,Rafael Tolói,Rafael Moura,Rafael Leão,Rafael Navarro,Rafael Sobis,Rafael Silva,Danilo Barbosa,Danilo Oliveira,Danilo Pereira,Thiago Silva,Thiago Neves,Thiago Mendes,Thiago Santos,Thiago Maia,Thiago Galhardo,Thiago Almada,Thiago Motta,Tiago Volpi,Tiago Pinto,Tiago Nunes,Douglas Costa,Douglas Santos,Douglas Augusto,Douglas Luiz,Douglas Pereira,Douglas Mendes,Everton Ribeiro,Everton Soares,Everton Santos,Everton Araújo,Éverton Ribeiro,Vitor Roque,Vitor Hugo,Vitor Reis,Vitor Pereira,Paulo Henrique,Paulo Sérgio,Paulo Nunes,Paulo César,Pedro Rocha,Pedro Henrique,Pedro Raul,Pedro Guilherme,Pedro Santos,Pedro Ferreira,João Pedro,João Gomes,João Paulo,João Victor,João Lucas,João Félix,João Cancelo,Matheus Cunha,Matheus Nunes,Matheus Pereira,Matheus Henrique,Matheus França,Matheus Fernandes,Matheus Araújo,Mateus Fernandes,Matheus Gonçalves,Matheus Martins,Matheus Nascimento,Marcos Rocha,Marcos Assunção,Marcos Leonardo,Marcos Antônio,Marcelo Vieira,Marcelo Moreno,Marcelo Oliveira,Marcelo Ramos,Fernando Torres,Fernando Reges,Fernando Santos,Fernando Diniz,Gustavo Gómez,Gustavo Scarpa,Gustavo Henrique,Gustavo Maia,Guilherme Arana,Guilherme Siqueira,Guilherme Biro,Renato Augusto,Renato Gaúcho,Ricardo Oliveira,Ricardo Goulart,Ricardo Carvalho,Ricardo Gomes,Ricardo Rocha,Ricardo Pereira,Rodrigo Caio,Rodrigo Nestor,Rodrigo Moreno,Willian Borges,William Borges,Wesley Moraes,Wesley Teixeira,Wesley Franco,Yuri Alberto,Alex Teixeira,Alex Santana,Alex Telles,Alex Costa,André Santos,André Dias,André Ramalho,André Gomes,André Almeida,André Pinto,Anderson Martins,Anderson Lopes,Anderson Barros,Arthur Melo,Arthur Gomes,Arthur Cabral,Arthur Dias,Breno Borges,Breno Lopes,Caio Henrique,Caio Jorge,Caio Ribeiro,Carlos Alberto,Carlos Augusto,Carlos Torres,Carlos Vinícius,Eduardo Vargas,Eduardo Camavinga,Eduardo Ribeiro,Eduardo Costa,Hugo Souza,Hugo Moura,Igor Gomes,Igor Coronado,Jean Lucas,Jorge Mendes,José Welison,José Fonte,Júlio Baptista,Júlio César,Leandro Castán,Leandro Damião,Leandro Pereira,Leonardo Moura,Leonardo Araújo,Leonardo Pereira,Leonardo Santos,Luís Fabiano,Luís Pereira,Luís Dias,Maurício Lemos,Murilo Costa,Murilo Cerqueira,Natan Souza,Otávio Monteiro,Patrick Bezerra,Samuel Xavier,Samuel Santos,Vinícius Souza,Vinícius Lopes,Renan Lodi,Renan Ribeiro,Renan Oliveira,Edson Nascimento,Roberto Carlos,Daniel Alves,Daniel Carvalho,Alexandre Pires,Cristiano Moraes,Jonas Gonçalves,Nicolas Oliveira,"+
+"Cristian Medina,Cristian Ledesma,Pablo Ledesma,Damián Suárez,Franco Acosta,Franco Zárate,Mauro Zárate,Lucas Acosta,Santiago Ascacíbar,Santiago Giménez,Santiago Arias,Nahuel Molina,Nicolás Domínguez,Nicolás Medina,Sebastián Domínguez,Gonzalo Escobar,Marcos Acuña,Mateo Retegui,Franco Cristaldo,Franco Armani,Lucas Zelarayán,Facundo Medina,Facundo Roncaglia,Facundo Farías,Santiago Sosa,Ramiro Benítez,Joaquín Navarro,Leandro Cabrera,Matías Viña,Mathías Olivera,Maximiliano Olivera,Lucas Olivera,Sebastián Sosa,Marcos Ledesma,Elías Cabrera,Santiago Vergini,Diego Rodales,Matías Aguirre,Nicolás Acevedo,Brian Rodríguez,Gonzalo Pereyra,Maximiliano Pereyra,Facundo Pereyra,"+
+"Sergio Busquets,Iker Muniain,Borja Iglesias,Javier Hidalgo,Sergio Herrera,Raúl García,Raúl Blanco,Carlos Soler,Carlos Cuesta,Luis Rubio,Miguel Rubio,Diego Rico,David Soler,Pablo Fuentes,Iván Campo,Iván Cuéllar,Álex Vidal,Alberto Moreno,Diego Reyes,Pablo Blanco,Adrián Ortega,Fernando Calvo,Víctor Campos,Álvaro Medina,Hugo Fuentes,Pablo Marín,Diego Castro,Antonio Blanco,Mario Soler,Álvaro Vega,Álvaro Rubio,Pablo Vega,Rubén Castro,Sergio Reyes,Jorge Herrero,David Prieto,Sergio Molina,Iker Losada,Mario Ortiz,Javier Garrido,Jorge Molina,Raúl Prieto,"+
+"Romain Girard,Lucas Moreau,Hugo Lloris,Adrien Rabiot,Antoine Griezmann,Kévin Gameiro,Florian Thauvin,Valentin Roche,Jérémy Morel,Thomas Meunier,Clément Lenglet,Benjamin Lambert,Ludovic Blas,Moussa Dembélé,Moussa Cissé,Moussa Diallo,Moussa Camara,Moussa Coulibaly,Thomas Mangani,Thomas Lemar,Maxime Dupont,Julien Faubert,Alexis Blin,Kévin Cissé,Kévin Diallo,Jordan Lefort,Loïc Perrin,Quentin Boisgard,"+
+"Maximilian Arnold,Max Arnold,Patrick Herrmann,Julian Koch,Julian Weigl,Nico Schulz,Sebastian Kehl,Christian Schulz,Christian Beck,Simon Rolfes,Lukas Kübler,Leon Goretzka,Dennis Weber,Philipp Hofmann,Jonas Hofmann,David Schulz,Marvin Schulz,Florian Hartmann,Moritz Hartmann,Jannik Huber,Alexander Huber,Fabian Koch,Robin Koch,Andreas Richter,Marco Richter,Daniel Keller,Moritz Jäger,Dominik Kraus,Tim Kraus,Patrick Schäfer,Marcel Schäfer,Sebastian Vogel,Lars Lang,Felix Lang,Benedikt Huber,Tim Lehmann,Jens Lehmann,Julian Baumann,Oliver Baumann,Dominik Schäfer,Jan Simon,Jan Becker,Kevin Vogt,"+
+"Bernardo Silva,Rúben Neves,Rúben Dias,João Neves,João Mota,João Pinto,João Vieira,Vasco Matos,Fábio Vieira,Fábio Carvalho,Ricardo Quaresma,Ricardo Vaz,Pedro Neves,Tiago Pinto,Diogo Pinto,Rui Vieira,Nuno Santos,Miguel Rocha,Miguel Cardoso,Tomás Reis,Rúben Vieira,André Vieira,André Carvalho,Daniel Carriço,Jorge Teixeira,Tiago Lopes,Miguel Lopes,Rui Pinto,Hugo Vieira,Pedro Pinto,João Carvalho,João Tavares,Nuno Tavares,Miguel Tavares,Rui Fonte,Filipe Teixeira,Rúben Pinto,Afonso Sousa,"+
+"Luuk de Jong,Danny Koster,Kevin Jansen,Daan Smit,Ruben Schouten,Lars Veldwijk,Jeroen Verhoeven,Sven Botman,Dennis Bergkamp,Mark Van den Berg,Danny Verbeek,Jeroen Zoet,Dries Mertens,Thibault Peeters,Jelle Van Damme,Tom Peeters,Jonas Lemmens,Senne Lammens,Pieter Mertens,Arnaud Lambert,Maxime Lemmens,"+
+"Craig Gordon,Gary Mackay,Barry Ferguson,Lewis Ferguson,Ross McCormack,Liam Henderson,Liam Lindsay,Ewan Henderson,Callum Paterson,Ross Wallace,Lee Wallace,Murray Wallace,Allan Campbell,Greg Docherty,Craig Burley,Jamie Murphy,Andrew Irvine,Jackson Irvine,Craig Cathcart,Scott Fraser,Ryan Fraser,Alan Campbell,Kevin Campbell,Stuart Findlay,Kenny Miller,Gordon Ritchie,Matt Ritchie,Lewis Mackay,"+
+"Shane Long,Kevin Doyle,Stephen Quinn,Kevin Foley,Stephen Kelly,Stephen Ward,Stephen O'Donnell,Conor Hourihane,Brian Murphy,Brian Lenihan,Aidan McGeady,Shane Duffy,Jack Byrne,Jack Moran,Gavin Whyte,Darragh Lenihan,Jack Burke,Brian Kerr,Seán Maguire,Kevin O'Connor,Shane Lowry,Conor Coventry,Barry Bannan,Gavin Bazunu,Kevin Long,"+
+"Gareth Edwards,Gareth Evans,Gareth Owen,Gareth Roberts,Dylan Levitt,Rhys Griffiths,Rhys Williams,Rhys Healey,Owain Jones,Morgan Fox,Rhys Norrington,Rhys Evans,Rhys Hughes,Morgan Rogers,"+
+"Samuel Chukwueze,Emmanuel Emenike,Emmanuel Dennis,Kelechi Iheanacho,Obinna Nwachukwu,David Okereke,Tunde Adebayo,Emmanuel Adebayo,Musa Yahaya,Samuel Adeyemi,Femi Adeyemi,Chidi Odiah,Ibrahim Musa,"+
+"Papa Bouba Diop,El Hadji Diouf,Pape Sarr,Pape Gueye,Mamadou Niang,Mamadou Diallo,Mamadou Sané,Cheikh Kouyaté,Lamine Camara,Abdoulaye Seck,Abdoulaye Diallo,Abdou Diallo,Ibrahima Sarr,Ibrahima Ba,Alioune Badji,Ousmane Diallo,Pape Diop,Papa Diop,Lamine Sané,Lamine Diatta,El Hadji Ba,Boubacar Camara,Pape Cissé,Babacar Sarr,Souleymane Diawara,Souleymane Camara,Oumar Niasse,Moustapha Seck,Omar Sané,Pape Diouf,Mamadou Mbaye,Mamadou Sarr,Mamadou Coulibaly,Omar Diop,"+
+"Didier Drogba,Seydou Doumbia,Lacina Traoré,Adama Traoré,Moussa Traoré,Issa Traoré,Ibrahim Touré,Seydou Fofana,Moussa Koné,Drissa Diarra,Moussa Diarra,Moussa Konaté,Ibrahim Konaté,Ibrahim Traoré,Ibrahim Diabaté,Ibrahim Koné,Moussa Ouattara,Adama Diarra,Moussa Bamba,Cédric Bamba,Moussa Doumbia,Christian Kouamé,Christian Kouakou,Cédric Diarra,Fabrice N'Guessan,"+
+"Kwadwo Asamoah,Prince Boateng,Daniel Opoku,Daniel Amartey,Emmanuel Boateng,Emmanuel Frimpong,Isaac Boakye,Richmond Boakye,Samuel Owusu,Kwame Appiah,Joseph Addo,Kwabena Boateng,Kwabena Owusu,Samuel Appiah,Benjamin Tetteh,Felix Annan,Abdul Yakubu,Ernest Appiah,Kwabena Appiah,Kwabena Adjei,"+
+"Yassine Bounou,Omar El Kaddouri,Mohamed Idrissi,Ismail Saibari,Bilal El Khannouss,Karim El Idrissi,Walid Cherkaoui,"+
+"Aleksandar Mitrović,Stefan Mitrović,Milan Mitrović,Filip Kostić,Nemanja Vidić,Predrag Đorđević,Dejan Stanković,Dragan Stojković,Dejan Savić,Stefan Savić,Vladimir Jovanović,Goran Stanković,Nemanja Radonjić,Saša Lukić,Saša Ilić,Vladimir Ilić,Ivan Ilić,Luka Ilić,Luka Jović,Marko Marić,Marko Nikolić,Nikola Petrović,Miloš Jovanović,Miloš Marković,Lazar Marković,Lazar Ristić,Saša Stanković,Andrija Živković,Marko Petrović,Slobodan Marković,Slobodan Popović,Strahinja Pavlović,Filip Stojanović,Miroslav Đorđević,Marko Živković,Nikola Vasić,Uroš Vuković,Miroslav Radić,Uroš Radić,Boris Živković,"+
+"Luka Modrić,Mateo Kovačić,Niko Kovač,Robert Kovač,Ivan Rakitić,Ivan Perišić,Ivan Jurić,Mario Mandžukić,Dario Šimić,Josip Šimić,Josip Jurić,Borna Barišić,Ivan Radić,Goran Jurić,Ante Šimić,Krešimir Blažević,Dario Horvat,Mario Horvat,Krešimir Horvat,Antonio Marić,Tomislav Marić,Marin Tomić,Mario Pavić,Josip Tomić,Marin Pavlović,Mate Matić,Mario Jurić,Domagoj Pavić,Hrvoje Babić,Marko Babić,Ivan Tomić,"+
+"Etrit Berisha,Altin Lala,Besnik Hasi,Elton Leka,Ergys Kace,Erion Bogdani,Taulant Xhaka,Redon Xhixha,Klaus Gjasula,Florian Berisha,Arben Berisha,Ardit Krasniqi,"+
+"Jakub Kamiński,Marcin Kamiński,Jacek Krzynówek,Jerzy Dudek,Dariusz Dudka,Tomasz Kuszczak,Piotr Nowak,Krzysztof Nowak,Damian Dąbrowski,Paweł Wieczorek,Sebastian Walczak,Sebastian Kowalczyk,Mateusz Kowalczyk,Michał Kowalski,Dawid Kownacki,Kacper Kozłowski,Damian Kowalczyk,Bartosz Nowak,Jakub Wójcik,Sebastian Szymański,Jakub Jankowski,Maciej Jankowski,Mateusz Majewski,Radosław Majewski,Adam Zając,Rafał Wolski,Wojciech Kowalczyk,"+
+"Anders Svensson,Viktor Claesson,Carl Gustafsson,Simon Gustafsson,Samuel Gustafson,Anders Andersson,Johan Karlsson,Emil Holm,Jesper Karlsson,Mattias Johansson,Jesper Karlström,Mattias Jonsson,Johan Larsson,Joel Karlsson,Magnus Eriksson,Magnus Hedman,Marcus Danielsson,Marcus Berg,Oscar Lewicki,Oscar Hedvall,Marcos Alonso,Xavier Alonso,Álvaro Arroyo,Sergio Álvarez,Carlos Álvarez,Julián Álvarez,Mikel Merino,Marc Pons,Mikel Alonso,José Parra,Jesús Navarro,Ignacio Fernández,Raúl Bravo,Claudio Bravo,Sergio Escudero,Pablo Ibáñez,Miguel Flores,Eduardo Franco,Fernando Redondo,Santiago Cazorla,Dani Parejo,Pau Navarro,Roberto Soriano,Roberto Soldado,Jaime Mata,Andrés Fernández,Carlos Domínguez,Ismael Blanco,Unai López,Óscar Valentín,Roberto Navarro,Robert Navarro,Pablo Durán,Julián Cuesta,Gabriel Paulista,Javier Rueda,Javier Serrano,Nicolás Serrano,Pedro León,Alejandro Pozo,Eric García,Cristian Herrera,Cristian Gutiérrez,Alberto Lora,Sergio León,Sergio Lozano,Diego León,Sergio Mora,Daniel Luna,Luis Gil,David Ferreiro,Alejandro Marqués,Samuel Sáiz,Manuel Vallejo,José Lara,Joel Lara,José Izquierdo,Marc Cardona,Javier Flores,Raúl Navas,David Navarro,David García,Antonio Luna,Antonio Otero,Carlos Vicente,Gonzalo Escalante,Marc Roca,Óscar Plano,David Costas,Rubén Pardo,Raúl Moro,Pau Cubarsí,José Reyes,Mario Hermoso,Jorge Meré,Álvaro Valles,Dani Calvo,Iván Calero,José Campaña,Thierry Henry,Clément Grenier,Olivier Giroud,Damien Perrin,Léo Dubois,Mathieu Bodmer,Dimitri Payet,Didier Deschamps,Christophe Dugarry,Ferland Mendy,Édouard Mendy,Benjamin Mendy,Alexandre Mendy,Nampalys Mendy,Alexandre Lacazette,Maxence Lacroix,Léo Lacroix,Bastien Lecomte,Benjamin Lecomte,Bafétimbi Gomis,Rémy Gomis,Yoann Gomis,Emmanuel Petit,Jérémy Clément,Sébastien Corchia,Sébastien Michel,Sébastien Faure,Romain Faivre,Romain Philippoteaux,Loïc Rémy,Mickaël Landreau,Jean-Clair Todibo,Jordan Ferri,Jordan Veretout,Jonathan David,Lucas Hernandez,Mathieu Flamini,Julien Rodriguez,Ousmane Dembélé,Lucas Digne,Florian Lejeune,Simon Falette,Hugo Ekitiké,Pierre Lemonnier,Pierre Germain,Valère Germain,Naby Keita,Théo Vermot,Matthieu Dossevi,Mathieu Coutadeur,Mehdi Benatia,Mathis Picouleau,Thomas Henry,Nicolas Douchez,Gaël Danic,Thomas Müller,Timo Werner,Jonas Hector,Joshua Kimmich,Marco Reus,Mario Götze,Michael Ballack,Stefan Reinartz,Stefan Reuter,Steffen Freund,Matthias Sammer,Christian Ziege,Christian Günter,Robin Knoche,Robert Huth,Niclas Füllkrug,Jonathan Tah,Kevin Volland,Kevin Schade,Kevin Möhwald,Daniel Ginczek,Dennis Geiger,Christian Fuchs,Clemens Fritz,Marcell Jansen,Marcel Jansen,Miroslav Klose,Jonas Hofmann,Philipp Förster,Karlheinz Förster,Bernd Förster,Manuel Neuer,Sebastian Jung,Anthony Jung,Sebastian Polter,Lukas Klostermann,Felix Kroos,Florian Krüger,Florian Neuhaus,Nico Schlotterbeck,Niklas Stark,Niklas Süle,Felix Passlack,Moritz Stoppelkamp,Marius Wolf,Hannes Wolf,Maximilian Wolf,Maximilian Philipp,Maximilian Beier,Luca Waldschmidt,Luca Kilian,Tom Weilandt,Toni Schumacher,Harald Schumacher,Sandro Wagner,Robert Wagner,Martin Wagner,Fritz Walter,Ottmar Walter,Sandro Schwarz,Bernd Schneider,Bernd Schuster,Dirk Schuster,Yannick Gerhardt,Pascal Groß,Pascal Stenzel,Felix Nmecha,Uwe Klein,Stefan Klos,Jan Schröder,Rico Schröder,Andreas Möller,Frank Möller,Andreas Brehme,Oliver Kahn,Oliver Kirch,Oliver Neuville,Nils Petersen,Nils Seufert,Finn Becker,Robin Becker,Leon Bell,Tom Krauß,Lars Bender,Sven Bender,Lars Stindl,Sven Ulreich,Sebastian Ernst,Fabian Ernst,Tim Walter,Patrick Ebert,Kevin Kampl,Thomas Meißner,Jonas Meffert,Marco Friedl,Marco Höger,Yann Sommer,Marlon Ritter,Marvin Friedrich,Marvin Stefaniak,Marvin Ducksch,Maximilian Thiel,Fabian Reese,Fabian Schär,Fabian Klos,Fabian Kunze,Simon Scherder,Tobias Werner,Tobias Weis,Tobias Kempe,Alexander Meier,Max Meyer,Dominik Kaiser,Michael Schulz,Philipp Klement,Philipp Lienhart,Philipp Ochs,Janik Haberer,Erik Thommy,Erik Durm,Matthias Ginter,Matthias Ostrzolek,Björn Schlicke,Florian Grillitsch,Stefan Maierhofer,Stefan Lainer,Christoph Baumgartner,Philipp Schwarz,Raphael Holzhauser,Raphael Wolf,Thomas Eder,Daniel Schwarz,Raphael Hofer,Florian Mader,Michael Gregoritsch,Tobias Berger,Burak Yılmaz,Emre Çolak,Emre Güral,Emre Mor,Hasan Şaş,Mert Günok,Mert Müldür,Volkan Demirel,Volkan Şen,Arda Güler,Arda Turan,Umut Bulut,Yusuf Yazıcı,Yusuf Akçiçek,Yusuf Demir,Ozan Kabak,Ozan Tufan,Kerem Demirbay,Kerem Aktürkoğlu,Kaan Ayhan,Enes Ünal,Barış Yılmaz,Can Keleş,Tolga Ünal,Emre Kılınç,Okan Buruk,Tolga Zengin,Semih Kılıçsoy,Serdar Aziz,Serdar Kurtuluş,Cem Sultan,Juan Quintero,David Ospina,Jhon Arias,Jhon Córdoba,Jhon Mosquera,Juan Mosquera,Cristian Mosquera,Cristian Zapata,Duván Zapata,Yerry Mina,Jefferson Lerma,Óscar Murillo,Iván Córdoba,Andrés Escobar,Faustino Asprilla,Edwin Valencia,Edwin Cardona,Mateo Cassierra,Víctor Cantillo,Víctor Ibarbo,Santiago Montoya,Daniel Torres,José Izquierdo,Carlos Valencia,Miguel Borja,Yeison Guzmán,Luis Perea,Carlos Bacca,Luis Muriel,Felipe Aguilar,Seydou Keïta,Salif Keïta,Moussa Sissoko,Mohamed Sissoko,Mahamadou Diarra,Lassana Diarra,Lassana Coulibaly,Cheick Doucouré,Cheick Diabaté,Fousseni Diabaté,Modibo Maïga,Moussa Marega,Mamadou Sangaré,Mamadou Fofana,Mamadou Doumbia,Moussa Sidibé,Adama Coulibaly,Yacouba Sylla,Mamadou Diakité,Mamadou Sakho,Adama Sanogo,Issa Diakité,Ibrahima Konaté,Ibrahima Coulibaly,Souleymane Diarra,Souleymane Coulibaly,Moussa Touré,Boubacar Traoré,Mamadou Traoré,Abdoulaye Doumbia,Abdoulaye Diaby,Abdoulaye Touré,Amadou Haïdara,Amadou Diakité,Viktor Lundberg,Emil Bergström,Marcus Antonsson,Emil Hansson,Linus Hallenius,Gustav Svensson,Oscar Johansson,Oscar Carlsson,Jonathan Karlsson,Joel Andersson,Kim Källström,"+
+"Christian Eriksen,Christian Poulsen,Simon Poulsen,Jakob Poulsen,Andreas Christensen,Kasper Christensen,Andreas Poulsen,Andreas Christiansen,Anders Christiansen,Anders Andersen,Christian Nielsen,Oliver Christensen,Jacob Christensen,Lasse Christensen,Rasmus Kristensen,Thomas Kristensen,Mathias Jensen,Mathias Jørgensen,Nicolai Jørgensen,Nicolai Jensen,Victor Nielsen,Victor Kristiansen,Victor Jensen,Simon Kjær,Mads Hansen,Frederik Sørensen,Frederik Holst,Lasse Nielsen,Lasse Vibe,Mikkel Andersen,Kasper Larsen,Mads Pedersen,Mads Laursen,Martin Laursen,Morten Hjulmand,Morten Olsen,Jacob Larsen,Jesper Christiansen,Jacob Poulsen,Jacob Laursen,Jens Jensen,Jacob Rasmussen,Morten Rasmussen,Jeppe Kjær,Mads Jørgensen,Nicolai Poulsen,Simon Andersen,Lasse Sørensen,Kasper Jensen,Magnus Jensen,Lucas Andersen,Mikkel Jensen,Mads Kristensen,Andreas Jensen,Magnus Mattsson");
+
+/* chiave di confronto: minuscole senza accenti, così "Thiago Silva" e "Thiágo Silva" coincidono */
+function chiave(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+var NO={};ESCLUSI.forEach(function(s){NO[chiave(s)]=1});
+function escluso(nome){return NO[chiave(nome)]===1}
+/* nome intero, non escluso; usati = oggetto {cognome:1} già presenti in rosa (viene aggiornato) */
+function crea(naz,rng,usati){
+  var d=DATI[naz]||DATI.ITA,nome,cogn;
+  for(var i=0;i<200;i++){
+    nome=d.n[Math.floor(rng()*d.n.length)];cogn=d.c[Math.floor(rng()*d.c.length)];
+    if(escluso(nome+" "+cogn))continue;
+    if(i<60&&usati&&usati[cogn])continue; /* dopo 60 tentativi si accetta un omonimo di cognome */
+    break;
+  }
+  if(usati)usati[cogn]=1;
+  return nome+" "+cogn;
+}
+/* sostituisce o aggiunge nazionalità: {ITA:{l:"Italia",n:[...],c:[...]},...}. Le voci non valide sono ignorate; restituisce quante accettate */
+function sostituisci(dati){
+  var q=0;for(var k in dati){var d=dati[k];if(d&&d.n&&d.c&&d.n.length&&d.c.length){DATI[k]={l:d.l||(DATI[k]&&DATI[k].l)||k,n:d.n.slice(),c:d.c.slice()};q++}}
+  return q;
+}
+return {crea:crea,escluso:escluso,sostituisci:sostituisci,nazioni:function(){return Object.keys(DATI)},etichetta:function(k){return DATI[k]?DATI[k].l:k}};
+})();
+var Rosa=(function(){
+"use strict";
+/* Rose di giocatori inventati, coerenti con la forza tarata della squadra. Scelte e numeri in docs/ROSE.md.
+   Tutto è lineare: caratteristiche -> contributo del giocatore nella sua posizione -> attacco e difesa della squadra.
+   Per questo la forza si ricava dalla formazione schierata. Ogni casualità passa dal rng ricevuto. */
+var N=typeof Nomi!=="undefined"?Nomi:require("./nomi.js");
+
+/* ---- caratteristiche (1-20), uguali per tutti i ruoli ---- */
+var CAR=["Parata","Difesa","Passaggio","Tecnica","Tiro","Velocità","Fisico","Carattere"];
+var PAR=0,DIF=1,PAS=2,TEC=3,TIR=4,VEL=5,FIS=6,CRT=7;
+/* k = chiave, u = utile, e = estranea; ordine come CAR */
+var TIPO={P:"kuueeeuu",D:"ekueeuku",C:"eukkuuuu",A:"eeukkuuu"};
+
+/* ---- scala ----
+   livello dei giocatori (0-100) = LIV0 + COMP x forza in punti interni: COMP < 1 è la compressione che fa sovrapporre le rose */
+var COMP=0.30, LIV0=44;
+var SD_TIT=8.6, RIS=5.5;    /* ampiezza dentro la squadra; quanto una riserva sta di norma sotto un titolare */
+var AMP=10;                 /* bersaglio della spinta che tiene viva la varietà: si assesta più in basso, sui 7 punti di deviazione */
+var CAR0=10.5, K_CAR=2;     /* punti oltre i gol = K_CAR x (Carattere medio dei titolari - CAR0) */
+var P_CAR=0.08;             /* peso del Carattere nel valore complessivo */
+var SOGLIA_E=11, P_EXTRA=0.10; /* le estranee contano solo oltre la soglia: è il premio dei giocatori completi */
+var ROSSO={suo:0.55,avv:1.45}; /* in dieci: ritmo dei propri gol e di quelli avversari */
+var MAL_P=0.6;              /* portiere schierato in campo: rende il 60% */
+var CON={SOGLIA:85,CALO:.20}; /* Condizione: sotto la soglia ogni punto toglie 0,20 punti di livello */
+var MOR_MAX=0.75;           /* morale 0 o 100 = -/+ 0,75 punti di livello */
+
+/* quanto pesa ogni posizione nell'attacco e nella difesa della squadra */
+var PA={P:0.10,D:0.45,C:1.25,A:2.05}, PD={P:1.90,D:1.55,C:0.75,A:0.10};
+/* con quali caratteristiche (somma 1): PAR DIF PAS TEC TIR VEL FIS */
+var OFF={P:[0,0,1,0,0,0,0],D:[0,0,.5,0,0,.25,.25],C:[0,0,.35,.35,.15,.15,0],A:[0,0,.08,.27,.40,.15,.10]};
+var DFE={P:[.62,.23,0,0,0,0,.15],D:[0,.55,0,0,0,.20,.25],C:[0,.5,.1,0,0,.1,.3],A:[0,0,0,0,0,.4,.6]};
+var RUOLI=["P","D","C","A"];
+/* peso di ogni caratteristica nel valore complessivo: media dei due contributi */
+var PV={};RUOLI.forEach(function(r){PV[r]=OFF[r].map(function(x,i){return (1-P_CAR)*(PA[r]*x+PD[r]*DFE[r][i])/(PA[r]+PD[r])});PV[r].push(P_CAR)});
+
+var MODULI={"4-4-2":{P:1,D:4,C:4,A:2},"4-3-3":{P:1,D:4,C:3,A:3},"3-5-2":{P:1,D:3,C:5,A:2},"4-5-1":{P:1,D:4,C:5,A:1},"5-3-2":{P:1,D:5,C:3,A:2},"3-4-3":{P:1,D:3,C:4,A:3}};
+var ROSTER={"4-4-2":{P:2,D:7,C:7,A:4},"4-3-3":{P:2,D:7,C:6,A:5},"3-5-2":{P:2,D:6,C:8,A:4},"4-5-1":{P:2,D:7,C:8,A:3},"5-3-2":{P:2,D:8,C:6,A:4},"3-4-3":{P:2,D:6,C:7,A:5}};
+
+/* ---- utilità ---- */
+function gauss(rng){var u=1-rng(),v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function lim(x,a,b){return x<a?a:x>b?b:x}
+function pesca(o,rng){var s=0,k;for(k in o)s+=o[k];var x=rng()*s,u;for(k in o){u=k;x-=o[k];if(x<0)break}return u}
+/* seme per squadra: stesso seme di partenza + stesso nome = stessa rosa, qualunque sia l'ordine */
+function seme(base,testo){var h=(base|0)^2166136261;for(var i=0;i<testo.length;i++){h^=testo.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function forza(t){return 0.4*(t.attAbs+t.difAbs)/2+0.6*t.qualAbs}
+function copia(g){var c={};for(var k in g)c[k]=g[k];c.a=g.a.slice();return c}
+
+/* ---- valore dei giocatori ---- */
+function extra(a,p){var s=0;for(var j=1;j<7;j++)if(TIPO[p][j]==="e"&&a[j]>SOGLIA_E)s+=a[j]-SOGLIA_E;return 5*P_EXTRA*s}
+function resa(g,p){return g.r==="P"&&p!=="P"?MAL_P:1}
+/* valore 0-100 nella posizione p (se manca, nel suo ruolo) */
+function valEsatto(g,p){p=p||g.r;var s=0;for(var j=0;j<8;j++)s+=PV[p][j]*g.a[j];return Math.min(100,(5*s+extra(g.a,p))*resa(g,p))}
+function valore(g,p){return Math.round(valEsatto(g,p))}
+function aggiorna(g){g.v=valore(g);return g}
+/* giocatore completo: almeno una caratteristica estranea sopra la soglia; a centrocampo, dove non ce ne sono, tutto da 14 in su tranne il Carattere */
+function completo(g){for(var j=1;j<7;j++)if(TIPO[g.r][j]==="e"&&g.a[j]>SOGLIA_E)return true;return g.r==="C"&&g.a.slice(1,7).every(function(x){return x>=14})}
+
+/* ---- formazione ---- */
+/* undici titolari: i migliori di ogni ruolo; se mancano uomini, chi rende di più fuori ruolo.
+   assenti = elenco facoltativo di id non disponibili.
+   Questa non guarda squalifiche, infortuni e Condizione (salvo oggi = vero): serve a taratura e invecchiamento, che non devono dipendere da un rosso */
+function migliore(rosa,modulo,assenti,oggi){
+  var m=modulo||rosa.modulo,M=MODULI[m],t=[],liberi=rosa.g.filter(function(g){return !assenti||assenti.indexOf(g.id)<0});
+  var buchi=[];function resta(g){return oggi?calo(g):0}
+  RUOLI.forEach(function(r){
+    var l=liberi.filter(function(g){return g.r===r}).map(function(g){return{g:g,x:valEsatto(g)-resta(g)}}).sort(function(a,b){return b.x-a.x||(a.g.id<b.g.id?-1:1)});
+    for(var i=0;i<M[r];i++){if(l[i])t.push({g:l[i].g,p:r});else buchi.push(r)}
+  });
+  buchi.forEach(function(r){
+    var best=null,bx=-1;liberi.forEach(function(g){if(t.some(function(x){return x.g===g}))return;var x=valEsatto(g,r)-resta(g);if(x>bx){bx=x;best=g}});
+    if(best)t.push({g:best,p:r});
+  });
+  return {modulo:m,t:t};
+}
+/* chi oggi non può giocare: squalificato (g.q) o infortunato (g.i) */
+function fuori(g){return g.q>0||g.i>0}
+/* la formazione da mandare in campo: senza squalificati e infortunati, scegliendo chi rende di più con la Condizione di oggi */
+function migliorFormazione(rosa,modulo,assenti){
+  return migliore(rosa,modulo,rosa.g.filter(fuori).map(function(g){return g.id}).concat(assenti||[]),true);
+}
+/* attacco, difesa e qualità equivalenti di una formazione {t:[{g,p}]}, nella scala interna del motore.
+   Il morale (50 = neutro) e la Condizione (100 = riposato) spostano di poco il livello di ciascuno; k (facoltativo) = punti di livello persi per la stanchezza a partita in corso. */
+function forzaDa(f){
+  var sa=0,sd=0,wa=0,wd=0,c=0,n=f.t.length;
+  for(var i=0;i<n;i++){
+    var g=f.t[i].g,p=f.t[i].p,o=0,d=0,a=g.a,k=resa(g,p),b=extra(a,p)+MOR_MAX*((g.m===undefined?50:g.m)-50)/50-calo(g)-(f.t[i].k||0);
+    for(var j=0;j<7;j++){o+=OFF[p][j]*a[j];d+=DFE[p][j]*a[j]}
+    sa+=PA[p]*(5*o*k+b);sd+=PD[p]*(5*d*k+b);wa+=PA[p];wd+=PD[p];c+=a[CRT];
+  }
+  /* in inferiorità numerica: stesso effetto di un'espulsione per ogni uomo in meno (40 = scala del motore) */
+  var k0=Math.max(0,11-n), A=(sa/wa-LIV0)/COMP+k0*40*Math.log(ROSSO.suo), D=(sd/wd-LIV0)/COMP-k0*40*Math.log(ROSSO.avv), qr=K_CAR*(c/n-CAR0);
+  return {attAbs:A,difAbs:D,qualAbs:(A+D)/2+qr,qr:qr};
+}
+
+/* ---- creazione di un giocatore ---- */
+var QUOTE={
+ Italia:{loc:"ITA",min:.42,max:.85,altri:{BRA:6,ARG:8,FRA:8,ESP:6,GER:3,POR:4,NED:4,BEL:3,NGA:4,SEN:5,CIV:4,GHA:4,MAR:4,SRB:5,CRO:5,ALB:6,POL:4,SWE:3,DEN:4,URU:3}},
+ Inghilterra:{loc:"ENG",min:.38,max:.80,altri:{SCO:9,IRL:12,WAL:10,FRA:8,NED:5,BEL:4,GER:4,POR:6,ESP:6,BRA:6,ARG:4,NGA:5,SEN:3,CIV:3,GHA:4,MAR:2,DEN:5,SWE:4,SRB:2,CRO:2,POL:3,URU:2}},
+ Brasile:{loc:"BRA",min:.86,max:.95,altri:{ARG:10,URU:7,POR:1}},
+ Spagna:{loc:"ESP",min:.50,max:.82,altri:{ARG:10,FRA:8,POR:7,BRA:7,URU:5,COL:4,MAR:5,SEN:3,NGA:2,GHA:2,CIV:2,GER:2,NED:2,BEL:2,CRO:2,SRB:2,ITA:2,ENG:1,DEN:1,SWE:1}},
+ Germania:{loc:"GER",min:.42,max:.80,altri:{AUT:10,FRA:8,TUR:7,NED:5,DEN:5,CRO:4,BEL:4,POL:4,ESP:3,BRA:3,SWE:3,SRB:3,ALB:3,CIV:3,GHA:3,NGA:3,SEN:2,MAR:2,ENG:2,POR:2,ITA:2}},
+ Francia:{loc:"FRA",min:.42,max:.72,altri:{SEN:10,CIV:8,MAR:6,MLI:7,BRA:6,POR:5,BEL:5,GHA:4,NGA:4,ESP:3,ARG:4,DEN:3,NED:3,ENG:2,CRO:2,SRB:2,SWE:2,URU:1,COL:2,ITA:1}},
+ "San Marino":{loc:"SMR",min:.40,max:.40,altri:{ITA:50,ALB:3,ARG:2,SEN:1,MAR:1}}
+};
+function nazionalita(paese,F,rng){
+  var q=QUOTE[paese]||QUOTE.Italia,x=lim((F-40)/50,0,1);
+  return rng()<q.max+(q.min-q.max)*x?q.loc:pesca(q.altri,rng);
+}
+/* profilo = scarti delle caratteristiche dal livello del giocatore: è ciò che lo rende diverso dagli altri a parità di valore */
+function profilo(r,liv,rng){
+  var d=[],u=[],j,compl=rng()<0.012+0.10*lim((liv-72)/12,0,1);
+  for(j=0;j<8;j++){var T=TIPO[r][j];
+    if(j===CRT)d.push(0);
+    else if(T==="k")d.push(0.8+1.3*gauss(rng));
+    else if(T==="u"){u.push(j);d.push(compl?0.5+1.2*gauss(rng):-0.6+2.6*gauss(rng))}
+    else d.push(0);
+  }
+  if(!compl&&u.length)d[u[Math.floor(rng()*u.length)]]-=2.5+3.5*rng(); /* almeno un punto debole */
+  return {d:d,compl:compl};
+}
+/* caratteristiche per arrivare al valore voluto: si cerca il livello di base che, con quel profilo, dà quel valore */
+function caratteristiche(g,liv){
+  var lo=-12,hi=34,a=g.a,r=g.r,d=g._p.d,j;
+  for(var i=0;i<18;i++){var x=(lo+hi)/2,s=0;
+    for(j=0;j<7;j++)if(TIPO[r][j]!=="e")s+=PV[r][j]*(a[j]=lim(x+d[j],1,20));
+    if(5*s/(1-P_CAR)<liv)lo=x;else hi=x}
+}
+function mediaChiave(g){var s=0,n=0;for(var j=0;j<7;j++)if(TIPO[g.r][j]==="k"){s+=g.a[j];n++}return s/n}
+/* estranee: non dipendono dal livello (di solito 2-8, mai oltre 11), salvo i completi. Mai sopra le chiave. */
+function estranee(g,rng){
+  var k=mediaChiave(g),e=[],j;
+  for(j=1;j<7;j++)if(TIPO[g.r][j]==="e"){e.push(j);g.a[j]=Math.round(lim(5+2.2*gauss(rng),1,Math.max(2,Math.min(SOGLIA_E,k-2))))}
+  if(TIPO[g.r][PAR]==="e")g.a[PAR]=1+Math.floor(3*rng());
+  if(g._p.compl&&e.length&&k>=14){var q=e[Math.floor(rng()*e.length)];g.a[q]=Math.round(lim(13+4*rng(),12,k-1))}
+}
+/* squadre B (rosa.b = 1): quasi tutti sotto i 23 anni */
+function eta0(rng,b){var z=gauss(rng);return Math.round(b?lim(20.3+1.8*z,17,25):lim(26+4.6*z,17,37))}
+function giocatore(r,naz,eta,liv,rng,usati){
+  var g={id:Math.floor(rng()*1048576).toString(36)+"-"+Math.floor(rng()*1073741824).toString(36),n:N.crea(naz,rng,usati),naz:naz,eta:eta,r:r,a:[1,1,1,1,1,1,1,1],v:0,m:50};
+  liv=lim(liv,8,97);g._p=profilo(r,liv,rng);g._l=liv;
+  g.a[CRT]=lim(CAR0+3.6*gauss(rng),1,20);
+  caratteristiche(g,liv);
+  return g;
+}
+/* da scarti continui a numeri interi, con le estranee */
+function chiudi(g,rng){
+  for(var j=0;j<8;j++)if(TIPO[g.r][j]!=="e")g.a[j]=lim(Math.floor(g.a[j]+rng()),1,20);
+  estranee(g,rng);delete g._p;delete g._l;return aggiorna(g);
+}
+
+/* ---- adattamento alla forza voluta ---- */
+function errori(f,sq){var x=forzaDa(f);return [sq.attAbs-x.attAbs,sq.difAbs-x.difAbs,sq.qualAbs-(sq.attAbs+sq.difAbs)/2-x.qr]}
+/* le stesse formazioni con morale neutro: la forza tarata è quella a morale 50 */
+function neutra(rosa){return {modulo:rosa.modulo,g:rosa.g.map(function(g){if(g.m===50&&g.c===undefined)return g;var c={};for(var k in g)c[k]=g[k];c.m=50;delete c.c;return c})}}
+/* ritocchi di +/-1 sui titolari finché la formazione migliore dà la forza voluta. a[] è condiviso con i giocatori veri. */
+function ritocca(rosa,sq,rng){
+  var R=neutra(rosa),f=migliore(R),e=errori(f,sq),toccati={},blocco={},giro;
+  var firma=function(f){return f.t.map(function(x){return x.g.id}).sort().join()};
+  function norma(e){return e[0]*e[0]+e[1]*e[1]+e[2]*e[2]}
+  for(giro=0;giro<260;giro++){
+    var n0=norma(e);if(n0<0.02)break;
+    var wa=0,wd=0,mosse=[];f.t.forEach(function(x){wa+=PA[x.p];wd+=PD[x.p]});
+    f.t.forEach(function(x){for(var j=0;j<8;j++){
+      if(TIPO[x.p][j]==="e"||TIPO[x.g.r][j]==="e")continue;
+      for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=x.g.id+j+s;if(v<1||v>20||blocco[k])continue;
+        var ea=e[0],ed=e[1],eq=e[2];
+        if(j===CRT)eq-=s*K_CAR/f.t.length;else{ea-=s*5*PA[x.p]*OFF[x.p][j]/wa/COMP;ed-=s*5*PD[x.p]*DFE[x.p][j]/wd/COMP}
+        var n1=ea*ea+ed*ed+eq*eq;
+        if(n1<n0-1e-9)mosse.push({x:x,j:j,s:s,k:k,n:n1,c:toccati[x.g.id+j]||0});
+      }}});
+    if(!mosse.length)break;
+    /* lontano dal bersaglio: mossa a caso tra le utili, per non caricare sempre le stesse caratteristiche; vicino: la migliore */
+    var m;
+    if(n0>1.5){var mn=Math.min.apply(null,mosse.map(function(q){return q.c}));var l=mosse.filter(function(q){return q.c===mn});m=l[Math.floor(rng()*l.length)]}
+    else{mosse.sort(function(a,b){return a.n-b.n});m=mosse[0]}
+    var prima=firma(f);m.x.g.a[m.j]+=m.s;
+    var f2=migliore(R),e2=errori(f2,sq);
+    if(firma(f2)!==prima&&norma(e2)>=n0){m.x.g.a[m.j]-=m.s;blocco[m.k]=1;continue}
+    toccati[m.x.g.id+m.j]=(toccati[m.x.g.id+m.j]||0)+1;f=f2;e=e2;
+  }
+  rosa.g.forEach(aggiorna);
+  return Math.sqrt(norma(e));
+}
+/* di quanto spostare un giocatore se alla squadra mancano ea in attacco ed ed in difesa (punti di livello) */
+function quota(r,ea,ed){return COMP*(PA[r]*ea+PD[r]*ed)/(PA[r]+PD[r])}
+
+/* ---- generazione della rosa ---- */
+/* o = {giovani:true} per le squadre B */
+function genera(sq,paese,rng,o){
+  var B=!!(o&&o.giovani);
+  var modulo=pesca({"4-4-2":25,"4-3-3":27,"3-5-2":18,"4-5-1":15,"5-3-2":7,"3-4-3":8},rng);
+  var F=forza(sq),base=LIV0+COMP*(sq.attAbs+sq.difAbs)/2,usati={},g=[],M=MODULI[modulo],Q=ROSTER[modulo],i;
+  RUOLI.forEach(function(r){
+    var z=[];for(i=0;i<M[r];i++)z.push(SD_TIT*lim(gauss(rng),-2.3,2.3));
+    var peggio=Math.min.apply(null,z);
+    /* riserve: sotto la media dei titolari, ma non sopra il titolare più debole del reparto */
+    for(i=M[r];i<Q[r];i++)z.push(Math.min(-RIS+4.5*gauss(rng),peggio-0.5-2.5*rng()));
+    z.forEach(function(x){g.push(giocatore(r,nazionalita(paese,F,rng),Math.max(eta0(rng,B),x>3?(B?19:21):17),base+x,rng,usati))});
+  });
+  var rosa={n:sq.n,paese:paese,modulo:modulo,g:g};if(B)rosa.b=1;
+  for(i=0;i<14;i++){ /* tutto continuo: si spostano i livelli finché attacco e difesa tornano */
+    var e=errori(migliore(rosa),sq);if(Math.abs(e[0])+Math.abs(e[1])<0.3)break;
+    g.forEach(function(x){x._l=lim(x._l+1.1*quota(x.r,e[0]+0.5*(e[0]-e[1]),e[1]+0.5*(e[1]-e[0])),6,99);caratteristiche(x,x._l)});
+  }
+  g.forEach(function(x){chiudi(x,rng)});
+  ritocca(rosa,sq,rng);
+  return rosa;
+}
+
+/* ---- passaggio di stagione ---- */
+/* variazione media annua del livello, in punti su 100, all'età data (portieri: tutto tre anni più tardi) */
+function curva(eta){return eta<=18?4.5:eta<=20?3.2:eta<=22?2.2:eta<=24?1.3:eta<=26?0.6:eta<=29?0:eta<=31?-1.4:eta<=33?-2.8:-4.5}
+/* fisico e velocità calano prima, passaggio e tecnica reggono */
+var USURA=[1,0.8,0.4,0.6,0.9,1.8,1.4];
+function ritiro(eta){return eta<33?0:eta===33?.10:eta===34?.22:eta===35?.40:eta===36?.60:eta===37?.80:1}
+function arrivo(rosa,r,liv,giovane,rng){
+  var usati={};rosa.g.forEach(function(x){usati[x.n.slice(x.n.indexOf(" ")+1)]=1});
+  var F=(liv-LIV0)/COMP,naz=nazionalita(rosa.paese,F,rng);
+  return chiudi(giocatore(r,naz,giovane?17+Math.floor(4*rng()):Math.round(lim(24.5+3*gauss(rng),20,31)),liv,rng,usati),rng);
+}
+function mediaDi(l){return l.reduce(function(s,g){return s+valEsatto(g)},0)/Math.max(1,l.length)}
+/* un anno in più: crescita, declino, ritiri e giovani al loro posto. Restituisce una rosa nuova con ritirati e giovani (elenchi di giocatori) */
+function invecchia(rosa,rng){
+  var out={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:[]},B=rosa.b===1,via=[],nuovi=[],rm=mediaDi(rosa.g);if(B)out.b=1;
+  /* senza correzione ricambi e ritocchi appiattiscono la rosa negli anni: se i titolari si somigliano troppo, i forti crescono un po' di più e i deboli un po' meno */
+  var ti={},tt=migliore(rosa).t.map(function(x){ti[x.g.id]=1;return valEsatto(x.g)}),tm=tt.reduce(function(a,b){return a+b},0)/tt.length;
+  var ds=Math.sqrt(tt.reduce(function(a,b){return a+(b-tm)*(b-tm)},0)/tt.length),apre=lim((AMP-ds)*0.11,0,0.45);
+  rosa.g.forEach(function(g0){
+    var g=copia(g0);g.eta++;g.m=Math.round(50+(g.m-50)*0.5);
+    var e=g.r==="P"?g.eta-3:g.eta;
+    if(rng()<(B?(g.eta>=25?1:g.eta>=23?.6:0):ritiro(e))){via.push(g0);return} /* nelle squadre B chi cresce va altrove */
+    var v0=valEsatto(g0),d=curva(e)+2.2*gauss(rng)+(ti[g0.id]?apre*lim(v0-tm,-12,12):0.2*lim(tm-10.5-v0,-10,10)); /* le riserve restano a distanza costante */
+    for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"){var x=d/5*(d<0?USURA[j]:1);g.a[j]=lim(Math.floor(g.a[j]+x+rng()),1,20)}
+    if(rng()<0.15)g.a[CRT]=lim(g.a[CRT]+(g.eta<30||rng()<.5?1:-1),1,20); /* il Carattere matura piano */
+    if(v0>=74&&g.eta<=28&&!completo(g)&&rng()<0.10){ /* qualche campione giovane diventa completo */
+      var es=[];for(j=1;j<7;j++)if(TIPO[g.r][j]==="e")es.push(j);
+      if(es.length)g.a[es[Math.floor(rng()*es.length)]]=Math.round(lim(13+4*rng(),12,Math.max(12,mediaChiave(g)-1)));
+    }
+    if(g.i>2*PAUSA)g.i-=2*PAUSA;else delete g.i; /* gli infortuni lunghi proseguono */
+    delete g.c;delete g.s;delete g.y; /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
+    out.g.push(aggiorna(g));
+  });
+  via.forEach(function(g){var y=arrivo(out,g.r,rm-6+6*gauss(rng),true,rng);nuovi.push(y);out.g.push(y)});
+  out.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)});
+  return {rosa:out,ritirati:via,giovani:nuovi};
+}
+/* porta la rosa alla nuova forza della squadra: da 1 a 4 cambi, poi piccoli ritocchi a tutti.
+   Restituisce {rosa,partiti,arrivati,errore}; la rosa ricevuta non viene modificata. */
+function riallinea(rosa,sq,rng){
+  var R={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:rosa.g.map(copia)},partiti=[],arrivati=[];if(rosa.b===1)R.b=1;
+  var base=LIV0+COMP*(sq.attAbs+sq.difAbs)/2;
+  var e=errori(migliore(neutra(R)),sq),k=Math.min(4,1+Math.floor((Math.abs(e[0])+Math.abs(e[1]))/2/6+rng()));
+  for(var i=0;i<k;i++){
+    e=errori(migliore(neutra(R)),sq);
+    var ids=migliore(R).t.map(function(x){return x.g.id}),ea=e[0],ed=e[1],tot=ea+ed;
+    var l=R.g.filter(function(g){return arrivati.indexOf(g)<0}).map(function(g){
+      var tit=ids.indexOf(g.id)>=0,x=valEsatto(g)-base,q=quota(g.r,ea,ed);
+      /* se serve crescere esce chi rende meno del dovuto, se serve scendere chi vale di più; le riserve vecchie escono comunque */
+      return{g:g,tit:tit,s:(q>0?-x:x)*Math.abs(q)*(tit?1:.4)+(g.eta>(rosa.b===1?22:31)?3:0)+(tit?0:2)+5*rng()}}).sort(function(a,b){return b.s-a.s});
+    var c=l[0];if(!c)break;
+    /* il sostituto: titolari sparsi quanto i titolari veri, riserve vicine al livello delle riserve */
+    var spinta=lim(4*quota(c.g.r,ea,ed),-9,9),liv=c.tit?base+spinta+SD_TIT*lim(gauss(rng),-2,2):base-RIS-3+4*gauss(rng);
+    R.g.splice(R.g.indexOf(c.g),1);partiti.push(c.g);
+    var y=arrivo(R,c.g.r,lim(liv,8,97),rosa.b===1||rng()<(c.tit?.1:.4),rng);arrivati.push(y);R.g.push(y);
+  }
+  /* il resto della distanza, un po' a tutti: +/-1 su alcune caratteristiche a caso */
+  for(i=0;i<3;i++){
+    e=errori(migliore(neutra(R)),sq);if(Math.abs(e[0])+Math.abs(e[1])<3)break;
+    R.g.forEach(function(g){var q=quota(g.r,e[0],e[1])/5;for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"&&rng()<Math.abs(q)%1)g.a[j]=lim(g.a[j]+(q>0?1:-1)*Math.ceil(Math.abs(q)),1,20)});
+  }
+  var err=ritocca(R,sq,rng);
+  R.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)});
+  return {rosa:R,partiti:partiti,arrivati:arrivati,errore:err};
+}
+
+/* ---- morale (0-100, 50 = neutro) ----
+   Non è una caratteristica: cambia durante l'anno. Conta il risultato rispetto a quello atteso, non la vittoria in sé,
+   e ogni settimana torna un po' verso 50: così chi è forte non si gonfia da solo. */
+var MOR={SQ:3.5,TIT:0,PANCA:-0.5,ESCLUSO:-1.5,VOTO:0.75,RIENTRO:0.10};
+/* punti attesi dalla squadra con gol attesi lf contro la squadra con ls */
+function puntiAttesi(lf,ls){
+  var a=[Math.exp(-lf)],b=[Math.exp(-ls)],v=0,x=0,cb=0,M=Math.max(12,Math.ceil(Math.max(lf,ls)*2+10));
+  for(var i=1;i<=M;i++){a.push(a[i-1]*lf/i);b.push(b[i-1]*ls/i)}
+  for(i=0;i<=M;i++){x+=a[i]*b[i];v+=a[i]*cb;cb+=b[i]}
+  return 3*v+x;
+}
+/* dopo una partita, modifica il morale dei giocatori della rosa.
+   p = {punti, attesi, titolari:[id], voti:{id:voto} facoltativo} */
+function aggiornaMorale(rosa,p){
+  var minimo={};
+  rosa.g.forEach(function(g){if(p.titolari.indexOf(g.id)>=0){var v=valEsatto(g);if(minimo[g.r]===undefined||v<minimo[g.r])minimo[g.r]=v}});
+  rosa.g.forEach(function(g){
+    var tit=p.titolari.indexOf(g.id)>=0,d=MOR.SQ*(p.punti-p.attesi)*(tit?1:.6);
+    d+=tit?MOR.TIT:fuori(g)||calo(g)>0?0:valEsatto(g)>(minimo[g.r]===undefined?101:minimo[g.r])?MOR.ESCLUSO:MOR.PANCA; /* chi meriterebbe il posto e resta fuori la prende peggio; squalificati, infortunati e stanchi sanno perché sono fuori */
+    if(p.voti&&p.voti[g.id])d+=MOR.VOTO*(p.voti[g.id]-VOTO0);
+    if(d<0)d*=1.5-g.a[CRT]/20; /* chi ha carattere regge meglio i momenti brutti */
+    g.m=Math.round(10*lim(50+(g.m-50)*(1-MOR.RIENTRO)+d,0,100))/10;
+  });
+  return rosa;
+}
+
+/* ---- voti (1-10, interi) ----
+   Scala volutamente larga: tripletta e vittoria valgono 9-10, un espulso in una difesa travolta 2-3.
+   Il voto racconta la partita già giocata: non cambia il risultato. Dipende da risultato rispetto all'atteso, gol segnati e subiti,
+   livello del giocatore rispetto all'avversaria e giornata buona o cattiva. */
+var VOTO0=6.2, PESO_GOL={P:0,D:1,C:3,A:6};
+/* chi segna: un id per ogni gol, estratto per posizione e Tiro (posizioni e abilità contano più del caso) */
+function marcatori(f,gol,rng){
+  var w={},i,o=[];f.t.forEach(function(x){w[x.g.id]=PESO_GOL[x.p]*x.g.a[TIR]});
+  for(i=0;i<gol;i++)o.push(pesca(w,rng));
+  return o;
+}
+/* p = {gf, gs, lf, ls (gol attesi fatti e subiti), marcatori:[id], espulsi:[id] facoltativo, avv: forza complessiva dell'avversaria}
+   Restituisce {id:voto intero} e aggiorna la stagione di ciascuno: g.s = [presenze, somma dei voti, gol] */
+function daiVoti(f,p,rng){
+  var punti=p.gf>p.gs?3:p.gf===p.gs?1:0,sq=0.6*(punti-puntiAttesi(p.lf,p.ls)),liv=LIV0+COMP*p.avv,voti={};
+  f.t.forEach(function(x){
+    var g=x.g,q=PD[x.p]/(PA[x.p]+PD[x.p]),n=0;(p.marcatori||[]).forEach(function(id){if(id===g.id)n++});
+    var v=VOTO0+0.1+sq+0.06*lim(valEsatto(g,x.p)-liv,-30,30)
+      +0.65*q*lim(p.ls-p.gs,-5,2)+0.35*(1-q)*lim(p.gf-p.lf,-3,4)
+      +(n?0.35+n:0)-(x.p==="A"&&!n?0.6:0)-((p.espulsi||[]).indexOf(g.id)>=0?2:0)
+      +(1.65-0.035*g.a[CRT])*gauss(rng); /* chi ha carattere è più costante */
+    if(v>8)v=8+(v-8)*0.6; /* in cima si sale a fatica: 9 e 10 restano speciali */
+    v=Math.round(lim(v,1,10));voti[g.id]=v;
+    if(!g.s)g.s=[0,0,0];g.s[0]++;g.s[1]+=v;g.s[2]+=n;
+  });
+  return voti;
+}
+/* voto in corso d'opera: la stessa formula di daiVoti, ma sui soli minuti giocati.
+   p = {gf, gs, lf, ls: gol e gol attesi mentre era in campo; d: parte di partita giocata; gol: segnati da lui; rosso; avv}; z = giornata buona o cattiva fin qui.
+   Con d = 1 coincide con daiVoti */
+function votoOra(g,pos,p,z){
+  var punti=p.gf>p.gs?3:p.gf===p.gs?1:0,d=Math.min(1,p.d),w=.15+.85*d,q=PD[pos]/(PA[pos]+PD[pos]);
+  var v=VOTO0+0.1+w*(0.6*(punti-puntiAttesi(p.lf,p.ls))+0.06*lim(valEsatto(g,pos)-LIV0-COMP*p.avv,-30,30))
+    +0.65*q*lim(p.ls-p.gs,-5,2)+0.35*(1-q)*lim(p.gf-p.lf,-3,4)+(p.gol?0.35+p.gol:0)-(pos==="A"&&!p.gol?0.6*d:0)-(p.rosso?2:0)+(1.65-0.035*g.a[CRT])*z;
+  if(v>8)v=8+(v-8)*0.6;return Math.round(lim(v,1,10));
+}
+/* registra voti già dati: v = {id: voto}, gol = [id] */
+function segnaVoti(rosa,v,gol){rosa.g.forEach(function(g){if(v[g.id]===undefined)return;if(!g.s)g.s=[0,0,0];g.s[0]++;g.s[1]+=v[g.id];g.s[2]+=gol.filter(function(x){return x===g.id}).length});return v}
+/* media voto della stagione, null se non ha giocato */
+function mediaVoto(g){return g.s&&g.s[0]?Math.round(100*g.s[1]/g.s[0])/100:null}
+function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"buono":"alle stelle"}
+
+/* ---- controllo di una rosa letta da file ----
+   Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
+function controlla(rosa){
+  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,q:1,y:1,c:1,i:1},portieri=0;
+  function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+  function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
+  function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
+  function int(x,a,b){return num(x,a,b)&&Math.floor(x)===x}
+  function testo(x,l){return typeof x==="string"&&x.length>0&&x.length<=l&&!/[<>"`\u0000-\u001f]/.test(x)}
+  if(!ogg(rosa))return ["rosa mancante"];
+  if(!testo(rosa.n,60))er.push("nome della squadra non valido");
+  if(!testo(rosa.paese,40))er.push("paese non valido");
+  if(typeof rosa.modulo!=="string"||!ha(MODULI,rosa.modulo))er.push("modulo non valido");
+  if(rosa.b!==undefined&&rosa.b!==1)er.push("indicazione di squadra B non valida");
+  if(!Array.isArray(rosa.g)||rosa.g.length<11||rosa.g.length>40){er.push("numero di giocatori non valido");return er}
+  for(var i=0;i<rosa.g.length;i++){
+    var g=rosa.g[i],q="giocatore "+(i+1)+": ",k;
+    if(!ogg(g)){er.push(q+"mancante");continue}
+    for(k in g)if(!ha(ch,k)){er.push(q+"campo sconosciuto");break}
+    if(typeof g.id!=="string"||!/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(g.id))er.push(q+"id non valido");
+    else if(ids[g.id])er.push(q+"id doppio");else ids[g.id]=1;
+    if(!testo(g.n,60))er.push(q+"nome non valido");
+    if(typeof g.naz!=="string"||!/^[A-Z]{3}$/.test(g.naz))er.push(q+"nazionalità non valida");
+    if(!int(g.eta,14,50))er.push(q+"età non valida");
+    if(!num(g.m,0,100))er.push(q+"morale non valido");
+    if(g.s!==undefined&&!(Array.isArray(g.s)&&g.s.length===3&&int(g.s[0],0,200)&&int(g.s[1],g.s[0],10*g.s[0])&&int(g.s[2],0,1000)))er.push(q+"voti non validi");
+    if(g.q!==undefined&&!int(g.q,1,GIORNATE.length))er.push(q+"squalifica non valida");
+    if(g.y!==undefined&&!int(g.y,1,99))er.push(q+"ammonizioni non valide");
+    if(g.c!==undefined&&!int(g.c,0,99))er.push(q+"condizione non valida");
+    if(g.i!==undefined&&!int(g.i,1,2*FERMO[FERMO.length-1][2]+1))er.push(q+"infortunio non valido");
+    var okR=RUOLI.indexOf(g.r)>=0,okA=Array.isArray(g.a)&&g.a.length===8;
+    for(var j=0;okA&&j<8;j++)okA=int(g.a[j],1,20);
+    if(!okR)er.push(q+"ruolo non valido");
+    if(!okA)er.push(q+"caratteristiche non valide");
+    if(okR&&okA&&g.v!==valore(g))er.push(q+"valore non coerente con le caratteristiche");
+    if(g.r==="P")portieri++;
+  }
+  if(!portieri)er.push("nessun portiere");
+  return er;
+}
+
+/* ---- espulsioni ----
+   Tempo da 0 a 1 come nella partita a tratti del motore. Da quel momento la squadra in dieci segna meno e l'altra di più.
+   Frequenza = espulsioni per squadra a partita, da 24.675 partite 2021-2026 (studi/rossi). Leghe senza dati: ROSSI_ALTRI, la media mondiale. */
+var ROSSI={ITA_A:.097,ITA_B:.123,ENG_1:.058,ENG_2:.056,ENG_3:.068,ENG_4:.075,GER_1:.075,GER_2:.092,FRA_1:.125,FRA_2:.114,ESP_1:.129,ESP_2:.127}, ROSSI_ALTRI=.125;
+var DOPPIO=.55; /* quanto è probabile il secondo rosso rispetto al primo: doppi reali una volta ogni 108 partite */
+var PESO_ROSSO={P:.5,D:3,C:2.2,A:1.3};
+/* a cose fatte: chi perde ha più rossi, chi vince largo quasi nessuno. Rapporti con la media, stessi dati, per scarto da -3 a +3 */
+/* a partita in corso: quanto è più probabile un rosso secondo il punteggio del momento, da -3 a +3 */
+var ROSSO_ORA=[1.03,1.09,1.35,0.99,0.68,0.48,0.13];
+var ROSSO_ESITO=[1.75,1.49,1.33,1.00,0.71,0.47,0.20];
+function chiEspulso(f,fuori,rng){
+  var w={};f.t.forEach(function(x){if(fuori.indexOf(x.g.id)<0)w[x.g.id]=PESO_ROSSO[x.p]*(1.8-0.08*x.g.a[CRT])}); /* poco Carattere = più rischio */
+  return pesca(w,rng);
+}
+/* p = probabilità del primo rosso; il secondo ha DOPPIO x p */
+function estraiRossi(f,p,rng){
+  var o=[],fuori=[];
+  for(var i=0;i<2;i++){
+    if(rng()>=(i?DOPPIO*p:p))break;
+    var id=chiEspulso(f,fuori,rng);fuori.push(id);
+    o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.55)))/1e4,id:id,u:Math.round(1e4*rng())/1e4}); /* più spesso nel finale */
+  }
+  return o.sort(function(a,b){return a.t-b.t});
+}
+/* partita a tratti: rossi POSSIBILI di una squadra, [{t,id,u}] in ordine di tempo. Ne escono più del vero:
+   al minuto t decide scatta(), guardando il punteggio. u è il caso già estratto, così la ripresa da un salvataggio non cambia nulla. */
+function espulsioni(f,lega,rng){var p=(ROSSI[lega]||ROSSI_ALTRI)*Math.max.apply(null,ROSSO_ORA);return estraiRossi(f,p,rng)}
+/* il rosso possibile x diventa vero? scarto = gol fatti meno subiti in quel momento dalla squadra di x */
+function scatta(x,scarto){return x.u<ROSSO_ORA[lim(scarto,-3,3)+3]/Math.max.apply(null,ROSSO_ORA)}
+/* partite già decise (sampleScore): espulsioni [{t,id,u}] coerenti col risultato, senza cambiarlo; valgono tutte */
+function espulsioniDopo(f,lega,gf,gs,rng){var p=(ROSSI[lega]||ROSSI_ALTRI)*ROSSO_ESITO[lim(gf-gs,-3,3)+3];return estraiRossi(f,p/(1+DOPPIO*p),rng)}
+/* moltiplicatori [casa, ospiti] dei ritmi di gol con nc uomini in meno in casa e no tra gli ospiti: da moltiplicare a kh e ka */
+function effettoRossi(nc,no){return [Math.pow(ROSSO.suo,nc)*Math.pow(ROSSO.avv,no),Math.pow(ROSSO.suo,no)*Math.pow(ROSSO.avv,nc)]}
+
+/* ---- squalifiche ----
+   Giornate dopo un rosso: quasi sempre una, sempre più rare due, tre e quattro. Quote stimate. */
+var GIORNATE=[.78,.15,.05,.02];
+function giornate(rng){var u=rng(),i=0;while(i<GIORNATE.length-1&&(u-=GIORNATE[i])>=0)i++;return i+1}
+
+/* ---- ammonizioni ----
+   GIALLI = ammoniti per squadra a partita, stesse 24.675 partite dei rossi (studi/rossi/gialli.js). Un solo giallo a testa per partita: il secondo è un rosso. */
+var GIALLI={ITA_A:2.11,ITA_B:2.50,ENG_1:1.90,ENG_2:1.88,ENG_3:1.84,ENG_4:1.83,GER_1:1.95,GER_2:2.21,FRA_1:1.87,FRA_2:1.85,ESP_1:2.38,ESP_2:2.43}, GIALLI_ALTRI=2.05;
+var TITOLARI_G=.85; /* parte dei gialli che tocca ai titolari, quando non si seguono le sostituzioni. Con tutti = true si estrae il 100%:
+   chi chiama passa al subentrato il giallo di chi è già uscito (campo.js) */
+var PESO_GIALLO={P:.5,D:2,C:2.2,A:1.5};
+/* quanto cambiano i gialli secondo lo scarto finale, da -3 a +3: poco, tranne per chi vince largo */
+var GIALLO_ESITO=[.92,1.00,1.05,1.04,1.07,.91,.71];
+function estraiGialli(f,m,rng,tutti){
+  var w=f.t.map(function(x){return PESO_GIALLO[x.p]*(1.4-0.04*x.g.a[CRT])}),s=w.reduce(function(a,b){return a+b},0),o=[];
+  f.t.forEach(function(x,i){if(rng()<Math.min(.7,(tutti?1:TITOLARI_G)*m*w[i]/s))o.push({t:Math.round(1e4*Math.min(.999,Math.pow(rng(),.7)))/1e4,id:x.g.id})});
+  return o.sort(function(a,b){return a.t-b.t});
+}
+/* partita a tratti: ammoniti di una squadra [{t,id}] in ordine di tempo; si salta chi in quel momento è già stato espulso */
+function ammonizioni(f,lega,rng,tutti){return estraiGialli(f,GIALLI[lega]||GIALLI_ALTRI,rng,tutti)}
+/* partite già decise */
+function ammonizioniDopo(f,lega,gf,gs,rng,tutti){return estraiGialli(f,(GIALLI[lega]||GIALLI_ALTRI)*GIALLO_ESITO[lim(gf-gs,-3,3)+3],rng,tutti)}
+/* somma di gialli: giornate di squalifica quando un giocatore arriva a n gialli in campionato e la squadra ha giocato pg partite.
+   a = scaglioni, poi uno ogni `poi` gialli; fino = entro quale partita vale lo scaglione; q = giornate (1 se manca) */
+var SOMMA={ITA:{a:[5,10,14,17,19],poi:1},SMR:{a:[4,8,11,13],poi:1},BRA:{a:[],poi:3},
+  ENG_1:{a:[5,10,15],fino:[19,32,99],q:[1,2,3]},ENG:{a:[5,10,15],fino:[19,37,99],q:[1,2,3]}}, SOMMA_ALTRI={a:[],poi:5};
+function perGialli(lega,n,pg){
+  var R=SOMMA[lega]||SOMMA[lega.slice(0,3)]||SOMMA_ALTRI,i=R.a.indexOf(n),u=R.a.length?R.a[R.a.length-1]:0;
+  if(i>=0)return R.fino&&pg>R.fino[i]?0:R.q?R.q[i]:1;
+  return R.poi&&n>u&&(n-u)%R.poi===0?1:0;
+}
+/* in diffida: con un giallo nella prossima partita salta quella dopo. pg = partite già giocate dalla squadra */
+function diffidato(g,lega,pg){return perGialli(lega,(g.y||0)+1,pg+1)>0}
+
+/* dopo OGNI partita di campionato della squadra, anche senza cartellini: chi era fuori sconta una giornata, poi si aggiungono i nuovi.
+   p = {espulsi:[id], ammoniti:[id], lega, pg: partite giocate dalla squadra, questa compresa}.
+   Il giallo di chi è stato espulso nella stessa partita non entra nella somma. Modifica g.q (giornate da scontare) e g.y (gialli in campionato);
+   restituisce {id:{q:giornate,per:"rosso"|"gialli"}} dei nuovi squalificati */
+function squalifiche(rosa,p,rng){
+  var nuovi={};
+  rosa.g.forEach(function(g){
+    if(g.q>1)g.q--;else delete g.q;
+    var n=0,per="rosso";
+    if(p.espulsi.indexOf(g.id)>=0)n=giornate(rng);
+    else if(p.ammoniti.indexOf(g.id)>=0){g.y=(g.y||0)+1;n=perGialli(p.lega,g.y,p.pg);per="gialli"}
+    if(n){g.q=n;nuovi[g.id]={q:n,per:per}}
+  });
+  return nuovi;
+}
+
+/* ---- condizione e infortuni ----
+   g.c = Condizione da 0 a 100 (campo assente = 100). Cala giocando, risale ogni mezza settimana: bene da giovani, meno con l'età; il Fisico aiuta.
+   g.i = mezze settimane di infortunio ancora da passare. Soglie, rischi e durate sono stime. */
+var PAUSA=8; /* settimane di pausa estiva scontate dagli infortuni */
+var FERMO=[[.60,1,2],[.28,3,6],[.10,8,15],[.02,20,34]]; /* quota, settimane minime e massime */
+function cond(g){return g.c===undefined?100:g.c}
+function calo(g){return CON.CALO*Math.max(0,CON.SOGLIA-cond(g))}
+function mettiCond(g,c){c=Math.round(lim(c,0,100));if(c>=100)delete g.c;else g.c=c}
+/* rischio di infortunio in una partita: più alto da stanchi, con l'età e con poco Fisico; il portiere rischia la metà */
+function rischio(g){return .0155*(1+.05*Math.max(0,g.eta-24))*(1.25-.02*g.a[FIS])*(1+Math.max(0,CON.SOGLIA-cond(g))/15)*(g.r==="P"?.5:1)}
+/* mezza settimana di riposo: per TUTTE le rose, prima del turno infrasettimanale e prima del fine settimana, anche se non si gioca */
+function riposo(rosa){
+  rosa.g.forEach(function(g){
+    if(g.i>1)g.i--;else delete g.i;
+    if(g.c!==undefined)mettiCond(g,g.c+(100-g.c)*lim(.55-.018*Math.max(0,g.eta-24)+.012*(g.a[FIS]-11),.25,.7));
+  });
+  return rosa;
+}
+/* condizione persa in una partita intera */
+function sforzo(g){return (22-.5*(g.a[FIS]-11))*(g.r==="P"?.5:1)}
+function durata(rng){var u=rng(),k=0;while(k<FERMO.length-1&&(u-=FERMO[k][0])>=0)k++;return FERMO[k][1]+Math.floor(rng()*(FERMO[k][2]-FERMO[k][1]+1))}
+/* infortuni possibili durante una partita a tratti: [{t, id, s: settimane di stop}] in ordine di tempo; vale solo chi in quel momento è in campo */
+function infortuni(f,rng){
+  var o=[];f.t.forEach(function(x){if(rng()<rischio(x.g))o.push({t:Math.round(1e4*(.02+.96*rng()))/1e4,id:x.g.id,s:durata(rng)})});
+  return o.sort(function(a,b){return a.t-b.t});
+}
+/* dopo ogni partita, anche di coppa: stanca chi ha giocato e sorteggia gli infortuni.
+   giocato = elenco di id (partita intera) oppure {id: parte dei 90 minuti}. gia (facoltativo) = {id: settimane} per gli infortuni già decisi in partita: allora non se ne sorteggiano altri.
+   Restituisce {id:settimane di stop} */
+function fatica(rosa,giocato,rng,gia){
+  var nuovi={},el=Array.isArray(giocato);
+  rosa.g.forEach(function(g){
+    var q=el?(giocato.indexOf(g.id)>=0?1:0):giocato[g.id]||0,n=0;if(!q)return;
+    if(gia)n=gia[g.id]||0;else if(rng()<rischio(g)*q)n=durata(rng);
+    if(n){nuovi[g.id]=n;g.i=2*n+1}
+    mettiCond(g,cond(g)-sforzo(g)*q);
+  });
+  return nuovi;
+}
+/* quanto rende oggi nella posizione p, Condizione compresa; e quanto è più da attacco che da difesa (punti di livello) */
+function oggi(g,p){return valEsatto(g,p)-calo(g)}
+function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j];return 5*s}
+/* settimane di stop ancora da passare, 0 se sta bene */
+function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
+
+return {PAESI:Object.keys(QUOTE),NAZIONI:function(p){return QUOTE[p]?[QUOTE[p].loc].concat(Object.keys(QUOTE[p].altri)):[]},CAR:CAR,TIPO:TIPO,MODULI:MODULI,COMP:COMP,LIV0:LIV0,seme:seme,genera:genera,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
+  invecchia:invecchia,riallinea:riallinea,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,daiVoti:daiVoti,votoOra:votoOra,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
+  config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
+})();
+/* Chi è in campo: formazioni, cartellini, infortuni e sostituzioni della partita seguita, e la vita delle rose durante la stagione.
+   Sta tra Rosa (i giocatori) e Carriera (la partita a tratti). Scelte e numeri in docs/ROSE.md, § 6 quater.
+   W.rose = {nome: rosa} per tutte le squadre delle leghe; W.pr = ultimo turno preparato (2 x settimana per le coppe, +1 per il campionato).
+   In W.live: campo = {h, a}; ogni lato è null se la squadra non ha una rosa (club esteri delle coppe), altrimenti
+     {n: squadra, m: modulo, t: [[id, posizione, da]], u: [[id, posizione, da, a, chi è entrato o ""]], r: cambi rimasti, w: interruzioni rimaste,
+      s: [attacco, difesa] spostati dai cambi, f0: forza dell'undici iniziale, q: momenti dei cambi ordinari}
+   I tempi sono quelli del motore: da 0 a 1, fino a 4/3 nei supplementari. Le rose non cambiano finché la partita non è chiusa. */
+var Campo=(function(E,World,Rosa,Coppe,Stat){
+"use strict";
+var CAMBI=5, FINESTRE=3;
+var STANCO=.5, RITARDO=11; /* a partita in corso: oltre RITARDO punti di Condizione spesi, ognuno toglie STANCO punti di livello */
+var TIPICO=.62;            /* la stanchezza si misura rispetto a quella di una squadra normale che fa i suoi cambi: così la media gol non cambia */
+var PESO_FORMA=.4;         /* quanto un attaccante al posto di un difensore apre la partita, da una parte e dall'altra */
+var FORMA_STAG=.875;       /* con il morale attivo la forma stagionale si riduce: 3,5 invece di 4 in Serie A */
+var QUANDO=[[.47,.64],[.66,.80],[.82,.96]]; /* i tre momenti dei cambi ordinari: circa 46'-63', 65'-76', 78'-88' */
+var SOGLIE=[-1,-2.5,-5];   /* quanto si accetta di perdere, in punti di livello, cambiando un uomo per uomo in quel momento */
+var FINE=[.135,.28,.445,.605,.78,1];
+
+function min(t){return t===0?0:t===1?Stat.DUR: Stat.orologio(t,FINE)}
+function lim(x,a,b){return x<a?a:x>b?b:x}
+function rosaDi(W,n){return W.rose&&Object.prototype.hasOwnProperty.call(W.rose,n)?W.rose[n]:null}
+/* giocatori per id, con valore e taglio nel proprio ruolo già calcolati: in un'annata le caratteristiche non cambiano, e annata() crea rose nuove */
+var indici=new WeakMap(),FUORI_ROSA="*";
+function indice(rosa){
+  var o=indici.get(rosa);if(o)return o;o={};var V=o[FUORI_ROSA]={};
+  rosa.g.forEach(function(g){o[g.id]=g;V[g.id]=[Rosa.rende(g,g.r),Rosa.taglio(g,g.r)]});indici.set(rosa,o);return o;
+}
+/* rendimento di oggi in posizione p, spostato un po' verso attacco (v = 1) o difesa (v = -1) */
+function adatto(I,g,p,v){
+  if(p!==g.r)return Rosa.oggi(g,p)+(v?.12*v*Rosa.taglio(g,p):0);
+  var x=I[FUORI_ROSA][g.id];return x[0]-Rosa.calo(g)+.12*v*x[1];
+}
+function abile(g){return !(g.q>0||g.i>0)}
+
+/* ---- una squadra in campo ---- */
+/* formazione e forza del giorno, calcolate alla vigilia e usate una volta sola quando si gioca */
+var oggi_=new WeakMap();
+function calcola(rosa){var f=Rosa.migliorFormazione(rosa);return {f:f,x:Rosa.forzaDa(f)}}
+function schiera(rosa,r){
+  var y=oggi_.get(rosa)||calcola(rosa),f=y.f,x=y.x;oggi_.delete(rosa);
+  return {n:rosa.n,m:f.modulo,t:f.t.map(function(y){return [y.g.id,y.p,0]}),u:[],r:CAMBI,w:FINESTRE,s:[0,0],f0:[Math.round(1e3*x.attAbs)/1e3,Math.round(1e3*x.difAbs)/1e3],
+    q:QUANDO.map(function(q){return Math.round(1e4*(q[0]+(q[1]-q[0])*r()))/1e4})};
+}
+/* punti di livello persi fin qui da chi gioca dal tempo da */
+function fiato(g,da,t){var q=(min(t)-min(da))/Stat.DUR;return STANCO*Math.max(0,Rosa.sforzo(g)*q-RITARDO)}
+function tipico(t){return TIPICO*STANCO*Math.max(0,22*min(t)/Stat.DUR-RITARDO)}
+function formazione(I,S,t){var k=tipico(t);return {modulo:S.m,t:S.t.map(function(x){return {g:I[x[0]],p:x[1],k:x[1]==="P"?0:fiato(I[x[0]],x[2],t)-k}})}}
+/* di quanto sono cambiati attacco e difesa rispetto all'inizio, in punti interni. In dieci è già dentro Rosa.forzaDa */
+function scarti(I,S,t){
+  if(!S)return [0,0];var x=Rosa.forzaDa(formazione(I,S,t));
+  return [x.attAbs-S.f0[0]+PESO_FORMA*40*S.s[0]/11,x.difAbs-S.f0[1]+PESO_FORMA*40*S.s[1]/11];
+}
+/* chi c'è adesso al posto di id: lui, o chi è entrato per lui; null se quel posto è vuoto */
+function alPosto(S,id){for(var n=0;n<30;n++){if(cera(S.t,id))return id;var u=S.u.filter(function(x){return x[0]===id})[0];if(!u||!u[4])return null;id=u[4]}return null}
+function cera(l,id){for(var i=0;i<l.length;i++)if(l[i][0]===id)return true;return false}
+function panchina(rosa,S){var o=[],i,g;for(i=0;i<rosa.g.length;i++){g=rosa.g[i];if(abile(g)&&!cera(S.t,g.id)&&!cera(S.u,g.id))o.push(g)}return o}
+function togli(S,i,t){var x=S.t[i];S.u.push([x[0],x[1],x[2],t,""]);S.t.splice(i,1)}
+/* cambio: esce il posto i, entra g in posizione p. forma = vero se sposta l'assetto per scelta */
+function cambia(S,i,g,p,t,forma){
+  var x=S.t[i];S.u.push([x[0],x[1],x[2],t,g.id]);S.t[i]=[g.id,p,t];S.r--;
+  if(forma){S.s[0]=+(S.s[0]+Rosa.PA[p]-Rosa.PA[x[1]]).toFixed(2);S.s[1]=+(S.s[1]+Rosa.PD[p]-Rosa.PD[x[1]]).toFixed(2)}
+  return {e:x[0],g:g.id};
+}
+function verso(att){return att==="o"?1:att==="d"?-1:0}
+function migliore(l,f){var b=null,m=-1e9;l.forEach(function(x){var v=f(x);if(v>m){m=v;b=x}});return b&&{x:b,v:m}}
+function conta(S,p){return S.t.filter(function(x){return x[1]===p}).length}
+
+/* ---- cambi ordinari ----
+   Uomo per uomo nello stesso ruolo: esce chi è più stanco rispetto a chi può entrare. Prima gli ammoniti e, a partita chiusa, un po' tutti.
+   A parità, chi entra è più offensivo o più difensivo secondo l'atteggiamento. o = {k: quale momento, d: scarto, att, am: {id ammoniti}, tieni: cambi da lasciare} */
+function ordinari(rosa,I,S,t,o){
+  var fatti=[],v=verso(o.att),B,n,i;
+  if(S.w<=(o.tieni?1:0)||S.r<=(o.tieni||0))return fatti;
+  B=panchina(rosa,S);
+  for(n=0;n<2&&S.r>(o.tieni||0);n++){
+    var su={},val={},j=-1,m=-1e9; /* il migliore in panchina per ogni ruolo */
+    for(i=0;i<B.length;i++){var b=B[i];if(b.r==="P")continue;var x=adatto(I,b,b.r,v);if(!su[b.r]||x>val[b.r]){su[b.r]=b;val[b.r]=x}}
+    for(i=0;i<S.t.length;i++){var y=S.t[i],p=y[1];if(p==="P"||y[2]>0||!su[p])continue;
+      var g=I[y[0]],d=val[p]-(adatto(I,g,p,v)-fiato(g,y[2],t))+(o.am&&o.am[y[0]]?1.5:0)+(Math.abs(o.d)>2?2.5:0);
+      if(d>m){m=d;j=i}}
+    if(j<0||m<SOGLIE[o.k])break;
+    var e=su[S.t[j][1]];fatti.push(cambia(S,j,e,S.t[j][1],t));B.splice(B.indexOf(e),1);
+  }
+  if(fatti.length)S.w--;return fatti;
+}
+/* cambio che segue la scelta di gioco: per attaccare più uomini avanti, per difendere più uomini dietro, per l'equilibrio si torna all'assetto di partenza.
+   Restituisce {i, g, p} oppure null */
+function tattico(rosa,I,S,t,att){
+  var v=verso(att),torna=!v;if(torna)v=S.s[0]>.5?-1:S.s[0]<-.5?1:0;
+  if(!v||S.r<1||S.w<1||S.s[0]*v>(torna?0:1.7))return null; /* al massimo due spostamenti nello stesso verso */
+  var B=panchina(rosa,S),c=[],M={D:3,C:2,A:1};
+  (v>0?[["D","A",2],["C","A",1],["D","C",0]]:[["A","D",2],["A","C",1],["C","D",1]]).forEach(function(k){
+    if(conta(S,k[0])<=M[k[0]])return;
+    S.t.forEach(function(x,i){if(x[1]!==k[0]||x[2]>0)return;var q=Rosa.oggi(I[x[0]],x[1])-fiato(I[x[0]],x[2],t);
+      B.forEach(function(b){if(b.r===k[1])c.push({i:i,g:b,p:k[1],v:Rosa.oggi(b,k[1])-q+k[2]})})})});
+  var m=migliore(c,function(y){return y.v});return m&&m.v>-5?m.x:null;
+}
+/* dopo un rosso o un infortunio senza cambio: ci vuole un portiere e almeno tre difensori */
+function ripara(rosa,I,S,t){
+  var fatti=[],B,i,m,k;
+  function peggiore(ruoli){var b=migliore(S.t.map(function(x,i){return i}).filter(function(i){return ruoli.indexOf(S.t[i][1])>=0}),function(i){return -Rosa.oggi(I[S.t[i][0]],S.t[i][1])+fiato(I[S.t[i][0]],S.t[i][2],t)});return b?b.x:-1}
+  if(!conta(S,"P")){
+    B=panchina(rosa,S).filter(function(g){return g.r==="P"});i=peggiore(conta(S,"A")>1?["A"]:["C","A"]);if(i<0)i=0;
+    if(S.r>0&&B.length){m=migliore(B,function(g){return Rosa.oggi(g,"P")});fatti.push(cambia(S,i,m.x,"P",t))}
+    else S.t[i]=[S.t[i][0],"P",S.t[i][2]]; /* un giocatore di movimento tra i pali */
+  }
+  if(conta(S,"D")<3&&S.r>0){
+    B=panchina(rosa,S).filter(function(g){return g.r==="D"});k=conta(S,"A")>1?["A"]:["C"];i=peggiore(k);
+    if(B.length&&i>=0){m=migliore(B,function(g){return Rosa.oggi(g,"D")});fatti.push(cambia(S,i,m.x,"D",t))}
+  }
+  return fatti;
+}
+/* infortunato fuori: entra il migliore per quel posto; senza cambi si resta in meno */
+function esceMale(rosa,I,S,i,t){
+  var p=S.t[i][1],B=panchina(rosa,S).filter(function(g){return (g.r==="P")===(p==="P")});
+  if(S.r>0&&B.length)return [cambia(S,i,migliore(B,function(g){return Rosa.oggi(g,p)}).x,p,t)];
+  togli(S,i,t);return ripara(rosa,I,S,t);
+}
+/* minuti giocati, in parti di 90' */
+function parte(da,a){return Math.round(1e3*Math.max(.01,(min(a)-min(da))/Stat.DUR))/1e3}
+function giocato(S,fine){var o={},i;for(i=0;i<S.u.length;i++)o[S.u[i][0]]=parte(S.u[i][2],S.u[i][3]);for(i=0;i<S.t.length;i++)o[S.t[i][0]]=parte(S.t[i][2],fine);return o}
+/* fine partita per una rosa: voti, morale, squalifiche, fatica e infortuni.
+   p = {gf, gs, lf, ls, avv, gol:[id], es:[id], am:[id], inf: {id:settimane} o undefined, fine, lega: solo in campionato, pg} */
+function registra(rosa,S,p,r){
+  var q=giocato(S,p.fine),I=indice(rosa),ids=[],f={t:[]};
+  S.u.concat(S.t).forEach(function(x){var id=x[0];ids.push(id);if(q[id]>=.2||p.gol.indexOf(id)>=0||p.es.indexOf(id)>=0)f.t.push({g:I[id],p:x[1]})}); /* sotto i 18 minuti niente voto */
+  var voti=p.voti?Rosa.segnaVoti(rosa,p.voti,p.gol):Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:p.gol,espulsi:p.es,avv:p.avv},r);
+  Rosa.aggiornaMorale(rosa,{punti:p.gf>p.gs?3:p.gf===p.gs?1:0,attesi:Rosa.puntiAttesi(p.lf,p.ls),titolari:ids,voti:voti});
+  if(p.lega)Rosa.squalifiche(rosa,{espulsi:p.es,ammoniti:p.am,lega:p.lega,pg:p.pg},r);
+  Rosa.fatica(rosa,q,r,p.inf);
+  return voti;
+}
+
+/* ---- partita a tratti (W.live) ---- */
+function lati(v){return [["h",v.campo&&v.campo.h],["a",v.campo&&v.campo.a]]}
+/* lega = id della lega per la frequenza dei cartellini, "eu" in coppa */
+function entra(W,v,h,a,lega,gen){
+  var r=gen("campo"),c=[["h",rosaDi(W,h)],["a",rosaDi(W,a)]];v.campo={h:null,a:null};v.rossi=[];v.gialli=[];v.inf=[];
+  c.forEach(function(x){if(!x[1])return;var S=v.campo[x[0]]=schiera(x[1],r),f=formazione(indice(x[1]),S,0);
+    Rosa.espulsioni(f,lega,r).forEach(function(y){v.rossi.push({t:y.t,c:x[0],g:y.id,u:y.u})});
+    Rosa.ammonizioni(f,lega,r,true).forEach(function(y){v.gialli.push({t:y.t,c:x[0],g:y.id})});
+    Rosa.infortuni(f,r).forEach(function(y){v.inf.push({t:y.t,c:x[0],g:y.id,s:y.s})})});
+  ordina(v);
+}
+function ordina(v){[v.rossi,v.gialli,v.inf].forEach(function(l){l.sort(function(a,b){return a.t-b.t})})}
+/* supplementari: un cambio in più e i cartellini di mezz'ora */
+function supplementari(W,v,gen){
+  var r=gen("campo2");
+  lati(v).forEach(function(x){var S=x[1];if(!S)return;S.r++;S.w++;var f=formazione(indice(rosaDi(W,S.n)),S,1);
+    Rosa.espulsioni(f,"eu",r).forEach(function(y){if(r()<1/3&&v.rossi.length<8)v.rossi.push({t:+(1+y.t/3).toFixed(4),c:x[0],g:y.id,u:y.u})});
+    Rosa.ammonizioni(f,"eu",r,true).forEach(function(y){if(r()<1/3)v.gialli.push({t:+(1+y.t/3).toFixed(4),c:x[0],g:y.id})});S.q=[+(1.02+.12*r()).toFixed(4),+(1.18+.1*r()).toFixed(4)]});
+  ordina(v);
+}
+/* moltiplicatori [casa, ospiti] dei ritmi di gol al tempo t */
+function effetti(W,v,t){
+  if(!v.campo)return [1,1];
+  var d=lati(v).map(function(x){return x[1]?scarti(indice(rosaDi(W,x[1].n)),x[1],t):[0,0]});
+  return [Math.exp((d[0][0]-d[1][1])/40),Math.exp((d[1][0]-d[0][1])/40)];
+}
+/* prossimo fatto da trattare entro lim: rosso possibile, infortunio, momento dei cambi */
+function prossimo(v,fine){
+  if(!v.campo)return null;var b=null;
+  function prova(t,k,x,c){if(t<=fine&&(!b||t<b.t))b={t:t,k:k,x:x,c:c}}
+  v.rossi.forEach(function(x){if(!x.ok)prova(x.t,"rosso",x,x.c)});
+  v.inf.forEach(function(x){if(!x.ok)prova(x.t,"inf",x,x.c)});
+  lati(v).forEach(function(x){if(x[1]&&x[1].q.length)prova(x[1].q[0],"cambi",null,x[0])});
+  return b;
+}
+function evento(v,I,t,k,c,id,altro){var e={t:t,k:k,c:c,g:id,n:I[id].n};if(altro){e.e=altro;e.x=I[altro].n}v.ev.push(e)}
+function mostra(v,I,t,c,l){l.forEach(function(x){evento(v,I,t,"cambio",c,x.g,x.e)})}
+function ammoniti(v,c){var o={};v.gialli.forEach(function(x){if(x.ok===1&&x.c===c)o[x.g]=1});return o}
+/* esegue il fatto x al tempo t. d = vantaggio di casa, att = {h, a} atteggiamenti, mia = lato dell'utente. Vero se la partita si ferma */
+function fatto(W,v,x,t,d,att,mia){
+  var S=v.campo[x.c],rosa=rosaDi(W,S.n),I=indice(rosa),s=x.c==="h"?d:-d,chi,i;
+  if(x.k==="cambi"){var k=t>1?2:3-S.q.length;S.q.shift();
+    mostra(v,I,t,x.c,ordinari(rosa,I,S,t,{k:k,d:s,att:att[x.c],am:ammoniti(v,x.c),tieni:x.c===mia&&k<2?1:0}));return false} /* all'utente resta un cambio per quando decide lui */
+  chi=x.k==="rosso"?alPosto(S,x.x.g):x.x.g;i=-1;S.t.forEach(function(y,j){if(y[0]===chi)i=j});
+  if(i<0||x.k==="rosso"&&!Rosa.scatta(x.x,s)){x.x.ok=-1;return false}
+  x.x.ok=1;x.x.g=chi;
+  if(x.k==="rosso"){evento(v,I,t,"rosso",x.c,chi);togli(S,i,t);mostra(v,I,t,x.c,ripara(rosa,I,S,t));return true}
+  evento(v,I,t,"infortunio",x.c,chi);mostra(v,I,t,x.c,esceMale(rosa,I,S,i,t));return false;
+}
+/* gialli fino al tempo t: nessuna pausa. Se il giocatore è già uscito, il giallo tocca a chi è entrato per lui */
+function gialli(W,v,t){
+  if(!v.campo)return;
+  v.gialli.forEach(function(x){if(x.ok||x.t>t)return;var S=v.campo[x.c],chi=alPosto(S,x.g);if(!chi||ammoniti(v,x.c)[chi]){x.ok=-1;return}
+    x.ok=1;x.g=chi;evento(v,indice(rosaDi(W,S.n)),x.t,"giallo",x.c,chi)});
+}
+/* chi segna un gol di c al tempo t: {g, n} o null se la squadra non ha rosa */
+function marcatore(W,v,c,t,r){var S=v.campo&&v.campo[c];if(!S)return null;var I=indice(rosaDi(W,S.n)),id=Rosa.marcatori(formazione(I,S,t),1,r)[0];return {g:id,n:I[id].n}}
+/* cambio suggerito alla squadra dell'utente se passa all'atteggiamento att, senza farlo: {esce:{id,n,p,v}, entra:{…}} o null */
+function proposta(W,v,c,t,att){
+  var S=v.campo&&v.campo[c];if(!S)return null;var rosa=rosaDi(W,S.n),I=indice(rosa),x=tattico(rosa,I,S,t,att);if(!x)return null;
+  var e=I[S.t[x.i][0]],p=S.t[x.i][1];return {esce:{id:e.id,n:e.n,p:p,v:Math.round(Rosa.oggi(e,p)-fiato(e,S.t[x.i][2],t))},entra:{id:x.g.id,n:x.g.n,p:x.p,v:Math.round(Rosa.oggi(x.g,x.p))}};
+}
+function tattica(W,v,c,t,att){
+  var S=v.campo&&v.campo[c];if(!S)return false;var rosa=rosaDi(W,S.n),I=indice(rosa),x=tattico(rosa,I,S,t,att);if(!x)return false;
+  S.w--;mostra(v,I,t,c,[cambia(S,x.i,x.g,x.p,t,true)]);return true;
+}
+/* ---- pagelle della partita seguita ---- */
+/* forza delle avversarie {h, a}: quella che affronta la squadra di casa e quella che affronta l'ospite */
+function avversarie(W,v){
+  function f(t){return E.forza(t)+(t.oa+t.od)/2||E.forza(t)}var H,A;
+  if(v.eu){var I=Coppe.indice(W);H=I[v.eu.h].t;A=I[v.eu.a].t}else{var l=W.leghe[v.id],m=l.cal[v.g][v.k];H=l.teams[m.h];A=l.teams[m.a]}
+  return {h:f(A),a:f(H)};
+}
+function blocco(m){return m<75?m/15:m<=Stat.DUR?5+(m-75)/19:6+(m-Stat.DUR)/15}
+/* chi ha giocato nel lato c fino al tempo t, con il voto a ogni blocco di 15 minuti. gen(chiave) = generatore della partita.
+   {n, modulo, g: [{id, n, r, da, a, per, gol, am, es, inf, v: [[minuto, voto o null]]}], p: [panchina {n, r}]}; per = id di chi ha sostituito, a = null se è in campo.
+   La giornata di ognuno è un numero casuale per blocco: il voto cammina, ma è già scritto e un salvataggio non lo cambia */
+function pagella(W,v,c,t,gen){
+  var S=v.campo&&v.campo[c];if(!S)return null;
+  var rosa=rosaDi(W,S.n),I=indice(rosa),avv=avversarie(W,v)[c],io=c==="h",lf=io?v.st.lh:v.st.la,ls=io?v.st.la:v.st.lh,ora=min(t);
+  var tagli=FINE.map(min).concat(v.sup?[Stat.DUR+15,Stat.DUR+30]:[]).filter(function(x){return x<ora-1e-6});if(ora>0)tagli.push(ora);
+  var gol=v.ev.filter(function(e){return e.k==="gol"}).map(function(e){return {m:min(e.t),c:e.c,g:e.g}}),per={};
+  S.u.forEach(function(x){if(x[4])per[x[4]]=x[0]});
+  function mie(l,id){return l.some(function(x){return x.c===c&&x.g===id&&x.ok===1})}
+  var g=S.u.map(function(x){return [x[0],x[1],x[2],x[3]]}).concat(S.t.map(function(x){return [x[0],x[1],x[2],null]})).map(function(x){
+    var G=I[x[0]],da=min(x[2]),a=x[3]===null?null:min(x[3]),es=mie(v.rossi,x[0]),r=gen("voti"+x[0]),z=[],i;for(i=0;i<8;i++)z.push(Rosa.gauss(r));
+    function voto(m){
+      var fino=a===null?m:Math.min(a,m),d=(fino-da)/Stat.DUR,o={gf:0,gs:0,lf:lf*d,ls:ls*d,d:d,gol:0,rosso:es&&a<=m,avv:avv},s=0;if(fino<=da+1e-6)return null;
+      gol.forEach(function(y){if(y.m>fino+1e-6||da>0&&y.m<=da+1e-6)return;if(y.c===c)o.gf++;else o.gs++;if(y.c===c&&y.g===x[0])o.gol++});
+      /* meno di 18 minuti: senza voto, tranne chi segna, chi viene espulso e i titolari ancora in campo */
+      if(d<.2&&!o.gol&&!o.rosso&&!(da===0&&fino===m&&m<18.8))return null;
+      for(i=0;i<8;i++)s+=z[i]*Math.max(0,Math.min(blocco(fino),i+1)-Math.max(blocco(da),i))/Math.sqrt(6);
+      return Rosa.votoOra(G,x[1],o,s);
+    }
+    return {id:x[0],n:G.n,r:x[1],da:da,a:a,per:per[x[0]]||"",gol:gol.filter(function(y){return y.c===c&&y.g===x[0]}).map(function(y){return y.m}),am:mie(v.gialli,x[0]),es:es,inf:mie(v.inf,x[0]),
+      v:tagli.map(function(m){return [m,voto(m)]})};
+  });
+  return {n:S.n,modulo:S.m,g:g,p:panchina(rosa,S).map(function(y){return {n:y.n,r:y.r}})};
+}
+/* voti finali {h: {id: voto}, a}, da registrare a partita chiusa */
+function votiFinali(W,v,gen){var o={};["h","a"].forEach(function(c){var p=pagella(W,v,c,v.sup?4/3:1,gen);o[c]={};if(p)p.g.forEach(function(x){var y=x.v[x.v.length-1][1];if(y!==null)o[c][x.id]=y})});return o}
+/* partita dell'utente finita: aggiorna le due rose. lega e pg solo in campionato; s = [gol casa, gol ospiti] */
+function chiudi(W,v,s,forze,lega,pg,r){
+  lati(v).forEach(function(x,k){if(!x[1])return;var c=x[0];
+    function miei(l){return l.filter(function(z){return z.c===c&&z.ok===1})}function id(z){return z.g}
+    var inf={};miei(v.inf).forEach(function(z){inf[z.g]=z.s});
+    registra(rosaDi(W,x[1].n),x[1],{gf:s[k],gs:s[1-k],lf:k?v.st.la:v.st.lh,ls:k?v.st.lh:v.st.la,avv:forze[1-k],gol:v.ev.filter(function(e){return e.k==="gol"&&e.c===c&&e.g}).map(id),
+      es:miei(v.rossi).map(id),am:miei(v.gialli).map(id),inf:inf,voti:v.voti&&v.voti[c],fine:v.sup?4/3:1,lega:lega,pg:pg},r)});
+}
+
+/* ---- le partite tra gli altri: risultato già deciso ---- */
+function aCoseFatte(rosa,lega,p,r){
+  var S=schiera(rosa,r),I=indice(rosa),f=formazione(I,S,0),camp=lega!=="eu",l=[],am={},es=[],gia=[],gol=[],i;
+  Rosa.espulsioniDopo(f,lega,p.gf,p.gs,r).forEach(function(x){l.push({t:x.t,k:"r",g:x.id})});
+  Rosa.ammonizioniDopo(f,lega,p.gf,p.gs,r,true).forEach(function(x){l.push({t:x.t,k:"g",g:x.id})});
+  for(i=0;i<p.gf;i++)l.push({t:r(),k:"o"});S.q.forEach(function(t,k){l.push({t:t,k:"c",n:k})});
+  l.sort(function(a,b){return a.t-b.t}).forEach(function(x){
+    var d=Math.round((p.gf-p.gs)*x.t),att=x.t<.78?"e":d>0?"d":d===-1?"o":"e",chi;
+    if(x.k==="c"){if(x.n===2&&att!=="e"){var q=tattico(rosa,I,S,x.t,att);if(q){S.w--;cambia(S,q.i,q.g,q.p,x.t,true)}}ordinari(rosa,I,S,x.t,{k:x.n,d:d,att:att,am:am});return}
+    if(x.k==="o"){gol.push(Rosa.marcatori({t:S.t.map(function(y){return {g:I[y[0]],p:y[1]}})},1,r)[0]);return}
+    chi=alPosto(S,x.g);if(!chi)return;
+    if(x.k==="g"){if(!am[chi]){am[chi]=1;gia.push(chi)}return}
+    es.push(chi);S.t.forEach(function(y,j){if(y[0]===chi)i=j});togli(S,i,x.t);ripara(rosa,I,S,x.t)});
+  registra(rosa,S,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,avv:p.avv,gol:gol,es:es,am:gia,fine:1,lega:camp?lega:undefined,pg:p.pg},r);
+  return S;
+}
+
+/* ---- le rose nella stagione ---- */
+
+/* crea le rose che mancano: all'inizio della carriera, o in un salvataggio senza rose */
+function assicura(W,LEGHE){
+  if(W.rose)return;W.rose={};W.pr=2*W.sett+1;
+  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){W.rose[t.n]=nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
+  forze(W);
+}
+function nuova(W,LEGHE,id,t){return Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),World.RISERVE[t.n]?{giovani:true}:undefined)}
+/* porta nel motore la forza di chi può giocare oggi: t.oa e t.od sono gli scarti dalla forza piena, usati da World.inForma.
+   Chi non ha una rosa riceve lo scarto medio, altrimenti nelle coppe sarebbe avvantaggiato */
+function forze(W){
+  var n=0,s=0,id;
+  for(id in W.leghe)W.leghe[id].teams.forEach(function(t){var y=calcola(W.rose[t.n]),f=y.x;oggi_.set(W.rose[t.n],y);t.oa=Math.round(100*(f.attAbs-t.attAbs))/100;t.od=Math.round(100*(f.difAbs-t.difAbs))/100;s+=t.oa+t.od;n+=2});
+  s=+(s/n).toFixed(2);function m(t){t.oa=t.od=s}
+  for(id in W.fuori)W.fuori[id].forEach(m);if(W.eu)for(id in W.eu.est)W.eu.est[id].forEach(m);
+}
+/* vigilia di un turno: mezza settimana di riposo per tutti, poi le forze del giorno. k = 2 x settimana (coppe) o 2 x settimana + 1 (campionato) */
+function prepara(W,k){if(W.pr>=k)return;while(W.pr<k){W.pr++;for(var n in W.rose){Rosa.riposo(W.rose[n]);oggi_.delete(W.rose[n])}}if(k%2||W.eu&&W.eu.sett<k/2&&Coppe.partite(W,k/2).length)forze(W)}
+/* turno di coppa della settimana s, se non è già stato giocato. esito e v: partita dell'utente */
+function coppa(W,s,esito,v){
+  if(!W.rose){if(W.eu)while(W.eu.sett<s)Coppe.gioca(W,W.eu.sett+1===s?esito:undefined);return}
+  prepara(W,2*s);if(!W.eu)return;
+  while(W.eu.sett<s){
+    var q=W.eu.sett+1,L=Coppe.partite(W,q),I=L.length?Coppe.indice(W):null,x=L.map(function(m){return Coppe.attesi(I,m.h,m.a,m.neutro)}),f=function(n){var t=I[n].t;return E.forza(t)+(t.oa+t.od)/2||E.forza(t)};
+    var avv=L.map(function(m){return [f(m.h),f(m.a)]}),mia=-1;L.forEach(function(m,k){if(esito&&q===s&&m.h===esito.h&&m.a===esito.a)mia=k});
+    Coppe.gioca(W,q===s?esito:undefined);
+    L.forEach(function(m,k){
+      var r=World.gen(W,"campo","eu",q,m.c,m.t,m.p,k),R=[rosaDi(W,m.h),rosaDi(W,m.a)];if(!R[0]&&!R[1])return;
+      if(k===mia){chiudi(W,v,[esito.gh+(esito.s?esito.s[0]:0),esito.ga+(esito.s?esito.s[1]:0)],avv[k],undefined,0,r);return}
+      var b=m.t==="FC"?null:Coppe.trovaB(W,m.c,m.t,m.p).g[m.k],y=b?m.leg===2?b.r2:b.r1:W.eu.ed.fase[m.c].ris[m.g][m.k];
+      R.forEach(function(z,j){if(z)aCoseFatte(z,"eu",{gf:y[j],gs:y[1-j],lf:x[k][j],ls:x[k][1-j],avv:avv[k][1-j]},r)})});
+  }
+}
+/* una settimana del mondo con le rose: prende il posto di World.settimana. esito e v: partita di campionato dell'utente */
+function settimana(W,LEGHE,esito,v){
+  if(!W.rose)return World.settimana(W,LEGHE,esito);
+  if(W.sett>=World.SETT)return false;
+  var s=W.sett+1,att={};coppa(W,s);prepara(W,2*s+1);
+  Object.keys(W.leghe).forEach(function(id){var l=W.leghe[id];if(l.played>=l.cal.length||l.sett[l.played]!==s)return;
+    att[id]=l.cal[l.played].map(function(m){var H=l.teams[m.h],A=l.teams[m.a];return [E.expected(World.inForma(H),World.inForma(A),{mu:LEGHE[id].mu,homeRatio:LEGHE[id].homeRatio}),[E.forza(H)+(H.oa+H.od)/2,E.forza(A)+(A.oa+A.od)/2]]})});
+  if(!World.settimana(W,LEGHE,esito))return false;
+  Object.keys(att).forEach(function(id){var l=W.leghe[id],g=l.played-1;
+    l.cal[g].forEach(function(m,k){var r=World.gen(W,"campo",id,g,k),x=att[id][k];
+      if(v&&esito&&esito.id===id&&esito.k===k&&v.campo){chiudi(W,v,[m.gh,m.ga],x[1],id,g+1,r);return}
+      [[m.h,m.gh,m.ga],[m.a,m.ga,m.gh]].forEach(function(y,j){aCoseFatte(rosaDi(W,l.teams[y[0]].n),id,{gf:y[1],gs:y[2],lf:x[0][j],ls:x[0][1-j],avv:x[1][1-j],pg:g+1},r)})})});
+  return true;
+}
+/* annata nuova, dopo World.prossima: un anno in più, ritiri, giovani e pochi cambi. Chi entra nelle serie riceve una rosa, chi esce la perde */
+function annata(W,LEGHE){
+  if(!W.rose)return;var R={};
+  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var r=World.gen(W,"rosa",t.n),x=rosaDi(W,t.n);
+    R[t.n]=x?Rosa.riallinea(Rosa.invecchia(x,r).rosa,t,r).rosa:nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
+  W.rose=R;W.pr=1;forze(W);
+}
+
+/* ---- controllo dei dati letti da file: null se va bene ---- */
+function controlla(W){
+  var R=W.rose,v=W.live,n=0,id,i;if(R===undefined)return v&&v.campo?"rose mancanti":null;
+  function num(x){return typeof x==="number"&&isFinite(x)}function int(x,a,b){return num(x)&&x===Math.floor(x)&&x>=a&&x<=b}function tempo(x){return num(x)&&x>=0&&x<=1.3334}
+  if(!R||typeof R!=="object"||Array.isArray(R)||!int(W.pr,0,2*World.SETT+3))return "rose non valide";
+  for(id in W.leghe)for(i=0;i<W.leghe[id].teams.length;i++){var t=W.leghe[id].teams[i],x=rosaDi(W,t.n);n++;if(!x||x.n!==t.n||Rosa.controlla(x).length)return "rosa di "+t.n+" non valida"}
+  if(Object.keys(R).length!==n)return "rose non valide";
+  if(!v||!v.campo)return null;
+  var C=v.campo;
+  function lato(S,nome){
+    if(S===null)return !rosaDi(W,nome);var r=rosaDi(W,S.n);if(!r||S.n!==nome||r.modulo!==S.m)return false;var I=indice(r),vis={};
+    function uomo(y,k){if(!Array.isArray(y)||y.length!==k||!Object.prototype.hasOwnProperty.call(I,y[0])||vis[y[0]]||!/^[PDCA]$/.test(y[1])||!tempo(y[2]))return false;vis[y[0]]=1;return true}
+    return Array.isArray(S.t)&&S.t.length>0&&S.t.length<=11&&S.t.every(function(y){return uomo(y,3)})&&Array.isArray(S.u)&&S.u.every(function(y){return uomo(y,5)&&tempo(y[3])&&(y[4]===""||Object.prototype.hasOwnProperty.call(I,y[4]))})
+      &&int(S.r,0,CAMBI+1)&&int(S.w,0,FINESTRE+1)&&S.s.length===2&&S.s.every(num)&&S.f0.length===2&&S.f0.every(num)&&S.q.length<=3&&S.q.every(tempo);
+  }
+  var c=v.eu?[v.eu.h,v.eu.a]:(function(){var m=W.leghe[v.id].cal[v.g][v.k],T=W.leghe[v.id].teams;return [T[m.h].n,T[m.a].n]})();
+  if(!lato(C.h,c[0])||!lato(C.a,c[1]))return "formazione in campo non valida";
+  function carta(max,k){return function(l){return Array.isArray(l)&&l.length<=max&&l.every(function(x){return (x.c==="h"||x.c==="a")&&C[x.c]&&tempo(x.t)&&indice(rosaDi(W,C[x.c].n))[x.g]&&(x.ok===undefined||x.ok===1||x.ok===-1)&&(!k||num(x[k]))})}}
+  if(!carta(8,"u")(v.rossi)||!carta(44)(v.gialli)||!carta(22,"s")(v.inf)||!v.inf.every(function(x){return int(x.s,1,34)}))return "cartellini non validi";
+  return null;
+}
+return {assicura:assicura,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
+  proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
+})(Engine,World,Rosa,Coppe,PartitaStat);
+
 /* Carriera dell'utente: squadra scelta, partita a tratti, atteggiamento, obiettivo della società, fiducia, esonero e offerte.
    Stato in W.mio (carriera) e W.live (partita in corso), salvati insieme al mondo. Nessun accesso alla pagina. */
-var Carriera=(function(E,World,Stat,Coppe){
+var Carriera=(function(E,World,Stat,Coppe,Campo){
 "use strict";
 /* effetto dell'atteggiamento: [ritmo dei propri gol, ritmo di quelli avversari]. Tarato con carriera_test.js:
    adattarsi alla situazione vale 2-4 punti a stagione, ripetere sempre la stessa scelta non rende */
@@ -1621,6 +2677,7 @@ function obiettivo(W,LEGHE,n){
 }
 function scegli(W,LEGHE,n){
   if(!trova(W,n))return false;
+  Campo.assicura(W,LEGHE);
   W.live=null;W.mio={n:n,fid:FID0,ob:obiettivo(W,LEGHE,n),att:"e",regole:{avanti:false,sotto:false},pausaGol:true,storia:[],fine:null};return true;
 }
 
@@ -1638,18 +2695,19 @@ function diLega(W){
 /* porta il mondo alla vigilia della partita e la fa cominciare */
 function inizia(W,LEGHE){
   var P=prossimaPartita(W);if(!P||W.live)return false;
-  while(W.sett<P.sett-1)World.settimana(W,LEGHE);
-  if(P.eu)return iniziaEuropa(W,P);
+  Campo.assicura(W,LEGHE);while(W.sett<P.sett-1)Campo.settimana(W,LEGHE);
+  if(P.eu){Campo.prepara(W,2*P.sett);return iniziaEuropa(W,P)}
+  Campo.coppa(W,P.sett);Campo.prepara(W,2*P.sett+1); /* le coppe della settimana vengono prima: stancano chi gioca */
   var l=W.leghe[P.id],H=l.teams[P.m.h],A=l.teams[P.m.a],L=LEGHE[P.id],e=E.expected(World.inForma(H),World.inForma(A),{mu:L.mu,homeRatio:L.homeRatio});
   W.live={id:P.id,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,P.id,"mia"+P.g),E.edge(H,A)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,
     altre:World.turno(W,LEGHE,P.id).map(function(x,k){return minutiAltre(World.gen(W,P.id,"altre"+P.g,k),x)})};
-  return true;
+  Campo.entra(W,W.live,H.n,A.n,P.id,genCampo(W));return true;
 }
 function iniziaEuropa(W,P){
   var m=P.eu,I=Coppe.indice(W),e=Coppe.attesi(I,m.h,m.a,m.neutro),c="eu"+m.c;
   W.live={id:P.id,eu:m,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,c,"mia"+P.g),E.edge(I[m.h].t,I[m.a].t)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,
     altre:Coppe.stessoTurno(W,m,m.sett).map(function(x,k){return minutiAltre(World.gen(W,c,"altre"+P.g,k),Coppe.risultato(W,I,x,m.sett))})};
-  return true;
+  Campo.entra(W,W.live,m.h,m.a,"eu",genCampo(W));return true;
 }
 /* chiave dei generatori casuali della partita: la lega, o la coppa */
 function chiave(v){return v.eu?"eu"+v.eu.c:v.id}
@@ -1659,25 +2717,49 @@ function minutiAltre(r,x){var o=[],i;for(i=0;i<x[0]+x[1];i++)o.push({t:+r().toFi
 function sceltaCpu(d,t){return t<FINE[4]-1e-9?"e":d>0?"o":d===-1?"d":"e"}
 /* statistiche della partita (partita_stat.js): casualità con chiavi proprie, non toccano il risultato */
 function genStat(W){var v=W.live;return function(k){return World.gen(W,chiave(v),"stat"+v.g,k)}}
+function genCampo(W){var v=W.live;return function(k){return World.gen(W,chiave(v),k+v.g)}}
+/* gioca s (90 minuti o supplementari) fino a lim, a un gol o a un rosso. ora = dal tempo di s a quello della partita (0-4/3), suo = il contrario.
+   Lungo la strada escono gialli, infortuni e cambi, senza fermarsi. Restituisce "h", "a", "rosso" o "" */
+function gioca(W,s,lim,ora,suo,k,c,r,rg){
+  var v=W.live,mia=v.casa?"h":"a";
+  for(;;){
+    var x=Campo.prossimo(v,ora(lim)),t=x?Math.max(s.t,Math.min(lim,suo(x.t))):lim,f=Campo.effetti(W,v,(ora(s.t)+ora(t))/2),chi=E.liveAvanti(s,t,r,k[0]*f[0],k[1]*f[1]);
+    Campo.gialli(W,v,ora(s.t));if(chi){gol(W,chi,ora(s.t),rg);return chi}if(!x)return"";
+    var q=totale(v);if(Campo.fatto(W,v,x,ora(s.t),q[0]-q[1],v.casa?{h:v.att,a:c}:{h:c,a:v.att},mia))return"rosso";
+  }
+}
+function gol(W,chi,t,rg){var v=W.live,e={t:t,k:"gol",c:chi,p:totale(v).join("-")},m=Campo.marcatore(W,v,chi,t,rg);if(m){e.g=m.g;e.n=m.n}v.ev.push(e)}
+/* atteggiamento per il prossimo tratto. solo = nessuno a cui chiedere: il cambio che lo accompagna si fa da sé */
+function prendi(W,att,solo){var v=W.live;if(!ATT[att])return;if(solo&&att!==v.att&&tempo(v)>0)Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att}
+/* pagelle fin qui: {h, a}, ognuna null se la squadra non ha una rosa */
+function pagelle(W){var v=W.live;return {h:Campo.pagella(W,v,"h",tempo(v),genCampo(W)),a:Campo.pagella(W,v,"a",tempo(v),genCampo(W))}}
+function tempo(v){return v.sup?1+v.sup.t/3:v.st.t}
+/* cambio da proporre all'utente se sceglie att: {esce:{id,n,p,v}, entra:{id,n,p,v}} oppure null. Non modifica nulla */
+function proposta(W,att){var v=W.live;return v&&ATT[att]&&!finita(W)&&manca(W)!=="rig"?Campo.proposta(W,v,v.casa?"h":"a",tempo(v),att):null}
+/* l'utente accetta: atteggiamento e cambio insieme */
+function sostituisci(W,att){if(!proposta(W,att))return false;var v=W.live;Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att;return true}
+/* l'avversaria cambia piano e, dall'intervallo in poi, anche un uomo */
+function mossaCpu(W,c){var v=W.live,t=tempo(v);if(c===v.cpu)return;v.cpu=c;if(c!=="e")v.ev.push({t:t,k:c==="o"?"cpuo":"cpud"});if(t>.5)Campo.tattica(W,v,v.casa?"a":"h",t,c)}
+/* dati dei cartellini e dei gol appena usciti, per le statistiche */
+function perStat(v,ng,min){var n=v.ev.slice(ng),f=function(k){return n.filter(function(e){return e.k===k}).map(function(e){return {m:min(e.t),c:e.c,n:e.n}})};return {gol:f("gol"),gialli:f("giallo"),veri:{h:!!(v.campo&&v.campo.h),a:!!(v.campo&&v.campo.a)}}}
 function stili(W){var v=W.live;if(v.eu)return [v.eu.h,v.eu.a].map(function(n){return 8*World.gen(W,"stile",n)()-4});if(!W.leghe[v.id])return undefined;var m=W.leghe[v.id].cal[v.g][v.k],T=W.leghe[v.id].teams;return [m.h,m.a].map(function(i){return 8*World.gen(W,"stile",T[i].n)()-4})}
 function statistiche(W){var v=W.live;return v.stat||(v.st.t>0?Stat.ricostruisci(v,genStat(W),FINE,stili(W)):v.stat={tr:[],ti:[],gi:[],mo:[]})}
 /* vantaggio dell'utente in questo momento: nel ritorno di coppa conta il risultato complessivo */
 function vantaggio(v){var an=v.eu&&v.eu.and||[0,0],s=v.sup||{gh:0,ga:0};return (v.st.gh+s.gh+an[0]-v.st.ga-s.ga-an[1])*(v.casa?1:-1)}
 /* gioca fino alla prossima pausa: fine del tratto, oppure un gol. Restituisce true se la partita è finita */
-function passo(W,att){
-  var v=W.live,st=v.st;if(finita(W))return true;statistiche(W);if(st.fine)return oltre(W,att);var ng=v.ev.length;
-  if(ATT[att])v.att=att;
-  var r=World.gen(W,chiave(v),"mia"+v.g,"p"+v.passi),np=v.passi,i=0;v.passi++;
+function passo(W,att,solo){
+  var v=W.live,st=v.st;if(finita(W))return true;statistiche(W);if(st.fine)return oltre(W,att,solo);var ng=v.ev.length;
+  prendi(W,att,solo);
+  var r=World.gen(W,chiave(v),"mia"+v.g,"p"+v.passi),rg=World.gen(W,chiave(v),"gol"+v.g,v.passi),np=v.passi,i=0;v.passi++;
   while(i<5&&st.t>=FINE[i]-1e-9)i++;
   var d=vantaggio(v),c=sceltaCpu(d,st.t);
-  if(c!==v.cpu){v.cpu=c;if(c!=="e")v.ev.push({t:st.t,k:c==="o"?"cpuo":"cpud"})}
+  mossaCpu(W,c);
   var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],kh=v.casa?mio:suo,ka=v.casa?suo:mio,t0=st.t,d0=st.gh-st.ga;
-  var chi=E.liveAvanti(st,FINE[i],r,kh,ka);
-  if(chi)v.ev.push({t:st.t,k:"gol",c:chi,p:st.gh+"-"+st.ga});
-  if(!chi&&st.t>=1){chi=E.liveRecupero(st,r);if(chi){v.ev.push({t:1,k:"gol",c:chi,p:st.gh+"-"+st.ga})}}
-  var min=function(t){return Stat.orologio(t,FINE)};
+  var id=function(t){return t},chi=gioca(W,st,FINE[i],id,id,[kh,ka],c,r,rg);
+  if(!chi&&st.t>=1){chi=E.liveRecupero(st,r);if(chi)gol(W,chi,1,rg)}
+  var min=function(t){return Stat.orologio(t,FINE)},P=perStat(v,ng,min);
   Stat.tratto(v,genStat(W),{i:np,m0:min(t0),m1:min(st.t),dt:st.t-t0,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),
-    gol:v.ev.slice(ng).filter(function(e){return e.k==="gol"}).map(function(e){return {m:min(e.t),c:e.c}})});
+    gol:P.gol,gialli:P.gialli,veri:P.veri});
   return finita(W);
 }
 /* ---- dopo il 90' nelle gare a eliminazione ----
@@ -1694,15 +2776,16 @@ function totale(v){return [v.st.gh+(v.sup?v.sup.gh:0),v.st.ga+(v.sup?v.sup.ga:0)
 /* chi passa il turno, "h" o "a"; "" se la gara non lo decide o non è finita */
 function passa(W){var v=W.live,e=v.eu;if(!e||e.t==="FC"||e.leg===1||!finita(W))return"";var s=totale(v),d=s[0]-s[1]+(e.and?e.and[0]-e.and[1]:0);if(!d)d=somma(v.rig.h)-somma(v.rig.a);return d>0?"h":"a"}
 function somma(a){return a.reduce(function(x,y){return x+y},0)}
-function oltre(W,att){
-  var v=W.live,e=v.eu;if(ATT[att])v.att=att;
+function oltre(W,att,solo){
+  var v=W.live,e=v.eu;if(manca(W)!=="rig")prendi(W,att,solo);
   if(manca(W)==="rig"){v.rig=rigori(World.gen(W,chiave(v),"rigori"+v.g));v.passi++;return true}
-  if(!v.sup){var x=Coppe.attesi(Coppe.indice(W),e.h,e.a,e.neutro);v.sup=E.liveInizio(x[0]/3,x[1]/3,World.gen(W,chiave(v),"sup"+v.g))}
+  if(!v.sup){var x=Coppe.attesi(Coppe.indice(W),e.h,e.a,e.neutro);v.sup=E.liveInizio(x[0]/3,x[1]/3,World.gen(W,chiave(v),"sup"+v.g));Campo.supplementari(W,v,genCampo(W))}
   var s=v.sup,ng=v.ev.length,np=v.passi++,r=World.gen(W,chiave(v),"mia"+v.g,"p"+np),t0=s.t,d0=s.gh-s.ga,d=v.casa?d0:-d0;
-  var c=t0<.5-1e-9?"e":d>0?"o":d===-1?"d":"e";if(c!==v.cpu){v.cpu=c;if(c!=="e")v.ev.push({t:1+t0/3,k:c==="o"?"cpuo":"cpud"})}
-  var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],chi=E.liveAvanti(s,t0<.5-1e-9?.5:1,r,v.casa?mio:suo,v.casa?suo:mio),m=function(t){return Stat.DUR+30*t};
-  if(chi)v.ev.push({t:1+s.t/3,k:"gol",c:chi,p:totale(v).join("-")});else if(s.t>=1)s.fine=true;
-  Stat.tratto(v,genStat(W),{i:np,m0:m(t0),m1:m(s.t),dt:(s.t-t0)/3,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),gol:v.ev.slice(ng).filter(function(e){return e.k==="gol"}).map(function(e){return {m:m(s.t),c:e.c}})});
+  var c=t0<.5-1e-9?"e":d>0?"o":d===-1?"d":"e";mossaCpu(W,c);
+  var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],m=function(t){return Stat.DUR+30*t};
+  var chi=gioca(W,s,t0<.5-1e-9?.5:1,function(t){return 1+t/3},function(t){return 3*(t-1)},v.casa?[mio,suo]:[suo,mio],c,r,World.gen(W,chiave(v),"gol"+v.g,np)),P=perStat(v,ng,function(t){return Math.max(m(t0),Math.min(m(s.t),m(3*(t-1))))});
+  if(!chi&&s.t>=1)s.fine=true;
+  Stat.tratto(v,genStat(W),{i:np,m0:m(t0),m1:m(s.t),dt:(s.t-t0)/3,a:v.casa?v.att:c,b:v.casa?c:v.att,d:d0,stile:stili(W),gol:P.gol,gialli:P.gialli,veri:P.veri});
   return finita(W);
 }
 /* cinque a testa fermandosi quando è già decisa, poi a oltranza. Ogni rigore entra nel 75% dei casi: nessuna delle due è favorita */
@@ -1719,20 +2802,21 @@ function auto(W){
   if(R.sotto&&d<0&&st.t>=FINE[3]-1e-9)return"o";
   return W.mio.att;
 }
-function finoAllaFine(W){while(!passo(W,auto(W)));}
+function finoAllaFine(W){while(!passo(W,auto(W),true));}
 /* registra il risultato: la settimana si completa per tutte le leghe. In Europa si passano anche supplementari e rigori */
 function chiudi(W,LEGHE){
-  var v=W.live;if(!v||!finita(W))return false;
-  if(v.eu){W.live=null;Coppe.gioca(W,{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null});return true} /* la settimana finisce con il campionato */
-  W.live=null;World.settimana(W,LEGHE,{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga});giudizio(W,LEGHE);return true;
+  var v=W.live;if(!v||!finita(W))return false;v.voti=Campo.votiFinali(W,v,genCampo(W)); /* restano i voti mostrati */
+  if(v.eu){W.live=null;Campo.coppa(W,v.eu.sett,{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null},v);return true} /* la settimana finisce con il campionato */
+  W.live=null;Campo.settimana(W,LEGHE,{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga},v);giudizio(W,LEGHE);return true;
 }
 /* una settimana senza fermarsi: se c'è la partita dell'utente la gioca con le regole automatiche */
 function settimana(W,LEGHE){
-  if(!W.mio)return World.settimana(W,LEGHE);
+  if(!W.mio)return Campo.settimana(W,LEGHE);
+  Campo.assicura(W,LEGHE);
   for(;;){var P=W.live||prossimaPartita(W),eu;
     if(!W.live&&!(P&&P.sett===W.sett+1))break;
     if(!W.live)inizia(W,LEGHE);eu=W.live.eu;finoAllaFine(W);chiudi(W,LEGHE);if(!eu)return true}
-  var x=World.settimana(W,LEGHE);giudizio(W,LEGHE);return x;
+  var x=Campo.settimana(W,LEGHE);giudizio(W,LEGHE);return x;
 }
 
 /* ---- giudizio di fine stagione ---- */
@@ -1766,6 +2850,7 @@ function deveScegliere(W){var f=W.mio&&W.mio.fine;return !!(f&&(f.es||f.via)&&!f
 function prossima(W,LEGHE){
   if(!W.fine||deveScegliere(W))return false;
   var M=W.mio;if(!World.prossima(W,LEGHE))return false;
+  Campo.annata(W,LEGHE);
   if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;M.ob=obiettivo(W,LEGHE,M.n)}
   return true;
 }
@@ -1773,6 +2858,7 @@ function prossima(W,LEGHE){
 /* controllo dei dati letti da file */
 function controlla(W,LEGHE){
   var e=World.controlla(W,LEGHE);if(e)return e;
+  try{e=Campo.controlla(W)}catch(x){e="rose non valide"}if(e)return e;
   function num(x){return typeof x==="number"&&isFinite(x)}function int(x){return num(x)&&x>=0&&x===Math.floor(x)}function str(x){return typeof x==="string"&&x.length<120}
   function europa(x){return !x||!!(Coppe.NOMI[x.c]&&Coppe.TURNI[x.t])}
   try{
@@ -1784,7 +2870,7 @@ function controlla(W,LEGHE){
     if(M.fine&&!(europa(M.fine.eu)&&int(M.fine.pos)&&int(M.fine.pt)&&num(M.fine.delta)&&M.fine.off.every(function(n){return !!trova(W,n)})&&(M.fine.scelta===null||M.fine.off.indexOf(M.fine.scelta)>=0)))return "carriera non valida";
     if(v){var P=prossimaPartita(W),s=v.st;
       if(!P||P.id!==v.id||!!P.eu!==!!v.eu||(P.eu&&["c","t","p","g","k","h","a","leg","sett"].some(function(k){return P.eu[k]!==v.eu[k]}))||P.g!==v.g||P.k!==v.k||P.casa!==v.casa||P.sett!==W.sett+1||!ATT[v.att]||!ATT[v.cpu]||!int(v.passi)||!["lh","la","q","t","u"].every(function(k){return num(s[k])})||!int(s.gh)||!int(s.ga)||s.t<0||s.t>1||!num(v.press)||!v.tiri.every(int)
-        ||!v.ev.every(function(x){return num(x.t)&&str(x.k)&&(x.p===undefined||str(x.p))})||v.altre.length!==(P.eu?Coppe.stessoTurno(W,P.eu,P.sett).length:W.leghe[v.id].teams.length/2)||!v.altre.every(function(a){return a.every(function(x){return num(x.t)})}))return "partita in corso non valida";
+        ||!v.ev.every(function(x){return num(x.t)&&str(x.k)&&[x.p,x.g,x.n,x.e,x.x].every(function(y){return y===undefined||str(y)})})||v.altre.length!==(P.eu?Coppe.stessoTurno(W,P.eu,P.sett).length:W.leghe[v.id].teams.length/2)||!v.altre.every(function(a){return a.every(function(x){return num(x.t)})}))return "partita in corso non valida";
       var u=v.sup,z=v.rig,bit=function(a){return Array.isArray(a)&&a.length>0&&a.length<60&&a.every(function(x){return x===0||x===1})};
       if(u!==undefined){v.sup=undefined;var era=pari(v)&&s.fine;v.sup=u;if(!era||!u||!["lh","la","q","t","u"].every(function(k){return num(u[k])})||!int(u.gh)||!int(u.ga)||u.t<0||u.t>1||typeof u.fine!=="boolean"||!v.stat)return "supplementari non validi"}
       if(z!==undefined&&!(u&&u.fine&&pari(v)&&z&&(z.p==="h"||z.p==="a")&&bit(z.h)&&bit(z.a)&&somma(z.h)!==somma(z.a)))return "rigori non validi";
@@ -1793,8 +2879,8 @@ function controlla(W,LEGHE){
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
-})(Engine,World,PartitaStat,Coppe);
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,sceltaCpu:sceltaCpu};
+})(Engine,World,PartitaStat,Coppe,Campo);
 
 </script>
 <script>
@@ -2044,10 +3130,11 @@ function renderLive(box){
     casa:m.h,ospiti:m.a,comp:e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno:e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length,
     andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,durata:sup||st.fine&&k?124:undefined,poi:st.fine?k:"",rigori:v.rig,passa:Carriera.passa(W),coppa:!!e&&e.t==="FI",
     fase:v.rig?"Dopo i rigori":fine&&sup?"Dopo i supplementari":k==="rig"?"Si va ai rigori":st.fine&&k&&!sup?"Si va ai supplementari":undefined,
-    ev:v.ev.map(function(e){return {m:minuti(e.t),k:e.k,c:e.c,p:e.p,n:e.n}}),
+    pag:v.campo?Carriera.pagelle(W):null,
+    ev:v.ev.map(function(e){return {m:minuti(e.t),k:e.k,c:e.c,p:e.p,n:e.n,x:e.x}}),
     altre:g.map(function(x,k){return {h:x.h,a:x.a,gol:v.altre[k].map(function(e){return {m:minuti(e.t),c:e.c}})}}).filter(function(x,k){return k!==v.k})},
-   {att:function(a){v.att=a;salva()},riprendi:function(){vaiAvanti(v.att)},continua:finita,
-    finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a));salva();renderCar()}});
+   {att:function(a){v.att=a;salva()},proposta:function(a){return Carriera.proposta(W,a)},sostituisci:function(a){Carriera.sostituisci(W,a);salva();renderCar()},riprendi:function(){vaiAvanti(v.att)},continua:finita,
+    finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a,true));salva();renderCar()}});
 }
 function renderFine(box){
   var M=W.mio,f=M.fine,id=Carriera.trova(W,M.n).id,obbligo=f.es||f.via;

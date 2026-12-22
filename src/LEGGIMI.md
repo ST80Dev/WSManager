@@ -17,6 +17,7 @@ File principali
 - partita_vista.js  grafica della partita seguita: icone, campo, andamento, barre, tempo che scorre (docs/GRAFICA_PARTITA.md)
 - colori.js     colori tipici delle squadre e scelta di due tinte distinte (prove: node colori_test.js)
 - stemmi.js     stemmi dalla cartella ../stemmi, con scudetto disegnato quando mancano
+- voti_test.js  prove dei voti dei giocatori durante la partita
 - supplementari_test.js  prove di supplementari e rigori giocati a tratti
 - world.js      stato di gioco: settimane, spareggi, promozioni, passaggio d'anno, controllo dei salvataggi
 - coppe.js      coppe europee: accesso, preliminari, fasce, calendario, tabellone, ranking (prove: node coppe_test.js)
