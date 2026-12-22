@@ -41,6 +41,13 @@ A fine stagione la forma si azzera: quello che ha fatto passa nella fama.
 ## Valore e prezzo chiesto
 Il giocatore mostra il valore; il club chiede da 0,8 (riserva, club che deve vendere) a 1,6 volte (titolare chiave, club che non ha bisogno). I pesi si fissano con i bilanci.
 
+### Collegamenti con le finanze
+Regole complete in `docs/FINANZE.md` (ramo `claude/finanze`); formula e prezzo chiesto non cambiano.
+- Il giocatore può rifiutare un club di livello troppo più basso, la società può rifiutare qualunque offerta.
+- I giovani non migliorano per forza: contano caso, minuti e rendimento. Il +24% l'anno a 17-19 anni resta la media, molto più dispersa. Il premio gioventù resta uguale per tutti: la riuscita è nascosta e non deve leggersi dal prezzo.
+- Cassa ancora sotto zero alla finestra successiva: vendita forzata a 0,8 volte il valore.
+- Offerte del computer per i giocatori dell'utente: 0,7-1,1 volte il valore (cifre proposte, da tarare).
+
 ## Numeri misurati
 - Rose inventate, totale di lega: Premier 10,7 mld; Serie A 6,7; Serie B 625 mln; Serie C 118; League Two 69; San Marino 1,6. Serie A con le rose reali: 5,7 mld (Inter 609 mln, Lecce 63).
 - Esempi: Yamal 142-153 mln (96), Kane 62-75 (90), Lautaro 73, Barella 41; titolare medio di A 13, B 1,2, C 170 mila, San Marino circa 4 mila.
@@ -49,5 +56,4 @@ Il giocatore mostra il valore; il club chiede da 0,8 (riserva, club che deve ven
 - 30 anni: Premier, Serie A e San Marino senza deriva. Serie B raddoppia e League Two sale da 2 a 6 volte, in una prova senza promozioni e retrocessioni: da ricontrollare nel gioco.
 
 ## Aperto
-- **Bilanci**: sessione a parte sulla sezione finanze (sponsor, premi, stipendi, stadio), ramo `claude/finanze`.
 - Mercato tra le squadre del computer: i club ricchi devono comprare i fuori categoria delle serie basse (nella prova uno da 92 milioni in League Two).
