@@ -159,7 +159,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 
 ---
 
-## 7. Fase giocatore (in corso: rose in sviluppo sul branch `claude/rose-giocatori`)
+## 7. Fase giocatore (rose collegate alla carriera; dettagli in `docs/ROSE.md`)
 
 ### Coppe europee — FATTE (dicembre 2026, `src/coppe.js`, dati in `src/coppe_dati.js`)
 - **Deciso dall'utente**: ranking leggero e posti per nazione fissi. I posti restano quelli della lista d'accesso 2026-27; il ranking dei club su cinque stagioni decide le fasce; le due federazioni migliori della stagione hanno un posto in più in Champions.
@@ -178,8 +178,11 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Avversaria**: dal 75' attacca se perde, si chiude se è avanti di uno (solo nelle partite dell'utente: per chi resta passivo costa 1-2 punti a stagione).
 - **Regole automatiche** per le partite non seguite: avanti dopo il 60' difendi, sotto dopo il 60' attacca.
 - **Obiettivo**: il traguardo più alto con almeno il 50% di probabilità su 200 stagioni simulate (la salvezza basta il 20%).
-- **Fiducia** 0-100, parte da 60; esonero sotto 25. Senza interventi: obiettivo centrato nel 68% delle stagioni, esonero nell'8%. Dopo l'esonero tre offerte da squadre più deboli; dopo una stagione molto sopra le attese, offerte da più forti.
-- Prove: `node src/carriera_test.js` (circa 20 secondi).
+- **Fiducia** 0-100, parte da 60; esonero sotto 25. Senza interventi: obiettivo centrato nel 64% delle stagioni, esonero nell'11% (240 stagioni, con le rose). Dopo l'esonero tre offerte da squadre più deboli; dopo una stagione molto sopra le attese, offerte da più forti.
+- Prove: `node src/carriera_test.js` (4 processi insieme, qualche minuto con le rose).
+- **Carriera a settimane (dicembre 2026, chiesta dall'utente)**: si avanza una settimana alla volta, comprese quelle senza partite; prima il turno europeo, poi il campionato. Testata fissa con settimana, posizione, fiducia e striscia delle settimane vicine; schede Settimana (impegni, confronto con l'avversaria, notizie, prossime, ultime, mini classifica), Calendario, Classifica, Società. Da aggiungere Rosa e Formazione con il collegamento delle rose.
+  - `src/agenda.js` ricava tutto dallo stato del mondo: non salva nulla e non cambia i risultati. Prova: `node src/agenda_test.js`.
+- **Rosa e Formazione (dicembre 2026)**: due schede nuove nella Carriera. *Rosa*: giocatori ordinabili, otto caratteristiche, condizione, morale, media voto, gol, diffide, squalifiche, infortuni. *Formazione*: modulo e undici scelti a mano oppure lasciati allo staff; chi manca è sostituito da solo e poi riprende il posto. La scheda Settimana mostra indisponibili, diffidati, stanchi, marcatori e voti. Una sola logica, in `campo.js` (`Carriera.rosa`, `Carriera.schiera`, `W.mio.nov`): la pagina mostra soltanto. Si usa il **valore medio dell'undici**, sulla scala dei giocatori, non l'Overall di squadra, che è su un'altra scala. **Assist e portieri** (chiesti dall'utente): circa il 70% dei gol ha un assist, secondo ruolo, Passaggio e Tecnica; per i portieri porte inviolate, gol subiti, parate e papere; tutto visibile in cronaca, pagelle, scheda Settimana e scheda Rosa (`docs/ROSE.md` §6). Limite noto: chi è squalificato in campionato resta fuori anche in coppa.
 - **Punto di partenza (dicembre 2026)**: la pagina si apre sulla Home (Allena una squadra / Continua / Guarda i campionati). La scelta va per nazione, serie e squadra, con forza e obiettivo della società prima di confermare. Se una storia è già cominciata la carriera parte da una nuova, e la vecchia si perde solo alla conferma.
 
 ### Regole di fondo

@@ -14,7 +14,8 @@ ok("trovate gare a eliminazione: "+basi.map(b=>b.live.eu.t),basi.length===2);
 const base=parita(cl(basi[0]));
 ok("al 90' in parità non è finita e si va ai supplementari",C.manca(base)==="sup"&&!C.finita(base)&&!C.chiudi(cl(base),L));
 let err="",g=0,dec=0,rig=0,vh=0,tiri=0,segn=0,ga=0,da=0,lungo=0,v1=0;const r=E.mulberry32(4),I=Q.indice(base),e=base.live.eu,x=Q.attesi(I,e.h,e.a,e.neutro);
-for(let i=0;i<N;i++){const w=leggera(1000+i);while(!C.finita(w)){C.passo(w,"e");if(i<60){const q=C.controlla(cl(w),L);if(q)err=q}}
+/* le prime 60 con le formazioni in campo, le altre senza: il paragone con il calcolo automatico non deve dipendere dai moduli di questa gara */
+for(let i=0;i<N;i++){const w=leggera(1000+i);if(i>=60)delete w.live.campo;while(!C.finita(w)){C.passo(w,"e");if(i<60){const q=C.controlla(cl(w),L);if(q)err=q}}
   const v=w.live,s=v.sup;if(Stat.controlla(v)||v.stat.mo.length!==124||C.adesso(w)!==124)err=err||"statistiche "+v.stat.mo.length;g+=s.gh+s.ga;if(s.gh!==s.ga){dec++;if(v.rig)err="rigori di troppo"}
   else{rig++;const h=som(v.rig.h),a=som(v.rig.a),n=v.rig.h.length+v.rig.a.length;if(h===a||Math.abs(v.rig.h.length-v.rig.a.length)>1)err="rigori "+JSON.stringify(v.rig);vh+=h>a;v1+=(h>a)===(v.rig.p==="h");tiri+=n;segn+=h+a;lungo+=n>10}
   if(i<60){const p=C.passa(w),t=cl(w);C.chiudi(t,L);const m=Q.trovaB(t,e.c,e.t,e.p).g[e.k];if(m.v!==(p==="h"?e.h:e.a)||m.s.join()!==[s.gh,s.ga].join()||!!m.d!==!!v.rig||World.controlla(t,L))err="risultato non passato alla coppa"}}
