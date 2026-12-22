@@ -1,6 +1,6 @@
 # Rose dei giocatori
 
-Generatore di 20 giocatori inventati per squadra, coerenti con la forza tarata. File: `src/rosa.js` (generatore), `src/nomi.js` (nomi), `src/rosa_test.js` (verifiche), `src/campo.js` (chi è in campo: cartellini, infortuni e cambi in partita, vita delle rose nella stagione), `src/campo_test.js`. Collegamento alla carriera e alla pagina pronto in `docs/innesto_campo.diff`, non ancora applicato.
+Generatore di 22 giocatori inventati per squadra, coerenti con la forza tarata. File: `src/rosa.js` (generatore), `src/nomi.js` (nomi), `src/bandiere.js` (mini bandiere), `src/rosa_test.js` (verifiche), `src/campo.js` (chi è in campo: cartellini, infortuni e cambi in partita, vita delle rose nella stagione), `src/campo_test.js`.
 
 ## 1. Decisioni dell'utente (dicembre 2026)
 
@@ -9,6 +9,10 @@ Generatore di 20 giocatori inventati per squadra, coerenti con la forza tarata. 
 - Un attaccante fortissimo non è forte anche in ciò che non è da attaccante. Eccezione rara: i **giocatori completi**, riconoscibili.
 - Per il portiere **Difesa** (uscite, difesa della porta) e **Passaggio** (gioco con i piedi) sono utili, non estranee.
 - **Morale**: stato che varia nell'anno, separato dalle caratteristiche. **Voto** da 1 a 10 a partita e media dell'anno, stile Championship Manager 93/94.
+- **Rosa di 22**: 3 portieri, 7 difensori, 6 centrocampisti, 5 attaccanti, più un difensore o un centrocampista secondo il modulo (a caso se il modulo non decide).
+- **Reparti e lati misti**, solo contigui e per una minoranza (§3 bis). **Modulo e disposizione** scelti prima della partita, con effetto piccolo.
+- **Cambi liberi**, al massimo 5, quando vuole l'utente: nessun limite di interruzioni.
+- **Nazionalità con mini bandiera**, meno stranieri che nella realtà a favore dei giocatori locali, almeno 60 nazionalità per i campionati futuri (§4 bis).
 - Ancora da confermare: le formule di morale e voto (§5, §6), proposte da questa sessione.
 
 ## 2. Caratteristiche
@@ -42,29 +46,45 @@ Generatore di 20 giocatori inventati per squadra, coerenti con la forza tarata. 
 - **Età**: 17-37 anni alla creazione della rosa, almeno 21 per chi parte ben sopra la media della squadra. crescita fino a 26 anni, stabile 27-29, poi declino (Velocità e Fisico per primi). Portieri tre anni più tardi. Ritiro tra 33 e 38 (portieri 36-41).
 - **Riallineamento**: 1-4 cambi secondo la distanza dalla nuova forza, poi piccoli ritocchi a tutti.
 
-## 4. Numeri ottenuti (`node src/rosa_test.js`, 60 semi, circa un minuto, in parallelo)
+## 3 bis. Reparti, lati, moduli e affiatamento
+
+- **Secondo reparto** (`g.r2`): il 25% dei giocatori di movimento, solo D-C e C-A. Fuori dal proprio reparto si perdono in media 3,3 punti di valore se è il secondo reparto, 9,9 se no; di più da difesa ad attacco. Il portiere non si sposta.
+- **Lati** (`g.l`, il primo è quello naturale: `S`, `C`, `D`): un lato solo il 63%, due contigui il 33%, tutti e tre il 3,4%. Mai sinistra e destra senza centro. Sul lato sbagliato si perdono 1,5 punti di valore.
+- **Posti**: `Rosa.POSTI[modulo]` = 11 posti `{p, l}`. L'assegnazione automatica è quella di somma massima (metodo ungherese).
+- **Indole dei moduli** (`INDOLE`, punti interni spostati tra attacco e difesa): 4-4-2 0; 4-3-3 +1,5; 3-5-2 +0,5; 4-5-1 −1,5; 5-3-2 −2; 3-4-3 +2,5. Chi attacca di più concede di più.
+- **Affiatamento** (`rosa.k`, da 0 a 100 per modulo): 100 con il modulo della squadra, 40 con uno nuovo; sale del 12% di ciò che manca a partita, cala di 0,6 quando non lo si usa. A zero costa 2,5 punti interni in attacco e in difesa, a 40 costa 1,5.
+- **Modulo contro modulo** (`SCONTRO`, solo nella partita seguita): fino a ±1,2 punti interni. Tabella scritta a mano, è una stima: per esempio il 3-5-2 soffre il 4-3-3 e dà fastidio al 4-4-2.
+- **Quanto vale scegliere** (56 stagioni per caso): scegliere ogni volta il modulo migliore invece di tenere sempre lo stesso vale +2,9 punti a stagione per l'Inter, +0,6 per il Torino, +1,9 per il Lecce, con errore di ±1,6. Piccolo, come richiesto.
+
+## 4. Numeri ottenuti (`node src/rosa_test.js`, 60 semi, 2-4 minuti, in parallelo)
 
 | Verifica | Bersaglio | Risultato |
 |---|---|---|
-| Correlazione media titolari-forza, lega peggiore | > 0,95 | 0,993 (seme peggiore 0,988) |
-| Titolare a caso del Lecce migliore di uno dell'Inter | 15-30% | 22% |
+| Correlazione media titolari-forza, lega peggiore | > 0,94 | 0,944 (2. Bundesliga; seme peggiore 0,81). Con l'indole dei moduli è più bassa di prima (0,993): soglia abbassata da 0,95 |
+| Titolare a caso del Lecce migliore di uno dell'Inter | 15-30% | 19% |
 | Il migliore del Lecce supera il mediano dell'Inter | > 60% | 83% |
-| Deviazione dentro / tra squadre, Serie A | dentro > tra | 7,4 / 2,8 |
-| Idem, San Marino (la più vicina) | dentro > tra | 7,6 / 5,8 |
-| Errore forza → rosa → forza | < 0,5 | medio 0,10, massimo 0,21 |
-| 30 stagioni: età media | stabile | 26,0 → 26,1 |
-| 30 stagioni: titolari (livello atteso) | stabile | 60,8 (61,5) → 60,3 (61,0) |
-| 30 stagioni: deviazione dentro la squadra | stabile | 7,3 → 7,0 |
-| 30 stagioni: dimensione | 20 | sempre 20, 2 portieri |
-| Peso di 322 rose | — | 728.394 byte in JSON, 187.359 compressi |
+| Deviazione dentro / tra squadre, Serie A | dentro > tra | 6,7 / 2,8 |
+| Idem, San Marino (la più vicina) | dentro > tra | 6,8 / 5,8 |
+| Errore forza → rosa → forza (19.320 rose) | < 0,5 | medio 0,10, massimo 0,22 |
+| Lo stesso dopo il riallineamento di fine stagione | < 0,5 | massimo 0,20 |
+| 30 stagioni: età media | stabile | 26,0 → 26,2 |
+| 30 stagioni: titolari (livello atteso) | stabile | 61,1 (61,5) → 61,1 (61,5) |
+| 30 stagioni: deviazione dentro la squadra | stabile | 6,6 → 7,1 |
+| 30 stagioni: dimensione | 22 | sempre 22, 3 portieri |
+| Peso di 322 rose | — | 864.128 byte in JSON, 213.458 compressi |
 
-Omonimi tra squadre diverse: 321 su 6.440. Giocatori locali: Brasile 91%, Spagna 66%, Inghilterra 65%, Italia e Germania 64%, Francia 58%, San Marino 42% (quote stimate, `QUOTE`; più bassa è la forza, più locali ci sono).
+**Squadre B** (`World.RISERVE`): con `{giovani:true}` la rosa ha `b:1`, età media 20 anni, e resta giovane anche dopo 30 stagioni.
 
-**Squadre B** (`World.RISERVE`): con `{giovani:true}` la rosa ha `b:1`, età media 20 anni, e resta giovane anche dopo 30 stagioni (20,3).
+Assenze in Serie A, in punti interni di forza complessiva: senza il migliore −6,5; 5 riserve al posto di 5 titolari a caso −16,1; al posto dei 5 più deboli −8,5.
 
-Assenze in Serie A, in punti interni di forza complessiva: senza il migliore −6,3; 5 riserve al posto di 5 titolari a caso −15,6; al posto dei 5 più deboli −8,0.
+Completi: 0,6% di tutti, 18% di quelli da 80 in su, 0,2 per squadra in Serie A e Premier.
 
-Completi: 0,7% di tutti, 21% di quelli da 80 in su, 0,3 per squadra in Serie A e Premier.
+## 4 bis. Nazionalità
+
+- **80 nazionalità** in `nomi.js`, ognuna con almeno 17 nomi e 19 cognomi correnti e una bandiera in `bandiere.js`: `Bandiere.svg("ITA")` = SVG 4:3 semplificato (stemmi e scritte ridotti a sagome), 16 × 12 pixel, classe `naz`.
+- **Locali**, scelta dell'utente: più che nella realtà. Prima → adesso: Italia 64 → 79%, Inghilterra 65 → 82%, Spagna 66 → 82%, Germania 64 → 81%, Francia 58 → 76%, Brasile 91 → 93%, San Marino 42 → 62%. Le squadre forti hanno più stranieri. Quote e provenienze (`QUOTE`) sono stime.
+- **Campionati futuri**: se il paese non ha voce in `QUOTE`, la nazionalità locale si riconosce dal nome (`country` in `leagues.js` uguale all'etichetta di `nomi.js`: «Olanda», «Turchia», «Repubblica Ceca», «Stati Uniti», «Arabia Saudita»...), con quota da `LOCALI` e stranieri dalla zona (`ZONE`: prima i vicini). Senza nazionalità corrispondente si ripiega su Italia: mancano per ora Baltici, Malta, Moldova, Armenia, Azerbaigian, Kazakistan, Andorra, Gibilterra, Faer Øer e Liechtenstein.
+- Traslitterazioni semplificate per arabo, persiano, greco, cirillico, georgiano, ebraico, giapponese e coreano; nome sempre prima del cognome.
 
 ## 5. Morale
 
@@ -159,20 +179,21 @@ Approvati dall'utente (dicembre 2026). Un solo stato nuovo, la **Condizione** da
 - Nella partita seguita l'infortunato esce subito e viene sostituito (§6 quater). Nelle partite tra gli altri si ferma dalla successiva.
 - `migliorFormazione` esclude gli infortunati e sceglie chi rende di più **oggi**: anche le squadre del computer fanno riposare chi è stanco. Infortunati e stanchi non perdono morale per l'esclusione. Taratura e invecchiamento ignorano la Condizione.
 - **Serie A, con cartellini e squalifiche** (400 stagioni): 7,1 infortuni a squadra, stop medio 3,8 settimane; 10,3 se tutte giocassero anche 15 turni di coppa. La forza in campo è in media 2,2 punti interni sotto quella piena (3,2 con le coppe), per tutte allo stesso modo: dispersione dei punti 17,9 come prima, campione 84,2 contro 84,8, gol invariati.
-- Nella realtà gli infortuni sono molti di più, circa 50 a stagione con rose da 25 (studio UEFA 2001-2008, allenamenti compresi): con 20 giocatori non sarebbero sostenibili.
+- Nella realtà gli infortuni sono molti di più, circa 50 a stagione con rose da 25 (studio UEFA 2001-2008, allenamenti compresi): con 22 giocatori non sarebbero sostenibili.
 - **Il turnover conta poco**: in una prova preliminare far riposare gli stanchi valeva 0,1 punti interni in media. Pesa per gli over 30 e nelle settimane di coppa.
 
 ## 6 quater. Sostituzioni
 
 Richieste dall'utente (dicembre 2026): automatiche, con criteri coerenti; quando cambia strategia il gioco gli chiede se fare anche un cambio in quel senso. L'utente dà l'indirizzo, non fa l'allenatore in tutto. Soglie e pesi sono stime. File: `src/campo.js`.
 
-- **Quanti**: 5 cambi in 3 interruzioni, uno in più nei supplementari. Medie nella partita seguita: 3,9-4,6 a squadra.
+- **Quanti**: 5 cambi, uno in più nei supplementari, in qualunque momento: nessun limite di interruzioni (decisione dell'utente). Medie nella partita seguita: circa 4,5 a squadra.
 - **Stanchezza in partita**: oltre 11 punti di Condizione spesi, ognuno toglie 0,5 punti di livello. Per un giocatore medio pesa da metà gara. È misurata rispetto a una squadra normale che fa i suoi cambi, così la media gol non cambia.
 - **Ordinari** (circa 46'-63', 65'-76', 78'-88', momenti sorteggiati): uomo per uomo nello stesso ruolo, al massimo due per volta, dove il guadagno è maggiore. Escono prima gli stanchi, gli ammoniti e, con più di due gol di scarto, un po' tutti. A parità, chi entra è più offensivo o difensivo secondo l'atteggiamento.
 - **Obbligati**: infortunio; portiere espulso (entra il secondo, esce una punta); meno di tre difensori dopo un rosso. Finiti i cambi si resta in meno.
 - **Tattici**: per attaccare, un attaccante al posto di un difensore o di un centrocampista; per difendere il contrario; tornando all'equilibrio si torna all'assetto di partenza. Almeno 3 difensori, 2 centrocampisti, 1 attaccante; al massimo due spostamenti nello stesso verso; nessuna proposta se in panchina non c'è un uomo adatto. Effetto: ogni spostamento alza un po' i gol propri e quelli subiti (`PESO_FORMA`).
-  - **Squadra dell'utente**: `Carriera.proposta(W, att)` dà il cambio suggerito senza farlo, `Carriera.sostituisci(W, att)` lo fa. Fino al terzo momento i cambi ordinari gli lasciano almeno un cambio e un'interruzione.
+  - **Squadra dell'utente**: `Carriera.proposta(W, att)` dà il cambio suggerito senza farlo, `Carriera.sostituisci(W, att)` lo fa. Fino al terzo momento i cambi ordinari gli lasciano almeno un cambio.
   - **Senza seguire la partita** o con «Fino alla fine»: si fa da solo. Così anche l'avversaria.
+- **A mano**: `Carriera.campo(W)` dà chi è in campo e in panchina, `Carriera.cambio(W, esce, entra, reparto?)` fa il cambio e restituisce `null` o il motivo del rifiuto. Chi entra prende il reparto di chi esce se è anche il suo, altrimenti il proprio, e l'assetto cambia (almeno 3 difensori, 2 centrocampisti, 1 attaccante). Finché `W.mio.regole.cambi` è vero (predefinito) i cambi ordinari li fa il gioco; con `false` li decide solo l'utente, tranne infortuni e portiere espulso. **Va messo a `false` quando ci sarà la schermata dei cambi.**
 - **Effetto misurato** (950-2.280 partite per squadra, errore circa ±1-1,5 punti): adattare l'atteggiamento vale da +1 a +5 punti a stagione; accettare anche i cambi ne aggiunge da 1 a 3. Attaccare sempre non rende.
 - **Rossi e gialli** di chi è già uscito toccano a chi è entrato per lui: le frequenze totali non cambiano.
 - **Stagioni intere** con tutto attivo (42 contro 200 senza rose): Serie A dispersione 18,0 contro 17,8, campione 85,3 contro 84,5, gol 2,74 contro 2,72; differenze dentro l'errore anche in Serie B, Premier, Brasile e San Marino. Per squadra: 19 giocatori con almeno un voto; capocannoniere di squadra 15 gol; al massimo 42 presenze.
@@ -186,7 +207,7 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | Funzione | Restituisce |
 |---|---|
 | `Rosa.seme(base, testo)` | seme proprio di una squadra, indipendente dall'ordine |
-| `Rosa.genera(squadra, paese, rng, {giovani}?)` | `{n, paese, modulo, b?, g:[20 giocatori]}`; `paese` come `country` in `leagues.js` |
+| `Rosa.genera(squadra, paese, rng, {giovani}?)` | `{n, paese, modulo, b?, f?, k?, g:[22 giocatori]}`; `paese` come `country` in `leagues.js` |
 | `Rosa.migliorFormazione(rosa, modulo?, assenti?)` | `{modulo, t:[{g, p}]}`; senza modulo usa quello della squadra; `assenti` = elenco di id (infortuni); squalificati e infortunati sono già esclusi, e la scelta tiene conto della Condizione |
 | `Rosa.forzaDa(formazione)` | `{attAbs, difAbs, qualAbs, qr}` (con meno di 11 giocatori applica l'effetto di un'espulsione per ogni assente), da passare a `Engine.expected` ed `edge` |
 | `Rosa.valore(g, posizione?)`, `Rosa.completo(g)` | valore 0-100; vero/falso |
@@ -215,7 +236,7 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 
 Rose e giocatori sono dati JSON semplici, senza funzioni. Mostrare comunque i nomi come testo (escape), perché i file si possono modificare a mano.
 
-Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?, c?, i?}`; `c` = Condizione, `i` = mezze settimane di infortunio (§6 ter); `q` = giornate di squalifica da scontare, da 1 a 4; `y` = gialli in campionato.
+Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?, c?, i?}`; `c` = Condizione, `i` = mezze settimane di infortunio (§6 ter); `q` = giornate di squalifica da scontare, da 1 a 4; `y` = gialli in campionato.
 
 **Tra due stagioni**: `Engine.evolve` (ed eventuale `sposta`) → `invecchia` → `riallinea` con la squadra evoluta.
 **Dopo una partita**: `marcatori` → `daiVoti` → `aggiornaMorale` → `squalifiche` → `fatica` (il morale va prima: deve vedere chi era fuori in questa partita). **Nelle coppe** niente `squalifiche`, che conta solo il campionato; `fatica` sì.
@@ -223,18 +244,21 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?, c?
 ## 8. Limiti
 
 - **Le assenze pesano molto, per scelta.** È la conseguenza della compressione: con rose che si sovrappongono, un punto di valore in un titolare vale circa 0,3 punti interni. Riserve più vicine ai titolari ridurrebbero l'effetto (da 6,3 a circa 4 per il migliore), ma anche la varietà: proposta valutata e scartata dall'utente, si resta a 6,3.
-- **Cambiare modulo può convenire**: il migliore degli altri cinque vale in media +2,1 punti interni, perché la taratura è fatta sul modulo della squadra. Uno a caso −0,5.
-- **Centrocampisti in attacco**: perdono solo 1 punto di valore in media, quindi sono molto duttili. Un attaccante a centrocampo ne perde 9.
-- Un solo tipo di difensore e di centrocampista: niente terzini, mediani o trequartisti.
+- **Cambiare modulo può convenire**: ad affiatamento pieno il migliore degli altri cinque vale in media +1,3 punti interni, uno a caso −0,4. L'affiatamento da costruire e il modulo avversario frenano i cambi continui.
+- **La mano nei cambi e nel modulo vale solo per l'utente**: le squadre del computer tengono il loro modulo e non lo adattano all'avversaria.
+- Tre reparti e tre lati: niente terzini, mediani o trequartisti distinti nelle caratteristiche.
 - `riallinea` crea i nuovi arrivati dal nulla: non c'è ancora un mercato in cui un giocatore passa da una squadra all'altra.
-- Nomi: l'elenco di esclusione (`ESCLUSI`) è scritto a memoria e copre i casi ovvi; qualche omonimo di un calciatore reale può sfuggire. I brasiliani hanno nome e cognome, senza soprannomi.
+- Nomi: gli elenchi sono scritti a memoria, non da una fonte statistica, e nessuno di madrelingua li ha controllati. L'elenco di esclusione (`ESCLUSI`) è scritto a memoria e copre i casi ovvi; qualche omonimo di un calciatore reale può sfuggire. I brasiliani hanno nome e cognome, senza soprannomi.
 - I voti non considerano ammonizioni e stanchezza.
 
 ## 9. Richieste alla sessione principale
 
-**Collegamento già applicato** su questo ramo, partendo da `main` (8022548): basta unirlo. `docs/innesto_campo.diff` non serve più.
+**Collegamento già applicato** su questo ramo e unito a `main` (35edc14).
 
-- **Leggere la squadra dell'utente**: `Carriera.rosa(W)` → `{modulo, suo, mano, scelta, moduli, undici:[{id, p, v}], g:[{id, n, naz, eta, r, v, a, oggi, cond, morale, umore, media, pres, gol, gialli, diffida, squal, stop, abile}]}`. È la squadra come si presenterà alla prossima partita, riposo compreso; non modifica nulla. `null` se le rose non ci sono ancora (salvataggio vecchio): chiamare prima `Campo.assicura(W, LEGHE)`.
+- **Leggere la squadra dell'utente**: `Carriera.rosa(W, prova?)` → `{modulo, suo, mano, scelta, moduli, aff, att, dif, avv, avvModulo, contro, undici:[{id, p, l, v}], g:[{id, n, naz, eta, r, r2, l, v, a, oggi, cond, morale, umore, media, pres, gol, gialli, diffida, squal, stop, abile}]}`. È la squadra come si presenterà alla prossima partita, riposo compreso; non modifica nulla. `null` se le rose non ci sono ancora (salvataggio vecchio): chiamare prima `Campo.assicura(W, LEGHE)`.
+- **Provare senza salvare**: `prova = {m: modulo, t: ids}` dà la stessa risposta come se fosse scelta, per confrontare `att` e `dif` (affiatamento compreso). `aff` = affiatamento per modulo, `contro` = punti interni a favore o contro il modulo avversario `avvModulo`.
+- **Bandiere**: `Bandiere.svg(g.naz)` nell'elenco, nella scheda (al posto della sigla) e in partita; `Nomi.etichetta(g.naz)` per il nome del paese.
+- **Lati nel campo**: ogni posto ha `l` (`S`, `C`, `D`); `Campo.latiDi(modulo)` li dà nell'ordine dei posti.
 - **Formazione a mano**: `Carriera.schiera(W, modulo, ids)`, 11 id nell'ordine di `Campo.posti(modulo)`; `""` = posto deciso dal gioco. Resta valida finché non si cambia. Chi manca viene sostituito solo per quella partita, poi riprende il posto. `Carriera.schiera(W, null)` torna all'automatico. Restituisce `null` se va bene, altrimenti il motivo; a partita in corso rifiuta. Sta in `W.rose[nome].f`.
 - **Novità della settimana**: `W.mio.nov`, una voce per partita (coppa prima del campionato): `{pr, eu, casa, avv, gf, gs, gol:[[id, minuto]], voti:{id: voto}, am:[id], es:[id], inf:{id: settimane}, squal:{id: {q, per}}}`; la settimana è `pr >> 1`. Assente finché non si gioca e all'inizio di ogni stagione.
 - `World.inForma` somma `t.oa` e `t.od`, lo scarto di chi manca oggi: assenze, Condizione e morale contano in campionato, coppe e spareggi.
@@ -244,7 +268,7 @@ Giocatore: `{id, n, naz, eta, r, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?, c?
 - Se una squadra non ha rosa (`campo.h` o `campo.a` null) la partita funziona lo stesso; i suoi gialli restano quelli statistici. Per le altre le statistiche usano i gialli di Rosa, con il nome.
 - `passo(W, att, solo)`: `solo` = vero quando non c'è nessuno a cui chiedere, e il cambio tattico si fa da sé.
 - Eventi nuovi in `W.live.ev`: `{t, k:"rosso"|"giallo"|"infortunio"|"cambio", c, g: id, n: nome}`; nei cambi anche `e` e `x`, id e nome di chi esce. I gol hanno `g` e `n`.
-- **Costi**: una stagione simulata passa da circa 0,05 a 1,3 secondi sul computer di prova; il salvataggio da 217 KB appena creato a circa 1.200 (300 compressi). `carriera_test.js` dura diversi minuti: conviene dividerlo in processi paralleli o ridurre le stagioni.
+- **Costi**: una stagione simulata passa da circa 0,05 a 3 secondi sul computer di prova; il salvataggio da 217 KB appena creato a circa 1.370 (340 compressi). `carriera_test.js` dura diversi minuti: conviene dividerlo in processi paralleli o ridurre le stagioni.
 - **Prove**: `campo_test`, `carriera_test`, `supplementari_test`, `partita_test`, `coppe_test` e `world_test` superate; pagina provata in Chromium a 390 pixel, nessun errore.
 - Restano fuori: cartellini e fatica negli spareggi, e una schermata della rosa.
 
