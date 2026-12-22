@@ -17,6 +17,9 @@ Disegno in discussione con l'utente, cominciato il 22 dicembre 2026. Non ancora 
 - **Rata del prestito fissa**, non legata all'incasso: chi perde e svuota lo stadio paga lo stesso.
 - **Vendita forzata** se la cassa resta sotto zero.
 - **Premi europei alti**: vincere la Champions vale almeno 4-5 volte lo scudetto di Serie A, abbastanza per gran parte di un giocatore sopra 80 (82 = 42 milioni).
+- **Terzo anello**: lo stadio può arrivare a 100 mila posti, perché anche i top club abbiano motivo di ampliarlo.
+- **Top club**: partono al massimo da 70 mila posti con il secondo anello già presente, anche se quello vero è più grande o ha un terzo anello.
+- **Tifosi**: nessun limite basso al numero massimo di spettatori, né nelle serie piccole né tra i top club.
 
 ## Proposte da confermare
 - Una cassa sola: quota fissa della società (secondo serie e blasone, già al netto degli stipendi e con la TV compresa) + stadio e merchandising + premi + cessioni - costi di gestione - acquisti - lavori - rata.
@@ -47,17 +50,22 @@ Quattro lati (tribuna, distinti, due curve) e quattro angoli. Ogni lato ha posti
 | Sedili | 0,5 c | 2 | lato chiuso |
 | Copertura | 0,8 c | 6 | sedili |
 | Secondo anello | 1,6 c | 12, lato chiuso | sedili, lato al massimo |
+| Terzo anello | 1,6 c | 16, lato chiuso | secondo anello |
 | Tabellone (3 livelli) | 5% del valore dello stadio | 2 | |
 | Negozi (5 livelli) | 10% | 4 | |
 | Suite (10 per volta) | 10% | 6 | tribuna coperta, 10 mila posti |
 
-Valore dello stadio = c x posti. Massimo senza anello: tribuna e distinti 12 mila, curve 9 mila, angoli mille; l'anello aggiunge il 60% al lato. Totale circa 70 mila.
+Valore dello stadio = c x posti. Posti per anello: tribuna e distinti 12, 7 e 9 mila; curve 9, 5 e 6 mila; angoli 4 mila in tutto. Totali: 46 mila, 70 mila, 100 mila.
 
 **Stelle**: curva 1, distinti 2, tribuna 3; sedili +1; copertura +1. Prezzo giusto rispetto alle 3 stelle: 0,5; 0,75; 1; 1,5; 2,2. Prezzo a 3 stelle: Serie A 20 euro, B 11, League Two 7, San Marino 4; sale o scende con classifica, avversaria e tifosi.
 
-**Partenza**: capienza vera dove si trova, altrimenti stimata da blasone e serie.
+**Tifosi**: il blasone e la serie danno solo il punto di partenza; poi crescono con i risultati, piano ma senza tetto. A stadio troppo grande l'incasso non cresce.
 
-**Aspetto**: disegno dall'alto, a pezzi, con i colori del club; si tocca un lato per vederlo e ampliarlo.
+**Riempimento** di un settore: `tifosi / posti x (1,8 - 0,8 x prezzo / prezzo giusto)`, tra 0 e 1.
+
+**Partenza**: capienza vera dove si trova (fino a 70 mila), altrimenti stimata da blasone e serie.
+
+**Aspetto**: disegno dall'alto, a pezzi, con i colori del club; si tocca un lato per vederlo e ampliarlo. Bozza giocabile: `studi/stadio/bozza.html`.
 
 ## Da risolvere prima del codice
 - Oggi `invecchia` (`src/rosa.js`) fa crescere i giovani solo per età e caso: minuti e rendimento non contano.

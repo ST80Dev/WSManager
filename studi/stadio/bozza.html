@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "IBM Plex San
 h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0;font-weight:700}h1{font-size:28px}h2{font-size:24px}h3{font-size:18px;font-weight:500}
 .w{max-width:1240px;margin:auto;padding:14px 16px}
 p{margin:4px 0;color:var(--mu)}
-button{font:600 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:8px 13px;border:1px solid var(--li);border-radius:7px;background:var(--sup);color:var(--ink);cursor:pointer}
+button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:8px 13px;border:1px solid var(--li);border-radius:7px;background:var(--sup);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--go);outline-offset:2px}
 .ch{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
@@ -35,7 +35,7 @@ input[type=range]{width:100%;accent-color:var(--ac);height:44px}
 <h2 style="margin-top:20px">Tifosi interessati: <span id="tn"></span></h2><p>Nel gioco cambiano con i risultati. Qui li sposti tu, per vedere lo stadio pieno o vuoto.</p><input type="range" id="tif" min="0" max="100" step="0.5" aria-label="Tifosi interessati"></section></div>
 <script>
 {
-const $=i=>document.getElementById(i),lim=(x,a,b)=>Math.max(a,Math.min(b,x)),nf=n=>Math.round(n).toLocaleString('it-IT');
+const $=i=>document.getElementById(i),lim=(x,a,b)=>Math.max(a,Math.min(b,x)),nf=n=>Math.round(n).toLocaleString('it-IT',{useGrouping:'always'});
 const eu=v=>{const a=Math.abs(v);return a>=1e6?(v/1e6).toLocaleString('it-IT',{maximumFractionDigits:1})+' mln':a>=1e4?nf(v/1e3)+' mila €':nf(v)+' €'};
 /* max = posti per anello */
 const L={t:{n:'Tribuna',max:[12000,7000,9000],k:2.2,q:3,w:8},d:{n:'Distinti',max:[12000,7000,9000],k:1.5,q:2,w:6},o:{n:'Curva ovest',max:[9000,5000,6000],k:1,q:1,w:4},e:{n:'Curva est',max:[9000,5000,6000],k:1,q:1,w:4},a:{n:'Angoli',max:[4000],k:1.5,q:2,w:4}};
@@ -61,7 +61,7 @@ function lavori(k){const l=S.l[k],d=L[k],c=cb(),o=[],pre=l.s*.5+l.c*.8;
   if(r>0){const n=Math.min(r,k==='a'?r:passo(l.p));o.push({t:'+'+nf(n)+' posti',e:l.p?'Stessa qualità del settore':'Settore nuovo',c:n*c*(d.k+pre),w:d.w,no:ok?'':'Servono i quattro lati almeno al 40%',f:{p:n}})}}
  if(l.p){if(!l.s)o.push({t:'Sedili',e:'Una stella in più. Settore chiuso',c:l.p*c*.5,w:2,ch:1,f:{s:1}});
   if(!l.c)o.push({t:'Copertura',e:'Una stella in più',c:l.p*c*.8,w:6,no:l.s?'':'Prima servono i sedili',f:{c:1}})}
- if(k!=='a'&&l.r<3){const n=d.max[l.r];o.push({t:(l.r+1)+'° anello, +'+nf(n)+' posti',e:'Settore chiuso durante i lavori',c:n*c*(l.r===1?1.6:2),w:l.r===1?12:16,ch:1,no:l.p<d.max.slice(0,l.r).reduce((a,b)=>a+b)?'Prima il settore va portato al massimo ('+nf(d.max[0])+')':l.s?'':'Prima servono i sedili',f:{p:n,r:1}})}
+ if(k!=='a'&&l.r<3){const n=d.max[l.r];o.push({t:(l.r+1)+'° anello, +'+nf(n)+' posti',e:'Settore chiuso durante i lavori',c:n*c*1.6,w:l.r===1?12:16,ch:1,no:l.p<d.max.slice(0,l.r).reduce((a,b)=>a+b)?'Prima il settore va portato al massimo ('+nf(d.max[0])+')':l.s?'':'Prima servono i sedili',f:{p:n,r:1}})}
  return o}
 function extra(){const v=val(),x=S.x;return[
  {t:'Tabellone '+(x.tab+1),e:'Più sponsor',c:v*.05,w:2,no:x.tab>2?'Già al massimo':'',f:{tab:1}},
@@ -105,7 +105,7 @@ function angolo(q){const l=S.l.a;if(!l.p)return'';const A=misura(q[2]),B=misura(
  if(S.sel==='a')o+=line(v.map(a=>pa(q,a,m.out,m.top)),'#FFD23F',1.6)+line(v.map(a=>pa(q,a,D0,0)),'#FFD23F',1.6);
  return`<g data-l="a">${o}${incorso('a')?gru(pa(q,.8,m.out+2,0)):''}</g>`}
 function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const R=Math.max(...Object.values(m).map(x=>x.out)),Z=Math.max(...Object.values(m).map(x=>x.top)),tet=['t','d','o','e'].some(k=>S.l[k].c)?9:0;
- const X=PX+R+7,y0=-(PY+m.t.out)*.8-(m.t.top+tet)*.6-(S.x.tab?16:6),y1=(PY+m.d.out)*.8+22;let o='';
+ const X=PX+R+(incorso('o')||incorso('e')?22:7),y0=-(PY+m.t.out)*.8-(m.t.top+tet)*.6-(S.x.tab?16:6),y1=(PY+m.d.out)*.8+22;let o='';
  o+=`<ellipse cx="0" cy="${(y0+y1)/2+6}" rx="${X*1.02}" ry="${(y1-y0)/2}" fill="var(--terra2)"/>`;
  let c='';for(let i=0;i<10;i++)c+=poly([P(-PX+i*10.5,-PY,0),P(-PX+i*10.5+10.5,-PY,0),P(-PX+i*10.5+10.5,PY,0),P(-PX+i*10.5,PY,0)],i%2?'#3f9a4a':'#38893f');
  o+=poly([P(-PX-6,-PY-6,0),P(PX+6,-PY-6,0),P(PX+6,PY+6,0),P(-PX-6,PY+6,0)],'#2f7437')+c;
