@@ -1,6 +1,6 @@
 /* Coppe europee, formato 2026-27: preliminari, fase campionato a 36 con fasce, spareggi, ottavi, quarti, semifinali, finale.
    Stato in W.eu: {sett, naz:{cod:[5 stagioni]}, club:{nome:[5 stagioni]}, est:{cod:[squadre]}, vinc:{CL,EL,CO}, ed:edizione in corso, albo}.
-   Ordine delle federazioni (posti) fisso a quello 2026-27; posti extra in Champions alle due federazioni migliori della stagione prima. */
+   Ordine delle federazioni (posti) fisso a quello 2026-27, con Portogallo e Olanda scambiati (ordine vero dal 2027-28); posti extra in Champions alle due federazioni migliori della stagione prima. */
 var Coppe=(function(E,D){
 "use strict";
 var X=null; /* funzioni di World: gen, inForma, PIRAMIDI, classifica */
@@ -9,9 +9,11 @@ var TURNI={Q1:"Primo turno preliminare",Q2:"Secondo turno preliminare",Q3:"Terzo
 var SETT={Q1:[1,2],Q2:[3,4],Q3:[5,6],PO:[7,8],SP:[33,34],OT:[36,37],QF:[39,40],SF:[43,44],FI:[48]},FASE=[11,14,17,20,23,26,29,31];
 /* gol e fattore campo tarati sulle 324 partite vere della fase campionato 2026-27 (coppe_test.js) */
 var MU=1.45,CAMPO=1.25;
-/* le nostre forze, ricavate dai campionati, schiacciano o allargano le grandi rispetto a ClubElo: correzione della distanza dalla media della lega, solo in Europa */
-var ALLUNGO={ENG:0.91,ITA:0.95,ESP:1.14,GER:1.05,FRA:1.19};
-var SIM={ENG:"Inghilterra",ITA:"Italia",ESP:"Spagna",GER:"Germania",FRA:"Francia",SMR:"San Marino"};
+/* le nostre forze, ricavate dai campionati, schiacciano o allargano le grandi rispetto a ClubElo: correzione della distanza dalla media della lega, solo in Europa (si calcola con studi/europa/allungo.js 4) */
+var ALLUNGO={ENG:0.91,ITA:0.95,ESP:1.14,GER:1.05,FRA:1.19,POR:1.11,NED:1.12};
+var SIM={ENG:"Inghilterra",ITA:"Italia",ESP:"Spagna",GER:"Germania",FRA:"Francia",POR:"Portogallo",NED:"Olanda",SMR:"San Marino"};
+/* squadre iscritte davvero nel 2026-27, dove non coincidono con i posti usati dalla stagione dopo */
+var VERE={NED:6,POR:5};
 var RANGO={},NAZ={};D.naz.forEach(function(x,i){RANGO[x[0]]=i+1;NAZ[x[0]]=x[1]});
 
 function somma(a){return a.reduce(function(x,y){return x+y},0)}
@@ -60,11 +62,14 @@ function posti(r,cod){
   if(r<=33)return["C","E5","K1",r<=29?"K1":"K2"];
   return r<=44?["C","K1","K2","K2"]:r<=50?["C","K2","K2","K2"]:["C","K2","K2"];
 }
+/* quante squadre porta una federazione nella stagione che si prepara, posto in più in Champions compreso */
+function quantiPosti(W,c){var i=RANGO[c],eu=W.eu,ex=eu?extra(eu.ed?punti(W).naz:ultima(eu.naz)):[];return posti(i,c).length+(ex.indexOf(c)>=0?1:0)}
 /* squadre di ogni federazione in ordine d'arrivo, a campionati finiti */
 function arrivi(W,LEGHE){
   var o={};
   D.naz.forEach(function(x){var c=x[0];if(c==="RUS")return;
-    if(SIM[c]){var id=X.PIRAMIDI[SIM[c]].serie[0];o[c]=X.classifica(W,LEGHE,id).map(function(y){return W.leghe[id].teams[y.i].n})}
+    if(SIM[c]){var id=X.PIRAMIDI[SIM[c]].serie[0];o[c]=X.classifica(W,LEGHE,id).map(function(y){return W.leghe[id].teams[y.i].n});
+      var v=W.fine&&W.fine.leghe[id].eu;if(v){o[c].splice(o[c].indexOf(v),1);o[c].splice(quantiPosti(W,c)-1,0,v)}} /* chi vince il playoff europeo prende l'ultimo posto */
     else{var r=X.gen(W,"eu","ordine",c);o[c]=W.eu.est[c].map(function(t){return {n:t.n,z:E.forza(t)+(t.fa+t.fd)/2+2.5*gauss(r)}}).sort(function(a,b){return b.z-a.z}).map(function(t){return t.n})}});
   return o;
 }
@@ -260,7 +265,7 @@ function punti(W){
     classifica(W,c).forEach(function(t,i){var p=i+1,b=c==="CL"?6:0;if(fatta){if(c==="CO")b+=p<=8?2+(9-p)*.25:p<=24?(25-p)*.125:0;else if(p<=24)b+=(25-p)*.25}piu(club,t.n,b);piu(nz,z[t.n],b);
       if(fatta&&c!=="CL")min[t.n]=c==="EL"?3:2.5})});
   Object.keys(min).forEach(function(n){club[n]=Math.max(club[n]||0,min[n])});
-  if(ed.vera)D.naz.forEach(function(x,i){num[x[0]]=posti(i+1,x[0]).length+(x[0]==="ENG"||x[0]==="ESP"?1:0)});else for(var n in z)piu(num,z[n],1);
+  if(ed.vera)D.naz.forEach(function(x,i){num[x[0]]=VERE[x[0]]||posti(i+1,x[0]).length+(x[0]==="ENG"||x[0]==="ESP"?1:0)});else for(var n in z)piu(num,z[n],1);
   D.naz.forEach(function(x){c=x[0];naz[c]=num[c]?tre((nz[c]||0)/num[c]):0;if(ed.vera)naz[c]=Math.max(naz[c],x[3]||0)}); /* 2026-27: i preliminari veri sono nel dato UEFA */
   return {club:club,naz:naz};
 }
@@ -285,6 +290,8 @@ function fine(W,LEGHE){
     T.forEach(function(t){E.sposta(t,d);["attAbs","difAbs","qualAbs","qr","blas"].forEach(function(k){t[k]=tre(t[k])})});eu.est[c]=T});
   return A;
 }
+/* salvataggi di quando un paese aveva solo club esteri: ora le stesse squadre, con lo stesso nome, stanno nelle leghe simulate */
+function aggiorna(W){if(W.eu&&W.eu.est)Object.keys(W.eu.est).forEach(function(c){if(SIM[c]&&!D.est[c])delete W.eu.est[c]})}
 function poi(W,A){if(!A)return;forma(W);avvia(W,A)}
 
 /* ---- controllo dei dati letti da file ---- */
@@ -317,6 +324,6 @@ function cammino(W,n){
   return o;
 }
 return {usa:function(x){X=x},NOMI:NOMI,COPPE:COPPE,TURNI:TURNI,calendario:calendario,SETT:SETT,FASE:FASE,NAZ:NAZ,campo:function(){return CAMPO},config:function(o){if(o.MU)MU=o.MU;if(o.CAMPO)CAMPO=o.CAMPO},
-  nuovo:nuovo,accesso:accesso,partite:partite,risultato:risultato,stessoTurno:stessoTurno,arrivo:function(W,n){return cammino(W,n)},prossima:prossima,gioca:gioca,classifica:classifica,punti:punti,ranking:ranking,fine:fine,poi:poi,controlla:controlla,cammino:cammino,indice:indice,attesi:attesi,trovaB:trovaB};
+  nuovo:nuovo,aggiorna:aggiorna,quantiPosti:quantiPosti,simulate:function(){return Object.keys(SIM)},accesso:accesso,partite:partite,risultato:risultato,stessoTurno:stessoTurno,arrivo:function(W,n){return cammino(W,n)},prossima:prossima,gioca:gioca,classifica:classifica,punti:punti,ranking:ranking,fine:fine,poi:poi,controlla:controlla,cammino:cammino,indice:indice,attesi:attesi,trovaB:trovaB};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./coppe_dati.js"):CoppeDati);
 if(typeof module!=="undefined")module.exports=Coppe;

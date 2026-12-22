@@ -369,6 +369,18 @@ function assicura(W,LEGHE){
   for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){W.rose[t.n]=nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
   forze(W);
 }
+/* salvataggi di versioni precedenti, dopo World.aggiorna: rose da 20 senza lati, partita in corso senza lati, squadre di paesi aggiunti dopo e quindi senza rosa */
+function aggiorna(W,LEGHE){
+  if(!W||!W.rose||!W.leghe)return W;var tocca=false;
+  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var x=rosaDi(W,t.n);
+    if(!x){W.rose[t.n]=nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG;tocca=true}
+    else if(Rosa.aggiornaVecchia(x,t,World.gen(W,"lati",t.n)))tocca=true});
+  var C=W.live&&W.live.campo;
+  if(C)["h","a"].forEach(function(c){var S=C[c];if(!S||S.k!==undefined)return;
+    var L={};Rosa.POSTI[S.m].forEach(function(p){(L[p.p]=L[p.p]||[]).push(p.l)});
+    S.t.forEach(function(y){if(y.length===3)y.push(L[y[1]]&&L[y[1]].shift()||"C")});delete S.w;S.k=0});
+  if(tocca)forze(W);return W;
+}
 function nuova(W,LEGHE,id,t){return Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),World.RISERVE[t.n]?{giovani:true}:undefined)}
 function giorno(rosa,t){var y=calcola(rosa),f=y.x;oggi_.set(rosa,y);t.oa=Math.round(100*(f.attAbs-t.attAbs))/100;t.od=Math.round(100*(f.difAbs-t.difAbs))/100}
 /* porta nel motore la forza di chi può giocare oggi: t.oa e t.od sono gli scarti dalla forza piena, usati da World.inForma.
@@ -448,7 +460,7 @@ function controlla(W){
   if(!carta(8,"u")(v.rossi)||!carta(44)(v.gialli)||!carta(22,"s")(v.inf)||!v.inf.every(function(x){return int(x.s,1,34)}))return "cartellini non validi";
   return null;
 }
-return {imposta:imposta,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,cambio:cambio,assicura:assicura,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
+return {imposta:imposta,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
   proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat);
 if(typeof module!=="undefined")module.exports=Campo;
