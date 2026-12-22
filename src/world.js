@@ -84,7 +84,7 @@ function avviaLeghe(W,LEGHE,ids){
       var t=l.teams[i];t.fa=f.fa;t.fd=f.fd;return t}); /* la forza resta pulita: la forma si somma solo in partita */
     l.cal=E.schedule(l.teams.length,r);l.sett=settimane(l.cal.length);l.played=0;});
 }
-function inForma(t){return {attAbs:t.attAbs+t.fa,difAbs:t.difAbs+t.fd,qr:t.qr}}
+function inForma(t){return {attAbs:t.attAbs+t.fa+(t.oa||0),difAbs:t.difAbs+t.fd+(t.od||0),qr:t.qr} /* oa, od: chi manca oggi (campo.js) */}
 function partita(H,A,L,r,neutro){
   var e=E.expected(inForma(H),inForma(A),{mu:L.mu,homeRatio:L.homeRatio,neutral:neutro});
   return {e:e,s:E.sampleScore(e[0],e[1],r,undefined,undefined,E.edge(H,A))};
@@ -215,7 +215,7 @@ function prossima(W,LEGHE){
 function controlla(W,LEGHE){
   function num(x){return typeof x==="number"&&isFinite(x)}
   function int(x){return num(x)&&x===Math.floor(x)&&x>=0}
-  function sq(t){return t&&typeof t.n==="string"&&t.n.length<60&&typeof t.tag==="string"&&["attAbs","difAbs","qualAbs","qr","fa","fd"].every(function(k){return num(t[k])})&&(t.blas===undefined||num(t.blas))}
+  function sq(t){return t&&typeof t.n==="string"&&t.n.length<60&&typeof t.tag==="string"&&["attAbs","difAbs","qualAbs","qr","fa","fd"].every(function(k){return num(t[k])})&&(t.blas===undefined||num(t.blas))&&(t.oa===undefined||num(t.oa)&&num(t.od))}
   try{
     if(!W||W.v!==VERSIONE)return "versione del salvataggio non riconosciuta";
     if(!int(W.seed)||!int(W.anno)||!int(W.sett)||W.sett>SETT||!Array.isArray(W.albo))return "dati generali non validi";

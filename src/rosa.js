@@ -368,6 +368,7 @@ function controlla(rosa){
     if(g.r==="P")portieri++;
   }
   if(!portieri)er.push("nessun portiere");
+  var F=rosa.f;if(F!==undefined&&!(ogg(F)&&typeof F.m==="string"&&ha(MODULI,F.m)&&Array.isArray(F.t)&&F.t.length===11&&F.t.every(function(x,k){return x===""||typeof x==="string"&&ha(ids,x)&&F.t.indexOf(x)===k})))er.push("formazione scelta non valida");
   return er;
 }
 
