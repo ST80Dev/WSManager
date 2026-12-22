@@ -1,6 +1,6 @@
 /* Carriera dell'utente: squadra scelta, partita a tratti, atteggiamento, obiettivo della società, fiducia, esonero e offerte.
    Stato in W.mio (carriera) e W.live (partita in corso), salvati insieme al mondo. Nessun accesso alla pagina. */
-var Carriera=(function(E,World,Stat,Coppe,Campo){
+var Carriera=(function(E,World,Stat,Coppe,Campo,Spareggi){
 "use strict";
 /* effetto dell'atteggiamento: [ritmo dei propri gol, ritmo di quelli avversari]. Tarato con carriera_test.js:
    adattarsi alla situazione vale 2-4 punti a stagione, ripetere sempre la stessa scelta non rende */
@@ -45,19 +45,21 @@ function scegli(W,LEGHE,n){
 }
 
 /* ---- partita ---- */
-/* prossima partita dell'utente: {id,g,k,m,sett,casa}, oppure una gara europea se viene prima: {id,eu:gara,g,k,sett,casa} */
+/* prossima partita dell'utente: {id,g,k,m,sett,slot,casa}, oppure una gara di coppa o di spareggio se viene prima: {id,eu:gara,g,k,sett,slot,casa}.
+   slot = 2 x settimana se si gioca a metà settimana, +1 nel fine settimana */
 function prossimaPartita(W){
-  var P=diLega(W),n=W.mio.n,e=Coppe.prossima(W,n);
-  if(e&&(!P||e.sett<=P.sett))return {id:trova(W,n).id,eu:e,g:e.sett,k:e.k,casa:e.h===n,sett:e.sett};
+  var P=diLega(W),n=W.mio.n,e=Coppe.prossima(W,n),s=Spareggi.prossima(W,n);
+  if(s&&!(e&&2*e.sett<=s.slot))return {id:trova(W,n).id,eu:s,g:s.slot,k:s.k,casa:s.h===n,sett:s.sett,slot:s.slot};
+  if(e&&(!P||2*e.sett<=P.slot))return {id:trova(W,n).id,eu:e,g:e.sett,k:e.k,casa:e.h===n,sett:e.sett,slot:2*e.sett};
   return P;
 }
 function diLega(W){
   var q=trova(W,W.mio.n);if(!q)return null;var l=W.leghe[q.id];if(l.played>=l.cal.length)return null;
-  var g=l.cal[l.played];for(var k=0;k<g.length;k++)if(g[k].h===q.i||g[k].a===q.i)return {id:q.id,g:l.played,k:k,m:g[k],casa:g[k].h===q.i,sett:l.sett[l.played]};
+  var g=l.cal[l.played];for(var k=0;k<g.length;k++)if(g[k].h===q.i||g[k].a===q.i)return {id:q.id,g:l.played,k:k,m:g[k],casa:g[k].h===q.i,sett:l.sett[l.played],slot:World.quando(l,l.played)};
 }
 /* rosa, formazione prevista e disponibilità della squadra dell'utente per la prossima partita (Campo.squadra) e l'avversaria.
    prova = {m, t} facoltativo: come sarebbe con quella scelta. Non modifica nulla */
-function rosa(W,prova){var q=trova(W,W.mio.n),P=prossimaPartita(W),o=q&&Campo.squadra(W,W.mio.n,P?2*P.sett+(P.eu?0:1):W.pr,q.id,W.leghe[q.id].played,prova);
+function rosa(W,prova){var q=trova(W,W.mio.n),P=prossimaPartita(W),o=q&&Campo.squadra(W,W.mio.n,P?P.slot:W.pr,q.id,W.leghe[q.id].played,prova,P?P.eu?1:0:undefined);
   if(o){o.avv=P?P.eu?P.eu.h===o.n?P.eu.a:P.eu.h:W.leghe[P.id].teams[P.casa?P.m.a:P.m.h].n:""}
   return o}
 /* formazione scelta a mano (Campo.imposta): resta valida finché l'utente non la cambia. m null = di nuovo automatica. null se va bene, altrimenti il motivo */
@@ -68,8 +70,9 @@ function schiera(W,m,ids){return Campo.imposta(W,W.mio.n,m,ids)}
 function inizia(W,LEGHE){
   var P=prossimaPartita(W);if(!P||W.live)return false;
   Campo.assicura(W,LEGHE);while(W.sett<P.sett-1)Campo.settimana(W,LEGHE);
-  if(P.eu){Campo.prepara(W,2*P.sett);return iniziaEuropa(W,P)}
-  Campo.coppa(W,P.sett);Campo.prepara(W,2*P.sett+1); /* le coppe della settimana vengono prima: stancano chi gioca */
+  if(P.eu&&!P.eu.slot){Campo.prepara(W,P.slot);return iniziaEuropa(W,P)}
+  Campo.coppa(W,P.sett);if(P.slot%2)Campo.mezza(W,LEGHE);Campo.prepara(W,P.slot); /* le gare di metà settimana vengono prima: stancano chi gioca */
+  if(P.eu)return iniziaEuropa(W,P);
   var l=W.leghe[P.id],H=l.teams[P.m.h],A=l.teams[P.m.a],L=LEGHE[P.id],e=E.expected(World.inForma(H),World.inForma(A),{mu:L.mu,homeRatio:L.homeRatio});
   W.live={id:P.id,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,P.id,"mia"+P.g),E.edge(H,A)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,
     altre:World.turno(W,LEGHE,P.id).map(function(x,k){return minutiAltre(World.gen(W,P.id,"altre"+P.g,k),x)})};
@@ -141,7 +144,7 @@ function passo(W,att,solo){
 /* ---- dopo il 90' nelle gare a eliminazione ----
    v.sup = stato del motore per i 30 minuti (gol attesi / 3, come nel calcolo automatico di coppe.js; t da 0 a 1),
    v.rig = {p: chi comincia, h: [1,0,…], a: […]}. I 90 minuti restano in v.st. */
-function pari(v){var e=v.eu,s=v.sup;return !!e&&e.t!=="FC"&&e.leg!==1&&v.st.gh+(e.and?e.and[0]:0)+(s?s.gh:0)===v.st.ga+(e.and?e.and[1]:0)+(s?s.ga:0)}
+function pari(v){var e=v.eu,s=v.sup;return !!e&&e.t!=="FC"&&e.leg!==1&&!(e.pz&&(s?s.fine:e.dir&&v.st.fine))&&v.st.gh+(e.and?e.and[0]:0)+(s?s.gh:0)===v.st.ga+(e.and?e.and[1]:0)+(s?s.ga:0)}
 /* v.eu.dir: niente supplementari, subito rigori (Coppa Italia fino ai quarti, coppe di Francia e Brasile) */
 /* che cosa manca: "" = finita, "90" = tempi regolamentari, "sup" = supplementari, "rig" = rigori */
 function manca(W){var v=W.live;return !v.st.fine?"90":v.sup&&!v.sup.fine?"sup":!pari(v)||v.rig?"":v.sup||v.eu.dir?"rig":"sup"}
@@ -151,7 +154,7 @@ function adesso(W){var v=W.live;return v.sup?Stat.DUR+30*v.sup.t:Stat.orologio(v
 function pausa(W){var v=W.live,k=manca(W),i=0;if(k==="90"){while(i<5&&v.st.t>=FINE[i]-1e-9)i++;return Stat.orologio(FINE[i],FINE)}return Stat.DUR+(k==="sup"&&(!v.sup||v.sup.t<.5-1e-9)?15:30)}
 function totale(v){return [v.st.gh+(v.sup?v.sup.gh:0),v.st.ga+(v.sup?v.sup.ga:0)]}
 /* chi passa il turno, "h" o "a"; "" se la gara non lo decide o non è finita */
-function passa(W){var v=W.live,e=v.eu;if(!e||e.t==="FC"||e.leg===1||!finita(W))return"";var s=totale(v),d=s[0]-s[1]+(e.and?e.and[0]-e.and[1]:0);if(!d)d=somma(v.rig.h)-somma(v.rig.a);return d>0?"h":"a"}
+function passa(W){var v=W.live,e=v.eu;if(!e||e.t==="FC"||e.leg===1||!finita(W))return"";var s=totale(v),d=s[0]-s[1]+(e.and?e.and[0]-e.and[1]:0);if(!d)d=v.rig?somma(v.rig.h)-somma(v.rig.a):1; /* negli spareggi con la regola del piazzamento passa chi gioca in casa */return d>0?"h":"a"}
 function somma(a){return a.reduce(function(x,y){return x+y},0)}
 function oltre(W,att,solo){
   var v=W.live,e=v.eu;if(manca(W)!=="rig")prendi(W,att,solo);
@@ -183,16 +186,19 @@ function finoAllaFine(W){while(!passo(W,auto(W),true));}
 /* registra il risultato: la settimana si completa per tutte le leghe. In Europa si passano anche supplementari e rigori */
 function chiudi(W,LEGHE){
   var v=W.live;if(!v||!finita(W))return false;v.voti=Campo.votiFinali(W,v,genCampo(W)); /* restano i voti mostrati */
-  if(v.eu){W.live=null;Campo.coppa(W,v.eu.sett,{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null},v);return true} /* la settimana finisce con il campionato */
-  W.live=null;Campo.settimana(W,LEGHE,{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga},v);giudizio(W,LEGHE);return true;
+  var x=v.eu?{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null}:{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga},k=v.eu?v.eu.slot||2*v.eu.sett:World.quando(W.leghe[v.id],v.g);
+  W.live=null;
+  if(v.eu&&!v.eu.slot)Campo.coppa(W,v.eu.sett,x,v);else if(k%2===0)Campo.mezza(W,LEGHE,x,v); /* la settimana finisce con il fine settimana */
+  else{Campo.settimana(W,LEGHE,x,v);giudizio(W,LEGHE)}
+  return true;
 }
 /* una settimana senza fermarsi: se c'è la partita dell'utente la gioca con le regole automatiche */
 function settimana(W,LEGHE){
   if(!W.mio)return Campo.settimana(W,LEGHE);
   Campo.assicura(W,LEGHE);
-  for(;;){var P=W.live||prossimaPartita(W),eu;
+  var s0=W.sett;for(;;){var P=W.live||prossimaPartita(W);
     if(!W.live&&!(P&&P.sett===W.sett+1))break;
-    if(!W.live)inizia(W,LEGHE);eu=W.live.eu;finoAllaFine(W);chiudi(W,LEGHE);if(!eu)return true}
+    if(!W.live)inizia(W,LEGHE);finoAllaFine(W);chiudi(W,LEGHE);if(W.sett>s0)return true}
   var x=Campo.settimana(W,LEGHE);giudizio(W,LEGHE);return x;
 }
 
@@ -260,5 +266,5 @@ function controlla(W,LEGHE){
   }catch(x){return "carriera incompleta o danneggiata"}
 }
 return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,passo:passo,pagelle:pagelle,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
-})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo);
+})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./spareggi.js"):Spareggi);
 if(typeof module!=="undefined")module.exports=Carriera;

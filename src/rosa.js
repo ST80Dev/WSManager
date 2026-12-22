@@ -602,7 +602,7 @@ function squalifiche(rosa,p,rng){
 /* ---- condizione e infortuni ----
    g.c = Condizione da 0 a 100 (campo assente = 100). Cala giocando, risale ogni mezza settimana: bene da giovani, meno con l'età; il Fisico aiuta.
    g.i = mezze settimane di infortunio ancora da passare. Soglie, rischi e durate sono stime. */
-var PAUSA=8; /* settimane di pausa estiva scontate dagli infortuni */
+var PAUSA=4; /* settimane di pausa estiva scontate dagli infortuni; altre quattro sono nel calendario, prima dei campionati */
 var FERMO=[[.60,1,2],[.28,3,6],[.10,8,15],[.02,20,34]]; /* quota, settimane minime e massime */
 function cond(g){return g.c===undefined?100:g.c}
 function calo(g){return CON.CALO*Math.max(0,CON.SOGLIA-cond(g))}

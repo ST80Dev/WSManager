@@ -30,6 +30,7 @@ File principali
 - logo.js       titolo del gioco con il mondo di bandiere e il pallone, inserito da build.js
 - world.js      stato di gioco: settimane, spareggi, promozioni, passaggio d'anno, controllo dei salvataggi
 - coppe.js      coppe europee: accesso, preliminari, fasce, calendario, tabellone, ranking (prove: node coppe_test.js)
+- spareggi.js   playoff, playout e spareggi come partite vere, settimane 47-50
 - nazionali.js  coppe nazionali: formati, sorteggi, squadre (docs/COPPE_NAZIONALI.md; prove: node nazionali_test.js)
 - coppe_dati.js GENERATO da studi/europa/coppe_dati.py (federazioni, club esteri, fasce 2026-27, modelli di calendario)
 - engine.js     motore partita (gol per gol, Dixon-Coles, rallentamento, spinta di chi è sotto, qualità)

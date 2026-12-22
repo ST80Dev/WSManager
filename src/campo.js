@@ -1,11 +1,11 @@
 /* Chi è in campo: formazioni, cartellini, infortuni e sostituzioni della partita seguita, e la vita delle rose durante la stagione.
    Sta tra Rosa (i giocatori) e Carriera (la partita a tratti). Scelte e numeri in docs/ROSE.md, § 6 quater.
-   W.rose = {nome: rosa} per tutte le squadre delle leghe; W.pr = ultimo turno preparato (2 x settimana per le coppe, +1 per il campionato).
+   W.rose = {nome: rosa} per tutte le squadre delle leghe; W.pr = ultimo turno preparato (2 x settimana per le coppe e i turni infrasettimanali, +1 per il fine settimana).
    In W.live: campo = {h, a}; ogni lato è null se la squadra non ha una rosa (club esteri delle coppe), altrimenti
      {n: squadra, m: modulo, t: [[id, reparto, da, lato]], u: [[id, reparto, da, a, chi è entrato o ""]], r: cambi rimasti,
       s: [attacco, difesa] di quanto l'assetto si scosta dal modulo m, che può cambiare a partita in corso, eu: 1 in coppa, z: {id: reparto iniziale} di chi è stato spostato, f0: forza dell'undici iniziale, q: momenti dei cambi ordinari}
    I tempi sono quelli del motore: da 0 a 1, fino a 4/3 nei supplementari. Le rose non cambiano finché la partita non è chiusa. */
-var Campo=(function(E,World,Rosa,Coppe,Stat){
+var Campo=(function(E,World,Rosa,Coppe,Stat,Spareggi){
 "use strict";
 var CAMBI=5; /* liberi, senza limite di interruzioni: scelta dell'utente */
 var STANCO=.5, RITARDO=11; /* a partita in corso: oltre RITARDO punti di Condizione spesi, ognuno toglie STANCO punti di livello */
@@ -80,7 +80,7 @@ function imposta(W,n,m,ids){
     P.forEach(function(p,i){var id=ids[i];if(!id||e)return;if(!Object.prototype.hasOwnProperty.call(I,id)||id===FUORI_ROSA)e="giocatore sconosciuto";else if(v[id])e="giocatore ripetuto";else if((I[id].r==="P")!==(p==="P"))e="i portieri giocano solo in porta";v[id]=1});
     if(e)return e;rosa.f={m:m,t:P.map(function(p,i){return ids[i]||""})};
   }
-  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){if(t.n===n)giorno(rosa,t,W.pr%2?0:1)});
+  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){if(t.n===n)giorno(rosa,t,diCoppa(W,id,W.pr))});
   return null;
 }
 function riordina(W,n,m,ids){
@@ -90,13 +90,13 @@ function riordina(W,n,m,ids){
 /* prova = {m, t}: come sarebbe con quel modulo e quegli uomini, senza cambiare nulla; att e dif = forza del giorno, affiatamento compreso */
 /* la squadra n come si presenta alla prossima partita, senza toccare nulla. k = turno della partita (2 x settimana, +1 se di campionato):
    il riposo che manca fino ad allora è già contato. lega e pg = partite già giocate, per le diffide */
-function squadra(W,n,k,lega,pg,prova){
-  var vera=rosaDi(W,n),r,i,f;if(!vera)return null;r=JSON.parse(JSON.stringify(vera));for(i=W.pr;i<k;i++)Rosa.riposo(r);if(prova){if(prova.m)r.f={m:prova.m,t:posti(prova.m).map(function(p,i){return prova.t&&prova.t[i]||""})};else delete r.f}
-  var y=calcola(r,k%2?0:1);f=y.f;
+function squadra(W,n,k,lega,pg,prova,eu){
+  if(eu===undefined)eu=k%2?0:1;var vera=rosaDi(W,n),r,i,f;if(!vera)return null;r=JSON.parse(JSON.stringify(vera));for(i=W.pr;i<k;i++)Rosa.riposo(r);if(prova){if(prova.m)r.f={m:prova.m,t:posti(prova.m).map(function(p,i){return prova.t&&prova.t[i]||""})};else delete r.f}
+  var y=calcola(r,eu);f=y.f;
   return {n:n,modulo:f.modulo,suo:r.modulo,aff:insieme(r,f),mano:!!r.f,scelta:r.f?r.f.t.slice():null,moduli:Object.keys(Rosa.MODULI),att:Math.round(10*y.x.attAbs)/10,dif:Math.round(10*y.x.difAbs)/10,
     undici:f.t.map(function(x){return {id:x.g.id,p:x.p,l:x.l,v:Math.round(Rosa.oggi(x.g,x.p,x.l)),lato:x.p!=="P"&&Rosa.fuoriLato(x.g,x.l)>0,meno:Math.max(0,Math.round(Rosa.oggi(x.g,x.g.r))-Math.round(Rosa.oggi(x.g,x.p,x.l)))}}),
     g:r.g.map(function(g){return {id:g.id,n:g.n,naz:g.naz,eta:g.eta,r:g.r,r2:g.r2||"",l:g.l||"",v:g.v,a:g.a.slice(),oggi:Math.round(Rosa.oggi(g,g.r)),cond:Rosa.condizione(g),morale:g.m,umore:Rosa.parolaMorale(g.m),
-      media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,ass:g.s&&g.s[3]||0,porta:g.r==="P"?(g.p||[0,0,0,0]).slice():null,gialli:g.y||0,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g,k%2?0:1)}})};
+      media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,ass:g.s&&g.s[3]||0,porta:g.r==="P"?(g.p||[0,0,0,0]).slice():null,gialli:g.y||0,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g,eu)}})};
 }
 
 /* ---- una squadra in campo ---- */
@@ -443,41 +443,59 @@ function nuova(W,LEGHE,id,t){return Rosa.genera(t,LEGHE[id].country,World.gen(W,
 function giorno(rosa,t,eu){var y=calcola(rosa,eu),f=y.x;oggi_.set(rosa,y);t.oa=Math.round(100*(f.attAbs-t.attAbs))/100;t.od=Math.round(100*(f.difAbs-t.difAbs))/100}
 /* porta nel motore la forza di chi può giocare oggi: t.oa e t.od sono gli scarti dalla forza piena, usati da World.inForma.
    Chi non ha una rosa riceve lo scarto medio, altrimenti nelle coppe sarebbe avvantaggiato */
+/* 1 se nella data k le squadre della lega id giocano semmai in coppa o negli spareggi, dove le squalifiche del campionato non contano; 0 se giocano in campionato */
+function diCoppa(W,id,k){return World.inData(W,k).indexOf(id)>=0?0:k>=2*Spareggi.INIZIO||k%2===0?1:0}
 function forze(W){
   var n=0,s=0,id;
-  for(id in W.leghe)W.leghe[id].teams.forEach(function(t){giorno(W.rose[t.n],t,W.pr%2?0:1);s+=t.oa+t.od;n+=2});
+  for(id in W.leghe)W.leghe[id].teams.forEach(function(t){giorno(W.rose[t.n],t,diCoppa(W,id,W.pr));s+=t.oa+t.od;n+=2});
   s=+(s/n).toFixed(2);function m(t){t.oa=t.od=s}
   for(id in W.fuori)W.fuori[id].forEach(m);if(W.eu)for(id in W.eu.est)W.eu.est[id].forEach(m);
 }
 /* vigilia di un turno: mezza settimana di riposo per tutti, poi le forze del giorno. k = 2 x settimana (coppe) o 2 x settimana + 1 (campionato) */
-function prepara(W,k){if(W.pr>=k)return;while(W.pr<k){W.pr++;for(var n in W.rose){Rosa.riposo(W.rose[n]);oggi_.delete(W.rose[n])}}for(n in W.rose)variaModulo(W,n);if(k%2||W.eu&&W.eu.sett<k/2&&Coppe.partite(W,k/2).length)forze(W)}
+function prepara(W,k){if(W.pr>=k)return;while(W.pr<k){W.pr++;for(var n in W.rose){Rosa.riposo(W.rose[n]);oggi_.delete(W.rose[n])}}for(n in W.rose)variaModulo(W,n);if(k%2||W.eu&&W.eu.sett<k/2&&Coppe.partite(W,k/2).length||World.inData(W,k).length||Spareggi.inCorso(W,k))forze(W)}
+/* gare a eliminazione L che stanno per essere giocate: ricorda gol attesi e forze della vigilia e restituisce la funzione che, a risultati scritti, aggiorna le rose.
+   leggi(m) = risultato della gara, chiave = parte dei generatori casuali */
+function gareCoppa(W,L,esito,v,chiave,leggi){
+  var I=L.length?Coppe.indice(W):null,x=L.map(function(m){return Coppe.attesi(I,m.h,m.a,m.neutro,m.c)}),f=function(n){var t=I[n].t;return E.forza(t)+(t.oa+t.od)/2||E.forza(t)},avv=L.map(function(m){return [f(m.h),f(m.a)]});
+  return function(){L.forEach(function(m,k){
+    var r=World.gen.apply(null,[W,"campo"].concat(chiave,[m.c,m.t,m.p,k])),R=[rosaDi(W,m.h),rosaDi(W,m.a)];if(!R[0]&&!R[1])return;
+    if(esito&&m.h===esito.h&&m.a===esito.a){chiudi(W,v,[esito.gh+(esito.s?esito.s[0]:0),esito.ga+(esito.s?esito.s[1]:0)],avv[k],undefined,0,r);return}
+    var y=leggi(m);R.forEach(function(z,j){if(z)aCoseFatte(z,"eu",{gf:y[j],gs:y[1-j],lf:x[k][j],ls:x[k][1-j],avv:avv[k][1-j]},r)})})};
+}
 /* turno di coppa della settimana s, se non è già stato giocato. esito e v: partita dell'utente */
 function coppa(W,s,esito,v){
   if(!W.rose){if(W.eu)while(W.eu.sett<s)Coppe.gioca(W,W.eu.sett+1===s?esito:undefined);return}
   prepara(W,2*s);if(!W.eu)return;
   while(W.eu.sett<s){
-    var q=W.eu.sett+1,L=Coppe.partite(W,q),I=L.length?Coppe.indice(W):null,x=L.map(function(m){return Coppe.attesi(I,m.h,m.a,m.neutro,m.c)}),f=function(n){var t=I[n].t;return E.forza(t)+(t.oa+t.od)/2||E.forza(t)};
-    var avv=L.map(function(m){return [f(m.h),f(m.a)]}),mia=-1;L.forEach(function(m,k){if(esito&&q===s&&m.h===esito.h&&m.a===esito.a)mia=k});
-    Coppe.gioca(W,q===s?esito:undefined);
-    L.forEach(function(m,k){
-      var r=World.gen(W,"campo","eu",q,m.c,m.t,m.p,k),R=[rosaDi(W,m.h),rosaDi(W,m.a)];if(!R[0]&&!R[1])return;
-      if(k===mia){chiudi(W,v,[esito.gh+(esito.s?esito.s[0]:0),esito.ga+(esito.s?esito.s[1]:0)],avv[k],undefined,0,r);return}
-      var b=m.t==="FC"?null:Coppe.trovaB(W,m.c,m.t,m.p).g[m.k],y=b?m.leg===2?b.r2:b.r1:W.eu.ed.fase[m.c].ris[m.g][m.k];
-      R.forEach(function(z,j){if(z)aCoseFatte(z,"eu",{gf:y[j],gs:y[1-j],lf:x[k][j],ls:x[k][1-j],avv:avv[k][1-j]},r)})});
+    var q=W.eu.sett+1,e=q===s?esito:undefined,poi=gareCoppa(W,Coppe.partite(W,q),e,v,["eu",q],function(m){
+      if(m.t==="FC")return W.eu.ed.fase[m.c].ris[m.g][m.k];var b=Coppe.trovaB(W,m.c,m.t,m.p).g[m.k];return m.leg===2?b.r2:b.r1});
+    Coppe.gioca(W,e);poi();
   }
 }
-/* una settimana del mondo con le rose: prende il posto di World.settimana. esito e v: partita di campionato dell'utente */
-function settimana(W,LEGHE,esito,v){
-  if(!W.rose)return World.settimana(W,LEGHE,esito);
-  if(W.sett>=World.SETT)return false;
-  var s=W.sett+1,att={};coppa(W,s);prepara(W,2*s+1);
-  Object.keys(W.leghe).forEach(function(id){var l=W.leghe[id];if(l.played>=l.cal.length||l.sett[l.played]!==s)return;
+/* campionati e spareggi della data k (2 x settimana = metà settimana, +1 = fine settimana), giocati da fai() */
+function inData(W,LEGHE,k,esito,v,fai){
+  var att={},poi=Spareggi.inCorso(W,k)?gareCoppa(W,Spareggi.partite(W,k),esito&&esito.h?esito:undefined,v,["sp",k],function(m){var q=Spareggi.trova(W,m);return m.leg===2?q.r2:q.r1}):null;
+  World.inData(W,k).forEach(function(id){var l=W.leghe[id];
     att[id]=l.cal[l.played].map(function(m){var H=l.teams[m.h],A=l.teams[m.a];return [E.expected(World.inForma(H),World.inForma(A),{mu:LEGHE[id].mu,homeRatio:LEGHE[id].homeRatio}),[E.forza(H)+(H.oa+H.od)/2,E.forza(A)+(A.oa+A.od)/2]]})});
-  if(!World.settimana(W,LEGHE,esito))return false;
+  fai();
   Object.keys(att).forEach(function(id){var l=W.leghe[id],g=l.played-1;
     l.cal[g].forEach(function(m,k){var r=World.gen(W,"campo",id,g,k),x=att[id][k];
       if(v&&esito&&esito.id===id&&esito.k===k&&v.campo){chiudi(W,v,[m.gh,m.ga],x[1],id,g+1,r);return}
       [[m.h,m.gh,m.ga],[m.a,m.ga,m.gh]].forEach(function(y,j){aCoseFatte(rosaDi(W,l.teams[y[0]].n),id,{gf:y[1],gs:y[2],lf:x[0][j],ls:x[0][1-j],avv:x[1][1-j],pg:g+1},r)})})});
+  if(poi)poi();
+}
+/* metà settimana dopo le coppe: turni infrasettimanali di campionato e spareggi. Non fa nulla se non ce ne sono o se sono già stati giocati. esito e v: partita dell'utente */
+function mezza(W,LEGHE,esito,v){
+  if(!W.rose)return World.mezza(W,LEGHE,esito);
+  var s=W.sett+1;if(s>World.SETT)return;coppa(W,s);if(!World.inData(W,2*s).length&&!Spareggi.inCorso(W,2*s))return;
+  inData(W,LEGHE,2*s,esito,v,function(){World.mezza(W,LEGHE,esito)});
+}
+/* una settimana del mondo con le rose: prende il posto di World.settimana. esito e v: partita dell'utente nel fine settimana */
+function settimana(W,LEGHE,esito,v){
+  if(!W.rose)return World.settimana(W,LEGHE,esito);
+  if(W.sett>=World.SETT)return false;
+  var s=W.sett+1;mezza(W,LEGHE);prepara(W,2*s+1);
+  inData(W,LEGHE,2*s+1,esito,v,function(){World.settimana(W,LEGHE,esito)});
   return true;
 }
 /* annata nuova, dopo World.prossima: un anno in più, ritiri, giovani e pochi cambi. Chi entra nelle serie riceve una rosa, chi esce la perde */
@@ -519,7 +537,7 @@ function controlla(W){
   if(!carta(8,"u")(v.rossi)||!carta(44)(v.gialli)||!carta(22,"s")(v.inf)||!v.inf.every(function(x){return int(x.s,1,34)}))return "cartellini non validi";
   return null;
 }
-return {imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
+return {mezza:mezza,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
   proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
-})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat);
+})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./spareggi.js"):Spareggi);
 if(typeof module!=="undefined")module.exports=Campo;
