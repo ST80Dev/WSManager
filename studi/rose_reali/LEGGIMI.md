@@ -3,12 +3,24 @@
 Obiettivo: modalità con giocatori reali per le 96 squadre di ITA_A, ENG_1, ESP_1, GER_1, FRA_1. Circa 25 per squadra (minimo 22), nomi nelle squadre giuste, ruoli G/D/M/A e lati abbastanza corretti. Il mercato non va rispettato.
 
 ## Decisioni dell'utente
-- Scala più ripida, che abbassa le serie minori: valore atteso dell'undici = 34,5 + 0,50 x forza (`COMP .5, LIV0 34.5, CAR0 13.3, SD_TIT 6.5`; oggi nel gioco 0,30 e 44).
+- **Curva dei valori** (decisa dall'utente il 22 dicembre 2026, sostituisce la scala lineare 34,5 + 0,50 x forza): vedi sotto.
 - Riferimenti: Messi e Yamal al top 95-97, Lautaro 85-88, Barella 79-82, Bellingham almeno 85.
 - Doti tipiche esaltate (Lautaro: Carattere 20, Velocità 16, Fisico 18).
 - Spiccano solo 3-4 giocatori per rosa; gli altri ravvicinati.
 - Centrocampisti alzati in Serie A (22 dicembre 2026): i titolari erano in media 68,9 contro 71-74 degli altri ruoli, ora circa 71. Controllare questa media per ruolo in ogni nuovo campionato.
 - Prima si fissano le stelle, poi si adattano gli altri. Le ultime riserve (sconosciuti, giovani, a fine carriera) possono scendere.
+
+## Curva e fuori categoria
+Forza di squadra e risultati non cambiano: cambia solo quanto valgono i giocatori a ogni livello. Tutto in testa a `scala.js`.
+- Punti forza -> media dell'undici: -70:9, -30:15, 0:22, 20:30, 40:41, 55:57, 62:65,5, 71:73, 85:80,5, 103:87 (curva monotona).
+- Medie misurate degli undici: Premier 79, Serie A 74, 2ª inglese 64, Olanda 59, Serie B 58, 3ª inglese 53, 4ª inglese 42 (nessun titolare da 70), 2ª olandese 38, San Marino 18. Austria, da fare: circa 56 (vale la Serie B per ClubElo).
+- Ampiezza nella squadra: 6 in alto, 4 a quota 40, circa 2 a San Marino. Crescita, declino, ricambi e fuori ruolo seguono l'ampiezza; morale e stanchezza pesano in punti di forza come oggi.
+- La curva vale per il livello medio della squadra; la differenza tra attacco e difesa segue l'ampiezza (`PEN2`), altrimenti nelle serie medie i reparti finivano in categorie diverse.
+- Assenze: fattore 2,1 per ampiezza/pendenza sul livello medio, fisso sulla differenza attacco-difesa (se no in Serie B i gol salivano a 3,6).
+- **Fuori categoria** (richiesta dell'utente): 10% delle squadre sotto quota 62, da 62 a 70 sempre meno, nessuna sopra. Metà 17-20 anni che crescono, metà 32-35 anni, due su tre fragili (`g.fr`: rischio di infortunio x 2,5). Almeno 3 ampiezze sopra i compagni. Altri, più rari, arrivano negli anni. In 12 anni restano di solito 1-3 per campionato, fino a 5-6 in Serie B e a San Marino. I compagni sono un po' più bassi, perché la forza della squadra è fissa.
+- 4 stagioni per scala, tutte le leghe: gol 2,78 oggi e 2,80 con la curva, prima 80,4 e 80,9, ultima 26,0 e 25,8, scarto medio -2,53 e -2,51 (Serie A -2,81 e -2,19). Errore di forza massimo 0,5, San Marino 0,3.
+- Serie A tarata: titolari 73,2 di media, riserve 65,5, scarto massimo circa 1 punto interno per voce.
+- `fasce.js` misura le fasce. `tara.js` sposta prima tutta la rosa, stelle escluse, della differenza tra profili e curva, poi ritocca.
 
 ## Regole
 1. Profili a mano in `<squadra>.txt`: `nome|naz|nato|ruolo|2° ruolo|lati|8 caratteristiche|presenze|posizione|segno`. Caratteristiche: PAR DIF PAS TEC TIR VEL FIS CAR; `*` = dote tipica (si sposta al massimo di 1). Segno `S` = stella (il valore quasi non si muove), `R` = ultima riserva, `T` = tenuto (titolare da non abbassare, meno rigido di `S`).
@@ -24,7 +36,7 @@ Obiettivo: modalità con giocatori reali per le 96 squadre di ITA_A, ENG_1, ESP_
 ## Dati
 `wiki_lega.py` scarica un campionato intero, una richiesta per volta, e riprende da dove era rimasto. `wiki.py` legge da Wikipedia rose, date di nascita, posizioni e presenze. I profili sono stime. `moduli.txt` elenca le squadre pronte; `pagina.js` fa la pagina unica di un campionato per il telefono.
 
-## Stagione di prova con la scala nuova (22 dicembre 2026)
+## Stagione di prova con la vecchia scala lineare (superata dalla curva)
 `scala.js` carica `rosa.js` con la scala nuova; `prova.js` gioca stagioni intere; `anni.js` segue le rose per 15 anni.
 - 12 stagioni per scala, 20 leghe: gol e punti di prima e ultima uguali entro il rumore, anche nelle serie minori. Serie A: gol 2,77→2,76, prima 83,9→83,8, ultima 23,8→21,9.
 - Errore di forza massimo 0,14 punti interni, tranne San Marino.
@@ -32,9 +44,9 @@ Obiettivo: modalità con giocatori reali per le 96 squadre di ITA_A, ENG_1, ESP_
 - Misura su 6 stagioni: scarto medio in Serie A -2,56 (oggi -2,72), in tutte le leghe -2,58 (-2,50); gol 2,74 (2,71), prima 84,2 (82,0), ultima 25,2 (25,2). I cambi a partita in corso non hanno il fattore delle assenze.
 
 ## Da fare
-- San Marino con la scala nuova: errore di forza fino a 5,6 punti interni il primo anno (la squadra più debole starebbe sotto il minimo), rientrato al quinto anno. Abbassare il minimo o accettarlo.
-- Portare in `src/` anche i pesi di stanchezza, morale e assenze. `NORMA` dei moduli va rimisurata se la scala entra nel gioco.
+- Con il mercato: far vedere e trattare i fuori categoria.
+- Portare in `src/` la curva, i fuori categoria e i pesi di stanchezza, morale e assenze. `NORMA` dei moduli va rimisurata se la scala entra nel gioco.
 - Quando la modalità entra nel gioco, portare la stessa regola in `ritocca` di `rosa.js` (oggi tara solo sull'undici).
 - Promosse e squadre senza dati: giocatori inventati. Scelta «reali / inventati» a inizio carriera.
-- Serie A pronta (20 squadre, scarto massimo circa 2 punti interni per voce), in attesa dell'approvazione dell'utente; poi un campionato alla volta.
+- Serie A pronta (20 squadre, scarto massimo circa 1 punto interno per voce), in attesa dell'approvazione dell'utente; poi un campionato alla volta.
 - Età stimate, date non trovate: Thomas Pompei, Raphael Kofler, Marlon Ubani.

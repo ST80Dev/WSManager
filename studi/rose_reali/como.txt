@@ -2,8 +2,8 @@ Jean Butez|FRA|1995-06-08|P|||16 16 16* 1 1 1 15 13|13|Goalkeeper|
 Robert Sánchez|ESP|1997-11-18|P|||15 14 13 1 1 1 17 12|3|Goalkeeper|
 Mauro Vigorito|ITA|1990-05-22|P|||9 9 8 1 1 1 11 12|0|Goalkeeper|R
 Trevoh Chalobah|ENG|1999-07-05|D||CD|1 17 14 13 9 15 17* 14|10|Centre-back, right-back|S
-Jacobo Ramón|ESP|2005-01-06|D||C|1 16 13 12 12 14 18* 14|14+2|Centre-back|T
-Marc-Oliver Kempf|GER|1995-01-28|D||SC|1 15 13 12 9 11 16 13|8+3|Centre-back|
+Jacobo Ramón|ESP|2005-01-06|D||C|1 16 14 12 12 14 18* 14|14+2|Centre-back|S
+Marc-Oliver Kempf|GER|1995-01-28|D||SC|1 16 14 12 9 12 17 13|8+3|Centre-back|S
 Willy Kambwala|COD|2004-08-25|D||CD|1 14 11 10 5 15 16 12|1+1|Centre-back, right-back|
 Edoardo Goldaniga|ITA|1993-11-02|D||C|1 13 11 10 7 10 14 14|0|Centre-back|R
 Alberto Dossena|ITA|1998-10-13|D||C|1 13 11 10 8 11 16 12|0|Centre-back|R

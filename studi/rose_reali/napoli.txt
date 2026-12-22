@@ -17,9 +17,9 @@ Frank Anguissa|CMR|1995-11-16|C||C|1 16 15 14 11 13 18* 13|9+4|Midfielder|
 Kevin De Bruyne|BEL|1991-06-28|C|A|C|1 11 19* 19* 18* 11 13 14|7+6|Attacking midfielder|S
 Billy Gilmour|SCO|2001-06-11|C||C|1 14 17 15 8 13 8 14|9+4|Midfielder|
 Antonio Vergara|ITA|2003-01-16|C|A|CD|1 10 14 16 12 15 9 13|4+4|Midfielder, winger|
-Matteo Politano|ITA|1993-08-03|A|C|D|1 12 15 15 10 15 9 14|11+5|Right winger|
-David Neres|BRA|1997-03-03|A||SD|1 6 14 16* 12 16 8 11|1+6|Winger|
-Noa Lang|NED|1999-06-17|A||S|1 6 15 16* 11 15 9 12|11+3|Left winger|
+Matteo Politano|ITA|1993-08-03|A|C|D|1 12 16 16 11 16 9 14|11+5|Right winger|S
+David Neres|BRA|1997-03-03|A||SD|1 6 15 16* 13 17 8 11|1+6|Winger|S
+Noa Lang|NED|1999-06-17|A||S|1 6 16 16* 12 16 9 12|11+3|Left winger|S
 Alisson Santos|BRA|2002-09-27|A||SD|1 6 11 15 12 17* 10 12|2+4|Winger|
 Rasmus Højlund|DEN|2003-02-04|A||C|1 6 11 14 17 18* 16* 14|14+1|Striker|S
 Lorenzo Lucca|ITA|2000-09-10|A||C|1 5 9 10 14 10 20* 12|2+10|Striker|
