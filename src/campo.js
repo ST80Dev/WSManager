@@ -65,7 +65,7 @@ function squadra(W,n,k,lega,pg){
   var vera=rosaDi(W,n),r,i,f;if(!vera)return null;r=JSON.parse(JSON.stringify(vera));for(i=W.pr;i<k;i++)Rosa.riposo(r);f=calcola(r).f;
   return {n:n,modulo:f.modulo,suo:r.modulo,mano:!!r.f,scelta:r.f?r.f.t.slice():null,moduli:Object.keys(Rosa.MODULI),undici:f.t.map(function(x){return {id:x.g.id,p:x.p,v:Math.round(Rosa.oggi(x.g,x.p))}}),
     g:r.g.map(function(g){return {id:g.id,n:g.n,naz:g.naz,eta:g.eta,r:g.r,v:g.v,a:g.a.slice(),oggi:Math.round(Rosa.oggi(g,g.r)),cond:Rosa.condizione(g),morale:g.m,umore:Rosa.parolaMorale(g.m),
-      media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,gialli:g.y||0,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g)}})};
+      media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,ass:g.s&&g.s[3]||0,porta:g.r==="P"?(g.p||[0,0,0,0]).slice():null,gialli:g.y||0,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g)}})};
 }
 
 /* ---- una squadra in campo ---- */
@@ -155,15 +155,23 @@ function esceMale(rosa,I,S,i,t){
 /* minuti giocati, in parti di 90' */
 function parte(da,a){return Math.round(1e3*Math.max(.01,(min(a)-min(da))/Stat.DUR))/1e3}
 function giocato(S,fine){var o={},i;for(i=0;i<S.u.length;i++)o[S.u[i][0]]=parte(S.u[i][2],S.u[i][3]);for(i=0;i<S.t.length;i++)o[S.t[i][0]]=parte(S.t[i][2],fine);return o}
+/* lavoro dei portieri: p.sub = gol subiti [{m: minuto, pap: vero se papera}], p.par = minuti delle parate. Restituisce {id: {gs, par, pap, d, att}} */
+function porta(S,I,p){
+  var o={};S.u.concat(S.t).forEach(function(x,i){
+    if(x[1]!=="P"||I[x[0]].r!=="P")return;var da=min(x[2]),a=min(i<S.u.length?x[3]:p.fine),d=(a-da)/Stat.DUR;function qui(m){return (m>da||!da)&&m<=a+1e-6}
+    var g=p.sub.filter(function(y){return qui(y.m)});o[x[0]]={gs:g.length,pap:g.filter(function(y){return y.pap}).length,par:p.par.filter(qui).length,d:d,att:Stat.parate(p.ls,p.lf)*d}});
+  return o;
+}
 /* fine partita per una rosa: voti, morale, squalifiche, fatica e infortuni.
-   p = {gf, gs, lf, ls, avv, gol:[id], es:[id], am:[id], inf: {id:settimane} o undefined, fine, lega: solo in campionato, pg} */
+   p = {gf, gs, lf, ls, avv, gol:[id], as:[id di chi ha servito], sub e par (vedi porta), es:[id], am:[id], inf: {id:settimane} o undefined, fine, lega: solo in campionato, pg} */
 function registra(rosa,S,p,r){
-  var q=giocato(S,p.fine),I=indice(rosa),ids=[],f={t:[]};
-  S.u.concat(S.t).forEach(function(x){var id=x[0];ids.push(id);if(q[id]>=.2||p.gol.indexOf(id)>=0||p.es.indexOf(id)>=0)f.t.push({g:I[id],p:x[1]})}); /* sotto i 18 minuti niente voto */
-  var voti=p.voti?Rosa.segnaVoti(rosa,p.voti,p.gol):Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:p.gol,espulsi:p.es,avv:p.avv},r);
+  var q=giocato(S,p.fine),I=indice(rosa),ids=[],f={t:[]},K=porta(S,I,p);
+  S.u.concat(S.t).forEach(function(x){var id=x[0];ids.push(id);if(q[id]>=.2||p.gol.indexOf(id)>=0||p.as.indexOf(id)>=0||p.es.indexOf(id)>=0)f.t.push({g:I[id],p:x[1]})}); /* sotto i 18 minuti niente voto */
+  var voti=p.voti?Rosa.segnaVoti(rosa,p.voti,p.gol,p.as):Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:p.gol,assist:p.as,porta:K,espulsi:p.es,avv:p.avv},r);
+  for(var k in K)Rosa.segnaPorta(I[k],K[k]);
   Rosa.aggiornaMorale(rosa,{punti:p.gf>p.gs?3:p.gf===p.gs?1:0,attesi:Rosa.puntiAttesi(p.lf,p.ls),titolari:ids,voti:voti});
   var sq=p.lega?Rosa.squalifiche(rosa,{espulsi:p.es,ammoniti:p.am,lega:p.lega,pg:p.pg},r):{};
-  return {voti:voti,squal:sq,inf:Rosa.fatica(rosa,q,r,p.inf)};
+  return {voti:voti,porta:K,squal:sq,inf:Rosa.fatica(rosa,q,r,p.inf)};
 }
 
 /* ---- partita a tratti (W.live) ---- */
@@ -221,8 +229,16 @@ function gialli(W,v,t){
   v.gialli.forEach(function(x){if(x.ok||x.t>t)return;var S=v.campo[x.c],chi=alPosto(S,x.g);if(!chi||ammoniti(v,x.c)[chi]){x.ok=-1;return}
     x.ok=1;x.g=chi;evento(v,indice(rosaDi(W,S.n)),x.t,"giallo",x.c,chi)});
 }
-/* chi segna un gol di c al tempo t: {g, n} o null se la squadra non ha rosa */
-function marcatore(W,v,c,t,r){var S=v.campo&&v.campo[c];if(!S)return null;var I=indice(rosaDi(W,S.n)),id=Rosa.marcatori(formazione(I,S,t),1,r)[0];return {g:id,n:I[id].n}}
+/* un gol di c al tempo t: {g, n: chi segna; as, an: chi serve, assenti se è senza assist; pp, pn: il portiere, se è una papera}. Solo per le squadre con una rosa */
+function marcatore(W,v,c,t,r){
+  var o={},S=v.campo&&v.campo[c],A=v.campo&&v.campo[c==="h"?"a":"h"],I,f,id;
+  if(A){I=indice(rosaDi(W,A.n));A.t.forEach(function(x){if(x[1]==="P"&&I[x[0]].r==="P"&&Rosa.papera(I[x[0]],r)){o.pp=x[0];o.pn=I[x[0]].n}})}
+  if(S){I=indice(rosaDi(W,S.n));f=formazione(I,S,t);o.g=Rosa.marcatori(f,1,r)[0];o.n=I[o.g].n;if(!o.pp){id=Rosa.assist(f,o.g,r);if(id){o.as=id;o.an=I[id].n}}}
+  return o;
+}
+/* gol subiti e parate del portiere di c nella partita seguita */
+function subiti(v,c){return v.ev.filter(function(e){return e.k==="gol"&&e.c!==c}).map(function(e){return {m:min(e.t),pap:!!e.pp}})}
+function parati(v,c){return (v.stat?v.stat.ti:[]).filter(function(x){return x.e==="p"&&x.c!==c}).map(function(x){return x.m})}
 /* cambio suggerito alla squadra dell'utente se passa all'atteggiamento att, senza farlo: {esce:{id,n,p,v}, entra:{…}} o null */
 function proposta(W,v,c,t,att){
   var S=v.campo&&v.campo[c];if(!S)return null;var rosa=rosaDi(W,S.n),I=indice(rosa),x=tattico(rosa,I,S,t,att);if(!x)return null;
@@ -241,26 +257,28 @@ function avversarie(W,v){
 }
 function blocco(m){return m<75?m/15:m<=Stat.DUR?5+(m-75)/19:6+(m-Stat.DUR)/15}
 /* chi ha giocato nel lato c fino al tempo t, con il voto a ogni blocco di 15 minuti. gen(chiave) = generatore della partita.
-   {n, modulo, g: [{id, n, r, da, a, per, gol, am, es, inf, v: [[minuto, voto o null]]}], p: [panchina {n, r}]}; per = id di chi ha sostituito, a = null se è in campo.
+   {n, modulo, g: [{id, n, r, da, a, per, gol, ass: minuti di gol e assist, par: minuti delle parate (solo portieri), pap: papere, am, es, inf, v: [[minuto, voto o null]]}], p: [panchina {n, r}]}; per = id di chi ha sostituito, a = null se è in campo.
    La giornata di ognuno è un numero casuale per blocco: il voto cammina, ma è già scritto e un salvataggio non lo cambia */
 function pagella(W,v,c,t,gen){
   var S=v.campo&&v.campo[c];if(!S)return null;
   var rosa=rosaDi(W,S.n),I=indice(rosa),avv=avversarie(W,v)[c],io=c==="h",lf=io?v.st.lh:v.st.la,ls=io?v.st.la:v.st.lh,ora=min(t);
   var tagli=FINE.map(min).concat(v.sup?[Stat.DUR+15,Stat.DUR+30]:[]).filter(function(x){return x<ora-1e-6});if(ora>0)tagli.push(ora);
-  var gol=v.ev.filter(function(e){return e.k==="gol"}).map(function(e){return {m:min(e.t),c:e.c,g:e.g}}),per={};
+  var gol=v.ev.filter(function(e){return e.k==="gol"}).map(function(e){return {m:min(e.t),c:e.c,g:e.g,as:e.as,pp:e.pp}}),per={},PAR=parati(v,c);
   S.u.forEach(function(x){if(x[4])per[x[4]]=x[0]});
   function mie(l,id){return l.some(function(x){return x.c===c&&x.g===id&&x.ok===1})}
   var g=S.u.map(function(x){return [x[0],x[1],x[2],x[3]]}).concat(S.t.map(function(x){return [x[0],x[1],x[2],null]})).map(function(x){
     var G=I[x[0]],da=min(x[2]),a=x[3]===null?null:min(x[3]),es=mie(v.rossi,x[0]),r=gen("voti"+x[0]),z=[],i;for(i=0;i<8;i++)z.push(Rosa.gauss(r));
     function voto(m){
-      var fino=a===null?m:Math.min(a,m),d=(fino-da)/Stat.DUR,o={gf:0,gs:0,lf:lf*d,ls:ls*d,d:d,gol:0,rosso:es&&a<=m,avv:avv},s=0;if(fino<=da+1e-6)return null;
-      gol.forEach(function(y){if(y.m>fino+1e-6||da>0&&y.m<=da+1e-6)return;if(y.c===c)o.gf++;else o.gs++;if(y.c===c&&y.g===x[0])o.gol++});
+      var fino=a===null?m:Math.min(a,m),d=(fino-da)/Stat.DUR,o={gf:0,gs:0,lf:lf*d,ls:ls*d,d:d,gol:0,ass:0,rosso:es&&a<=m,avv:avv},s=0;if(fino<=da+1e-6)return null;
+      gol.forEach(function(y){if(y.m>fino+1e-6||da>0&&y.m<=da+1e-6)return;if(y.c===c)o.gf++;else o.gs++;if(y.c===c&&y.g===x[0])o.gol++;if(y.c===c&&y.as===x[0])o.ass++});
+      if(x[1]==="P"&&G.r==="P"){o.par=PAR.filter(function(y){return (y>da||!da)&&y<=fino+1e-6}).length;o.att=Stat.parate(ls,lf)*d;o.pap=gol.filter(function(y){return y.pp===x[0]&&y.m<=fino+1e-6}).length}
       /* meno di 18 minuti: senza voto, tranne chi segna, chi viene espulso e i titolari ancora in campo */
-      if(d<.2&&!o.gol&&!o.rosso&&!(da===0&&fino===m&&m<18.8))return null;
+      if(d<.2&&!o.gol&&!o.ass&&!o.rosso&&!(da===0&&fino===m&&m<18.8))return null;
       for(i=0;i<8;i++)s+=z[i]*Math.max(0,Math.min(blocco(fino),i+1)-Math.max(blocco(da),i))/Math.sqrt(6);
       return Rosa.votoOra(G,x[1],o,s);
     }
-    return {id:x[0],n:G.n,r:x[1],da:da,a:a,per:per[x[0]]||"",gol:gol.filter(function(y){return y.c===c&&y.g===x[0]}).map(function(y){return y.m}),am:mie(v.gialli,x[0]),es:es,inf:mie(v.inf,x[0]),
+    return {id:x[0],n:G.n,r:x[1],da:da,a:a,per:per[x[0]]||"",gol:gol.filter(function(y){return y.c===c&&y.g===x[0]}).map(function(y){return y.m}),ass:gol.filter(function(y){return y.c===c&&y.as===x[0]}).map(function(y){return y.m}),
+      par:x[1]==="P"&&G.r==="P"?PAR.filter(function(y){return (y>da||!da)&&(a===null||y<=a)}):null,pap:gol.filter(function(y){return y.pp===x[0]}).map(function(y){return y.m}),am:mie(v.gialli,x[0]),es:es,inf:mie(v.inf,x[0]),
       v:tagli.map(function(m){return [m,voto(m)]})};
   });
   return {n:S.n,modulo:S.m,g:g,p:panchina(rosa,S).map(function(y){return {n:y.n,r:y.r}})};
@@ -272,11 +290,12 @@ function chiudi(W,v,s,forze,lega,pg,r){
   lati(v).forEach(function(x,k){if(!x[1])return;var c=x[0];
     function miei(l){return l.filter(function(z){return z.c===c&&z.ok===1})}function id(z){return z.g}
     var inf={};miei(v.inf).forEach(function(z){inf[z.g]=z.s});
-    var R=registra(rosaDi(W,x[1].n),x[1],{gf:s[k],gs:s[1-k],lf:k?v.st.la:v.st.lh,ls:k?v.st.lh:v.st.la,avv:forze[1-k],gol:v.ev.filter(function(e){return e.k==="gol"&&e.c===c&&e.g}).map(id),
+    var R=registra(rosaDi(W,x[1].n),x[1],{gf:s[k],gs:s[1-k],lf:k?v.st.la:v.st.lh,ls:k?v.st.lh:v.st.la,avv:forze[1-k],gol:v.ev.filter(function(e){return e.k==="gol"&&e.c===c&&e.g}).map(id),as:v.ev.filter(function(e){return e.k==="gol"&&e.c===c&&e.as}).map(function(e){return e.as}),sub:subiti(v,c),par:parati(v,c),
       es:miei(v.rossi).map(id),am:miei(v.gialli).map(id),inf:inf,voti:v.voti&&v.voti[c],fine:v.sup?4/3:1,lega:lega,pg:pg},r);
-    if(W.mio&&W.mio.n===x[1].n)novita(W,{pr:W.pr,eu:lega?0:1,casa:k?0:1,avv:nomi(W,v)[1-k],gf:s[k],gs:s[1-k],gol:v.ev.filter(function(e){return e.k==="gol"&&e.c===c&&e.g}).map(function(e){return [e.g,Math.max(1,Math.ceil(min(e.t)))]}),
+    if(W.mio&&W.mio.n===x[1].n)novita(W,{pr:W.pr,eu:lega?0:1,casa:k?0:1,avv:nomi(W,v)[1-k],gf:s[k],gs:s[1-k],gol:v.ev.filter(function(e){return e.k==="gol"&&e.c===c&&e.g}).map(function(e){return [e.g,Math.max(1,Math.ceil(min(e.t))),e.as||""]}),porta:porte(R.porta),
       voti:R.voti,am:miei(v.gialli).map(id),es:miei(v.rossi).map(id),inf:R.inf,squal:R.squal})});
 }
+function porte(K){var o={},k;for(k in K)o[k]=[K[k].gs,K[k].par,K[k].pap];return o}
 /* W.mio.nov = cosa è successo alla squadra dell'utente nell'ultima settimana giocata: una voce per partita, coppa prima del campionato */
 function novita(W,x){var l=W.mio.nov||[];W.mio.nov=l.filter(function(y){return y.pr>>1===x.pr>>1&&y.pr!==x.pr}).concat([x])}
 /* [casa, ospiti] della partita in corso v */
@@ -284,18 +303,20 @@ function nomi(W,v){if(v.eu)return [v.eu.h,v.eu.a];var m=W.leghe[v.id].cal[v.g][v
 
 /* ---- le partite tra gli altri: risultato già deciso ---- */
 function aCoseFatte(rosa,lega,p,r){
-  var S=schiera(rosa,r),I=indice(rosa),f=formazione(I,S,0),camp=lega!=="eu",l=[],am={},es=[],gia=[],gol=[],i;
+  var S=schiera(rosa,r),I=indice(rosa),f=formazione(I,S,0),camp=lega!=="eu",l=[],am={},es=[],gia=[],gol=[],as=[],sub=[],par=[],i,n;
   Rosa.espulsioniDopo(f,lega,p.gf,p.gs,r).forEach(function(x){l.push({t:x.t,k:"r",g:x.id})});
   Rosa.ammonizioniDopo(f,lega,p.gf,p.gs,r,true).forEach(function(x){l.push({t:x.t,k:"g",g:x.id})});
   for(i=0;i<p.gf;i++)l.push({t:r(),k:"o"});S.q.forEach(function(t,k){l.push({t:t,k:"c",n:k})});
+  for(i=0;i<p.gs;i++)l.push({t:r(),k:"s"});for(n=Stat.pois(Stat.parate(p.ls,p.lf),r);n>0;n--)par.push(min(r()));
   l.sort(function(a,b){return a.t-b.t}).forEach(function(x){
     var d=Math.round((p.gf-p.gs)*x.t),att=x.t<.78?"e":d>0?"d":d===-1?"o":"e",chi;
     if(x.k==="c"){if(x.n===2&&att!=="e"){var q=tattico(rosa,I,S,x.t,att);if(q){S.w--;cambia(S,q.i,q.g,q.p,x.t,true)}}ordinari(rosa,I,S,x.t,{k:x.n,d:d,att:att,am:am});return}
-    if(x.k==="o"){gol.push(Rosa.marcatori({t:S.t.map(function(y){return {g:I[y[0]],p:y[1]}})},1,r)[0]);return}
+    if(x.k==="o"){var F={t:S.t.map(function(y){return {g:I[y[0]],p:y[1]}})},z=Rosa.marcatori(F,1,r)[0],w=Rosa.assist(F,z,r);gol.push(z);if(w)as.push(w);return}
+    if(x.k==="s"){var P=S.t.filter(function(y){return y[1]==="P"&&I[y[0]].r==="P"})[0];sub.push({m:min(x.t),pap:!!P&&Rosa.papera(I[P[0]],r)});return}
     chi=alPosto(S,x.g);if(!chi)return;
     if(x.k==="g"){if(!am[chi]){am[chi]=1;gia.push(chi)}return}
     es.push(chi);S.t.forEach(function(y,j){if(y[0]===chi)i=j});togli(S,i,x.t);ripara(rosa,I,S,x.t)});
-  registra(rosa,S,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,avv:p.avv,gol:gol,es:es,am:gia,fine:1,lega:camp?lega:undefined,pg:p.pg},r);
+  registra(rosa,S,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,avv:p.avv,gol:gol,as:as,sub:sub,par:par,es:es,am:gia,fine:1,lega:camp?lega:undefined,pg:p.pg},r);
   return S;
 }
 
@@ -361,7 +382,7 @@ function novOk(l){
   function int(x,a,b){return typeof x==="number"&&x===Math.floor(x)&&x>=a&&x<=b}function id(x){return typeof x==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(x)}
   function mappa(o,f){return !!o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).every(function(k){return id(k)&&f(o[k])})}
   return Array.isArray(l)&&l.length<=2&&l.every(function(x){return !!x&&int(x.pr,0,2*World.SETT+3)&&int(x.eu,0,1)&&int(x.casa,0,1)&&typeof x.avv==="string"&&x.avv.length<=60&&!/[<>"`]/.test(x.avv)&&int(x.gf,0,99)&&int(x.gs,0,99)
-    &&Array.isArray(x.gol)&&x.gol.every(function(y){return Array.isArray(y)&&y.length===2&&id(y[0])&&int(y[1],1,140)})&&Array.isArray(x.am)&&x.am.every(id)&&Array.isArray(x.es)&&x.es.every(id)
+    &&Array.isArray(x.gol)&&x.gol.every(function(y){return Array.isArray(y)&&(y.length===2||y.length===3&&(y[2]===""||id(y[2])))&&id(y[0])&&int(y[1],1,140)})&&(x.porta===undefined||mappa(x.porta,function(y){return Array.isArray(y)&&y.length===3&&y.every(function(z){return int(z,0,99)})}))&&Array.isArray(x.am)&&x.am.every(id)&&Array.isArray(x.es)&&x.es.every(id)
     &&mappa(x.voti,function(y){return int(y,1,10)})&&mappa(x.inf,function(y){return int(y,1,34)})&&mappa(x.squal,function(y){return !!y&&int(y.q,1,4)&&(y.per==="rosso"||y.per==="gialli")})});
 }
 /* ---- controllo dei dati letti da file: null se va bene ---- */

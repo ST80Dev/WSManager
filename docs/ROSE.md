@@ -89,7 +89,7 @@ La prima versione aveva un effetto doppio (±1,5): nemmeno con la forma a 2,5 la
 
 Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella dei quotidiani. Il voto deve far vedere la diversità delle prestazioni.
 
-`daiVoti` dà il voto ai titolari dopo la partita: risultato rispetto all'atteso, gol segnati (+1,35 il primo, +1 i successivi), gol subiti (soprattutto P e D), valore rispetto al livello dell'avversaria, espulsione (−2), attaccante a secco (−0,6) e giornata casuale (più costante con Carattere alto). Sopra l'8 si sale a fatica. `g.s = [presenze, somma voti, gol]`; `mediaVoto(g)` dà la media, `invecchia` la azzera.
+`daiVoti` dà il voto ai titolari dopo la partita: risultato rispetto all'atteso, gol segnati (+1,35 il primo, +1 i successivi), gol subiti (soprattutto P e D), valore rispetto al livello dell'avversaria, espulsione (−2), attaccante a secco (−0,6) e giornata casuale (più costante con Carattere alto). Sopra l'8 si sale a fatica. `g.s = [presenze, somma voti, gol, assist]`; `mediaVoto(g)` dà la media, `invecchia` la azzera.
 
 | Prestazione (4.000 prove) | Voto medio | 80% dei casi |
 |---|---|---|
@@ -106,6 +106,12 @@ Decisione dell'utente: voti **interi** da 1 a 10 e **scala larga**, non quella d
 - Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
 - **Espulsioni**: gli id vanno in `espulsi` (§6 bis).
 - Capocannoniere 28 gol: alto, perché nella prova i titolari giocano tutte le 38 partite.
+
+### Assist e portieri (chiesti dall'utente, dicembre 2026)
+- **Assist**: circa il 70% dei gol, tra 60% e 80% secondo quanto la squadra sa passare; la quota è una stima, non misurata su dati. Chi serve dipende da posizione e da Passaggio (60%) e Tecnica (40%): nelle prove difensori 23%, centrocampisti 50%, attaccanti 27%. Il migliore di Serie A ne fa 15-20. Vale +0,6 nel voto e toglie il malus dell'attaccante a secco.
+- **Portieri**: `g.p = [porte inviolate, gol subiti, parate, papere]`. La porta inviolata chiede almeno un'ora in campo. Le parate sono i tiri in porta avversari non entrati: nella partita seguita quelli delle statistiche, nelle altre una stima con la stessa formula. Una papera è un gol già deciso attribuito al portiere (circa 1-2 a stagione, meno con Parata e Carattere alti): non aggiunge gol. Voto: ±0,2 per parata oltre o sotto l'atteso, −1,5 per papera; la giornata casuale pesa circa la metà rispetto agli altri ruoli.
+- Il risultato non cambia mai per queste statistiche. Eventi gol: `as`/`an` chi serve, `pp`/`pn` portiere della papera. `W.mio.nov`: `gol:[[id, minuto, id assist o ""]]`, `porta:{id:[gol subiti, parate, papere]}`. I salvataggi di prima restano validi, con assist e parate da zero.
+- Prova: `node src/assist_test.js [stagioni]`.
 
 ## 6 bis. Espulsioni
 

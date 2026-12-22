@@ -165,7 +165,7 @@ function classifica(W,c){
 function partite(W,s){
   var ed=W.eu&&W.eu.ed,o=[];if(!ed)return o;
   ed.turni.forEach(function(b){var l=SETT[b.t].indexOf(s);if(l<0)return;
-    b.g.forEach(function(m,k){o.push({c:b.c,t:b.t,p:b.p,k:k,h:l?m.a:m.h,a:l?m.h:m.a,leg:SETT[b.t].length===1?0:l+1,neutro:b.t==="FI",and:l?[m.r1[1],m.r1[0]]:null})})});
+    b.g.forEach(function(m,k){o.push({c:b.c,t:b.t,p:b.p,k:k,h:l?m.a:m.h,a:l?m.h:m.a,leg:SETT[b.t].length===1?0:l+1,neutro:b.t==="FI",and:l&&m.r1?[m.r1[1],m.r1[0]]:null})})});
   var g=FASE.indexOf(s);if(g>=0)COPPE.forEach(function(c){var F=ed.fase[c],x=F&&calendario(c,F)[g];if(!x)return;
     for(var k=0;k<18;k++)o.push({c:c,t:"FC",p:"",g:g,k:k,h:F.sq[x[2*k]],a:F.sq[x[2*k+1]],leg:0,neutro:false,and:null})});
   return o;

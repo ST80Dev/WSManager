@@ -27,6 +27,8 @@ function gauss(r){return Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r())}
 function pois(l,r){if(l>30)return Math.max(0,Math.round(l+Math.sqrt(l)*gauss(r)));var p=Math.exp(-l),s=p,k=0,u=r();while(u>s&&k<99){k++;p*=l/k;s+=p}return k}
 function stringi(x,a,b){return Math.max(a,Math.min(b,x))}
 function media(k,l,o){return Math.min(50,Math.exp(k[0]+k[1]*Math.log(Math.max(.05,l))+k[2]*Math.log(Math.max(.05,o))))}
+/* parate che ci si aspetta da un portiere, dati i gol attesi subiti (l) e fatti (o): i tiri in porta che non diventano gol */
+function parate(l,o){var t=.94*media(TIRI,l,o);return PORTA*Math.max(.3*t,t-l)}
 function cento(v){ /* interi che sommano a 100 */
   var s=v.reduce(function(a,b){return a+b},0),q=v.map(function(x){return 100*x/s}),o=q.map(Math.floor),m=100-o.reduce(function(a,b){return a+b},0);
   q.map(function(x,i){return [x-o[i],i]}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1]}).slice(0,m).forEach(function(x){o[x[1]]++});return o;
@@ -121,6 +123,6 @@ function controlla(v){
     return null;
   }catch(e){return "statistiche non valide"}
 }
-return {DUR:DUR,orologio:orologio,etichetta:etichetta,tratto:tratto,ricostruisci:ricostruisci,riassunto:riassunto,intervallo:intervallo,controlla:controlla};
+return {parate:parate,pois:pois,DUR:DUR,orologio:orologio,etichetta:etichetta,tratto:tratto,ricostruisci:ricostruisci,riassunto:riassunto,intervallo:intervallo,controlla:controlla};
 })();
 if(typeof module!=="undefined")module.exports=PartitaStat;

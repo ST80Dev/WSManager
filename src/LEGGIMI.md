@@ -21,6 +21,10 @@ File principali
 - stemmi.js     stemmi dalla cartella ../stemmi, con scudetto disegnato quando mancano
 - voti_test.js  prove dei voti dei giocatori durante la partita
 - supplementari_test.js  prove di supplementari e rigori giocati a tratti
+- nomi.js, rosa.js  giocatori: nomi, caratteristiche, voti, morale, condizione (docs/ROSE.md; prove: node rosa_test.js)
+- campo.js      formazioni, cambi, cartellini, infortuni e vita delle rose nella stagione (prove: node campo_test.js)
+- assist_test.js  prove di assist e statistiche dei portieri
+- agenda.js      partite, notizie e bilanci della carriera settimana per settimana (prove: node agenda_test.js)
 - logo.js       titolo del gioco con il mondo di bandiere e il pallone, inserito da build.js
 - world.js      stato di gioco: settimane, spareggi, promozioni, passaggio d'anno, controllo dei salvataggi
 - coppe.js      coppe europee: accesso, preliminari, fasce, calendario, tabellone, ranking (prove: node coppe_test.js)

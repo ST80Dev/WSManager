@@ -96,3 +96,5 @@ Richiesti dall'utente il 22 dicembre 2026: elenco dei giocatori nella schermata 
 - **Voto finale**: `Carriera.chiudi` registra nella rosa gli stessi voti mostrati (`v.voti`), quindi media stagionale e morale partono da lì. Per le partite delle altre squadre resta `daiVoti`.
 - **Numeri** (28 partite, 4 squadre): titolari 6,3 ± 1,6, subentrati 6,1; chi vince 7,2, pareggia 6,0, perde 5,5; marcatori 8,0. Dispersione dei titolari in campo: 0,7 al 15', 1,2 all'intervallo, 1,7 alla fine. Da un blocco all'altro il voto cambia nel 43% dei casi.
 - I voti raccontano la partita, non la decidono. Non tengono conto dei gialli.
+
+**Eccezione (assist e portieri)**: le parate della partita seguita entrano nel voto del portiere, quindi nel morale e, di poco, nelle partite dopo. Il risultato della partita in corso non cambia mai.
