@@ -1,6 +1,6 @@
 Ewan Hatfout|FRA|2000-04-01|P|||14 11 11 1 1 1 13 12||Goalkeeper|
 Nicolas Kocik|FRA|1998-08-04|P|||14 11 12 1 1 1 14 13||Goalkeeper|S
-Augustin Delbecque|FRA|2000-01-01|P|||11 9 9 1 1 1 12 10|||R
+Augustin Delbecque|FRA|2007-01-01|P|||11 9 9 1 1 1 12 10|||R
 Harold Voyer|MTQ|1997-03-26|D||C|1 13 9 8 6 11 15 14||Centre-back|
 Samuel Yohou|FRA|1991-08-06|D||C|1 14 9 8 6 9 16 14||Defender|S
 Raúl Torrente|ESP|2001-09-11|D||C|1 14 12 9 7 9 15 13||Centre back|S
@@ -10,8 +10,8 @@ Lucas Buadés|FRA|1997-12-28|D|C|D|1 12 13 12 9 12 13 14||Midfielder|
 Yasser Larouci|ALG|2001-01-01|D|C|S|1 12 11 11 6 16 12 11||Left-back/left wing-back|
 Lucas Calodat|FRA|2002-02-06|D||S|1 11 11 10 6 15 12 12||Left-back|
 Noa Boissé|FRA|2006-01-20|D||C|1 11 10 8 5 13 13 11||Centre-back|R
-João Almeida|BRA|2006-01-16|D||C|1 11 9 9 5 11 15 11||Left-back|R
-Rayan Bamba|FRA|2004-05-14|D||C|1 11 8 8 4 12 13 9||Right-back, right wing-back|R
+João Almeida|BRA|2006-01-16|D||CS|1 11 9 9 5 11 15 11||Left-back|R
+Rayan Bamba|FRA|2004-05-14|D||CD|1 11 8 8 4 12 13 9||Right-back, right wing-back|R
 Alexandre Lauray|FRA|1997-03-18|C||C|1 15 16 11 11 10 12 15||Right-back, Centre-back|S
 Edwin Quarshie|CTA|1995-10-29|C||C|1 16 13 11 8 12 16 12||Midfielder|
 Adil Bourabaa|ALG|2005-03-09|C||C|1 10 15 16 10 11 10 11||Midfielder|

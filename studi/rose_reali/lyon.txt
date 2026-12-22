@@ -5,7 +5,7 @@ Justin Bengui|FRA|2005-07-09|P|||12 9 9 1 1 1 13 10|0|Goalkeeper|R
 Moussa Niakhaté|SEN|1996-03-08|D||SC|1 18* 12 11 9 14 15 16|12|Centre-back|S
 Clinton Mata|ANG|1992-11-07|D||CD|1 17 12 11 5 12 15 16|2|Right-back|
 Felix Bacher|AUT|2000-10-25|D||C|1 17 11 10 8 12 16 14|12+1 g1|Centre-back|
-Ruben Kluivert|NED|2001-05-21|D||CD|1 16 12 11 8 14 14 12|3+5|Centre-back, left-back|
+Ruben Kluivert|NED|2001-05-21|D||CS|1 16 12 11 8 14 14 12|3+5|Centre-back, left-back|
 Nicolás Tagliafico|ARG|1992-08-31|D|C|S|1 17 14 12 10 13 13 19*|3+4|Left-back|
 Abner Vinícius|BRA|2000-05-27|D|C|S|1 15 15 14 8 16 14 13|11+2|Left-back|
 Zachary Athekame|SUI|2004-12-13|D|C|D|1 15 14 13 10 16 14 13|14 g3||

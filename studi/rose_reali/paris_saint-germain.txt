@@ -1,24 +1,24 @@
 Matvey Safonov|RUS|1999-02-25|P|||17* 13 14 1 1 1 14 14|14|Goalkeeper|S
-Lucas Chevalier|FRA|2001-11-06|P|||16 12 14 1 1 1 13 9|0|Goalkeeper|
-Alessandro Longoni|ITA|2008-01-30|P|||11 10 10 1 1 1 11 9|0|Goalkeeper|R
-Achraf Hakimi|MAR|1998-11-04|D|C|D|1 15 17* 17 14 19* 15 15|10+1 g3|Right-back|S
+Lucas Chevalier|FRA|2001-11-06|P|||16 12 15 1 1 1 13 9|0|Goalkeeper|
+Alessandro Longoni|ITA|2008-01-30|P|||12 9 9 1 1 1 11 9|0|Goalkeeper|R
+Achraf Hakimi|MAR|1998-11-04|D|C|D|1 16 17* 17 14 19* 14 15|10+1 g3|Right-back|S
 Marquinhos|BRA|1994-05-14|D||C|1 18* 17 13 10 14 15 19*|8+1 g3|Centre-back|S
 Willian Pacho|ECU|2001-10-16|D||CS|1 18* 13 12 7 16 18* 16|10+1|Centre-back|S
-Illia Zabarnyi|UKR|2002-09-01|D||C|1 16 11 10 7 12 16 12|7 g2|Centre-back|
-Lucas Beraldo|BRA|2003-11-24|D|C|SC|1 15 13 12 8 12 14 10|3+7 g1||
-Lucas Hernandez|FRA|1996-02-14|D||SC|1 15 10 11 7 12 16 15|8+3|Centre-back, left-back|
-Lucas Digne|FRA|1993-07-20|D|C|S|1 14 16 13 11 12 13 13|3+2|Left-back|
-Nuno Mendes|POR|2002-06-19|D|C|S|1 16 14 17 11 19* 15 13|4+2|Left-back|S
-Vitinha|POR|2000-02-13|C||C|1 17 20* 19* 18 15 10 18*|10+2 g2|Central midfielder|S
-João Neves|POR|2004-09-27|C||C|1 18* 18* 17 12 14 13 17*|9+2|Midfielder|S
-Warren Zaïre-Emery|FRA|2006-03-08|C|D|CD|1 16 16 15 12 15 16 14|13+1|Central midfielder, full-back|S
-Fabián Ruiz|ESP|1996-04-03|C||CS|1 16 17* 17 15 10 15 12|6+4|Central midfielder|
-Senny Mayulu|FRA|2006-05-17|C|A|C|1 12 14 15 14 14 13 11|5+2 g4|Midfielder|
-Dro Fernández|ESP|2008-01-12|C|A|CS|1 11 14 16 12 13 10 9|5+5|Central midfielder|
-Maghnes Akliouche|FRA|2002-02-25|C|A|CD|1 10 18 17* 15 15 12 10|7+6 g1|Attacking midfielder, right winger|
+Illia Zabarnyi|UKR|2002-09-01|D||C|1 16 11 10 7 13 16 12|7 g2|Centre-back|
+Lucas Beraldo|BRA|2003-11-24|D|C|SC|1 15 14 12 8 12 14 10|3+7 g1||
+Lucas Hernandez|FRA|1996-02-14|D||SC|1 16 10 11 7 12 16 15|8+3|Centre-back, left-back|
+Lucas Digne|FRA|1993-07-20|D|C|S|1 15 16 13 11 12 13 13|3+2|Left-back|
+Nuno Mendes|POR|2002-06-19|D|C|S|1 17 15 17 11 19* 15 13|4+2|Left-back|S
+Vitinha|POR|2000-02-13|C||C|1 17 20* 20* 18 15 11 18*|10+2 g2|Central midfielder|S
+João Neves|POR|2004-09-27|C||C|1 17* 18* 18 16 16 14 18*|9+2|Midfielder|S
+Warren Zaïre-Emery|FRA|2006-03-08|C|D|CD|1 17 16 15 12 15 16 14|13+1|Central midfielder, full-back|S
+Fabián Ruiz|ESP|1996-04-03|C||CS|1 16 17* 17 15 10 16 12|6+4|Central midfielder|
+Senny Mayulu|FRA|2006-05-17|C|A|C|1 14 14 15 14 14 13 11|5+2 g4|Midfielder|
+Dro Fernández|ESP|2008-01-12|C|A|CS|1 11 15 16 12 13 10 9|5+5|Central midfielder|
+Maghnes Akliouche|FRA|2002-02-25|C|A|CD|1 10 18 17* 16 16 12 10|7+6 g1|Attacking midfielder, right winger|
 Ousmane Dembélé|FRA|1997-05-15|A||CD|1 10 18* 20* 18* 19* 10 14|6+3 g2|Forward, right winger|S
 Khvicha Kvaratskhelia|GEO|2001-02-12|A|C|S|1 12 16 20* 15 17* 13 17|5+2 g1|Left winger|S
 Désiré Doué|FRA|2005-06-03|A|C|DS|1 11 16 20* 17 17* 13 14|7+3 g2|Attacking midfielder, winger|S
 Ferran Torres|ESP|2000-02-29|A||CS|1 10 14 16 17* 16 12 13|10+4 g6|Forward|S
-Mika Godts|BEL|2005-06-07|A||S|1 8 13 18* 12 14 8 10|7+6 g2|Left winger|
-Quentin Ndjantou|FRA|2007-07-23|A||SC|1 7 10 14 10 14 9 9|1+4 g1|Forward, left winger, attacking midfielder|
+Mika Godts|BEL|2005-06-07|A||S|1 8 13 18* 12 15 8 10|7+6 g2|Left winger|
+Quentin Ndjantou|FRA|2007-07-23|A||SC|1 7 10 14 11 14 10 9|1+4 g1|Forward, left winger, attacking midfielder|

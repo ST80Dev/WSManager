@@ -27,4 +27,4 @@ Conrad Harder|DEN|2005-04-07|A||C|1 7 12 13 17 14 15 13||Forward|
 Deivid Washington|BRA|2005-06-05|A||C|1 6 10 15 12 16 15 9||Forward|
 Gessime Yassine|MAR|2005-11-22|A|C|DS|1 8 14 17* 12 16 9 11||Winger|
 Sékou Mara|FRA|2002-07-30|A||C|1 5 9 12 15 15 14 9||Forward|
-Ghianny Kodia|FRA|2000-01-01|A||S|1 5 9 13 10 16 10 9|||R
+Ghianny Kodia|FRA|2008-01-01|A||S|1 5 9 13 10 16 10 9|||R

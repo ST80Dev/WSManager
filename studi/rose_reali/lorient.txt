@@ -5,7 +5,7 @@ Montassar Talbi|TUN|1998-05-26|D||C|1 17 13 10 8 11 17* 16||Centre-back|S
 Isaak Touré|FRA|2003-03-28|D||C|1 15 11 10 8 12 18 11||Defender|
 Formose Mendy|SEN|2001-01-02|D||CD|1 15 10 8 6 14 15 11||Defender|
 Nathaniel Adjei|GHA|2002-08-21|D||CS|1 15 11 9 5 15 15 13||Centre-back|
-Srđan Kuzmić|SVN|2004-01-16|D|C|S|1 15 11 10 6 13 14 13||Right-back|
+Srđan Kuzmić|SVN|2004-01-16|D|C|DS|1 15 11 10 6 13 14 13||Right-back|
 Nosa Edward Obaretin|ITA|2003-01-26|D||CS|1 15 8 8 5 12 16 13|||
 Alec Georgen|FRA|1998-09-17|D||D|1 14 11 10 6 12 13 14||Right-back|
 Arsène Kouassi|BFA|2004-01-02|D|C|S|1 15 12 12 8 16 14 13||Left-back|
@@ -17,11 +17,11 @@ Noah Cadiou|GLP|1998-10-26|C||C|1 17 17 12 9 12 12 15|g1|Defensive midfielder, r
 Jean-Victor Makengo|FRA|1998-06-12|C|A|CS|1 14 15 15 11 15 15 12||Midfielder|
 Bandiougou Fadiga|FRA|2001-01-15|C||C|1 14 13 13 11 13 14 12||Midfielder|
 Noah Mbamba|COD|2005-01-05|C|D|C|1 17 13 13 8 12 17 11|g1|Defensive midfielder, centre-back|
-Daniel Semedo|POR|2000-01-01|C||C|1 14 13 12 8 13 14 11|||
+Daniel Semedo|POR|2006-01-01|C||C|1 14 13 12 8 13 14 11|||
 Gabin Bernardeau|FRA|2006-01-24|C|A|C|1 12 12 17 12 15 11 12|g2|Midfielder|
 Aiyegun Tosin|BEN|1998-06-26|A|C|CS|1 10 14 14 12 14 13 14||Forward|
 Mohamed Bamba|CIV|2001-12-10|A||C|1 7 10 14 15 16 14 13||Forward|S
 Souleymane Faye|SEN|2003-02-08|A||SD|1 8 12 16 10 16 10 11||Winger|
 Isak Jensen|DEN|2003-12-23|A||DS|1 9 12 15 11 15 10 12||Winger|
 Ibrahima Baldé|FRA|2003-01-17|A||C|1 7 9 11 11 16 16 11||Forward|
-Mamadou Koné|CIV|2000-01-01|A||C|1 6 8 11 10 17 14 10||Centre-forward|R
+Mamadou Koné|CIV|2006-11-20|A||C|1 6 8 11 10 17 14 10||Centre-forward|R
