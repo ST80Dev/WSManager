@@ -1,6 +1,6 @@
 # Finanze
 
-Disegno in discussione con l'utente, cominciato il 22 dicembre 2026. Non ancora nel gioco.
+Disegno chiuso con l'utente il 22 dicembre 2026. Non ancora nel gioco. Le regole valgono, le cifre sono di partenza e vanno tarate.
 
 ## Decisioni dell'utente
 - È un manageriale, non un gioco finanziario: le finanze servono solo ad avere un **budget per gli acquisti** e a gestire **stadio e merchandising**, che pesano molto più del vero, al posto di altre entrate reali.
@@ -21,7 +21,7 @@ Disegno in discussione con l'utente, cominciato il 22 dicembre 2026. Non ancora 
 - **Top club**: partono al massimo da 70 mila posti con il secondo anello già presente, anche se quello vero è più grande o ha un terzo anello.
 - **Tifosi**: nessun limite basso al numero massimo di spettatori, né nelle serie piccole né tra i top club.
 
-## Proposte da confermare
+## Regole
 - Una cassa sola: quota fissa della società (secondo serie e blasone, già al netto degli stipendi e con la TV compresa) + stadio e merchandising + premi + cessioni - costi di gestione - acquisti - lavori - rata.
 - Stadio e merchandising circa metà delle entrate normali (Serie A tipica: quota 16 + stadio 15 - costi 6 = 25 milioni), cessioni e premi esclusi. L'incasso arriva dopo ogni gara in casa.
 - Rientro di un lavoro riuscito: 1-2 stagioni. Il freno alla valanga sono i tifosi, che crescono piano con risultati, serie e blasone: i posti oltre i tifosi restano vuoti.
@@ -36,7 +36,7 @@ Disegno in discussione con l'utente, cominciato il 22 dicembre 2026. Non ancora 
 - Contro la caduta: tifosi che calano piano, costi che scendono con la serie.
 - Squadre del computer: solo un budget di mercato, nessuno stadio da gestire.
 
-## Stadio (proposta)
+## Stadio
 Quattro lati (tribuna, distinti, due curve) e quattro angoli. Ogni lato ha posti, sedili, copertura, secondo anello.
 
 **Costo base a posto** `c = max(60, 40 x (posti totali / 1000)^0,65)` euro: cresce con la grandezza dello stadio, non con la serie. È anche un freno alla valanga.
@@ -65,8 +65,23 @@ Valore dello stadio = c x posti. Posti per anello: tribuna e distinti 12, 7 e 9 
 
 **Partenza**: capienza vera dove si trova (fino a 70 mila), altrimenti stimata da blasone e serie.
 
-**Aspetto**: disegno dall'alto, a pezzi, con i colori del club; si tocca un lato per vederlo e ampliarlo. Bozza giocabile: `studi/stadio/bozza.html`.
+**Aspetto** (chiesto dall'utente: 3D curato anche ai livelli bassi, rustico, caratteristico, non banale): assonometria ruotata, disegnata a pezzi con i colori del club; si tocca un lato per vederlo e ampliarlo.
+- Sotto 3.500 posti: paese con campanile, casali, cipressi, vigna e grano; gradinate di legno e mattoni, tetto di lamiera color ruggine, campo spelacchiato, chiosco del bar, tabellone di legno.
+- Poi: muri intonacati ad archi, palazzi, strada, parcheggio, torri faro.
+- Con il secondo e il terzo anello: arena di cemento e vetro.
+- Il pubblico disegnato segue il riempimento vero del settore; durante i lavori c'è la gru.
+
+Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `/* disegno` e `const T0` e non dipendono dal resto della pagina, tranne lo stato `S`.
 
 ## Da risolvere prima del codice
 - Oggi `invecchia` (`src/rosa.js`) fa crescere i giovani solo per età e caso: minuti e rendimento non contano.
 - Oggi `riallinea` (`src/rosa.js`) riporta ogni anno la rosa alla forza della squadra con cambi automatici. Per la squadra dell'utente va invertito: la forza deve venire dalla rosa, altrimenti gli acquisti si annullano. Da concordare con la sessione principale.
+- I 100 mila posti con i prezzi di prova rendono oltre 120 milioni l'anno, contro circa 14 di un club tipico di Serie A: abbassare i prezzi giusti dei top club o alzarne i costi di gestione.
+- Capienze vere dei club da raccogliere; per gli altri una stima da blasone e serie.
+- Entrate della Serie C e delle altre leghe: misurate solo Premier, Serie A, Serie B, League Two e San Marino.
+
+## Ordine consigliato
+1. Forza della squadra dell'utente ricavata dalla rosa (motore, con la sessione principale).
+2. Valori e mercato (`docs/MERCATO.md`), con rifiuti e crescita dei giovani.
+3. Cassa: quota, premi, costi, prestito.
+4. Stadio: lavori, biglietti, tifosi, disegno.
