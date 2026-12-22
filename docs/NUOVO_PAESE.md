@@ -1,0 +1,74 @@
+# Aggiungere un paese — procedura
+
+Scritta aggiungendo Portogallo e Olanda (dicembre 2026). Vale per i circa 12 paesi successivi: **quali e quante serie si concordano prima con l'utente**.
+Codice del paese = tre lettere, lo stesso della lista UEFA in `studi/europa/coppe_dati.py` (es. `BEL`). Serie = `BEL_1`, `BEL_2`. `$C` = una cartella di appoggio fuori dal progetto.
+
+## Prima di toccare il codice
+1. `node studi/europa/salvataggi_vecchi.js scrivi $C/salv`: salvataggi veri fatti con il gioco di adesso, coppe in corso comprese. Dopo è tardi (serve un `git worktree` della versione precedente).
+2. Annotare la dimensione di `index.html` e del salvataggio (`node src/world_test.js`, "peso salvataggio").
+
+## 1. Dati
+| Che cosa | Comando | Note |
+|---|---|---|
+| Storico 2005-2024 | voce in `VOCI` di `studi/europa/scarica_storia.py`, poi `python3 studi/europa/scarica_storia.py $C/cache BEL` | elencare tutti i nomi avuti dalla serie negli anni; il controllo dei totali è automatico |
+| Ultime due stagioni | `cd studi/europa && python3 attuali.py $C/cache BEL` | scrive `classifiche.json` |
+| Nomi unificati | `PAESI` e `ALIAS_P` in `genera.py`, poi `python3 studi/europa/genera.py` | scrive `src/eur_data.js` e `studi/blasone/storia.json` |
+| Livello delle serie | `studi/europa/clubelo_2026-12-21.json`, campo `media` | controllare che l'elenco abbia tutte le squadre della serie, comprese le neopromosse |
+| Fattore campo, prime serie | `python3 studi/partita/campo.py cartella_csv` | CSV `2122_B1.csv` da `football-data.co.uk/mmz4281/2122/B1.csv`; aggiungere la sigla in `M` |
+| Fattore campo, altre serie | `python3 studi/partita/campo_wiki.py $C/cache BEL` | tabelloni di Wikipedia; sulle prime serie dà lo stesso numero dei CSV |
+
+**Il nome di una squadra che gioca già le coppe non si cambia**: è scritto nei salvataggi. Vale quello di `src/coppe_dati.js` (es. "Vitória Guimarães", non "Vitória de Guimarães").
+
+## 2. Regolamento (stagione 2026-27, da verificare ogni volta)
+Promosse, retrocesse, spareggi (chi gioca il ritorno in casa), criteri a pari punti, squadre B, posti europei. Fonte: voce Wikipedia della stagione, sezione della tabella (`result1=…`, `class_rules`) e degli spareggi della stagione precedente.
+- Pari punti: scontri diretti prima della differenza reti = regola `"ITA"`; differenza reti = `"ENG"`.
+- In `src/world.js`: `PIRAMIDI`, `REGOLE` (campi spiegati nel commento), `RISERVE`, `SCOMPARSE`.
+- I formati che non ci sono ancora (gironi di titolo e salvezza, punti dimezzati: Belgio, Austria, Svizzera, Scozia, Danimarca, Grecia…) richiedono una modifica al motore del calendario: **parlarne prima con l'utente**.
+
+## 3. File da toccare
+- `src/ratings.js`: `LEAGUES`, `TRANSITIONS`, `ELO`.
+- `src/leagues.js`: `META` (nome, regola, mu, fattore campo, zone, prima retrocessa, spareggio), `SIG`, `SRCLBL`. Le zone europee seguono `posti()` di `coppe.js`.
+- `src/blasone.js`: `SOTTO` (stima) e, se serve, `AGGIUNTE`.
+- `src/coppe.js`: `SIM` e `ALLUNGO` (`node studi/europa/allungo.js 4`). `studi/europa/coppe_dati.py`: `SIM`; togliere da `AGG` i club che ora sono simulati.
+- `src/build.js`: `FL`; bandiera in `src/flags/` da flag-icons (4x3).
+- `src/page.html`: solo `ORDER`. Il conto di leghe e squadre e la tabella delle qualificate sono automatici.
+- `src/colori.js`: due lettere per squadra, anche per quelle fuori dalle serie. `studi/stemmi/voci.json`: voce Wikipedia di ognuna; per le squadre B quella della prima squadra.
+- Non toccare `carriera.js`, `rosa.js`, `nomi.js`: segnalare il paese alla sessione delle rose (servono `QUOTE` e nomi).
+
+## 4. Ordine dei comandi
+```
+node src/ratings.js                      # prima: tutto il resto legge le leghe da ratings.json
+SOLO=BEL node src/calibrate.js           # ripetere con ratings.js finché "molt" è circa 1 (3-4 giri)
+node src/ratings.js && node src/blasone.js
+python3 studi/europa/club_fuori.py BEL   # club sciolti -> SCOMPARSE in world.js
+python3 studi/europa/coppe_dati.py       # i club esteri diventano simulati; si ferma se un nome è doppio o manca
+python3 studi/stemmi/cerca.py && python3 studi/stemmi/scarica.py
+node src/build.js
+```
+
+## 5. Controlli finali
+- `bash studi/europa/prove.sh $C/prove BEL`: tutte le prove in parallelo, più `check.js` e `decenni.js` del paese (circa 2 minuti).
+- `node studi/europa/salvataggi_vecchi.js prova $C/salv`: ogni salvataggio si apre, riceve il paese, tiene le coppe in corso e va avanti due stagioni.
+- `node studi/europa/pagina.js $C/img Belgio --salvataggio $C/salv/salv_3_22.json`: computer e telefono. Guardare le immagini, non solo l'esito.
+- `ratings.json` e `blasone.json` dei paesi già presenti devono restare identici.
+- `check.js`: il rango simulato deve stare un po' sopra quello reale tra una stagione e l'altra. `decenni.js`: confrontare con le 20 stagioni vere (campioni diversi, titoli della più vincente).
+- Aggiornare `docs/PROGETTO.md` (§2, §4, §6) e riportare dimensione di pagina e salvataggio.
+
+## Trappole incontrate
+- **Ordine**: `coppe_dati.py` e `cerca.py` leggono le leghe da `ratings.json`. Lanciati prima di `ratings.js` falliscono con un errore che non c'entra.
+- **Wikipedia**: classifiche in quattro formati (modulo, modello vecchio, tabella a mano, modello a parte "2012–13 Primeira Liga table"); refusi di un gol; squadre fallite a metà stagione (Haarlem 2010, Veendam e AGOVV 2013); 2019-20 interrotto. `scarica_storia.py` li gestisce. Oltre un certo numero di richieste risponde 429: aspettare.
+- **Stessa squadra, nomi diversi** negli anni (AFS/AVS, Omniworld/Almere City) e **squadre diverse con lo stesso nome** (Belenenses e la B-SAD, separate dal 2018).
+- **Mezza stagione anomala**: in Eredivisie 2026-27 si segnano 3,64 gol contro 3,11 in sei anni. Da qui in poi la media gol è su quattro stagioni a peso uguale.
+- **Formati validi un solo anno**: non copiare gli spareggi della stagione prima senza un riscontro sulla stagione giusta.
+- **Serie chiuse** (Eerste Divisie, nessuna retrocessione): se scende una prima squadra la sua squadra B deve uscire lo stesso. Tre retrocesse insieme rompevano il calcolo; ora c'è una prova in `world_test.js`.
+- **football-data.co.uk** risponde con un reindirizzamento: `curl -L`.
+- **Rete**: `knvb.nl`, `vi.nl` e `commons.wikimedia.org` non sono raggiungibili dalla sessione cloud.
+- **page.html non ha charset né viewport**: servita da un server che non dichiara UTF-8 gli accenti si rompono e i salvataggi vengono rifiutati.
+
+## Portogallo e Olanda: scelte, stime, semplificazioni
+- **Stimato**: livello di chi viene da fuori (`SOTTO` 9 punti sotto la seconda serie), forza di Jong Sparta e Jong Almere City, forma stagionale (4 nelle prime serie, 5 nelle seconde), colori (a memoria).
+- **Nacompetitie olandese**: tabellone del 2025-26 (terza e quarta saltano il primo turno, la 16ª di Eredivisie gioca solo la finale). Per il 2026-27 lo conferma una fonte sola (Ziggo); il regolamento KNVB non è stato letto. Al posto delle quattro vincitrici di periodo entrano le classificate dalla terza all'ottava, senza le Jong.
+- **Eerste Divisie senza retrocessioni**: vero per le prime squadre. Lo scambio possibile tra l'ultima Jong e una Jong della Tweede Divisie non è simulato.
+- **Playoff per la Conference League**: le quattro squadre dall'ultimo posto europeo in giù (6ª-9ª, senza coppa nazionale), gara secca in casa della meglio piazzata.
+- **Posti europei**: quelli della lista d'accesso 2026-27 (Olanda sesta, Portogallo settimo), tenuti fissi come deciso. Nella realtà dal 2027-28 i due paesi si scambiano: due posti diretti in Champions al Portogallo, uno all'Olanda.
+- **Salvataggi vecchi**: i due paesi entrano con le forze iniziali, non con quelle che i loro club avevano raggiunto come esteri; il ranking europeo resta.

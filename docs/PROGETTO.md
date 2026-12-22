@@ -1,6 +1,6 @@
 # WSManager — documento di progetto
 
-Stato, decisioni, tabella di marcia e idee di gioco. Aggiornato al 21 dicembre 2026.
+Stato, decisioni, tabella di marcia e idee di gioco. Aggiornato al 22 dicembre 2026.
 Leggere prima di ogni modifica strutturale. Le regole tecniche brevi sono in `CLAUDE.md`, la pipeline in `src/LEGGIMI.md`.
 
 ---
@@ -18,7 +18,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (16, 322 squadre)
+### Leghe (20, 396 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|
@@ -31,6 +31,10 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 | 2. Bundesliga | 18 | 1.594 | 75 |
 | Ligue 2 | 18 | 1.541 | 72 |
 | 3. Liga | 20 | 1.471 | 69 |
+| Primeira Liga | 18 | 1.597 | 75 |
+| Eredivisie | 18 | 1.562 | 73 |
+| Liga Portugal 2 | 18 | 1.423 | 66 |
+| Eerste Divisie | 20 | 1.318 | 61 |
 | Brasileirão Série A | 20 | 1.718 | 81 |
 | Brasile Série B | 20 | 1.611 | 76 |
 | Championship | 24 | 1.606 | 76 |
@@ -39,7 +43,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 | League Two | 24 | 1.388 | 65 |
 | San Marino | 16 | Virtus 1.136, La Fiorita 1.102, Tre Fiori 966 | 31 |
 
-Classifiche aggiornate al **21 dicembre 2026** (Wikipedia in inglese): 16 giornate in Serie A e Premier, 17-22 nelle altre serie italiane e inglesi, stagione 2026 completa in Brasile. San Marino usa ancora il 2025-26 (la stagione 2026-27 non ha una pagina su Wikipedia). I livelli ClubElo sono del 13 ottobre 2026 per Italia, Inghilterra e Brasile (il 21 dicembre differivano al massimo di 11 punti) e del 21 dicembre per Spagna, Germania e Francia.
+Classifiche aggiornate al **21 dicembre 2026** (Wikipedia in inglese): 16 giornate in Serie A e Premier, 17-22 nelle altre serie italiane e inglesi, stagione 2026 completa in Brasile. San Marino usa ancora il 2025-26 (la stagione 2026-27 non ha una pagina su Wikipedia). I livelli ClubElo sono del 13 ottobre 2026 per Italia, Inghilterra e Brasile (il 21 dicembre differivano al massimo di 11 punti) e del 21 dicembre per Spagna, Germania, Francia, Portogallo e Olanda.
 
 ### Pagina
 - In alto: nazione (con bandiera, flag-icons MIT, incorporate) → serie.
@@ -100,6 +104,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Coppe europee: 25 turni infrasettimanali** già collocati (`SETT` e `FASE` in `src/coppe.js`): 8 di preliminari + 17 di Champions (8 di fase campionato, spareggi, ottavi, quarti, semifinali in due gare, finale; formato 2026-27). Ne restano 25 per le coppe nazionali. Tutte finiscono alla settimana 50 e giocano in parallelo.
 - **Scambi**: Serie A 3 retrocesse; Serie B 2 + playoff 3ª-8ª, 3 retrocesse + playout; Premier 3; Championship 2 + playoff 3ª-8ª (formato nuovo dal 2026-27); League One 2 + playoff, 4 retrocesse; League Two 3 + playoff, 2 retrocesse; Brasile 4 su e 4 giù (2 dirette + due spareggi 3ª-6ª e 4ª-5ª).
 - **Spagna**: 3 retrocesse; Segunda 2 + playoff 3ª-6ª, 4 retrocesse. **Germania**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto (vale anche tra 2. Bundesliga e 3. Liga), 4 retrocesse dalla 3. Liga. **Francia**: 2 retrocesse + spareggio della 16ª contro chi vince i playoff 3ª-5ª di Ligue 2; la 16ª di Ligue 2 sfida un club delle serie non simulate.
+- **Portogallo**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto, in entrambe le serie. **Olanda**: 2 retrocesse + la 16ª contro chi vince la nacompetitie (3ª-8ª di Eerste Divisie); Eerste Divisie senza retrocessioni; playoff per il posto in Conference League. Stime e semplificazioni in `docs/NUOVO_PAESE.md`.
 - **Squadre B** (`RISERVE`): non salgono nelle serie simulate; se la prima squadra arriva nella loro serie, retrocedono.
 - **Salvataggi vecchi** (`aggiorna`): i paesi aggiunti dopo entrano nell'anno in corso e recuperano le giornate fino alla settimana del salvataggio.
 - Championship: si assume che la 3ª trovi in semifinale la peggio piazzata rimasta (da verificare sul regolamento).
@@ -113,6 +118,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Il livello medio della prima serie di ogni paese resta fermo (`sposta`), altrimenti sale negli anni.
 - Verifica con `node src/decenni.js` (usa il mondo di gioco vero). Correlazione di rango tra stagioni consecutive, simulata / reale 22 anni: Serie A 0,75/0,72; Serie B 0,24/0,28; Premier 0,69/0,71; Championship 0,46/0,35; League One 0,36/0,35; League Two 0,34/0,36; Brasileirão 0,53/0,39; Série B 0,24/0,17.
 - Nuove leghe, simulata / reale: La Liga 0,69/0,70; Segunda 0,30/0,25; Bundesliga 0,71/0,55; 2. Bundesliga 0,37/0,44; 3. Liga 0,26/0,20; Ligue 1 0,65/0,57; Ligue 2 0,30/0,26. In 20 anni, campioni diversi e titoli della più vincente: Spagna 4,3 e 11,5 (reale 3 e 11); Germania 4,6 e 11,4 (5 e 15); Francia 4,8 e 11,2 (7 e 12).
+- Portogallo e Olanda, simulata / reale: Primeira Liga 0,74/0,67; Liga Portugal 2 0,32/0,20; Eredivisie 0,76/0,77; Eerste Divisie 0,58/0,45. In 20 anni, campioni diversi e titoli della più vincente: Portogallo 3,3 e 11,7 (reale 3 e 10); Olanda 4,0 e 12,1 (5 e 8): un po' troppo dominata da una sola squadra. In Eerste Divisie la dispersione dei punti passa da 15,0 a 18,4 in vent'anni.
 - In 2. Bundesliga la dispersione dei punti passa da 11,2 a 14,6 in dieci anni.
 - In 20 anni, campioni diversi e titoli della più vincente: Italia 6,1 e 8,3 (reale 4 e 9); Inghilterra 4,9 e 10,5 (6 e 8); Brasile 6,9 e 7,7 (8 e 5); San Marino 3,9 e 10,6.
 - Limite noto: in 60 anni la dispersione dei punti sale (Serie A 18,5 → 20,4; Premier 17,5 → 20,7; Brasileirão 13,6 → 16,0).
@@ -136,7 +142,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Indice ancorato a 15 e 100** (non 0): una squadra a 0 suggerirebbe "non sa giocare".
 - Il divario dentro San Marino è reale (Murata 1V 4N 25P, 20-83) e non va compresso.
 - Punti delle classifiche **al netto delle penalizzazioni amministrative**.
-- **Stemmi** reali nella cartella `stemmi/` (827 squadre su 839), pubblicati per scelta dell'utente: i diritti sono dei club. Per toglierli: `stemmi/LEGGIMI.md`; restano scudetti disegnati con i colori.
+- **Stemmi** reali nella cartella `stemmi/` (922 squadre su 938), pubblicati per scelta dell'utente: i diritti sono dei club. Per toglierli: `stemmi/LEGGIMI.md`; restano scudetti disegnati con i colori.
 - **Bandiere** incorporate come SVG (le emoji non si vedono su Windows; la pagina pubblicata blocca le immagini esterne).
 - **Blasone al 5%** (scelto dall'utente, dicembre 2026): il valore più fedele ai dati; dal 15% in su i dati lo contraddicono e le scalate alla Como o all'Atalanta sparirebbero.
 - **Stagioni allineate**: tutte le leghe (anche Brasile e nordiche) giocano nella stessa annata, senza date reali.
@@ -151,10 +157,10 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 4. **Nuove nazioni, una alla volta**, con la stessa procedura (classifiche dalle ultime 3-4 stagioni da Wikipedia, livello ClubElo, taratura, verifiche). Proposta di profondità, **da confermare con l'utente**:
    - 3-4 livelli: Inghilterra, Italia
    - Spagna (2), Germania (3), Francia (2): **FATTE** (dicembre 2026, dati in `studi/europa/`)
-   - 2 livelli: Portogallo, Olanda
+   - Portogallo (2), Olanda (2): **FATTE** (dicembre 2026)
    - 1 livello: Belgio, Turchia, Scozia, Austria, Svizzera, Grecia, Danimarca, Norvegia, Svezia, Croazia, Serbia, Repubblica Ceca, Polonia
    - Brasile e San Marino restano (Brasile fuori dalle coppe europee).
-5. **Skill "aggiungi lega"**: procedura collaudata + errori già incontrati (vedi §9).
+5. **Procedura "nuovo paese"** — FATTA: `docs/NUOVO_PAESE.md`, con script in `studi/`.
 6. **Coppe europee — FATTE** (Champions, Europa, Conference League; vedi sotto): qualificate dalle classifiche simulate, fase a girone unico poi eliminazione diretta, incastrate nel calendario. Ai preliminari anche club di federazioni non simulate per intero, con il solo rating ClubElo.
 
 ---
@@ -164,7 +170,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 ### Coppe europee — FATTE (dicembre 2026, `src/coppe.js`, dati in `src/coppe_dati.js`)
 - **Deciso dall'utente**: ranking leggero e posti per nazione fissi. I posti restano quelli della lista d'accesso 2026-27; il ranking dei club su cinque stagioni decide le fasce; le due federazioni migliori della stagione hanno un posto in più in Champions.
 - Formato 2026-27: 53-55 federazioni, preliminari in quattro turni con percorso campioni e piazzate, retrocessioni da una coppa all'altra, fase campionato a 36 (4 fasce da 9 e 8 partite; in Conference 6 fasce da 6 e 6 partite), spareggi, ottavi, quarti, semifinali, finale neutra.
-- **2026-27**: partecipanti e fasce vere, sorteggio del gioco. Dalla stagione dopo tutto nasce dalle classifiche simulate; per le altre federazioni ci sono circa 300 club con forza ClubElo, che evolvono di anno in anno e hanno una classifica stimata (non un campionato giocato).
+- **2026-27**: partecipanti e fasce vere, sorteggio del gioco. Dalla stagione dopo tutto nasce dalle classifiche simulate; per le altre federazioni ci sono circa 290 club con forza ClubElo, che evolvono di anno in anno e hanno una classifica stimata (non un campionato giocato).
 - **Calendario**: cinque modelli per Champions/Europa League e uno per la Conference, calcolati da `studi/europa/calendario.js` (due avversarie per fascia, casa e fuori alternate, mai tre di fila uguali). Il sorteggio assegna i posti rispettando le federazioni: mai derby; una terza avversaria della stessa federazione resta in circa lo 0,4% delle squadre (42 su 10.908), quasi solo in Champions.
 - **Semplificazioni**: niente coppe nazionali (il posto della vincitrice va a chi segue in campionato); coefficienti delle stagioni passate esatti per i primi 25 club, per gli altri il totale diviso in cinque; supplementari e rigori giocati a tratti nella partita dell'utente, automatici nelle altre; nessuna stanchezza da doppio impegno.
 - Taratura: 3,2 gol a partita (vero 3,24 su 324 partite), vittorie in casa 44% (vero 48%), pareggi 23% (vero 18%). Tra le coppe la differenza di gol è minore del vero (3,2 / 3,1 / 3,2 contro 3,69 / 3,16 / 2,87).
@@ -197,7 +203,7 @@ Caratteristica del club, lenta (decenni), ricavata dalla storia vera (titoli, pi
 2. **Obiettivo della società** calcolato dal banco di prova (salvezza, Europa, titolo) con giudizio a fine stagione ed esonero.
 3. **Condizione e turnover** (barra di condizione; ruotare costa forza oggi e la recupera).
 4. **Mercato semplice** tra le stagioni (budget per lega e piazzamento; costo crescente quanto più si è forti) e carriera tra le serie.
-- **Deciso**: si guida una qualsiasi delle 322 squadre; dopo l'esonero la carriera continua con offerte da squadre più deboli; il mercato arriva per ultimo; coppe e nuove nazioni dopo la carriera.
+- **Deciso**: si guida una qualsiasi delle 396 squadre; dopo l'esonero la carriera continua con offerte da squadre più deboli; il mercato arriva per ultimo; coppe e nuove nazioni dopo la carriera.
 - Le avversarie non hanno IA: atteggiamento equilibrato e mercato automatico verso la forza storica; in partita due o tre regole (sotto dopo il 70' attacca, sopra di uno nel finale si chiude).
 
 ### Partita gestita a tratti
@@ -232,6 +238,7 @@ Dalle fonti pubbliche (nessuna analisi del codice, che è proprietario):
 - Screenshot di CM 93/94 dal PC dell'utente: scheda giocatore, tattiche, partita e intervallo (per attributi e opzioni esatti).
 - Livelli ClubElo: l'API non risponde dalla sessione cloud, ma si legge la pagina https://clubelo.com/Ranking (tutte le squadre, divise per serie).
 - **Superpotenze sottostimate rispetto a ClubElo**: Paris Saint-Germain -102 Elo, Barcelona -84, Real Madrid -51 (le altre grandi entro ~35). Dentro il campionato i punti tornano; nelle coppe si allunga la distanza dalla media della lega (`ALLUNGO` in `coppe.js`).
+- **Posti europei di Portogallo e Olanda**: con la lista 2026-27 tenuta fissa l'Olanda ha due posti diretti in Champions e il Portogallo uno; nella realtà dal 2027-28 è il contrario. Da decidere se scambiarli.
 - Ligue 1: a parità di punti si usa differenza reti e poi gol fatti; il regolamento mette gli scontri diretti prima dei gol fatti.
 - Premier e Brasileirão simulati su 20 anni sono più dominati da una sola squadra che nella realtà.
 - La partita tra leghe a campo neutro usa `mu` medio delle due leghe: da rivedere quando arriveranno le coppe.
