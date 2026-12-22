@@ -58,6 +58,12 @@ function esterne(W,c,k,no,r){
   return a.concat(mesc(senza(MINORI[c]||[],no.concat(a)),r)).slice(0,k);
 }
 
+/* Italia: le k squadre di Serie C, tra le più forti con un po' di sorte */
+function daC(W,c,k,r){
+  var T=W.leghe[X.PIRAMIDI[F[c].p].serie[2]].teams;
+  return T.map(function(t){return {n:t.n,z:E.forza(t)+16*(r()-.5)}}).sort(function(x,y){return y.z-x.z}).slice(0,k).map(function(x){return x.n});
+}
+
 /* ---- sorteggi ---- */
 function vincenti(ed,t){return ed.turni.filter(function(b){return b.t===t})[0].g.map(function(m){return m.v})}
 function coppie(a){var g=[];for(var i=0;i<a.length;i+=2)g.push([a[i],a[i+1]]);return g}
@@ -73,7 +79,7 @@ function sorteggia(W,c,t){
   function forza(a,b){return E.forza(I[b].t)-E.forza(I[a].t)||(a<b?-1:1)}
   if(c==="ITA"){
     var B=senza(serie(W,c,1),e).sort(forza),A=senza(serie(W,c,0),e),nb=28-A.length;
-    if(t==="PR"){q=B.slice(nb);g=q.concat(esterne(W,c,8-q.length,e,r));g=mesc(g.slice(0,4),r).map(function(n,i,a){return {h:n,a:g[4+i]}})}
+    if(t==="PR"){q=B.slice(nb);g=q.concat(daC(W,c,8-q.length,r));g=mesc(g.slice(0,4),r).map(function(n,i,a){return {h:n,a:g[4+i]}})}
     else if(t==="T1"){var o=mesc(A,r).concat(mesc(B.slice(0,nb),r),mesc(v,r));ed.o=e.concat(o);g=[];SEMI.forEach(function(s){var p=9-s;g.push([o[p-1],o[32-p]],[o[16-p],o[15+p]])})}
     else g=t==="OT"?v.map(function(n,i){return [e[SEMI[i]-1],n]}):coppie(v);
     if(t!=="PR")g=t==="SF"?casa(I,g.map(function(x){return mesc(x,r)})):g.map(function(x){return ed.o.indexOf(x[0])<ed.o.indexOf(x[1])?{h:x[0],a:x[1]}:{h:x[1],a:x[0]}}); /* in casa il numero di tabellone più basso */
@@ -164,7 +170,7 @@ function cammino(W,n){
 /* turno in cui n entrerà, se non ha ancora giocato e ne ha diritto: {c,t} */
 function entra(W,n){
   if(!W.cn||cammino(W,n)||X.RISERVE[n]||ESCLUSE[n])return null;
-  for(var c in W.cn.ed){var i=tutte(W,c).indexOf(n)>=0;if(!i&&W.cn.ed[c].e.indexOf(n)<0)continue;
+  for(var c in W.cn.ed){var i=tutte(W,c).indexOf(n)>=0&&!(c==="ITA"&&serie(W,c,2).indexOf(n)>=0); /* le quattro di C sono già nel turno preliminare, le altre non partecipano */if(!i&&W.cn.ed[c].e.indexOf(n)<0)continue;
     var t={ITA:W.cn.ed[c].e.indexOf(n)>=0?"OT":"T1",ENG:"T3",ESP:"SE",POR:"T4",NED:"T2",BRA:"T5",SMR:"QF"}[c];return t?{c:c,t:t}:null}
   return null;
 }

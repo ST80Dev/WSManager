@@ -13,7 +13,7 @@ var VERSIONE=1, SETT=50, PRIMA=5, ULTIMA=46, SOSTE=[10,14,19,38,25,26,30,41];
    eu = playoff per l'ultimo posto europeo tra le quattro squadre che partono da quel posto;
    entranoB = serie chiusa: un posto si libera solo se una squadra B deve uscire, e da fuori entrano per prime altre squadre B */
 var PIRAMIDI={
-  "Italia":{c:"ITA",serie:["ITA_A","ITA_B"]},
+  "Italia":{c:"ITA",serie:["ITA_A","ITA_B","ITA_C"]},
   "Inghilterra":{c:"ENG",serie:["ENG_1","ENG_2","ENG_3","ENG_4"]},
   "Spagna":{c:"ESP",serie:["ESP_1","ESP_2"]},
   "Germania":{c:"GER",serie:["GER_1","GER_2","GER_3"]},
@@ -23,7 +23,7 @@ var PIRAMIDI={
   "Brasile":{c:"BRA",serie:["BRA_A","BRA_B"]},
   "San Marino":{c:"SMR",serie:["SMR"]}};
 var REGOLE={
-  ITA_A:{giu:3}, ITA_B:{su:2,po:"ITA",giu:3,pout:true},
+  ITA_A:{giu:3}, ITA_B:{su:2,po:"ITA",giu:3,pout:true}, ITA_C:{su:3,po:"ENG4",giu:2,pout:true},
   ENG_1:{giu:3}, ENG_2:{su:2,po:"ENG6",giu:3}, ENG_3:{su:2,po:"ENG4",giu:4}, ENG_4:{su:3,po:"ENG4",giu:2},
   ESP_1:{giu:3}, ESP_2:{su:2,po:"ENG4",giu:4,riserve:true},
   GER_1:{giu:2,spar:"bassa"}, GER_2:{su:2,sfida:"terza",giu:2,spar:"bassa"}, GER_3:{su:2,sfida:"terza",giu:4,riserve:true},
@@ -37,7 +37,7 @@ var RISERVE={"Real Sociedad B":"Real Sociedad","Celta Fortuna":"Celta Vigo","Bar
   "Benfica B":"Benfica","Porto B":"Porto","Sporting CP B":"Sporting CP","Braga B":"Braga","Vitória Guimarães B":"Vitória Guimarães","Marítimo B":"Marítimo",
   "Jong Ajax":"Ajax","Jong PSV":"PSV Eindhoven","Jong AZ":"AZ","Jong FC Utrecht":"Utrecht","Jong FC Twente":"Twente","Jong Sparta":"Sparta Rotterdam","Jong Almere City":"Almere City"};
 /* club dello storico che non esistono più con quella società o quel nome: non risalgono */
-var SCOMPARSE=["Chievo","Pordenone","Portogruaro","Gallipoli","Virtus Lanciano","Bury","Rushden & Diamonds","Hereford United","Chester City","Grêmio Barueri","Guaratinguetá",
+var SCOMPARSE=["Chievo","Pordenone","Portogruaro","Gallipoli","Virtus Lanciano","Feralpisalò","Bury","Rushden & Diamonds","Hereford United","Chester City","Grêmio Barueri","Guaratinguetá",
   "Ciudad de Murcia","Granada 74","Alicante","Lorca Deportiva","Lorca FC","Poli Ejido","Salamanca","Reus","Extremadura","Lleida","Xerez","Vecindario","Evian","Libourne-Saint-Seurin","Gazélec Ajaccio","CA Bastia","Arles-Avignon",
   "Boavista","B-SAD","Naval 1º de Maio","Desportivo das Aves","União da Madeira","Maia","Marco","Vilafranquense","Cova da Piedade","Haarlem","Veendam"];
 
@@ -64,7 +64,7 @@ function paese(W,LEGHE,fuori,p){
   var P=PIRAMIDI[p];P.serie.forEach(function(id){W.leghe[id]={teams:LEGHE[id].teams.map(squadra)}});
   W.rif[p]=media(W.leghe[P.serie[0]].teams.map(E.forza));
     var f=(fuori&&fuori[P.c])||{};
-    W.fuori[p]=Object.keys(f).filter(function(n){return SCOMPARSE.indexOf(n)<0}).map(function(n){return squadra({n:n,attAbs:f[n],difAbs:f[n],qualAbs:f[n],blas:f[n]})});
+    W.fuori[p]=Object.keys(f).filter(function(n){return SCOMPARSE.indexOf(n)<0}).map(function(n){var z=[].concat(f[n]);return squadra({n:n,attAbs:z[0],difAbs:z[0],qualAbs:z[0],blas:z[z.length-1]})});
 }
 /* salvataggi fatti prima che un paese entrasse nel gioco: lo aggiunge e lo porta alla settimana in corso */
 function aggiorna(W,LEGHE,fuori){

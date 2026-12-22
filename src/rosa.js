@@ -534,7 +534,8 @@ function controlla(rosa){
 /* ---- espulsioni ----
    Tempo da 0 a 1 come nella partita a tratti del motore. Da quel momento la squadra in dieci segna meno e l'altra di più.
    Frequenza = espulsioni per squadra a partita, da 24.675 partite 2021-2026 (studi/rossi). Leghe senza dati: ROSSI_ALTRI, la media mondiale. */
-var ROSSI={ITA_A:.097,ITA_B:.123,ENG_1:.058,ENG_2:.056,ENG_3:.068,ENG_4:.075,GER_1:.075,GER_2:.092,FRA_1:.125,FRA_2:.114,ESP_1:.129,ESP_2:.127}, ROSSI_ALTRI=.125;
+/* ITA_C: nessun dato, come la B */
+var ROSSI={ITA_A:.097,ITA_B:.123,ITA_C:.123,ENG_1:.058,ENG_2:.056,ENG_3:.068,ENG_4:.075,GER_1:.075,GER_2:.092,FRA_1:.125,FRA_2:.114,ESP_1:.129,ESP_2:.127}, ROSSI_ALTRI=.125;
 var DOPPIO=.55; /* quanto è probabile il secondo rosso rispetto al primo: doppi reali una volta ogni 108 partite */
 var PESO_ROSSO={P:.5,D:3,C:2.2,A:1.3};
 /* a cose fatte: chi perde ha più rossi, chi vince largo quasi nessuno. Rapporti con la media, stessi dati, per scarto da -3 a +3 */
@@ -572,7 +573,7 @@ function giornate(rng){var u=rng(),i=0;while(i<GIORNATE.length-1&&(u-=GIORNATE[i
 
 /* ---- ammonizioni ----
    GIALLI = ammoniti per squadra a partita, stesse 24.675 partite dei rossi (studi/rossi/gialli.js). Un solo giallo a testa per partita: il secondo è un rosso. */
-var GIALLI={ITA_A:2.11,ITA_B:2.50,ENG_1:1.90,ENG_2:1.88,ENG_3:1.84,ENG_4:1.83,GER_1:1.95,GER_2:2.21,FRA_1:1.87,FRA_2:1.85,ESP_1:2.38,ESP_2:2.43}, GIALLI_ALTRI=2.05;
+var GIALLI={ITA_A:2.11,ITA_B:2.50,ITA_C:2.50,ENG_1:1.90,ENG_2:1.88,ENG_3:1.84,ENG_4:1.83,GER_1:1.95,GER_2:2.21,FRA_1:1.87,FRA_2:1.85,ESP_1:2.38,ESP_2:2.43}, GIALLI_ALTRI=2.05;
 var TITOLARI_G=.85; /* parte dei gialli che tocca ai titolari, quando non si seguono le sostituzioni. Con tutti = true si estrae il 100%:
    chi chiama passa al subentrato il giallo di chi è già uscito (campo.js) */
 var PESO_GIALLO={P:.5,D:2,C:2.2,A:1.5};

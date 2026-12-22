@@ -18,7 +18,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (20, 396 squadre)
+### Leghe (21, 416 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|
@@ -39,6 +39,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 | Brasile Série B | 20 | 1.611 | 76 |
 | Championship | 24 | 1.606 | 76 |
 | Serie B | 20 | 1.542 | 72 |
+| Serie C (girone unico) | 20 | 1.416 (21/12) | 66 |
 | League One | 24 | 1.493 | 70 |
 | League Two | 24 | 1.388 | 65 |
 | San Marino | 16 | Virtus 1.136, La Fiorita 1.102, Tre Fiori 966 | 31 |
@@ -71,7 +72,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Qualità** = forza ricavata dai punti a partita (regressione punti→forza dentro ogni lega). Nel motore conta lo scarto Qualità − forza dai gol ("punti oltre i gol").
 - Pesi per partita: stagione in corso 1; precedente 0,5; due e tre anni prima 0,25 e 0,125 (solo Italia e Inghilterra); 10 partite fittizie "nella media" (N0).
 - **Promosse e retrocesse**: la stagione precedente pesa 0,15 per partita (in altra serie non predice quasi nulla); il punto di partenza è la promossa/retrocessa *tipica* misurata su ogni confine (es. le retrocesse dalla Premier finiscono quasi sempre in alto in Championship).
-- Neopromosse dalla serie non simulata (es. dalla Serie C): punto di partenza −0,15 (per lato) sotto la media.
+- Neopromosse dalla serie non simulata (es. dalla Serie C, che ha forze da ClubElo e non storico delle classifiche): punto di partenza −0,15 (per lato) sotto la media.
 - Compressione morbida degli outlier: `tanh` con soglia = 1,7 × dispersione degli scarti della propria lega (evita Inter campione all'80%+).
 
 **Livello della lega**
@@ -106,7 +107,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Annata di **50 settimane** (calendario rifatto il 22 dicembre 2026, chiesto dall'utente), ognuna con una data a metà settimana e un fine settimana. **1-4**: pausa estiva, con i primi due preliminari europei (qui andrà il mercato). **5-46**: tutti i campionati, che cominciano e finiscono insieme; chi ha 38 giornate riposa 4 fine settimana, chi ne ha 34 otto (`SOSTE`), chi ne ha 42 mai; chi ne ha 46 (Championship, League One e Two) gioca anche 4 turni infrasettimanali, dove non ci sono coppe. **47-50**: playoff, playout e spareggi.
 - **Spareggi giocabili** (`src/spareggi.js`, stato `W.sp`): 8 date (4 a metà settimana, 4 nel fine settimana), partite vere anche per l'utente, con andata e ritorno, supplementari e rigori; dove conta il piazzamento (Serie B) a parità passa la meglio piazzata. Le regole dei paesi restano in `regole` di `src/world.js`, che si ripassa dopo ogni data e mette in programma le gare di cui si conoscono le due squadre. Le squalifiche di campionato lì non contano. Il giudizio della società arriva alla settimana 50.
 - **Coppe europee: 25 turni infrasettimanali** già collocati (`SETT` e `FASE` in `src/coppe.js`): 8 di preliminari + 17 di Champions (8 di fase campionato, spareggi, ottavi, quarti, semifinali in due gare, finale; formato 2026-27). Le altre 25 sono delle coppe nazionali (`docs/COPPE_NAZIONALI.md`). Tutte finiscono alla settimana 50 e giocano in parallelo.
-- **Scambi**: Serie A 3 retrocesse; Serie B 2 + playoff 3ª-8ª, 3 retrocesse + playout; Premier 3; Championship 2 + playoff 3ª-8ª (formato nuovo dal 2026-27); League One 2 + playoff, 4 retrocesse; League Two 3 + playoff, 2 retrocesse; Brasile 4 su e 4 giù (2 dirette + due spareggi 3ª-6ª e 4ª-5ª).
+- **Scambi**: Serie A 3 retrocesse; Serie B 2 + playoff 3ª-8ª, 3 retrocesse + playout; Serie C 3 + playoff 4ª-7ª, 2 retrocesse + playout; Premier 3; Championship 2 + playoff 3ª-8ª (formato nuovo dal 2026-27); League One 2 + playoff, 4 retrocesse; League Two 3 + playoff, 2 retrocesse; Brasile 4 su e 4 giù (2 dirette + due spareggi 3ª-6ª e 4ª-5ª).
 - **Spagna**: 3 retrocesse; Segunda 2 + playoff 3ª-6ª, 4 retrocesse. **Germania**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto (vale anche tra 2. Bundesliga e 3. Liga), 4 retrocesse dalla 3. Liga. **Francia**: 2 retrocesse + spareggio della 16ª contro chi vince i playoff 3ª-5ª di Ligue 2; la 16ª di Ligue 2 sfida un club delle serie non simulate.
 - **Portogallo**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto, in entrambe le serie. **Olanda**: 2 retrocesse + la 16ª contro chi vince la nacompetitie (3ª-8ª di Eerste Divisie); Eerste Divisie senza retrocessioni; playoff per il posto in Conference League. Stime e semplificazioni in `docs/NUOVO_PAESE.md`.
 - **Squadre B** (`RISERVE`): non salgono nelle serie simulate; se la prima squadra arriva nella loro serie, retrocedono.
@@ -114,6 +115,16 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Championship: si assume che la 3ª trovi in semifinale la peggio piazzata rimasta (da verificare sul regolamento).
 - **Cuscinetto**: club reali dello storico 2005-2026 fuori dalle serie; salgono i più forti con un po' di sorte. Esclusi alcuni club scomparsi (`SCOMPARSE`).
 - Prove: `node src/world_test.js`.
+
+### Serie C italiana (22 dicembre 2026, chiesta dall'utente)
+- **Girone unico di 20 squadre**, non i tre gironi veri; niente seconde squadre. Dati in `src/ita_c.js`: Spezia, Brescia, Ravenna, Bari, Catania, Salernitana, Pescara, Reggiana, Cosenza, Torres, Campobasso, Perugia, Forlì, Gubbio, Livorno, Vis Pesaro, Pro Vercelli, Carpi, Sambenedettese, Foggia. Scelte per seguito, regioni diverse e zone vicine a Pesaro, con abbastanza squadre al livello della Vis Pesaro. «Brescia» è l'attuale Union Brescia, nata dal Feralpisalò (ora in `SCOMPARSE`).
+- **Forze da ClubElo**, tutte e venti vere (21 dicembre 2026): le classifiche dei gironi non sono confrontabili tra loro e servono solo a dividere attacco e difesa. Ampiezza tarata come nelle altre leghe (0,84): gli scarti si stringono un po' e la Vis Pesaro ci guadagna circa 1 punto interno.
+- **Scambi**: con la B 4 e 4 (3 dirette + playoff 4ª-7ª, formato inglese); verso il basso 3 (2 dirette + playout 17ª-18ª), la proporzione vera della C (3 su 20 per girone).
+- **Sotto**: 31 squadre. Undici con Elo vero, ma nessuna vale più della media della C meno 5 punti, quindi Cittadella, Treviso, Lecco, Latina, Crotone, Potenza, Trento, Casertana e AlbinoLeffe sono abbassate; venti con forza **ipotizzata** (`STIMA`), anche Ancona, Fermana, Fano, Maceratese e Rimini.
+- **Blasone**: gli anni fuori da A e B valgono al massimo la forza di oggi. In `blasone.json` i club sotto la C hanno [forza, blasone]. Forze e blasone di A e B non sono cambiati.
+- **Stimati**: cartellini (quelli della B), forma stagionale 5, colori. Coppa Italia: le quattro di C del preliminare escono dalla Serie C del gioco; le altre 16 non partecipano.
+- **Controllo** (`node studi/europa/serie_c.js [anni] [storie]`, pochi secondi): 60 storie di 30 anni, scambi sempre pari; livello della C 42,5 il primo anno, 43,8 negli anni 2-10, 42,9 negli anni 21-30; la B passa da 55,1 a 54,0 (prima saliva a 56,5). Vis Pesaro: 15ª in media nel primo anno, retrocessa nel 29% dei casi (600 storie).
+- Chi guida una squadra che retrocede dalla C deve sceglierne un'altra, come in ogni ultima serie.
 
 ### Tra una stagione e l'altra (`evolve`, `sposta`)
 - **Blasone** (`src/blasone.js`): media delle classifiche 2005-2026, peso dimezzato ogni 10 anni. San Marino non ha dati: blasone = forza iniziale.
@@ -149,7 +160,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Indice ancorato a 15 e 100** (non 0): una squadra a 0 suggerirebbe "non sa giocare".
 - Il divario dentro San Marino è reale (Murata 1V 4N 25P, 20-83) e non va compresso.
 - Punti delle classifiche **al netto delle penalizzazioni amministrative**.
-- **Stemmi** reali nella cartella `stemmi/` (922 squadre su 938), pubblicati per scelta dell'utente: i diritti sono dei club. Per toglierli: `stemmi/LEGGIMI.md`; restano scudetti disegnati con i colori.
+- **Stemmi** reali nella cartella `stemmi/` (937 squadre su 953), pubblicati per scelta dell'utente: i diritti sono dei club. Per toglierli: `stemmi/LEGGIMI.md`; restano scudetti disegnati con i colori.
 - **Bandiere** incorporate come SVG (le emoji non si vedono su Windows; la pagina pubblicata blocca le immagini esterne).
 - **Blasone al 5%** (scelto dall'utente, dicembre 2026): il valore più fedele ai dati; dal 15% in su i dati lo contraddicono e le scalate alla Como o all'Atalanta sparirebbero.
 - **Stagioni allineate**: tutte le leghe (anche Brasile e nordiche) giocano nella stessa annata, senza date reali.

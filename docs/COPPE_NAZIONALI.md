@@ -23,6 +23,7 @@ La finale è sempre gara unica in campo neutro. Le squadre B non giocano. In Por
 ## Semplificazioni
 - **Date**: le coppe occupano solo le settimane lasciate libere dalle europee, quindi alcuni turni cadono qualche settimana prima o dopo il vero. Nessuna squadra ha mai due coppe nella stessa settimana.
 - **Accoppiamenti**: il 2026-27 parte con le squadre vere che entrano più avanti (Italia, Spagna, Portogallo, Olanda, San Marino), ma il sorteggio è del gioco.
+- **Italia**: le quattro di Serie C del preliminare sono prese tra le più forti della C del gioco, con un po' di sorte.
 - **Germania**: entra tutta la 3. Liga (senza squadre B) e le quattro "ultime di 2. Bundesliga" dell'urna bassa sono scelte per forza.
 - **Club aggiunti** (`MINORI`): 82 tra Inghilterra, Francia, Portogallo e Olanda; negli altri paesi bastano quelli già nel gioco. Forza fissa: media dell'ultima serie simulata meno 10 punti. I club retrocessi fuori dalle serie valgono al massimo quella media meno 5. Nelle partite hanno colori e scudetto generici.
 

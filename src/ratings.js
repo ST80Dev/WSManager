@@ -282,6 +282,12 @@ for (const lg of Object.keys(out)){
     gcur:t.gcur,gprev:t.gprev,older:t.older,prev:t.prev
   }))};
 }
+{ // Serie C a girone unico: scarto = ClubElo rispetto alla media delle venti; i gol fatti e subiti decidono solo lo stile (attacco contro difesa)
+  const X=require("./ita_c.js"),el=X.SQUADRE.map(t=>t[1]),m=el.reduce((a,b)=>a+b,0)/el.length,k=K("ITA_C"),mu=X.GOL/2;
+  const st=X.SQUADRE.map(([,,a,b])=>{const r=[[a,1],[b,.5]].filter(x=>x[0]),g=i=>r.reduce((s,[x,w])=>s+w*x[i],mu*N0)/r.reduce((s,[x,w])=>s+w*x[0],N0);return SC*Math.log(g(1)*g(2)/mu/mu)/2}),ms=st.reduce((a,b)=>a+b,0)/st.length;
+  R.ITA_C={level:+(BASE+SC*(LEVEL.ITA_A+(m-ELO.ITA_A)*ELO_TO_LOG)).toFixed(2),k,gap:null,teams:X.SQUADRE.map(([n,e,a,b],i)=>{const q=k*SC*(e-m)*ELO_TO_LOG,s=k*(st[i]-ms);
+    return {n,att:+(q+s).toFixed(1),dif:+(q-s).toFixed(1),qual:+q.toFixed(1),qr:0,gcur:a[0],gprev:b?b[0]:0,older:0,prev:null}})};
+}
 fs.writeFileSync(__dirname+"/ratings.json",JSON.stringify(R));
 
 for(const [n,g] of Object.entries(BOUND))console.log("Divario",n,"per lato:",g.gap.toFixed(3),"| promossa tipica",g.up.toFixed(2),"retrocessa tipica",g.down.toFixed(2),"(dati grezzi",g.raw&&g.raw.toFixed(3),"su",g.games,"partite,",g.detail.length,"squadre)");
