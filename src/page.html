@@ -923,7 +923,7 @@ function renderLive(box){
   var k=Carriera.manca(W),tot=Carriera.totale(v),fine=!k,sup=!!v.sup;
   PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:Carriera.adesso(W),da:da,via:Carriera.daIniziare(W),fine:fine,gh:tot[0],ga:tot[1],mia:v.casa?"h":"a",att:v.att,
     casa:m.h,ospiti:m.a,comp:e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno:e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length,
-    andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,durata:sup||st.fine&&k&&k!=="rig"?124:undefined,diretti:!!e&&!!e.dir,poi:st.fine?k:"",rigori:v.rig,passa:Carriera.passa(W),coppa:!!e&&e.t==="FI",
+    andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,durata:sup||st.fine&&k&&k!=="rig"?124:undefined,diretti:!!e&&!!e.dir,poi:st.fine?k:"",rigori:v.rig,tiratori:v.rig?{h:Campo.tiratori(W,v,"h"),a:Campo.tiratori(W,v,"a")}:undefined,passa:Carriera.passa(W),coppa:!!e&&e.t==="FI",
     fase:v.rig?"Dopo i rigori":fine&&sup?"Dopo i supplementari":k==="rig"?"Si va ai rigori":st.fine&&k&&!sup?"Si va ai supplementari":undefined,
     pag:v.campo?Carriera.pagelle(W):null,mom:fine?Carriera.mom(W):null,
     ev:v.ev.map(function(e){return {m:minuti(e.t),k:e.k,c:e.c,p:e.p,n:e.n,x:e.x,an:e.an,pn:e.pn,por:e.por}}),
