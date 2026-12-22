@@ -15,6 +15,8 @@ Disegno in discussione con l'utente, cominciato il 22 dicembre 2026. Non ancora 
 - **Giovani**: non migliorano per forza. Qualcuno a caso non sboccia; chi gioca poco e rende poco non esprime il potenziale e non aumenta di valore.
 - **Premi fissi**, uguali per tutti, non proporzionati a entrate o uscite.
 - **Rata del prestito fissa**, non legata all'incasso: chi perde e svuota lo stadio paga lo stesso.
+- **Vendita forzata** se la cassa resta sotto zero.
+- **Premi europei alti**: vincere la Champions vale almeno 4-5 volte lo scudetto di Serie A, abbastanza per gran parte di un giocatore sopra 80 (82 = 42 milioni).
 
 ## Proposte da confermare
 - Una cassa sola: quota fissa della società (secondo serie e blasone, già al netto degli stipendi e con la TV compresa) + stadio e merchandising + premi + cessioni - costi di gestione - acquisti - lavori - rata.
@@ -27,9 +29,35 @@ Disegno in discussione con l'utente, cominciato il 22 dicembre 2026. Non ancora 
 - Rifiuto della società: circa un titolare su quattro non è in vendita (rivale diretta, nessun sostituto nel ruolo, uomo simbolo). Si vede prima di offrire e resta uguale per tutta la finestra di mercato.
 - Contro la valanga: offerte del computer per i giocatori dell'utente tra 0,7 e 1,1 volte il valore, e più basse per chi non gioca; i migliori chiedono di andare in club più grandi; quota fissa della neopromossa piena solo al terzo anno.
 - Giovani fino a 23 anni: riuscita nascosta (circa uno su quattro non sboccia, uno su quattro sboccia molto) x minuti giocati x rendimento. Media generale di crescita uguale a oggi, per non spostare i livelli delle leghe.
-- Premi, tabella fissa per competizione e piazzamento, da tarare.
+- Premi (milioni): scudetto 5. Champions 25 in tutto: ingresso 3, vittoria nella fase campionato 0,5 (8 gare), ottavi 2, quarti 3, semifinale 4, finale 4, coppa 5. Europa League 10 (1; 0,2; 0,8; 1,2; 1,6; 1,6; 2,2). Conference 4 (0,4; 0,1 per 6 gare; 0,3; 0,5; 0,6; 0,7; 0,9). Turno preliminare superato 20 mila euro.
 - Contro la caduta: tifosi che calano piano, costi che scendono con la serie.
 - Squadre del computer: solo un budget di mercato, nessuno stadio da gestire.
+
+## Stadio (proposta)
+Quattro lati (tribuna, distinti, due curve) e quattro angoli. Ogni lato ha posti, sedili, copertura, secondo anello.
+
+**Costo base a posto** `c = max(60, 40 x (posti totali / 1000)^0,65)` euro: cresce con la grandezza dello stadio, non con la serie. È anche un freno alla valanga.
+
+| Pezzo | Costo | Settimane | Condizione |
+|---|---|---|---|
+| Curva | 1 c a posto | 4 | |
+| Distinti | 1,5 c | 6 | |
+| Tribuna | 2,2 c | 8 | |
+| Angolo | 1,5 c | 4 | i due lati vicini |
+| Sedili | 0,5 c | 2 | lato chiuso |
+| Copertura | 0,8 c | 6 | sedili |
+| Secondo anello | 1,6 c | 12, lato chiuso | sedili, lato al massimo |
+| Tabellone (3 livelli) | 5% del valore dello stadio | 2 | |
+| Negozi (5 livelli) | 10% | 4 | |
+| Suite (10 per volta) | 10% | 6 | tribuna coperta, 10 mila posti |
+
+Valore dello stadio = c x posti. Massimo senza anello: tribuna e distinti 12 mila, curve 9 mila, angoli mille; l'anello aggiunge il 60% al lato. Totale circa 70 mila.
+
+**Stelle**: curva 1, distinti 2, tribuna 3; sedili +1; copertura +1. Prezzo giusto rispetto alle 3 stelle: 0,5; 0,75; 1; 1,5; 2,2. Prezzo a 3 stelle: Serie A 20 euro, B 11, League Two 7, San Marino 4; sale o scende con classifica, avversaria e tifosi.
+
+**Partenza**: capienza vera dove si trova, altrimenti stimata da blasone e serie.
+
+**Aspetto**: disegno dall'alto, a pezzi, con i colori del club; si tocca un lato per vederlo e ampliarlo.
 
 ## Da risolvere prima del codice
 - Oggi `invecchia` (`src/rosa.js`) fa crescere i giovani solo per età e caso: minuti e rendimento non contano.
