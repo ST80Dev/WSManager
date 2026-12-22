@@ -105,8 +105,8 @@ function migliore(rosa,modulo,assenti,oggi){
 /* chi oggi non può giocare: squalificato (g.q) o infortunato (g.i) */
 function fuori(g){return g.q>0||g.i>0}
 /* la formazione da mandare in campo: senza squalificati e infortunati, scegliendo chi rende di più con la Condizione di oggi */
-function migliorFormazione(rosa,modulo,assenti){
-  return migliore(rosa,modulo,rosa.g.filter(fuori).map(function(g){return g.id}).concat(assenti||[]),true);
+function migliorFormazione(rosa,modulo,assenti,eu){ /* eu = coppa: le squalifiche (g.q) valgono solo in campionato */
+  return migliore(rosa,modulo,rosa.g.filter(eu?function(g){return g.i>0}:fuori).map(function(g){return g.id}).concat(assenti||[]),true);
 }
 /* attacco, difesa e qualità equivalenti di una formazione {modulo, t:[{g,p,l}]}, nella scala interna del motore.
    Il morale (50 = neutro) e la Condizione (100 = riposato) spostano di poco il livello di ciascuno; k (facoltativo) = punti di livello persi per la stanchezza a partita in corso. */

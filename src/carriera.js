@@ -104,10 +104,10 @@ function prendi(W,att,solo){var v=W.live;if(!ATT[att])return;if(solo&&att!==v.at
 /* pagelle fin qui: {h, a}, ognuna null se la squadra non ha una rosa */
 function pagelle(W){var v=W.live;return {h:Campo.pagella(W,v,"h",tempo(v),genCampo(W)),a:Campo.pagella(W,v,"a",tempo(v),genCampo(W))}}
 function tempo(v){return v.sup?1+v.sup.t/3:v.st.t}
-/* cambio da proporre all'utente se sceglie att: {esce:{id,n,p,v}, entra:{id,n,p,v}} oppure null. Non modifica nulla */
+/* mossa da proporre all'utente se sceglie att (Campo.proposta): cambio, modulo nuovo o tutti e due; null se non c'è. Non modifica nulla */
 function proposta(W,att){var v=W.live;return v&&ATT[att]&&!finita(W)&&manca(W)!=="rig"?Campo.proposta(W,v,v.casa?"h":"a",tempo(v),att):null}
 /* l'utente accetta: atteggiamento e cambio insieme */
-function sostituisci(W,att){if(!proposta(W,att))return false;var v=W.live;Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att;return true}
+function sostituisci(W,att){if(!proposta(W,att))return false;var v=W.live;Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att,true);v.att=att;return true}
 /* chi è in campo e chi può entrare, adesso (Campo.distinta); null senza rosa */
 function campo(W){var v=W.live;return v&&Campo.distinta(W,v,v.casa?"h":"a",tempo(v))}
 /* cambio voluto dall'utente, a ogni pausa: al massimo 5, uno in più nei supplementari. null se fatto, altrimenti il motivo */

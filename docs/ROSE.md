@@ -54,6 +54,7 @@ Generatore di 22 giocatori inventati per squadra, coerenti con la forza tarata. 
 - **Indole dei moduli** (`INDOLE`, punti interni spostati tra attacco e difesa): 4-4-2 0; 4-3-3 +1,5; 3-5-2 +0,5; 4-5-1 −1,5; 5-3-2 −2; 3-4-3 +2,5. Chi attacca di più concede di più.
 - **Affiatamento** (`rosa.k`, da 0 a 100 per modulo): 100 con il modulo della squadra, 40 con uno nuovo; sale del 12% di ciò che manca a partita, cala di 0,6 quando non lo si usa. A zero costa 2,5 punti interni in attacco e in difesa, a 40 costa 1,5.
 - **Modulo contro modulo** (`SCONTRO`, solo nella partita seguita): fino a ±1,2 punti interni. Tabella scritta a mano, è una stima: per esempio il 3-5-2 soffre il 4-3-3 e dà fastidio al 4-4-2.
+- **Modulo a partita in corso** (dicembre 2026, richiesta dell'utente): cambiando atteggiamento si propone una mossa che porta a un modulo esistente, mai più uomini in un reparto di quanti ne prevede. Offensivo = modulo più offensivo, difensivo = più difensivo, equilibrato = verso quello di partenza. Se non c'è spostamento da fare, un uomo per uomo; se nessun panchinaro è adatto, si sposta chi è in campo e sa fare quel reparto. Stessa logica per le squadre del computer, che però fanno solo mosse con un cambio. Dopo la mossa valgono indole e modulo contro modulo di quello nuovo; l'affiatamento resta quello del modulo di partenza.
 - **Quanto vale scegliere** (56 stagioni per caso): scegliere ogni volta il modulo migliore invece di tenere sempre lo stesso vale +2,9 punti a stagione per l'Inter, +0,6 per il Torino, +1,9 per il Lecce, con errore di ±1,6. Piccolo, come richiesto.
 
 ## 4. Numeri ottenuti (`node src/rosa_test.js`, 60 semi, 2-4 minuti, in parallelo)
@@ -269,6 +270,8 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 - `passo(W, att, solo)`: `solo` = vero quando non c'è nessuno a cui chiedere, e il cambio tattico si fa da sé.
 - Eventi nuovi in `W.live.ev`: `{t, k:"rosso"|"giallo"|"infortunio"|"cambio", c, g: id, n: nome}`; nei cambi anche `e` e `x`, id e nome di chi esce. I gol hanno `g` e `n`.
 - **Costi**: una stagione simulata passa da circa 0,05 a 3 secondi sul computer di prova; il salvataggio da 217 KB appena creato a circa 1.370 (340 compressi). `carriera_test.js` dura diversi minuti: conviene dividerlo in processi paralleli o ridurre le stagioni.
+- **Proposta**: `Carriera.proposta(W, att)` → `{esce, entra, modulo?:{da, a}}`, oppure `{modulo, sposta:{id, n, da, p}}` senza cambio, oppure `null`. `Carriera.sostituisci(W, att)` la esegue.
+- **Squalifiche**: valgono solo in campionato; nelle coppe lo squalificato gioca e la giornata resta da scontare.
 - **Prove**: `campo_test`, `carriera_test`, `supplementari_test`, `partita_test`, `coppe_test` e `world_test` superate; pagina provata in Chromium a 390 pixel, nessun errore.
 - Restano fuori: cartellini e fatica negli spareggi, e le sostituzioni a mano nella pagina.
 
