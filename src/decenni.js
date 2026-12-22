@@ -1,12 +1,12 @@
 // Prova di lungo periodo sul mondo di gioco vero (world.js): stagioni di fila con spareggi, promozioni, blasone ed evoluzione.
-// Uso: node decenni.js [ITA|ENG|BRA|SMR|tutte] [ripetizioni=30] [anni=60] [scossa]
+// Uso: node decenni.js [ITA|ENG|...|tutte, anche più d'uno: POR,NED] [ripetizioni=30] [anni=60] [scossa]
 "use strict";
 const E=require("./engine.js"),World=require("./world.js"),L=require("./leagues.js")(),F=require("./blasone.json").fuori;
 const quale=process.argv[2]||"tutte",N=+(process.argv[3]||30),Y=+(process.argv[4]||60);
 if(process.argv[5])for(const k in L)L[k].scossa=+process.argv[5];
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))},f=(x,d=1)=>x.toFixed(d);
 function spear(a,b){const k=Object.keys(a).filter(n=>n in b),r=x=>{const q={};k.slice().sort((i,j)=>x[j]-x[i]).forEach((n,i)=>q[n]=i);return q},p=r(a),q=r(b);let d=0;k.forEach(n=>d+=(p[n]-q[n])**2);return 1-6*d/(k.length*(k.length**2-1))}
-const ids=Object.keys(L).filter(k=>quale==="tutte"||k.startsWith(quale)),R={},D={},C={},push=(o,k,v)=>(o[k]=o[k]||[]).push(v);
+const ids=Object.keys(L).filter(k=>quale==="tutte"||quale.split(",").some(q=>k.startsWith(q))),R={},D={},C={},push=(o,k,v)=>(o[k]=o[k]||[]).push(v);
 ids.forEach(k=>{R[k]={};D[k]={};C[k]=[]});
 for(let n=0;n<N;n++){const W=World.nuovo(L,F,5000+n),st={},ch={},q4={};ids.forEach(k=>{st[k]=[];ch[k]=[];q4[k]=[]});
   for(let y=0;y<Y;y++){while(World.settimana(W,L));

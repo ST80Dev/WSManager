@@ -39,4 +39,20 @@ ok("manomissioni rifiutate "+g.map(f=>{const w=cl(a);f(w);return !!C.controlla(w
  while(!w.fine)C.settimana(w,L);if(w.mio.fine&&C.deveScegliere(w)){w.mio.fine.scelta=w.mio.fine.off[0]}const n0=w.mio.n;C.prossima(w,L);
  ok("anno nuovo "+C.controlla(cl(w),L),!C.controlla(cl(w),L)&&!w.mio.nov&&(w.mio.n!==n0||!!w.rose[n0].f)&&C.rosa(w).undici.length===11);
  C.schiera(w,null);ok("ritorno all'automatico",!C.rosa(w).mano&&C.rosa(w).modulo===w.rose[w.mio.n].modulo)}
+// cambi liberi dell'utente e affiatamento
+{const w=World.nuovo(L,F,44);C.scegli(w,L,"Roma");w.mio.regole.cambi=false;let er="",fatti=0,spost=0,gare=0;const K=require(S+"campo.js");
+ C.schiera(w,Object.keys(require(S+"rosa.js").POSTI).find(m=>m!==w.rose.Roma.modulo));const m=C.rosa(w).modulo,a0=C.rosa(w).aff[m],s0=C.rosa(w).aff[w.rose.Roma.modulo];
+ for(let i=0;i<14;i++){C.inizia(w,L);const c=w.live.casa?"h":"a";let k=0;gare++;
+  while(!C.finita(w)){const q=C.campo(w),per=k++===1?5:0; /* cinque cambi tutti nella stessa pausa: nessun limite di interruzioni */
+   if(k===1&&(!C.cambio(w,"x",q.panchina[0].id)||!C.cambio(w,q.campo[0].id,q.panchina.find(x=>x.r!=="P").id)))er="cambio impossibile accettato";
+   for(let j=0;j<per;j++){const x=C.campo(w),es=x.campo.filter(y=>y.p!=="P")[(i+3*j)%9],en=x.panchina.filter(y=>y.r!=="P")[(i+j)%3];if(!en||!x.restano)break;const e=C.cambio(w,es.id,en.id);if(e)er=e;else{fatti++;const z=C.campo(w).campo.find(y=>y.id===en.id);if(!z||C.campo(w).campo.find(y=>y.id===es.id))er="cambio non fatto";if(z.p!==es.p)spost++}}
+   if(C.campo(w).restano===0&&C.cambio(w,C.campo(w).campo[2].id,C.campo(w).panchina[0].id)!=="cambi finiti")er="sesto cambio";
+   const n=C.campo(w).campo;for(const [r,mn] of [["D",3],["C",2],["A",1]])if(n.length===11&&n.filter(y=>y.p===r).length<mn)er="reparto scoperto";
+   if(C.controlla(cl(w),L))er=C.controlla(cl(w),L);C.passo(w,"e")}
+  const mie=w.live.ev.filter(e=>e.k==="cambio"&&e.c===c).length;if(mie>5+!!w.live.sup)er="troppi cambi";C.chiudi(w,L)}
+ const a1=C.rosa(w).aff;ok(`cambi liberi: ${fatti} in ${gare} gare, ${spost} con cambio d'assetto ${er}`,!er&&fatti>40&&spost>0);
+ ok(`affiatamento con il modulo nuovo ${a0} -> ${a1[m]}, con quello della squadra ${s0} -> ${a1[w.rose.Roma.modulo]}`,a1[m]>a0+20&&a1[w.rose.Roma.modulo]<s0);
+ const pre=JSON.stringify(w),p=C.rosa(w,{m:"4-3-3"});ok("prova di un modulo senza cambiarlo: "+[p.att,p.dif,p.avvModulo,p.contro["4-3-3"]],p.modulo==="4-3-3"&&JSON.stringify(w)===pre);
+ // senza la regola "cambi" nessun cambio ordinario automatico
+ C.inizia(w,L);const c=w.live.casa?"h":"a";while(!C.passo(w,"e"));const obb=w.live.ev.filter(e=>e.c===c&&(e.k==="infortunio"||e.k==="rosso")).length;ok("cambi solo dell'utente",w.live.ev.filter(e=>e.k==="cambio"&&e.c===c).length<=2*obb)}
 process.exit(ko?1:0);

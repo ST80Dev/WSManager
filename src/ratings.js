@@ -113,6 +113,10 @@ const LEAGUES = {
   GER_3: { cur: "GER_3_27", prev: ["GER_3_26", "GER_2_26"], older: [["GER_3_25",0.25],["GER_3_24",0.125]] },
   FRA_1: { cur: "FRA_1_27", prev: ["FRA_1_26", "FRA_2_26"], older: [["FRA_1_25",0.25],["FRA_1_24",0.125]] },
   FRA_2: { cur: "FRA_2_27", prev: ["FRA_2_26", "FRA_1_26"], older: [["FRA_2_25",0.25],["FRA_2_24",0.125]] },
+  POR_1: { cur: "POR_1_27", prev: ["POR_1_26", "POR_2_26"], older: [["POR_1_25",0.25],["POR_1_24",0.125]] },
+  POR_2: { cur: "POR_2_27", prev: ["POR_2_26", "POR_1_26"], older: [["POR_2_25",0.25],["POR_2_24",0.125]] },
+  NED_1: { cur: "NED_1_27", prev: ["NED_1_26", "NED_2_26"], older: [["NED_1_25",0.25],["NED_1_24",0.125]] },
+  NED_2: { cur: "NED_2_27", prev: ["NED_2_26", "NED_1_26"], older: [["NED_2_25",0.25],["NED_2_24",0.125]] },
 };
 // passaggi di stagione usati per misurare i divari tra serie adiacenti: [serie superiore, inferiore, stagione nuova, stagione vecchia]
 const TRANSITIONS = {
@@ -125,6 +129,8 @@ const TRANSITIONS = {
   "GER_1|GER_2": [["27","26"],["26","25"],["25","24"]],
   "GER_2|GER_3": [["27","26"],["26","25"],["25","24"]],
   "FRA_1|FRA_2": [["27","26"],["26","25"],["25","24"]],
+  "POR_1|POR_2": [["27","26"],["26","25"],["25","24"]],
+  "NED_1|NED_2": [["27","26"],["26","25"],["25","24"]],
 };
 
 let CAL={}; try{CAL=JSON.parse(fs.readFileSync(__dirname+"/calib.json"))}catch(e){}
@@ -206,7 +212,9 @@ const LEVEL = {
 // Championship e Serie B: medie ricalcolate includendo Bolton e le quattro neopromosse in B che il sito elencava in C.
 const ELO = { ITA_A:1739, ITA_B:1542, ENG_1:1838, ENG_2:1606, ENG_3:1493, ENG_4:1388, BRA_A:1718, BRA_B:1611,
   // Spagna, Germania e Francia: clubelo.com/Ranking del 21 dicembre 2026 (studi/europa). GER_3: 1478 su 17 squadre, corretto per le tre neopromosse assenti (stimate 1430)
-  ESP_1:1766, ESP_2:1618, GER_1:1751, GER_2:1594, GER_3:1471, FRA_1:1715, FRA_2:1541 };
+  ESP_1:1766, ESP_2:1618, GER_1:1751, GER_2:1594, GER_3:1471, FRA_1:1715, FRA_2:1541,
+  // Portogallo e Olanda: stessa pagina e stessa data, medie su tutte le squadre della serie
+  POR_1:1597, POR_2:1423, NED_1:1562, NED_2:1318 };
 const ELO_SMR_TOP3 = { names:["Virtus","La Fiorita","Tre Fiori"], mean:(1136+1102+966)/3 }; // solo 3 club coperti, dati 2025
 const ELO_TO_LOG = 0.25/100;
 for (const lg of Object.keys(ELO)) if (lg!=="ITA_A") LEVEL[lg] = LEVEL.ITA_A + (ELO[lg]-ELO.ITA_A)*ELO_TO_LOG;
