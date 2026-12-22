@@ -107,7 +107,7 @@ function tempo(v){return v.sup?1+v.sup.t/3:v.st.t}
 /* cambio da proporre all'utente se sceglie att: {esce:{id,n,p,v}, entra:{id,n,p,v}} oppure null. Non modifica nulla */
 function proposta(W,att){var v=W.live;return v&&ATT[att]&&!finita(W)&&manca(W)!=="rig"?Campo.proposta(W,v,v.casa?"h":"a",tempo(v),att):null}
 /* l'utente accetta: atteggiamento e cambio insieme */
-function sostituisci(W,att){if(!proposta(W,att))return false;var v=W.live;Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att;return true}
+function sostituisci(W,att){if(!proposta(W,att))return false;var v=W.live;Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att,true);v.att=att;return true}
 /* chi è in campo e chi può entrare, adesso (Campo.distinta); null senza rosa */
 function campo(W){var v=W.live;return v&&Campo.distinta(W,v,v.casa?"h":"a",tempo(v))}
 /* cambio voluto dall'utente, a ogni pausa: al massimo 5, uno in più nei supplementari. null se fatto, altrimenti il motivo */

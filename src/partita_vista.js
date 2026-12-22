@@ -296,7 +296,8 @@ function mostra(box,D,Az){
   }
   /* a chi cambia atteggiamento si propone il cambio che lo accompagna: decide lui */
   function consiglia(a){
-    var q=Az.proposta&&Az.proposta(a),d=P.scelte.querySelector(".consiglio");if(d)d.remove();if(!q)return;
+    var q=Az.proposta&&Az.proposta(a),d=P.scelte.querySelector(".consiglio");if(d)d.remove();
+    if(!q){if(Az.proposta&&D.restano){d=document.createElement("div");d.className="consiglio";d.setAttribute("role","status");d.innerHTML='<span><small>Nessun cambio da consigliare: in panchina non c\u2019è un uomo adatto</small></span>';P.scelte.appendChild(d)}return}
     /* modulo che ne risulta: quello indicato dal gioco, altrimenti contato sui reparti dopo il cambio */
     var Q=D.pag&&D.pag[D.mia],mo=q.modulo||null,L=(q.esce&&q.entra?[q]:[]).concat(q.altri||[]);
     if(!mo&&Q){var k=schieramento(Q,D.m),da=mod(k);L.forEach(function(y){if(k[y.esce.p]!==undefined)k[y.esce.p]--;if(k[y.entra.p]!==undefined)k[y.entra.p]++});if(mod(k)!==da)mo={da:da,a:mod(k)}}

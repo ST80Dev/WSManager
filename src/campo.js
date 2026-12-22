@@ -141,16 +141,28 @@ function ordinari(rosa,I,S,t,o){
   return fatti;
 }
 /* cambio che segue la scelta di gioco: per attaccare più uomini avanti, per difendere più uomini dietro, per l'equilibrio si torna all'assetto di partenza.
+   In undici si passa solo tra i moduli di Rosa.MODULI (mai un 3-3-4); tornando all'equilibrio ci si riavvicina al modulo di partenza.
+   uomo = lo decide l'utente: se l'assetto non deve cambiare si propone comunque un cambio uomo per uomo, il più stanco.
    Restituisce {i, g, p} oppure null */
-function tattico(rosa,I,S,t,att){
-  var v=verso(att),torna=!v;if(torna)v=S.s[0]>.5?-1:S.s[0]<-.5?1:0;
+function schema(S,da,a){return ["D","C","A"].map(function(p){return conta(S,p)+(p===a)-(p===da)}).join("-")}
+function lontano(S,da,a){var M=Rosa.MODULI[S.m],k=schema(S,da,a).split("-");return Math.abs(k[0]-M.D)+Math.abs(k[1]-M.C)+Math.abs(k[2]-M.A)}
+function tattico(rosa,I,S,t,att,uomo){return sposta(rosa,I,S,t,att,uomo)||(uomo&&t>.1&&S.r>0?pari(rosa,I,S,t,att):null)}
+function pari(rosa,I,S,t,att){
+  var v=verso(att),B=panchina(rosa,S),c=[];
+  S.t.forEach(function(x,i){var p=x[1],g=I[x[0]];if(p==="P"||x[2]>0)return;var q=adatto(I,g,p,v,x[3])-fiato(g,x[2],t);
+    B.forEach(function(b){if(b.r===p||b.r2===p)c.push({i:i,g:b,p:p,v:adatto(I,b,p,v,x[3])-q})})});
+  var m=migliore(c,function(y){return y.v});return m&&m.v>-5?m.x:null;
+}
+/* per tornare al modulo di partenza all'utente si propone anche un uomo parecchio più debole: decide lui */
+function sposta(rosa,I,S,t,att,uomo){
+  var v=verso(att),torna=!v;if(torna&&(Math.abs(S.s[0])>.5||S.t.length===11&&lontano(S)))v=S.s[0]>0?-1:S.s[0]<0?1:0;
   if(!v||S.r<1||S.s[0]*v>(torna?0:1.7))return null; /* al massimo due spostamenti nello stesso verso */
   var B=panchina(rosa,S),c=[],M={D:3,C:2,A:1};
   (v>0?[["D","A",2],["C","A",1],["D","C",0]]:[["A","D",2],["A","C",1],["C","D",1]]).forEach(function(k){
-    if(conta(S,k[0])<=M[k[0]])return;
+    if(conta(S,k[0])<=M[k[0]]||S.t.length===11&&!Rosa.MODULI[schema(S,k[0],k[1])]||torna&&lontano(S,k[0],k[1])>=lontano(S))return;
     S.t.forEach(function(x,i){if(x[1]!==k[0]||x[2]>0)return;var q=Rosa.oggi(I[x[0]],x[1],x[3])-fiato(I[x[0]],x[2],t);
       B.forEach(function(b){if(b.r===k[1])c.push({i:i,g:b,p:k[1],v:Rosa.oggi(b,k[1],x[3])-q+k[2]})})})});
-  var m=migliore(c,function(y){return y.v});return m&&m.v>-5?m.x:null;
+  var m=migliore(c,function(y){return y.v});return m&&m.v>(uomo&&torna?-15:-5)?m.x:null;
 }
 /* dopo un rosso o un infortunio senza cambio: ci vuole un portiere e almeno tre difensori */
 function ripara(rosa,I,S,t){
@@ -264,13 +276,15 @@ function marcatore(W,v,c,t,r){
 function subiti(v,c){return v.ev.filter(function(e){return e.k==="gol"&&e.c!==c}).map(function(e){return {m:min(e.t),pap:!!e.pp}})}
 function parati(v,c){return (v.stat?v.stat.ti:[]).filter(function(x){return x.e==="p"&&x.c!==c}).map(function(x){return x.m})}
 /* cambio suggerito alla squadra dell'utente se passa all'atteggiamento att, senza farlo: {esce:{id,n,p,v}, entra:{…}} o null */
+/* cambio da proporre all'utente per l'atteggiamento att: {esce, entra, modulo: {da, a} se cambia} oppure null */
 function proposta(W,v,c,t,att){
-  var S=v.campo&&v.campo[c];if(!S)return null;var rosa=rosaDi(W,S.n),I=indice(rosa),x=tattico(rosa,I,S,t,att);if(!x)return null;
-  var e=I[S.t[x.i][0]],p=S.t[x.i][1];return {esce:{id:e.id,n:e.n,p:p,v:Math.round(Rosa.oggi(e,p,S.t[x.i][3])-fiato(e,S.t[x.i][2],t))},entra:{id:x.g.id,n:x.g.n,p:x.p,v:Math.round(Rosa.oggi(x.g,x.p,S.t[x.i][3]))}};
+  var S=v.campo&&v.campo[c];if(!S)return null;var rosa=rosaDi(W,S.n),I=indice(rosa),x=tattico(rosa,I,S,t,att,true);if(!x)return null;
+  var e=I[S.t[x.i][0]],p=S.t[x.i][1],m=p===x.p?null:{da:schema(S),a:schema(S,p,x.p)};return {modulo:m,esce:{id:e.id,n:e.n,p:p,v:Math.round(Rosa.oggi(e,p,S.t[x.i][3])-fiato(e,S.t[x.i][2],t))},entra:{id:x.g.id,n:x.g.n,p:x.p,v:Math.round(Rosa.oggi(x.g,x.p,S.t[x.i][3]))}};
 }
-function tattica(W,v,c,t,att){
-  var S=v.campo&&v.campo[c];if(!S)return false;var rosa=rosaDi(W,S.n),I=indice(rosa),x=tattico(rosa,I,S,t,att);if(!x)return false;
-  mostra(v,I,t,c,[cambia(S,x.i,x.g,x.p,t,true)]);return true;
+/* uomo = l'ha accettato l'utente: stesso cambio di proposta */
+function tattica(W,v,c,t,att,uomo){
+  var S=v.campo&&v.campo[c];if(!S)return false;var rosa=rosaDi(W,S.n),I=indice(rosa),x=tattico(rosa,I,S,t,att,uomo);if(!x)return false;
+  mostra(v,I,t,c,[cambia(S,x.i,x.g,x.p,t,x.p!==S.t[x.i][1])]);return true;
 }
 /* chi è in campo e chi può entrare per il lato c al tempo t: {restano, modulo, campo:[{id,n,p,l,v,da,giallo}], panchina:[{id,n,r,r2,l,v}], usciti:[{id,n,da,a}]} */
 function distinta(W,v,c,t){
