@@ -1,26 +1,26 @@
-Matías Dituro|ARG|1987-05-08|P|||15 14 16* 1 1 1 13 14|||S
-Alejandro Iturbe|ESP|2003-09-02|P|||15 12 11 1 1 1 13 11|||
-Kevin Lomónaco|ARG|2002-01-08|D||C|1 16 12 11 8 13 16 13|||S
-Víctor Chust|ESP|2000-03-05|D||C|1 16 12 10 6 12 14 11|||
-Pedro Bigas|ESP|1990-05-15|D||C|1 17 15 10 6 6 14 16*|||
-Bambo Diaby|ESP|1997-12-17|D||C|1 14 9 7 5 11 17* 10|||
-Matía Barzic|CRO|2004-05-31|D|C|DC|1 14 11 10 6 14 14 10|||
-Roy Revivo|ISR|2003-05-22|D|C|S|1 15 12 12 10 16 12 13|g1||
-Rubén Sánchez|ESP|2001-02-04|D||D|1 14 10 10 6 15 12 10|||
-Buba Sangaré|ESP|2007-08-06|C|D|D|1 15 14 13 13 18 15 11|g2||S
-Germán Valera|ESP|2002-03-16|C|A|SD|1 11 16 18 11 17* 9 12|g1||S
-Marc Aguado|ESP|2000-02-22|C||C|1 16 17 15 8 9 12 13|||
-Federico Redondo|ARG|2003-01-18|C||C|1 18 17 12 7 10 16 11|g1||
-Martim Neto|POR|2003-01-14|C||C|1 15 15 14 12 12 16 10|g1||
-Gonzalo Villar|ESP|1998-03-23|C||C|1 12 17 17 8 9 10 10|||
-Thomas Lemar|FRA|1995-11-12|C|A|CS|1 10 18 18 12 11 10 9|g1||
-Facundo Buonanotte|ARG|2004-12-23|C|A|CD|1 9 16 18 16 15 10 10|g1||
-Grady Diangana|COD|1998-04-19|C|A|SD|1 11 12 18 13 16 12 10|||
-Tete Morente|ESP|1996-12-04|C|A|DS|1 12 13 17 11 17 11 12|||
-Josan|ESP|1989-12-03|C|A|D|1 13 14 11 10 11 10 14|||R
-Ali Houary|MAR|2005-08-05|C||C|1 11 13 16 10 12 10 10|||R
-Fer Niño|ESP|2000-10-24|A||C|1 8 10 12 16* 15 18 12|g4||S
-Ezequiel Ponce|ARG|1997-03-29|A||C|1 7 10 12 15 10 18 11|||
-Lucas Cepeda|CHI|2002-10-31|A|C|SD|1 8 12 14 14 15 10 10|||
-Abiel Osorio|ARG|2002-06-13|A||C|1 7 10 12 15 13 14 10|g1||
-Adam Boayar|MAR|2005-10-13|A||C|1 7 10 12 12 12 15 9|||
+Matías Dituro|ARG|1987-05-08|P|||15 14 16* 1 1 1 13 14||Goalkeeper|S
+Alejandro Iturbe|ESP|2003-09-02|P|||15 12 11 1 1 1 13 11||Goalkeeper|
+Kevin Lomónaco|ARG|2002-01-08|D||C|1 16 12 11 8 13 16 13||Centre-back|S
+Víctor Chust|ESP|2000-03-05|D||C|1 16 12 10 6 12 14 11||Centre-back|
+Pedro Bigas|ESP|1990-05-15|D||C|1 17 15 10 6 6 14 16*||Defender, midfielder|
+Bambo Diaby|ESP|1997-12-17|D||C|1 14 9 7 5 11 17* 10||Centre-back|
+Matía Barzic|CRO|2004-05-31|D|C|DC|1 14 11 10 6 14 14 10||Centre-back|
+Roy Revivo|ISR|2003-05-22|D|C|S|1 15 12 12 10 16 12 13|g1|Left-back|
+Rubén Sánchez|ESP|2001-02-04|D||D|1 14 10 10 6 15 12 10||Right-back|
+Buba Sangaré|ESP|2007-08-06|C|D|D|1 15 14 13 13 18 15 11|g2|Right-back|S
+Germán Valera|ESP|2002-03-16|C|A|SD|1 11 16 18 11 17* 9 12|g1|Winger|S
+Marc Aguado|ESP|2000-02-22|C||C|1 16 17 15 8 9 12 13||Midfielder|
+Federico Redondo|ARG|2003-01-18|C||C|1 18 17 12 7 10 16 11|g1|Defensive midfielder|
+Martim Neto|POR|2003-01-14|C||C|1 15 15 14 12 12 16 10|g1|Midfielder|
+Gonzalo Villar|ESP|1998-03-23|C||C|1 14 16 17 8 9 10 10||Central midfielder|
+Thomas Lemar|FRA|1995-11-12|C|A|CS|1 11 18 18 12 11 9 9|g1|Midfielder, winger|
+Facundo Buonanotte|ARG|2004-12-23|C|A|CD|1 10 16 18 15 15 10 10|g1|Attacking midfielder, winger|
+Grady Diangana|COD|1998-04-19|C|A|SD|1 11 12 18 12 16 12 10||Attacking midfielder, winger|
+Tete Morente|ESP|1996-12-04|C|A|DS|1 13 12 17 11 17 11 12||Winger|
+Josan|ESP|1989-12-03|C|A|D|1 13 14 11 10 11 10 14||Winger|R
+Ali Houary|MAR|2005-08-05|C||C|1 12 13 15 10 12 10 10||Attacking midfielder, winger|R
+Fer Niño|ESP|2000-10-24|A||C|1 8 10 12 16* 15 18 12|g4|Forward|S
+Ezequiel Ponce|ARG|1997-03-29|A||C|1 7 10 12 15 10 17 11||Forward|
+Lucas Cepeda|CHI|2002-10-31|A|C|SD|1 8 12 14 14 15 10 10||Forward|
+Abiel Osorio|ARG|2002-06-13|A||C|1 7 10 11 15 13 15 10|g1|Forward|
+Adam Boayar|MAR|2005-10-13|C|A|C|1 9 12 14 14 14 15 9||Attacking midfielder|

@@ -1,24 +1,24 @@
-David Soria|ESP|2000-01-01|P|||18* 14 12 1 1 1 15 15|||S
-Jiří Letáček|CZE|2000-01-01|P|||14 11 10 1 1 1 15 10|||
-Dakonam Djené|TOG|2000-01-01|D|C|C|1 18* 11 11 5 14 13 18*|||S
-Zaid Romero|ARG|2000-01-01|D||C|1 16 10 9 8 10 19* 13|||
-Abdel Abqar|MAR|2000-01-01|D||C|1 16 10 9 6 12 17 14|||
-Sebastián Boselli|URU|2000-01-01|D||C|1 15 12 10 6 13 16 12|||
-Saba Sazonov|GEO|2000-01-01|D||C|1 14 10 8 5 11 17 11|||
-Jean Ives Valou|CIV|2000-01-01|D||C|1 12 9 8 4 13 15 9|||R
-Dani Carvajal|ESP|2000-01-01|D||D|1 17 18 13 8 8 12 17*|||
-Kiko Femenía|ESP|2000-01-01|D||DS|1 15 15 11 7 14 10 14|||
-Andrés García|ESP|2000-01-01|D|C|D|1 14 11 11 10 16 13 11|||
-Johan Mojica|COL|2000-01-01|D||S|1 14 15 13 7 17 14 14|||S
-Davinchi|ESP|2000-01-01|D||S|1 15 10 12 6 15 13 12|||
-Mario Martín|ESP|2000-01-01|C||C|1 17 15 12 10 12 16 13|||
-Francho Serrano|ESP|2000-01-01|C||C|1 15 16 15 12 13 14 15|||S
-Orel Mangala|BEL|2000-01-01|C||C|1 17 12 16 8 12 17 10|g1||
-Nemanja Gudelj|SRB|2000-01-01|C|D|C|1 18 17 10 8 6 17 14|||
-Ramon Terrats|ESP|2000-01-01|C||C|1 14 14 14 12 12 13 11|||
-Christantus Uche|NGA|2000-01-01|C|A|C|1 15 11 13 13 15 19* 12|||
-Borja Mayoral|ESP|2000-01-01|A||C|1 9 12 16 15* 11 11 15|||S
-Martín Satriano|URU|2000-01-01|A||C|1 11 10 12 13 12 15 15*|g2||
-Enes Ünal|TUR|2000-01-01|A||C|1 7 11 14 14 7 15 11|g1||
-Iván Azón|ESP|2000-01-01|A||C|1 8 9 11 13 12 16 12|||
-Juanmi|ESP|2000-01-01|A||C|1 7 10 13 12 10 7 10|||R
+David Soria|ESP|1993-04-04|P|||18* 14 12 1 1 1 15 15||Goalkeeper|S
+Jiří Letáček|CZE|1999-01-09|P|||14 11 9 1 1 1 15 10||Goalkeeper|
+Dakonam Djené|TOG|1991-12-31|D|C|CD|1 18* 11 11 5 14 13 18*||Centre-back, defensive midfielder, right-back|S
+Zaid Romero|ARG|1999-12-15|D||C|1 16 10 9 8 10 19* 13||Centre-back|
+Abdel Abqar|MAR|1999-03-10|D||C|1 16 10 9 6 12 17 14||Centre-back|
+Sebastián Boselli|URU|2003-12-04|D||C|1 15 12 10 6 13 16 12||Defender|
+Saba Sazonov|GEO|2002-02-01|D||C|1 14 10 8 5 11 17 11||Centre-back|
+Jean Ives Valou|CIV|2005-12-22|D||C|1 12 9 8 4 13 15 9||Centre-back|R
+Dani Carvajal|ESP|1992-01-11|D||D|1 17 18 13 8 8 12 17*||Right-back|
+Kiko Femenía|ESP|1991-02-02|D||DS|1 15 15 11 7 14 10 14||Right-back|
+Andrés García|ESP|2003-02-07|D|C|D|1 14 11 11 10 16 13 11||Right-back, winger|
+Johan Mojica|COL|1992-08-21|D||S|1 14 15 13 7 17 14 14||Left-back|S
+Davinchi|ESP|2007-10-16|D||S|1 15 10 12 6 15 13 12||Left-back|
+Mario Martín|ESP|2004-03-05|C||C|1 17 15 12 10 12 16 13||Midfielder|
+Francho Serrano|ESP|2001-10-17|C||C|1 15 16 15 12 13 14 15||Midfielder|S
+Orel Mangala|BEL|1998-03-18|C||C|1 17 12 16 8 12 17 10|g1|Defensive midfielder|
+Nemanja Gudelj|SRB|1991-11-16|C|D|C|1 18 17 10 8 6 17 14||Defensive midfielder, centre-back|
+Ramon Terrats|ESP|2000-10-18|C||C|1 14 14 14 12 12 13 11||Central midfielder|
+Christantus Uche|NGA|2003-05-19|C|A|C|1 15 11 13 13 15 19* 12||Forward|
+Borja Mayoral|ESP|1997-04-05|A||C|1 9 12 16 15* 11 11 15||Striker|S
+Martín Satriano|URU|2001-02-20|A||C|1 11 11 11 13 12 15 15*|g2|Forward|
+Enes Ünal|TUR|1997-05-10|A||C|1 7 11 14 14 7 15 11|g1|Striker|
+Iván Azón|ESP|2002-12-24|A||C|1 8 9 11 13 12 16 12||Forward|
+Juanmi|ESP|1993-05-20|A||C|1 7 11 12 13 9 7 10||Forward|R

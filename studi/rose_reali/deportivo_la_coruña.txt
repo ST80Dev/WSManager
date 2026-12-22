@@ -1,26 +1,26 @@
-Leo Román|ESP|2000-01-01|P|||16* 12 12 1 1 1 13 13|||S
-Germán Parreño|ESP|2000-01-01|P|||14 11 11 1 1 1 10 12|||
-Álvaro Fernández|ESP|2000-01-01|P|||12 11 11 1 1 1 15 10|||R
-José María Giménez|URU|2000-01-01|D||C|1 17* 14 11 10 9 16 17*|||S
-Lucas Noubi|BEL|2000-01-01|D||CD|1 14 11 11 5 13 15 12|||
-Dani Barcia|ESP|2000-01-01|D||SC|1 14 12 10 5 12 14 12|||
-Miguel Loureiro|ESP|2000-01-01|D||CD|1 15 10 9 6 10 14 14|||
-Arnau Comas|ESP|2000-01-01|D||C|1 14 11 9 6 11 15 11|||
-Bright Ede|POL|2000-01-01|D||C|1 12 10 8 5 12 17 10|||
-Adrià Altimira|ESP|2000-01-01|D|C|D|1 14 12 11 8 17 11 12|||
-Ximo Navarro|ESP|2000-01-01|D||D|1 14 10 9 5 9 12 14|||R
-Angeliño|ESP|2000-01-01|D|C|S|1 13 20* 14 12 15 10 14|||S
-Giacomo Quagliata|ITA|2000-01-01|D||S|1 12 12 10 7 14 15 12|||
-Marc Casadó|ESP|2000-01-01|C||C|1 18 18 15 6 11 12 18*|||S
-Diego Villares|ESP|2000-01-01|C||C|1 16 15 12 11 12 15 16|g2||S
-Lorenzo Amatucci|ITA|2000-01-01|C||C|1 15 16 12 8 12 12 13|||
-Mario Soriano|ESP|2000-01-01|C|A|C|1 11 16 17 12 12 9 13|g1||
-Jonathan Asp Jensen|DEN|2000-01-01|C|A|C|1 9 16 16 12 12 10 10|||
-Riki|ESP|2000-01-01|C||C|1 15 13 11 9 11 14 13|||
-David Mella|ESP|2000-01-01|C|A|D|1 11 12 18 11 18* 11 12|||
-Luismi Cruz|ESP|2000-01-01|C|A|D|1 9 16 15 12 15 9 11|g1||
-Yeremay Hernández|ESP|2000-01-01|A|C|S|1 7 14 19* 13 15 9 12|g1||S
-Pierre-Emerick Aubameyang|GAB|2000-01-01|A||C|1 6 12 14 17* 13 10 14|g2||S
-Adama Traoré|ESP|2000-01-01|A|C|D|1 8 11 14 8 20* 19* 9|||
-Zakaria Eddahchouri|NED|2000-01-01|A||C|1 6 9 12 13 14 15 11|g1||
-Bil Nsongo|CMR|2000-01-01|A||C|1 7 9 10 13 13 15 11|g1||
+Leo Román|ESP|2000-07-06|P|||16* 12 12 1 1 1 13 13||Goalkeeper|S
+Germán Parreño|ESP|1993-02-16|P|||14 11 11 1 1 1 10 12||Goalkeeper|
+Álvaro Fernández|ESP|1998-04-13|P|||12 11 11 1 1 1 14 10||Goalkeeper|R
+José María Giménez|URU|1995-01-20|D||C|1 17* 14 11 10 9 16 17*||Centre-back|S
+Lucas Noubi|BEL|2005-01-15|D||CD|1 14 11 11 5 13 15 12||Centre-back|
+Dani Barcia|ESP|2003-01-19|D||SC|1 14 12 10 5 12 14 12||Centre-back|
+Miguel Loureiro|ESP|1996-11-21|D||CD|1 14 11 9 6 10 15 14||Right-back|
+Arnau Comas|ESP|2000-04-11|D||C|1 14 11 9 6 11 15 11||Centre-back|
+Bright Ede|POL|2007-02-18|D||C|1 12 10 8 5 12 17 10||Centre-back|
+Adrià Altimira|ESP|2001-03-28|D|C|D|1 14 12 11 8 17 11 12||Right-back, right winger|
+Ximo Navarro|ESP|1990-01-23|D||D|1 14 10 9 5 9 12 14||Right-back|R
+Angeliño|ESP|1997-01-04|D|C|S|1 13 20* 14 12 15 10 14||Left wing-back, left-back|S
+Giacomo Quagliata|ITA|2000-02-19|D||S|1 12 12 10 7 14 15 12||Left-back|
+Marc Casadó|ESP|2003-09-14|C||C|1 18 17 16 7 11 12 18*||Defensive midfielder|S
+Diego Villares|ESP|1996-06-17|C||C|1 16 15 12 11 12 15 16|g2|Midfielder|S
+Lorenzo Amatucci|ITA|2004-02-05|C||C|1 16 15 13 8 12 12 13||Midfielder|
+Mario Soriano|ESP|2002-04-22|C|A|CS|1 11 16 16 12 12 9 13|g1|Winger|
+Jonathan Asp Jensen|DEN|2006-01-14|C|A|C|1 9 16 16 12 12 10 10|||
+Riki|ESP|1997-09-25|C||C|1 15 13 11 9 10 14 13||Midfielder|
+David Mella|ESP|2005-05-23|C|A|D|1 11 12 18 11 18* 11 12||Winger|
+Luismi Cruz|ESP|2001-05-23|C|A|D|1 9 16 15 12 15 9 11|g1|Winger|
+Yeremay Hernández|ESP|2002-12-10|A|C|S|1 7 14 19* 13 15 9 12|g1|Winger|S
+Pierre-Emerick Aubameyang|GAB|1989-06-18|A||C|1 6 12 14 17* 13 10 14|g2|Striker|S
+Adama Traoré|ESP|1996-01-25|A|C|D|1 8 11 14 7 20* 19* 9||Right winger|
+Zakaria Eddahchouri|NED|2000-05-11|A||C|1 6 9 12 13 14 15 11|g1|Striker, attacking midfielder|
+Bil Nsongo|CMR|2004-09-21|A||C|1 7 9 11 12 14 15 11|g1|Forward|

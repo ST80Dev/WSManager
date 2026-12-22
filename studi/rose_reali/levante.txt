@@ -1,24 +1,24 @@
-Mathew Ryan|AUS|2000-01-01|P|||16* 14 14 1 1 1 11 15|||S
-Pablo Campos|ESP|2000-01-01|P|||13 12 14 1 1 1 14 10|||
-Alejandro Primo|ESP|2000-01-01|P|||11 10 10 1 1 1 12 8|||R
-Adrián de la Fuente|ESP|2000-01-01|D||C|1 16 11 10 9 11 16 12|g2||S
-Aïssa Mandi|ALG|2000-01-01|D||CD|1 16 15 11 7 8 14 14|||
-Jorge Cabello|ESP|2000-01-01|D||C|1 14 14 10 6 12 14 11|||
-Ifeanyi Ndukwe|AUT|2000-01-01|D||C|1 14 10 9 7 11 17* 9|g1||
-Axel Tape|FRA|2000-01-01|D|C|CD|1 14 12 11 6 13 14 9|||
-Jeremy Toljan|GER|2000-01-01|D||D|1 14 15 12 10 14 14 12|||
-Manu Sánchez|ESP|2000-01-01|D|C|S|1 14 14 12 10 14 14 13|||
-Víctor García|ESP|2000-01-01|D||D|1 12 13 12 8 16 12 10|||
-Nacho Pérez|ESP|2000-01-01|D||S|1 12 11 11 7 15 12 9|g1||R
-Hugo Sotelo|ESP|2000-01-01|C||C|1 16 17 15 9 11 11 11|||
-Oriol Rey|ESP|2000-01-01|C||C|1 17 17 12 8 9 15 13|||
-Jon Ander Olasagasti|ESP|2000-01-01|C||C|1 12 17 17 16 12 11 13|g1||S
-Enzo Bardeli|FRA|2000-01-01|C||C|1 14 15 14 14 12 14 10|g1||
-Thiago Fernández|ARG|2000-01-01|C|A|S|1 9 16 18 12 16 8 10|||
-Dani Requena|ESP|2000-01-01|C||C|1 11 15 15 11 15 9 10|g1||
-Paco Cortés|ESP|2000-01-01|C|A|D|1 10 13 16 13 15 10 9|||
-Roger Brugué|ESP|2000-01-01|C|A|SD|1 13 14 17 18 18 12 15|g5||S
-Karl Etta Eyong|CMR|2000-01-01|A||C|1 7 11 13 16 18 16 12|g1||S
-Iván Romero|ESP|2000-01-01|A||C|1 8 11 13 15 15 14 15*|g3||
-Petar Ratkov|SRB|2000-01-01|A||C|1 6 11 12 18 12 18* 12|||S
-Yanis Musuayi|BEL|2000-01-01|A||C|1 5 9 11 14 15 14 8|||
+Mathew Ryan|AUS|1992-04-08|P|||16* 14 14 1 1 1 11 15||Goalkeeper|S
+Pablo Campos|ESP|2002-04-28|P|||13 12 14 1 1 1 14 10||Goalkeeper|
+Alejandro Primo|ESP|2004-07-10|P|||11 10 10 1 1 1 12 8||Goalkeeper|R
+Adrián de la Fuente|ESP|1999-02-26|D||C|1 16 11 10 9 11 16 12|g2|Centre-back|S
+Aïssa Mandi|ALG|1991-10-22|D||CD|1 16 15 11 7 8 14 14||Centre-back|
+Jorge Cabello|ESP|2004-04-25|D||C|1 14 14 10 6 12 14 11||Centre-back|
+Ifeanyi Ndukwe|AUT|2008-03-03|D||C|1 14 10 9 7 11 17* 9|g1|Centre-back|
+Axel Tape|FRA|2007-08-10|D|C|CD|1 14 12 11 6 13 14 9|||
+Jeremy Toljan|GER|1994-08-08|D||D|1 14 15 12 10 14 14 12||Right-back|
+Manu Sánchez|ESP|2000-08-24|D|C|S|1 14 14 12 10 14 14 13||Left-back|
+Víctor García|ESP|1997-09-16|D||D|1 12 13 12 8 16 12 10||Right-back, winger|
+Nacho Pérez|ESP|2008-08-29|D||D|1 12 11 11 7 15 12 9|g1|Right-back|R
+Hugo Sotelo|ESP|2003-12-19|C||C|1 16 17 15 9 11 11 11||Central midfielder|
+Oriol Rey|ESP|1998-02-25|C||C|1 17 17 12 8 9 15 13||Defensive midfielder, centre-back|
+Jon Ander Olasagasti|ESP|2000-08-16|C||C|1 12 17 17 16 12 11 13|g1|Midfielder|S
+Enzo Bardeli|FRA|2001-04-11|C||C|1 14 15 14 14 12 14 10|g1|Midfielder|
+Thiago Fernández|ARG|2004-04-03|C|A|S|1 9 16 18 12 16 8 10||Left winger|
+Dani Requena|ESP|2004-02-12|C||C|1 11 15 15 11 15 9 10|g1|Midfielder|
+Paco Cortés|ESP|2007-08-11|C|A|D|1 10 13 16 13 15 10 9||Winger|
+Roger Brugué|ESP|1996-11-04|C|A|SD|1 13 14 17 18 18 12 15|g5|Winger|S
+Karl Etta Eyong|CMR|2003-10-14|A||C|1 7 11 13 16 18 16 12|g1|forward|S
+Iván Romero|ESP|2001-04-10|A||C|1 8 11 13 15 15 14 15*|g3|Striker|
+Petar Ratkov|SRB|2003-08-18|A||C|1 6 11 12 18 12 18* 12||Centre-forward|S
+Yanis Musuayi|BEL|2007-06-26|A||C|1 5 9 11 14 15 14 8||Forward|

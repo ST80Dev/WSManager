@@ -26,6 +26,7 @@ Forza di squadra e risultati non cambiano: cambia solo quanto valgono i giocator
 - **Portieri**: abbassati (Milinković-Savić e Butez 80); riferimenti Maignan 86, Donnarumma circa 88-89 quando si farà il City, Courtois 91.
 - **Premier tarata**: undici 78,6 di media (P 79,9, D 78,6, C 78,1, A 78,8), riserve di movimento 73,4. Presenze e gol per tutte le squadre: chi ha almeno 5 gol è primo del suo ruolo, o alla pari, tranne Cherki dietro Haaland, Ødegaard dietro Rice e Havertz dietro Saka. Scarto sotto 1 punto per voce, tranne il Carattere di Brentford (1,1) e Brighton (1,8).
 - Metodo dalla Premier in poi: valore voluto per ogni giocatore, poi `porta.js` sposta tutta la rosa, stelle comprese, e inclina i profili; solo dopo `lega.js`. Con le stelle ferme lo scarto finiva tutto sugli altri e le riserve diventavano tutte uguali.
+- **Liga tarata**: undici 74,9 di media (P 77,4, D 73,9, C 74,2, A 76,7), riserve di movimento 69,8. Presenze complete solo per Real Madrid, Atlético e Siviglia; gol completi per queste tre e per i primi 11 marcatori, per gli altri quelli trovati nei tabellini. Scarto sotto 1 punto per voce, tranne l'attacco di Barcellona (1,6) e Athletic (1,4) e il Carattere di Athletic ed Espanyol (1,2). Ferme in `porta.js` Yamal, Mbappé e Raphinha. Data stimata: Rafael Romero Morilla (Siviglia).
 - Freno in `tara.js`: oltre 2,5 punti dal profilo il costo sale in fretta, così lo scarto non finisce su un giocatore solo.
 - `fasce.js` misura le fasce. `tara.js` sposta prima tutta la rosa, stelle escluse, della differenza tra profili e curva, poi ritocca.
 
@@ -55,6 +56,6 @@ Forza di squadra e risultati non cambiano: cambia solo quanto valgono i giocator
 - Portare in `src/` la curva, i fuori categoria e i pesi di stanchezza, morale e assenze. `NORMA` dei moduli va rimisurata se la scala entra nel gioco.
 - Quando la modalità entra nel gioco, portare la stessa regola in `ritocca` di `rosa.js` (oggi tara solo sull'undici).
 - Promosse e squadre senza dati: giocatori inventati. Scelta «reali / inventati» a inizio carriera.
-- Serie A **approvata dall'utente** (22 dicembre 2026). Premier League **approvata dall'utente** (22 dicembre 2026). Liga in prima stesura, età ancora provvisorie per chi ha data 2000-01-01. Poi Bundesliga, Ligue 1, una alla volta.
+- Serie A **approvata dall'utente** (22 dicembre 2026). Premier League **approvata dall'utente** (22 dicembre 2026). Liga pronta, in attesa di approvazione. Poi Bundesliga, Ligue 1, una alla volta.
 - Bandiere di UZB, MOZ e HAI: per ora solo in `pagina.js`, da portare in `src/bandiere.js`.
 - Età stimate, date non trovate: Thomas Pompei, Raphael Kofler, Marlon Ubani, Alex Borto.

@@ -8,7 +8,7 @@ Jesús Areso|ESP|1999-07-02|D|C|D|1 15 14 12 10 17 15 13||Right-back|
 Yuri Berchiche|ESP|1990-02-10|D||S|1 15 14 12 12 13 17 14|g1|Left-back|
 Hugo Rincón|ESP|2003-01-27|D||D|1 15 12 12 8 15 14 11|g1|Right-back|
 Unai Egiluz|ESP|2002-03-19|D||C|1 14 11 9 5 12 15 10||Centre-back|R
-Johaneko Louis-Jean|FRA|2004-06-28|D||C|1 13 9 8 5 13 15 9||Right-back|R
+Johaneko Louis-Jean|FRA|2004-06-28|D||D|1 13 9 8 5 13 15 9||Right-back|R
 Mikel Jauregizar|ESP|2003-11-13|C||C|1 17 17 17 13 15 14 15||Midfielder|S
 Iñigo Ruiz de Galarreta|ESP|1993-08-06|C||C|1 17 17* 18 10 9 11 15|g1|Central midfielder|
 Beñat Prados|ESP|2001-02-08|C|D|C|1 18 16 12 9 15 16 14||Midfielder|
@@ -18,7 +18,7 @@ Peio Canales|ESP|2005-01-17|C|A|C|1 12 16 16 12 15 11 11||Midfielder|
 Selton Sánchez|ESP|2007-02-20|C||C|1 12 12 16 11 15 14 10||Midfielder|
 Beñat Gerenabarrena|ESP|2003-03-29|C||C|1 16 15 12 9 12 14 11|g1|Midfielder|
 Nico Williams|ESP|2002-07-12|A|C|S|1 9 16 19* 13 20* 12 13|g3|Winger|S
-Iñaki Williams|GHA|1994-06-15|A||DC|1 9 14 14 13 19* 16 15*|g2|Forward|
+Iñaki Williams|GHA|1994-06-15|A||DC|1 9 15 13 14 19* 16 16*|g2|Forward|S
 Álex Berenguer|ESP|1995-07-04|A|C|SD|1 10 16 16 16* 14 13 15|g6|Winger, attacking midfielder|S
 Gorka Guruzeta|ESP|1996-09-12|A||C|1 10 13 14 16 13 14 13||Striker|
 Robert Navarro|ESP|2002-04-12|A|C|SC|1 9 14 16 13 15 11 11|g2|Midfielder, winger|

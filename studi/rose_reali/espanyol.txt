@@ -1,25 +1,25 @@
-Marko Dmitrović|SRB|2000-01-01|P|||18* 13 13 1 1 1 14 14|||S
-Ángel Fortuño|ESP|2000-01-01|P|||14 12 12 1 1 1 13 10|||
-Leandro Cabrera|URU|2000-01-01|D||SC|1 18 13 10 10 8 18* 16*|||S
-Clemens Riedel|GER|2000-01-01|D||C|1 16 13 10 6 13 16 12|||
-Unai Nuñez|ESP|2000-01-01|D||C|1 17 10 9 7 11 16 12|||
-Vanja Drkušić|SVN|2000-01-01|D||C|1 15 11 9 7 12 17 11|||
-Omar El Hilali|MAR|2000-01-01|D||D|1 17* 13 13 6 16 13 16*|||S
-Andoni Gorosabel|ESP|2000-01-01|D||D|1 16 11 11 6 13 14 13|||
-Quilindschy Hartman|NED|2000-01-01|D|C|S|1 15 13 12 10 16 15 12|||
-Roger Hinojo|ESP|2000-01-01|D||S|1 14 11 11 5 16 11 10|||R
-Urko González de Zárate|ESP|2000-01-01|C|D|C|1 18* 16 13 11 13 18 14|||S
-Edu Expósito|ESP|2000-01-01|C||C|1 15 18* 17 12 11 14 14|||S
-Pol Lozano|ESP|2000-01-01|C||C|1 17 16 14 8 12 14 15*|||
-Gabriel Moscardo|BRA|2000-01-01|C||C|1 18 14 12 8 13 16 10|||
-Álex Calatrava|ESP|2000-01-01|C|A|C|1 11 16 15 15 15 10 12|g1||
-Rafel Bauzà|ESP|2000-01-01|C||C|1 15 13 13 8 13 12 11|||R
-Tyrhys Dolan|ENG|2000-01-01|C|A|DS|1 12 15 17 11 18 10 14|g1||
-Jofre Carreras|ESP|2000-01-01|C|A|DS|1 13 14 14 13 17 13 11|||
-Pere Milla|ESP|2000-01-01|A|C|SC|1 10 11 12 15 12 16 14|||
-Bryan Zaragoza|ESP|2000-01-01|A|C|S|1 7 13 18* 9 18* 6 9|||
-Javi Puado|ESP|2000-01-01|A|C|SC|1 9 14 13 15 14 13 14|||
-Roberto Fernández|ESP|2000-01-01|A||C|1 8 11 14 17* 16 18* 14|g9||S
-Kike García|ESP|2000-01-01|A||C|1 8 10 10 17 6 18 14|||
-Marcos Fernández|ESP|2000-01-01|A||C|1 7 9 11 14 12 16 10|g1||
-Javi Hernández|ESP|2000-01-01|A||C|1 7 10 14 12 13 11 9|||R
+Marko Dmitrović|SRB|1992-01-24|P|||18* 13 13 1 1 1 14 14||Goalkeeper|S
+Ángel Fortuño|ESP|2001-10-05|P|||14 12 12 1 1 1 13 10||Goalkeeper|
+Leandro Cabrera|URU|1991-06-17|D||SC|1 18 13 10 10 8 18* 16*||Defender|S
+Clemens Riedel|GER|2003-07-19|D||C|1 16 13 10 6 13 16 12||Centre-back|
+Unai Nuñez|ESP|1997-01-30|D||C|1 17 10 9 7 11 16 12||Centre-back|
+Vanja Drkušić|SVN|1999-10-30|D||C|1 15 11 9 7 12 17 11||Centre-back|
+Omar El Hilali|MAR|2003-09-12|D||D|1 17* 13 13 6 16 13 16*||Right-back|S
+Andoni Gorosabel|ESP|1996-08-04|D||D|1 16 11 11 6 13 14 13||Right-back|
+Quilindschy Hartman|NED|2001-11-14|D|C|S|1 15 13 12 10 16 15 12||Left-back|
+Roger Hinojo|ESP|2005-02-21|D||S|1 14 11 11 5 16 11 10||Left-back|R
+Urko González de Zárate|ESP|2001-03-20|C|D|C|1 18* 16 13 11 13 18 14||Centre-back, defensive midfielder|S
+Edu Expósito|ESP|1996-08-01|C||C|1 15 18* 17 12 11 14 14||Central midfielder|S
+Pol Lozano|ESP|1999-10-06|C||C|1 17 16 14 8 12 14 15*||Midfielder|
+Gabriel Moscardo|BRA|2005-09-28|C||C|1 18 14 12 8 13 16 10||Defensive midfielder|
+Álex Calatrava|ESP|2000-06-22|C|A|CS|1 11 16 15 15 15 10 12|g1|Winger|
+Rafel Bauzà|ESP|2005-01-31|C||C|1 15 13 13 8 13 12 11||Midfielder|R
+Tyrhys Dolan|ENG|2001-12-28|C|A|DS|1 12 15 17 11 18 10 14|g1|Winger, striker|
+Jofre Carreras|ESP|2001-06-17|C|A|DS|1 13 14 14 13 17 13 11||Winger|
+Pere Milla|ESP|1992-09-23|A|C|SC|1 10 11 12 15 12 16 14||Winger|
+Bryan Zaragoza|ESP|2001-09-09|A|C|S|1 7 13 18* 9 18* 6 9|||
+Javi Puado|ESP|1998-05-25|A|C|SC|1 9 14 13 15 14 13 14||Winger|
+Roberto Fernández|ESP|2002-07-03|A||C|1 8 11 14 17* 16 18* 14|g9|Forward|S
+Kike García|ESP|1989-11-25|A||C|1 8 10 10 17 6 18 14||Striker|
+Marcos Fernández|ESP|2003-05-17|A||C|1 7 9 11 14 12 16 10|g1|Forward|
+Javi Hernández|ESP|2004-01-30|C|A|C|1 9 12 14 17 15 13 9||Attacking midfielder|R

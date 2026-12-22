@@ -1,26 +1,26 @@
-Odysseas Vlachodimos|GRE|2000-01-01|P|||17* 14 13 1 1 1 14 13|17||S
-Fran González|ESP|2000-01-01|P|||14 11 12 1 1 1 15 10|0||
-Rafael Romero Morilla|ESP|2000-01-01|P|||11 10 10 1 1 1 12 9|||R
-Kike Salas|ESP|2000-01-01|D||SC|1 15 15 12 13 12 17 13|15 g2||S
-Andrés Castrín|ESP|2000-01-01|D||C|1 15 13 11 8 13 16 13|14+2||
-Arouna Sangante|SEN|2000-01-01|D||C|1 15 14 11 7 13 15 13|5+2||
-Marcão|BRA|2000-01-01|D||SC|1 15 14 10 6 11 16 10|||
-Fábio Cardoso|POR|2000-01-01|D||C|1 15 11 9 6 9 15 12|0||R
-Juan Iglesias|ESP|2000-01-01|D|C|D|1 15 14 12 10 14 14 15|17 g1||
-José Ángel Carmona|ESP|2000-01-01|D|C|D|1 15 12 12 11 14 14 15|0+5||
-Gabriel Suazo|CHI|2000-01-01|D|C|S|1 16 18 14 11 16 11 15|17 g1||S
-Julio Díaz|ESP|2000-01-01|D||S|1 12 13 12 9 17 12 11|1+5||
-Lucien Agoumé|FRA|2000-01-01|C||C|1 16* 17 16 11 14 17 13|17||S
-Youssouf Fofana|FRA|2000-01-01|C||C|1 16 16 15 15 15 17 14|13+1 g3||S
-Giorgi Kochorashvili|GEO|2000-01-01|C||C|1 16 15 14 12 13 13 14|5+7 g1||
-Jon Guridi|ESP|2000-01-01|C|A|C|1 15 15 15 15 12 12 14|8+4 g1||
-Manu Bueno|ESP|2000-01-01|C||C|1 12 16 15 14 11 12 12|0+6 g1||
-Peque Fernández|ESP|2000-01-01|C|A|C|1 9 17 17 17 12 9 12|3+5 g2||
-Rubén Vargas|SUI|2000-01-01|A|C|S|1 8 15 18* 16 16 10 12|7+3 g4||S
-Félix Correia|POR|2000-01-01|A||DS|1 7 14 16 14 17* 11 12|13 g3||
-Isaac Romero|ESP|2000-01-01|A||C|1 7 11 14 17* 16 14 14|5+10 g5||S
-Chidera Ejuke|NGA|2000-01-01|A|C|S|1 6 13 18* 12 17 10 10|3+12 g1||
-Miguel Sierra|ESP|2000-01-01|A||D|1 7 13 15 15 14 10 12|8 g2||
-Lucas Stassin|BEL|2000-01-01|A||C|1 6 10 13 16 14 14 12|9+2 g1||
-Robbie Ure|SCO|2000-01-01|A||C|1 6 10 12 16 13 17 13|7+8 g2||
-Alfon González|ESP|2000-01-01|A|C|S|1 7 11 14 12 14 10 11|0+5||R
+Odysseas Vlachodimos|GRE|1994-04-26|P|||17* 14 13 1 1 1 14 13|17|Goalkeeper|S
+Fran González|ESP|2005-06-24|P|||14 11 12 1 1 1 15 10|0|Goalkeeper|
+Rafael Romero Morilla|ESP|2004-01-01|P|||11 10 10 1 1 1 12 9|||R
+Kike Salas|ESP|2002-04-23|D||SC|1 15 15 12 13 12 17 13|15 g2|Centre-back|S
+Andrés Castrín|ESP|2003-05-26|D||C|1 15 13 11 8 13 16 13|14+2|Centre-back|
+Arouna Sangante|SEN|2002-04-12|D||CD|1 15 14 11 7 13 15 13|5+2|Centre-back, right-back|
+Marcão|BRA|1996-06-05|D||SC|1 15 14 10 6 11 16 10||Centre-back|
+Fábio Cardoso|POR|1994-04-19|D||C|1 15 11 9 6 9 15 12|0|Centre-back|R
+Juan Iglesias|ESP|1998-07-03|D|C|D|1 15 14 12 10 14 14 15|17 g1|Right-back|
+José Ángel Carmona|ESP|2002-01-29|D|C|D|1 15 12 12 11 14 14 15|0+5|Right-back/right wing-back, centre-back|
+Gabriel Suazo|CHI|1997-08-09|D|C|S|1 16 18 14 11 16 11 15|17 g1|Left-back, midfielder|S
+Julio Díaz|ESP|2005-01-10|D||S|1 12 13 12 9 17 12 11|1+5|Left-back|
+Lucien Agoumé|FRA|2002-02-09|C||C|1 16* 17 16 11 14 17 13|17|Defensive midfielder|S
+Youssouf Fofana|FRA|1999-01-10|C||C|1 16 16 15 15 15 17 14|13+1 g3|Midfielder|S
+Giorgi Kochorashvili|GEO|1999-06-29|C||C|1 16 15 14 12 13 13 14|5+7 g1|Central midfielder|
+Jon Guridi|ESP|1995-02-28|C|A|C|1 15 15 15 15 12 12 14|8+4 g1|Midfielder, right wing-back|
+Manu Bueno|ESP|2004-07-27|C||C|1 12 16 15 14 11 12 12|0+6 g1|Midfielder|
+Peque Fernández|ESP|2002-10-04|C|A|C|1 9 17 17 17 12 9 12|3+5 g2|Forward|
+Rubén Vargas|SUI|1998-08-05|A|C|S|1 8 15 18* 16 16 10 12|7+3 g4|Winger, attacking midfielder|S
+Félix Correia|POR|2001-01-22|A||DS|1 7 14 16 14 17* 11 12|13 g3|Winger|
+Isaac Romero|ESP|2000-05-18|A||C|1 7 11 14 17* 16 14 14|5+10 g5|Forward|S
+Chidera Ejuke|NGA|1998-01-02|A|C|S|1 6 13 18* 12 17 10 10|3+12 g1|Winger|
+Miguel Sierra|ESP|2004-07-14|A||D|1 7 13 15 15 14 10 12|8 g2|Winger|
+Lucas Stassin|BEL|2004-11-29|A||C|1 6 10 13 16 14 14 12|9+2 g1|Striker|
+Robbie Ure|SCO|2004-02-24|A||C|1 6 10 12 16 13 17 13|7+8 g2|Striker|
+Alfon González|ESP|1999-05-04|A|C|S|1 7 11 14 12 14 10 11|0+5|Winger|R
