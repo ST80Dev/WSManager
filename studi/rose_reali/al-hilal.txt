@@ -1,0 +1,25 @@
+Yassine Bounou|MAR|1991-04-05|P|||17* 15 16 1 1 1 13 15||Goalkeeper|S
+Mohammed Al-Owais|KSA|1991-10-10|P|||15 10 10 1 1 1 12 12||Goalkeeper|
+Mohammed Al-Rubaie|KSA|1997-08-14|P|||13 10 10 1 1 1 15 10||Goalkeeper|
+Kalidou Koulibaly|SEN|1991-06-20|D||C|1 17 12 9 8 10 18* 15||Centre-back|S
+Hassan Al-Tambakti|KSA|1999-02-09|D||C|1 15 10 8 4 15 14 13||Centre-back|
+Yusuf Akçiçek|TUR|2006-01-25|D||C|1 14 12 9 4 15 15 10||Centre back|
+Ali Lajami|KSA|1996-04-24|D||C|1 14 8 7 4 12 14 12||Defender|
+Théo Hernandez|FRA|1997-10-06|D|C|S|1 14 16 15 15 19* 16 13||Left-back|S
+Moteb Al-Harbi|KSA|2000-02-20|D|C|S|1 12 11 11 7 15 11 11||Left back|
+Nasser Al-Dawsari|KSA|1998-12-19|C|D|CS|1 16 13 12 8 13 12 13||Left-back, Midfielder|
+Hamad Al-Yami|KSA|1999-05-17|D||D|1 15 12 10 6 16 12 11||Right-back|
+Mohammed Mahzari|KSA|2002-05-19|D|C|D|1 13 11 10 5 15 11 10||Right-back / Midfielder|
+Rúben Neves|POR|1997-03-13|C||C|1 18 19* 15 15 9 12 15||Defensive midfielder|S
+Sergej Milinković-Savić|SRB|1995-02-27|C|A|C|1 17 16 16 15 9 18* 13||Midfielder|S
+Mohamed Kanno|KSA|1994-09-22|C||C|1 17 13 12 11 10 18 12||Midfielder|
+Murad Hawsawi|KSA|2001-06-03|C||C|1 15 13 12 8 13 12 11||Central Midfielder|
+Saïmon Bouabré|FRA|2006-06-01|C|A|C|1 12 14 16* 11 14 12 9||Attacking midfielder|
+Gabriel Martinelli|BRA|2001-06-18|A||SD|1 10 14 17 17 18* 12 17*|g9|Forward, left winger|S
+Ollie Watkins|ENG|1995-12-30|A||C|1 8 13 15 17* 18 17 16|g11|Forward|S
+Crysencio Summerville|NED|2001-10-30|A|C|SD|1 8 14 17* 15 17* 10 12||Left winger, attacking midfielder|S
+Salem Al-Dawsari|KSA|1991-08-19|A|C|S|1 8 15 16* 14 13 9 13||Left winger|S
+Mohamed Kader Meïté|CIV|2007-10-11|A||C|1 7 10 11 13 16 15 10||Forward|
+Sultan Mandash|KSA|1994-10-17|A|C|DS|1 8 12 12 11 14 11 12||Winger|
+Hamdan Al-Otaibi|KSA|2008-03-01|C|A|C|1 12 11 12 9 12 11 10||inventato|
+Mansour Al-Johani|KSA|2008-09-01|A||C|1 6 8 10 10 14 11 9||inventato|
