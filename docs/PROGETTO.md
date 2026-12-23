@@ -194,8 +194,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
    - Turchia, Belgio, Polonia, Norvegia, Arabia Saudita (1 ciascuna): **FATTE** (23 dicembre 2026)
    - Rep. Ceca, Grecia, Austria, Scozia, Danimarca, Croazia, Serbia, Argentina, Stati Uniti (1 ciascuna): **FATTE** (23 dicembre 2026)
    - Svizzera, Svezia (1 ciascuna): **FATTE** (23 dicembre 2026)
-   - Poi, dopo una modifica al calendario da confermare con l'utente (sola andata, più di due gare tra le stesse squadre, gironi finali): Argentina, Stati Uniti, Danimarca, Grecia, Rep. Ceca, Scozia, Austria, Croazia, Serbia
-   - 1 livello: Belgio, Turchia, Scozia, Austria, Svizzera, Grecia, Danimarca, Norvegia, Svezia, Croazia, Serbia, Repubblica Ceca, Polonia
+   - **Aggiunta di paesi FERMA** (decisa dall'utente il 23 dicembre 2026): 37 leghe, 682 squadre. Ora le rose reali si allargano a questi paesi. Ne mancano del tutto: Rep. Ceca, Danimarca, Austria, Croazia, Serbia, Svizzera, Svezia. Se si riprende, la proposta era Messico e Giappone.
    - Brasile e San Marino restano (Brasile fuori dalle coppe europee).
 5. **Procedura "nuovo paese"** — FATTA: `docs/NUOVO_PAESE.md`, con script in `studi/`.
 6. **Coppe europee — FATTE** (Champions, Europa, Conference League; vedi sotto): qualificate dalle classifiche simulate, fase a girone unico poi eliminazione diretta, incastrate nel calendario. Ai preliminari anche club di federazioni non simulate per intero, con il solo rating ClubElo.
