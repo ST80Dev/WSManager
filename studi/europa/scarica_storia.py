@@ -61,7 +61,7 @@ def modulo(b):
     for m in re.finditer(r"\|\s*(win|draw|loss|gf|ga)_([^=|\s]+)\s*=\s*(\d+)",b):v.setdefault(m[2],{})[m[1]]=int(m[3])
     nomi={m[1]:pulisci(m[2]) for m in re.finditer(r"\|\s*name_([^=|\s]+)\s*=\s*((?:\[\[.*?\]\]|\{\{.*?\}\}|<ref.*?</ref>|[^|\[{\n])*)",b,flags=re.S)};r=[]
     if not v: # classifica calcolata dal modulo: si rifà dai risultati match_A_B
-        for m in re.finditer(r"\|\s*match_(\w+?)_(\w+?)\s*=([^|\n]*(?:\[\[[^\]\n]*\]\][^|\n]*)?)",b):
+        for m in re.finditer(r"\|\s*match\d?_(\w+?)_(\w+?)\s*=([^|\n]*(?:\[\[[^\]\n]*\]\][^|\n]*)?)",b):
             z=re.search(r"(\d+)\s*[–-]\s*(\d+)",re.sub(r"\[\[[^|\]]*\|","",m[3]))
             if z and m[1]!=m[2]:
                 for t,f,s in((m[1],int(z[1]),int(z[2])),(m[2],int(z[2]),int(z[1]))):

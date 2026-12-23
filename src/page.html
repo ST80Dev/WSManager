@@ -381,7 +381,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 "use strict";
 var LEAGUES=/*DATA*/;
 var FUORI=/*FUORI*/;
-var ORDER=["ITA_A","ITA_B","ITA_C","ENG_1","ENG_2","ENG_3","ENG_4","ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2","POR_1","POR_2","NED_1","NED_2","TUR_1","BEL_1","POL_1","NOR_1","CZE_1","GRE_1","AUT_1","SUI_1","SCO_1","DEN_1","SWE_1","CRO_1","SRB_1","EST_1","LTU_1","LVA_1","MNE_1","LUX_1","MDA_1","WAL_1","MLT_1","NIR_1","FRO_1","AND_1","GIB_1","ARG_1","USA_1","KSA_1","BRA_A","BRA_B","SMR"];
+var ORDER=["ITA_A","ITA_B","ITA_C","ENG_1","ENG_2","ENG_3","ENG_4","ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2","POR_1","POR_2","NED_1","NED_2","TUR_1","BEL_1","POL_1","NOR_1","CZE_1","GRE_1","AUT_1","SUI_1","SCO_1","DEN_1","SWE_1","CRO_1","SRB_1","EST_1","LTU_1","LVA_1","KOS_1","MKD_1","IRL_1","ALB_1","MNE_1","LUX_1","MDA_1","WAL_1","MLT_1","NIR_1","FRO_1","AND_1","GIB_1","ARG_1","USA_1","KSA_1","BRA_A","BRA_B","SMR"];
 /* indice 0-100: 0 = livello teorico sotto qualunque campionato reale (l'ultima di San Marino vale circa 15), 100 = migliore squadra al mondo (stima). Lineare sulla scala interna */
 var IDX_LO=-88.2, IDX_HI=110, IDX_K=(IDX_HI-IDX_LO)/100;
 function idx(R){return Math.max(0,Math.min(100,(R-IDX_LO)/IDX_K))}
@@ -581,7 +581,7 @@ function legaElenchi(k,lista,f){
 }
 /* planisfero con lo zoom sull'Europa: si tocca una bandiera o il suo paese. Largo sul computer, ritagliato e più alto sul telefono: k = scala del mondo, x e y = spostamento, zx e zy = angolo dello zoom e zk = sua scala, f e fe = larghezza delle bandiere fuori e dentro lo zoom */
 var LARGO=window.matchMedia?matchMedia("(min-width:860px)"):{matches:false};
-function forma(){return LARGO.matches?{W:640,H:256,k:1,x:0,y:-20,zx:238,zy:4,zk:1,f:24,fe:10}:{W:360,H:326,k:.7232,x:-57.9,y:116,zx:124,zy:4,zk:.9,f:22,fe:9.5}}
+function forma(){return LARGO.matches?{W:640,H:256,k:1,x:0,y:-20,zx:238,zy:4,zk:1,f:24,fe:9}:{W:360,H:334,k:.7232,x:-57.9,y:124,zx:124,zy:4,zk:.9,f:22,fe:8.4}}
 function postoB(p,F){var q=Mappa.paesi[p];return q.e?[q.b[0]*F.zk+F.zx,q.b[1]*F.zk+F.zy]:[q.b[0]*F.k+F.x,q.b[1]*F.k+F.y]}
 function planisfero(paese){
   var M=Mappa,F=forma(),t="",e="",bt="",be="";
@@ -1465,6 +1465,10 @@ var REGOLE_NAZ={
   EST:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   LTU:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   LVA:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
+  KOS:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
+  MKD:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
+  IRL:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
+  ALB:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   MNE:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   LUX:"Dai sedicesimi, con 32 squadre: la prima serie e le più forti delle altre. Gara unica.",
   MDA:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
