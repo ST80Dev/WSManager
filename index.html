@@ -4160,7 +4160,8 @@ function neutra(rosa){return {modulo:rosa.modulo,g:rosa.g.map(function(g){if(g.m
 /* ritocchi di +/-1 sui titolari finché la formazione migliore dà la forza voluta. a[] è condiviso con i giocatori veri. */
 /* giovani = vero: chi non ha più di GIOV anni non viene toccato, la sua crescita è sua. Se la squadra deve salire o scendere cambiano gli altri */
 var GIOV=24, SAZIO=94; /* da SAZIO-20 in su un giovane del computer cresce sempre meno: i ritocchi non lo frenano più */
-function ritocca(rosa,sq,rng,giovani){livella(sq);
+function ritocca(rosa,sq,rng,giovani,tetto){livella(sq);
+  function alto(g){return tetto&&valEsatto(g)>=tetto+.5} /* oltre il tetto (genera): la mossa si annulla */
   function fermo(g){return giovani&&g.eta<=GIOV}
   var R=neutra(rosa),mem={},f=migliore(R,0,0,0,mem),e=errori(f,sq),toccati={},blocco={},giro,fughe=0,top=1e9,cop;
   function norma(e){return e[0]*e[0]+e[1]*e[1]+e[2]*e[2]}
@@ -4179,14 +4180,14 @@ function ritocca(rosa,sq,rng,giovani){livella(sq);
       }}});
     if(!mosse.length){ /* bloccati perché ogni ritocco cambia gli undici: una mossa a caso dal punto migliore e si riprova */
       segna();if(n0<.06||fughe++>=(top>.25?40:8))break;torna();var y=f.t[Math.floor(rng()*f.t.length)].g,h=Math.floor(7*rng());
-      if(TIPO[y.r][h]!=="e"&&!fermo(y))y.a[h]=lim(y.a[h]+(rng()<.5?1:-1),1,20);blocco={};f=migliore(R,0,0,0,mem);e=errori(f,sq);continue}
+      if(TIPO[y.r][h]!=="e"&&!fermo(y)){var y0=y.a[h];y.a[h]=lim(y0+(rng()<.5?1:-1),1,20);if(y.a[h]>y0&&alto(y))y.a[h]=y0}blocco={};f=migliore(R,0,0,0,mem);e=errori(f,sq);continue}
     /* lontano dal bersaglio: mossa a caso tra le utili, per non caricare sempre le stesse caratteristiche; vicino: la migliore */
     var m;
     if(n0>1.5){var mn=Math.min.apply(null,mosse.map(function(q){return q.c}));var l=mosse.filter(function(q){return q.c===mn});m=l[Math.floor(rng()*l.length)]}
     else{mosse.sort(function(a,b){return a.n-b.n});m=mosse[0]}
     m.x.g.a[m.j]+=m.s;var chi=R.g.indexOf(m.x.g);mem.x.push(chi);
-    var f2=migliore(R,0,0,0,mem),e2=errori(f2,sq);
-    if(norma(e2)>=n0-1e-9){m.x.g.a[m.j]-=m.s;mem.x.push(chi);(blocco[m.x.g.id]=blocco[m.x.g.id]||{})[m.k]=1;continue}
+    var su=m.s>0&&alto(m.x.g),f2=su?f:migliore(R,0,0,0,mem),e2=su?e:errori(f2,sq);
+    if(su||norma(e2)>=n0-1e-9){m.x.g.a[m.j]-=m.s;mem.x.push(chi);(blocco[m.x.g.id]=blocco[m.x.g.id]||{})[m.k]=1;continue}
     var tm=toccati[m.x.g.id]=toccati[m.x.g.id]||{};tm[m.j]=(tm[m.j]||0)+1;f=f2;e=e2;blocco={};
   }
   segna();if(norma(e)>top)torna();
@@ -4208,9 +4209,9 @@ function lar(r,modulo,Q,rng){
 }
 
 /* ---- generazione della rosa ---- */
-/* o = {giovani:true} per le squadre B */
+/* o = {giovani:true} per le squadre B; tetto = valore massimo di un giocatore alla nascita della rosa (carriere con i giocatori reali) */
 function genera(sq,paese,rng,o){
-  var B=!!(o&&o.giovani);
+  var B=!!(o&&o.giovani),TT=o&&o.tetto||99;
   var modulo=pescaModulo(rng);
   var F=forza(sq),base=livella(sq),usati={},g=[],M=MODULI[modulo],piu=M.C===5&&rng()<.5?"C":"DCA"[Math.floor(3*rng())],i;
   var uni=rng()<pUni(base)?'DDCCCAAAAP'[Math.floor(10*rng())]:'';
@@ -4221,15 +4222,16 @@ function genera(sq,paese,rng,o){
     var Q=ROSTER[r]+(r===piu?1:0),lati=lar(r,modulo,Q,rng);
     for(i=M[r];i<Q;i++)z.push(Math.min(-RIS+4.5*S1*gauss(rng),peggio-(0.5+2.5*rng())*S1)-(r==="P"&&i===2?4*S1:0)); /* il terzo portiere vale ancora meno */
     if(uni===r)z[0]=stacco(base,rng);
-    z.forEach(function(x,i){g.push(giocatore(r,nazionalita(paese,F,rng),Math.max(eta0(rng,B),x>3?(B?19:21):17),base+x,rng,usati,lati[i]));if(uni===r&&i===0)unico(g[g.length-1],rng)});
+    z.forEach(function(x,i){g.push(giocatore(r,nazionalita(paese,F,rng),Math.max(eta0(rng,B),x>3?(B?19:21):17),Math.min(TT,base+x),rng,usati,lati[i]));if(uni===r&&i===0)unico(g[g.length-1],rng)});
   });
   var rosa={n:sq.n,paese:paese,modulo:modulo,g:g};if(B)rosa.b=1;
   for(i=0;i<14;i++){ /* tutto continuo: si spostano i livelli finché attacco e difesa tornano */
     var e=errori(migliore(rosa),sq);if(Math.abs(e[0])+Math.abs(e[1])<0.3)break;
-    var giu=Math.max(9,base-4*SD_TIT);g.forEach(function(x){x._l=lim(x._l+(i<7?1.1:.6)*quota(x.r,e[0]+0.5*(e[0]-e[1]),e[1]+0.5*(e[1]-e[0])),giu,99);caratteristiche(x,x._l)});
+    var giu=Math.max(9,base-4*SD_TIT);g.forEach(function(x){x._l=lim(x._l+(i<7?1.1:.6)*quota(x.r,e[0]+0.5*(e[0]-e[1]),e[1]+0.5*(e[1]-e[0])),giu,TT);caratteristiche(x,x._l)});
   }
-  g.forEach(function(x){chiudi(x,rng)});
-  ritocca(rosa,sq,rng);
+  g.forEach(function(x){chiudi(x,rng);
+    for(var n=0;TT<99&&n<60&&valEsatto(x)>=TT+.5;n++){var j=n%7;if(TIPO[x.r][j]!=="e"&&x.a[j]>1)x.a[j]--}aggiorna(x)});
+  ritocca(rosa,sq,rng,false,TT<99?TT:0);
   return rosa;
 }
 
@@ -5307,7 +5309,9 @@ function reale(W,LEGHE,id,t){
 function scarto(R,d,k){if(!d)return;d=d.map(function(x){return Math.round(100*k*x)/100});if(Math.abs(d[0])+Math.abs(d[1])>.4)R.d=d;else delete R.d}
 /* la squadra t come la vede la sua rosa, cioè senza lo scarto d */
 function meno(t,d){if(!d)return t;var c={},k;for(k in t)c[k]=t[k];c.attAbs-=d[0];c.difAbs-=d[1];c.qualAbs-=(d[0]+d[1])/2;return c}
-function nuova(W,LEGHE,id,t){var x=reale(W,LEGHE,id,t);return x?Mercato.passato(x,meno(t,x.d),World.gen(W,"fama",t.n),true):Mercato.passato(Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),World.RISERVE[t.n]?{giovani:true}:undefined),t,World.gen(W,"fama",t.n))}
+/* con i giocatori reali nessun inventato parte sopra TETTO: chi vale di più giocherebbe in uno dei club con la rosa vera (deciso dall'utente). Negli anni si può crescere oltre */
+var TETTO=77;
+function nuova(W,LEGHE,id,t){var x=reale(W,LEGHE,id,t);return x?Mercato.passato(x,meno(t,x.d),World.gen(W,"fama",t.n),true):Mercato.passato(Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),{giovani:!!World.RISERVE[t.n],tetto:W.reali?TETTO:0}),t,World.gen(W,"fama",t.n))}
 /* scarto del giorno in due parti: le assenze (undici di oggi contro undici pieno, tutti riposati e col morale neutro) pesano di più, perché con la curva dei valori le riserve sono vicine ai titolari;
    stanchezza, morale e affiatamento restano come sono. Sul livello medio il peso segue ampiezza e pendenza della curva, sulla differenza attacco-difesa è fisso */
 var ASSENZE=2.1;
