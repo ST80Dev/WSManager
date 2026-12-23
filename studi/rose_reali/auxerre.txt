@@ -6,12 +6,10 @@ Sinaly Diomandé|CIV|2001-04-09|D||CD|1 15 10 10 6 12 14 12||Center-back, right-
 Axel Tuanzebe|COD|1997-11-14|D||CD|1 14 9 8 4 12 13 12||defender|
 Christ Makosso|CGO|2004-05-09|D||CD|1 12 8 8 4 14 14 9||Defender|
 Bryan Okoh|SUI|2003-05-16|D||C|1 13 8 7 4 11 13 10||Centre-back|
-Telli Siwe|FRA|2004-12-14|D||C|1 11 8 8 3 12 13 9||Centre-back|R
 Fredrik Oppegård|NOR|2002-08-07|D|C|S|1 12 12 10 7 15 12 12||Left-back|
 Lamine Sy|SEN|2002-08-10|D|C|D|1 13 10 10 8 13 12 13||Right-back, Midfielder|
 Marvin Senaya|GHA|2001-01-28|D|C|D|1 14 12 12 9 14 11 12||Right-back|S
 Elikya Legros|FRA|2008-06-06|D||SC|1 11 9 8 3 14 11 9||Centre-back|R
-Salimou Danfakha|FRA|2007-01-01|D||C|1 11 6 7 3 11 12 9|||R
 Sékou Fofana|CIV|2003-03-25|D||S|1 12 8 8 4 13 11 10||Left-back|R
 Kévin Danois|FRA|2004-06-28|C||C|1 15 15 14 9 12 12 13||Midfielder|S
 Naouirou Ahamada|FRA|2002-03-29|C||C|1 14 11 14 8 13 14 10||Central midfielder, wide midfielder|
@@ -20,8 +18,6 @@ Assane Dioussé|SEN|1997-09-20|C||C|1 17 12 11 5 8 15 13||Defensive midfielder|
 Romain Faivre|FRA|1998-07-14|C|A|DC|1 9 16 16 12 11 11 10|g1|Attacking midfielder, right midfielder|
 Arthur Piedfort|BEL|2005-02-01|C||C|1 16 12 11 6 11 16 12||Defensive midfielder|
 Aristide Zossou|CIV|2005-06-14|C|A|C|1 10 11 16 8 12 10 9||Winger|
-Lamfia Dioubaté|FRA|2007-01-01|C||C|1 12 10 11 5 12 12 9|||R
-Tidiane Devernois|FRA|2007-10-18|C|A|C|1 10 11 13 8 11 11 10||Midfielder|R
 Cameron Archer|ENG|2001-12-09|A||CS|1 7 11 13 16* 15 11 13|g7|Forward, left winger|S
 Rémy Labeau Lascary|GLP|2003-03-03|A|C|SC|1 9 11 12 11 14 12 11||Forward|
 Danny Namaso|CMR|2000-08-28|A||CS|1 9 11 13 14 14 13 11||Forward|S

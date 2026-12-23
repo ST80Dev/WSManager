@@ -17,8 +17,6 @@ Antoine Mille|FRA|1997-08-14|C|A|D|1 10 11 16 10 12 10 13||Midfielder|
 Hugo Picard|FRA|2003-05-09|C|A|CS|1 12 12 12 10 11 11 13||Attacking midfielder, left winger|
 Alexandre Phliponeau|FRA|2000-01-26|C||C|1 14 11 12 6 10 12 13||Defensive midfielder|
 Dermane Karim|TOG|2003-12-26|C|A|CS|1 14 11 14 8 13 12 10||Defensive midfielder|
-Roman Murcy|FRA|2007-01-01|C||C|1 12 11 11 7 11 10 11|||R
-Idrissa Soukouna|FRA|2007-01-01|C||C|1 13 10 10 5 12 12 10|||R
 Jérémy Le Douaron|FRA|1998-04-21|A|C|CS|1 9 11 11 14 14 12 15||Forward|S
 Kandet Diawara|GUI|2000-02-10|A||SD|1 7 10 13 9 15 9 11||Winger|
 Renaud Ripart|FRA|1993-03-14|A|C|DC|1 12 12 12 14 10 12 19*||Forward|S

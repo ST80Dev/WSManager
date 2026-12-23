@@ -16,7 +16,6 @@ Satoshi Tanaka|JPN|2002-08-13|C||C|1 17 12 11 8 13 13 13||Defensive midfielder|
 Dejan Ljubičić|AUT|1997-10-08|C||C|1 14 15 13 13 12 14 12||Midfielder|S
 Adil Aouchiche|ALG|2002-07-15|C|A|C|1 10 15 15 12 14 9 10|g2|Attacking midfielder|
 Junior Dina Ebimbe|CMR|2000-11-21|C|A|D|1 13 11 12 12 14 16 9||Right midfielder|
-Finn Porath|GER|1997-02-23|C|D|DC|1 13 12 11 10 12 11 12||Midfielder|
 Luca Vozar|GER|2008-01-01|C||C|1 12 11 11 8 11 12 9|||R
 Hwang Hee-chan|KOR|1996-01-26|A|C|SC|1 9 13 14 13 16 13 13|g2|Forward|S
 Kenan Karaman|TUR|1994-03-05|A|C|C|1 11 13 14 13 11 14 16*|g1|Forward|S

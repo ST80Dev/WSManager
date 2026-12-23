@@ -20,7 +20,6 @@ Diego Rodrigues|POR|2005-05-24|C|A|C|1 8 17 18 15 12 9 11||Midfielder|
 Ricardo Horta|POR|1994-09-15|A|C|SC|1 9 16 17 18* 12 10 18*||Winger|S
 Pau Víctor|ESP|2001-11-26|A||CS|1 9 13 14 16 14 12 16|g6|Forward, winger|S
 Gabri Martínez|ESP|2003-01-22|A||S|1 8 14 15 12 16 10 12||Forward|
-Gabriel Silva|BRA|2002-03-22|A||SD|1 7 12 15 14 15 10 11||Winger|
 Fran Navarro|ESP|1998-02-03|A||C|1 6 11 12 17 12 12 12||Forward|
 Jonas Wind|DEN|1999-02-07|A||C|1 8 15 16 17 7 16 13||Striker, second striker|S
 Jovan Milošević|SRB|2005-07-31|A||C|1 5 9 12 15 12 15 9||Forward|

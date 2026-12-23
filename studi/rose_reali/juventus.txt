@@ -24,4 +24,3 @@ Edon Zhegrova|KOS|1999-03-31|A||SD|1 5 13 17* 12 16 9 11|1+9|Winger|
 Jérémie Boga|CIV|1997-01-03|A||S|1 6 13 16* 12 16 9 12|2+9|Left winger|
 Randal Kolo Muani|FRA|1998-12-05|A||C|1 7 13 14 13 18* 16 12|14|Striker|
 Nick Woltemade|GER|2002-02-14|A||C|1 6 13 16 14 9 17* 12|7+7|Striker, attacking mid.|
-Jeff Ekhator|ITA|2006-11-11|A||CD|1 5 10 12 12 16 14 12|0+4|Striker, winger|R

@@ -23,3 +23,4 @@ Ramón Sosa|PAR|1999-08-31|A|C|S|1 10 13 15 15 18* 11 11|g5|Winger|
 Paulinho|BRA|2000-07-15|A|C|CS|1 9 14 16 16* 14 13 8||Forward, winger|
 Vitor Roque|BRA|2005-02-28|A||C|1 10 12 15 17* 17* 15 15|g5|Forward|S
 José Manuel López|ARG|2000-12-06|A||C|1 11 15 15 17* 12 18* 17*|g10|Striker|S
+Thiago Monteiro|BRA|2009-08-03|A||C|1 4 8 13 15 15 16 10||inventato|

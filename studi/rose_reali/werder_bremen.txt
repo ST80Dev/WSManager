@@ -9,7 +9,6 @@ Arthur|BRA|2003-03-17|D|C|D|1 14 15 14 10 17 11 12|10|Right back|S
 Felix Agu|NGA|1999-09-27|D||DS|1 13 11 12 7 15 13 10||Full-back|
 Mitchell Weiser|GER|1994-04-21|D|C|D|1 12 18 14 12 15 12 13|3+5 g1|Right-back, right wing-back|
 Moussa N'Diaye|SEN|2002-06-18|D||S|1 13 10 11 6 15 14 11||Left-back, centre-back|
-Oskar Wójcik|POL|2003-07-21|D||C|1 13 8 8 5 12 14 10|0+4|Centre-back|
 Mick Schmetgens|GER|2007-09-09|D||DC|1 12 9 10 8 13 14 11|2+7 g1|Centre-back|
 Senne Lynen|BEL|1999-02-19|C||C|1 18 14 11 9 10 14 15|2+3|Defensive midfielder|
 Ludovit Reis|SVK|2000-06-01|C||C|1 15 15 14 13 14 15 13|12 g2|Midfielder|S

@@ -17,9 +17,7 @@ Carlos Dotor|ESP|2001-03-15|C||C|1 13 12 11 10 11 15 12|g1|Midfielder|
 Dani Lorenzo|ESP|2003-04-05|C||C|1 11 16 12 9 9 10 12||Attacking midfielder|
 Juan Cruz|ESP|2000-04-25|C|A|CS|1 9 14 14 11 10 10 11||Winger|
 Ramón Enríquez|ESP|2001-04-19|C||C|1 10 15 12 9 9 10 11||Attacking midfielder|
-Pablo Martínez|ESP|1998-02-22|C||C|1 13 13 10 10 9 12 13|g1|Defensive midfielder|
 Aarón Ochoa|IRL|2007-04-18|C|A|C|1 9 11 15 10 12 10 10||Midfielder|
-Rafa|ESP|2003-07-10|C||C|1 12 12 11 7 10 11 10||Central midfielder|R
 David Larrubia|ESP|2002-04-20|C|A|D|1 9 15 17 12 16 8 13||Attacking midfielder|S
 Joaquín Muñoz|ESP|1999-03-10|C|A|SD|1 9 12 16 11 16 8 11||Winger|
 Julen Lobete|ESP|2000-09-18|A|C|S|1 8 12 13 10 13 7 11||Winger|

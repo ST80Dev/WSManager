@@ -23,3 +23,4 @@ Sergio Camello|ESP|2001-02-10|A||C|1 8 12 14 14 14 12 14|g4|Forward|
 Alemão|BRA|1998-04-01|A||C|1 8 11 12 14 10 18* 13||Forward|
 Fran Pérez|ESP|2002-09-09|A||D|1 9 14 14 11 15 10 12||Winger|
 Randy Nteka|ANG|1997-12-06|A|C|C|1 9 11 10 13 10 18 11||Attacking midfielder, forward|
+Rafael Bermejo|ESP|2007-02-03|A||C|1 5 9 13 12 15 16 10||inventato|

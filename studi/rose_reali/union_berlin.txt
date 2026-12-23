@@ -18,10 +18,9 @@ Janik Haberer|GER|1994-04-02|C||C|1 15 13 12 13 11 14 15|g3|Midfielder|S
 András Schäfer|HUN|1999-04-13|C||C|1 14 10 10 11 13 13 15||Centre midfielder|
 Kastriot Imeri|SUI|2000-06-27|C|A|C|1 8 12 13 12 11 10 11||Midfielder|
 Jeong Woo-yeong|KOR|1999-09-20|C|A|SD|1 10 11 12 12 14 10 14||Attacking midfielder, forward|
-Tim Skarke|GER|1996-09-07|C|A|DS|1 9 10 11 12 16 11 12|g2|Midfielder|
-Robert Skov|DEN|1996-05-20|C|A|D|1 9 13 10 12 11 10 12||Winger, wing-back|
 Oliver Burke|SCO|1997-04-07|A||DC|1 7 9 11 12 18* 16 11||Right winger, forward|S
 Andrej Ilić|SRB|2000-04-03|A||C|1 8 12 12 14 8 18* 14||Centre-forward|S
 Emmanuel Latte Lath|CIV|1999-01-01|A||C|1 8 9 11 13 16 14 13|g1|Striker|S
 Livan Burcu|TUR|2004-09-28|A|C|S|1 8 9 12 9 14 10 12|g1|Winger|
 Marin Ljubičić|CRO|2002-02-28|A||C|1 7 8 9 11 11 13 12||Centre forward|
+Mekhi Gray|JAM|2007-02-19|A||C|1 5 8 11 11 14 11 10||Forward|

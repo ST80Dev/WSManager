@@ -15,7 +15,6 @@ Jacopo Fazzini|ITA|2003-03-16|C|A|C|1 11 14 16 12 14 10 12||Midfielder|T
 Alessandro Deiola|ITA|1995-08-01|C||C|1 13 12 10 11 10 14 16||Midfielder|
 Roberto Gagliardini|ITA|1994-04-07|C||C|1 14 12 10 10 7 16 14||Midfielder|
 Alessandro Romano|ITA|2006-06-17|C||C|1 13 14 13 9 12 11 12||Midfielder|
-Joseph Liteta|ZAM|2006-02-22|C||C|1 12 10 11 8 13 13 12||Midfielder|R
 Mattia Felici|ITA|2001-04-17|A|C|S|1 8 10 12 11 16* 10 13||Winger|
 Alieu Fadera|GAM|2001-11-03|A|C|SD|1 9 11 12 9 17* 13 12||Winger|
 Riccardo Ciervo|ITA|2002-04-01|A||D|1 6 11 13 11 16 10 11||Right winger|

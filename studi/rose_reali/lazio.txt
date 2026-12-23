@@ -23,3 +23,4 @@ Tijjani Noslin|NED|1999-07-07|A||SC|1 7 14 15 16 18 15 13|13+2|Forward|S
 Andrea Pinamonti|ITA|1999-05-19|A||C|1 6 12 13 16 12 16 13|3+10|Striker|
 Matteo Cancellieri|ITA|2002-02-12|A||SD|1 7 12 15 14 18* 12 11|4+8|Winger|
 Albert Guðmundsson|ISL|1997-06-15|A|C|SC|1 7 16 17* 16 13 11 12|0+7|Forward|
+Adrian Przyborek|POL|2007-01-01|C|A|CS|1 10 16 16 12 17 13 11||Midfielder, forward|

@@ -23,5 +23,4 @@ Benjamin Šeško|SVN|2003-05-31|A||C|1 5 10 12 18* 17 18* 11|0+4 g1||
 Amad Diallo|CIV|2002-07-11|A|C|D|1 9 15 17 15 16 8 13|7+1||
 Marcus Rashford|ENG|1997-10-31|A||SC|1 5 14 16 16 17 13 9|5+3||
 Patrick Dorgu|DEN|2004-10-26|A|D|S|1 12 11 16 12 18* 17 12|5+7 g1||
-Joshua Zirkzee|NED|2001-05-22|A||C|1 7 14 18 14 9 15 11|3+9 g1||
 Shea Lacey|ENG|2007-04-14|A||D|1 6 13 16 12 14 8 11|0+6||R

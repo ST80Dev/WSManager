@@ -76,7 +76,6 @@ SC Paderborn|GER_1|3-4-3
 Schalke 04|GER_1|3-5-2
 Union Berlin|GER_1|3-4-3
 Borussia Mönchengladbach|GER_1|4-4-2
-
 Paris Saint-Germain|FRA_1|4-3-3|8 4
 Marseille|FRA_1|4-4-2
 Paris FC|FRA_1|4-3-3

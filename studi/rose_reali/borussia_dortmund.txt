@@ -16,11 +16,9 @@ Felix Nmecha|GER|2000-10-10|C||C|1 16 17 18 17* 15 18 14|12+1 g7|Midfielder|S
 Joey Veerman|NED|1998-11-19|C||C|1 16 20* 18 13 9 12 12|9+4|Central midfielder|
 Jobe Bellingham|ENG|2005-09-23|C||C|1 17 15 16 14 15 18 16|12+2|Midfielder, forward|S
 Marcel Sabitzer|AUT|1994-03-17|C||C|1 16 16 15 15 12 14 15|2+8|Midfielder, forward|
-Carney Chukwuemeka|AUT|2003-10-20|C|A|C|1 11 16 17* 16 17 15 11|3+5|Attacking midfielder, left winger|
 Ethan Nwaneri|ENG|2007-03-21|C|A|CD|1 9 18 18* 18 16 10 12|4+6|Attacking midfielder, winger|
 Konstantinos Karetsas|GRE|2007-11-19|C|A|CD|1 10 18 18* 15 16 9 12|5+5|Attacking midfielder, right winger|
 Giannis Konstantelias|GRE|2003-03-05|C|A|C|1 9 18 18* 17 16 11 12|1 g1|Attacking midfielder, left winger|
-Justin Lerma|ECU|2008-05-05|C||C|1 11 15 14 10 14 12 11|0|Attacking Midfielder|R
 Serhou Guirassy|GUI|1996-03-12|A||C|1 7 12 17 19* 12 18* 14|12 g5|Striker|S
 Maximilian Beier|GER|2002-10-17|A|C|CS|1 10 14 16 16 18* 12 17|11+3 g2|Left winger, left wing-back, forward|S
 Fábio Silva|POR|2002-07-19|A||C|1 9 14 16 16 14 14 15|7+6 g4|Forward|

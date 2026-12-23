@@ -22,3 +22,4 @@ Lautaro Martínez|ARG|1997-08-22|A||C|1 11 14 17* 18* 16* 18* 20*|8+2|Striker|S
 Marcus Thuram|FRA|1997-08-06|A||SC|1 5 14 16 16 18* 18* 13|11+3|Striker|S
 Pio Esposito|ITA|2005-06-28|A||C|1 6 13 16 17* 13 18* 16|11+5|Striker|S
 Ange-Yoan Bonny|CIV|2003-10-25|A||C|1 5 13 16 16 15 16 13|1+12|Forward|S
+Pietro Amato|ITA|2007-11-27|A|C|DS|1 7 13 16 12 17 11 10||inventato|

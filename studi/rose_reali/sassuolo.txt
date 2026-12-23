@@ -10,13 +10,11 @@ Josh Doig|SCO|2002-05-18|D|C|S|1 12 12 11 9 17* 14 12||Left-back|
 Rafael Obrador|ESP|2004-02-24|D|C|S|1 11 13 12 9 15 12 12||Left-back|
 Fali Candé|GNB|1998-01-24|D||SC|1 12 11 11 7 14 14 11||Left-back, centre-back|R
 Ignace Van Der Brempt|BEL|2002-04-01|D|C|D|1 12 12 12 8 16 14 11||Right-back|
-Yeferson Paz|COL|2002-06-13|D||D|1 11 9 10 6 16 13 11||Right-back|R
 Nemanja Matić|SRB|1988-08-01|C||C|1 15 18* 14 10 5 15 18*||Defensive midfielder|S
 Kristian Thorstvedt|NOR|1999-03-13|C||C|1 13 14 14 13 13 16 13||Midfielder|
 Ismaël Koné|CAN|2002-06-16|C||C|1 14 14 14 12 15 16 11||Midfielder|
 Daniel Boloca|ROU|1998-12-22|C||C|1 12 14 14 10 13 13 13||Midfielder|
 Ibrahim Sulemana|GHA|2003-05-22|C||C|1 14 13 12 9 13 14 11||Midfielder|
-Luca Lipani|ITA|2005-05-18|C||C|1 13 13 13 9 12 12 12||Midfielder|
 Vasilije Adžić|MNE|2006-05-12|C|A|C|1 9 14 15 14 13 13 12||Attacking midfielder|
 Darryl Bakola|FRA|2007-11-30|C|A|SC|1 9 12 14 11 14 12 11||Midfielder|R
 Domenico Berardi|ITA|1994-08-01|A||D|1 8 18* 17* 18* 11 11 13||Right winger|S

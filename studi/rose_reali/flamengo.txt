@@ -18,7 +18,6 @@ Nicolás de la Cruz|URU|1997-06-01|C||C|1 15 16* 16* 16 16 10 9||Central midfiel
 Giorgian de Arrascaeta|URU|1994-06-01|C|A|CS|1 12 20* 20* 19* 13 11 15||Attacking midfielder|S
 Lucas Paquetá|BRA|1997-08-27|C|A|CS|1 15 19* 19* 18 13 17 12||Attacking midfielder|S
 Jorge Carrascal|COL|1998-05-25|C|A|CS|1 12 17* 19* 17 16 12 8||Attacking midfielder|
-Anthony Valencia|ECU|2003-07-21|C|A|SD|1 10 12 17 10 17 11 8||Midfielder|
 Samuel Lino|BRA|1999-12-23|A|C|S|1 12 15 18* 15 18* 11 14|g14|Left winger, wing-back|S
 Luiz Araújo|BRA|1996-06-02|A|C|D|1 10 14 15 16* 15 11 11||Winger|
 Gonzalo Plata|ECU|2000-11-01|A|C|D|1 10 15 17* 11 17* 13 8||Right winger|

@@ -19,3 +19,7 @@ Jack Grealish|ENG|1995-09-10|A|C|S|1 10 17 19* 9 10 13 11|7+3||
 Tyrique George|ENG|2006-02-04|A||SD|1 8 13 16 12 16 10 10|8+7 g1||
 Brennan Johnson|WAL|2001-05-23|A||D|1 8 11 12 15 18 11 10|5+9||
 Tyler Dibling|ENG|2006-02-17|A|C|D|1 8 14 17* 11 13 13 9|4+3 g1||
+Eli Campbell|ENG|2004-08-02|D||C|1 14 10 8 5 12 15 11||Defender (in prestito al Milton Keynes Dons)|S
+Odin Samuels-Smith|JAM|2006-06-05|D||SC|1 14 11 10 5 14 13 11||Centre-back (in prestito al Marine)|S
+George Morgan|WAL|2006-09-08|A||C|1 5 9 12 15 14 14 11||Forward (in prestito al Cannes)|S
+Joel Catesby|ENG|2006-11-28|A|C|S|1 6 12 14 12 17 10 10||Winger (in prestito all'Accrington Stanley)|S

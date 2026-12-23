@@ -18,8 +18,6 @@ Kike Pérez|ESP|1997-02-14|C||C|1 13 14 13 11 13 12 13||Midfielder|
 Simon Sohm|SUI|2001-04-11|C||C|1 12 13 13 12 13 17* 11||Midfielder|
 Toma Bašić|CRO|1996-11-25|C||C|1 13 13 11 11 9 15 12||Midfielder|
 Alfred Duncan|GHA|1993-03-10|C||C|1 14 14 12 10 8 14 14||Midfielder|
-Lamine Fanne|ESP|2004-01-30|C||C|1 13 11 10 8 13 16 12||Midfielder|
-Matteo Dagasso|ITA|2004-04-01|C||C|1 11 13 12 10 13 10 12||Midfielder|
 Toni Fernández|ESP|2008-07-15|C|A|C|1 7 13 14 11 12 8 11||Attacking midfielder|R
 John Yeboah|ECU|2000-06-23|A|C|SCD|1 7 13 14 10 17* 9 13||Winger, forward|
 Akor Adams|NGA|2000-01-29|A||C|1 6 11 12 14 14 17* 13||Striker|S

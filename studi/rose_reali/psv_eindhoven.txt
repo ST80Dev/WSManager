@@ -17,15 +17,10 @@ Paul Wanner|AUT|2005-12-23|C|A|CS|1 11 16 16* 12 14 14 12||Attacking midfielder,
 Kodai Sano|JPN|2003-09-25|C||C|1 18 15 13 10 14 13 15||Midfielder|
 Filip Kostić|SRB|1992-11-01|C|D|S|1 15 16 12 12 12 13 14||Left midfielder, Wingback|
 Noah Fernandez|BEL|2008-01-09|C||C|1 12 12 16 9 12 11 11||Midfielder|
-Ayoni Santos|CPV|2005-07-18|C|A|C|1 12 12 12 10 12 12 10||Attacking midfielder|R
-Shuryjano Cornecion|CUW|2006-01-01|C||C|1 12 11 11 8 11 11 9|||R
 Ivan Perišić|CRO|1989-02-02|A|C|SD|1 12 17 15 13 10 13 19*||Left winger|S
 Ricardo Pepi|USA|2003-01-09|A||C|1 8 11 14 16* 15 14 15|g8|Striker|S
 Ruben van Bommel|NED|2004-08-03|A||S|1 8 13 15 13 16 13 12||Winger|
 Dennis Man|ROU|1998-08-26|A|C|D|1 8 15 16 13 14 11 13||Winger, attacking midfielder|S
 Alassane Pléa|FRA|1993-03-10|A|C|CS|1 9 14 15 13 10 12 14||Forward, left winger, attacking midfielder|
-Sam Lammers|NED|1997-04-30|A||C|1 7 12 14 14 10 15 13||Forward|
-Sami Ouaissa|NED|2004-10-02|A|C|DC|1 8 14 14 12 14 10 12||Winger, attacking midfielder|
 Esmir Bajraktarević|BIH|2005-03-10|A||DS|1 8 13 15 10 16 10 12||Winger|
 Mikkel Bro Hansen|DEN|2009-01-25|A||C|1 6 9 11 11 13 12 10||Striker|
-Amir Bouhamdi|MAR|2008-06-17|A||SD|1 6 10 13 8 14 9 10||Winger|R

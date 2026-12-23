@@ -9,7 +9,6 @@ Adam Smith|ENG|1991-04-29|D||D|1 17 15 12 7 12 12 18*|16||
 Julián Araujo|MEX|2001-08-13|D||D|1 16 12 12 7 15 12 14|0||
 Juanlu Sánchez|ESP|2003-08-15|D|C|D|1 14 14 14 12 16 14 13|0+1||
 Julio Soler|ARG|2005-02-16|D||S|1 15 14 14 6 17 10 13|0+1||
-Max Aarons|ENG|2000-01-04|D||DS|1 15 11 13 5 17 9 12|0||R
 Tyler Adams|USA|1999-02-14|C||C|1 19* 16 15 11 16 15 18*|14+2||S
 Alex Scott|ENG|2003-08-21|C||C|1 16 18 18* 12 14 14 14|9+2 g1||
 Marcus Tavernier|ENG|1999-03-22|C|A|SC|1 16 18 17 18* 16 14 15|15+1 g6||S
@@ -24,4 +23,4 @@ Eli Junior Kroupi|FRA|2006-06-23|A|C|C|1 7 12 16 18* 14 11 12|2+7||
 Amine Adli|MAR|2000-05-10|A|C|SC|1 11 14 16 14 16 10 14|2+6 g1||
 Ben Gannon-Doak|SCO|2005-11-11|A||D|1 8 13 16 10 20* 11 13|0+10||
 Álvaro Rodríguez|URU|2004-07-14|A||C|1 6 12 12 16 12 19* 12|0+8||
-Daniel Jebbison|CAN|2003-08-13|A||C|1 6 9 10 14 14 15 12|0+3||R
+Veljko Milosavljević|SRB|2007-06-28|D||C|1 16 11 9 5 14 16 13||Centre-back|

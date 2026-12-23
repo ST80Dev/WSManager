@@ -10,7 +10,6 @@ Maxim De Cuyper|BEL|2000-12-22|D|C|S|1 17 17* 15 13 16 15 12|16 g2||
 Jaouen Hadjam|ALG|2003-03-26|D||S|1 15 11 13 10 18* 17 10|0+6 g1||
 Mats Wieffer|NED|1999-11-16|D|C|DC|1 18 13 13 10 12 17 13|3+3||
 Costinha|POR|2000-03-26|D|C|D|1 15 15 14 10 17 15 11|5+9||
-Michael Svoboda|AUT|1998-10-15|D||C|1 17 10 9 6 12 16 12|1+3||R
 Pascal Groß|GER|1991-06-15|C||C|1 15 20* 17* 17* 10 14 18*|16 g6||S
 Diego Gómez|PAR|2003-03-27|C|A|C|1 17 16 17 16* 17 19* 15|16 g4||S
 Yasin Ayari|SWE|2003-10-06|C||C|1 17 17 18 16 15 15 12|12+3 g3||
@@ -18,13 +17,10 @@ Chema Andrés|ESP|2005-04-25|C||C|1 18 18 16 9 12 19* 12|11+1 g1||
 Jack Hinshelwood|ENG|2005-04-11|C|D|C|1 18 16 15 15 14 18 13|4+6 g3||
 Malick Yalcouyé|CIV|2005-11-18|C||C|1 18 15 15 12 15 17 11|3+7 g2||
 Matt O'Riley|DEN|2000-11-21|C|A|C|1 14 18 17 15 11 15 11|0+2||
-Zadok Yohanna|NGA|2007-06-29|C|A|D|1 9 15 18 13 18 11 9|0+1||R
 Charalampos Kostoulas|GRE|2007-05-30|A||C|1 9 13 16 17* 15 17 15|12+4 g4||S
 Georginio Rutter|FRA|2002-04-20|A|C|CD|1 10 15 19* 12 15 16 11|4+9||
 Kaoru Mitoma|JPN|1997-05-20|A|C|S|1 11 15 19* 15 18* 11 13|0||S
 Yankuba Minteh|GAM|2004-07-22|A||D|1 10 12 16 14 20* 13 10|0+5 g1||
 Stefanos Tzimas|GRE|2006-01-06|A||C|1 6 11 15 16 15 15 10|0||
-Ibrahim Osman|GHA|2004-11-29|A||S|1 8 12 16 12 19* 10 9|0+6||T
 Evan Ferguson|IRL|2004-10-19|A||C|1 7 11 15 16 11 17 10|0||
 Promise David|CAN|2001-07-03|A||C|1 5 9 14 15 14 18* 10|0+2||
-Femi Azeez|NGA|2001-06-05|A||D|1 8 11 15 12 18 14 10|0+1||R

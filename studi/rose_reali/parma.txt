@@ -16,9 +16,7 @@ Mandela Keita|BEL|2002-05-10|C||C|1 16 14 12 7 14 14 13||Defensive midfielder|T
 Hans Nicolussi Caviglia|ITA|2000-06-18|C||C|1 12 16* 12 12 9 10 12||Midfielder|
 Giovanni Fabbian|ITA|2003-01-14|C||C|1 11 12 11 13 12 14 13||Midfielder|
 Christian Ordóñez|ARG|2004-07-24|C||C|1 14 14 14 8 13 10 13||Midfielder|T
-Vincent Sierro|SUI|1995-10-08|C||C|1 12 14 12 11 9 12 14||Midfielder|
 Benjamin Cremaschi|USA|2005-03-02|C||CD|1 12 12 11 10 14 12 13||Midfielder|
-Abdou-Salam Konate|SEN|2006-11-25|C||C|1 12 9 9 7 13 14 11||Midfielder|R
 El Bilal Touré|MLI|2001-10-03|A||C|1 6 10 12 13 16 17* 12||Striker|S
 Matija Frigan|CRO|2003-02-11|A||C|1 6 10 12 13 14 13 12||Striker|
 Nesta Elphege|FRA|2001-01-09|A||C|1 5 9 10 11 13 17* 12||Striker|

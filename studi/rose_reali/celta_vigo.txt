@@ -23,3 +23,4 @@ Pablo Durán|ESP|2001-05-25|A||C|1 9 11 13 13 14 15 14|g1|Forward|
 Jones El-Abdellaoui|MAR|2006-01-12|A||DS|1 8 12 15 12 16 9 10||Forward|
 Couhaib Driouech|MAR|2002-04-17|A||S|1 7 12 15 12 17 9 9||Left winger|
 Hugo González|ESP|2003-02-07|A||S|1 8 12 14 11 14 10 10||Winger|
+Miguel Lorenzo|ESP|2009-03-19|D||C|1 14 7 10 4 11 17 11||inventato|

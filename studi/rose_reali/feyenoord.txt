@@ -9,10 +9,7 @@ Jerry St. Juste|NED|1996-10-19|D||CD|1 14 11 11 7 15 11 8||Centre-back|
 Jordan Bos|AUS|2002-10-29|D|C|S|1 12 13 13 12 16 14 13||Left back|
 Javi López|ESP|2002-03-25|D|C|S|1 14 14 13 9 14 13 13||Left-back|S
 Gijs Smal|NED|1997-08-31|D||S|1 12 14 11 8 13 12 13||Left-back|
-Bart Nieuwkoop|NED|1996-03-07|D||D|1 13 11 11 8 12 12 13||Right-back|
-Mats Deijl|NED|1997-07-15|D|C|D|1 12 11 11 8 13 12 15||Right-back|
 Thijs Kraaijeveld|NED|2007-05-03|D|C|C|1 13 12 11 9 12 13 12||Defender|
-Tijme Wessels|NED|2007-02-23|D||C|1 11 9 9 5 11 12 10||centre-back|R
 Charles Vanhoutte|BEL|1998-09-16|C||C|1 16 16 14 9 10 14 15||Midfielder|S
 Oussama Targhalline|MAR|2002-05-20|C||C|1 14 17 15 11 12 11 13||Midfielder|S
 Luciano Valente|NED|2003-10-04|C|A|C|1 10 18 17* 15 14 11 13|g6|Attacking midfielder|S
