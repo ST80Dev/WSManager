@@ -125,14 +125,13 @@ function annoTipo(W,LEGHE){
   return {tv:tv(L,x),spo:sponsor(F),big:n*g.big,neg:n*g.neg,pre:quotaPremio(x.p,x.n)*log(L.level,LIV,SCUD),sti:-stipendi(W,LEGHE),ges:-gestione(W,LEGHE),man:-manutenzione(F)-MVAR*n*g.tot};
 }
 /* come si chiuderà la stagione: quello che è già successo più il resto a questo ritmo */
-/* spesa annua per gli osservatori in euro, uguale per tutti i club (deciso dall'utente): ognuno sceglie il livello che può permettersi, in W.mio.mer.os.l, da 0 (gratis) a 6 (valore esatto). L'effetto sulle stime è in campo.js (precisione) */
+/* osservatori: euro a stagione per livello, da 0 (gratis) a 6 (valore esatto), uguali per tutti i club (deciso dall'utente). Si pagano in anticipo: scelta e rinnovo in affari.js, effetto sulle stime in campo.js */
 var OSS=[0,1e4,1e5,7e5,4e6,15e6,5e7];
-function osservatori(W,LEGHE,l){var o=W.mio.mer&&W.mio.mer.os;return OSS[l===undefined?o?o.l:0:l]}
 function previsione(W,LEGHE){
   var F=W.mio.fin,A=annoTipo(W,LEGHE),r=(World.SETT-F.s)/World.SETT,n=0,t=W.leghe[squadra(W).id].cal.length/2,o={};
   Agenda.partite(W,W.mio.n).forEach(function(x){if(!x.fatta&&x.casa&&!x.neutro)n++});
   VOCI.forEach(function(v){o[v[0]]=F.mov[v[0]]||0});["tv","spo","sti","ges"].forEach(function(k){o[k]+=A[k]*r});["big","neg"].forEach(function(k){o[k]+=A[k]*n/t});
-  o.oss-=osservatori(W,LEGHE)*r;o.man-=manutenzione(F)*r+MVAR*(A.big+A.neg)*n/t;if(!W.fine)o.pre+=A.pre;if(F.pre)o.rat-=F.pre.r*Math.min(F.pre.n,World.SETT-F.s);return o;
+  o.man-=manutenzione(F)*r+MVAR*(A.big+A.neg)*n/t;if(!W.fine)o.pre+=A.pre;if(F.pre)o.rat-=F.pre.r*Math.min(F.pre.n,World.SETT-F.s);return o;
 }
 /* misura della società per i prestiti: un quinto dei ricavi di un anno */
 function budget(W,LEGHE){var a=annoTipo(W,LEGHE);return .2*(a.tv+a.spo+a.big+a.neg)}
@@ -163,7 +162,7 @@ function aggiorna(W,LEGHE){
   var q=squadra(W),L=LEGHE[q.id],mia=E.forza(q.t),P=Agenda.partite(W,W.mio.n).filter(function(x){return x.fatta});
   while(F.s<W.sett){var s=++F.s;
     muovi(F,"tv",tv(L,posto(W,LEGHE))/World.SETT);muovi(F,"spo",sponsor(F)/World.SETT);muovi(F,"sti",-stipendi(W,LEGHE)/World.SETT); /* tutto a settimane: in cassa c'è solo quello che si può spendere */
-    muovi(F,"ges",-gestione(W,LEGHE)/World.SETT);muovi(F,"man",-manutenzione(F)/World.SETT);muovi(F,"oss",-osservatori(W,LEGHE)/World.SETT);
+    muovi(F,"ges",-gestione(W,LEGHE)/World.SETT);muovi(F,"man",-manutenzione(F)/World.SETT);
     if(F.pre){muovi(F,"rat",-F.pre.r);if(--F.pre.n<=0)F.pre=null}
     P.filter(function(x){return x.sett===s}).forEach(function(x){
       if(x.casa&&!x.neutro){var g=gara(F,L,richiamo(W,x,F,mia)*(.96+.08*World.gen(W,"pubblico",x.slot)()));
@@ -209,6 +208,6 @@ function controlla(W){
 }
 /* 1,2 mln €; 850 mila €; 2.500 € */
 function scrivi(x){var a=Math.abs(x),s=x<0?"−":"";return s+(a>=999500?(a/1e6).toFixed(a<1e8?1:0).replace(".",",").replace(",0","")+" mln €":a>=1e4?Math.round(a/1e3)+" mila €":String(Math.round(a)).replace(/(\d)(\d{3})$/,"$1.$2")+" €")}
-return {vero:vero,osservatori:osservatori,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,previsione:previsione,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
+return {vero:vero,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,previsione:previsione,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./agenda.js"):Agenda,typeof module!=="undefined"?require("./stadi.js"):Stadi);
 if(typeof module!=="undefined")module.exports=Finanze;

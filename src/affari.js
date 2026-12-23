@@ -7,7 +7,7 @@ var Affari=(function(World,Rosa,Mercato,Campo,Finanze){
 "use strict";
 var APERTO=[[1,4],[25,28]],MIN=20,MAX=30,MINR={P:2,D:5,C:5,A:3},FISSI=60;
 function lim(x,a,b){return x<a?a:x>b?b:x}
-function stato(W){var M=W.mio;var S=M.mer||(M.mer={des:[],ven:[],tra:[],est:[]});if(!S.vo||S.n!==M.n){S.vo={};S.via=[];S.n=M.n;S.tr=[]}if(!S.tr)S.tr=[];return S}
+function stato(W){var M=W.mio;var S=M.mer||(M.mer={des:[],ven:[],tra:[],est:[]});if(!S.vo||S.n!==M.n){S.vo={};S.via=[];S.n=M.n;S.tr=[];delete S.os}if(!S.tr)S.tr=[];return S}
 /* 0 = estate, 1 = metà anno, -1 = chiuso */
 function finestra(W){var s=W.sett+1;if(W.fine)return -1;for(var i=0;i<2;i++)if(s>=APERTO[i][0]&&s<=APERTO[i][1])return i;return -1}
 function chiave(W){return W.sett<4?0:1} /* fuori finestra i prezzi sono quelli della più vicina già vista o in arrivo */
@@ -71,8 +71,13 @@ function di(W,id){var x=trova(W,id);if(!x)return null;x.id=id;var q=null;for(var
 
 /* come l'utente vede un giocatore: la stima pubblica ristretta dagli osservatori, di più per i suoi. k = dubbio rimasto */
 function occhio(W,g){var k=W.rose[W.mio.n].g.indexOf(g)>=0?Campo.noto(W,g):Campo.precisione(W),y=Mercato.stima(g,k);y.k=k;return y}
-/* osservatori: si sceglie il livello, da 0 a 6; quello vero lo insegue, un livello ogni 7 settimane circa, così non basta pagare solo durante il mercato */
-function osserva(W,l){var S=stato(W);if(!(l>=0&&l<=6&&l===Math.floor(l)))return;if(!S.os)S.os={l:0,q:0};S.os.l=l}
+/* osservatori: chi sale di livello paga subito la differenza per tutta la stagione e vede meglio all'istante; chi scende lo fa dalla stagione dopo. false se la cassa non basta */
+function osserva(W,l){
+  var S=stato(W),F=W.mio.fin,o=S.os||{l:0,d:0},c;if(!(l>=0&&l<Finanze.OSS.length&&l===Math.floor(l)))return false;
+  if(l>o.l){c=Finanze.OSS[l]-Finanze.OSS[o.l];if(F.cassa<c)return false;Finanze.muovi(F,"oss",-c);o.l=l}o.d=l;S.os=o;return true;
+}
+/* a inizio stagione si rinnova il livello scelto, o il più alto che la cassa permette */
+function rinnova(W){var o=stato(W).os,F=W.mio.fin,l;if(!o)return;l=o.d;while(l>0&&Finanze.OSS[l]>F.cassa)l--;o.l=o.d=l;if(l)Finanze.muovi(F,"oss",-Finanze.OSS[l])}
 /* ---- giocatori fissati ---- */
 function fissato(W,id){return stato(W).des.some(function(x){return x.id===id})}
 function fissa(W,id){
@@ -168,7 +173,6 @@ function bilancioVoglia(W,fine,sotto){
 /* dopo ogni settimana: a fine finestra, se la cassa è sotto zero come alla fine di quella prima, la società vende un giocatore a 0,8 volte il valore */
 function settimana(W){
   if(W.mio&&W.rose&&W.sett%4===0&&!W.fine)umori(W);if(W.mio&&W.rose)concorrenza(W);
-  var o=W.mio&&stato(W).os;if(o)o.q=Math.round(100*(o.q+lim(o.l-o.q,-.15,.15)))/100;
   if(!W.mio||!W.mio.fin||W.sett!==APERTO[0][1]&&W.sett!==APERTO[1][1])return;var S=stato(W),F=W.mio.fin;
   if(F.cassa>=0){delete S.ros;return}if(!S.ros){S.ros=1;return}
   var C=mondo(W),r=caso(W,"forzata",""),l=W.rose[W.mio.n].g.filter(function(g){return !resta(W,g)}).map(function(g){return {g:g,e:Mercato.tondo(.8*Mercato.valore(g))}}).sort(function(a,b){return a.e-b.e});
@@ -178,14 +182,14 @@ function settimana(W){
 function annata(W,mosse){
   var S=stato(W),L={},io=W.mio.n;for(var id in W.leghe)if(W.leghe[id].teams.some(function(t){return t.n===io}))W.leghe[id].teams.forEach(function(t){L[t.n]=1});
   var l=(mosse||[]).map(function(m){var u=World.gen(W,"prezzo",m.g.id)();return voce(m.g,m.da,m.a,Mercato.tondo(Mercato.valore(m.g)*(1+.1*momento(m.g)+.16*(u-.5))))}).sort(function(a,b){return b.e-a.e});
-  S.est=l.filter(function(x,i){return i<40||L[x.da]||L[x.a]||fissato(W,x.id)}).slice(0,160);S.ven=[];delete S.h;
+  S.est=l.filter(function(x,i){return i<40||L[x.da]||L[x.a]||fissato(W,x.id)}).slice(0,160);S.ven=[];delete S.h;rinnova(W);
   var qui={};W.rose[io].g.forEach(function(g){qui[g.id]=1});for(id in S.vo)if(!qui[id])delete S.vo[id];S.via=S.via.filter(function(x){return qui[x]});
 }
 function controlla(W){
   var S=W.mio&&W.mio.mer;if(!S)return null;
   function id(x){return typeof x==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(x)}function num(x){return typeof x==="number"&&isFinite(x)&&x>=0&&x<1e12}function str(x){return typeof x==="string"&&x.length<=60&&!/[<>"`]/.test(x)}
   function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
-  return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.q)&&S.os.q<=6)&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
+  return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.d)&&S.os.d<=6&&S.os.d===Math.floor(S.os.d))&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
 return {passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
 })(typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./finanze.js"):Finanze);
