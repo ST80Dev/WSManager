@@ -2764,6 +2764,228 @@ Mura,36,11,10,15,42,55
 Rogaška,36,10,6,20,37,64
 Radomlje,36,7,12,17,33,51
 Aluminij,36,8,7,21,37,71`,
+SVK_1_27:`DAC Dunajská Streda,18,14,3,1,50,14
+Slovan Bratislava,18,11,5,2,40,16
+Žilina,18,11,5,2,45,28
+Spartak Trnava,18,10,5,3,34,21
+Košice,18,6,7,5,40,32
+Podbrezová,18,6,4,8,27,33
+Dukla Banská Bystrica,18,5,3,10,17,33
+Zemplín Michalovce,18,4,4,10,13,28
+Skalica,18,3,6,9,20,34
+Ružomberok,18,4,3,11,16,34
+Komárno,18,2,8,8,15,27
+Trenčín,18,3,5,10,17,34`,
+SVK_1_26:`Slovan Bratislava,22,14,4,4,47,30
+DAC Dunajská Streda,22,12,7,3,39,20
+Žilina,22,11,7,4,45,27
+Spartak Trnava,22,11,4,7,35,28
+Podbrezová,22,11,3,8,46,29
+Zemplín Michalovce,22,8,5,9,32,36
+Ružomberok,22,6,7,9,24,34
+Košice,22,7,3,12,35,42
+Trenčín,22,7,3,12,18,37
+Komárno,22,5,7,10,24,34
+Tatran Prešov,22,4,9,9,22,35
+Skalica,22,3,7,12,20,35`,
+SVK_1_25:`Slovan Bratislava,22,15,4,3,48,25
+Žilina,22,13,6,3,42,20
+Spartak Trnava,22,12,8,2,34,17
+DAC Dunajská Streda,22,8,8,6,32,22
+Podbrezová,22,7,9,6,31,29
+Košice,22,7,8,7,31,25
+Zemplín Michalovce,22,6,9,7,28,34
+Komárno,22,6,4,12,24,38
+Trenčín,22,3,11,8,22,35
+Ružomberok,22,5,5,12,22,39
+Skalica,22,4,7,11,21,35
+Dukla Banská Bystrica,22,4,5,13,22,38`,
+SVK_1_24:`Slovan Bratislava,22,18,3,1,57,16
+Žilina,22,12,5,5,40,30
+Spartak Trnava,22,12,3,7,31,22
+DAC Dunajská Streda,22,10,7,5,31,21
+Dukla Banská Bystrica,22,9,7,6,38,30
+Trenčín,22,9,7,6,31,23
+Podbrezová,22,10,4,8,40,34
+Ružomberok,22,9,7,6,28,31
+Skalica,22,6,5,11,19,25
+Košice,22,4,5,13,19,45
+Zemplín Michalovce,22,1,7,14,19,42
+Zlaté Moravce,22,0,4,18,14,48`,
+BUL_1_27:`Ludogorets,16,12,3,1,32,11
+CSKA Sofia,16,11,5,0,36,12
+Levski Sofia,16,11,3,2,30,11
+CSKA 1948,17,9,3,5,37,22
+Botev Plovdiv,17,8,3,6,30,28
+Arda,17,7,4,6,23,25
+Lokomotiv Plovdiv,17,4,5,8,10,19
+Cherno More,17,4,5,8,18,28
+Spartak Varna,17,4,5,8,15,28
+Slavia Sofia,17,2,10,5,10,11
+Dunav Ruse,16,4,3,9,17,24
+Botev Vratsa,16,3,5,8,13,25
+Lokomotiv Sofia,17,2,7,8,19,32
+Septemvri Sofia,16,3,3,10,12,26`,
+BUL_1_26:`Levski Sofia,30,22,4,4,64,22
+Ludogorets,30,17,9,4,57,20
+CSKA 1948,30,18,5,7,50,31
+CSKA Sofia,30,16,8,6,43,23
+Lokomotiv Plovdiv,30,11,13,6,30,33
+Cherno More,30,11,11,8,33,26
+Arda,30,12,8,10,33,27
+Botev Plovdiv,30,11,7,12,40,37
+Slavia Sofia,30,10,9,11,36,33
+Botev Vratsa,30,9,11,10,24,26
+Lokomotiv Sofia,30,9,10,11,40,39
+Spartak Varna,30,5,12,13,25,50
+Dobrudzha,30,7,5,18,23,43
+Septemvri Sofia,30,7,5,18,25,58
+Beroe,30,4,11,15,19,44
+Montana,30,3,8,19,15,45`,
+BUL_1_25:`Ludogorets,30,24,4,2,62,14
+Levski Sofia,30,19,5,6,55,25
+Arda,30,15,8,7,49,33
+Cherno More,30,14,11,5,41,25
+Botev Plovdiv,30,14,7,9,32,31
+Spartak Varna,30,14,6,10,39,38
+CSKA Sofia,30,13,8,9,40,27
+Beroe,30,12,6,12,34,29
+Slavia Sofia,30,12,6,12,43,42
+CSKA 1948,30,8,10,12,38,44
+Septemvri Sofia,30,10,3,17,32,47
+Krumovgrad,30,7,9,14,16,31
+Lokomotiv Sofia,30,8,6,16,29,49
+Lokomotiv Plovdiv,30,7,7,16,27,40
+Botev Vratsa,30,5,6,19,24,57
+Hebar,30,3,8,19,23,52`,
+BUL_1_24:`Ludogorets,30,24,3,3,78,15
+CSKA Sofia,30,19,6,5,50,19
+Cherno More,30,18,8,4,47,25
+Lokomotiv Plovdiv,30,16,7,7,50,34
+Levski Sofia,30,16,6,8,45,26
+Botev Plovdiv,30,12,8,10,47,33
+Krumovgrad,30,12,8,10,35,35
+CSKA 1948,30,11,10,9,30,26
+Arda,30,11,6,13,32,32
+Slavia Sofia,30,9,6,15,28,45
+Beroe,30,9,6,15,24,42
+Hebar,30,8,6,16,32,44
+Pirin Blagoevgrad,30,7,9,14,23,41
+Lokomotiv Sofia,30,8,4,18,22,56
+Botev Vratsa,30,6,4,20,22,53
+Etar,30,3,5,22,17,56`,
+ROU_1_27:`Universitatea Craiova,19,14,3,2,50,13
+Rapid București,20,13,5,2,37,18
+Dinamo București,20,12,3,5,39,17
+Universitatea Cluj,20,12,2,6,38,26
+Corvinul Hunedoara,20,10,5,5,28,19
+Petrolul Ploiești,20,10,3,7,25,22
+FCSB,20,9,5,6,27,21
+Farul Constanța,20,7,6,7,31,32
+CFR Cluj,20,6,6,8,24,27
+Sepsi OSK,20,6,6,8,17,29
+UTA Arad,20,6,4,10,23,31
+Argeș Pitești,19,5,5,9,12,20
+Oțelul Galați,20,4,7,9,21,35
+Botoșani,20,3,8,9,24,34
+Voluntari,20,2,4,14,19,43
+Csíkszereda,20,2,4,14,11,39`,
+ROU_1_26:`Universitatea Craiova,30,17,9,4,53,27
+Rapid București,30,16,8,6,47,30
+Universitatea Cluj,30,16,6,8,48,27
+CFR Cluj,30,15,8,7,49,40
+Dinamo București,30,14,10,6,42,28
+Argeș Pitești,30,15,5,10,37,28
+FCSB,30,13,7,10,48,40
+UTA Arad,30,11,10,9,39,44
+Botoșani,30,11,9,10,37,29
+Oțelul Galați,30,11,8,11,39,32
+Farul Constanța,30,10,7,13,39,37
+Petrolul Ploiești,30,7,11,12,24,31
+Csíkszereda,30,8,8,14,30,58
+Unirea Slobozia,30,7,4,19,27,46
+Hermannstadt,30,5,8,17,29,50
+Metaloglobus București,30,2,6,22,25,66`,
+ROU_1_25:`FCSB,30,15,11,4,43,24
+CFR Cluj,30,14,12,4,56,32
+Universitatea Craiova,30,14,10,6,45,28
+Universitatea Cluj,30,14,10,6,43,27
+Dinamo București,30,13,12,5,41,26
+Rapid București,30,11,13,6,35,26
+Sepsi OSK,30,11,8,11,38,35
+Hermannstadt,30,11,8,11,34,40
+Petrolul Ploiești,30,9,13,8,29,29
+Farul Constanța,30,8,11,11,29,38
+UTA Arad,30,8,10,12,28,35
+Oțelul Galați,30,7,11,12,24,32
+Botoșani,30,7,10,13,26,37
+Politehnica Iași,30,8,7,15,29,46
+Unirea Slobozia,30,7,5,18,28,47
+Gloria Buzău,30,5,5,20,25,51`,
+ROU_1_24:`FCSB,30,19,7,4,53,28
+Rapid București,30,15,10,5,55,32
+CFR Cluj,30,15,8,7,54,29
+Universitatea Craiova,30,13,10,7,47,38
+Sepsi OSK,30,12,7,11,43,34
+Farul Constanța,30,11,10,9,37,38
+Universitatea Cluj,30,10,12,8,35,38
+Hermannstadt,30,9,13,8,36,31
+UTA Arad,30,10,10,10,36,43
+Petrolul Ploiești,30,7,14,9,29,32
+Oțelul Galați,30,6,16,8,31,36
+Politehnica Iași,30,7,12,11,33,44
+FCU 1948 Craiova,30,9,4,17,43,50
+Dinamo București,30,8,5,17,22,41
+Voluntari,30,6,10,14,31,49
+Botoșani,30,3,12,15,30,52`,
+HUN_1_27:`Ferencváros,18,10,6,2,30,14
+Győr,18,9,7,2,33,20
+Debrecen,18,9,5,4,38,26
+Vasas,18,7,6,5,31,25
+Újpest,18,7,6,5,30,27
+Paks,18,8,3,7,34,32
+Puskás Akadémia,18,8,1,9,24,26
+Zalaegerszeg,18,6,3,9,22,27
+Kisvárda,18,3,8,7,17,23
+Honvéd,18,4,5,9,19,30
+MTK,18,4,5,9,25,39
+Nyíregyháza,18,4,3,11,23,37`,
+HUN_1_26:`Győr,33,20,9,4,65,30
+Ferencváros,33,21,5,7,67,31
+Paks,33,15,8,10,63,46
+Debrecen,33,14,11,8,51,41
+Zalaegerszeg,33,13,9,11,49,43
+Puskás Akadémia,33,13,7,13,43,43
+Újpest,33,11,7,15,48,57
+Nyíregyháza,33,10,10,13,47,57
+Kisvárda,33,11,7,15,36,49
+MTK,33,9,11,13,55,62
+Diósgyőr,33,6,10,17,39,65
+Kazincbarcika,33,6,4,23,31,70`,
+HUN_1_25:`Ferencváros,33,20,9,4,64,31
+Puskás Akadémia,33,20,6,7,58,38
+Paks,33,16,9,8,65,47
+Győr,33,14,11,8,49,37
+MTK,33,13,7,13,53,47
+Diósgyőr,33,11,11,11,43,51
+Újpest,33,9,14,10,38,44
+Nyíregyháza,33,9,9,15,31,52
+Debrecen,33,9,7,17,52,59
+Zalaegerszeg,33,7,13,13,35,42
+Fehérvár,33,8,7,18,34,52
+Kecskemét,33,4,13,16,31,53`,
+HUN_1_24:`Ferencváros,33,23,5,5,80,30
+Paks,33,17,7,9,51,42
+Puskás Akadémia,33,15,10,8,60,35
+Fehérvár,33,16,6,11,55,40
+Debrecen,33,14,6,13,49,48
+Kecskemét,33,13,6,14,45,45
+Diósgyőr,33,12,9,12,50,56
+MTK,33,12,8,13,43,62
+Zalaegerszeg,33,12,7,14,54,60
+Újpest,33,11,4,18,45,67
+Kisvárda,33,9,4,20,40,55
+Mezőkövesd,33,5,6,22,31,63`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};

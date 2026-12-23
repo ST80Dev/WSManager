@@ -18,7 +18,8 @@ VOCI={ # serie -> nomi possibili della voce, senza la stagione davanti
  "WAL1":["Cymru Premier","Welsh Premier League"],"MLT1":["Maltese Premier League"],"NIR1":["NIFL Premiership","IFA Premiership","Irish Premier League","Irish League"],"FRO1":["Faroe Islands Premier League","Effodeildin","Vodafonedeildin","Formuladeildin"],
  "MNE1":["Montenegrin First League"],"LUX1":["Luxembourg National Division"],"MDA1":["Moldovan Super Liga","Moldovan National Division","Divizia Națională"],"GEO1":["Erovnuli Liga","Umaglesi Liga"],
  "KOS1":["Football Superleague of Kosovo"],"MKD1":["Macedonian First Football League","Macedonian First League"],"IRL1":["League of Ireland Premier Division"],"ALB1":["Kategoria Superiore","Albanian Superliga"],
- "BIH1":["Premier League of Bosnia and Herzegovina"],"ISL1":["Besta deild karla","Úrvalsdeild karla (football)","Úrvalsdeild karla","Úrvalsdeild"],"FIN1":["Veikkausliiga"],"SVN1":["Slovenian PrvaLiga"]}
+ "BIH1":["Premier League of Bosnia and Herzegovina"],"ISL1":["Besta deild karla","Úrvalsdeild karla (football)","Úrvalsdeild karla","Úrvalsdeild"],"FIN1":["Veikkausliiga"],"SVN1":["Slovenian PrvaLiga"],
+ "SVK1":["Slovak First Football League","Slovak Superliga"],"BUL1":["First Professional Football League (Bulgaria)","A Group","A PFG"],"ROU1":["Liga I","Divizia A"],"HUN1":["Nemzeti Bajnokság I"]}
 SOLARE=("NOR","USA","SWE","EST","LTU","LVA","FRO","GEO","IRL","ISL","FIN") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
 def api(p):
     u="https://en.wikipedia.org/w/api.php?"+urllib.parse.urlencode(p)

@@ -4447,68 +4447,12 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/61/Bukovyna_Chernivtsi.png/120px-Bukovyna_Chernivtsi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/6/61/Bukovyna_Chernivtsi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Gyoer": {
-"chiesta": "Győri ETO FC",
-"voce": "Győri ETO FC",
-"file": "Győri_ETO_FC_logoo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/07/Gy%C5%91ri_ETO_FC_logoo.svg/250px-Gy%C5%91ri_ETO_FC_logoo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/0/07/Gy%C5%91ri_ETO_FC_logoo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Vasas SC": {
-"chiesta": "Vasas SC",
-"voce": "Vasas SC",
-"file": "Vasas_SC.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f5/Vasas_SC.svg/250px-Vasas_SC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/f/f5/Vasas_SC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Paksi": {
-"chiesta": "Paksi FC",
-"voce": "Paksi FC",
-"file": "Paksi_FC_(Logo).svg",
-"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Paksi_FC_%28Logo%29.svg/250px-Paksi_FC_%28Logo%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Paksi_FC_%28Logo%29.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Debrecen": {
 "chiesta": "Debreceni VSC",
 "voce": "Debreceni VSC",
 "file": "Debreceni_VSC_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1a/Debreceni_VSC_logo.svg/250px-Debreceni_VSC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/1/1a/Debreceni_VSC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Puskas Akademia": {
-"chiesta": "Puskás Akadémia FC",
-"voce": "Puskás Akadémia FC",
-"file": "Puskás_Akadémia_FC_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/44/Pusk%C3%A1s_Akad%C3%A9mia_FC_logo.svg/250px-Pusk%C3%A1s_Akad%C3%A9mia_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/4/44/Pusk%C3%A1s_Akad%C3%A9mia_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Ujpest": {
-"chiesta": "Újpest FC",
-"voce": "Újpest FC",
-"file": "Újpest_FC_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/92/%C3%9Ajpest_FC_logo.svg/250px-%C3%9Ajpest_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/9/92/%C3%9Ajpest_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Zalaegerszegi": {
-"chiesta": "Zalaegerszegi TE",
-"voce": "Zalaegerszegi TE",
-"file": "Zalaegerszegi_TE_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/Zalaegerszegi_TE_logo.svg/250px-Zalaegerszegi_TE_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/Zalaegerszegi_TE_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Universitatea Cl": {
-"chiesta": "FC Universitatea Cluj",
-"voce": "FC Universitatea Cluj",
-"file": "U_Cluj_Logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/52/U_Cluj_Logo.svg/250px-U_Cluj_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/5/52/U_Cluj_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Rapid Bucuresti": {
-"chiesta": "FC Rapid București",
-"voce": "FC Rapid București",
-"file": "FC_Rapid_Bucuresti_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/82/FC_Rapid_Bucuresti_logo.svg/250px-FC_Rapid_Bucuresti_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/8/82/FC_Rapid_Bucuresti_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "CFR Cluj": {
 "chiesta": "CFR Cluj",
@@ -4517,82 +4461,12 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7e/CFR_Cluj_badge.svg/250px-CFR_Cluj_badge.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/7/7e/CFR_Cluj_badge.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Dinamo Bucuresti": {
-"chiesta": "FC Dinamo București",
-"voce": "FC Dinamo București",
-"file": "FC_Dinamo_București_-_logo_2026.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/FC_Dinamo_Bucure%C8%99ti_-_logo_2026.svg/250px-FC_Dinamo_Bucure%C8%99ti_-_logo_2026.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/commons/6/66/FC_Dinamo_Bucure%C8%99ti_-_logo_2026.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Steaua": {
-"chiesta": "FCSB",
-"voce": "FCSB",
-"file": "Fcsb-logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Fcsb-logo.svg/250px-Fcsb-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/commons/7/78/Fcsb-logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Corvinul Hunedoa": {
-"chiesta": "FC Corvinul Hunedoara",
-"voce": "FC Corvinul Hunedoara",
-"file": "FC_Corvinul_Hunedoara.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3e/FC_Corvinul_Hunedoara.svg/250px-FC_Corvinul_Hunedoara.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/3/3e/FC_Corvinul_Hunedoara.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Arges Pitesti": {
-"chiesta": "FC Argeș Pitești",
-"voce": "FC Argeș Pitești",
-"file": "FC_Argeș_Pitești_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/da/FC_Arge%C8%99_Pite%C8%99ti_logo.svg/250px-FC_Arge%C8%99_Pite%C8%99ti_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/d/da/FC_Arge%C8%99_Pite%C8%99ti_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"FC DAC 1904": {
-"chiesta": "FC DAC 1904 Dunajská Streda",
-"voce": "FC DAC 1904 Dunajská Streda",
-"file": "FC_DAC_1904_Dunajská_Streda_svg_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/FC_DAC_1904_Dunajsk%C3%A1_Streda_svg_logo.svg/250px-FC_DAC_1904_Dunajsk%C3%A1_Streda_svg_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/commons/2/29/FC_DAC_1904_Dunajsk%C3%A1_Streda_svg_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Žilina": {
 "chiesta": "MŠK Žilina",
 "voce": "MŠK Žilina",
 "file": "MSK_Zilina_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dd/MSK_Zilina_logo.svg/250px-MSK_Zilina_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/d/dd/MSK_Zilina_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Trnava": {
-"chiesta": "FC Spartak Trnava",
-"voce": "FC Spartak Trnava",
-"file": "Spartak_Trnava_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/Spartak_Trnava_logo.svg/250px-Spartak_Trnava_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/Spartak_Trnava_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"FC Košice": {
-"chiesta": "FC Košice (2018)",
-"voce": "FC Košice",
-"file": "FC_Košice_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/15/FC_Ko%C5%A1ice_logo.svg/250px-FC_Ko%C5%A1ice_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/1/15/FC_Ko%C5%A1ice_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"FK Železiarne Po": {
-"chiesta": "FK Železiarne Podbrezová",
-"voce": "FK Železiarne Podbrezová",
-"file": "FK_Železiarne_Podbrezová_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fe/FK_%C5%BDeleziarne_Podbrezov%C3%A1_logo.svg/250px-FK_%C5%BDeleziarne_Podbrezov%C3%A1_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/f/fe/FK_%C5%BDeleziarne_Podbrezov%C3%A1_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"MFK Zemplín Mich": {
-"chiesta": "MFK Zemplín Michalovce",
-"voce": "MFK Zemplín Michalovce",
-"file": "MFK_Zemplín_Michalovce_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/51/MFK_Zempl%C3%ADn_Michalovce_logo.svg/250px-MFK_Zempl%C3%ADn_Michalovce_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/5/51/MFK_Zempl%C3%ADn_Michalovce_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Ruzomberok": {
-"chiesta": "MFK Ružomberok",
-"voce": "MFK Ružomberok",
-"file": "MFK_Ruzomberok_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/af/MFK_Ruzomberok_logo.svg/250px-MFK_Ruzomberok_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/a/af/MFK_Ruzomberok_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Koper": {
 "chiesta": "FC Koper",
@@ -4629,20 +4503,6 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/db/N%C5%A0_Mura.svg/250px-N%C5%A0_Mura.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/d/db/N%C5%A0_Mura.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Razgrad": {
-"chiesta": "PFC Ludogorets Razgrad",
-"voce": "PFC Ludogorets Razgrad",
-"file": "PFC_Ludogorets.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3d/PFC_Ludogorets.svg/250px-PFC_Ludogorets.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/3/3d/PFC_Ludogorets.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"CSKA 1948 Sofia": {
-"chiesta": "FC CSKA 1948 Sofia",
-"voce": "FC CSKA 1948 Sofia",
-"file": "FC_CSKA_1948_Sofia_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/FC_CSKA_1948_Sofia_logo.svg/250px-FC_CSKA_1948_Sofia_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/FC_CSKA_1948_Sofia_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Arda": {
 "chiesta": "FC Arda Kardzhali",
 "voce": "FC Arda Kardzhali",
@@ -4663,13 +4523,6 @@
 "file": "Botev_Plovdiv_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/62/Botev_Plovdiv_logo.svg/250px-Botev_Plovdiv_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/6/62/Botev_Plovdiv_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Lok Plovdiv": {
-"chiesta": "PFC Lokomotiv Plovdiv",
-"voce": "PFC Lokomotiv Plovdiv",
-"file": "PFC_Lokomotiv_Plovdiv_Logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/PFC_Lokomotiv_Plovdiv_Logo.svg/250px-PFC_Lokomotiv_Plovdiv_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/commons/2/2a/PFC_Lokomotiv_Plovdiv_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Qarabağ": {
 "chiesta": "Qarabağ FK",
@@ -13203,5 +13056,999 @@
 "file": "NK_Rogaška_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d6/NK_Roga%C5%A1ka_logo.svg/250px-NK_Roga%C5%A1ka_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/d/d6/NK_Roga%C5%A1ka_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"DAC Dunajská Streda": {
+"chiesta": "FC DAC 1904 Dunajská Streda",
+"voce": "FC DAC 1904 Dunajská Streda",
+"file": "FC_DAC_1904_Dunajská_Streda_svg_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/FC_DAC_1904_Dunajsk%C3%A1_Streda_svg_logo.svg/250px-FC_DAC_1904_Dunajsk%C3%A1_Streda_svg_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/2/29/FC_DAC_1904_Dunajsk%C3%A1_Streda_svg_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Spartak Trnava": {
+"chiesta": "FC Spartak Trnava",
+"voce": "FC Spartak Trnava",
+"file": "Spartak_Trnava_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/Spartak_Trnava_logo.svg/250px-Spartak_Trnava_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/Spartak_Trnava_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Košice": {
+"chiesta": "FC Košice (2018)",
+"voce": "FC Košice",
+"file": "FC_Košice_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/15/FC_Ko%C5%A1ice_logo.svg/250px-FC_Ko%C5%A1ice_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/15/FC_Ko%C5%A1ice_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Podbrezová": {
+"chiesta": "FK Železiarne Podbrezová",
+"voce": "FK Železiarne Podbrezová",
+"file": "FK_Železiarne_Podbrezová_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fe/FK_%C5%BDeleziarne_Podbrezov%C3%A1_logo.svg/250px-FK_%C5%BDeleziarne_Podbrezov%C3%A1_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fe/FK_%C5%BDeleziarne_Podbrezov%C3%A1_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dukla Banská Bystrica": {
+"chiesta": "MFK Dukla Banská Bystrica",
+"voce": "MFK Dukla Banská Bystrica",
+"file": "FK_Dukla_Banská_Bystrica_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/14/FK_Dukla_Bansk%C3%A1_Bystrica_Logo.svg/250px-FK_Dukla_Bansk%C3%A1_Bystrica_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/14/FK_Dukla_Bansk%C3%A1_Bystrica_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Zemplín Michalovce": {
+"chiesta": "MFK Zemplín Michalovce",
+"voce": "MFK Zemplín Michalovce",
+"file": "MFK_Zemplín_Michalovce_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/51/MFK_Zempl%C3%ADn_Michalovce_logo.svg/250px-MFK_Zempl%C3%ADn_Michalovce_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/51/MFK_Zempl%C3%ADn_Michalovce_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Skalica": {
+"chiesta": "MFK Skalica",
+"voce": "MFK Skalica",
+"file": "MFK_Skalica_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d7/MFK_Skalica_logo.svg/250px-MFK_Skalica_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d7/MFK_Skalica_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ružomberok": {
+"chiesta": "MFK Ružomberok",
+"voce": "MFK Ružomberok",
+"file": "MFK_Ruzomberok_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/af/MFK_Ruzomberok_logo.svg/250px-MFK_Ruzomberok_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/af/MFK_Ruzomberok_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Komárno": {
+"chiesta": "KFC Komárno",
+"voce": "KFC Komárno",
+"file": "KFC_Komárno_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/68/KFC_Kom%C3%A1rno_logo.svg/250px-KFC_Kom%C3%A1rno_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/68/KFC_Kom%C3%A1rno_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Trenčín": {
+"chiesta": "AS Trenčín",
+"voce": "AS Trenčín",
+"file": "FK_AS_Trenčín_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/FK_AS_Tren%C4%8D%C3%ADn_logo.svg/250px-FK_AS_Tren%C4%8D%C3%ADn_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/0/06/FK_AS_Tren%C4%8D%C3%ADn_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ludogorets": {
+"chiesta": "PFC Ludogorets Razgrad",
+"voce": "PFC Ludogorets Razgrad",
+"file": "PFC_Ludogorets.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3d/PFC_Ludogorets.svg/250px-PFC_Ludogorets.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3d/PFC_Ludogorets.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"CSKA 1948": {
+"chiesta": "FC CSKA 1948 Sofia",
+"voce": "FC CSKA 1948 Sofia",
+"file": "FC_CSKA_1948_Sofia_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/FC_CSKA_1948_Sofia_logo.svg/250px-FC_CSKA_1948_Sofia_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/FC_CSKA_1948_Sofia_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lokomotiv Plovdiv": {
+"chiesta": "PFC Lokomotiv Plovdiv",
+"voce": "PFC Lokomotiv Plovdiv",
+"file": "PFC_Lokomotiv_Plovdiv_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/PFC_Lokomotiv_Plovdiv_Logo.svg/250px-PFC_Lokomotiv_Plovdiv_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/2/2a/PFC_Lokomotiv_Plovdiv_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Spartak Varna": {
+"chiesta": "PFC Spartak Varna",
+"voce": "FC Spartak Varna",
+"file": "FC_Spartak_Varna_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e0/FC_Spartak_Varna_logo.svg/250px-FC_Spartak_Varna_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e0/FC_Spartak_Varna_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Slavia Sofia": {
+"chiesta": "PFC Slavia Sofia",
+"voce": "PFC Slavia Sofia",
+"file": "PFC_Slavia_Sofia.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/52/PFC_Slavia_Sofia.svg/250px-PFC_Slavia_Sofia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/52/PFC_Slavia_Sofia.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dunav Ruse": {
+"chiesta": "FC Dunav Ruse",
+"voce": "FC Dunav Ruse",
+"file": "FC_Dunav_Ruse_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b1/FC_Dunav_Ruse_logo.svg/250px-FC_Dunav_Ruse_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b1/FC_Dunav_Ruse_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Botev Vratsa": {
+"chiesta": "FC Botev Vratsa",
+"voce": "POFC Botev Vratsa",
+"file": "POFC_Botev_Vratsa_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/28/POFC_Botev_Vratsa_logo.svg/250px-POFC_Botev_Vratsa_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/28/POFC_Botev_Vratsa_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lokomotiv Sofia": {
+"chiesta": "FC Lokomotiv 1929 Sofia",
+"voce": "FC Lokomotiv Sofia",
+"file": "FC_Lokomotiv_1929_Sofia_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/97/FC_Lokomotiv_1929_Sofia_logo.svg/250px-FC_Lokomotiv_1929_Sofia_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/97/FC_Lokomotiv_1929_Sofia_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Septemvri Sofia": {
+"chiesta": "FC Septemvri Sofia",
+"voce": "PFC Septemvri Sofia",
+"file": "PFC_Septemvri_Sofia_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f6/PFC_Septemvri_Sofia_logo.svg/250px-PFC_Septemvri_Sofia_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f6/PFC_Septemvri_Sofia_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rapid București": {
+"chiesta": "FC Rapid București",
+"voce": "FC Rapid București",
+"file": "FC_Rapid_Bucuresti_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/82/FC_Rapid_Bucuresti_logo.svg/250px-FC_Rapid_Bucuresti_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/82/FC_Rapid_Bucuresti_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dinamo București": {
+"chiesta": "FC Dinamo București",
+"voce": "FC Dinamo București",
+"file": "FC_Dinamo_București_-_logo_2026.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/FC_Dinamo_Bucure%C8%99ti_-_logo_2026.svg/250px-FC_Dinamo_Bucure%C8%99ti_-_logo_2026.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/6/66/FC_Dinamo_Bucure%C8%99ti_-_logo_2026.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Universitatea Cluj": {
+"chiesta": "FC Universitatea Cluj",
+"voce": "FC Universitatea Cluj",
+"file": "U_Cluj_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/52/U_Cluj_Logo.svg/250px-U_Cluj_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/52/U_Cluj_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Corvinul Hunedoara": {
+"chiesta": "CS Corvinul Hunedoara",
+"voce": "FC Corvinul Hunedoara",
+"file": "FC_Corvinul_Hunedoara.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3e/FC_Corvinul_Hunedoara.svg/250px-FC_Corvinul_Hunedoara.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3e/FC_Corvinul_Hunedoara.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Petrolul Ploiești": {
+"chiesta": "FC Petrolul Ploiești",
+"voce": "FC Petrolul Ploiești",
+"file": "FC_Petrolul_Ploiești_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7c/FC_Petrolul_Ploie%C8%99ti_logo.svg/250px-FC_Petrolul_Ploie%C8%99ti_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7c/FC_Petrolul_Ploie%C8%99ti_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FCSB": {
+"chiesta": "FCSB",
+"voce": "FCSB",
+"file": "Fcsb-logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Fcsb-logo.svg/250px-Fcsb-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/7/78/Fcsb-logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Farul Constanța": {
+"chiesta": "FCV Farul Constanța",
+"voce": "FCV Farul Constanța",
+"file": "FC_Farul_Constanta.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dd/FC_Farul_Constanta.svg/250px-FC_Farul_Constanta.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dd/FC_Farul_Constanta.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sepsi OSK": {
+"chiesta": "Sepsi OSK Sfântu Gheorghe",
+"voce": "Sepsi OSK Sfântu Gheorghe",
+"file": "ACS_Sepsi_OSK_Sfantu_Gheorghe_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ec/ACS_Sepsi_OSK_Sfantu_Gheorghe_logo.svg/250px-ACS_Sepsi_OSK_Sfantu_Gheorghe_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/ec/ACS_Sepsi_OSK_Sfantu_Gheorghe_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"UTA Arad": {
+"chiesta": "FC UTA Arad",
+"voce": "FC UTA Arad",
+"file": "UTA_Arad_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/UTA_Arad_logo.svg/250px-UTA_Arad_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/e/e7/UTA_Arad_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Argeș Pitești": {
+"chiesta": "FC Argeș Pitești",
+"voce": "FC Argeș Pitești",
+"file": "FC_Argeș_Pitești_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/da/FC_Arge%C8%99_Pite%C8%99ti_logo.svg/250px-FC_Arge%C8%99_Pite%C8%99ti_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/da/FC_Arge%C8%99_Pite%C8%99ti_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Oțelul Galați": {
+"chiesta": "ASC Oțelul Galați",
+"voce": "ASC Oțelul Galați",
+"file": "ASC_Otelul_Galati_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/ASC_Otelul_Galati_logo.svg/250px-ASC_Otelul_Galati_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f1/ASC_Otelul_Galati_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Botoșani": {
+"chiesta": "FC Botoșani",
+"voce": "FC Botoșani",
+"file": "FC_Botosani_2022_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e7/FC_Botosani_2022_logo.svg/250px-FC_Botosani_2022_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e7/FC_Botosani_2022_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Voluntari": {
+"chiesta": "FC Voluntari",
+"voce": "FC Voluntari",
+"file": "FC_Voluntari.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/FC_Voluntari.svg/250px-FC_Voluntari.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d9/FC_Voluntari.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Csíkszereda": {
+"chiesta": "FK Csíkszereda Miercurea Ciuc",
+"voce": "FK Csíkszereda Miercurea Ciuc",
+"file": "FK_Csíkszereda_Miercurea_Ciuc_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fd/FK_Cs%C3%ADkszereda_Miercurea_Ciuc_logo.svg/250px-FK_Cs%C3%ADkszereda_Miercurea_Ciuc_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fd/FK_Cs%C3%ADkszereda_Miercurea_Ciuc_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Győr": {
+"chiesta": "Győri ETO FC",
+"voce": "Győri ETO FC",
+"file": "Győri_ETO_FC_logoo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/07/Gy%C5%91ri_ETO_FC_logoo.svg/250px-Gy%C5%91ri_ETO_FC_logoo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/07/Gy%C5%91ri_ETO_FC_logoo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vasas": {
+"chiesta": "Vasas SC",
+"voce": "Vasas SC",
+"file": "Vasas_SC.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f5/Vasas_SC.svg/250px-Vasas_SC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f5/Vasas_SC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Újpest": {
+"chiesta": "Újpest FC",
+"voce": "Újpest FC",
+"file": "Újpest_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/92/%C3%9Ajpest_FC_logo.svg/250px-%C3%9Ajpest_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/92/%C3%9Ajpest_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Paks": {
+"chiesta": "Paksi FC",
+"voce": "Paksi FC",
+"file": "Paksi_FC_(Logo).svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Paksi_FC_%28Logo%29.svg/250px-Paksi_FC_%28Logo%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Paksi_FC_%28Logo%29.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Puskás Akadémia": {
+"chiesta": "Puskás Akadémia FC",
+"voce": "Puskás Akadémia FC",
+"file": "Puskás_Akadémia_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/44/Pusk%C3%A1s_Akad%C3%A9mia_FC_logo.svg/250px-Pusk%C3%A1s_Akad%C3%A9mia_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/44/Pusk%C3%A1s_Akad%C3%A9mia_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Zalaegerszeg": {
+"chiesta": "Zalaegerszegi TE",
+"voce": "Zalaegerszegi TE",
+"file": "Zalaegerszegi_TE_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/Zalaegerszegi_TE_logo.svg/250px-Zalaegerszegi_TE_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/Zalaegerszegi_TE_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kisvárda": {
+"chiesta": "Kisvárda FC",
+"voce": "Kisvárda FC",
+"file": "Kisvárda_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d3/Kisv%C3%A1rda_FC_logo.svg/250px-Kisv%C3%A1rda_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d3/Kisv%C3%A1rda_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Honvéd": {
+"chiesta": "Budapest Honvéd FC",
+"voce": "Kispest-Honvéd FC",
+"file": "Kispest_Honvéd_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ae/Kispest_Honv%C3%A9d_FC_logo.svg/250px-Kispest_Honv%C3%A9d_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/ae/Kispest_Honv%C3%A9d_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"MTK": {
+"chiesta": "MTK Budapest FC",
+"voce": "MTK Budapest FC",
+"file": "MTK_Budapest_FC_(crest).svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/MTK_Budapest_FC_%28crest%29.svg/250px-MTK_Budapest_FC_%28crest%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dc/MTK_Budapest_FC_%28crest%29.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Nyíregyháza": {
+"chiesta": "Nyíregyháza Spartacus FC",
+"voce": "Nyíregyháza Spartacus FC",
+"file": "Nyíregyháza_Spartacus_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/70/Ny%C3%ADregyh%C3%A1za_Spartacus_FC_logo.svg/250px-Ny%C3%ADregyh%C3%A1za_Spartacus_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/70/Ny%C3%ADregyh%C3%A1za_Spartacus_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Petržalka": {
+"chiesta": "FC Petržalka",
+"voce": "FC Petržalka",
+"file": "FC_Petržalka_crest.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f3/FC_Petr%C5%BEalka_crest.png/250px-FC_Petr%C5%BEalka_crest.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f3/FC_Petr%C5%BEalka_crest.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Nitra": {
+"chiesta": "FC Nitra",
+"voce": "FC Nitra",
+"file": "FC_Nitra_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6e/FC_Nitra_logo.svg/250px-FC_Nitra_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6e/FC_Nitra_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dubnica": {
+"chiesta": "FK Dubnica",
+"voce": "FK Spartak Dubnica nad Váhom",
+"file": "Dubnica.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b2/Dubnica.png/250px-Dubnica.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b2/Dubnica.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Inter Bratislava": {
+"chiesta": "Inter Bratislava F.C.",
+"voce": "Inter Bratislava F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Matador Púchov": {
+"chiesta": "Matador Púchov F.C.",
+"voce": "Matador Púchov F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Senec": {
+"chiesta": "Senec F.C.",
+"voce": "Senec F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Zlaté Moravce": {
+"chiesta": "FC ViOn Zlaté Moravce",
+"voce": "FC ViOn Zlaté Moravce",
+"file": "Fc_vion.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/08/Fc_vion.png/250px-Fc_vion.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/08/Fc_vion.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tatran Prešov": {
+"chiesta": "1. FC Tatran Prešov",
+"voce": "1. FC Tatran Prešov",
+"file": "1FC_Tatran.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7e/1FC_Tatran.png/250px-1FC_Tatran.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7e/1FC_Tatran.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Senica": {
+"chiesta": "Senica F.C.",
+"voce": "Senica F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Myjava": {
+"chiesta": "Spartak Myjava",
+"voce": "Spartak Myjava",
+"file": "Spartak_myjava.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Spartak_myjava.png/250px-Spartak_myjava.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/eb/Spartak_myjava.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sereď": {
+"chiesta": "Sereď F.C.",
+"voce": "Sereď F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Pohronie": {
+"chiesta": "FK Pohronie",
+"voce": "FK Pohronie",
+"file": "FK_Pohronie.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/42/FK_Pohronie.svg/250px-FK_Pohronie.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/42/FK_Pohronie.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tatran Liptovský Mikuláš": {
+"chiesta": "MFK Tatran Liptovský Mikuláš",
+"voce": "MFK Tatran Liptovský Mikuláš",
+"file": "MFK_Tatran_Liptovsky_Mikulas.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fc/MFK_Tatran_Liptovsky_Mikulas.png/250px-MFK_Tatran_Liptovsky_Mikulas.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fc/MFK_Tatran_Liptovsky_Mikulas.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Litex Lovech": {
+"chiesta": "PFC Litex Lovech",
+"voce": "FC Lovech",
+"file": null,
+"url": null,
+"orig": null
+},
+"Belasitsa Petrich": {
+"chiesta": "FC Belasitsa Petrich",
+"voce": "FC Belasitsa Petrich",
+"file": null,
+"url": null,
+"orig": null
+},
+"Beroe": {
+"chiesta": "PFC Beroe Stara Zagora",
+"voce": "PFC Beroe Stara Zagora",
+"file": "BeroeLogo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/BeroeLogo.png/250px-BeroeLogo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/d/df/BeroeLogo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vihren": {
+"chiesta": "Vihren F.C.",
+"voce": "Vihren F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Marek": {
+"chiesta": "FC Marek Dupnitsa",
+"voce": "FC Marek Dupnitsa",
+"file": "Marekold3.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Marekold3.png/250px-Marekold3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Marekold3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rodopa Smolyan": {
+"chiesta": "Rodopa Smolyan F.C.",
+"voce": "Rodopa Smolyan F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Pirin Blagoevgrad": {
+"chiesta": "OFC Pirin Blagoevgrad",
+"voce": "OFC Pirin Blagoevgrad",
+"file": "FC_Pirin_Blagoevgrad.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c0/FC_Pirin_Blagoevgrad.png/250px-FC_Pirin_Blagoevgrad.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c0/FC_Pirin_Blagoevgrad.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Naftex Burgas": {
+"chiesta": "Naftex Burgas F.C.",
+"voce": "Naftex Burgas F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Chernomorets Burgas": {
+"chiesta": "FC Chernomorets Burgas",
+"voce": "FC Chernomorets Burgas",
+"file": "Chenomorets_Bugras_Sofia.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bf/Chenomorets_Bugras_Sofia.png/250px-Chenomorets_Bugras_Sofia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/bf/Chenomorets_Bugras_Sofia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vidima-Rakovski": {
+"chiesta": "Vidima-Rakovski F.C.",
+"voce": "Vidima-Rakovski F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Lokomotiv Mezdra": {
+"chiesta": "Lokomotiv Mezdra F.C.",
+"voce": "Lokomotiv Mezdra F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Minyor Pernik": {
+"chiesta": "FC Minyor Pernik",
+"voce": "FC Minyor Pernik",
+"file": "Minyor_pernik_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0a/Minyor_pernik_logo.png/250px-Minyor_pernik_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0a/Minyor_pernik_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sliven": {
+"chiesta": "Sliven F.C.",
+"voce": "Sliven F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Montana": {
+"chiesta": "FC Montana",
+"voce": "PFC Montana",
+"file": "PFC_Montana_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ee/PFC_Montana_logo.png/120px-PFC_Montana_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/ee/PFC_Montana_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sportist Svoge": {
+"chiesta": "Sportist Svoge F.C.",
+"voce": "Sportist Svoge F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Kaliakra": {
+"chiesta": "Kaliakra F.C.",
+"voce": "Kaliakra F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Akademik Sofia": {
+"chiesta": "Akademik Sofia F.C.",
+"voce": "Akademik Sofia F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Svetkavitsa": {
+"chiesta": "Svetkavitsa F.C.",
+"voce": "Svetkavitsa F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Pirin Gotse Delchev": {
+"chiesta": "Pirin Gotse Delchev F.C.",
+"voce": "Pirin Gotse Delchev F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Etar": {
+"chiesta": "SFC Etar Veliko Tarnovo",
+"voce": "SFC Etar Veliko Tarnovo",
+"file": "Ofc_etar_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/08/Ofc_etar_logo.png/250px-Ofc_etar_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/08/Ofc_etar_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lyubimets": {
+"chiesta": "Lyubimets F.C.",
+"voce": "Lyubimets F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Neftochimic": {
+"chiesta": "PFC Neftochimic Burgas",
+"voce": "PFC Neftochimic Burgas",
+"file": "Neftochimic_Burgas_1962_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/68/Neftochimic_Burgas_1962_logo.png/250px-Neftochimic_Burgas_1962_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/68/Neftochimic_Burgas_1962_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Haskovo": {
+"chiesta": "Haskovo F.C.",
+"voce": "Haskovo F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Vereya": {
+"chiesta": "Vereya F.C.",
+"voce": "Vereya F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Lokomotiv Gorna Oryahovitsa": {
+"chiesta": "Lokomotiv Gorna Oryahovitsa F.C.",
+"voce": "Lokomotiv Gorna Oryahovitsa F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Vitosha Bistritsa": {
+"chiesta": "Vitosha Bistritsa F.C.",
+"voce": "Vitosha Bistritsa F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Tsarsko Selo": {
+"chiesta": "Tsarsko Selo F.C.",
+"voce": "Tsarsko Selo F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Hebar": {
+"chiesta": "FC Hebar Pazardzhik",
+"voce": "FC Hebar Pazardzhik",
+"file": null,
+"url": null,
+"orig": null
+},
+"Krumovgrad": {
+"chiesta": "Krumovgrad F.C.",
+"voce": "Krumovgrad F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Dobrudzha": {
+"chiesta": "PFC Dobrudzha Dobrich",
+"voce": "FC Dobrudzha Dobrich",
+"file": "FC_Dobrudzha_Dobrich_2018_emblem.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/09/FC_Dobrudzha_Dobrich_2018_emblem.png/250px-FC_Dobrudzha_Dobrich_2018_emblem.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/09/FC_Dobrudzha_Dobrich_2018_emblem.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sportul Studențesc București": {
+"chiesta": "FC Sportul Studențesc București",
+"voce": "FC Sportul Studențesc București",
+"file": "FC_Sportul_Studențesc_București_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/91/FC_Sportul_Studen%C8%9Besc_Bucure%C8%99ti_logo.png/120px-FC_Sportul_Studen%C8%9Besc_Bucure%C8%99ti_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/91/FC_Sportul_Studen%C8%9Besc_Bucure%C8%99ti_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Național București": {
+"chiesta": "Național București F.C.",
+"voce": "Național București F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Politehnica Timișoara": {
+"chiesta": "SSU Politehnica Timișoara",
+"voce": "SSU Politehnica Timișoara",
+"file": "SS_Politehnica_Timisoara_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/54/SS_Politehnica_Timisoara_logo.svg/250px-SS_Politehnica_Timisoara_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/54/SS_Politehnica_Timisoara_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Politehnica Iași": {
+"chiesta": "FC Politehnica Iași (2010)",
+"voce": "FC Politehnica Iași (2010)",
+"file": "FC_Politehnica_Iasi.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/FC_Politehnica_Iasi.svg/250px-FC_Politehnica_Iasi.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/16/FC_Politehnica_Iasi.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gloria Bistrița": {
+"chiesta": "ACF Gloria Bistrița",
+"voce": "ACF Gloria Bistrița",
+"file": "Gloria-Bistrita-New.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bb/Gloria-Bistrita-New.png/120px-Gloria-Bistrita-New.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/bb/Gloria-Bistrita-New.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Jiul Petroșani": {
+"chiesta": "CSM Jiul Petroșani",
+"voce": "CSM Jiul Petroșani",
+"file": "Jiul_Petrosani.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/99/Jiul_Petrosani.png/120px-Jiul_Petrosani.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/99/Jiul_Petrosani.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vaslui": {
+"chiesta": "Vaslui F.C.",
+"voce": "Vaslui F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Pandurii Târgu Jiu": {
+"chiesta": "Pandurii Târgu Jiu F.C.",
+"voce": "Pandurii Târgu Jiu F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Bacău": {
+"chiesta": "FCM Bacău",
+"voce": "FCM Bacău",
+"file": "FCM-Bacau.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/60/FCM-Bacau.png/250px-FCM-Bacau.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/60/FCM-Bacau.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FCU 1948 Craiova": {
+"chiesta": "FCU 1948 Craiova F.C.",
+"voce": "FCU 1948 Craiova F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Unirea Urziceni": {
+"chiesta": "Unirea Urziceni F.C.",
+"voce": "Unirea Urziceni F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Ceahlăul Piatra Neamț": {
+"chiesta": "CSM Ceahlăul Piatra Neamț",
+"voce": "CSM Ceahlăul Piatra Neamț",
+"file": "CSM_Ceahlaul_badge.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/df/CSM_Ceahlaul_badge.png/120px-CSM_Ceahlaul_badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/df/CSM_Ceahlaul_badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gloria Buzău": {
+"chiesta": "FC Gloria Buzău",
+"voce": "FC Gloria Buzău",
+"file": "FC_Buzău_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dd/FC_Buz%C4%83u_logo.png/250px-FC_Buz%C4%83u_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dd/FC_Buz%C4%83u_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Mioveni": {
+"chiesta": "CS Mioveni",
+"voce": "CS Mioveni",
+"file": "Cs_mioveni.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Cs_mioveni.png/120px-Cs_mioveni.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/47/Cs_mioveni.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Brașov": {
+"chiesta": "FC Brașov (1936)",
+"voce": "FC Brașov (1936)",
+"file": "FC_Brașov_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7b/FC_Bra%C8%99ov_logo.png/120px-FC_Bra%C8%99ov_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7b/FC_Bra%C8%99ov_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gaz Metan Mediaș": {
+"chiesta": "CS Gaz Metan Mediaș",
+"voce": "CS Gaz Metan Mediaș",
+"file": "Gaz_Metan_Medias_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/13/Gaz_Metan_Medias_logo.svg/250px-Gaz_Metan_Medias_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/13/Gaz_Metan_Medias_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Otopeni": {
+"chiesta": "Otopeni F.C.",
+"voce": "Otopeni F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Astra Giurgiu": {
+"chiesta": "Astra Giurgiu F.C.",
+"voce": "Astra Giurgiu F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Internațional Curtea de Argeș": {
+"chiesta": "Internațional Curtea de Argeș F.C.",
+"voce": "Internațional Curtea de Argeș F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Unirea Alba Iulia": {
+"chiesta": "CSM Unirea Alba Iulia",
+"voce": "CSM Unirea Alba Iulia",
+"file": "FC_Unirea_Alba_Iulia_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0e/FC_Unirea_Alba_Iulia_logo.png/250px-FC_Unirea_Alba_Iulia_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0e/FC_Unirea_Alba_Iulia_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Târgu Mureș": {
+"chiesta": "Târgu Mureș F.C.",
+"voce": "Târgu Mureș F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Victoria Brănești": {
+"chiesta": "Victoria Brănești F.C.",
+"voce": "Victoria Brănești F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Concordia Chiajna": {
+"chiesta": "CS Concordia Chiajna",
+"voce": "CS Concordia Chiajna",
+"file": "Stema_Concordia.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/39/Stema_Concordia.png/250px-Stema_Concordia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/39/Stema_Concordia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Voința Sibiu": {
+"chiesta": "Voința Sibiu F.C.",
+"voce": "Voința Sibiu F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Turnu Severin": {
+"chiesta": "Turnu Severin F.C.",
+"voce": "Turnu Severin F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"ACS Poli Timișoara": {
+"chiesta": "ACS Poli Timișoara F.C.",
+"voce": "ACS Poli Timișoara F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Săgeata Năvodari": {
+"chiesta": "Săgeata Năvodari F.C.",
+"voce": "Săgeata Năvodari F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Corona Brașov": {
+"chiesta": "Corona Brașov F.C.",
+"voce": "Corona Brașov F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Juventus București": {
+"chiesta": "Juventus București F.C.",
+"voce": "Juventus București F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Hermannstadt": {
+"chiesta": "AFC Hermannstadt",
+"voce": "FC Hermannstadt",
+"file": "FC_Hermannstadt_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2b/FC_Hermannstadt_logo.png/250px-FC_Hermannstadt_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2b/FC_Hermannstadt_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dunărea Călărași": {
+"chiesta": "FC Dunărea Călărași",
+"voce": "FC Dunărea Călărași",
+"file": "FC_Dunarea_Clarasi_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1b/FC_Dunarea_Clarasi_logo.png/250px-FC_Dunarea_Clarasi_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1b/FC_Dunarea_Clarasi_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Chindia Târgoviște": {
+"chiesta": "AFC Chindia Târgoviște",
+"voce": "AFC Chindia Târgoviște",
+"file": "Chindia_Târgovişte.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/82/Chindia_T%C3%A2rgovi%C5%9Fte.png/120px-Chindia_T%C3%A2rgovi%C5%9Fte.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/82/Chindia_T%C3%A2rgovi%C5%9Fte.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Academica Clinceni": {
+"chiesta": "Academica Clinceni F.C.",
+"voce": "Academica Clinceni F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Unirea Slobozia": {
+"chiesta": "AFC Unirea Slobozia",
+"voce": "AFC Unirea Slobozia",
+"file": "AFC_Unirea_Slobozia.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dd/AFC_Unirea_Slobozia.png/250px-AFC_Unirea_Slobozia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dd/AFC_Unirea_Slobozia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Metaloglobus București": {
+"chiesta": "FC Metaloglobus București",
+"voce": "FC Metaloglobus București",
+"file": "FC_Metaloglobus_București_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/FC_Metaloglobus_Bucure%C8%99ti_logo.svg/250px-FC_Metaloglobus_Bucure%C8%99ti_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/71/FC_Metaloglobus_Bucure%C8%99ti_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Fehérvár": {
+"chiesta": "Fehérvár FC",
+"voce": "Videoton FC Fehérvár",
+"file": "Videoton_FC_Fehérvár_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/40/Videoton_FC_Feh%C3%A9rv%C3%A1r_logo.svg/250px-Videoton_FC_Feh%C3%A9rv%C3%A1r_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/40/Videoton_FC_Feh%C3%A9rv%C3%A1r_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tatabánya": {
+"chiesta": "FC Tatabánya",
+"voce": "Tatabányai SC",
+"file": "Tatabánya_SC.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Tatab%C3%A1nya_SC.svg/250px-Tatab%C3%A1nya_SC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/5/50/Tatab%C3%A1nya_SC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kaposvár": {
+"chiesta": "Kaposvári Rákóczi FC",
+"voce": "Kaposvári Rákóczi FC",
+"file": "Kaposvári_Rákóczi.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Kaposv%C3%A1ri_R%C3%A1k%C3%B3czi.svg/250px-Kaposv%C3%A1ri_R%C3%A1k%C3%B3czi.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Kaposv%C3%A1ri_R%C3%A1k%C3%B3czi.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Diósgyőr": {
+"chiesta": "Diósgyőri VTK",
+"voce": "Diósgyőri VTK",
+"file": "Diosgyori_VTK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/Diosgyori_VTK_logo.svg/250px-Diosgyori_VTK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/cd/Diosgyori_VTK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sopron": {
+"chiesta": "Sopron F.C.",
+"voce": "Sopron F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Pécs": {
+"chiesta": "Pécsi MFC",
+"voce": "Pécsi MFC",
+"file": "Pécsi_MFC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/P%C3%A9csi_MFC_logo.png/120px-P%C3%A9csi_MFC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a7/P%C3%A9csi_MFC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rákospalota": {
+"chiesta": "Rákospalota F.C.",
+"voce": "Rákospalota F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Pápa": {
+"chiesta": "Pápa F.C.",
+"voce": "Pápa F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Vác": {
+"chiesta": "Vác FC",
+"voce": "Vác FC",
+"file": "Dunakanyar-Vác_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6b/Dunakanyar-V%C3%A1c_FC_logo.png/120px-Dunakanyar-V%C3%A1c_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6b/Dunakanyar-V%C3%A1c_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Siófok": {
+"chiesta": "BFC Siófok",
+"voce": "BFC Siófok",
+"file": "BFC_Siófok.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e9/BFC_Si%C3%B3fok.png/250px-BFC_Si%C3%B3fok.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e9/BFC_Si%C3%B3fok.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Haladás": {
+"chiesta": "Szombathelyi Haladás",
+"voce": "Szombathelyi Haladás",
+"file": "Szombathelyi_Haladás_VSE_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/ce/Szombathelyi_Halad%C3%A1s_VSE_logo.png/120px-Szombathelyi_Halad%C3%A1s_VSE_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/ce/Szombathelyi_Halad%C3%A1s_VSE_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kecskemét": {
+"chiesta": "Kecskeméti TE",
+"voce": "Kecskeméti TE",
+"file": "Kecskeméti_TE.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0b/Kecskem%C3%A9ti_TE.svg/250px-Kecskem%C3%A9ti_TE.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0b/Kecskem%C3%A9ti_TE.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Szolnok": {
+"chiesta": "Szolnoki MÁV FC",
+"voce": "Szolnoki MÁV FC",
+"file": "Szolnoki_MAV_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6b/Szolnoki_MAV_FC.png/120px-Szolnoki_MAV_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6b/Szolnoki_MAV_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Eger": {
+"chiesta": "Egri FC",
+"voce": "Egri FC",
+"file": "Egri_FC_cimer.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Egri_FC_cimer.png/250px-Egri_FC_cimer.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/0/07/Egri_FC_cimer.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Mezőkövesd": {
+"chiesta": "Mezőkövesdi SE",
+"voce": "Mezőkövesdi SE",
+"file": "Mezőkövesdi_SE_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/14/Mez%C5%91k%C3%B6vesdi_SE_logo.png/120px-Mez%C5%91k%C3%B6vesdi_SE_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/14/Mez%C5%91k%C3%B6vesdi_SE_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dunaújváros": {
+"chiesta": "Dunaújváros F.C.",
+"voce": "Dunaújváros F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Békéscsaba": {
+"chiesta": "Békéscsaba 1912 Előre",
+"voce": "Békéscsaba 1912 Előre",
+"file": "Békéscsaba_1912_Előre.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/24/B%C3%A9k%C3%A9scsaba_1912_El%C5%91re.svg/250px-B%C3%A9k%C3%A9scsaba_1912_El%C5%91re.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/24/B%C3%A9k%C3%A9scsaba_1912_El%C5%91re.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gyirmót": {
+"chiesta": "Gyirmót FC Győr",
+"voce": "Gyirmót FC Győr",
+"file": "Gyirmót_FC_Győr_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/43/Gyirm%C3%B3t_FC_Gy%C5%91r_logo.png/120px-Gyirm%C3%B3t_FC_Gy%C5%91r_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/43/Gyirm%C3%B3t_FC_Gy%C5%91r_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Balmazújváros": {
+"chiesta": "Balmazújváros F.C.",
+"voce": "Balmazújváros F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Budafok": {
+"chiesta": "Budafoki MTE",
+"voce": "Budafoki MTE",
+"file": "Budafoki_MTE_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/74/Budafoki_MTE_logo.png/120px-Budafoki_MTE_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/74/Budafoki_MTE_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kazincbarcika": {
+"chiesta": "Kazincbarcikai SC",
+"voce": "Kazincbarcikai SC",
+"file": "Kazincbarcikai_MTK_címere.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Kazincbarcikai_MTK_c%C3%ADmere.jpg/250px-Kazincbarcikai_MTK_c%C3%ADmere.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Kazincbarcikai_MTK_c%C3%ADmere.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 }
 }
