@@ -1,0 +1,40 @@
+/* Genera src/mappa.js: contorni stilizzati del mondo e dell'Europa per la scelta della nazione.
+   Dati: Natural Earth (pubblico dominio) tramite il pacchetto npm world-atlas 2; serve solo qui, non nel gioco.
+   Uso: node studi/mappa/genera.js <cartella con countries-110m.json, countries-50m.json> <cartella di topojson-client> */
+const fs=require("fs"),D=process.argv[2],T=require(process.argv[3]);
+/* riquadri in unità del disegno: il mondo occupa 360 x 312, lo zoom sull'Europa sta in alto a destra, sopra l'Europa vera */
+const W=360,H=312,Z={x:140,y:4,w:216,h:172},K=360/280*180/Math.PI;
+const merc=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360));
+const mondo=([l,a])=>[(l+125)*360/280,85+(merc(72)-merc(Math.max(-60,Math.min(84,a))))*K];
+const L0=-10.8,A0=64.2,SX=216/54,SY=SX/0.63,eur=([l,a])=>[Z.x+(l-L0)*SX,Z.y+(A0-a)*SY];
+const NOMI={Italy:"Italia",Spain:"Spagna",Germany:"Germania",France:"Francia",Portugal:"Portogallo",Netherlands:"Olanda",Turkey:"Turchia",Belgium:"Belgio",Poland:"Polonia",Norway:"Norvegia",Czechia:"Rep. Ceca",Greece:"Grecia",Austria:"Austria",Switzerland:"Svizzera",Denmark:"Danimarca",Sweden:"Svezia",Croatia:"Croazia",Serbia:"Serbia","San Marino":"San Marino","Saudi Arabia":"Arabia Saudita",Argentina:"Argentina","United States of America":"Stati Uniti",Brazil:"Brasile"};
+/* dove sta la bandiera: longitudine e latitudine, spostate dal centro quando i vicini sono stretti */
+const B={"Italia":[14.9,41.2],"San Marino":[11.6,43.9],"Spagna":[-3.2,40],"Portogallo":[-8.2,39.6],"Francia":[2.2,46.7],"Germania":[10.2,51],"Olanda":[5.9,52.9],"Belgio":[4.1,50.4],"Inghilterra":[-1.4,52.5],"Scozia":[-4.2,56.8],"Norvegia":[8.8,60.8],"Svezia":[15.3,60],"Danimarca":[9.6,56],"Polonia":[19.4,52.2],"Rep. Ceca":[15.6,49.7],"Austria":[14.2,47.4],"Svizzera":[8.1,46.7],"Croazia":[16.4,45.1],"Serbia":[21,44],"Grecia":[22.2,39.4],"Turchia":[33.5,39.1],
+  "Arabia Saudita":[45,22.5],"Argentina":[-65,-35],"Stati Uniti":[-98,39],"Brasile":[-51,-10]};
+function rdp(p,e){if(p.length<3)return p;const a=p[0],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy);let m=0,k=0;
+  for(let i=1;i<p.length-1;i++){const d=n<1e-9?Math.hypot(p[i][0]-a[0],p[i][1]-a[1]):Math.abs(dy*(p[i][0]-a[0])-dx*(p[i][1]-a[1]))/n;if(d>m){m=d;k=i}}
+  return m<=e?[a,b]:rdp(p.slice(0,k+1),e).slice(0,-1).concat(rdp(p.slice(k),e))}
+/* ogni confine si semplifica una volta sola: i paesi vicini combaciano */
+function carica(f,pr,e){const t=JSON.parse(fs.readFileSync(D+"/"+f)),{scale:s,translate:r}=t.transform;
+  t.arcs=t.arcs.map(a=>{let x=0,y=0;return rdp(a.map(q=>{x+=q[0];y+=q[1];return pr([x*s[0]+r[0],y*s[1]+r[1]])}),e)});delete t.transform;
+  return T.feature(t,t.objects.countries).features.map(q=>({n:q.properties.name,p:q.geometry.type==="Polygon"?[q.geometry.coordinates]:q.geometry.coordinates}))}
+function taglia(p,f){const o=[];p.forEach((b,i)=>{const a=p[(i+p.length-1)%p.length],u=f(a),v=f(b);if(u>=0!==v>=0){const k=u/(u-v);o.push([a[0]+k*(b[0]-a[0]),a[1]+k*(b[1]-a[1])])}if(v>=0)o.push(b)});return o}
+const area=p=>Math.abs(p.reduce((s,b,i)=>{const a=p[(i+p.length-1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0)/2);
+const riq=(p,x0,y0,x1,y1)=>[q=>q[0]-x0,q=>x1-q[0],q=>q[1]-y0,q=>y1-q[1]].reduce(taglia,p);
+/* contorni che passano il 180° meridiano: si prosegue oltre il bordo invece di attraversare la mappa */
+const GIRO=360*360/280;
+function svolgi(r){let o=0;return r.map((z,i)=>{if(i){const d=z[0]-r[i-1][0];if(d>GIRO/2)o-=GIRO;else if(d<-GIRO/2)o+=GIRO}return [z[0]+o,z[1]]})}
+function via(P,min,q){return P.map(g=>g.map(r=>q(r)).filter(r=>r.length>2&&area(r)>=min).map(r=>"M"+r.map(z=>z.map(c=>+c.toFixed(1)).join(" ")).join("L")+"z").join("")).join("")}
+const out={W,H,Z,terre:"",paesi:{},est:""};
+for(const f of carica("countries-110m.json",mondo,1)){if(f.n==="Antarctica")continue;const c=NOMI[f.n],d=via(f.p,2,r=>riq(svolgi(r),-3,-3,W+3,H+3));
+  if(["Arabia Saudita","Argentina","Stati Uniti","Brasile"].includes(c))out.paesi[c]={d};else out.terre+=d}
+const E=carica("countries-50m.json",eur,.7),q=r=>riq(r,Z.x-2,Z.y-2,Z.x+Z.w+2,Z.y+Z.h+2);
+/* Inghilterra (con il Galles) e Scozia: il Regno Unito diviso dal Solway a Berwick */
+const s1=eur([-3.1,55]),s2=eur([-2,55.8]),lato=z=>(s2[0]-s1[0])*(z[1]-s1[1])-(s2[1]-s1[1])*(z[0]-s1[0]);
+for(const f of E){const c=NOMI[f.n];
+  if(f.n==="United Kingdom"){const gb=f.p.filter(g=>!g[0].every(z=>z[0]<eur([-5.4,0])[0]&&z[1]>eur([0,55.4])[1])),ni=f.p.filter(g=>!gb.includes(g));
+    out.paesi.Inghilterra={d:via(gb,.8,r=>taglia(q(r),lato))};out.paesi.Scozia={d:via(gb,.8,r=>taglia(q(r),z=>-lato(z)))};out.est+=via(ni,.8,q);continue}
+  const d=via(f.p,c==="San Marino"?0:.8,q);if(!d)continue;if(c&&c!=="Arabia Saudita")out.paesi[c]={d};else out.est+=d}
+for(const c in B){if(!out.paesi[c])out.paesi[c]={d:""};const e=!["Arabia Saudita","Argentina","Stati Uniti","Brasile"].includes(c);out.paesi[c].e=e?1:0;out.paesi[c].b=(e?eur:mondo)(B[c]).map(x=>+x.toFixed(1))}
+fs.writeFileSync(__dirname+"/../../src/mappa.js",'/* GENERATO da studi/mappa/genera.js, non modificare a mano. Contorni da Natural Earth (pubblico dominio).\n   Mappa.paesi[nome] = {d: contorno, e: 1 nello zoom sull\'Europa, b: centro della bandiera}; terre = resto del mondo, est = resto d\'Europa, Z = riquadro dello zoom */\nvar Mappa='+JSON.stringify(out)+';\n');
+console.log(fs.statSync(__dirname+"/../../src/mappa.js").size,Object.keys(out.paesi).length,Object.keys(out.paesi).filter(c=>!out.paesi[c].d));
