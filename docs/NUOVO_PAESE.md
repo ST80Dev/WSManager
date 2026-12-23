@@ -69,6 +69,13 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Slovacchia, Bulgaria, Romania, Ungheria: scelte, stime, semplificazioni
+- **Livello** (`ELO_CIMA`): media ClubElo delle prime otto di ogni paese. Medie di lega: 37, 37, 45, 48. Fattore campo e gol dalle partite di Wikipedia delle ultime due stagioni; Romania 1,4 (calcolato 1,43).
+- **Formule**: Slovacchia e Ungheria `tregiri` (vere: 22+10 e 33), Bulgaria `seiotto`, Romania `poule` (vera: 30, poi gruppi da 6 e 10). Le forze usano la stagione regolare.
+- **Retrocessioni**: Slovacchia e Ungheria ultima giù e penultima allo spareggio; Romania due giù e la 14ª allo spareggio (vera: anche la 13ª); Bulgaria ultima giù e 13ª allo spareggio, **stimato**.
+- **Club con più eredi**: FCSB comprende la Steaua fino al 2016; Farul comprende il Viitorul; il FCU 1948 Craiova è separato dall'Universitatea e fuori dal gioco. Mancano Bulgaria 2006 e 2015.
+- **Freno** non necessario: divari quasi fermi in 12 anni. Titoli della prima in 20 anni, gioco/vero: Slovacchia 13/11, Bulgaria 12/13, Romania 10/7, Ungheria 11/8. Colori, `SOTTO`, forma e scossa stimati.
+
 ## Bosnia, Islanda, Finlandia, Slovenia: scelte, stime, semplificazioni
 - **Livello** (`ELO_CIMA`): media ClubElo delle prime (5 in Bosnia e Finlandia, 4 in Islanda, 8 in Slovenia). Medie di lega: 27, 33, 35, 39. Fattore campo e gol dalle partite di Wikipedia delle ultime due stagioni.
 - **Islanda e Finlandia**: anno solare, 12 squadre; nella realtà 22 giornate più 5 o 10, qui `tregiri` (33+5) per arrivare a 38. Le forze usano le prime 22 giornate. Finlandia: ultima retrocessa, penultima allo spareggio; Islanda: due retrocesse.
