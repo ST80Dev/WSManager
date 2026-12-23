@@ -117,13 +117,18 @@ function completo(g){for(var j=1;j<7;j++)if(TIPO[g.r][j]==="e"&&g.a[j]>SOGLIA_E)
 
 /* ---- formazione ---- */
 /* mette i giocatori l nei posti P ([{p,l}]) in modo che la somma dei rendimenti sia la più alta possibile (metodo ungherese).
-   Restituisce un giocatore, o null, per ogni posto. oggi = vero: conta anche la Condizione */
-function assegna(l,P,oggi){
-  var suo=l.map(function(g){return grezzo(g,g.r)}),stanco=l.map(function(g,i){var k=oggi?calo(g):0;return k?k*PEN(suo[i])/.3:0}),n=P.length,m=Math.max(l.length,n),i,j,u=[],v=[],p=[],via=[],K={},costo=P.map(function(q){var k=q.p+q.l;
-    return K[k]||(K[k]=l.map(function(g,ig){return (g.r==="P")!==(q.p==="P")?300-valEsatto(g,q.p,q.l,suo[ig]):stanco[ig]-valEsatto(g,q.p,q.l,suo[ig])}))});
+   Restituisce un giocatore, o null, per ogni posto. oggi = vero: conta anche la Condizione.
+   mem (facoltativa) = {} da ripassare a ogni chiamata con gli stessi l e P: si rifanno i conti solo dei giocatori in mem.x, un elenco di posizioni in l; senza mem.x si rifanno tutti */
+function assegna(l,P,oggi,mem){
+  var n=P.length,m=Math.max(l.length,n),i,j,u=[],v=[],p=[],via=[],minv=[],us=[],K,costo;
+  function uno(q,g,suo,st){return (g.r==="P")!==(q.p==="P")?300-valEsatto(g,q.p,q.l,suo):st-valEsatto(g,q.p,q.l,suo)}
+  function base(g){var s=grezzo(g,g.r),k=oggi?calo(g):0;return [s,k?k*PEN(s)/.3:0]}
+  if(mem&&mem.x&&mem.K){K=mem.K;costo=mem.c;mem.x.forEach(function(ig){var g=l[ig],b=base(g);for(var k in K)K[k].c[ig]=uno(K[k].q,g,b[0],b[1])})}
+  else{var B=l.map(base);K={};costo=P.map(function(q){var k=q.p+q.l;return (K[k]||(K[k]={q:q,c:l.map(function(g,ig){return uno(q,g,B[ig][0],B[ig][1])})})).c});if(mem){mem.K=K;mem.c=costo}}
+  if(mem)mem.x=[];
   for(j=0;j<=m;j++){v.push(0);p.push(0);via.push(0)}for(i=0;i<=n;i++)u.push(0);
   for(i=1;i<=n;i++){
-    p[0]=i;var j0=0,minv=[],us=[];for(j=0;j<=m;j++){minv.push(Infinity);us.push(false)}
+    p[0]=i;var j0=0;for(j=0;j<=m;j++){minv[j]=Infinity;us[j]=false}
     do{us[j0]=true;var i0=p[j0],d=Infinity,j1=0,c=costo[i0-1];
       for(j=1;j<=m;j++)if(!us[j]){var x=(j<=l.length?c[j-1]:1e4)-u[i0]-v[j];if(x<minv[j]){minv[j]=x;via[j]=j0}if(minv[j]<d){d=minv[j];j1=j}}
       for(j=0;j<=m;j++)if(us[j]){u[p[j]]+=d;v[j]-=d}else minv[j]-=d;
@@ -134,9 +139,9 @@ function assegna(l,P,oggi){
 }
 /* undici titolari nei posti del modulo; assenti = elenco facoltativo di id non disponibili.
    Questa non guarda squalifiche, infortuni e Condizione (salvo oggi = vero): serve a taratura e invecchiamento, che non devono dipendere da un rosso */
-function migliore(rosa,modulo,assenti,oggi){
+function migliore(rosa,modulo,assenti,oggi,mem){
   var m=modulo||rosa.modulo,P=POSTI[m],t=[];
-  assegna(assenti&&assenti.length?rosa.g.filter(function(g){return assenti.indexOf(g.id)<0}):rosa.g,P,oggi).forEach(function(g,i){if(g)t.push({g:g,p:P[i].p,l:P[i].l})});
+  assegna(assenti&&assenti.length?rosa.g.filter(function(g){return assenti.indexOf(g.id)<0}):rosa.g,P,oggi,mem).forEach(function(g,i){if(g)t.push({g:g,p:P[i].p,l:P[i].l})});
   return {modulo:m,t:t};
 }
 /* chi oggi non può giocare: squalificato (g.q) o infortunato (g.i) */
@@ -256,32 +261,32 @@ function neutra(rosa){return {modulo:rosa.modulo,g:rosa.g.map(function(g){if(g.m
 var GIOV=24, SAZIO=94; /* da SAZIO-20 in su un giovane del computer cresce sempre meno: i ritocchi non lo frenano più */
 function ritocca(rosa,sq,rng,giovani){livella(sq);
   function fermo(g){return giovani&&g.eta<=GIOV}
-  var R=neutra(rosa),f=migliore(R),e=errori(f,sq),toccati={},blocco={},giro,fughe=0,top=1e9,cop;
+  var R=neutra(rosa),mem={},f=migliore(R,0,0,0,mem),e=errori(f,sq),toccati={},blocco={},giro,fughe=0,top=1e9,cop;
   function norma(e){return e[0]*e[0]+e[1]*e[1]+e[2]*e[2]}
   function segna(){var n=norma(e);if(n<top){top=n;cop=R.g.map(function(x){return x.a.slice()})}} /* la mossa a caso può peggiorare: alla fine si torna al punto migliore */
-  function torna(){R.g.forEach(function(x,i){for(var j=0;j<x.a.length;j++)x.a[j]=cop[i][j]})}
+  function torna(){R.g.forEach(function(x,i){for(var j=0;j<x.a.length;j++)x.a[j]=cop[i][j]});mem.x=null}
   for(giro=0;giro<900;giro++){
     var n0=norma(e);if(n0<0.02)break;
     var wa=0,wd=0,mosse=[];f.t.forEach(function(x){wa+=PA[x.p];wd+=PD[x.p]});
-    f.t.forEach(function(x){if(fermo(x.g))return;for(var j=0;j<8;j++){
-      if(TIPO[x.p][j]==="e"||TIPO[x.g.r][j]==="e")continue;
-      for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=x.g.id+j+s;if(v<1||v>20||blocco[k])continue;
+    f.t.forEach(function(x){if(fermo(x.g))return;var bl=blocco[x.g.id],tc=toccati[x.g.id],TX=TIPO[x.p],TG=TIPO[x.g.r],OP=OFF[x.p],DP=DFE[x.p],pa=PA[x.p],pd=PD[x.p];for(var j=0;j<8;j++){
+      if(TX[j]==="e"||TG[j]==="e")continue;
+      for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=2*j+(s>0?1:0);if(v<1||v>20||bl&&bl[k])continue;
         var ea=e[0],ed=e[1],eq=e[2];
-        if(j===CRT)eq-=s*K_CAR/f.t.length;else{var da=s*2.5*PA[x.p]*OFF[x.p][j]/wa,dd=s*2.5*PD[x.p]*DFE[x.p][j]/wd;ea-=(da+dd)/COMP+(da-dd)/P2;ed-=(da+dd)/COMP-(da-dd)/P2}
+        if(j===CRT)eq-=s*K_CAR/f.t.length;else{var da=s*2.5*pa*OP[j]/wa,dd=s*2.5*pd*DP[j]/wd;ea-=(da+dd)/COMP+(da-dd)/P2;ed-=(da+dd)/COMP-(da-dd)/P2}
         var n1=ea*ea+ed*ed+eq*eq;
-        if(n1<n0-1e-9)mosse.push({x:x,j:j,s:s,k:k,n:n1,c:toccati[x.g.id+j]||0});
+        if(n1<n0-1e-9)mosse.push({x:x,j:j,s:s,k:k,n:n1,c:tc&&tc[j]||0});
       }}});
     if(!mosse.length){ /* bloccati perché ogni ritocco cambia gli undici: una mossa a caso dal punto migliore e si riprova */
       segna();if(n0<.06||fughe++>=(top>.25?40:8))break;torna();var y=f.t[Math.floor(rng()*f.t.length)].g,h=Math.floor(7*rng());
-      if(TIPO[y.r][h]!=="e"&&!fermo(y))y.a[h]=lim(y.a[h]+(rng()<.5?1:-1),1,20);blocco={};f=migliore(R);e=errori(f,sq);continue}
+      if(TIPO[y.r][h]!=="e"&&!fermo(y))y.a[h]=lim(y.a[h]+(rng()<.5?1:-1),1,20);blocco={};f=migliore(R,0,0,0,mem);e=errori(f,sq);continue}
     /* lontano dal bersaglio: mossa a caso tra le utili, per non caricare sempre le stesse caratteristiche; vicino: la migliore */
     var m;
     if(n0>1.5){var mn=Math.min.apply(null,mosse.map(function(q){return q.c}));var l=mosse.filter(function(q){return q.c===mn});m=l[Math.floor(rng()*l.length)]}
     else{mosse.sort(function(a,b){return a.n-b.n});m=mosse[0]}
-    m.x.g.a[m.j]+=m.s;
-    var f2=migliore(R),e2=errori(f2,sq);
-    if(norma(e2)>=n0-1e-9){m.x.g.a[m.j]-=m.s;blocco[m.k]=1;continue}
-    toccati[m.x.g.id+m.j]=(toccati[m.x.g.id+m.j]||0)+1;f=f2;e=e2;blocco={};
+    m.x.g.a[m.j]+=m.s;var chi=R.g.indexOf(m.x.g);mem.x.push(chi);
+    var f2=migliore(R,0,0,0,mem),e2=errori(f2,sq);
+    if(norma(e2)>=n0-1e-9){m.x.g.a[m.j]-=m.s;mem.x.push(chi);(blocco[m.x.g.id]=blocco[m.x.g.id]||{})[m.k]=1;continue}
+    var tm=toccati[m.x.g.id]=toccati[m.x.g.id]||{};tm[m.j]=(tm[m.j]||0)+1;f=f2;e=e2;blocco={};
   }
   segna();if(norma(e)>top)torna();
   rosa.g.forEach(aggiorna);
@@ -453,8 +458,9 @@ function aggiornaMorale(rosa,p){
 var ASS0=11.5, PAR0=15; /* livelli tipici di passaggio e tecnica, e di Parata */
 var VOTO0=6.2, PESO_GOL={P:0,D:1,C:3,A:6};
 /* chi segna: un id per ogni gol, estratto per posizione e Tiro (posizioni e abilità contano più del caso) */
+/* x.q (facoltativo) = parte di partita giocata, per chi entra dalla panchina */
 function marcatori(f,gol,rng){
-  var w={},i,o=[];f.t.forEach(function(x){w[x.g.id]=PESO_GOL[x.p]*x.g.a[TIR]});
+  var w={},i,o=[];f.t.forEach(function(x){w[x.g.id]=PESO_GOL[x.p]*x.g.a[TIR]*(x.q||1)});
   for(i=0;i<gol;i++)o.push(pesca(w,rng));
   return o;
 }
@@ -463,7 +469,7 @@ function marcatori(f,gol,rng){
 var PESO_ASS={P:.1,D:1.35,C:1.45,A:2.2}, QUOTA_ASS=.70;
 function piede(g){return .6*g.a[PAS]+.4*g.a[TEC]}
 function assist(f,id,rng){
-  var w={},s=0,n=0;f.t.forEach(function(x){if(x.p!=="P"){s+=piede(x.g);n++}if(x.g.id!==id)w[x.g.id]=PESO_ASS[x.p]*Math.pow(piede(x.g),1.5)});
+  var w={},s=0,n=0;f.t.forEach(function(x){if(x.p!=="P"){s+=piede(x.g);n++}if(x.g.id!==id)w[x.g.id]=PESO_ASS[x.p]*Math.pow(piede(x.g),1.5)*(x.q||1)});
   return n&&rng()<lim(QUOTA_ASS+.015*(s/n-ASS0),.6,.8)?pesca(w,rng):"";
 }
 /* il gol subito è una papera del portiere? In media circa uno su 35; pesano Parata e Carattere */
