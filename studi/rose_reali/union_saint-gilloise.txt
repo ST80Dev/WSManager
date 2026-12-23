@@ -1,0 +1,25 @@
+Hervé Koffi|BFA|1996-10-16|P|||16 12 12 1 1 1 17 14|12|Goalkeeper|S
+Vic Chambaere|BEL|2003-01-10|P|||14 11 11 1 1 1 15 11|1|Goalkeeper|
+Giorgi Kavlashvili|GEO|2007-01-24|P|||11 10 10 1 1 1 13 10|||R
+Kevin Mac Allister|ARG|1997-11-07|D||C|1 17 14 11 8 12 15 17*|6|Defender|S
+Louis Patris|BEL|2001-06-07|D|C|CD|1 16 14 12 9 15 14 14|13 g3|Centre-back, right-back|S
+Massiré Sylla|SEN|2005-01-07|D||CS|1 16 11 10 7 15 16 12|11|Defender|
+Ross Sykes|ENG|1999-03-26|D||C|1 16 9 7 8 10 19* 14|3+2|Defender|
+Nikki Havenaar|JPN|1995-02-16|D||C|1 15 10 7 7 11 18 14|6+3|Centre-back|
+Nohim Chibani|FRA|2003-10-06|D||C|1 15 9 8 4 13 16 13|5+1||
+Denzel De Roeve|BEL|2004-08-10|D|C|D|1 14 12 11 8 16 14 12|1+10 g2|Right-back|
+Kamiel Van de Perre|BEL|2004-02-12|C||C|1 18 15 14 9 15 17 14|13 g2|Midfielder|S
+Adem Zorgane|ALG|2000-01-06|C||C|1 17 17 14 12 12 15 15|8+3|Midfielder|S
+Besfort Zeneli|SWE|2002-11-21|C||C|1 15 16 16 12 15 15 13|12+1 g3|Midfielder|S
+Rob Schoofs|BEL|1994-03-23|C||C|1 16 16 12 14 9 14 16|2+6|Central midfielder|
+Darius Olaru|ROU|1998-03-03|C|A|C|1 12 16 16 16 12 12 13|2+4|Midfielder|
+Anouar Ait El Hadj|BEL|2002-04-20|C|A|CD|1 10 18 18* 17 16 9 10|0+1|Midfielder|S
+Ondřej Kričfaluši|CZE|2004-03-09|C|D|C|1 18 14 11 8 13 17 12|5+2|Centre-back|
+Ivan Pavlić|NED|2001-11-10|C|A|C|1 12 17 12 11 12 12 11|0+1|Attacking midfielder|
+Guilherme Smith|BRA|2003-06-11|A|C|SD|1 10 14 16 12 17* 13 13|12+1 g2|Winger, striker|S
+Raul Florucz|AUT|2001-06-10|A|C|SD|1 8 14 16 15 15 12 13|7+6 g6|Winger|S
+Relebohile Mofokeng|RSA|2004-10-23|A|C|SC|1 7 14 17* 13 16 9 12|8+4 g5|Attacking midfielder, winger|S
+Kevin Rodríguez|ECU|2000-03-04|A||C|1 9 12 11 17 17 17* 13|4+3 g3|Forward|S
+Mateo Biondic|GER|2003-07-24|A|C|CD|1 8 11 12 14 15 16 12|6+1|Winger, forward|
+Dylan Aquino|ARG|2005-06-04|A||SD|1 7 12 15 10 15 11 10|1+3|Winger|
+Ilan Hurtevent|BEL|2005-05-25|A||C|1 7 10 11 12 16 13 11|0+4||

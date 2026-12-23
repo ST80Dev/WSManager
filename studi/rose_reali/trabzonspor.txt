@@ -1,0 +1,27 @@
+André Onana|CMR|1996-04-02|P|||16 16 17* 1 1 1 15 12||Goalkeeper|S
+Onuralp Çevikkan|TUR|2006-01-02|P|||13 10 10 1 1 1 13 11||Goalkeeper|
+Ahmet Doğan Yıldırım|TUR|2006-11-01|P|||11 10 10 1 1 1 13 10||Goalkeeper|R
+Wagner Pina|CPV|2002-11-03|D|C|D|1 15 12 12 7 17* 13 13||Right-back|
+Stefan Savić|MNE|1991-01-08|D||C|1 18 11 9 7 8 16 18*||Centre-back|S
+Chibuike Nwaiwu|NGA|2003-07-23|D||C|1 15 11 9 6 14 17 13||Centre-back|
+Arseniy Batahov|UKR|2002-03-05|D||C|1 16 11 9 6 13 15 13||Centre-back|
+Samet Akaydin|TUR|1994-03-13|D||C|1 15 9 7 6 9 14 14||Centre-back|
+Cenk Özkacar|TUR|2000-10-06|D||CS|1 15 10 9 6 12 14 12||Defender|
+Sidny Lopes Cabral|CPV|2002-09-18|D|C|SD|1 14 14 14 12 16 13 13||Full-back|
+Mustafa Eskihellaç|TUR|1997-05-05|D|C|SD|1 14 12 12 9 16 12 14||Left-back, left winger|
+Batista Mendy|FRA|2000-01-12|C|D|C|1 18 16 12 9 13 17* 13||Defensive midfielder|
+Fabinho|BRA|1993-10-23|C|D|C|1 17* 18 16 10 9 16 17||Defensive midfielder, centre-back|S
+Tim Jabol-Folcarelli|FRA|1999-12-06|C||C|1 16 15 14 10 13 13 15||Midfielder|
+Benjamin Bouchouari|MAR|2001-11-13|C||C|1 15 15 15 9 14 10 14||Midfielder|
+Okay Yokuşlu|TUR|1994-03-09|C|D|C|1 17 16 11 9 9 18 14||Defensive midfielder|
+Ozan Tufan|TUR|1995-03-23|C|A|C|1 16 13 12 16 12 16 14||Attacking midfielder, striker, right winger|
+Ruslan Malinovskyi|UKR|1993-05-04|C|A|C|1 11 18 16 17* 10 12 13||Attacking midfielder, right winger, second striker|
+Ernest Muçi|ALB|2001-03-19|C|A|CS|1 10 18 18 16* 15 12 12|g4|Attacking midfielder, Winger|S
+Melih Kabasakal|TUR|1996-02-18|C||C|1 16 13 12 8 11 15 14||Defensive midfielder|
+Mohamed Salah|EGY|1992-06-15|A||D|1 6 17* 18 18* 14 13 17|g11|Right winger|S
+Paul Onuachu|NGA|1994-05-28|A||C|1 7 13 13 19* 10 20* 14|g3|Striker|S
+Franculino Djú|GNB|2004-06-28|A||C|1 6 10 14 16 17 13 13|g4|Striker|
+Aral Şimşir|TUR|2002-06-19|A|C|S|1 8 14 16 13 15 10 13||Winger|
+Noah Saviolo|POR|2004-03-07|A||SD|1 7 12 15 11 17 10 12||Winger|
+Ali Habeşoğlu|TUR|2004-07-29|A||C|1 6 10 11 11 15 13 11|||
+Hasan Güneş|TUR|2008-03-12|C||C|1 15 13 11 8 15 12 12||inventato|
