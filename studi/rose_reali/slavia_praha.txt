@@ -1,0 +1,25 @@
+Jakub Markovič|CZE|2001-07-13|P|||16 15 12 1 1 1 15 13|16|Goalkeeper|
+Ondřej Kolář|CZE|1994-10-17|P|||16 13 10 1 1 1 14 13||Goalkeeper|
+Nazar Domchak|UKR|2007-04-06|P|||13 10 9 1 1 1 15 9|2|goalkeeper|R
+Tomáš Holeš|CZE|1993-03-31|D|C|CD|1 17 14 12 11 12 16 16*|15 g1|Centre-back, right-back, defensive midfielder|
+David Zima|CZE|2000-11-08|D||C|1 17 12 11 8 15 15 13|14 g1|Defender|
+Igoh Ogbu|NGA|2000-02-08|D||C|1 16 10 9 9 14 18* 12||Centre-back|
+Štěpán Chaloupek|CZE|2003-03-08|D||C|1 17 13 11 11 13 16 13|6+5 g2|Centre-back, defensive midfielder|
+Tomáš Vlček|CZE|2001-02-28|D||C|1 16 11 10 9 14 16 13|9+4|Centre-back|
+Ange N'Guessan|FRA|2003-09-01|D||S|1 15 11 13 11 17* 15 11|8+4 g2|Defender|
+Mikuláš Konečný|CZE|2006-06-02|D||C|1 15 12 10 7 14 14 11|7+7 g1||
+Samuel Isife|NGA|2004-07-13|D||D|1 14 13 12 8 17* 15 12|9+2|Right-back, wing-back|
+David Jurásek|CZE|2000-08-07|D|C|S|1 13 17 13 12 18* 15 12|7+2 g3|Left-back|
+Michal Sadílek|CZE|1999-05-31|C||C|1 17 17 15 11 14 15 16*|16+1 g1|Midfielder|
+David Moses|NGA|2004-01-20|C||C|1 16 15 15 10 15 16 12|4+7|Central midfielder|
+Wiktor Nowak|POL|2004-09-20|C|A|C|1 11 18 17 17 16 12 13|14+2 g5|Midfielder|
+Mubarak Suleiman|NGA|2007-04-13|C|A|C|1 9 16 18 16 17 12 12|10+3 g4|Attacking midfielder, central midfielder or forward|
+Toumani Diakité|CIV|2006-01-19|C||C|1 16 13 13 9 15 16 11|2+2|Midfielder|
+Pavel Kačor|CZE|2006-09-12|C||C|1 11 16 16 12 15 12 11|3+9 g1||
+Lukáš Provod|CZE|1996-10-23|A|C|SD|1 11 16* 16 15 16 15 15|7+5 g1|Left winger|S
+Danijel Šturm|SVN|1999-01-04|A|C|SD|1 8 14 15 17 16* 12 12|9+4 g6|Left winger|
+Emmanuel Ayaosi|NGA|2004-10-28|A|C|DS|1 7 13 16 16 17* 12 12|12+5 g6|Winger|
+Oskar Kubiak|POL|2006-09-25|A|C|SD|1 8 15 16 12 16* 11 11|6+4|Winger|
+Adonija Ouanda|CAN|2005-04-30|A||SD|1 6 12 17 12 17* 11 11|3 g1|Winger|
+Mojmír Chytil|CZE|1999-04-29|A||C|1 8 15 16 16* 15 16 14|10+5 g7|Forward|
+Ivan Schranz|SVK|1993-09-13|A||DC|1 9 12 12 17 15 15 15*|0+11|Forward, winger|

@@ -1,0 +1,28 @@
+Florian Wiegele|AUT|2001-03-21|P|||15 14 12 1 1 1 16* 12||Goalkeeper|
+Marián Tvrdoň|SVK|1994-08-18|P|||15 12 9 1 1 1 13 13||Goalkeeper|
+Viktor Baier|CZE|2005-01-16|P|||14 11 10 1 1 1 13 11||Goalkeeper|R
+Denis Vavro|SVK|1996-04-10|D||C|1 16 13 10 10 10 17* 15||Centre-back|
+Václav Jemelka|CZE|1995-06-23|D||C|1 16 12 10 11 12 17 15||Defender|
+Sampson Dweh|LBR|2001-10-10|D||C|1 15 12 10 9 15 17* 13||Center-back|
+Karel Spáčil|CZE|2003-05-18|D||C|1 15 13 11 9 15 15 13||Centre-back|
+Tobiáš Pališčák|SVK|2007-10-25|D||C|1 11 11 9 7 13 15 11||Centre-back|
+Merchas Doski|IRQ|1999-12-07|D|C|S|1 14 15 14 10 16* 13 14||Left-back|
+Oliver Zandén|SWE|2001-08-14|D||S|1 12 14 12 9 17 14 12||Left-back|
+Adam Gabriel|CZE|2001-05-28|D||D|1 12 13 12 9 17 15 13||Right-back|
+Lukáš Červ|CZE|2001-04-10|C||C|1 16 16 15 14 14 14 16*||Central midfielder|
+Patrik Hrošovský|SVK|1992-04-22|C||C|1 17 16* 17 15 11 11 16||Midfielder|
+Alexandr Sojka|CZE|2003-04-02|C|A|C|1 13 17 15* 16 15 13 13||Midfielder|
+Filip Prebsl|CZE|2004-03-04|C|D|C|1 15 14 13 11 14 16 12||Defensive midfielder|
+Cheick Souaré|FRA|2002-09-03|C||C|1 12 16 15 12 16 15 12||Midfielder|
+Solomon John|NGA|2001-08-08|C|A|C|1 11 13 17 15 16 12 11||Attacking midfielder|
+Sebastian Nebyla|SVK|2002-01-25|C|A|C|1 10 16 15 15 15 11 12||Midfielder|
+Amar Memić|BIH|2001-01-20|A|C|DS|1 9 15 16 15 17* 12 14||Winger|
+Denis Višinský|CZE|2003-03-21|A|C|SD|1 7 13 16 17 16* 11 13||Winger|
+Tomáš Ladra|CZE|1997-04-24|A|C|SC|1 8 15 16 17 12 12 13||Winger|
+Jiří Panoš|CZE|2007-11-15|A|C|S|1 5 11 16 12 16 10 11||Winger|
+Matěj Vydra|CZE|1992-05-01|A||C|1 6 16 17 17* 12 11 16||Forward|
+Prince Kwabena Adu|GHA|2003-09-23|A||C|1 5 11 14 17 16* 16 12||Midfielder|
+Christophe Kabongo|CZE|2003-08-27|A||C|1 6 11 12 18 16 16 13|g6|Forward, attacking midfielder|
+Salim Fago Lawal|NGA|2003-01-15|A||CS|1 5 11 14 15 16* 14 11||Forward|
+Mohamed Toure|GUI|2005-11-03|A||C|1 5 10 12 16 16* 16 11||Forward|
+Baboucarr Faal|GAM|2003-04-03|A||C|1 5 10 11 16 15 16 11||forward|

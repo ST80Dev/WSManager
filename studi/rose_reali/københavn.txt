@@ -1,0 +1,24 @@
+Diant Ramaj|GER|2001-09-19|P|||16* 14 16 1 1 1 14 12|11|Goalkeeper|
+Rúnar Alex Rúnarsson|ISL|1995-02-18|P|||15 12 10 1 1 1 13 13|3+2|Goalkeeper|
+Tobias Breum-Harild|DEN|2006-07-01|P|||12 10 9 1 1 1 13 10|||R
+Asger Sørensen|DEN|1996-06-05|D||C|1 17 14 10 9 11 16 15|11+1 g1|Centre-back|
+Junnosuke Suzuki|JPN|2003-07-12|D|C|C|1 16 15 12 9 14 14 14|6+6|Centre-back, defensive midfielder|
+Ákos Markgráf|HUN|2005-06-30|D||CS|1 15 12 11 8 14 16 12|12|Center-back, Left-back|
+Rodrigo Huescas|MEX|2003-09-18|D|C|D|1 14 16 14 11 18* 13 14|4+1|Winger, right-back|
+Felix Beijmo|SWE|1998-01-31|D||D|1 14 12 12 11 16 16 14|17 g2|Defender|
+Kenay Myrie|CRC|2006-09-06|D||D|1 12 10 11 7 17 13 11|0|Right-back|
+Marcos López|PER|1999-11-20|D|C|S|1 16 15 14 10 16* 11 13|8+3 g1|Left-back|
+Birger Meling|NOR|1994-12-17|D|C|S|1 15 16 13 11 15 12 15|10+5 g5|Left-back|
+Thomas Delaney|DEN|1991-09-03|C||C|1 18 16 13 12 9 17 18*|5+10|Defensive midfielder|
+Alex Král|CZE|1998-05-19|C|D|C|1 18 16 13 10 15 17 15|12+5 g1|Defensive midfielder|
+William Clem|DEN|2004-06-20|C||C|1 16 16 16 11 14 15 13|14+2 g1|Defensive midfielder|
+Mads Emil Madsen|DEN|1998-01-14|C|A|C|1 12 16 15 16 15 16 14|11+2 g2|Midfielder|
+Magnus Mattsson|DEN|1999-02-25|C|A|C|1 11 16* 18 17 14 12 12||Attacking midfielder|
+Hunor Németh|HUN|2007-03-16|C|A|C|1 10 16 17 11 15 11 12|0+1|Midfielder|
+Mohamed Elyounoussi|NOR|1994-08-04|A|C|SDC|1 10 15 17 16* 14 15 17*|16 g7|Forward, winger and attacking midfielder|S
+Robert Silva|BRA|2005-04-13|A||SC|1 7 14 16* 15 17 13 13|15+1 g2|Forward|
+Thapelo Maseko|RSA|2003-11-11|A||DS|1 7 12 15 16 17* 11 12|3+4 g4|Winger|
+Maher Carrizo|ARG|2006-02-19|A|C|DS|1 7 14 16* 16 17 10 12|0+4 g1|Striker|
+Andreas Cornelius|DEN|1993-03-16|A||C|1 7 13 13 18 10 19* 15|11+1 g2|Striker|
+Viktor Daðason|ISL|2008-06-30|A||C|1 5 11 14 15 15 16 12|4+8 g1|Forward|
+Geovanni Ndjee|CMR|2007-09-25|A||C|1 5 10 12 15 16 14 11||Forward|
