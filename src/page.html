@@ -565,22 +565,22 @@ function legaElenchi(k,lista,f){
   $(k+"Con").onchange=function(){var c=this.value,m=paeseMio(),l=lista.filter(function(p){return continente(p)===c});va(k+"Con",l.indexOf(m)>=0?m:l[0])};
   $(k+"Naz").onchange=function(){va(k+"Naz",this.value)};
 }
-/* planisfero con lo zoom sull'Europa: si tocca una bandiera o il suo paese. Largo sul computer, ritagliato e più alto sul telefono: k = scala del mondo, x e y = spostamento, zx e zy = angolo dello zoom, f = larghezza delle bandiere fuori dallo zoom */
+/* planisfero con lo zoom sull'Europa: si tocca una bandiera o il suo paese. Largo sul computer, ritagliato e più alto sul telefono: k = scala del mondo, x e y = spostamento, zx e zy = angolo dello zoom e zk = sua scala, f e fe = larghezza delle bandiere fuori e dentro lo zoom */
 var LARGO=window.matchMedia?matchMedia("(min-width:860px)"):{matches:false};
-function forma(){return LARGO.matches?{W:640,H:345,k:1,x:0,y:47,zx:262,zy:4,f:28}:{W:360,H:312,k:.7232,x:-57.9,y:85,zx:140,zy:4,f:24}}
-function postoB(p,F){var q=Mappa.paesi[p];return q.e?[q.b[0]+F.zx,q.b[1]+F.zy]:[q.b[0]*F.k+F.x,q.b[1]*F.k+F.y]}
+function forma(){return LARGO.matches?{W:640,H:256,k:1,x:0,y:-20,zx:238,zy:4,zk:1,f:26,fe:15}:{W:360,H:264,k:.7232,x:-57.9,y:46,zx:124,zy:4,zk:.9,f:24,fe:14}}
+function postoB(p,F){var q=Mappa.paesi[p];return q.e?[q.b[0]*F.zk+F.zx,q.b[1]*F.zk+F.zy]:[q.b[0]*F.k+F.x,q.b[1]*F.k+F.y]}
 function planisfero(paese){
   var M=Mappa,F=forma(),t="",e="",bt="",be="";
-  Object.keys(M.paesi).forEach(function(p){if(!primaLega(p))return;var q=M.paesi[p],si=p===paese,w=q.e?15:F.f,h=w*.75,c=postoB(p,F),x=(c[0]-w/2).toFixed(1),y=(c[1]-h/2).toFixed(1),a='<path d="'+q.d+'"'+(si?' class="si"':'')+'/>',
+  Object.keys(M.paesi).forEach(function(p){if(!primaLega(p))return;var q=M.paesi[p],si=p===paese,w=q.e?F.fe:F.f,h=w*.75,c=postoB(p,F),x=(c[0]-w/2).toFixed(1),y=(c[1]-h/2).toFixed(1),a='<path d="'+q.d+'"'+(si?' class="si"':'')+'/>',
     b='<g role="button" tabindex="0" data-mp="'+esc(p)+'" aria-label="'+esc(p)+'" aria-pressed="'+si+'"><title>'+esc(p)+'</title><rect x="'+(x-1.2)+'" y="'+(y-1.2)+'" width="'+(w+2.4)+'" height="'+(h+2.4)+'" rx="2.2"/>'
       +(FLAGS[p]||"").replace("<svg ",'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ').replace('class="flag" ',"")+'</g>';
     if(q.e){e+=a;be+=b}else{t+=a;bt+=b}});
   function riq(c){return '<rect class="'+c+'" width="'+M.Z.w+'" height="'+M.Z.h+'" rx="8"/>'}
   return '<svg class="mappa" id="mappa" viewBox="0 0 '+F.W+' '+F.H+'" role="group" aria-label="Mappa del mondo: scegli la nazione"><defs><clipPath id="mpz">'+riq("")+'</clipPath></defs>'
-    +'<g transform="translate('+F.x+' '+F.y+') scale('+F.k+')"><path class="re" d="'+M.terre+'"/><g class="pa">'+t+'</g></g>'+bt+'<g transform="translate('+F.zx+' '+F.zy+')">'+riq("zo")+'<g clip-path="url(#mpz)"><path class="re" d="'+M.est+'"/><g class="pa">'+e+'</g></g>'+riq("bo")+'</g>'+be+'</svg>'}
+    +'<g transform="translate('+F.x+' '+F.y+') scale('+F.k+')"><path class="re" d="'+M.terre+'"/><g class="pa">'+t+'</g></g>'+bt+'<g transform="translate('+F.zx+' '+F.zy+') scale('+F.zk+')">'+riq("zo")+'<g clip-path="url(#mpz)"><path class="re" d="'+M.est+'"/><g class="pa">'+e+'</g></g>'+riq("bo")+'</g>'+be+'</svg>'}
 function legaPlanisfero(f){
   var s=$("mappa"),F=forma(),Z=Mappa.Z;function va(p,fuoco){f(p);if(fuoco){var e=document.querySelector('[data-mp="'+p+'"]');if(e)e.focus({preventScroll:true})}}
-  s.onclick=function(ev){var b=s.getBoundingClientRect(),x=(ev.clientX-b.left)*F.W/b.width,y=(ev.clientY-b.top)*F.H/b.height,z=x>F.zx&&x<F.zx+Z.w&&y>F.zy&&y<F.zy+Z.h,g=ev.target.closest&&ev.target.closest("[data-mp]"),m=g?g.getAttribute("data-mp"):null,d=z?20:45;
+  s.onclick=function(ev){var b=s.getBoundingClientRect(),x=(ev.clientX-b.left)*F.W/b.width,y=(ev.clientY-b.top)*F.H/b.height,z=x>F.zx&&x<F.zx+Z.w*F.zk&&y>F.zy&&y<F.zy+Z.h*F.zk,g=ev.target.closest&&ev.target.closest("[data-mp]"),m=g?g.getAttribute("data-mp"):null,d=z?20:45;
     if(!m)Object.keys(Mappa.paesi).forEach(function(p){var c=postoB(p,F),k=Math.hypot(c[0]-x,c[1]-y);if(!!Mappa.paesi[p].e===z&&primaLega(p)&&k<d){d=k;m=p}});if(m)va(m)};
   s.onkeydown=function(ev){var p=ev.target.getAttribute("data-mp");if(p&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();va(p,true)}};
 }
