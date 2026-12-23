@@ -121,3 +121,10 @@ Al-Ahli|KSA_1|4-3-3|14 9
 Bodø/Glimt|NOR_1|4-3-3|9 2
 Viking|NOR_1|4-3-3|4 3
 Lech Poznań|POL_1|4-3-3|8 5
+Boca Juniors|ARG_1|4-3-3|5 3
+River Plate|ARG_1|4-3-3|8 5
+Rosario Central|ARG_1|4-3-3|4 2
+Racing Club|ARG_1|4-3-3|5 4
+Inter Miami|USA_1|4-3-3|21 19
+LAFC|USA_1|4-3-3|19 4
+LA Galaxy|USA_1|4-3-3|24 11

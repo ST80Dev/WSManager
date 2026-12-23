@@ -1,0 +1,24 @@
+Conan Ledesma|ARG|1993-02-13|P|||16 14 10 1 1 1 16 15||Goalkeeper|
+Axel Werner|ARG|1996-02-28|P|||15 12 12 1 1 1 16 10||Goalkeeper|
+Damián Fernández|ARG|2002-01-02|P|||13 10 9 1 1 1 13 9||Centre-back|R
+Gastón Ávila|ARG|2001-09-30|D||CS|1 16 15 11 8 13 15 13||Left-back / Centre-back|
+Facundo Mallo|URU|1995-01-16|D||C|1 17 11 9 9 10 17* 13||Centre back|
+Juan Cruz Komar|ARG|1996-08-13|D||C|1 16 12 9 6 11 16 13||Centre-back|
+Ulises Ciccioli|ARG|2003-07-02|D||C|1 14 11 9 5 13 15 11||Defender|
+Ignacio Ovando|ARG|2007-06-29|D||C|1 14 10 10 5 13 14 11||defender|
+Agustín Sández|PAR|2001-01-16|D|C|S|1 15 13 12 9 16 14 12||Left-back|
+Alexis Soto|ARG|1993-10-20|D||S|1 15 14 11 7 12 14 13||Left-back|
+Emanuel Coronel|ARG|1997-02-01|D|C|D|1 15 12 11 8 15 15 14||Right-back|
+Franco Ibarra|ARG|2001-04-28|C||C|1 16* 16 13 11 15 16 15||Defensive midfielder|
+Federico Navarro|ARG|2000-03-09|C||C|1 18 16 13 8 15 15 14||Defensive midfielder|
+Vicente Pizarro|CHI|2002-11-05|C||C|1 16 17 16 11 12 14 13||Midfielder|
+Alan Rodríguez|URU|2000-01-25|C|A|C|1 12 17 16 15 16 11 12||Midfielder|
+Pol Fernández|ARG|1991-10-11|C||C|1 13 18 16 11 9 12 13||Midfielder|
+Jaminton Campaz|COL|2000-05-24|A|C|SD|1 7 15 17* 14 17* 10 12||Attacking midfielder|
+Ángel Di María|ARG|1988-02-14|A|C|DC|1 7 18* 19* 17 11 9 17*||Winger, attacking midfielder|S
+Franco Cervi|ARG|1994-05-26|A|C|S|1 11 15 16 11 15 10 13||Left winger, left wing-back|
+Enzo Copetti|ARG|1996-01-16|A||CD|1 8 11 12 16 15 16 14||Winger, second forward|
+Tomás Badaloni|ARG|2000-05-02|A||C|1 6 11 11 17 12 17* 12||Centre-forward|
+Julián Fernández|ARG|2004-01-30|A|C|D|1 6 12 15 15 16 9 11||Forward|
+Marco Ruben|ARG|1986-10-26|A||C|1 5 11 12 16 7 12 16*||Striker|
+Thiago Barrientos|ARG|2008-04-01|A|C|S|1 6 11 12 12 15 9 9||inventato|
