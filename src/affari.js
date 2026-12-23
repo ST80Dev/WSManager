@@ -57,13 +57,18 @@ function blocco(W,x){
   var F=W.mio.fin,R=W.rose[W.mio.n];
   return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane 1-4 e 25-28":W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":"";
 }
-/* f = {r: ruolo, e0, e1: età, v: valore minimo, p: prezzo massimo, l: lega o paese, t: testo, si: solo chi è disponibile}, ord = "v" | "e" | "eta" */
-function cerca(W,f,ord){
+/* stipendio in più per un anno se arriva g, visto con la stima: comprende chi nella gerarchia gli lascia il posto */
+function ingaggio(W,LEGHE,g,q,base){
+  var R=W.rose[W.mio.n],z={v:(q||occhio(W,g)).v},b=base===undefined?Finanze.stipendi(W,LEGHE):base,n;R.g.push(z);try{n=Finanze.stipendi(W,LEGHE)}finally{R.g.pop()}return n-b;
+}
+/* f = {r: ruolo, e0, e1: età, v: valore minimo, m: quanto si può spendere, stipendio fino a fine stagione compreso, p: prezzo massimo, l: lega o paese, t: testo, si: solo chi è disponibile}, ord = "v" | "e" | "eta" */
+function cerca(W,f,ord,LEGHE){
+  var paga=f.m!==undefined&&LEGHE?Finanze.stipendi(W,LEGHE):0,resto=1-W.sett/World.SETT;
   var C=mondo(W),mio=C[W.mio.n],o=[],t=(f.t||"").toLowerCase().trim();
   for(var n in C){var c=C[n];if(c===mio||f.l&&c.id.indexOf(f.l)!==0)continue;var nome=t&&n.toLowerCase().indexOf(t)>=0;
     c.R.g.forEach(function(g){
       if(f.r&&g.r!==f.r&&g.r2!==f.r||f.e0&&g.eta<f.e0||f.e1&&g.eta>f.e1||t&&!nome&&g.n.toLowerCase().indexOf(t)<0)return;
-      var q=occhio(W,g);if(f.v&&q.v<f.v)return;var x=richiesta(W,g,c,mio);if(f.p&&x.e>f.p||f.si&&x.no)return;o.push({id:g.id,g:g,v:q.v,lo:q.lo,hi:q.hi,sq:n,lega:c.id,e:x.e,no:x.no,tit:x.tit})})}
+      var q=occhio(W,g);if(f.v&&q.v<f.v)return;var x=richiesta(W,g,c,mio);if(f.p&&x.e>f.p||f.si&&x.no||f.m!==undefined&&(x.e>f.m||x.e+resto*ingaggio(W,LEGHE,g,q,paga)>f.m))return;o.push({id:g.id,g:g,v:q.v,lo:q.lo,hi:q.hi,sq:n,lega:c.id,e:x.e,no:x.no,tit:x.tit})})}
   return o.sort(function(a,b){return ord==="e"?a.e-b.e||b.v-a.v:ord==="eta"?a.g.eta-b.g.eta||b.v-a.v:b.v-a.v||a.e-b.e});
 }
 function di(W,id){var x=trova(W,id);if(!x)return null;x.id=id;var q=null;for(var l in W.leghe)W.leghe[l].teams.forEach(function(t){if(t.n===x.sq)q={id:l,t:t};});x.lega=q.id;x.mio=x.sq===W.mio.n;
@@ -197,6 +202,6 @@ function controlla(W){
   function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
   return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.d)&&S.os.d<=6&&S.os.d===Math.floor(S.os.d))&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&(S.pe===undefined||S.pe===1)&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
-return {passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
+return {passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
 })(typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./finanze.js"):Finanze);
 if(typeof module!=="undefined")module.exports=Affari;
