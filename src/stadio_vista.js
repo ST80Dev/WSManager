@@ -1,5 +1,5 @@
 /* Disegno dello stadio in assonometria, a pezzi: rustico in piccolo, arena con gli anelli. Aspetto deciso in docs/FINANZE.md, prova in studi/stadio/bozza.html.
-   StadioVista.disegna(fin, lega, colori, lato scelto, nome sulla facciata) restituisce un <svg>; ogni lato è un <g data-l>, ogni elemento con un livello (bar, luci, campo, spogliatoi, tabellone, negozi) un <g data-e>. fin = W.mio.fin (finanze.js). Nessun accesso alla pagina */
+   StadioVista.disegna(fin, lega, colori, lato scelto, nome sulla facciata, segni) restituisce un <svg>; ogni lato è un <g data-l>, ogni elemento con un livello (bar, luci, campo, spogliatoi, tabellone, negozi) un <g data-e>. fin = W.mio.fin (finanze.js). Nessun accesso alla pagina */
 var StadioVista=(function(Finanze){
 "use strict";
 let S=null,LG=null;
@@ -144,6 +144,17 @@ function tab(n,x,y,z,appeso,ru,i){const h=6+Math.max(1,i)*2,b=h*2,g=n<0?-.6:.35,
  if(!i)return`<g data-e="tab">${area}<circle cx="${a}" cy="${w}" r="3.6" fill="#fff" opacity=".85"/><path d="M${a-1.9} ${w}h3.8M${a} ${w-1.9}v3.8" stroke="#2f5a34" stroke-width="1"/><text x="${a}" y="${w+7.5}" text-anchor="middle" font-family="Oswald,sans-serif" font-size="3.6" fill="#2b3328">TABELLONE</text></g>`;
  const e=appeso?[v+h,z]:[z,v],pali=[-1,1].map(s=>line([P(x+s*p,y+s*t,e[0]),P(x+s*p,y+s*t,e[1])],c,appeso?.8:1.3)).join('');
  return`<g data-e="tab">${area}${pali}${piano(x,y-1,v,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#a87343':'#3b4148'}"/>`)}${piano(x,y,v,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#2f4a3a':'#0b120e'}" stroke="${ru?'#a87343':'#59636a'}" stroke-width=".9"/><text y="${-h*.2}" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="${h*.8}" fill="${ru?'#f7f7ee':'#FFD23F'}">2-1</text>`)}</g>`}
+/* segnalino su ciò che si può migliorare: segni = {elemento o lato: "si" subito, "no" manca qualcosa, "lav" lavori in corso}; niente segno = già al massimo */
+function segno(k,p){const v=S.segni[k];if(!v)return'';const[a,b]=p.split(',').map(Number),f={si:'#0B7A4B',no:'#8a918c',lav:'#E08A00'}[v],R=4.3;
+ return`<g data-${L[k]?'l':'e'}="${k}"><circle cx="${a}" cy="${b}" r="8" fill="#fff" fill-opacity="0"/><circle cx="${a}" cy="${b}" r="${R}" fill="${f}" stroke="#fff" stroke-width="1.1"/><path d="${v==='lav'?`M${a-1.7} ${b-2}h3.4l-3.4 4h3.4z`:`M${a} ${b+2.3}v-4.4M${a-2} ${b-.2}l2 -2.1l2 2.1`}" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+function segnalini(m,yS,q,bordo,tb){const o=[],w=[0,8,12,16,19][S.x.bar],n=S.x.neg;
+ for(const k of['t','d','o','e']){const g=m[k].a[0];if(S.l[k].p)o.push(segno(k,pt(k,m[k].h*(k==='t'?.5:k==='d'?-.35:.3),g.d+g.D*.5,(g.z0+g.z1)/2)))}
+ o.push(segno('a',S.l.a.p?pa(AN[0],.8,m.t.a[0].d+m.t.a[0].D*.5,(m.t.a[0].z0+m.t.a[0].z1)/2):P(PX+3,-PY-6,0)));
+ o.push(segno('cam',P(0,0,0)),segno('bar',P(-PX-2+w/2,yS+7,S.x.bar>3?15:10)),segno('spg',P(PX-9+[8,10,13,15][S.x.spg]/2,yS+5,S.x.spg>2?13:10)));
+ if(n)o.push(segno('neg',P(12,yS+8,10)));
+ const cop=S.x.tet||S.l.t.p&&S.l.t.c;if(cop){const[d,z]=gronda('t',m);o.push(segno('luc',pt('t',-m.t.h*.35,d,z+1)))}else o.push(segno('luc',P(...q)));
+ if(S.x.tab||S.l.a.p){const x=/data-e="tab"><rect x="([-\d.]+)" y="([-\d.]+)"/.exec(tb);if(x&&S.x.tab)o.push(segno('tab',(+x[1]+19)+','+(+x[2]+2)))}
+ return o.join('')}
 function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const N=posti(),ru=N<3500,gr=N>=20000,alto=['t','d','o','e'].some(k=>S.l[k].r>1),oo=k=>S.l[k].p?m[k].out:14;
  KY=alto?.8:.66;KZ=alto?.6:.75;B=[1e9,1e9,-1e9,-1e9];
  const yN=-PY-oo('t'),yS=PY+oo('d'),xO=-PX-oo('o'),xE=PX+oo('e');let dietro='',davanti='',suolo='';
@@ -174,8 +185,9 @@ function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const
  o+=lato('o')+angolo(AN[0])+angolo(AN[3])+lato('e')+lato('d')+angolo(AN[2])+(S.x.tet?anello(m):'')+la2;
  for(const k of['t','o','e','d'])if(S.l[k].p&&(S.l[k].c||S.x.tet))o+=filaLuci(k,m,q);if(su)o+=tb;
  if(S.lav.some(x=>x.k==='x'))davanti+=gru(P(xE-14,yS+18,0));
+ const fq=S.l.a.p?bordo(1,-1,tre?.8:.4):[PX+9,-PY-13,0],fz=S.l.a.p?fq[2]+(tre?9:0)+[0,10,11,13,15][q]:lh;davanti+=S.segni?segnalini(m,yS,[fq[0],fq[1],fz+9],bordo,tb):'';
  const mg=3,b=B;B=null;const vb=[b[0]-mg,b[1]-mg,b[2]-b[0]+2*mg,b[3]-b[1]+2*mg].map(v=>v.toFixed(1)).join(' ');
  return '<svg class="stv" role="img" aria-label="Lo stadio, '+posti()+' posti" viewBox="'+vb+'"><defs><pattern id="stmat" width="4" height="2.4" patternUnits="userSpaceOnUse"><rect width="4" height="2.4" fill="#d9a27f"/><path d="M.1 .1h3.6v.95H.1zM-1.9 1.3h3.6v.95h-3.6zM2.1 1.3h3.6v.95H2.1z" fill="#B4603F"/></pattern></defs>'+suolo+dietro+o+davanti+'</svg>'}
-return {disegna:(F,lega,colori,sel,nome)=>{S={nome:String(nome||'Arena').toUpperCase().replace(/[<>&]/g,''),l:F.l,x:F.x,lav:F.lav,pr:F.pr,T:F.T,c:colori,sel:sel};LG=lega;return disegna()}};
+return {disegna:(F,lega,colori,sel,nome,segni)=>{S={segni:segni,nome:String(nome||'Arena').toUpperCase().replace(/[<>&]/g,''),l:F.l,x:F.x,lav:F.lav,pr:F.pr,T:F.T,c:colori,sel:sel};LG=lega;return disegna()}};
 })(typeof module!=="undefined"?require("./finanze.js"):Finanze);
 if(typeof module!=="undefined")module.exports=StadioVista;
