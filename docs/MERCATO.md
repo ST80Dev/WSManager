@@ -39,6 +39,8 @@ Medie misurate (MoM per presenza; voto; deviazione): P 0,031; 6,26; 0,35. D 0,01
 A fine stagione la forma si azzera: quello che ha fatto passa nella fama.
 
 ## Valore e prezzo chiesto
+**Fino a 21 anni il prezzo chiesto è almeno 1,05 volte il valore** (deciso dall'utente il 23 dicembre 2026). Prova su dieci ragazzi tenuti due anni, stipendi tolti: scegliendo riserve scontate a 0,8-0,85 il Bologna guadagnava 17 milioni e l'Inter 12; col minimo circa +5 e -9.
+
 Il giocatore mostra il valore; il club chiede da 0,8 (riserva, club che deve vendere) a 1,6 volte (titolare chiave, club che non ha bisogno). I pesi si fissano con i bilanci.
 
 ### Collegamenti con le finanze
