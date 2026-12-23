@@ -16,6 +16,7 @@ Johan Manzambi|SUI|2005-10-14|C|A|CS|1 15 17 18* 17 17 16 14|12+1 g3||S
 Amadou Onana|BEL|2001-08-16|C||C|1 18 16 14 14 14 19* 16|0||
 Leon Goretzka|GER|1995-02-06|C||C|1 16 16 15 16 12 18 16|4+5 g1||
 Ross Barkley|ENG|1993-12-05|C||C|1 11 18 18 15 10 16 15|4+10||
+Lamare Bogarde|NED|2004-01-05|C|D|C|1 17 15 12 8 15 16 16|0+1||
 George Hemmings|ENG|2007-03-04|C||C|1 12 16 15 14 14 14 16|4+2||
 Nicolas Jackson|SEN|2001-06-20|A||C|1 7 12 16 17* 18* 17* 16|15 g9||S
 Alysson|BRA|2006-05-05|A||DS|1 6 14 17* 16 19* 13 13|8+7 g8||S

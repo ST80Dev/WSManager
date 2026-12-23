@@ -24,3 +24,4 @@ Gorka Guruzeta|ESP|1996-09-12|A||C|1 10 13 14 16 13 14 13||Striker|
 Robert Navarro|ESP|2002-04-12|A|C|SC|1 9 14 16 13 15 11 11|g2|Midfielder, winger|
 Maroan Sannadi|MAR|2001-02-01|A||C|1 7 11 14 13 14 18* 11||Forward|
 Nico Serrano|ESP|2003-03-05|A||S|1 8 12 15 12 16 10 10||Winger|
+Álvaro Djaló|GNB|1999-08-16|A||S|1 7 11 14 13 16 12 8||Forward, left winger|

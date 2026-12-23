@@ -11,6 +11,7 @@ Oso|ESP|2003-07-09|D|C|S|1 12 17 13 9 15 13 13||Left-back, left wing-back|
 Maxi Oyedele|POL|2004-11-07|C||C|1 16 16 12 8 11 15 11||Midfielder|
 Gio Reyna|USA|2002-11-13|C|A|C|1 10 18 17* 17 12 12 9|g1|Attacking midfielder|
 Dário Essugo|POR|2005-03-14|C||C|1 18 14 13 8 13 18 14||Midfielder|S
+Pape Demba Diop|SEN|2003-09-04|C||C|1 16 16 12 8 12 12 11||Midfielder|
 Diogo Sousa|POR|2006-01-20|C||C|1 10 17 15 11 12 12 11||Midfielder|
 Omari Kellyman|ENG|2005-09-15|C|A|CS|1 8 16 17 12 15 12 11||Attacking midfielder|
 Tyrese Noubissie|FRA|2009-05-13|C||C|1 13 13 13 9 13 13 10||Midfielder|
@@ -23,4 +24,6 @@ Fábio Baldé|POR|2005-07-20|A||S|1 7 11 18 11 18* 10 11||Left winger|
 Martial Godo|CIV|2003-03-14|A||SD|1 8 12 16 16 17* 12 12||Left winger|S
 Jacobo Ortega|ESP|2006-05-29|A||C|1 6 10 12 15 12 14 11||Forward|
 Conrad Harder|DEN|2005-04-07|A||C|1 7 12 13 17 14 15 13||Forward|
+Deivid Washington|BRA|2005-06-05|A||C|1 6 10 15 12 16 15 9||Forward|
 Gessime Yassine|MAR|2005-11-22|A|C|DS|1 8 14 17* 12 16 9 11||Winger|
+Sékou Mara|FRA|2002-07-30|A||C|1 5 9 12 15 15 14 9||Forward|

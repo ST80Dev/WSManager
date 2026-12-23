@@ -7,6 +7,7 @@ Ramon Hendriks|NED|2001-07-18|D||SC|1 14 16 12 8 14 16 12|10+1|Centre-back|
 Luca Jaquez|SUI|2003-06-02|D||C|1 14 13 12 10 14 15 12|4+1 g1|Centre-back|
 Ameen Al-Dakhil|BEL|2002-03-06|D||C|1 14 12 11 7 14 15 11|1+1|Centre-back|
 Dan-Axel Zagadou|FRA|1999-06-03|D||SC|1 15 12 11 8 10 17* 12|1|Centre-back|
+Leonidas Stergiou|SUI|2002-03-03|D||DC|1 14 11 11 8 14 12 12|0+1|Centre-back|
 Maximilian Mittelstädt|GER|1997-03-18|D|C|S|1 15 17* 15 14 16 14 15|9+2 g2|Left-back, centre-back|S
 Josha Vagnoman|GER|2000-12-11|D|C|D|1 15 13 13 13 17* 15 13|6+1 g2|Defender|S
 Lorenz Assignon|FRA|2000-06-22|D|C|D|1 12 15 13 11 18 14 11|2+1|Right-back|

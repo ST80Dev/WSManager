@@ -14,6 +14,7 @@ João Palhinha|POR|1995-07-09|C||C|1 20* 16 13 14 11 20* 17*|10+2 g1|Defensive m
 Enzo Barrenechea|ARG|2001-05-22|C||C|1 18 17 15 9 9 17 13|4+1|Defensive midfielder|
 Fredrik Aursnes|NOR|1995-12-10|C|D|CDS|1 17 17 14 11 15 15 20*|4+5 g1|Central midfielder, full-back, wide midfielder|S
 Leandro Barreiro|LUX|2000-01-03|C||C|1 17 15 12 16 16 16 16|7+1 g2|Midfielder|
+Manu Silva|POR|2001-06-12|C|D|C|1 18 17 13 7 11 16 13|0+5|Defensive midfielder|
 Heorhiy Sudakov|UKR|2002-09-01|C|A|CS|1 13 18* 18* 18 14 13 13|9+3 g1|Attacking midfielder, left midfielder|S
 Claudio Echeverri|ARG|2006-01-02|C|A|C|1 10 18 18* 17 16 9 13|4+3 g2|Attacking midfielder, winger|
 Rafa Silva|POR|1993-05-17|C|A|CS|1 11 18 18 18 17 11 15|10+3 g2|Attacking midfielder, winger, second striker|S

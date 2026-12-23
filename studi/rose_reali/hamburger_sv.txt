@@ -18,6 +18,7 @@ Fábio Vieira|POR|2000-05-30|C|A|C|1 9 18* 18* 18 12 9 14||Attacking midfielder|
 Albert Grønbæk|DEN|2001-05-23|C|A|CS|1 10 13 14 13 14 12 15|g1|Midfielder|
 Bilal Nadir|MAR|2003-11-28|C|A|C|1 10 13 13 11 13 12 14||Midfielder|
 Martin Adeline|FRA|2003-12-02|C|A|C|1 10 12 14 12 12 11 14||Midfielder|
+Immanuel Pherai|SUR|2001-04-25|C|A|C|1 9 13 14 11 11 10 13||Midfielder|
 Patson Daka|ZAM|1998-10-09|A||C|1 8 10 12 13 18* 12 14||Striker|S
 Terem Moffi|NGA|1999-05-25|A||C|1 7 9 12 14 15 14 13|g2|Forward|S
 Yussuf Poulsen|DEN|1994-06-15|A||C|1 10 10 10 12 8 17* 19|g2|Forward|

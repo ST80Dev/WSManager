@@ -16,7 +16,9 @@ Regan Slater|ENG|1999-09-11|C||C|1 18 15 14 14 15 15 17*|15+0 g1||S
 Matt Crooks|ENG|1994-01-20|C||C|1 16 14 12 17 11 20* 13|9+2||
 Lucas Gourna-Douath|FRA|2003-08-05|C||C|1 18 15 15 9 14 17 10|5+4 g1||
 Tim Iroegbunam|ENG|2003-06-30|C||C|1 17 14 15 11 14 16 11|4+4 g1||
+Hidemasa Morita|JPN|1995-05-10|C||C|1 17 17 14 9 10 14 13|1+4||
 Christos Mouzakitis|GRE|2006-12-25|C||C|1 15 17 16 9 13 13 12|1+1||
+Eliot Matazo|BEL|2002-02-15|C||C|1 16 15 12 7 14 14 11|0||R
 Oli McBurnie|SCO|1996-06-04|A||C|1 8 13 16 18* 11 20* 16|14+0 g7||S
 Mohamed Belloumi|ALG|2002-06-01|A||DS|1 7 14 18* 16 16 10 12|11+3 g4||S
 Sorba Thomas|WAL|1999-01-25|A|C|SD|1 10 18* 15 11 15 10 11|7+2 g1||

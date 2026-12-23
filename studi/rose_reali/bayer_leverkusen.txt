@@ -24,3 +24,4 @@ Nathan Tella|NGA|1999-07-05|A|C|D|1 11 12 15 14 18 13 15|2+2 g1|Right winger, fo
 Christian Kofane|CMR|2006-07-26|A||C|1 8 10 14 16 14 17* 14|1+4 g3|Forward|
 Martin Terrier|FRA|1997-03-04|A||SC|1 10 13 15 16 12 13 13|0+2|Winger, forward|
 Eliesse Ben Seghir|MAR|2005-02-16|A|C|SC|1 8 14 17* 14 14 9 12|0|Left winger, left midfielder|
+Victor Boniface|NGA|2000-12-23|A||C|1 7 11 15 15 13 18* 11|0+2|Striker|
