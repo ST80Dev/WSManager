@@ -13,8 +13,9 @@ VOCI={ # serie -> nomi possibili della voce, senza la stagione davanti
  "ARG1":["Argentine Primera División"],"USA1":["Major League Soccer season"],"DEN1":["Danish Superliga"],"GRE1":["Super League Greece","Alpha Ethniki"],"CZE1":["Czech First League"],
  "SCO1":["Scottish Premiership","Scottish Premier League"],"AUT1":["Austrian Football Bundesliga"],"CRO1":["Croatian Football League","Croatian First Football League","Prva HNL"],"SRB1":["Serbian SuperLiga"],
  "SUI1":["Swiss Super League"],"SWE1":["Allsvenskan"],
- "AND1":["Primera Divisió"],"GIB1":["Gibraltar Football League","Gibraltar National League","Gibraltar Premier Division"],"EST1":["Meistriliiga"]}
-SOLARE=("NOR","USA","SWE","EST") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
+ "AND1":["Primera Divisió"],"GIB1":["Gibraltar Football League","Gibraltar National League","Gibraltar Premier Division"],"EST1":["Meistriliiga"],
+ "LTU1":["A Lyga"],"LVA1":["Latvian Higher League"]}
+SOLARE=("NOR","USA","SWE","EST","LTU","LVA") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
 def api(p):
     u="https://en.wikipedia.org/w/api.php?"+urllib.parse.urlencode(p)
     for i in range(40):
@@ -103,7 +104,7 @@ if __name__=="__main__":
         for y in range(DA,A+1):
             t=next((X[k] for k in(f"{stagione(y,lg)} {v}" for v in VOCI[lg]) if k in X),None);r=None
             if t:
-                cand=[modulo(b) for b in moduli(t)]+[modello(t)]+list(tabelle(t));cand.sort(key=lambda x:-len(x));r=next(filter(None,(quadra(x,y,8 if lg[:3] in("AND","GIB") else 10) for x in cand)),None) # prima la tabella con più squadre: i gironi vengono dopo
+                cand=[modulo(b) for b in moduli(t)]+[modello(t)]+list(tabelle(t));cand.sort(key=lambda x:-len(x));r=next(filter(None,(quadra(x,y,8 if lg[:3] in("AND","GIB","LTU","LVA") else 10) for x in cand)),None) # prima la tabella con più squadre: i gironi vengono dopo
             if r:r.sort(key=lambda x:-(3*x[2]+x[3])*1000-(x[5]-x[6]));S[f"{lg}_{y}"]=r;print(lg,y,len(r),r[0][0],3*r[0][2]+r[0][3])
             else:male.append((lg,y,"voce assente" if not t else "classifica non letta: "+str([(len(x),sum(q[5]-q[6] for q in x)) for x in cand if x][:4])))
     json.dump(S,open(f,"w",encoding="utf8"),ensure_ascii=False,separators=(",",":"));print("DA SISTEMARE",*male,sep="\n ")

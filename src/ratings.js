@@ -127,6 +127,8 @@ const LEAGUES = {
   SUI_1: { cur: "SUI_1_27", prev: ["SUI_1_26"], older: [["SUI_1_25",0.25],["SUI_1_24",0.125]] },
   SWE_1: { cur: "SWE_1_27", prev: ["SWE_1_26"], older: [["SWE_1_25",0.25],["SWE_1_24",0.125]] },
   EST_1: { cur: "EST_1_27", prev: ["EST_1_26"], older: [["EST_1_25",0.25],["EST_1_24",0.125]] },
+  LTU_1: { cur: "LTU_1_27", prev: ["LTU_1_26"], older: [["LTU_1_25",0.25],["LTU_1_24",0.125]] },
+  LVA_1: { cur: "LVA_1_27", prev: ["LVA_1_26"], older: [["LVA_1_25",0.25],["LVA_1_24",0.125]] },
   GIB_1: { cur: "GIB_1_27", prev: ["GIB_1_26"], older: [["GIB_1_25",0.25],["GIB_1_24",0.125]] },
   AND_1: { cur: "AND_1_26", prev: ["AND_1_25"], older: [["AND_1_24",0.25]] }, // 2026-27 non ancora pubblicato
   DEN_1: { cur: "DEN_1_27", prev: ["DEN_1_26"], older: [["DEN_1_25",0.25],["DEN_1_24",0.125]] },
@@ -242,7 +244,7 @@ const ELO = { ITA_A:1739, ITA_B:1542, ENG_1:1838, ENG_2:1606, ENG_3:1493, ENG_4:
   SUI_1:1536, SWE_1:1504 };
 const ELO_SMR_TOP3 = { names:["Virtus","La Fiorita","Tre Fiori"], mean:(1136+1102+966)/3 }; // solo 3 club coperti, dati 2025
 // campionati di cui ClubElo copre solo le prime: il livello è quello che dà alle squadre elencate la loro media. Gibilterra: media stimata (ClubElo non la copre; coefficiente UEFA poco sopra Andorra ed Estonia); in Andorra il sito scrive solo "Santa Coloma", intesa come FC
-const ELO_CIMA = { EST_1:{names:["Levadia Tallinn","Nõmme Kalju","Paide Linnameeskond","Flora Tallinn"],mean:1290}, AND_1:{names:["Inter Club d'Escaldes","FC Santa Coloma"],mean:1325}, GIB_1:{names:["Lincoln Red Imps","St Joseph's","Europa FC"],mean:1180} };
+const ELO_CIMA = { EST_1:{names:["Levadia Tallinn","Nõmme Kalju","Paide Linnameeskond","Flora Tallinn"],mean:1290}, LTU_1:{names:["Kauno Žalgiris","Žalgiris Vilnius","Panevėžys","Hegelmann","Banga Gargždai"],mean:1303}, LVA_1:{names:["Riga","RFS","Auda","Liepāja","Daugavpils"],mean:1359}, AND_1:{names:["Inter Club d'Escaldes","FC Santa Coloma"],mean:1325}, GIB_1:{names:["Lincoln Red Imps","St Joseph's","Europa FC"],mean:1180} };
 const ELO_TO_LOG = 0.25/100;
 for (const lg in ELO_CIMA) LEVEL[lg]=LEVEL.ITA_A-1; // provvisorio, sostituito sotto
 for (const lg of Object.keys(ELO)) if (lg!=="ITA_A") LEVEL[lg] = LEVEL.ITA_A + (ELO[lg]-ELO.ITA_A)*ELO_TO_LOG;

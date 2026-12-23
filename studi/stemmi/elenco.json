@@ -4986,34 +4986,6 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/FC_Alashkert_logo.svg/250px-FC_Alashkert_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/7/7a/FC_Alashkert_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"FK RFS": {
-"chiesta": "FK RFS",
-"voce": "FK RFS",
-"file": "FK_RFS_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/10/FK_RFS_logo.svg/250px-FK_RFS_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/1/10/FK_RFS_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"FK Auda": {
-"chiesta": "FK Auda",
-"voce": "FK Auda",
-"file": "FK_Auda_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/27/FK_Auda_logo.svg/250px-FK_Auda_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/2/27/FK_Auda_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Liepajas": {
-"chiesta": "FK Liepāja",
-"voce": "FK Liepāja",
-"file": "FK_Liepaja_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/24/FK_Liepaja_logo.svg/250px-FK_Liepaja_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/2/24/FK_Liepaja_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"BFC Daugavpils": {
-"chiesta": "BFC Daugavpils",
-"voce": "BFC Daugavpils",
-"file": "BFC_Daugavpils_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/BFC_Daugavpils_logo.svg/250px-BFC_Daugavpils_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/5/50/BFC_Daugavpils_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Drita": {
 "chiesta": "FC Drita",
 "voce": "FC Drita",
@@ -5223,27 +5195,6 @@
 "file": "Dungannon_Swifts_F.C._logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/Dungannon_Swifts_F.C._logo.svg/250px-Dungannon_Swifts_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/8/85/Dungannon_Swifts_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Zalgiris Vilnius": {
-"chiesta": "FK Žalgiris",
-"voce": "FK Žalgiris",
-"file": "FK_Žalgiris_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7f/FK_%C5%BDalgiris_logo.svg/250px-FK_%C5%BDalgiris_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/7/7f/FK_%C5%BDalgiris_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Panevezys": {
-"chiesta": "FK Panevėžys",
-"voce": "FK Panevėžys",
-"file": "FK_Panevezys_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3a/FK_Panevezys_logo.svg/250px-FK_Panevezys_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/3/3a/FK_Panevezys_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"FC Hegelmann": {
-"chiesta": "FC Hegelmann",
-"voce": "FC Hegelmann",
-"file": "FC_Hegelmann_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/57/FC_Hegelmann_logo.svg/250px-FC_Hegelmann_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/5/57/FC_Hegelmann_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Banga Gargždai": {
 "chiesta": "FK Banga Gargždai",
@@ -10568,6 +10519,419 @@
 "Boca Gibraltar": {
 "chiesta": "Boca Gibraltar F.C.",
 "voce": "Boca Gibraltar F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Sūduva": {
+"chiesta": "FK Sūduva",
+"voce": "FK Sūduva",
+"file": "FK_Sūduva_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0f/FK_S%C5%ABduva_logo.svg/250px-FK_S%C5%ABduva_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0f/FK_S%C5%ABduva_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Žalgiris Vilnius": {
+"chiesta": "FK Žalgiris",
+"voce": "FK Žalgiris",
+"file": "FK_Žalgiris_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7f/FK_%C5%BDalgiris_logo.svg/250px-FK_%C5%BDalgiris_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7f/FK_%C5%BDalgiris_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"TransINVEST": {
+"chiesta": "FK TransINVEST",
+"voce": "FK TransINVEST",
+"file": "FK_TransINVEST_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e0/FK_TransINVEST_logo.svg/250px-FK_TransINVEST_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e0/FK_TransINVEST_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Džiugas": {
+"chiesta": "FC Džiugas",
+"voce": "FC Džiugas Telšiai",
+"file": "FC_Džiugas_Telšiai_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6a/FC_D%C5%BEiugas_Tel%C5%A1iai_logo.svg/250px-FC_D%C5%BEiugas_Tel%C5%A1iai_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6a/FC_D%C5%BEiugas_Tel%C5%A1iai_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Panevėžys": {
+"chiesta": "FK Panevėžys",
+"voce": "FK Panevėžys",
+"file": "FK_Panevezys_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3a/FK_Panevezys_logo.svg/250px-FK_Panevezys_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3a/FK_Panevezys_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Hegelmann": {
+"chiesta": "FC Hegelmann",
+"voce": "FC Hegelmann",
+"file": "FC_Hegelmann_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/57/FC_Hegelmann_logo.svg/250px-FC_Hegelmann_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/57/FC_Hegelmann_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Šiauliai": {
+"chiesta": "FA Šiauliai",
+"voce": "FA Šiauliai",
+"file": "FA_Šiauliai_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a5/FA_%C5%A0iauliai_logo.svg/250px-FA_%C5%A0iauliai_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a5/FA_%C5%A0iauliai_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Riteriai": {
+"chiesta": "FK Riteriai",
+"voce": "FK Riteriai",
+"file": "FK_Riteriai_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c8/FK_Riteriai_logo.svg/250px-FK_Riteriai_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c8/FK_Riteriai_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"RFS": {
+"chiesta": "FK RFS",
+"voce": "FK RFS",
+"file": "FK_RFS_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/10/FK_RFS_logo.svg/250px-FK_RFS_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/10/FK_RFS_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Auda": {
+"chiesta": "FK Auda",
+"voce": "FK Auda",
+"file": "FK_Auda_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/27/FK_Auda_logo.svg/250px-FK_Auda_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/27/FK_Auda_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Daugavpils": {
+"chiesta": "BFC Daugavpils",
+"voce": "BFC Daugavpils",
+"file": "BFC_Daugavpils_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/BFC_Daugavpils_logo.svg/250px-BFC_Daugavpils_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/50/BFC_Daugavpils_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Liepāja": {
+"chiesta": "FK Liepāja",
+"voce": "FK Liepāja",
+"file": "FK_Liepaja_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/24/FK_Liepaja_logo.svg/250px-FK_Liepaja_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/24/FK_Liepaja_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Super Nova": {
+"chiesta": "SK Super Nova",
+"voce": "SK Super Nova",
+"file": "SK_Super_Nova_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e6/SK_Super_Nova_logo.svg/250px-SK_Super_Nova_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e6/SK_Super_Nova_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Jelgava": {
+"chiesta": "FK Jelgava",
+"voce": "FK Jelgava",
+"file": "FK_Jelgava.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ad/FK_Jelgava.png/60px-FK_Jelgava.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/ad/FK_Jelgava.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Grobiņa": {
+"chiesta": "Grobiņas SC",
+"voce": "FK Grobiņa",
+"file": "FK_Grobiņa_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/64/FK_Grobi%C5%86a_logo.png/120px-FK_Grobi%C5%86a_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/64/FK_Grobi%C5%86a_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tukums 2000": {
+"chiesta": "FK Tukums 2000",
+"voce": "FK Tukums 2000",
+"file": "FK_Tukums_2000_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3c/FK_Tukums_2000_logo.svg/250px-FK_Tukums_2000_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3c/FK_Tukums_2000_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ogre United": {
+"chiesta": "Ogre United",
+"voce": "Ogre United",
+"file": "Ogre_United_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/Ogre_United_logo.svg/250px-Ogre_United_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9d/Ogre_United_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ekranas": {
+"chiesta": "Ekranas F.C.",
+"voce": "Ekranas F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"FBK Kaunas": {
+"chiesta": "FBK Kaunas F.C.",
+"voce": "FBK Kaunas F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Vėtra": {
+"chiesta": "Vėtra F.C.",
+"voce": "Vėtra F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"FK Vilnius": {
+"chiesta": "FK Vilnius F.C.",
+"voce": "FK Vilnius F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Šilutė": {
+"chiesta": "Šilutė F.C.",
+"voce": "Šilutė F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Atlantas": {
+"chiesta": "FK Atlantas",
+"voce": "FK Atlantas",
+"file": "FK_Atlantas_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c6/FK_Atlantas_logo.svg/250px-FK_Atlantas_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c6/FK_Atlantas_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Nevėžis": {
+"chiesta": "FK Nevėžis",
+"voce": "FK Nevėžis",
+"file": null,
+"url": null,
+"orig": null
+},
+"Interas-AE": {
+"chiesta": "Interas-AE F.C.",
+"voce": "Interas-AE F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Tauras": {
+"chiesta": "Tauras F.C.",
+"voce": "Tauras F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"LKKA ir Teledema": {
+"chiesta": "LKKA ir Teledema F.C.",
+"voce": "LKKA ir Teledema F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Kruoja": {
+"chiesta": "Kruoja F.C.",
+"voce": "Kruoja F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Klaipėda": {
+"chiesta": "Klaipėda F.C.",
+"voce": "Klaipėda F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Mažeikiai": {
+"chiesta": "Mažeikiai F.C.",
+"voce": "Mažeikiai F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Atletas": {
+"chiesta": "Atletas F.C.",
+"voce": "Atletas F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Dainava": {
+"chiesta": "DFK Dainava",
+"voce": "DFK Dainava",
+"file": "DFK_Dainava_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8a/DFK_Dainava_logo.png/120px-DFK_Dainava_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8a/DFK_Dainava_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"REO": {
+"chiesta": "REO F.C.",
+"voce": "REO F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Utenis": {
+"chiesta": "Utenis F.C.",
+"voce": "Utenis F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Stumbras": {
+"chiesta": "Stumbras F.C.",
+"voce": "Stumbras F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Jonava": {
+"chiesta": "FK Jonava",
+"voce": "FK Jonava",
+"file": null,
+"url": null,
+"orig": null
+},
+"Palanga": {
+"chiesta": "Palanga F.C.",
+"voce": "Palanga F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Liepājas Metalurgs": {
+"chiesta": "Liepājas Metalurgs F.C.",
+"voce": "Liepājas Metalurgs F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Skonto": {
+"chiesta": "Skonto F.C.",
+"voce": "Skonto FC",
+"file": "Skonto_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/Skonto_FC_logo.svg/250px-Skonto_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/71/Skonto_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ventspils": {
+"chiesta": "Ventspils F.C.",
+"voce": "Ventspils F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Dinaburg": {
+"chiesta": "Dinaburg F.C.",
+"voce": "Dinaburg FC",
+"file": "Dinaburg_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a9/Dinaburg_FC_logo.png/120px-Dinaburg_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a9/Dinaburg_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FK Rīga": {
+"chiesta": "FK Rīga F.C.",
+"voce": "FK Rīga F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Jūrmala": {
+"chiesta": "Jūrmala F.C.",
+"voce": "Jūrmala F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Olimps Rīga": {
+"chiesta": "Olimps Rīga F.C.",
+"voce": "Olimps Rīga F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Venta": {
+"chiesta": "Venta F.C.",
+"voce": "Venta F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Ditton": {
+"chiesta": "Ditton F.C.",
+"voce": "Ditton F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Dižvanagi": {
+"chiesta": "Dižvanagi F.C.",
+"voce": "Dižvanagi F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Daugava Daugavpils": {
+"chiesta": "Daugava Daugavpils F.C.",
+"voce": "Daugava Daugavpils F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Jūrmala-VV": {
+"chiesta": "Jūrmala-VV F.C.",
+"voce": "Jūrmala-VV F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Blāzma Rēzekne": {
+"chiesta": "Blāzma Rēzekne F.C.",
+"voce": "Blāzma Rēzekne F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Tranzīts Ventspils": {
+"chiesta": "Tranzīts Ventspils F.C.",
+"voce": "Tranzīts Ventspils F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Daugava Rīga": {
+"chiesta": "Daugava Rīga F.C.",
+"voce": "Daugava Rīga F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Jaunība Rīga": {
+"chiesta": "Jaunība Rīga F.C.",
+"voce": "Jaunība Rīga F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Gulbene": {
+"chiesta": "FB Gulbene",
+"voce": "FB Gulbene",
+"file": "FB_Gulbene_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/59/FB_Gulbene_Logo.svg/250px-FB_Gulbene_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/59/FB_Gulbene_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Spartaks Jūrmala": {
+"chiesta": "Spartaks Jūrmala F.C.",
+"voce": "Spartaks Jūrmala F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Metta": {
+"chiesta": "FS METTA",
+"voce": "FS METTA",
+"file": null,
+"url": null,
+"orig": null
+},
+"Ilūkstes NSS": {
+"chiesta": "Ilūkstes NSS F.C.",
+"voce": "Ilūkstes NSS F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Valmiera": {
+"chiesta": "Valmiera F.C.",
+"voce": "Valmiera F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Noah Jurmala": {
+"chiesta": "Noah Jurmala F.C.",
+"voce": "Noah Jurmala F.C.",
 "file": null,
 "url": null,
 "orig": null
