@@ -133,7 +133,7 @@ AEK Athens|GRE_1|4-3-3|16 5
 Panathinaikos|GRE_1|4-3-3|18 5
 Celtic|SCO_1|4-3-3|15 7
 Rangers|SCO_1|4-3-3|12 12
-Slavia Praha|CZE_1|4-3-3|6 0
+Slavia Praha|CZE_1|4-3-3|8 2
 Viktoria Plzeň|CZE_1|4-3-3|8 14
 Midtjylland|DEN_1|4-3-3|10 8
 København|DEN_1|4-3-3|14 9
