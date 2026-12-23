@@ -16,14 +16,15 @@ Disegno deciso con l'utente il 22 dicembre 2026. I valori sono nel gioco (`src/m
 
 I tre numeri qui sotto sono punti aggiunti a `v`: dove la tabella è piatta (in cima) spostano poco, nelle fasce medie molto. Come moltiplicatori portavano i campioni a 189 milioni.
 
-- **Tabella** (interpolata sul logaritmo): 9 = 2.500; 18 = 4 mila; 30 = 25 mila; 42 = 150 mila; 58 = 1,2 mln; 66 = 4; 74 = 13; 82 = 42; 88 = 85; 92 = 106; 96 = 124; 100 = 140; 104 = 155 (oltre resta 155).
+- **Tabella** (interpolata sul logaritmo): 9 = 2.500; 18 = 4 mila; 30 = 25 mila; 42 = 150 mila; 58 = 1,2 mln; 66 = 4; 74 = 13; 82 = 42; 88 = 85; 92 = 112; 96 = 134; 100 = 150; 104 = 160 (oltre resta 160).
 - **a** = ampiezza della fascia / 6 (`AMPV` di `scala.js`): 1 da 72 in su, 0,67 a quota 40, circa 0,4 a San Marino.
 - **Gioventù**: 17 anni +6; 19 +4,5; 21 +3; 23 +1,5; 25 +0,5; da 26 zero.
-- **Età** (moltiplica): fino a 28 anni 1; 29 0,97; 30 0,93; 31 0,85; 32 0,75; 33 0,65; 34 0,5; 35 0,35; 37 0,18; 39 0,1. Portieri: tre anni più tardi.
+- **Età** (moltiplica): fino a 28 anni 1; 29 0,97; 30 0,93; 31 0,87; 32 0,8; 33 0,74; 34 0,55; 35 0,37; 37 0,18; 39 0,1. Portieri: tre anni più tardi.
 - **Ruolo** (moltiplica): portiere 0,65; difensore 0,88; centrocampista e attaccante 1.
 - **Fama**, da -1,5 a +4: stagioni passate (`g.h`). Cambia solo a fine stagione.
 - **Forma**, da -2,5 a +5: ultimi mesi della stagione in corso. Cambia ogni 4 settimane.
-- Fama e forma insieme: da -3 a +6.
+- Fama e forma insieme: da -3 a +6 punti, ma il loro effetto sul prezzo è ridotto (`MODA` 0,45) e mai oltre il 25% (deciso dall'utente): prima potevano raddoppiarlo, e bastava comprare chi era fuori moda e rivenderlo in vetrina (De Cuyper da 32 a 72 milioni restando 82).
+- `v` è la **stima pubblica**, non il valore vero (vedi sotto).
 
 ### Fama
 `1,5 x resa` (stessa formula della forma, punto 2) sulle stagioni passate `g.h`. Una formula sola per le due voci, e un MoM isolato di un difensore non basta a spostare il prezzo. All'inizio chi ha almeno 20 anni riceve stagioni passate finte, tipiche per quanto si stacca dai compagni più un po' di caso (`Mercato.passato`): si consumano da sole. I giocatori reali da 85 in su partono già famosi (+1,3 a 85, +4 da 93).
@@ -38,6 +39,14 @@ Medie misurate (MoM per presenza; voto; deviazione): P 0,031; 6,26; 0,35. D 0,01
 
 A fine stagione la forma si azzera: quello che ha fatto passa nella fama.
 
+## Valore stimato e osservatori (chiesto dall'utente il 23 dicembre 2026)
+- **Nessuno conosce il valore esatto**, nemmeno dei propri giocatori. `Mercato.stima(g, k)` dà il numero mostrato e un intervallo che contiene sempre il valore vero. Il numero non è il centro dell'intervallo.
+- **Ampiezza**: circa 10 punti fino a 20 anni, 6 a 25-30, un po' di più dopo i 33; meno per chi ha giocato molto ed è famoso; in proporzione all'ampiezza della fascia. L'errore è quasi tutto fisso per giocatore, quindi con gli anni la stima si avvicina al vero senza salti.
+- **Prezzi, richieste e offerte nascono dalla stima pubblica** (k = 1), uguale per tutti: dal prezzo non si ricava il valore vero.
+- **Osservatori** (scheda Società): cinque livelli, 0 / 1 / 2,5 / 4,5 / 7% degli stipendi l'anno (Inter 0-13 milioni, Lecce 0-2,6). Restringono il dubbio a 1 / 0,8 / 0,6 / 0,45 / 0,3; per i propri giocatori ancora x 0,6. Il livello vero insegue quello pagato di un decimo a settimana, così non basta pagare durante il mercato. Giocare o fissare un giocatore non cambia la stima.
+- L'intervallo si vede solo nella scheda del giocatore e nel Mercato. In Rosa, Formazione e partita c'è un numero solo, spostato della stessa quantità in tutti i posti (`Campo.scosta`). Anche le caratteristiche mostrate sono stimate (`Mercato.carte`).
+- Lo staff, quando sceglie l'undici da solo, usa i valori veri.
+
 ## Trattative: un motore solo (approvato dall'utente il 23 dicembre 2026, `src/affari.js`)
 Sostituisce le percentuali separate per titolari, riserve, rivali, giovani, troppe cessioni e chi vuole andare via. Ogni trattativa ha due cifre segrete, in volte il valore, uguali quando l'utente compra e quando vende:
 - **Minimo di chi vende** = 1 + 0,13 x perdita + 0,08 x momento + caso (±0,05). La perdita dice quanto il giocatore è meglio di chi lo sostituirebbe; sale per l'uomo simbolo e per chi ha fino a 21 anni, scende dopo i 31, per chi vuole andare via e per chi è troppo forte per la squadra. Fino a 21 anni il minimo non va mai sotto 1,05 volte il valore.
@@ -50,7 +59,7 @@ Sostituisce le percentuali separate per titolari, riserve, rivali, giovani, trop
 **Non trattano**: circa un titolare su cinque, tra quelli difficili da sostituire. Il giocatore rifiuta sempre un club troppo debole.
 **Tra le squadre del computer** i rilanci non si simulano: il prezzo mostrato è il valore, spostato da momento e caso (±8%).
 
-Misure: titolare comprato al minimo 1,01 volte il valore (mediana), venduto al meglio 1,01; riserva 0,92 comprando. Prima offerta ricevuta 0,85, in forma 1,0-1,06. Tre stagioni: gestione tranquilla Inter da 87 a 93, Lecce da 60 a 65, conti in pari; programma spietato (oltre 25 operazioni l'anno, sempre il migliore al mondo) Inter a 103: resta il limite alto, non frenato.
+Misure: titolare comprato al minimo 1,01 volte il valore (mediana), venduto al meglio 1,01; riserva 0,92 comprando. Prima offerta ricevuta 0,85, in forma 1,0-1,06. Tre stagioni, con forma e fama limitate: gestione tranquilla Inter da 87 a 90, Bologna da 77 a 79, conti in pari; programma spietato (oltre 25 operazioni l'anno, sempre il migliore al mondo) Inter a 97-101 (era 103).
 
 ### Collegamenti con le finanze
 Regole complete in `docs/FINANZE.md` (ramo `claude/finanze`); formula e prezzo chiesto non cambiano.

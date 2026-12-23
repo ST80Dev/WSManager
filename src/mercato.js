@@ -5,9 +5,9 @@ var Mercato=(function(Rosa){
 "use strict";
 var MIN=2500,OGNI=4,RESTA=.75;
 /* valore del giocatore (0-100) -> euro, interpolato sul logaritmo; piatta in cima perché anche i migliori restino raggiungibili */
-var VX=[9,18,30,42,58,66,74,82,88,92,96,100,104],VY=[2.5e3,4e3,25e3,150e3,1.2e6,4e6,13e6,42e6,85e6,106e6,124e6,140e6,155e6].map(Math.log);
+var VX=[9,18,30,42,58,66,74,82,88,92,96,100,104],VY=[2.5e3,4e3,25e3,150e3,1.2e6,4e6,13e6,42e6,85e6,112e6,134e6,150e6,160e6].map(Math.log);
 var GIOV=[[17,19,21,23,25,26],[6,4.5,3,1.5,.5,0]];                              /* punti in più ai giovani */
-var CALO=[[28,29,30,31,32,33,34,35,37,39],[1,.97,.93,.85,.75,.65,.5,.35,.18,.1]]; /* calo per età, portieri tre anni dopo */
+var CALO=[[28,29,30,31,32,33,34,35,37,39],[1,.97,.93,.87,.8,.74,.55,.37,.18,.1]]; /* calo per età, portieri tre anni dopo */
 var RUOLO={P:.65,D:.88,C:1,A:1};
 /* attese per ruolo: MoM per presenza, media voto, deviazione tra giocatori */
 var ATT={P:[.0315,6.26,.35],D:[.0176,6.31,.31],C:[.0391,6.41,.36],A:[.0702,6.18,.48]};
@@ -18,9 +18,25 @@ function linea(x,X,Y){var n=X.length-1,i=0;if(x<=X[0])return Y[0];if(x>=X[n])ret
 function resa(r,n,v,m,k){var a=ATT[r];return n?(m-n*a[0])/Math.sqrt(n*a[0]+1)+(v/n-a[1])/a[2]*n/(n+k):0}
 function fama(g){var h=g.h;return h?lim(1.5*resa(g.r,h[0],h[1],h[4]||0,8),FAMA[0],FAMA[1]):0}
 function punti(g,forma){return lim(fama(g)+forma,INSIEME[0],INSIEME[1])}
+/* numero tra 0 e 1 sempre uguale per lo stesso testo */
+function sorte(t){var h=2166136261,i;for(i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return (h>>>0)/4294967296}
+/* ---- stima pubblica (chiesta dall'utente) ---- nessuno conosce la bravura esatta di un giocatore altrui. DUBBIO = metà dell'intervallo in punti di valore: largo per i ragazzi, stretto a 27-31 anni, di nuovo più largo dopo;
+   si restringe con le stagioni giocate e con la fama. L'errore è quasi tutto fisso per ogni giocatore, così la stima si avvicina al vero invece di saltare ogni anno.
+   k = quanto ne resta (1 per tutti, meno per chi l'utente segue da tempo). Restituisce {v: numero mostrato, lo, hi: estremi che contengono sempre il valore vero, x: stima non arrotondata} */
+var DUBBIO=[[18,20,22,24,27,31,34],[4.4,3.9,3.4,3,2.6,2.6,3.2]];
+function stima(g,k){
+  var a=linea(g.eta,DUBBIO[0],DUBBIO[1])*(1.2-.4*Math.min(1,(g.h?g.h[0]:0)/30))*(1-.12*Math.max(0,fama(g)))*Rosa.AMPV(g.v)/6*(k||1);
+  var x=g.v+a*.95*(1.75*(sorte(g.id)-.5)+.25*(sorte(g.id+"/"+g.eta)-.5)),d=.8*a*(sorte(g.id+"+")-.5),v=Math.round(x);
+  return {v:v,x:x,lo:Math.max(1,Math.min(v,Math.floor(g.v-a-d))),hi:Math.min(99,Math.max(v,Math.ceil(g.v+a-d)))};
+}
+/* le caratteristiche come si vedono: spostate insieme alla stima q, più un piccolo errore ciascuna, così non rivelano il valore vero */
+function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-g.v)/5+(x>3?1.6*(k||1)*(sorte(g.id+"a"+j+g.eta)-.5):0),1,20))})}
+/* il prezzo nasce dalla stima pubblica: se nascesse dal valore vero basterebbe leggerlo per scoprire la bravura. Fama e forma lo spostano al massimo del 25% (deciso dall'utente):
+   prima lo raddoppiavano, e bastava comprare chi era fuori moda e rivenderlo in vetrina */
+var MODA=.45,LIMITE=Math.log(1.25);
 function euro(g,forma){
-  var a=Rosa.AMPV(g.v)/6,e=g.r==="P"&&g.eta>28?Math.max(28,g.eta-3):g.eta;
-  return Math.max(MIN,Math.exp(linea(g.v+a*(linea(g.eta,GIOV[0],GIOV[1])+punti(g,forma)),VX,VY))*linea(e,CALO[0],CALO[1])*RUOLO[g.r]);
+  var a=Rosa.AMPV(g.v)/6,e=g.r==="P"&&g.eta>28?Math.max(28,g.eta-3):g.eta,v=stima(g).x+a*linea(g.eta,GIOV[0],GIOV[1]),b=linea(v,VX,VY),m=linea(v+a*punti(g,forma),VX,VY)-b;
+  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*linea(e,CALO[0],CALO[1])*RUOLO[g.r]);
 }
 /* due cifre significative, tre da 100 in su: 5,8 milioni, 120 mila */
 function tondo(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10+1e-9)-1);return Math.round(x/p)*p}
@@ -50,7 +66,7 @@ function passato(rosa,t,rng,reale){
 }
 /* quanto cresce un giovane (fino a 23 anni) della squadra dell'utente: riuscita nascosta x minuti x rendimento. Un quarto non sboccia, un quarto sboccia molto.
    La riuscita viene dall'id, quindi non cambia mai e non occupa posto nel salvataggio */
-function riuscita(id){var h=2166136261,i;for(i=0;i<id.length;i++){h^=id.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;var u=(h>>>0)/4294967296;return u<.25?.15:u<.75?1:1.8}
+function riuscita(id){var u=sorte(id);return u<.25?.15:u<.75?1:1.8}
 function dote(g){return riuscita(g.id)/.9875} /* solo il talento, media 1: per le squadre del computer */
 function sboccio(g){var s=g.s||[0,0,0,0,0],q=Math.min(1,s[0]/25);return riuscita(g.id)*(.35+.95*q)*lim(1+.25*resa(g.r,s[0],s[1],s[4]||0,8),.6,1.5)}
 /* ---- mercato tra le squadre del computer, a inizio stagione ----
@@ -89,6 +105,6 @@ function scambi(C,rng){
 function scrivi(x){return x>=1e6?(x/1e6).toFixed(x<1e7&&x%1e6?1:0).replace(".",",")+" mln":x>=1e4?Math.round(x/1e3)+" mila":String(Math.round(x)).replace(/(\d)(\d{3})$/,"$1.$2")}
 /* euro per la sola bravura v, senza età, ruolo, fama e forma: base degli stipendi (finanze.js) */
 function base(v){return Math.exp(linea(v,VX,VY))}
-return {base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
+return {base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./rosa.js"):Rosa);
 if(typeof module!=="undefined")module.exports=Mercato;

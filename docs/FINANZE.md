@@ -36,6 +36,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
   - Costi di gestione: fissi dal livello della lega (A 14 milioni, B 3,5), +25% con le coppe europee.
   - Cassa iniziale: 22% degli stipendi di un anno.
 - **Anno tipo** (ricavi, costi, utile in milioni): Inter 224, 221, 3; Bologna 140, 133, 7; Lecce 53, 49, 3; Modena 52, 49, 3. Senza coppe europee.
+  - Osservatori: spesa scelta dall'utente nella scheda Società, da 0 al 7% degli stipendi (`osservatori`, effetto in `docs/MERCATO.md`).
 - **Biglietti** (`vendi`): 2 x tifosi persone con disponibilità diverse confrontano qualità e prezzo di ogni fascia e scelgono, o restano a casa. Prezzo giusto = prezzo della lega (A 20 euro) x qualità: suite 7, poltronissime 2,2, distinti e angoli 1,25, curve 0,8, 2° anello 0,75, 3° 0,55; nel primo anello x 0,5 sui gradoni scoperti, +0,2 con i sedili, +0,3 con la copertura.
 - **Prezzi e tifosi**: più cari del giusto, i tifosi calano (fino a -1,2% a gara in casa); popolari e stadio pieno oltre l'80%, crescono (fino a +0,4%).
 - **Manutenzione**: fissa, pieno o vuoto. Euro l'anno per posto finito in uno stadio da 36 mila posti: suite 1.000, poltronissime 300, distinti 150, curve 90, 2° anello 55, 3° 40; meno se il primo anello è piccolo. Più il 12% degli incassi. I posti di troppo ereditati all'inizio (Bari) non si pagano finché restano di troppo.

@@ -27,8 +27,8 @@ function club(W,n,id,t){
 }
 function mondo(W){var C={};for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){if(W.rose[t.n])C[t.n]=club(W,t.n,id,t)});return C}
 function trova(W,id){for(var n in W.rose){var g=W.rose[n].g.filter(function(x){return x.id===id})[0];if(g)return {g:g,sq:n}}return null}
-/* gli anziani guardano meno in alto */
-function pretesa(g,amp,max){var e=g.r==="P"?g.eta-3:g.eta;return g.v-4*lim(e-30,0,max||9)*amp/6}
+/* gli anziani guardano meno in alto. Chi compra ragiona sulla stima pubblica, non sul valore vero */
+function pretesa(g,amp,max){var e=g.r==="P"?g.eta-3:g.eta;return Mercato.stima(g).x-4*lim(e-30,0,max||9)*amp/6}
 /* il giocatore più forte che accetta la squadra dell'utente */
 function tetto(c){return c.b+c.amp*(1.6+.35*(c.t.sor||0))}
 /* ---- le due cifre ---- in volte il valore di mercato; u = caso tra 0 e 1.
@@ -62,13 +62,17 @@ function cerca(W,f,ord){
   var C=mondo(W),mio=C[W.mio.n],o=[],t=(f.t||"").toLowerCase().trim();
   for(var n in C){var c=C[n];if(c===mio||f.l&&c.id.indexOf(f.l)!==0)continue;var nome=t&&n.toLowerCase().indexOf(t)>=0;
     c.R.g.forEach(function(g){
-      if(f.r&&g.r!==f.r&&g.r2!==f.r||f.e0&&g.eta<f.e0||f.e1&&g.eta>f.e1||f.v&&g.v<f.v||t&&!nome&&g.n.toLowerCase().indexOf(t)<0)return;
-      var x=richiesta(W,g,c,mio);if(f.p&&x.e>f.p||f.si&&x.no)return;o.push({id:g.id,g:g,sq:n,lega:c.id,e:x.e,no:x.no,tit:x.tit})})}
-  return o.sort(function(a,b){return ord==="e"?a.e-b.e||b.g.v-a.g.v:ord==="eta"?a.g.eta-b.g.eta||b.g.v-a.g.v:b.g.v-a.g.v||a.e-b.e});
+      if(f.r&&g.r!==f.r&&g.r2!==f.r||f.e0&&g.eta<f.e0||f.e1&&g.eta>f.e1||t&&!nome&&g.n.toLowerCase().indexOf(t)<0)return;
+      var q=occhio(W,g);if(f.v&&q.v<f.v)return;var x=richiesta(W,g,c,mio);if(f.p&&x.e>f.p||f.si&&x.no)return;o.push({id:g.id,g:g,v:q.v,lo:q.lo,hi:q.hi,sq:n,lega:c.id,e:x.e,no:x.no,tit:x.tit})})}
+  return o.sort(function(a,b){return ord==="e"?a.e-b.e||b.v-a.v:ord==="eta"?a.g.eta-b.g.eta||b.v-a.v:b.v-a.v||a.e-b.e});
 }
 function di(W,id){var x=trova(W,id);if(!x)return null;x.id=id;var q=null;for(var l in W.leghe)W.leghe[l].teams.forEach(function(t){if(t.n===x.sq)q={id:l,t:t};});x.lega=q.id;x.mio=x.sq===W.mio.n;
   if(!x.mio){var m=null,ml;for(l in W.leghe)W.leghe[l].teams.forEach(function(t){if(t.n===W.mio.n){m=t;ml=l}});var y=richiesta(W,x.g,club(W,x.sq,q.id,q.t),club(W,W.mio.n,ml,m));x.e=y.e;x.no=y.no;x.m=y.m;x.tit=y.tit;x.perche=blocco(W,x)}return x}
 
+/* come l'utente vede un giocatore: la stima pubblica ristretta dagli osservatori, di più per i suoi. k = dubbio rimasto */
+function occhio(W,g){var k=W.rose[W.mio.n].g.indexOf(g)>=0?Campo.noto(W,g):Campo.precisione(W),y=Mercato.stima(g,k);y.k=k;return y}
+/* osservatori: si sceglie il livello, da 0 a 4; quello vero lo insegue di un decimo a settimana, così non basta pagare solo durante il mercato */
+function osserva(W,l){var S=stato(W);if(!(l>=0&&l<=4&&l===Math.floor(l)))return;if(!S.os)S.os={l:0,q:0};S.os.l=l}
 /* ---- giocatori fissati ---- */
 function fissato(W,id){return stato(W).des.some(function(x){return x.id===id})}
 function fissa(W,id){
@@ -76,7 +80,7 @@ function fissa(W,id){
   var x=trova(W,id);if(!x||S.des.length>=FISSI)return false;S.des.push({id:id,n:x.g.n,sq:x.sq,e:Mercato.valore(x.g)});return true;
 }
 /* ---- acquisti e cessioni ---- */
-function voce(g,da,a,e){return {id:g.id,n:g.n,r:g.r,v:g.v,eta:g.eta,da:da,a:a,e:e}}
+function voce(g,da,a,e){return {id:g.id,n:g.n,r:g.r,v:Mercato.stima(g).v,eta:g.eta,da:da,a:a,e:e}}
 function prendi(W,x,e){
   var S=stato(W),v=voce(x.g,x.sq,W.mio.n,e);v.k=quale(W);S.tra.unshift(v);S.tra.length=Math.min(60,S.tra.length);S.tr=S.tr.filter(function(y){return y.id!==x.id});
   Campo.passa(W,x.id,x.sq,W.mio.n);Finanze.muovi(W.mio.fin,"acq",-e);
@@ -164,6 +168,7 @@ function bilancioVoglia(W,fine,sotto){
 /* dopo ogni settimana: a fine finestra, se la cassa è sotto zero come alla fine di quella prima, la società vende un giocatore a 0,8 volte il valore */
 function settimana(W){
   if(W.mio&&W.rose&&W.sett%4===0&&!W.fine)umori(W);if(W.mio&&W.rose)concorrenza(W);
+  var o=W.mio&&stato(W).os;if(o)o.q=Math.round(10*(o.q+lim(o.l-o.q,-.1,.1)))/10;
   if(!W.mio||!W.mio.fin||W.sett!==APERTO[0][1]&&W.sett!==APERTO[1][1])return;var S=stato(W),F=W.mio.fin;
   if(F.cassa>=0){delete S.ros;return}if(!S.ros){S.ros=1;return}
   var C=mondo(W),r=caso(W,"forzata",""),l=W.rose[W.mio.n].g.filter(function(g){return !resta(W,g)}).map(function(g){return {g:g,e:Mercato.tondo(.8*Mercato.valore(g))}}).sort(function(a,b){return a.e-b.e});
@@ -180,8 +185,8 @@ function controlla(W){
   var S=W.mio&&W.mio.mer;if(!S)return null;
   function id(x){return typeof x==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(x)}function num(x){return typeof x==="number"&&isFinite(x)&&x>=0&&x<1e12}function str(x){return typeof x==="string"&&x.length<=60&&!/[<>"`]/.test(x)}
   function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
-  return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
+  return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=4&&S.os.l===Math.floor(S.os.l)&&num(S.os.q)&&S.os.q<=4)&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
-return {passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
+return {passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
 })(typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./finanze.js"):Finanze);
 if(typeof module!=="undefined")module.exports=Affari;
