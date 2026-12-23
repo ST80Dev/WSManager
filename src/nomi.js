@@ -308,6 +308,9 @@ var ESCLUSI=L("Tyler Adams,Brian White,Matt Turner,Sean Johnson,Austin Long,Jord
 /* chiave di confronto: minuscole senza accenti, così "Thiago Silva" e "Thiágo Silva" coincidono */
 function chiave(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 var NO={};ESCLUSI.forEach(function(s){NO[chiave(s)]=1});
+/* nazionalità presenti solo tra i giocatori veri */
+var ALTRE={IDN:"Indonesia",DOM:"Repubblica Dominicana",CGO:"Congo",HAI:"Haiti",MTN:"Mauritania",GAB:"Gabon",CTA:"Repubblica Centrafricana",GNB:"Guinea-Bissau",GLP:"Guadalupa",NIG:"Niger",MTQ:"Martinica",GAM:"Gambia",ANG:"Angola",TOG:"Togo",SLE:"Sierra Leone",BEN:"Benin",COM:"Comore",SUR:"Suriname",ZAM:"Zambia",ARM:"Armenia",TAN:"Tanzania",BDI:"Burundi",CUW:"Curaçao",KEN:"Kenya",JOR:"Giordania",PHI:"Filippine",THA:"Thailandia",MOZ:"Mozambico",EQG:"Guinea Equatoriale",LTU:"Lituania",EST:"Estonia"};
+function escludi(l){l.forEach(function(s){NO[chiave(s)]=1})}
 function escluso(nome){return NO[chiave(nome)]===1}
 /* nome intero, non escluso; usati = oggetto {cognome:1} già presenti in rosa (viene aggiornato) */
 function crea(naz,rng,usati){
@@ -326,6 +329,6 @@ function sostituisci(dati){
   var q=0;for(var k in dati){var d=dati[k];if(d&&d.n&&d.c&&d.n.length&&d.c.length){DATI[k]={l:d.l||(DATI[k]&&DATI[k].l)||k,n:d.n.slice(),c:d.c.slice()};q++}}
   return q;
 }
-return {crea:crea,escluso:escluso,sostituisci:sostituisci,nazioni:function(){return Object.keys(DATI)},etichetta:function(k){return DATI[k]?DATI[k].l:k}};
+return {escludi:escludi,crea:crea,escluso:escluso,sostituisci:sostituisci,nazioni:function(){return Object.keys(DATI)},etichetta:function(k){return DATI[k]?DATI[k].l:ALTRE[k]||k}};
 })();
 if(typeof module!=="undefined")module.exports=Nomi;

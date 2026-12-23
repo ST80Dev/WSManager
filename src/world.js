@@ -264,10 +264,23 @@ function regole(W,LEGHE,p,ultima_,F,alb){
   F.entrate[p]=cand.slice(0,u.giu.length).map(nome);
 }
 function nome(t){return t.n}
-/* passa all'annata successiva: scambi tra le serie, evoluzione delle forze, livello del paese fermo */
+/* il livello medio di ogni paese si muove negli anni, a cicli lunghi: W.der[c] = [spostamento dal livello di partenza, spinta dell'ultimo anno].
+   La spinta dura (SPINTA) e nasce per metà dal caso e per metà da come sono andati i suoi club in Europa rispetto agli anni prima (solo caso nei primi 4 anni: lo storico vero non è paragonabile); TORNA è il richiamo debole verso il livello di partenza.
+   La media di tutti i paesi resta ferma. Restituisce di quanto cambia quest'anno ogni paese. Da chiamare dopo Coppe.fine, che aggiorna il ranking */
+var DER={SPINTA:.8,TORNA:.05,SD:.4,MAX:12};
+function deriva(W){
+  var D=W.der=W.der||{},c=Object.keys(PIRAMIDI).map(function(p){return PIRAMIDI[p].c}).concat(W.eu?Object.keys(W.eu.est):[]),o={},m=0;
+  c.forEach(function(k){var d=D[k]||[0,0],r=gen(W,k,"deriva"),z=W.eu&&W.eu.naz[k],x=E.gauss(r),y=E.gauss(r);
+    if(z&&W.anno>=4){var a=media(z.slice(0,4));if(a>0)y=Math.max(-2,Math.min(2,(z[4]-a)/Math.max(3,.3*a)))}
+    var v=DER.SPINTA*d[1]+DER.SD*Math.SQRT1_2*(x+y);D[k]=[d[0],v];o[k]=v-DER.TORNA*d[0];m+=o[k]/c.length});
+  c.forEach(function(k){var u=Math.max(-DER.MAX,Math.min(DER.MAX,D[k][0]+o[k]-m));o[k]=u-D[k][0];D[k]=[Math.round(1000*u)/1000,Math.round(1000*D[k][1])/1000]});
+  return o;
+}
+/* passa all'annata successiva: scambi tra le serie, evoluzione delle forze, livello dei paesi che si sposta piano */
 function prossima(W,LEGHE){
   if(!W.fine)return false;
-  var F=W.fine,A=Coppe.fine(W,LEGHE);
+  var F=W.fine,A=Coppe.fine(W,LEGHE),der=deriva(W);
+  if(W.eu)Object.keys(W.eu.est).forEach(function(c){W.eu.est[c].forEach(function(t){E.sposta(t,der[c])})});
   var sor={};Object.keys(W.leghe).forEach(function(id){var T=W.leghe[id].teams,P=[],z;classifica(W,LEGHE,id).forEach(function(x){P[x.i]=x.pt});z=E.sorpresa(T.map(E.forza),P);T.forEach(function(t,i){sor[t.n]=z[i]})});
   Object.keys(PIRAMIDI).forEach(function(p){
     var s=PIRAMIDI[p].serie,tutte={},r=gen(W,p,"evoluzione"),dove={};
@@ -278,7 +291,7 @@ function prossima(W,LEGHE){
     var nuove={};Object.keys(tutte).sort().forEach(function(n){var x=sor[n],k=LEGHE[s[0]].scossa;nuove[n]=E.evolve(tutte[n],r,{SHOCK:x===undefined?k:k*Math.sqrt(1-RISULTATI*RISULTATI)});if(x!==undefined){var b=nuove[n].blas;E.sposta(nuove[n],k*RISULTATI*x);nuove[n].blas=b;nuove[n].sor=Math.round(100*x)/100}else delete nuove[n].sor});
     function in_(id){return Object.keys(nuove).filter(function(n){return dove[n]===id}).map(function(n){return nuove[n]})}
     s.forEach(function(id){W.leghe[id].teams=in_(id)});W.fuori[p]=in_("");
-    var d=W.rif[p]-media(W.leghe[s[0]].teams.map(E.forza));
+    W.rif[p]+=der[PIRAMIDI[p].c];var d=W.rif[p]-media(W.leghe[s[0]].teams.map(E.forza));
     Object.keys(nuove).forEach(function(n){E.sposta(nuove[n],d)});
     /* freno (solo dove la lega ha un divario massimo): neopromosse deboli e media tenuta ferma gonfiano le grandi anno dopo anno.
        Se le forze della prima serie sono più sparse del divario di partenza, ogni squadra si riavvicina alla media in proporzione. Il blasone non si tocca */
@@ -299,6 +312,7 @@ function controlla(W,LEGHE){
     for(var i=0;i<ids.length;i++){var l=W.leghe[ids[i]],n=LEGHE[ids[i]].teams.length;
       if(l.teams.length!==n||!l.teams.every(sq)||!int(l.played)||l.cal.length!==E.giornate(n,LEGHE[ids[i]].formula)||(l.gr!==undefined&&(l.gr.length!==n||!l.gr.every(function(x){return int(x)&&x<4})))||l.played>l.cal.length||l.sett.length!==l.cal.length||!l.sett.every(int))return "lega "+ids[i]+" non valida";
       for(var g=0;g<l.cal.length;g++)if((l.cal[g].length!==n/2&&(!LEGHE[ids[i]].formula||l.cal[g].length>n/2||!l.cal[g].length&&g<=l.played))||!l.cal[g].every(function(m){return int(m.h)&&int(m.a)&&m.h<n&&m.a<n&&(g>=l.played||int(m.gh)&&int(m.ga))}))return "calendario "+ids[i]+" non valido";}
+    if(W.der!==undefined&&!(W.der&&Object.keys(W.der).every(function(c){return Array.isArray(W.der[c])&&W.der[c].length===2&&W.der[c].every(num)}))||W.reali!==undefined&&W.reali!==1)return "dati generali non validi";
     for(var p in PIRAMIDI)if(!num(W.rif[p])||!W.fuori[p].every(sq))return "squadre fuori dalle serie non valide";
     if(!W.albo.every(function(a){return int(a.anno)&&ids.every(function(id){var c=a.c[id];return c===undefined||typeof c[0]==="string"&&int(c[1])&&typeof c[2]==="string"&&int(c[3])})}))return "albo d'oro non valido";
     if(W.sp!==undefined){var spe=Sp.controlla(W,Coppe.indice(W));if(spe)return spe}

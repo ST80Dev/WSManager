@@ -1,0 +1,26 @@
+Bernardo Fontes|BRA|2002-07-23|P|||16 11 14 1 1 1 14 12||Goalkeeper|S
+Tiago Sá|POR|1995-01-11|P|||14 10 9 1 1 1 12 13||Goalkeeper|
+João Carvalho|POR|2004-04-09|P|||12 9 9 1 1 1 12 9||Goalkeeper|R
+Gustaf Lagerbielke|SWE|2000-04-10|D||C|1 16 14 10 10 10 16 14||Centre-back|S
+Bright Arrey-Mbi|GER|2003-03-26|D||CS|1 15 10 10 7 15 15 11||Centre-back|S
+Sikou Niakaté|MLI|1999-07-10|D||C|1 15 11 9 8 13 17 12||Centre-back|S
+Adrian-Leon Barišić|BIH|2001-07-19|D||C|1 14 14 10 7 11 15 12||Centre-back|
+Sergio Barcia|ESP|2000-12-31|D||CS|1 14 12 10 6 13 14 12||Centre-back|
+Adrian Bajrami|SUI|2002-04-05|D||C|1 14 12 9 6 12 13 10||Centre-back|
+Víctor Gómez|ESP|2000-04-01|D|C|D|1 15 15 13 10 16 12 15||Right-back|S
+Diogo Travassos|POR|2004-03-31|D|C|D|1 12 12 13 9 18 12 10||Right-back|
+João Moutinho|POR|1986-09-08|C||C|1 12 19* 17 10 3 6 19*||Midfielder|
+Vitor Carvalho|BRA|1997-05-27|C|D|C|1 17 15 12 9 11 17 14||Midfielder|
+Jean-Baptiste Gorby|FRA|2002-07-25|C||C|1 17 15 15 10 14 15 12||Midfielder|S
+Denis Huseinbašić|BIH|2001-07-03|C||C|1 15 16 14 14 12 14 13||Midfielder|S
+Demir Ege Tıknaz|TUR|2004-08-17|C||C|1 16 15 12 9 12 16 11||Midfielder|
+Tommy Marqués|ESP|2006-10-30|C||C|1 15 15 12 7 11 14 10||Defensive midfielder|
+Mario Dorgeles|CIV|2004-08-07|C|A|CS|1 12 13 16 12 17 17 11||Midfielder|S
+Diego Rodrigues|POR|2005-05-24|C|A|C|1 8 17 18 15 12 9 11||Midfielder|
+Ricardo Horta|POR|1994-09-15|A|C|SC|1 9 16 17 18* 12 10 18*||Winger|S
+Pau Víctor|ESP|2001-11-26|A||CS|1 9 13 14 16 14 12 16|g6|Forward, winger|S
+Gabri Martínez|ESP|2003-01-22|A||S|1 8 14 15 12 16 10 12||Forward|
+Fran Navarro|ESP|1998-02-03|A||C|1 6 11 12 17 12 12 12||Forward|
+Jonas Wind|DEN|1999-02-07|A||C|1 8 15 16 17 7 16 13||Striker, second striker|S
+Jovan Milošević|SRB|2005-07-31|A||C|1 5 9 12 15 12 15 9||Forward|
+João Aragão|POR|2008-03-24|A||D|1 5 11 14 11 15 9 9||Winger|

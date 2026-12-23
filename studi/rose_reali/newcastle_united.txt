@@ -1,0 +1,24 @@
+Lukáš Horníček|CZE|2002-07-13|P|||17* 14 14 1 1 1 16 14|16+0||S
+Nick Pope|ENG|1992-04-19|P|||17 12 6 1 1 1 16 14|0||
+Ewen Jaouen|FRA|2005-12-29|P|||14 11 10 1 1 1 16 12|0+0||R
+Malick Thiaw|GER|2001-08-08|D||C|1 16 15 12 12 16 17 14|14+1 g1||S
+Sven Botman|NED|2000-01-12|D||SC|1 17 16 12 9 11 17 14|7+3 g1||
+Fabian Schär|SUI|1991-12-20|D||C|1 16 17* 13 14 11 15 15|2+3||
+Dan Burn|ENG|1992-05-09|D||SC|1 17 11 10 9 9 19* 17*|9+2||
+Lewis Hall|ENG|2004-09-08|D|C|S|1 16 18 17 12 16 15 14|16+0 g1||S
+Tino Livramento|ENG|2002-11-12|D||DS|1 15 14 15 9 18* 14 14|2+4||
+Amar Dedić|BIH|2002-08-18|D||DS|1 14 16 15 11 17 15 14|9+3||
+Lewis Miley|ENG|2006-05-01|C|D|CD|1 17 17 16 15 12 16 16|13+1||
+Nico González|ESP|2002-01-03|C||C|1 18 17 15 14 12 18 13|10+2||
+Joelinton|BRA|1996-08-14|C|A|CS|1 18 13 17 16 13 19* 16|5+2 g1||
+Joe Willock|ENG|1999-08-20|C||C|1 12 17 17 16 17* 16 14|11+4 g2||
+Jacob Ramsey|ENG|2001-05-28|C|A|CS|1 12 16 18 15 16 15 13|5+6 g1||
+Sean Steur|NED|2008-01-11|C||C|1 12 18 18 12 15 11 13|4+5||
+Aladji Bamba|FRA|2006-07-14|C||C|1 17 15 14 9 15 17 12|0+7||
+Harvey Barnes|ENG|1997-12-09|A|C|S|1 7 14 16 18* 17* 14 15|16+0 g8||S
+Matias Fernandez-Pardo|BEL|2005-02-03|A||SC|1 6 14 17 18 17 15 12|6+3 g3||S
+William Osula|DEN|2003-08-04|A||C|1 5 10 14 17 18* 18* 13|8+3 g1||
+Anthony Elanga|SWE|2002-04-27|A|C|DS|1 8 14 15 17 20* 11 13|7+4 g2||
+Yoane Wissa|COD|1996-09-03|A||SC|1 6 12 15 17 15 13 15|8+7 g1||
+Jacob Murphy|ENG|1995-02-24|A|C|D|1 9 17 15 16 16 11 15|8+7 g1||
+Bazoumana Touré|CIV|2006-03-02|A||S|1 6 14 17 14 19* 10 12|0+7 g1||

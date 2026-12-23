@@ -1,0 +1,27 @@
+Zion Suzuki|JPN|2002-08-21|P|||17 14 13 1 1 1 18* 15|15||S
+Marco Bizot|NED|1991-03-10|P|||15 13 11 1 1 1 14 16|1||
+James Wright|ENG|2004-12-02|P|||12 11 9 1 1 1 13 14|0||R
+Victor Lindelöf|SWE|1994-07-17|D||C|1 17 17 13 7 11 15 18|14||
+Pau Torres|ESP|1997-01-16|D||SC|1 17 19* 15 9 14 14 15|11+2||S
+Taylor Harwood-Bellis|ENG|2002-01-30|D||C|1 16 15 12 11 13 15 17|6+1||
+Tyrone Mings|ENG|1993-03-13|D||C|1 15 14 10 9 11 17 18|5+3||
+Ian Maatsen|NED|2002-03-10|D|C|S|1 15 17 16 13 18* 12 16|13||
+Matty Cash|POL|1997-08-07|D|C|D|1 15 14 13 14 15 14 18|10+3||
+Aaron Wan-Bissaka|COD|1997-11-26|D||DS|1 17* 11 13 5 14 13 16|4+4||
+Matteo Ruggeri|ITA|2002-07-11|D||S|1 14 13 13 8 15 15 15|2+2||
+Boubacar Kamara|FRA|1999-11-23|C|D|C|1 18* 18 17 10 15 17 16|15||S
+John McGinn|SCO|1994-10-18|C||CD|1 17 16 16 17 14 17 20*|14+2 g2||S
+João Gomes|BRA|2001-02-12|C||C|1 17* 16 16 12 15 16 19|9+3 g2||
+Johan Manzambi|SUI|2005-10-14|C|A|CS|1 15 17 18* 17 17 16 14|12+1 g3||S
+Amadou Onana|BEL|2001-08-16|C||C|1 18 16 14 14 14 19* 16|0||
+Leon Goretzka|GER|1995-02-06|C||C|1 16 16 15 16 12 18 16|4+5 g1||
+Ross Barkley|ENG|1993-12-05|C||C|1 11 18 18 15 10 16 15|4+10||
+Lamare Bogarde|NED|2004-01-05|C|D|C|1 17 15 12 8 15 16 16|0+1||
+George Hemmings|ENG|2007-03-04|C||C|1 12 16 15 14 14 14 16|4+2||
+Nicolas Jackson|SEN|2001-06-20|A||C|1 7 12 16 17* 18* 17* 16|15 g9||S
+Alysson|BRA|2006-05-05|A||DS|1 6 14 17* 16 19* 13 13|8+7 g8||S
+Emiliano Buendía|ARG|1996-12-25|A|C|DC|1 10 18 18* 16 12 9 17|9+5 g1||
+Ibrahim Mbaye|SEN|2008-01-24|A||DS|1 6 12 16 15 18* 13 14|1+12 g1||
+Alejandro Garnacho|ARG|2004-07-01|A||S|1 6 12 17 15 18* 11 13|0+4||
+Tammy Abraham|ENG|1997-10-02|A||C|1 6 11 13 18 15 16 15|0+4||
+Brian Madjo|ENG|2009-01-12|A||C|1 5 9 12 16 15 17 14|0+6 g2||R

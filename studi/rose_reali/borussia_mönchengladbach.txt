@@ -1,0 +1,26 @@
+Moritz Nicolas|GER|1997-10-21|P|||16* 12 10 1 1 1 13 12||Goalkeeper|S
+Jan Olschowsky|GER|2001-11-18|P|||13 11 10 1 1 1 12 9||Goalkeeper|
+Tobias Sippel|GER|1988-03-22|P|||10 10 10 1 1 1 8 12||Goalkeeper|R
+Kō Itakura|JPN|1997-01-27|D|C|C|1 15 15 13 10 12 14 15||Centre-back, defensive midfielder|S
+Kevin Diks|IDN|1996-10-06|D||CD|1 14 14 12 14 13 14 13|g1|Defender|S
+Fabio Chiarodia|ITA|2005-06-05|D||SC|1 14 10 10 5 11 13 10||Centre-back|
+Jan Leszczyński|POL|2007-04-12|D||C|1 13 9 9 5 12 13 10||Centre-back|
+Yukhym Konoplya|UKR|1999-08-26|D|C|D|1 14 12 12 8 15 10 11||Right-back|
+Joe Scally|USA|2002-12-31|D||DC|1 14 10 10 9 14 13 12|g2|Full-back|
+Daiki Hashioka|JPN|1999-05-17|D|C|D|1 14 11 11 8 13 14 14||Right-back, centre-back|S
+Lukas Ullrich|GER|2004-03-16|D|C|S|1 15 14 13 9 14 11 13||Left-back|S
+David Herold|GER|2003-02-20|D|C|S|1 12 12 11 9 17 11 10||Left-back|
+Philipp Sander|GER|1998-02-21|C||C|1 17 16 12 8 11 12 15||Midfielder|S
+Enzo Leopold|GER|2000-07-23|C||C|1 13 14 13 11 11 13 12||Midfielder|
+Jens Castrop|KOR|2003-07-29|C|D|CD|1 15 11 13 10 15 14 13||Midfielder, wing-back|
+Kevin Stöger|AUT|1993-08-27|C|A|C|1 11 18* 18 12 9 9 14||Midfielder|S
+Florian Neuhaus|GER|1997-03-16|C||C|1 13 14 14 13 9 13 10|g2|Midfielder|
+Zento Uno|JPN|2003-11-20|C|A|C|1 11 14 15 11 13 9 10||Midfielder|
+Wael Mohya|GER|2008-12-31|C|A|CS|1 9 16 18 15 16 8 12|g4|Attacking Midfielder|S
+Franck Honorat|FRA|1996-08-11|A|C|D|1 9 17* 13 12 16 9 13|g2|Attacking midfielder, winger|S
+Hugo Bolin|SWE|2003-07-24|A|C|CS|1 9 12 14 12 12 10 11|g2|winger|
+Robin Hack|GER|1998-08-27|A|C|SC|1 9 13 14 15 14 10 13|g1|Forward|S
+Nicolas Kühn|GER|2000-01-01|A|C|D|1 8 12 14 11 16 9 11||Winger, forward|
+Tim Kleindienst|GER|1995-08-31|A||C|1 10 12 13 17* 8 17* 17*|g1|Striker|S
+Shūto Machino|JPN|1999-09-30|A||C|1 8 11 12 14 12 12 11|g2|Striker|
+Isac Lidberg|SWE|1998-09-08|A||C|1 8 9 11 12 13 14 11|g1|Forward|

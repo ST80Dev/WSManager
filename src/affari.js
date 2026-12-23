@@ -14,7 +14,7 @@ function chiave(W){return W.sett<4?0:1} /* fuori finestra i prezzi sono quelli d
 function caso(W,che,id){return World.gen(W,che,chiave(W),id)}
 /* squadre per nome: {t, id: lega, b: livello dell'undici, amp, R, g: gerarchia nel ruolo {id giocatore: posto}} */
 function club(W,n,id,t){
-  var R=W.rose[n],b=Mercato.medio(t),o={n:n,t:t,id:id,b:b,amp:Rosa.AMPV(b),R:R,ger:{},top:null},c={},M=Rosa.MODULI[R.modulo];
+  var R=W.rose[n],b=Mercato.livello(t,R),o={n:n,t:t,id:id,b:b,amp:Rosa.AMPV(b),R:R,ger:{},top:null},c={},M=Rosa.MODULI[R.modulo];
   R.g.slice().sort(function(x,y){return y.v-x.v}).forEach(function(g){c[g.r]=(c[g.r]||0)+1;o.ger[g.id]=c[g.r];if(!o.top)o.top=g.id});
   o.tit=function(g){return o.ger[g.id]<=M[g.r]};return o;
 }

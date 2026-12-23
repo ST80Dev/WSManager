@@ -1,0 +1,27 @@
+Maarten Vandevoordt|BEL|2002-02-26|P|||17* 14 14 1 1 1 14 14|13|Goalkeeper|S
+Ørjan Nyland|NOR|1990-09-10|P|||15 12 12 1 1 1 14 13|1|Goalkeeper|
+Leopold Zingerle|GER|1994-04-10|P|||12 11 11 1 1 1 12 11|0|Goalkeeper|R
+Willi Orbán|HUN|1992-11-03|D||C|1 17* 16 11 14 9 18 19*|14 g1|Centre-back|S
+Castello Lukeba|FRA|2002-12-17|D||SC|1 17 16 14 8 16 15 13|9+1|Centre-back|S
+Maxime Estève|FRA|2002-05-26|D||C|1 17 13 11 7 13 17 13|4+2|Centre-back|
+Abdoul Koné|FRA|2005-04-22|D||C|1 16 10 10 6 14 16 11|1+1|Centre-back|
+Lukas Klostermann|GER|1996-06-03|D||DC|1 15 12 11 9 14 15 12|1|Right-back, centre-back|
+Ridle Baku|GER|1998-04-08|D|C|D|1 13 17 15 15 18 14 15|7+3 g3|Right-back, winger, midfielder|S
+David Raum|GER|1998-04-22|D|C|S|1 15 20* 14 13 16 15 17|13 g1|Left midfielder, left-back|S
+Benjamin Henrichs|GER|1997-02-23|D|C|DS|1 14 14 14 12 16 14 13|6+5|Full-back, midfielder|
+Max Finkgräfe|GER|2004-03-27|D|C|S|1 13 15 12 10 17 13 12|1+1|Left-back|
+Neil El Aynaoui|MAR|2001-07-02|C||C|1 17 17 15 15 14 16 16|12+1|Central midfielder|S
+Ezechiel Banzuzi|COD|2005-02-16|C||C|1 17 16 15 16 15 18 15|13 g2|Attacking midfielder|S
+Nicolas Seiwald|AUT|2001-05-04|C|D|C|1 18 17 13 9 14 14 17*|3+7|Defensive midfielder|
+Rocco Reitz|GER|2002-05-29|C||C|1 15 16 15 15 15 14 16|5+5 g3|Defensive midfielder|
+Christoph Baumgartner|AUT|1999-08-01|C|A|C|1 15 16 16 17* 15 15 16|3+5 g4|Attacking midfielder, forward|
+Assan Ouédraogo|GER|2006-05-09|C|A|C|1 12 15 17 15 16 16 12|1|Midfielder|
+Brajan Gruda|GER|2004-05-31|C|A|DC|1 12 18 18* 18 16 11 14|11+1 g1|Attacking midfielder|S
+Andrija Maksimović|SRB|2007-06-05|C|A|C|1 9 18 18 17 12 11 12|2+4 g1|Midfielder|
+Benno Kaltefleiter|GER|2007-01-01|C||C|1 13 13 14 10 12 13 10|||R
+Antonio Nusa|NOR|2005-04-17|A|C|S|1 8 13 19* 17 18* 11 13|12+2 g6|Winger, attacking midfielder|S
+Christopher Nkunku|FRA|1997-11-14|A|C|CS|1 9 16 18 19* 13 11 13|8+3 g8||S
+Rômulo Cardoso|BRA|2002-02-08|A||C|1 8 11 13 18* 14 17* 14|9+3 g6|Forward|
+Tidiam Gomis|FRA|2006-08-08|A|C|SD|1 7 13 15 16 17* 10 12|4+10 g3|Forward|
+Johan Bakayoko|BEL|2003-04-20|A|C|D|1 7 14 16 14 16 11 10|1+3|Winger, forward|
+Marc Guiu|ESP|2006-01-04|A||C|1 6 10 11 16 14 17 12|0+1|Striker|

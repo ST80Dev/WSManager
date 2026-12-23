@@ -1,0 +1,28 @@
+Tjark Ernst|GER|2003-03-15|P|||16 10 12 1 1 1 14 12||Goalkeeper|S
+Florian Kastenmeier|GER|1997-06-28|P|||13 9 9 1 1 1 13 12||Goalkeeper|
+Liam Bossin|IRL|1996-06-15|P|||11 9 9 1 1 1 11 11||Goalkeeper|R
+Givairo Read|NED|2006-06-02|D|C|D|1 14 15 15 12 16 13 13||Right-back|S
+Tsuyoshi Watanabe|JPN|1997-02-05|D||C|1 15 12 10 9 13 15 15||Centre-back|S
+Mika Mármol|ESP|2001-07-01|D||CS|1 15 15 13 9 14 12 13||Centre-back, left-back|S
+Thomas Beelen|NED|2001-06-11|D||C|1 15 13 11 9 11 13 12||Centre-back|
+Jerry St. Juste|NED|1996-10-19|D||CD|1 14 11 11 7 15 11 8||Centre-back|
+Jordan Bos|AUS|2002-10-29|D|C|S|1 12 13 13 12 16 14 13||Left back|
+Javi López|ESP|2002-03-25|D|C|S|1 14 14 13 9 14 13 13||Left-back|S
+Gijs Smal|NED|1997-08-31|D||S|1 12 14 11 8 13 12 13||Left-back|
+Bart Nieuwkoop|NED|1996-03-07|D||D|1 13 11 11 8 12 12 13||Right-back|
+Mats Deijl|NED|1997-07-15|D|C|D|1 12 11 11 8 13 12 15||Right-back|
+Thijs Kraaijeveld|NED|2007-05-03|D|C|C|1 13 12 11 9 12 13 12||Defender|
+Charles Vanhoutte|BEL|1998-09-16|C||C|1 16 16 14 9 10 14 15||Midfielder|S
+Oussama Targhalline|MAR|2002-05-20|C||C|1 14 17 15 11 12 11 13||Midfielder|S
+Luciano Valente|NED|2003-10-04|C|A|C|1 10 18 17* 15 14 11 13|g6|Attacking midfielder|S
+Gjivai Zechiël|NED|2004-06-01|C||C|1 14 15 14 14 13 13 13|g7|Midfielder|S
+Sem Steijn|NED|2001-11-12|C|A|C|1 9 16 16 18* 13 14 14||Attacking midfielder|S
+Jakub Moder|POL|1999-04-07|C||C|1 14 14 13 13 9 14 11||Midfielder|
+Tobias van den Elshout|NED|2007-02-02|C||C|1 11 12 12 10 12 12 11||Midfielder|
+Anis Hadj Moussa|ALG|2002-02-11|A|C|D|1 7 14 18* 14 15 9 12|g8|Winger|S
+Gaoussou Diarra|MLI|2002-11-21|A||SD|1 7 11 13 11 17* 11 11||Winger|
+Gonçalo Borges|POR|2001-03-29|A||D|1 7 11 14 10 15 11 11||Right winger|
+Reiss Nelson|ENG|1999-12-10|A||SD|1 7 12 14 12 14 10 9||Winger|
+Nacho Ferri|ESP|2004-10-05|A||C|1 6 11 13 16 12 15 13|g7|Striker|S
+Shaqueel van Persie|NED|2006-11-16|A||C|1 5 10 13 12 12 10 11||Forward|
+Jerayno Schaken|NED|2009-06-18|A||SD|1 5 10 12 9 14 9 10||Winger|

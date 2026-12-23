@@ -1,0 +1,26 @@
+Ionuț Radu|ROU|1997-05-28|P|||17* 13 14 1 1 1 14 13||Goalkeeper|S
+Altay Bayındır|TUR|1998-04-14|P|||15 12 11 1 1 1 16 10||Goalkeeper|
+Iván Villar|ESP|1997-07-09|P|||13 11 11 1 1 1 12 12||Goalkeeper|R
+Javi Rodríguez|ESP|2003-06-26|D||CD|1 17 13 13 10 15 14 13||Right-back|S
+Carl Starfelt|SWE|1995-06-01|D||C|1 16 12 9 6 11 18 14||Centre-back|
+Sebastián Cáceres|URU|1999-08-18|D||C|1 16 13 11 5 14 16 13||Centre-back|
+Yoel Lago|ESP|2004-03-25|D||C|1 16 11 10 6 12 16 11||Centre-back, midfielder|
+Marcos Alonso|ESP|1990-12-28|D||SC|1 16 18 11 13 6 16 12||Defender|
+Álvaro Núñez|ESP|2000-07-07|D|C|D|1 14 12 11 9 15 16 11||Right back|
+Abdoulaye Faye|SEN|2004-09-22|D||C|1 14 9 8 5 12 17 9||Centre-back|R
+Javi Galán|ESP|1994-11-19|D|C|S|1 15 14 13 7 17 12 12||Left-back, left wing-back, left winger|
+Sergio Carreira|ESP|2000-10-13|C|D|DS|1 16 16 15 8 17 11 13||Right-back|
+Javi Rueda|ESP|2002-05-08|C|D|D|1 15 14 12 12 18 14 11||Right-back|
+Hugo Álvarez|ESP|2003-07-02|C|A|S|1 15 15 16 14 17 14 13||Winger|S
+Ilaix Moriba|GUI|2003-01-19|C||C|1 17 15 16 11 13 18* 13||Central midfielder|S
+Aleix Febas|ESP|1996-02-02|C||C|1 16 16 17* 9 11 12 15*||Midfielder|
+Miguel Román|ESP|2002-12-26|C||C|1 17 16 14 9 12 14 12||Midfielder|
+Borja Iglesias|ESP|1993-01-17|A||C|1 9 15 15 16* 9 18 14||Striker|S
+Iago Aspas|ESP|1987-08-01|A|C|CD|1 8 18* 18* 15 7 8 15|g1|Striker|S
+Ferran Jutglà|ESP|1999-02-01|A||SC|1 8 12 13 15 16 13 12||Forward|
+Williot Swedberg|SWE|2004-02-01|A|C|S|1 9 13 14 15 15 12 11|g1|Left winger, attacking midfielder|
+Pablo Durán|ESP|2001-05-25|A||C|1 9 11 13 13 14 15 14|g1|Forward|
+Jones El-Abdellaoui|MAR|2006-01-12|A||DS|1 8 12 15 12 16 9 10||Forward|
+Couhaib Driouech|MAR|2002-04-17|A||S|1 7 12 15 12 17 9 9||Left winger|
+Hugo González|ESP|2003-02-07|A||S|1 8 12 14 11 14 10 10||Winger|
+Miguel Lorenzo|ESP|2009-03-19|D||C|1 14 7 10 4 11 17 11||inventato|

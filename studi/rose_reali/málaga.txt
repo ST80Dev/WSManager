@@ -1,0 +1,26 @@
+Alfonso Herrero|ESP|1994-04-21|P|||14* 12 12 1 1 1 11 14||Goalkeeper|S
+Carlos López|ESP|2004-11-13|P|||11 10 10 1 1 1 14 10||Goalkeeper|
+Juan Berrocal|ESP|1999-02-05|D||C|1 13 11 9 6 9 14 12||Centre back|
+Diego Murillo|ESP|2001-03-14|D||C|1 13 11 9 7 10 14 12||Defender|S
+Fernando Calero|ESP|1995-09-14|D||C|1 13 11 9 6 7 14 13||Centre-back|
+Einar Galilea|ESP|1994-05-22|D||SC|1 13 10 9 6 8 14 11||Centre-back / Midfielder|
+Álex Pastor|ESP|1999-10-01|D||C|1 12 10 8 5 10 13 11||Centre-back|
+Ángel Recio|ESP|2003-01-05|D||C|1 11 8 8 4 10 12 9||Centre-back|R
+Carlos Puga|ESP|2000-11-26|D||D|1 12 11 11 7 15 11 14||Right-back|S
+Rafita|ESP|2004-11-09|D||D|1 12 11 11 6 12 11 11||Right-back|
+José Salinas|ESP|2000-09-30|D|C|S|1 11 11 11 6 15 11 11||Left back|
+Adam Aznou|MAR|2006-06-02|D|C|S|1 12 11 14 7 16 10 10||Left-back|
+Sergio Akieme|ESP|1997-12-16|D||S|1 11 11 11 6 16 10 10||Left-back|
+Jens Cajuste|SWE|1999-08-10|C||C|1 15 13 13 9 12 16 11|g1|Central midfielder|S
+Izan Merino|ESP|2006-04-15|C||C|1 14 14 12 7 10 11 12||Defensive midfielder|
+Carlos Dotor|ESP|2001-03-15|C||C|1 13 12 11 10 11 15 12|g1|Midfielder|
+Dani Lorenzo|ESP|2003-04-05|C||C|1 11 16 12 9 9 10 12||Attacking midfielder|
+Juan Cruz|ESP|2000-04-25|C|A|CS|1 9 14 14 11 10 10 11||Winger|
+Ramón Enríquez|ESP|2001-04-19|C||C|1 10 15 12 9 9 10 11||Attacking midfielder|
+Aarón Ochoa|IRL|2007-04-18|C|A|C|1 9 11 15 10 12 10 10||Midfielder|
+David Larrubia|ESP|2002-04-20|C|A|D|1 9 15 17 12 16 8 13||Attacking midfielder|S
+Joaquín Muñoz|ESP|1999-03-10|C|A|SD|1 9 12 16 11 16 8 11||Winger|
+Julen Lobete|ESP|2000-09-18|A|C|S|1 8 12 13 10 13 7 11||Winger|
+Adrián Niño|ESP|2004-06-19|A||C|1 6 9 11 16* 15 15 14|g9|Forward|S
+Chupete|ESP|2004-08-24|A||C|1 6 9 11 14 12 14 13||Forward|S
+Eneko Jauregi|ESP|1996-07-13|A||C|1 6 8 9 12 10 12 10||Forward|

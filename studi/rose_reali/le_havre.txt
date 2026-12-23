@@ -1,0 +1,26 @@
+Lionel Mpasi|COD|1994-08-01|P|||14 10 9 1 1 1 12 13|||S
+Arnaud Bodart|BEL|1998-03-11|P|||13 11 11 1 1 1 11 13||Goalkeeper|
+Gauthier Gallon|FRA|1993-04-23|P|||12 10 10 1 1 1 12 13|||
+Ahmed Touba|ALG|1998-03-13|D||CS|1 14 12 9 7 11 13 13||Centre-back|S
+Elias Jelert|DEN|2003-06-12|D||DS|1 14 12 11 6 14 11 11||Right-back, right wing-back|S
+Ayumu Seko|JPN|2000-06-07|D|C|C|1 14 14 10 8 10 13 14||Centre back|S
+Vincent Sasso|FRA|1991-02-16|D||C|1 13 7 7 5 6 13 15||Centre-back|
+Stephan Zagadou|FRA|2008-10-24|D||C|1 12 9 8 4 10 15 10||Centre-back|
+Timothée Pembélé|FRA|2002-09-09|D||DC|1 13 10 10 5 13 12 9||Right-back|
+Djibril Ouziad|FRA|2009-04-27|D||S|1 11 7 8 3 11 10 9||Defender, midfielder|R
+Junior Mwanga|FRA|2003-05-11|C|D|C|1 17 14 11 6 11 15 11||Centre-back|S
+Amir Richardson|MAR|2002-01-24|C||C|1 12 15 15 9 11 15 9||Midfielder|S
+Rassoul Ndiaye|SEN|2001-12-11|C||C|1 15 11 12 8 11 15 12||Central midfielder|
+Simon Ebonog|FRA|2004-08-16|C||C|1 15 11 11 6 12 14 11||Midfielder|
+Kaito Mizuta|JPN|2000-04-08|C|A|CS|1 10 12 16 10 12 9 13||Attacking midfielder, winger|
+Guy-Noël Zohouri|CIV|2007-01-01|C||C|1 12 10 9 4 12 14 9|||R
+Ismaïl Bouneb|FRA|2006-06-07|C||C|1 11 11 11 6 11 10 10|||R
+Daren Mosengo|FRA|2006-08-11|C||C|1 11 10 11 5 12 11 9|||R
+Felix Mambimbi|SUI|2001-01-18|A|C|SC|1 9 11 12 10 14 11 10||Forward|
+Josh Maja|NGA|1998-12-27|A||C|1 7 11 12 16* 11 11 12|g6|Striker|S
+Joan Tincres|FRA|2006-06-17|A||C|1 6 9 11 8 12 10 10||Forward|
+Mbwana Samatta|TAN|1992-12-23|A||C|1 7 9 10 11 9 12 17*|g1|Striker|
+Enzo Koffi|FRA|2006-03-04|A||SD|1 6 9 12 7 14 8 9||Winger|
+Sōta Nakamura|JPN|2002-10-15|A|C|SD|1 8 12 12 10 14 8 12||Attacking midfielder|
+Rayan Fofana|CIV|2006-02-12|A||CD|1 7 10 14 11 15 11 10|g1|Forward|S
+Élysée Logbo|FRA|2007-01-01|A||C|1 5 7 9 8 13 11 8|||R

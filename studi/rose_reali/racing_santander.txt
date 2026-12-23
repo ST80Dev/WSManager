@@ -1,0 +1,24 @@
+Julen Agirrezabala|ESP|2000-12-26|P|||15* 12 12 1 1 1 14 12||Goalkeeper|S
+Simon Eriksson|SWE|2006-04-24|P|||13 11 11 1 1 1 13 14||Goalkeeper|
+Jeanuël Belocian|FRA|2005-02-17|D||SC|1 14 12 11 5 13 13 13||Centre-back, central midfielder|
+Pablo Ramón|ESP|2001-06-30|D||C|1 13 10 8 6 12 15 13||Centre-back|
+Facundo González|URU|2003-06-06|D||SC|1 13 11 9 5 10 15 13||Centre-back|
+Manu Hernando|ESP|1998-07-19|D||C|1 14 10 8 6 9 15 13||Centre-back|
+Pedro Felipe|BRA|2004-05-23|D||C|1 13 9 8 5 12 15 12||Centre-back|
+Álvaro Mantilla|ESP|2000-05-09|D||D|1 14 12 11 7 13 13 14||Centre back|S
+Jorge Salinas|ESP|2007-04-03|D||SC|1 12 11 11 6 15 12 12||Centre-back, left-back|
+Aarón Martín|ESP|1997-04-22|D|C|S|1 14 18 12 9 13 12 14||Left-back|S
+Sergio Canales|ESP|1991-02-16|C|A|C|1 12 18* 18 18 8 10 17*|g2|Attacking midfielder|S
+Iñigo Vicente|ESP|1998-01-06|C|A|S|1 10 19* 18 17 13 9 16||Winger|S
+André Almeida|POR|2000-05-30|C||C|1 15 16 15 11 12 10 14||Midfielder|
+Iván Martín|ESP|1999-02-14|C|A|C|1 14 15 15 14 12 11 14||Midfielder|
+Matteo Prati|ITA|2003-12-28|C||C|1 16 17 10 7 10 12 14||Midfielder|
+Maguette Gueye|SEN|2002-12-30|C||C|1 16 12 10 8 13 16 13|g1|Midfielder|
+Íñigo Sainz-Maza|ESP|1998-06-16|C||C|1 15 12 10 8 10 15 14||Right-back, midfielder|R
+Yassir Zabiri|MAR|2005-02-23|A||C|1 7 12 16 18* 17 14 15|g13|Forward|S
+Andrés Martín|ESP|1999-07-11|A|C|D|1 9 14 15 16 15 11 15|g1|Forward|S
+Pablo García|ESP|2006-06-13|A|C|DS|1 8 15 14 13 13 10 15|g1|Winger|
+Asier Villalibre|ESP|1997-09-30|A||C|1 8 11 11 15 7 17 16||Striker|
+Juan Carlos Arana|ESP|2000-02-08|A||C|1 8 10 12 13 14 13 14||Forward|
+Giorgi Guliashvili|GEO|2001-09-05|A||SC|1 7 11 14 12 14 9 13||Forward|
+Iker Luque|ESP|2005-06-05|A||S|1 7 11 13 11 14 8 11||Winger|R

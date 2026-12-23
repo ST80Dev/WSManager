@@ -1,0 +1,6 @@
+/* Tara tutte le squadre di un campionato, 4 processi alla volta, e riunisce le rose in USCITA/rose_reali.json. Uso: USCITA=cartella node studi/rose_reali/lega.js ITA_A */
+const fs=require("fs"),os=require("os"),path=require("path"),{spawn,execFileSync}=require("child_process"),S=process.env.USCITA||os.tmpdir(),LG=process.argv[2]||"ITA_A";
+const Q=fs.readFileSync(__dirname+"/moduli.txt","utf8").trim().split("\n").map(l=>l.split("|")).filter(e=>e[1]===LG).map(e=>e[0]),ord=Q.slice(),out={};
+const NORMA=execFileSync(process.execPath,[__dirname+"/tara.js"],{env:{...process.env,SQ:"-"}})+""; // lo stacco normale, una volta per tutte
+const una=()=>{const n=Q.shift();if(!n)return Promise.resolve();const d=fs.mkdtempSync(path.join(S,"tara_"));return new Promise((ok,no)=>{let t="";const p=spawn(process.execPath,[__dirname+"/tara.js"],{env:{...process.env,SQ:n,USCITA:d,NORMA}});p.stdout.on("data",x=>t+=x);p.stderr.pipe(process.stderr);p.on("close",c=>{if(c)return no(new Error(n));console.log(t.split("\n").filter((l,i,a)=>l.startsWith("##")||l.startsWith("stacco finale")||(a[i-1]||"").startsWith("##")).join("\n"));out[n]=JSON.parse(fs.readFileSync(d+"/rose_reali.json"))[n];fs.rmSync(d,{recursive:true});ok(una())})})};
+Promise.all([1,2,3,4].map(una)).then(()=>{const r={};ord.forEach(n=>r[n]=out[n]);fs.writeFileSync(S+"/rose_reali.json",JSON.stringify(r))});

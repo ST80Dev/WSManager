@@ -1,0 +1,27 @@
+Stole Dimitrievski|MKD|1993-12-25|P|||16 13 13 1 1 1 14 14||Goalkeeper|S
+Kayne van Oevelen|NED|2003-08-07|P|||14 11 10 1 1 1 16 11||Goalkeeper|
+Cristian Rivero|ESP|1998-03-21|P|||12 10 10 1 1 1 12 10||Goalkeeper|R
+César Tárrega|ESP|2002-02-26|D||C|1 17 13 11 11 11 16 15||Centre-back|S
+Mouctar Diakhaby|GUI|1996-12-19|D||C|1 15 11 9 9 11 17 11||Centre-back, defensive midfielder|
+José Manuel Copete|ESP|1999-10-10|D||SC|1 15 11 10 9 11 17 12||Centre-back|
+Justin de Haas|NED|2000-02-01|D||CS|1 15 11 10 7 12 16 12||Centre-back, left-back|
+José Gayà|ESP|1995-05-25|D|C|S|1 17 17 14 11 14 10 18*||Left-back|S
+Jesús Vázquez|ESP|2003-01-02|D||S|1 13 12 11 7 17 12 12||Left back|
+Arnau Martínez|ESP|2003-04-25|D||DC|1 16 13 12 11 14 12 15||Defender|
+Pablo Maffeo|ARG|1997-07-12|D||D|1 16 10 12 7 14 13 14||Right-back|
+Dimitri Foulquier|GLP|1993-03-23|D||D|1 15 11 11 10 13 13 13||Right back|
+Javi Guerra|ESP|2003-05-13|C||C|1 14 16 17 14 14 15 13||Midfielder|S
+Guido Rodríguez|ARG|1994-04-12|C||C|1 19* 17 12 7 8 16 15||Defensive midfielder|
+Pepelu|ESP|1998-08-11|C||C|1 17 16 12 14 9 15 14||Central midfielder|
+Filip Ugrinić|SUI|1999-01-05|C||C|1 15 14 14 12 12 14 13||Central midfielder|
+Aliou Dieng|MLI|1997-10-16|C||C|1 18 13 13 8 12 18 13||Defensive midfielder|
+Harvey Elliott|ENG|2003-04-04|C|A|D|1 11 17 18 14 14 9 12||Attacking midfielder|
+Luis Rioja|ESP|1993-10-16|C|A|S|1 14 14 14 12 16 12 15||Winger|
+Diego López|ESP|2002-05-13|C|A|DS|1 11 12 17 16 17 14 13||Winger, forward|
+Ryūnosuke Satō|JPN|2006-10-16|C|A|C|1 12 12 16 12 15 11 14||Attacking midfielder|
+Hugo Duro|ESP|1999-11-10|A||C|1 10 11 12 16* 13 16 19*||Striker|S
+Arnaut Danjuma|NED|1997-01-31|A||S|1 7 12 15 13 15 11 10|g1|Left winger, forward|
+Umar Sadiq|NGA|1997-02-02|A||C|1 6 9 10 15 13 18* 11|g2|Striker|
+Dani Raba|ESP|1995-10-29|A|C|C|1 9 14 15 12 11 11 11||Winger|
+Sergi Canós|ESP|1997-02-02|A|C|D|1 8 12 13 11 13 8 11||Winger|R
+Daniel Cuesta|ESP|2007-11-12|A||C|1 6 11 10 12 16 14 11||inventato|

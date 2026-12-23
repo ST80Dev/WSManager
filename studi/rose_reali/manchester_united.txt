@@ -1,0 +1,27 @@
+Senne Lammens|BEL|2002-07-07|P|||16 14 13 1 1 1 16 15|16||S
+Karl Darlow|WAL|1990-10-08|P|||14 11 10 1 1 1 13 13|0||
+Tom Heaton|ENG|1986-04-15|P|||11 9 9 1 1 1 11 13|0||R
+Harry Maguire|ENG|1993-03-05|D||C|1 16 15 11 12 7 19* 16|14+1||
+Lisandro Martínez|ARG|1998-01-18|D||SC|1 17 18 14 9 11 11 17*|10+1||
+Matthijs de Ligt|NED|1999-08-12|D||C|1 16 13 11 10 12 17 14|2+1||
+Leny Yoro|FRA|2005-11-13|D||C|1 15 13 13 7 16 14 11|9+2||
+Ayden Heaven|ENG|2006-09-22|D||SC|1 14 14 12 6 15 14 12|3+5||
+Diogo Dalot|POR|1999-03-18|D||DS|1 15 14 14 12 14 14 13|13+3||
+Luke Shaw|ENG|1995-07-12|D||SC|1 15 17 14 9 12 14 12|9+1 g1||
+Noussair Mazraoui|MAR|1997-11-14|D|C|DSC|1 15 17 15 9 14 12 12|3+5||
+Harry Amass|ENG|2007-03-16|D||S|1 12 12 13 7 17 11 11|0||R
+Bruno Fernandes|POR|1994-09-08|C|A|C|1 14 20* 18 19* 14 14 18*|15 g7||S
+Youri Tielemans|BEL|1997-05-07|C||C|1 15 18* 16 16 9 14 13|14+1 g1||
+Kobbie Mainoo|ENG|2005-04-19|C||C|1 15 16 18* 12 14 12 14|10+3||
+Carlos Baleba|CMR|2004-01-03|C||C|1 18 14 15 11 16 18 11|3+1||
+Andrey Santos|BRA|2004-05-03|C||C|1 16 15 15 13 13 15 13|7+4||
+Mason Mount|ENG|1999-01-10|C|A|C|1 12 16 16 16 15 10 14|3+6||
+Manuel Ugarte|URU|2001-04-11|C||C|1 17* 14 13 9 15 15 13|0||
+Bryan Mbeumo|CMR|1999-08-07|A|C|D|1 9 16 16 18* 16 14 16|14+2 g5||S
+Matheus Cunha|BRA|1999-05-27|A|C|CS|1 9 16 18* 16 15 15 14|10+5 g3||S
+Benjamin Šeško|SVN|2003-05-31|A||C|1 5 10 12 18* 17 18* 11|0+4 g1||
+Amad Diallo|CIV|2002-07-11|A|C|D|1 9 15 17 15 16 8 13|7+1||
+Marcus Rashford|ENG|1997-10-31|A||SC|1 5 14 16 16 17 13 9|5+3||
+Patrick Dorgu|DEN|2004-10-26|A|D|S|1 12 11 16 12 18* 17 12|5+7 g1||
+Joshua Zirkzee|NED|2001-05-22|A||C|1 7 15 18 16 11 15 11|3+9 g1||S
+Shea Lacey|ENG|2007-04-14|A||D|1 6 13 16 12 14 8 11|0+6||R

@@ -1,0 +1,28 @@
+Cássio|BRA|1987-06-06|P|||17* 12 8 1 1 1 13 19*||Goalkeeper|S
+Léo Aragão|BRA|2002-04-19|P|||14 10 11 1 1 1 12 12||Goalkeeper|
+Otávio|BRA|2005-12-27|P|||14 10 12 1 1 1 14 12||Goalkeeper|
+William|BRA|1995-04-03|D|C|D|1 16 17* 14 12 12 14 16||Right back|S
+Kauã Moraes Silva|BRA|2006-09-29|D|C|D|1 13 11 13 9 17 13 12||Right-back|
+Fabrício Bruno|BRA|1996-02-12|D||C|1 17* 11 10 9 16* 16* 16||Centre back|S
+Jonathan Jesus|BRA|2004-05-27|D||C|1 16 12 10 7 15 15 14||Centre-back|S
+Lucas Villalba|ARG|1994-08-19|D||CS|1 16 14 10 7 12 13 17||Centre-back, left-back|
+João Marcelo|BRA|2000-06-13|D||C|1 15 10 9 7 13 15 13||Centre-back|
+Matías Viña|URU|1997-11-09|D|C|S|1 15 15 12 9 15 12 13||Left-back, left wing-back|
+Gabriel Rojas|ARG|1997-06-22|D|C|S|1 15 16 13 10 14 14 16||Left-back|S
+Lucas Romero|ARG|1994-04-18|C||C|1 17* 17 16 9 11 15 19*||Defensive midfielder|S
+Lucas Silva|BRA|1993-02-16|C||C|1 17 18 12 14 6 14 18*||Midfielder|
+Matheus Henrique|BRA|1997-12-19|C||C|1 14 17 17 11 13 10 15||Central midfielder|
+Gerson|BRA|1997-05-20|C||CD|1 18 17* 17* 12 13 17* 15||Midfielder|S
+Matheus Pereira|BRA|1996-05-05|C|A|CD|1 12 20* 20* 18 13 11 15|g11|Attacking midfielder, winger|S
+Zé Lucas|BRA|2008-03-23|C||C|1 15 15 14 9 12 14 13||Defensive midfielder|
+Rhuan Gabriel|BRA|2006-02-06|C||C|1 11 16 12 9 12 11 12||Midfielder|R
+Wesley|BRA|2005-03-05|A|C|DS|1 9 13 16 12 17* 12 12||Wide midfielder|
+Marquinhos|BRA|2003-07-01|A||D|1 8 14 16 15 17 11 12||Winger|
+Luis Sinisterra|COL|1999-06-17|A|C|S|1 8 13 17* 15 16 10 9||Left winger, left midfielder|
+Kaio Jorge|BRA|2002-01-24|A||C|1 9 14 16 19* 15 13 16|g16|Striker|S
+Néiser Villarreal|COL|2005-04-24|A||C|1 6 11 14 15 15 12 12||Forward|
+Gabriel Pec|BRA|2001-02-11|A|C|DS|1 9 14 16 17 15 11 14||Winger, attacking midfielder|S
+Wanderson|BEL|1994-10-07|A|C|S|1 9 13 15 14 16 10 14||Winger|
+Luciano Rodríguez|URU|2003-07-16|A||CS|1 7 12 14 15 16 13 12||Forward|
+Keny Arroyo|ECU|2006-02-14|A|C|DS|1 7 13 17* 13 16 9 12||Winger|
+Rayan Passaglia Lelis|BRA|2007-01-19|A||C|1 4 9 11 11 15 12 11||Forward|R

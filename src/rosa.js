@@ -564,11 +564,12 @@ function controlla(rosa){
     if(!okR)er.push(q+"ruolo non valido");
     if(!okA)er.push(q+"caratteristiche non valide");
     if(okR&&okA&&g.v!==valore(g))er.push(q+"valore non coerente con le caratteristiche");
-    if(g.r2!==undefined&&!(okR&&g.r!=="P"&&VICINO[g.r].indexOf(g.r2)>=0))er.push(q+"secondo ruolo non valido");
-    if(g.l!==undefined&&["S","C","D","SC","CS","CD","DC","CSD","SCD","DCS"].indexOf(g.l)<0)er.push(q+"lati non validi");
+    if(g.r2!==undefined&&!(okR&&g.r!=="P"&&/^[DCA]$/.test(g.r2)&&g.r2!==g.r))er.push(q+"secondo ruolo non valido");
+    if(g.l!==undefined&&!(typeof g.l==="string"&&/^(?!.*(.).*\1)[SCD]{1,3}$/.test(g.l)))er.push(q+"lati non validi");
     if(g.r==="P")portieri++;
   }
   if(!portieri)er.push("nessun portiere");
+  if(rosa.d!==undefined&&!(Array.isArray(rosa.d)&&rosa.d.length===2&&rosa.d.every(function(x){return num(x,-30,30)})))er.push("scarto dalla forza del club non valido");
   var F=rosa.f;if(F!==undefined&&!(ogg(F)&&typeof F.m==="string"&&ha(MODULI,F.m)&&Array.isArray(F.t)&&F.t.length===11&&F.t.every(function(x,k){return x===""||typeof x==="string"&&ha(ids,x)&&F.t.indexOf(x)===k})))er.push("formazione scelta non valida");
   if(rosa.o!==undefined&&!ha(MODULI,rosa.o))er.push("modulo di oggi non valido");
   var A=rosa.k;if(A!==undefined&&!(ogg(A)&&Object.keys(A).every(function(m){return ha(MODULI,m)&&num(A[m],0,100)})))er.push("affiatamento non valido");

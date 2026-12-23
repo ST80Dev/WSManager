@@ -1,0 +1,26 @@
+Lorenzo Montipò|ITA|1996-02-20|P|||15 10 8 1 1 1 12 13||Goalkeeper|S
+Filip Stanković|SRB|2002-02-25|P|||14 13 13 1 1 1 14 13||Goalkeeper|S
+Matteo Grandi|ITA|1992-10-12|P|||9 9 9 1 1 1 11 13||Goalkeeper|R
+Joël Schingtienne|BEL|2002-08-14|D||C|1 14 12 10 6 13 15 13||Centre-back|S
+Armel Bella-Kotchap|GER|2001-12-11|D||C|1 14 10 8 5 15 16* 11||Centre-back|
+Matías Moreno|ARG|2003-09-24|D||C|1 13 11 10 6 13 14 12||Centre-back|
+Redouane Halhal|MAR|2003-03-05|D||C|1 13 11 10 5 13 14 12||Centre-back|
+Marin Šverko|CRO|1998-02-04|D||SC|1 13 12 10 7 11 15 12||Centre-back|
+Juan Jesus|BRA|1991-06-10|D||SC|1 14 10 9 5 9 14 16||Centre-back|
+Bartol Franjić|CRO|2000-01-14|D|C|SC|1 12 14 13 9 13 11 12||Left-back, midfielder|
+Ridgeciano Haps|SUR|1993-06-12|D|C|S|1 12 12 12 9 13 12 13||Left-back|
+Thierry Correia|POR|1999-03-09|D|C|D|1 12 12 12 7 15 11 12||Right-back|
+Richie Sagrado|BEL|2004-01-30|D|C|D|1 11 11 11 7 15 12 12||Right-back|R
+Antoine Hainaut|FRA|2002-02-18|C|D|SD|1 12 13 11 10 15 12 13||Wing-back|
+Pasquale Mazzocchi|ITA|1995-07-27|C|D|SD|1 12 13 13 10 14 11 14||Wing-back|
+Gianluca Busio|USA|2002-05-28|C||C|1 14 17* 15 12 13 10 15||Midfielder|S
+Kike Pérez|ESP|1997-02-14|C||C|1 13 14 13 11 13 12 13||Midfielder|
+Simon Sohm|SUI|2001-04-11|C||C|1 12 13 13 12 13 17* 11||Midfielder|
+Toma Bašić|CRO|1996-11-25|C||C|1 13 13 11 11 9 15 12||Midfielder|
+Alfred Duncan|GHA|1993-03-10|C||C|1 14 14 12 10 8 14 14||Midfielder|
+Toni Fernández|ESP|2008-07-15|C|A|C|1 7 13 14 11 12 8 11||Attacking midfielder|R
+John Yeboah|ECU|2000-06-23|A|C|SCD|1 7 13 14 10 17* 9 13||Winger, forward|
+Akor Adams|NGA|2000-01-29|A||C|1 6 11 12 14 14 17* 13||Striker|S
+Andrea Adorante|ITA|2000-02-05|A||C|1 6 9 10 14 11 15 14||Striker|
+Albion Rrahmani|KOS|2000-08-31|A||C|1 5 9 11 14 11 13 12||Striker|
+Lion Lauberbach|GER|1998-02-15|A||C|1 5 9 10 12 12 15 12||Striker|R

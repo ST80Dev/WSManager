@@ -310,3 +310,12 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 - **Classifiche**: `Campo.graduatoria(W, lega, tipo)` con gol, assist, media voto (almeno metà delle gare), MoM, porte inviolate (almeno un terzo). In pagina sotto la classifica, in Carriera e in Campionati. Funzionano per tutte le 20 leghe, perché in carriera ogni partita ha già i suoi marcatori, assist e voti. Nei Campionati senza squadra non ci sono rose e quindi nemmeno classifiche.
 - **Numeri a fine stagione** (Serie A, Premier, Liga; tre semi): capocannoniere 18-28 gol, quinto 13-19, decimo 12-16; primo negli assist 10-16; miglior media voto 7,1-7,6; MoM del primo 8-11.
 - **Uso previsto nel mercato** (da fare): il prezzo parte dal valore del giocatore; `g.h` e `g.k` danno la **fama**, cioè quante volte è MoM per presenza rispetto alla media (circa 1 su 26), attenuata se ha giocato poco, più lo scarto della media voto. Così chi ha caratteristiche modeste ma è spesso MoM costa di più e attira squadre più forti.
+
+## Rose reali (23 dicembre 2026, chiesto dall'utente)
+
+- `src/reali.js` è GENERATO da `studi/rose_reali/gioco.js` a partire dalle rose tarate (`tara.js`): non modificarlo a mano. I nomi veri non vengono mai dati ai giocatori inventati (`Nomi.escludi`).
+- `W.reali = 1` se la carriera è cominciata con i giocatori reali. `Campo.reale` legge la rosa solo il primo anno; una squadra che rientra nelle serie più avanti ha giocatori inventati.
+- **Scarto** `rosa.d` = [attacco, difesa], forza del club meno forza della rosa: i nomi veri non danno sempre la forza misurata del club (PSG -10 in attacco: rosa più forte del club; Inter +2,2 e +4). Nella prima stagione non cambia i risultati; ogni anno si riduce al 65%. Per le squadre del computer la rosa si avvicina alla forza del club, per quella dell'utente è il club ad avvicinarsi alla rosa.
+- Passaggi tra squadre, ritiri e vivaio sono quelli di tutte le squadre (`Mercato.scambi`, `docs/MERCATO.md`). Dopo 3 stagioni sono ancora in gioco circa 2.550 dei 2.845 giocatori.
+- **Fama** iniziale: chi vale almeno 85 parte già famoso (+1,3 a 85, +4 da 93), gli altri come gli inventati.
+- I giocatori veri possono coprire le due fasce senza il centro (`DS`, `SD`) e avere come secondo reparto anche uno lontano (difensore e attaccante).

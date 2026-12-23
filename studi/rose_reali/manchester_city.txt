@@ -1,0 +1,26 @@
+Gianluigi Donnarumma|ITA|1999-02-25|P|||19* 15 9 1 1 1 18 15|16||S
+Gerónimo Rulli|ARG|1992-05-20|P|||16 14 15 1 1 1 14 15|0||
+Marcus Bettinelli|ENG|1992-05-24|P|||13 11 10 1 1 1 14 14|0||R
+Rúben Dias|POR|1997-05-14|D||C|1 19* 16 13 7 14 17 18*|14||S
+Marc Guéhi|ENG|2000-07-13|D||SC|1 18* 16 14 9 16 15 17|15 g1||S
+Joško Gvardiol|CRO|2002-01-23|D||SC|1 16 15 16 14 17 18* 14|16 g1||S
+Abdukodir Khusanov|UZB|2004-02-29|D||CD|1 15 12 13 6 19* 17 14|12||
+Matheus Nunes|POR|1998-08-27|D|C|D|1 15 15 16 12 18* 15 13|11||
+Rayan Aït-Nouri|ALG|2001-06-06|D|C|S|1 15 17 18* 12 18 12 12|0||
+Vitor Reis|BRA|2006-01-12|D||C|1 15 14 13 8 15 15 13|1||
+Rico Lewis|ENG|2004-11-21|D|C|D|1 17 16* 16 10 15 10 15|2||
+Kaden Braithwaite|ENG|2008-02-08|D||C|1 13 12 11 5 13 14 12|1||R
+Nico O'Reilly|ENG|2005-03-21|C|D|SC|1 17 17 16 15 15 18* 14|13||
+Elliot Anderson|ENG|2002-11-06|C||C|1 18 18 17 13 16 16 17*|16 g1||S
+Enzo Fernández|ARG|2001-01-17|C||C|1 17 19* 18 17 12 16 15|14 g3||S
+Mateo Kovačić|CRO|1994-05-06|C||C|1 17 18 18* 10 14 12 15|6||
+Ayyoub Bouaddi|MAR|2007-10-02|C||C|1 18 18 16 10 14 14 15|11||
+Rayan Cherki|FRA|2003-08-17|A|C|CD|1 6 19* 20* 16 14 12 11|13 g5||S
+Phil Foden|ENG|2000-05-28|A|C|CSD|1 11 17 19* 18 15 9 14|12 g1||S
+Floyd Samba|GER|2009-01-15|C||C|1 11 15 14 12 13 11 12|0||R
+Erling Haaland|NOR|2000-07-21|A||C|1 6 12 18 20* 20 20* 17|16 g15||S
+Jérémy Doku|BEL|2002-05-27|A|C|S|1 8 16 20* 14 20* 13 12|12 g1||S
+Antoine Semenyo|GHA|2000-01-07|A|C|DS|1 10 15 15 18* 17 18* 15|11 g2||S
+Iliman Ndiaye|SEN|2000-03-06|A|C|SC|1 11 15 19* 15 16 14 15|14 g1||S
+Allan|BRA|2004-04-19|A||D|1 7 14 16 13 17 11 12|4||
+Ryan McAidoo|ENG|2008-06-24|A||S|1 5 12 14 14 15 11 11|3||R

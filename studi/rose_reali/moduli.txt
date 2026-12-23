@@ -1,0 +1,109 @@
+Inter|ITA_A|3-5-2
+Lazio|ITA_A|4-3-3
+Milan|ITA_A|3-4-3
+Roma|ITA_A|3-4-3
+Como|ITA_A|4-3-3
+Juventus|ITA_A|4-3-3
+Frosinone|ITA_A|4-3-3
+Bologna|ITA_A|4-3-3
+Atalanta|ITA_A|4-3-3
+Napoli|ITA_A|4-3-3
+Torino|ITA_A|4-3-3
+Monza|ITA_A|3-5-2
+Cagliari|ITA_A|4-3-3
+Genoa|ITA_A|3-5-2
+Sassuolo|ITA_A|4-3-3
+Lecce|ITA_A|4-3-3
+Fiorentina|ITA_A|4-3-3
+Udinese|ITA_A|3-5-2
+Venezia|ITA_A|3-5-2
+Parma|ITA_A|3-5-2
+Manchester City|ENG_1|4-3-3
+Brighton & Hove Albion|ENG_1|4-3-3|-0.5 -2
+Liverpool|ENG_1|4-3-3|1 0
+Leeds United|ENG_1|3-5-2|0 -0.5
+Brentford|ENG_1|4-3-3
+Aston Villa|ENG_1|4-3-3|-2 0
+Newcastle United|ENG_1|4-3-3|-0.5 0
+Chelsea|ENG_1|4-3-3
+Bournemouth|ENG_1|4-3-3
+Tottenham Hotspur|ENG_1|4-3-3
+Nottingham Forest|ENG_1|4-3-3
+Manchester United|ENG_1|4-3-3
+Hull City|ENG_1|3-4-3
+Everton|ENG_1|4-3-3
+Arsenal|ENG_1|4-3-3
+Fulham|ENG_1|4-3-3
+Sunderland|ENG_1|4-3-3
+Crystal Palace|ENG_1|3-4-3
+Coventry City|ENG_1|4-3-3
+Ipswich Town|ENG_1|4-3-3
+Real Madrid|ESP_1|4-4-2|2.5 1
+Barcelona|ESP_1|4-3-3|1.5 0.5
+Atlético Madrid|ESP_1|4-4-2|1 0
+Villarreal|ESP_1|4-4-2
+Athletic Bilbao|ESP_1|4-3-3
+Real Betis|ESP_1|4-3-3
+Sevilla|ESP_1|4-3-3
+Celta Vigo|ESP_1|3-4-3
+Espanyol|ESP_1|4-4-2
+Alavés|ESP_1|4-4-2
+Real Sociedad|ESP_1|4-3-3
+Rayo Vallecano|ESP_1|4-3-3
+Valencia|ESP_1|4-4-2
+Levante|ESP_1|4-4-2
+Getafe|ESP_1|5-3-2
+Elche|ESP_1|3-5-2
+Osasuna|ESP_1|4-3-3
+Deportivo La Coruña|ESP_1|4-4-2
+Racing Santander|ESP_1|4-3-3
+Málaga|ESP_1|4-4-2
+Bayer Leverkusen|GER_1|3-4-3
+SC Freiburg|GER_1|4-4-2
+Borussia Dortmund|GER_1|3-5-2
+Bayern München|GER_1|4-3-3|0.5 0
+RB Leipzig|GER_1|4-3-3
+FC Augsburg|GER_1|3-4-3
+SV Elversberg|GER_1|4-4-2
+Eintracht Frankfurt|GER_1|4-3-3
+Werder Bremen|GER_1|4-3-3
+TSG Hoffenheim|GER_1|4-4-2
+1. FC Köln|GER_1|3-4-3
+Mainz 05|GER_1|3-5-2
+VfB Stuttgart|GER_1|4-4-2
+Hamburger SV|GER_1|3-4-3
+SC Paderborn|GER_1|3-4-3
+Schalke 04|GER_1|3-5-2
+Union Berlin|GER_1|3-4-3
+Borussia Mönchengladbach|GER_1|4-4-2
+Paris Saint-Germain|FRA_1|4-3-3|8 4
+Marseille|FRA_1|4-4-2
+Paris FC|FRA_1|4-3-3
+Lyon|FRA_1|4-3-3
+Monaco|FRA_1|3-4-3
+Rennes|FRA_1|3-4-3
+Lille|FRA_1|4-5-1
+Lorient|FRA_1|3-4-3
+Brest|FRA_1|4-3-3
+Lens|FRA_1|3-4-3
+Nice|FRA_1|4-4-2
+Toulouse|FRA_1|3-4-3
+Le Mans|FRA_1|4-4-2
+Troyes|FRA_1|4-3-3
+Strasbourg|FRA_1|4-3-3
+Auxerre|FRA_1|4-3-3
+Angers|FRA_1|4-4-2
+Le Havre|FRA_1|4-3-3
+PSV Eindhoven|NED_1|4-3-3
+Ajax|NED_1|4-3-3|3 1
+Twente|NED_1|4-3-3
+Feyenoord|NED_1|4-3-3
+AZ|NED_1|4-3-3
+Porto|POR_1|4-3-3
+Benfica|POR_1|4-4-2
+Sporting CP|POR_1|3-4-3
+Braga|POR_1|3-4-3
+Flamengo|BRA_A|4-4-2|2 0
+Palmeiras|BRA_A|4-3-3
+Cruzeiro|BRA_A|4-4-2
+Fluminense|BRA_A|4-3-3

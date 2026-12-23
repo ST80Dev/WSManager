@@ -1,0 +1,28 @@
+Marc-André ter Stegen|GER|1992-04-30|P|||17* 15 19* 1 1 1 13 14|12|Goalkeeper|S
+Maarten Paes|IDN|1998-05-14|P|||15 10 11 1 1 1 14 13|5|Goalkeeper|
+Joeri Heerkens|NED|2006-05-08|P|||12 10 11 1 1 1 12 9|0|Goalkeeper|R
+Lucas Rosa|BRA|2000-04-03|D||DS|1 15 13 13 8 14 13 13|13|Right-back|S
+Anton Gaaei|DEN|2002-11-19|D|C|D|1 13 12 12 9 15 15 11|7+1|Right-back|
+Owen Wijndal|NED|1999-11-28|D||S|1 14 14 11 7 15 12 10|6+2|Left-back|
+Caio Henrique|BRA|1997-07-31|D|C|S|1 16 17 14 10 14 11 14|6+2|Left-back, left wing-back|S
+Thilo Kehrer|GER|1996-09-21|D||CD|1 16 11 10 7 12 15 13|5+1 g1|Defender|
+Youri Baas|NED|2003-03-17|D||CS|1 15 14 13 8 14 14 14|14+1 g1|Centre-back, left-back|S
+Daley Blind|NED|1990-03-09|D|C|CS|1 17 17* 13 7 6 11 17*|0+3|Centre-back, left-back, defensive midfielder|
+Aaron Bouwman|NED|2007-08-28|D||C|1 15 13 11 7 12 15 12|12+1 g1|Centre-back|S
+Dies Janse|NED|2006-01-17|D||CS|1 13 12 10 6 12 15 11|6+2|Centre-back, left-back|
+Jofre Torrents|ESP|2007-01-28|D||S|1 13 11 11 6 15 12 10|0+2|Left-back|
+Sofyan Amrabat|MAR|1996-08-21|C||C|1 18 15 12 7 11 17 14|8+5|Defensive midfielder|
+Yves Bissouma|MLI|1996-08-30|C||C|1 18 14 15 9 13 15 9|4+5|Defensive midfielder|
+Davy Klaassen|NED|1993-02-21|C|A|C|1 15 15 15 16 8 14 18*|13+4 g5|Midfielder|S
+Jorthy Mokio|COD|2008-02-29|C|D|C|1 16 15 14 11 14 14 13|11+2 g4|Central midfielder, defensive midfielder|S
+Oscar Gloukh|ISR|2004-04-01|C|A|CS|1 9 18 18* 15 15 9 13|14+3 g1|Attacking midfielder, winger|S
+Julian Brandt|GER|1996-05-02|C|A|CS|1 11 19* 18* 18 14 12 12|13+3 g9|Attacking midfielder, winger|S
+Viktor Tsyhankov|UKR|1997-11-15|A|C|D|1 9 15 17* 13 12 8 11|3+4 g1|Attacking midfielder, winger|
+Rayane Bounida|MAR|2006-03-03|C|A|CD|1 9 15 17 11 14 9 10|3+4 g2|Attacking midfielder|
+Abdellah Ouazane|MAR|2009-01-15|C|A|CS|1 10 12 17 10 15 10 10|4+10 g2|Central midfielder, attacking midfielder, winger|
+Simon Adingra|CIV|2002-01-01|A||SD|1 9 12 15 11 17* 10 11|0+1|Winger|
+Kasper Dolberg|DEN|1997-10-06|A||C|1 7 14 15 14 12 12 10|4+2 g2|Striker|
+Marcos Leonardo|BRA|2003-05-02|A||C|1 7 11 14 14 13 12 11|1+10 g1|Striker|
+Tolu Arokodare|NGA|2000-11-23|A||C|1 8 13 14 15* 14 19* 14|13+4 g9|Striker|S
+Steven Berghuis|NED|1991-12-19|A|C|DC|1 8 17* 16 14 8 8 12|8+2 g1|Winger, attacking midfielder|S
+Oliver Edvardsen|NOR|1999-03-19|A||S|1 8 10 12 12 15 12 12|1+6 g1|Forward|

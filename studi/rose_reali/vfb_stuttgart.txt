@@ -1,0 +1,27 @@
+Dennis Seimen|GER|2005-12-01|P|||16* 13 13 1 1 1 15 13|8|Goalkeeper|S
+Fabian Bredlow|GER|1995-03-02|P|||15 11 11 1 1 1 13 13|5|Goalkeeper|
+Marius Funk|GER|1996-01-01|P|||12 10 10 1 1 1 11 11|0|Goalkeeper|R
+Jeff Chabot|GER|1998-02-12|D||C|1 17* 13 11 9 11 19* 15|10+1 g1|Centre-back|S
+Finn Jeltsch|GER|2006-07-17|D||CD|1 17 14 12 7 14 15 13|8+2|Centre-back, Defensive midfielder|S
+Ramon Hendriks|NED|2001-07-18|D||SC|1 14 16 12 8 14 16 12|10+1|Centre-back|
+Luca Jaquez|SUI|2003-06-02|D||C|1 14 13 12 10 14 15 12|4+1 g1|Centre-back|
+Ameen Al-Dakhil|BEL|2002-03-06|D||C|1 14 12 11 7 14 15 11|1+1|Centre-back|
+Dan-Axel Zagadou|FRA|1999-06-03|D||SC|1 15 12 11 8 10 17* 12|1|Centre-back|
+Leonidas Stergiou|SUI|2002-03-03|D||DC|1 14 11 11 8 14 12 12|0+1|Centre-back|
+Maximilian Mittelstädt|GER|1997-03-18|D|C|S|1 15 17* 15 14 16 14 15|9+2 g2|Left-back, centre-back|S
+Josha Vagnoman|GER|2000-12-11|D|C|D|1 15 13 13 13 17* 15 13|6+1 g2|Defender|S
+Lorenz Assignon|FRA|2000-06-22|D|C|D|1 12 15 13 11 18 14 11|2+1|Right-back|
+Angelo Stiller|GER|2001-04-04|C||C|1 18 20* 18 12 10 15 16*|9+1|Defensive midfielder|S
+Atakan Karazor|TUR|1996-10-13|C|D|C|1 18 17 12 11 9 18 15|7|Defensive midfielder|
+Grischa Prömel|GER|1995-01-09|C||C|1 15 16 15 16 11 17 16|9+4 g2|Midfielder|S
+Nikolas Nartey|DEN|2000-02-22|C||C|1 14 15 15 14 13 14 12|2+4 g1|Midfielder|
+Chris Führich|GER|1998-01-09|C|A|S|1 11 18 17* 17 18 11 14|10+2 g2|Left winger, left wing-back, attacking midfielder|S
+Bilal El Khannouss|MAR|2004-05-10|C|A|C|1 13 18* 18* 18 15 13 13|7+6 g3|Attacking midfielder|S
+Yanik Spalt|AUT|2007-09-03|C||C|1 11 15 14 11 14 12 12|2+2|Midfielder, left-back, wing-back|
+Jamie Leweling|GER|2001-02-26|A|C|DS|1 10 14 16 16 17* 15 14|7+6 g1|Winger, right wing-back|S
+Deniz Undav|GER|1996-07-19|A||C|1 8 16 18 19* 10 15 15|9+3 g1|Forward|S
+Ermedin Demirović|BIH|1998-03-25|A||C|1 10 14 15 17* 14 16 16*|9+3 g5|Forward|S
+Tiago Tomás|POR|2002-06-16|A||SC|1 9 12 13 15 17 13 13|2+3|Forward|
+Dženan Pejčinović|GER|2005-02-15|A||C|1 6 9 14 15 16 14 12|5+7 g1|Forward|
+Leo Sauer|SVK|2005-12-16|A|C|S|1 8 13 15 15 15 9 12|1+6|Winger|
+Jarzinho Malanga|GER|2006-07-10|A||D|1 6 11 14 12 16 11 10||Winger, attacking midfielder, forward|R

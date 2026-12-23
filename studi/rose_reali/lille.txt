@@ -1,0 +1,25 @@
+Berke Özer|TUR|2000-05-25|P|||17* 12 15 1 1 1 17 13|13|Goalkeeper|S
+Orlando Gill|PAR|2000-06-11|P|||15 11 12 1 1 1 17 12|1|Goalkeeper|
+Nathan Ngoy|BEL|2003-06-10|D||C|1 16 13 11 7 16 17* 14|13 g1|Defender|S
+Alexsandro|BRA|1999-08-09|D||CS|1 18* 13 10 7 13 17* 15|12|Centre-back|S
+Loun Srdanović|SUI|2006-08-04|D||CD|1 13 10 9 4 12 14 11|0|Right-back|R
+Romain Perraud|FRA|1997-09-22|D|C|S|1 15 15 12 11 15 15 15|10+3|Left-back|
+Tiago Santos|POR|2002-07-23|D|C|D|1 16 12 13 11 18 12 13|6 g2|Right-back|
+Tanguy Nianzou|FRA|2002-06-07|D||C|1 16 12 10 7 12 16 10|5|Centre-back|
+Calvin Verdonk|IDN|1997-04-26|D|C|SC|1 16 10 10 7 14 15 15|4+7|Left-back, centre-back|
+Isaac Cossier|FRA|2006-11-30|D||DC|1 14 10 10 5 14 14 11|2+3|Centre-back|
+Maxima Goffi|FRA|2008-01-23|D||C|1 14 10 8 5 13 16 12|4+3|Centre-back|
+Benjamin André|FRA|1990-08-03|C||C|1 19* 18 13 11 9 17 20*|11+1|Central midfielder, defensive midfielder|S
+Nabil Bentaleb|ALG|1994-11-24|C||C|1 17 16* 17 11 8 16 14|13+1|Defensive midfielder|
+Ngal'ayel Mukau|COD|2004-11-03|C||C|1 17 15 12 15 16 17 13|10+3|Midfielder|
+Hákon Haraldsson|ISL|2003-04-10|C|A|CS|1 15 18 17* 16 14 12 15|13+1 g1|Attacking midfielder, winger|S
+Ethan Mbappé|FRA|2006-12-29|C|A|CD|1 11 18 18 18 15 10 12|10+2 g2|Right winger, midfielder|
+Maurits Kjærgaard|DEN|2003-06-26|C|A|C|1 14 16 15 12 12 16 13|1+7|Midfielder|
+Dilane Bakwa|FRA|2002-08-26|A|C|D|1 10 14 16 12 16 12 12|4+8 g2|Winger|
+Olivier Giroud|FRA|1986-09-30|A||C|1 8 15 12 17 4 16 19*|5+8 g3|Striker|
+Osame Sahraoui|MAR|2001-06-11|A|C|S|1 10 14 17* 10 14 9 12|1+5|Left winger|
+Ayase Ueda|JPN|1998-08-28|A||C|1 8 12 14 17* 14 17 14|5+3 g4|Striker|S
+Başar Önal|TUR|2004-07-06|A||S|1 8 12 15 11 16 9 11|3+2|Left winger, left midfielder|
+Gaëtan Perrin|FRA|1996-06-07|A|C|D|1 10 15 14 14 14 9 14|1+5|Right midfielder|
+Hamza Igamane|MAR|2002-11-02|A||C|1 7 12 14 15 15 13 11|0|Striker|
+Soriba Diaoune|FRA|2007-08-14|A||CS|1 7 10 14 12 15 13 11|6+2 g1|Winger|

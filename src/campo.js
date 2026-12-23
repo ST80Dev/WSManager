@@ -5,7 +5,7 @@
      {n: squadra, m: modulo, t: [[id, reparto, da, lato]], u: [[id, reparto, da, a, chi è entrato o ""]], r: cambi rimasti,
       s: [attacco, difesa] di quanto l'assetto si scosta dal modulo m, che può cambiare a partita in corso, eu: 1 in coppa, z: {id: reparto iniziale} di chi è stato spostato, f0: forza dell'undici iniziale, q: momenti dei cambi ordinari}
    I tempi sono quelli del motore: da 0 a 1, fino a 4/3 nei supplementari. Le rose non cambiano finché la partita non è chiusa. */
-var Campo=(function(E,World,Rosa,Coppe,Stat,Spareggi,Mercato){
+var Campo=(function(E,World,Rosa,Coppe,Stat,Spareggi,Mercato,Reali){
 "use strict";
 var CAMBI=5; /* liberi, senza limite di interruzioni: scelta dell'utente */
 var STANCO=.5, RITARDO=11; /* a partita in corso: oltre RITARDO punti di Condizione spesi, ognuno toglie STANCO punti di livello */
@@ -508,12 +508,23 @@ function aggiorna(W,LEGHE){
     S.t.forEach(function(y){if(y.length===3)y.push(L[y[1]]&&L[y[1]].shift()||"C")});delete S.w;S.k=0});
   if(tocca)forze(W);return W;
 }
-function nuova(W,LEGHE,id,t){return Mercato.passato(Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),World.RISERVE[t.n]?{giovani:true}:undefined),t,World.gen(W,"fama",t.n))}
+/* rosa reale di una squadra censita (solo all'inizio di una carriera con giocatori reali), null se non c'è.
+   d = forza del club meno forza della rosa, attacco e difesa: i nomi veri non danno sempre la forza del club. Si riassorbe in pochi anni (RIENTRO) */
+var RIENTRO=.65;
+function reale(W,LEGHE,id,t){
+  var x=W.reali&&W.anno===0?Reali.leggi(t.n):null;if(!x)return null;var r=World.gen(W,"reali",t.n),R={n:t.n,paese:LEGHE[id].country,modulo:x.modulo,g:x.g};
+  R.g.forEach(function(g){g.id=Math.floor(r()*1048576).toString(36)+"-"+Math.floor(r()*1073741824).toString(36);g.m=50;g.v=Rosa.valore(g)});
+  var f=Rosa.forzaPiena(R);scarto(R,[t.attAbs-f.attAbs,t.difAbs-f.difAbs],1);return R;
+}
+function scarto(R,d,k){if(!d)return;d=d.map(function(x){return Math.round(100*k*x)/100});if(Math.abs(d[0])+Math.abs(d[1])>.4)R.d=d;else delete R.d}
+/* la squadra t come la vede la sua rosa, cioè senza lo scarto d */
+function meno(t,d){if(!d)return t;var c={},k;for(k in t)c[k]=t[k];c.attAbs-=d[0];c.difAbs-=d[1];c.qualAbs-=(d[0]+d[1])/2;return c}
+function nuova(W,LEGHE,id,t){var x=reale(W,LEGHE,id,t);return x?Mercato.passato(x,meno(t,x.d),World.gen(W,"fama",t.n),true):Mercato.passato(Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),World.RISERVE[t.n]?{giovani:true}:undefined),t,World.gen(W,"fama",t.n))}
 /* scarto del giorno in due parti: le assenze (undici di oggi contro undici pieno, tutti riposati e col morale neutro) pesano di più, perché con la curva dei valori le riserve sono vicine ai titolari;
    stanchezza, morale e affiatamento restano come sono. Sul livello medio il peso segue ampiezza e pendenza della curva, sulla differenza attacco-difesa è fisso */
 var ASSENZE=2.1;
 function pesoAssenze(t){var x=Rosa.LIV((t.attAbs+t.difAbs)/2);return [ASSENZE*13*Rosa.PEN(x)/Rosa.AMPV(x),ASSENZE]}
-function giorno(rosa,t,eu){var y=calcola(rosa,eu),f=y.x;oggi_.set(rosa,y);var n=Rosa.forzaDa({modulo:y.f.modulo,t:y.f.t.map(function(q){var g={},k;for(k in q.g)g[k]=q.g[k];g.m=50;delete g.c;var z={};for(k in q)z[k]=q[k];z.g=g;return z})}),a=n.attAbs-t.attAbs,d=n.difAbs-t.difAbs,P=pesoAssenze(t),am=P[0]*(a+d)/2,ad=P[1]*(a-d)/2;t.oa=Math.round(100*(f.attAbs-n.attAbs+am+ad))/100;t.od=Math.round(100*(f.difAbs-n.difAbs+am-ad))/100}
+function giorno(rosa,t,eu){var y=calcola(rosa,eu),f=y.x;oggi_.set(rosa,y);var n=Rosa.forzaDa({modulo:y.f.modulo,t:y.f.t.map(function(q){var g={},k;for(k in q.g)g[k]=q.g[k];g.m=50;delete g.c;var z={};for(k in q)z[k]=q[k];z.g=g;return z})}),D=rosa.d||[0,0],a=n.attAbs-t.attAbs+D[0],d=n.difAbs-t.difAbs+D[1],P=pesoAssenze(t),am=P[0]*(a+d)/2,ad=P[1]*(a-d)/2;t.oa=Math.round(100*(f.attAbs-n.attAbs+am+ad))/100;t.od=Math.round(100*(f.difAbs-n.difAbs+am-ad))/100}
 /* porta nel motore la forza di chi può giocare oggi: t.oa e t.od sono gli scarti dalla forza piena, usati da World.inForma.
    Chi non ha una rosa riceve lo scarto medio, altrimenti nelle coppe sarebbe avvantaggiato */
 /* 1 se nella data k le squadre della lega id giocano semmai in coppa o negli spareggi, dove le squalifiche del campionato non contano; 0 se giocano in campionato */
@@ -575,7 +586,7 @@ function settimana(W,LEGHE,esito,v){
 /* la forza della squadra dell'utente viene dalla rosa: l'undici migliore, riposato e col morale neutro. Da richiamare a ogni acquisto o cessione */
 function misura(W,n){
   var t=null,id;for(id in W.leghe)W.leghe[id].teams.forEach(function(x){if(x.n===n)t=x});var R=rosaDi(W,n);if(!t||!R)return;
-  var x=Rosa.forzaPiena(R);t.attAbs=x.attAbs;t.difAbs=x.difAbs;t.qr=x.qr;t.qualAbs=(x.attAbs+x.difAbs)/2+x.qr;
+  var x=Rosa.forzaPiena(R),d=R.d||[0,0];t.attAbs=x.attAbs+d[0];t.difAbs=x.difAbs+d[1];t.qr=x.qr;t.qualAbs=(t.attAbs+t.difAbs)/2+x.qr;
 }
 /* il giocatore id passa dalla squadra da alla squadra a. Le squadre del computer restano con lo stesso numero di uomini: chi vende promuove un giovane, chi compra lascia andare il più debole del ruolo.
    Le rose sono oggetti nuovi, perché i calcoli del giorno sono legati al vecchio. La squadra dell'utente cambia forza subito; le altre rendono di più o di meno fino all'estate */
@@ -583,7 +594,7 @@ function passa(W,id,da,a){
   var D=rosaDi(W,da),A=rosaDi(W,a),T={},l,io=W.mio&&W.mio.n,g=D&&D.g.filter(function(x){return x.id===id})[0];if(!g||!A||da===a)return false;
   for(l in W.leghe)W.leghe[l].teams.forEach(function(t){if(t.n===da||t.n===a)T[t.n]={t:t,id:l}});
   function nuova_(R,n,f){var o={};for(var k in R)o[k]=R[k];o.g=f(R.g.slice());if(o.f)o.f={m:o.f.m,t:o.f.t.map(function(x){return x&&o.g.some(function(y){return y.id===x})?x:""})};o.g.sort(function(x,y){return "PDCA".indexOf(x.r)-"PDCA".indexOf(y.r)});W.rose[n]=o;return o}
-  nuova_(D,da,function(G){G=G.filter(function(x){return x!==g});if(da!==io){var b=Mercato.medio(T[da].t),s=Rosa.AMPV(b),r=World.gen(W,"promosso",id);G.push(Rosa.arrivo({g:G,paese:D.paese},g.r,Math.max(9,b-2*s+.6*s*Rosa.gauss(r)),true,r,g.l&&g.l[0]))}return G});
+  nuova_(D,da,function(G){G=G.filter(function(x){return x!==g});if(da!==io){var b=Mercato.livello(T[da].t,D),s=Rosa.AMPV(b),r=World.gen(W,"promosso",id);G.push(Rosa.arrivo({g:G,paese:D.paese},g.r,Math.max(9,b-2*s+.6*s*Rosa.gauss(r)),true,r,g.l&&g.l[0]))}return G});
   nuova_(A,a,function(G){if(a!==io){var w=G.filter(function(x){return x.r===g.r}).sort(function(x,y){return x.v-y.v})[0];if(w)G=G.filter(function(x){return x!==w})}G.push(g);return G});
   if(io===da||io===a)misura(W,io);[da,a].forEach(function(n){giorno(W.rose[n],T[n].t,diCoppa(W,T[n].id,W.pr))});return true;
 }
@@ -592,13 +603,14 @@ function annata(W,LEGHE){
   if(!W.rose)return[];var R={},C=[],M=W.mio,mio=M&&!(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n)?M.n:"",mosse; /* mio = squadra che resta all'utente: nessun ritocco verso la forza prevista */
   function ogni(f){for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){f(t,id)})}
   function gen(t){return World.gen(W,"rosa",t.n)}
-  ogni(function(t,id){var x=rosaDi(W,t.n),r=gen(t);
+  ogni(function(t,id){var x=rosaDi(W,t.n),r=gen(t),y={};if(x)scarto(y,x.d,RIENTRO);
     if(!x)R[t.n]=nuova(W,LEGHE,id,t);
     else if(t.n===mio)R[t.n]=Rosa.invecchia(x,r,Mercato.sboccio,t.blas===undefined?(t.attAbs+t.difAbs)/2:t.blas).rosa;
-    else{R[t.n]=Rosa.invecchia(x,r).rosa;if(x.b===1)R[t.n]=Rosa.riallinea(R[t.n],t,r).rosa;else C.push({n:t.n,t:t,R:R[t.n],id:id})}
+    else{R[t.n]=Rosa.invecchia(x,r).rosa;if(x.b===1)R[t.n]=Rosa.riallinea(R[t.n],t,r).rosa;else C.push({n:t.n,t:meno(t,y.d),R:R[t.n],id:id,d:y.d})}
+    if(y.d)R[t.n].d=y.d;
     t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
   mosse=Mercato.scambi(C,World.gen(W,"mercato"));
-  C.forEach(function(c){R[c.n]=Rosa.riallinea(c.R,c.t,World.gen(W,"ritocchi",c.n),0).rosa});
+  C.forEach(function(c){R[c.n]=Rosa.riallinea(c.R,c.t,World.gen(W,"ritocchi",c.n),0).rosa;if(c.d)R[c.n].d=c.d});
   var x=mio&&rosaDi(W,mio);if(x&&x.f&&R[mio]){var I=indice(R[mio]);R[mio].f={m:x.f.m,t:x.f.t.map(function(id){return I[id]?id:""})};if(x.k)R[mio].k=x.k} /* chi resta in panchina ritrova le sue scelte */
   if(M)delete M.nov;W.rose=R;W.pr=1;if(mio)misura(W,mio);forze(W);return mosse;
 }
@@ -635,5 +647,5 @@ function controlla(W){
 }
 return {mezza:mezza,passa:passa,vista:vista,misura:misura,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
   proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
-})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./mercato.js"):Mercato);
+})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./reali.js"):Reali);
 if(typeof module!=="undefined")module.exports=Campo;

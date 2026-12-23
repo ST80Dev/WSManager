@@ -1,0 +1,26 @@
+Lukas Hradecky|FIN|1989-11-24|P|||16 14 15 1 1 1 13 16|14|Goalkeeper|S
+Philipp Köhn|SUI|1998-04-02|P|||15 12 13 1 1 1 13 12|0|Goalkeeper|
+Jules Stawiecki|FRA|2007-01-01|P|||11 10 10 1 1 1 12 12|0||R
+Vanderson|BRA|2001-06-21|D|C|D|1 15 14 14 12 17 15 13|13 g1|Right-back, right wing-back|S
+Jordan Teze|NED|1999-09-30|D|C|DC|1 16 12 12 9 14 14 15|5+4|Right-back, centre-back|
+Christian Mawissa|FRA|2005-04-18|D||SC|1 15 10 11 7 15 16 13|3+4|Defender|
+Eric Dier|ENG|1994-01-15|D|C|C|1 17 17 10 11 7 17 17|12 g1||S
+Mohammed Salisu|GHA|1999-04-17|D||CS|1 16 10 9 7 12 17* 13|1+1|Centre-back|
+Sadibou Sané|SEN|2004-06-10|D||C|1 16 11 10 7 14 15 14|14|Defender|
+Flávio Nazinho|POR|2003-07-20|D|C|S|1 14 14 13 10 17 12 13|11+3 g1|Left-back|
+Samuel Nibombé|BEL|2007-08-15|D||C|1 12 9 8 5 12 13 11|0|Centre-back, defensive midfielder|R
+Ilane Touré|FRA|2006-08-04|D||D|1 13 9 10 6 14 12 11|0+1|Right-back|R
+Denis Zakaria|SUI|1996-11-20|C|D|C|1 18* 16 14 14 16 18* 16|14|Defensive midfielder|S
+Lamine Camara|SEN|2004-01-01|C||C|1 17 17* 15 15 14 14 15|14|midfielder|S
+Aleksandr Golovin|RUS|1996-05-30|C|A|CS|1 12 18 18* 18 14 12 14|10|Attacking midfielder, left winger|S
+Takumi Minamino|JPN|1995-01-16|C|A|CS|1 15 15 16 15 15 10 17|5+2|Attacking midfielder, winger|
+Mamadou Coulibaly|FRA|2004-04-21|C||C|1 16 14 14 10 13 16 13|5+1 g1|Midfielder|
+Edan Diop|FRA|2004-08-28|C|A|C|1 12 17 16 14 14 10 13|4+5 g3|Midfielder|
+Anis Soubeir|MAR|2007-05-30|C||C|1 11 15 15 9 12 10 12|1+5|midfielder|
+Stanis Idumbo|COD|2005-06-29|A|C|SD|1 8 12 16 13 15 10 12|4+3 g1|Attacking midfielder, left midfielder|
+Mathys Detourbet|FRA|2007-04-29|A||DS|1 9 12 13 14 17* 11 12|2+7|Winger|
+Folarin Balogun|USA|2001-07-03|A||C|1 6 13 16 17* 17* 13 14|3+7 g4|Striker|S
+Matthis Abline|FRA|2003-03-28|A||CS|1 7 11 16 16 16 13 13|9+4 g4|Forward|S
+Mika Biereth|DEN|2003-02-08|A||C|1 8 11 12 16 12 16 15|0+3|Striker|
+Paris Brunner|GER|2006-02-15|A||CD|1 7 11 14 16 15 13 13|8+1 g4|Striker|
+Ansu Fati|ESP|2002-10-31|A||SC|1 6 13 17* 16 13 8 12|2+2|Left winger, forward|
