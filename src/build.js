@@ -22,6 +22,7 @@ for(const [c,f] of Object.entries(FL)){let svg=fs.readFileSync(__dirname+"/flags
   svg=svg.replace(/^<svg /,'<svg class="flag" aria-hidden="true" ').replace(/ id="([^"]+)"/g,(m,i)=>' id="'+f+'-'+i+'"').replace(/url\(#([^)]+)\)/g,(m,i)=>'url(#'+f+'-'+i+')').replace(/href="#([^"]+)"/g,(m,i)=>'href="#'+f+'-'+i+'"');
   FO[c]=svg;}
 p=p.replace("/*FLAGS*/",JSON.stringify(FO));
+p=p.replace("/*MAPPA*/",()=>fs.readFileSync(__dirname+"/mappa.js","utf8"));
 const conStemmi=v=>p.replace("/*STEMMI*/{}",()=>JSON.stringify(Object.fromEntries(SF.map(f=>[f.slice(0,-5),v(f)]))));
 if(process.env.STEMMI_DENTRO)fs.writeFileSync(process.env.STEMMI_DENTRO,conStemmi(f=>"data:image/webp;base64,"+fs.readFileSync(SD+"/"+f,"base64")));
 p=conStemmi(()=>0);
