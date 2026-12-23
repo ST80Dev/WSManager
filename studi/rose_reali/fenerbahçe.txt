@@ -1,0 +1,26 @@
+Ederson|BRA|1993-08-17|P|||17 15 19* 1 1 1 16 13||Goalkeeper|S
+Mert Günok|TUR|1989-03-01|P|||15 13 13 1 1 1 15 13|0|Goalkeeper|
+Tarık Çetin|TUR|1997-01-08|P|||12 11 11 1 1 1 14 10|1|Goalkeeper|R
+Nélson Semedo|POR|1993-11-16|D|C|D|1 15 15 14 9 16 14 13|14|Right-back, right wing-back|S
+Mert Müldür|TUR|1999-04-03|D||DSC|1 15 12 11 8 14 14 11|6|Full-back, centre-back|
+Milan Škriniar|SVK|1995-02-11|D||C|1 18* 14 10 10 10 18 16*|14 g4|Centre-back|S
+Nathan Aké|NED|1995-02-18|D||C|1 17 16 13 7 13 15 13|9|Centre-back, left-back|S
+Kojo Peprah Oppong|GHA|2004-06-04|D||C|1 15 10 9 5 14 15 10|7|Centre-back|
+Yiğit Efe Demir|TUR|2004-08-02|D||C|1 13 9 8 5 12 14 9|1|Centre back|
+Jayden Oosterwolde|NED|2001-04-26|D||SC|1 14 11 11 8 15 18 12|0|Left-back, centre-back|
+Archie Brown|ENG|2002-05-28|D|C|S|1 14 13 13 11 17* 15 12||Left-back, left midfielder|
+Levent Mercan|TUR|2000-12-10|D|C|S|1 13 16 12 8 16 12 11|10|Defender|
+N'Golo Kanté|FRA|1991-03-29|C||C|1 18* 17 16 9 15 12 19*|14|Defensive midfielder|S
+Mattéo Guendouzi|FRA|1999-04-14|C||C|1 17 18 15 12 14 15 16*|14|Midfielder|S
+İsmail Yüksek|TUR|1999-01-26|C||C|1 18 15 12 9 16 16 15|11|Midfielder|
+İrfan Can Kahveci|TUR|1995-07-15|C|A|CD|1 11 18 18 18 12 12 11|13 g5|Attacking midfielder, winger|
+Mert Hakan Yandaş|TUR|1994-08-19|C||C|1 15 15 12 11 10 12 14|3|Attacking midfielder/Central Midfielder|
+Bartuğ Elmaz|TUR|2003-02-19|C||C|1 16 13 11 9 12 15 10|3|Defensive midfielder|
+Mason Greenwood|ENG|2001-10-01|A||DC|1 6 16 18 18* 17 13 12|13 g10|Forward, right winger|S
+Vedat Muriqi|KOS|1994-04-24|A||C|1 8 14 14 18* 10 20* 16|14 g8|Striker|S
+Romelu Lukaku|BEL|1993-05-13|A||C|1 5 16 13 18 12 19* 13|12|Striker|S
+Marco Asensio|ESP|1996-01-21|C|A|C|1 10 18 20* 18 14 13 11|3|Winger, attacking midfielder|S
+Kerem Aktürkoğlu|TUR|1998-10-21|A|C|S|1 9 16 16 16 17 10 14|13|Winger, wide midfielder|S
+Oğuz Aydın|TUR|2000-10-27|A|C|SD|1 9 15 16 14 16 11 11|14 g4|Winger|
+Dorgeles Nene|MLI|2002-12-23|A||DS|1 7 12 17 12 17* 12 11|9|Winger|
+Amara Diouf|SEN|2008-06-07|A||S|1 5 10 14 10 16 9 9||Winger|

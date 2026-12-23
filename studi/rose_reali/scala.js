@@ -29,7 +29,11 @@ function stacco(v,rng){return Math.min((3+1.6*Math.abs(gauss(rng)))*AMPV(v),Math
 function unico(g,rng){var gi=rng()<.5;g.eta=gi?17+Math.floor(4*rng()):32+Math.floor(4*rng())+(g.r==="P"?2:0);if(!gi&&rng()<.67)g.fr=1;return g}
 `;
 module.exports=function(nuova){
- let s=fs.readFileSync(F,"utf8");const r=(a,b,tutte)=>{if(!s.includes(a))throw new Error("manca: "+a);s=tutte?s.split(a).join(b):s.replace(a,()=>b)};
+ let s=fs.readFileSync(F,"utf8");
+ // la curva ora sta nel gioco: basta aprire le tre funzioni interne che servono alla taratura
+ if(s.includes("function LIV(")){if(!nuova)throw new Error("la scala lineare non esiste più");const K="genera:genera,";if(!s.includes(K))throw new Error("manca: "+K);
+  const m=new M(F,module);m.filename=F;m.paths=M._nodeModulePaths(__dirname);m._compile(s.replace(K,()=>K+"_e:errori,_m:migliore,_v:valEsatto,"),F);m.loaded=true;require.cache[F]=m;return m.exports}
+ const r=(a,b,tutte)=>{if(!s.includes(a))throw new Error("manca: "+a);s=tutte?s.split(a).join(b):s.replace(a,()=>b)};
  if(nuova){
   r("/* quanto pesa ogni posizione nell'attacco",CURVA+"var UNI="+(process.env.UNI||1)+";\n/* quanto pesa ogni posizione nell'attacco");
   /* attaccanti: finalizzatore (pesi di oggi) o rifinitore, vale il migliore dei due */

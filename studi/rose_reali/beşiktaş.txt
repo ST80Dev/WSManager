@@ -1,0 +1,27 @@
+Alexander Nübel|GER|1996-09-30|P|||16 15 17 1 1 1 15 13||Goalkeeper|S
+Doğan Alemdar|TUR|2002-10-29|P|||14 11 11 1 1 1 14 12||Goalkeeper|
+Emir Yaşar|TUR|2006-01-01|P|||11 8 8 1 1 1 13 11|||R
+Michael Amir Murillo|PAN|1996-02-11|D|C|DC|1 14 14 12 9 15 16 14||Right-back|
+Taylan Bulut|GER|2006-01-19|D|C|D|1 14 12 11 7 15 13 12||Right-back|
+Emmanuel Agbadou|CIV|1997-06-17|D||C|1 16 12 11 7 14 17* 13||Centre-back|S
+Tiago Djaló|POR|2000-04-09|D||CD|1 15 11 11 5 14 15 11||Centre-back|
+Emirhan Topçu|TUR|2000-10-11|D||C|1 15 12 9 7 12 15 15||Centre back|
+Ümit Akdağ|ROU|2003-10-06|D||C|1 14 10 9 6 12 15 12||Centre-back|
+Yasin Özcan|TUR|2006-04-20|D||CS|1 14 12 10 6 13 15 12||Centre-back, left-back|
+Rıdvan Yılmaz|TUR|2001-05-21|D|C|S|1 14 16 13 8 15 11 14||Left-back|
+Kassoum Ouattara|CIV|2004-10-14|D|C|S|1 14 11 13 7 17* 13 12||Left-back|
+Orkun Kökçü|TUR|2000-12-29|C|A|C|1 13 18* 18 18 14 13 15||Midfielder|S
+Wilfred Ndidi|NGA|1996-12-16|C|D|C|1 19* 15 13 11 14 18 15||Defensive midfielder|S
+Fabio Miretti|ITA|2003-08-03|C||C|1 12 17 16 12 12 12 13|g3|Midfielder|
+Salih Özcan|TUR|1998-01-11|C||C|1 18 13 11 10 12 17 15||Defensive midfielder|
+Junior Olaitan|BEN|2002-05-09|C|A|C|1 10 15 15 12 15 12 12||Attacking midfielder|
+Kartal Yılmaz|TUR|2000-11-04|C||C|1 16 13 11 7 11 15 12||Defensive midfielder|
+Dušan Vlahović|SRB|2000-01-28|A||C|1 5 10 16 18* 16 20 15|g15|Striker|S
+Leandro Trossard|BEL|1994-12-04|A|C|SC|1 9 17 17* 18 14 10 15|g3|Left winger, forward|S
+Václav Černý|CZE|1997-10-17|A|C|D|1 8 15 15 16 14 11 13|g4|Attacking midfielder, wide midfielder|
+Ernest Poku|NED|2004-01-28|A|D|DS|1 8 13 15 14 18* 11 12||Winger, wing-back|
+Milot Rashica|KOS|1996-06-28|A|C|DS|1 9 14 14 12 14 10 14||Attacking midfielder, winger|
+Oh Hyeon-gyu|KOR|2001-04-12|A||C|1 7 10 11 16 14 16 16|g5|Forward|
+Semih Kılıçsoy|TUR|2005-08-15|A||CS|1 6 11 14 14 14 13 12||Forward|
+Mustafa Erhan Hekimoğlu|TUR|2007-04-22|A||C|1 5 9 11 12 15 15 12||Forward|
+Can Keleş|AUT|2001-09-02|A|C|SD|1 7 11 13 11 16 11 11||Winger|

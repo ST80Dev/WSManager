@@ -2,7 +2,7 @@
    Entrata: USCITA/righe.txt, "## nome_file" e righe a 10 campi più il valore voluto; USCITA/norma.json = ultima riga di SQ=- node tara.js. Uso: USCITA=cartella node studi/rose_reali/porta.js ENG_1 */
 const fs=require("fs"),D=__dirname+"/",S=(process.env.USCITA||require("os").tmpdir())+"/",R=require(D+"scala.js")(true),L=require("../../src/leagues.js")()[process.argv[2]];
 const NORMA=JSON.parse(fs.readFileSync(S+"norma.json")),EL={};fs.readFileSync(D+"moduli.txt","utf8").trim().split("\n").forEach(l=>{const e=l.split("|");EL[e[0].toLowerCase().replace(/ /g,"_")]=e});
-const FERMI=/(Haaland|Lamine Yamal|Mbappé|Raphinha|Michael Olise|Harry Kane|Niclas Füllkrug|Luis Díaz|Ousmane Dembélé|Vitinha|Kvaratskhelia|Marquinhos|Willian Pacho|Matvey Safonov|Désiré Doué|João Neves)$/;
+const FERMI=/(Haaland|Lamine Yamal|Mbappé|Raphinha|Michael Olise|Harry Kane|Niclas Füllkrug|Luis Díaz|Ousmane Dembélé|Vitinha|Kvaratskhelia|Marquinhos|Willian Pacho|Matvey Safonov|Désiré Doué|João Neves|Victor Osimhen|Rafael Leão|Mohamed Salah|Romelu Lukaku|Leroy Sané)$/;
 const passo=sq=>{const v=R.LIV((sq.attAbs+sq.difAbs)/2);return R.AMPV(v)/R.PEN(v)},seconda=q=>R._m(q,null,R._m(q).t.filter(y=>y.g.r!=="P").map(y=>y.g.id));
 // nessuna caratteristica si allontana troppo dal profilo scritto a mano: 3 punti, 2 per Velocità e Fisico; oltre, si rinuncia al valore voluto
 const metti=(o,v)=>{const {st,a0,r}=o,p0=o.b0||a0,ok=(j,x)=>Math.abs(x-p0[j])<=(j>4?2:3),a=o.a=a0.slice(),val=()=>R._v({r,l:"C",a,m:50}),J=(r==="P"?[2,1,6,0]:r==="A"?[4,3,2,5,6]:[1,2,3,6,5,4]).filter(j=>r==="P"||R.TIPO[r][j]!=="e"),lib=J.filter(j=>!st[j]);

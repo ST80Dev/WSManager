@@ -107,3 +107,7 @@ Flamengo|BRA_A|4-4-2|2 0
 Palmeiras|BRA_A|4-3-3
 Cruzeiro|BRA_A|4-4-2
 Fluminense|BRA_A|4-3-3
+Galatasaray|TUR_1|4-3-3|5 3
+Fenerbahçe|TUR_1|4-3-3|5 4
+Beşiktaş|TUR_1|4-3-3|4 3
+Trabzonspor|TUR_1|4-3-3|3 1
