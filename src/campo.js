@@ -111,7 +111,7 @@ function squadra(W,n,k,lega,pg,prova,eu){
 /* quanto dubbio resta sul valore di un giocatore rispetto alla stima pubblica (deciso dall'utente): dipende solo da quanto si spende in osservatori. W.mio.mer.os = {l: livello pagato per questa stagione, d: livello per la prossima}.
    Dei propri si sa di più, ma non il numero esatto: nemmeno chi li allena lo conosce */
 var PRECISI=[1,.85,.7,.55,.4,.2,0]; /* all'ultimo livello si vede il valore esatto */
-function precisione(W){var o=W&&W.mio&&W.mio.mer&&W.mio.mer.os;return PRECISI[o?o.l:0]}
+function precisione(W){if(W&&!W.mio)return 0;var o=W&&W.mio&&W.mio.mer&&W.mio.mer.os;return PRECISI[o?o.l:0]}
 function noto(W,g){return .6*precisione(W)}
 /* di quanto il valore mostrato si scosta da quello vero: sposta insieme tutti i numeri di quel giocatore, così i confronti tra i posti restano giusti */
 function scosta(W,g){return Mercato.stima(g,noto(W,g)).v-g.v}
