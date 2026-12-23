@@ -18,7 +18,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (53, 858 squadre)
+### Leghe (57, 902 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|
@@ -121,7 +121,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Portogallo**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto, in entrambe le serie. **Olanda**: 2 retrocesse + la 16ª contro chi vince la nacompetitie (3ª-8ª di Eerste Divisie); Eerste Divisie senza retrocessioni; playoff per il posto in Conference League. Stime e semplificazioni in `docs/NUOVO_PAESE.md`.
 - **Formule del campionato** (`formula` in `leagues.js`, codice in `engine.js`, richieste dall'utente il 23 dicembre 2026 per avere 34-38 giornate): i punti della prima fase restano interi e dopo la divisione nessuno esce dal suo gruppo.
   - `gironi` (Argentina, Stati Uniti, 30 squadre): 28 gare nel girone, 6 contro l'altro, poi playoff per il titolo a gara secca con le prime otto di ognuno (`titolo` in `REGOLE`). In classifica vengono prima le 16 qualificate. Gironi: Conference vere in MLS, sorteggio ogni anno in Argentina.
-  - `poule` (Rep. Ceca, Norvegia, Svezia, Galles, Lussemburgo, 16): 30 giornate, poi quattro gironi da quattro (6). `quattro` (Croazia, Estonia, Lituania, Lettonia, Andorra, Fær Øer, Montenegro, Kosovo, Macedonia del Nord, Irlanda, Albania, 10): 36. `cinque` (Moldavia, 8): 35. `tregiri` (Danimarca, Scozia, Austria, Svizzera, Gibilterra, Malta, Irlanda del Nord, 12): 33 + 5. `seiotto` (Grecia, Serbia, 14): 26, poi le prime sei altre 10 e le ultime otto 7.
+  - `poule` (Rep. Ceca, Norvegia, Svezia, Galles, Lussemburgo, 16): 30 giornate, poi quattro gironi da quattro (6). `quattro` (Croazia, Estonia, Lituania, Lettonia, Andorra, Fær Øer, Montenegro, Kosovo, Macedonia del Nord, Irlanda, Albania, Bosnia, Slovenia, 10): 36. `cinque` (Moldavia, 8): 35. `tregiri` (Danimarca, Scozia, Austria, Svizzera, Gibilterra, Malta, Irlanda del Nord, Islanda, Finlandia, 12): 33 + 5. `seiotto` (Grecia, Serbia, 14): 26, poi le prime sei altre 10 e le ultime otto 7.
   - Le giornate della fase finale sono vuote in `l.cal` finché non si conoscono i gruppi; `l.gr` = gruppo di ogni squadra.
 - **Paesi del 23 dicembre 2026**: retrocesse Rep. Ceca, Scozia e Croazia 1 più lo spareggio, Austria 1, Grecia, Danimarca, Serbia e Argentina 2, MLS nessuna. Le formule e il numero di retrocesse sono in parte scelte di gioco, non i regolamenti veri.
 - **Turchia, Belgio, Polonia, Norvegia, Arabia Saudita**: solo la prima serie. Retrocesse 3, 2, 3, 2 e 3, sostituite dai club più forti fuori dalle serie; in Norvegia la 14ª gioca anche lo spareggio. L'Arabia è fuori dalle coppe europee. Dettagli in `docs/NUOVO_PAESE.md`.
@@ -201,7 +201,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
      1. Galles, Malta, Irlanda del Nord, Fær Øer: **FATTE**
      2. Montenegro, Lussemburgo, Moldavia: **FATTE**
      3. Kosovo, Macedonia del Nord, Irlanda, Albania: **FATTE**
-     4. Bosnia, Islanda, Finlandia, Slovenia
+     4. Bosnia, Islanda, Finlandia, Slovenia: **FATTE**
      5. Slovacchia, Bulgaria, Romania, Ungheria
      6. Cipro, Ucraina
      - Senza campionato, solo club per le coppe europee (deciso dall'utente il 23 dicembre 2026): Georgia (era stata aggiunta, poi ritirata), Armenia, Azerbaigian, Kazakistan, Israele, Bielorussia. Esclusi anche Russia (fuori dalle coppe) e Liechtenstein (non ha un campionato).

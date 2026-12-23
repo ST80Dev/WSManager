@@ -3,7 +3,7 @@
 import json,os
 Q=os.path.dirname(os.path.abspath(__file__))+'/'
 S=json.load(open(Q+'storia_eu.json',encoding='utf8'));S.update(json.load(open(Q+'classifiche.json',encoding='utf8')))
-PAESI=("ESP","GER","FRA","POR","NED","TUR","BEL","POL","NOR","KSA","CZE","GRE","AUT","SCO","DEN","CRO","SRB","ARG","USA","SUI","SWE","EST","LTU","LVA","AND","GIB","WAL","MLT","NIR","FRO","MNE","LUX","MDA","KOS","MKD","IRL","ALB") # da POR in poi: scaricati con scarica_storia.py
+PAESI=("ESP","GER","FRA","POR","NED","TUR","BEL","POL","NOR","KSA","CZE","GRE","AUT","SCO","DEN","CRO","SRB","ARG","USA","SUI","SWE","EST","LTU","LVA","AND","GIB","WAL","MLT","NIR","FRO","MNE","LUX","MDA","KOS","MKD","IRL","ALB","BIH","ISL","FIN","SVN") # da POR in poi: scaricati con scarica_storia.py
 ALIAS={"Betis":"Real Betis","Celta":"Celta Vigo","Celta de Vigo":"Celta Vigo","Deportivo A Coruña":"Deportivo La Coruña","RC Deportivo":"Deportivo La Coruña","Gimnàstic de Tarragona":"Gimnàstic","Racing":"Racing Santander","Recreativo Huelva":"Recreativo",
  "Bayern Munich":"Bayern München","Bayern Munich II":"Bayern München II","1860 Munich":"1860 München","1899 Hoffenheim":"TSG Hoffenheim","FSV Mainz 05":"Mainz 05","LR Ahlen":"Rot Weiss Ahlen","SC Paderborn 07":"SC Paderborn","SV Darmstadt 98":"Darmstadt 98","SV Wehen Wiesbaden":"Wehen Wiesbaden","SpVgg Greuther Fürth":"Greuther Fürth",
  "Clermont Foot":"Clermont","SC Bastia":"Bastia","Stade Reims":"Reims","FC Gueugnon":"Gueugnon","Évian":"Evian","Bourg-Péronnas":"Bourg-en-Bresse"}
@@ -38,6 +38,10 @@ ALIAS_P={"POR":{"AFS":"AVS","Estoril Praia":"Estoril","Vitória de Guimarães":"
  "MKD":{"Rabotnichki":"Rabotnički","Rabotnichki Kometal":"Rabotnički","AP Brera":"Brera Strumica","Brera":"Brera Strumica","Horizont Turnovo":"Akademija Pandev","Bregalnica":"Bregalnica Štip","Bregalnica Kraun":"Bregalnica Kratovo","Bregalnica Shtip":"Bregalnica Štip","Vëllazërimi":"Vëllazërimi Kërçovë","Besa":"Besa Dobërdoll","Drita":"Drita Bogovinje"},
  "IRL":{"Waterford United":"Waterford"},
  "ALB":{"Dinamo Tirana":"Dinamo City","Besa":"Besa Kavajë"},
+ "BIH":{"Velež":"Velež Mostar","Zrinjski":"Zrinjski Mostar","Čelik":"Čelik Zenica","Željezničar Sarajevo":"Željezničar","Radnik":"Radnik Bijeljina","Olimpik":"Olimpic Sarajevo","Olimpic":"Olimpic Sarajevo","Zvijezda":"Zvijezda Gradačac","Budućnost":"Budućnost Banovići","Slavija":"Slavija Sarajevo"},
+ "ISL":{"Vikingur":"Víkingur Reykjavík","Víkingur":"Víkingur Reykjavík","Víkingur R.":"Víkingur Reykjavík","Víkingur Ó.":"Víkingur Ólafsvík","Þróttur":"Þróttur Reykjavík","Þór A.":"Þór Akureyri","Leiknir":"Leiknir Reykjavík"},
+ "FIN":{"FC Haka":"Haka","FC Honka":"Honka","FC Inter":"Inter Turku","FC Lahti":"Lahti","FF Jaro":"Jaro","IF Gnistan":"Gnistan","HJK Helsinki":"HJK","Mariehamn":"IFK Mariehamn","Oulu":"AC Oulu","MyPa":"MYPA","JJK Jyväskylä":"JJK"},
+ "SVN":{"Olimpija":"Olimpija Ljubljana","Rudar":"Rudar Velenje","Nafta":"Nafta 1903","Mura 05":"Mura","Gorica":"Nova Gorica","Primorje":"Primorje Ajdovščina"},
  "AND":{"Rànger's":"FC Rànger's","Rànger's":"FC Rànger's","Rangers":"FC Rànger's","Santa Coloma":"FC Santa Coloma","Lusitanos":"Lusitans","Encamp":"FC Encamp","FS La Massana":"La Massana","Engordany":"UE Engordany","Principat":"CE Principat","Jenlai":"CE Jenlai","Carroi":"CE Carroi"},
  "GIB":{"Europa":"Europa FC","College Europa":"Europa FC","Angels":"Angels Gibraltar","FC Magpies":"Magpies","FCB Magpies":"Magpies","Bruno's Magpies":"Magpies","Manchester United":"Manchester 62","Manchester United (GIB)":"Manchester 62","Lions Gibraltar":"Lions Gibraltar","Hound Dogs":"Hound Dogs"},
  "SUI":{"Grasshopper":"Grasshoppers","Neuchâtel Xamax":"Xamax","Lausanne-Sport":"Lausanne","Servette":"Servette FC","Yverdon-Sport":"Yverdon"},

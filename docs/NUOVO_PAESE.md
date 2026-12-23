@@ -69,6 +69,12 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Bosnia, Islanda, Finlandia, Slovenia: scelte, stime, semplificazioni
+- **Livello** (`ELO_CIMA`): media ClubElo delle prime (5 in Bosnia e Finlandia, 4 in Islanda, 8 in Slovenia). Medie di lega: 27, 33, 35, 39. Fattore campo e gol dalle partite di Wikipedia delle ultime due stagioni.
+- **Islanda e Finlandia**: anno solare, 12 squadre; nella realtà 22 giornate più 5 o 10, qui `tregiri` (33+5) per arrivare a 38. Le forze usano le prime 22 giornate. Finlandia: ultima retrocessa, penultima allo spareggio; Islanda: due retrocesse.
+- **Slovenia**: il Domžale, sciolto durante il 2025-26, è fuori dal gioco. Manca l'Islanda 2014.
+- **Freno** non necessario: in 12 anni i divari restano quasi fermi. In Bosnia e Islanda la prima vince un po' più del vero (circa 12 titoli su 20 contro 8, e 9 contro 7). Colori, `SOTTO`, forma e scossa stimati.
+
 ## Kosovo, Macedonia del Nord, Irlanda, Albania: scelte, stime, semplificazioni
 - Tutte a dieci squadre e 36 giornate, come nella realtà (la Macedonia dal 2026-27; prima dodici). Livello con `ELO_CIMA` (3-5 club ciascuna). Fattore campo dai tabelloni di Wikipedia, con pochi dati in Irlanda (90 partite) e Albania (100), ritoccati verso la media; Macedonia **stimato** 1,25.
 - Retrocesse 2 (Irlanda 1 e lo spareggio): in parte scelta di gioco. In Albania manca la fase finale a quattro, e c'è un freno parziale (`freno:1.8`): parte molto equilibrata (2,6) e in 12 anni saliva a 7,4.

@@ -17,8 +17,9 @@ VOCI={ # serie -> nomi possibili della voce, senza la stagione davanti
  "LTU1":["A Lyga"],"LVA1":["Latvian Higher League"],
  "WAL1":["Cymru Premier","Welsh Premier League"],"MLT1":["Maltese Premier League"],"NIR1":["NIFL Premiership","IFA Premiership","Irish Premier League","Irish League"],"FRO1":["Faroe Islands Premier League","Effodeildin","Vodafonedeildin","Formuladeildin"],
  "MNE1":["Montenegrin First League"],"LUX1":["Luxembourg National Division"],"MDA1":["Moldovan Super Liga","Moldovan National Division","Divizia Națională"],"GEO1":["Erovnuli Liga","Umaglesi Liga"],
- "KOS1":["Football Superleague of Kosovo"],"MKD1":["Macedonian First Football League","Macedonian First League"],"IRL1":["League of Ireland Premier Division"],"ALB1":["Kategoria Superiore","Albanian Superliga"]}
-SOLARE=("NOR","USA","SWE","EST","LTU","LVA","FRO","GEO","IRL") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
+ "KOS1":["Football Superleague of Kosovo"],"MKD1":["Macedonian First Football League","Macedonian First League"],"IRL1":["League of Ireland Premier Division"],"ALB1":["Kategoria Superiore","Albanian Superliga"],
+ "BIH1":["Premier League of Bosnia and Herzegovina"],"ISL1":["Besta deild karla","Úrvalsdeild karla (football)","Úrvalsdeild karla","Úrvalsdeild"],"FIN1":["Veikkausliiga"],"SVN1":["Slovenian PrvaLiga"]}
+SOLARE=("NOR","USA","SWE","EST","LTU","LVA","FRO","GEO","IRL","ISL","FIN") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
 def api(p):
     u="https://en.wikipedia.org/w/api.php?"+urllib.parse.urlencode(p)
     for i in range(40):
@@ -113,7 +114,7 @@ if __name__=="__main__":
         for y in range(DA,A+1):
             t=next((X[k] for k in(f"{stagione(y,lg)} {v}" for v in VOCI[lg]) if k in X),None);r=None
             if t:
-                cand=[modulo(b) for b in moduli(t)]+[modello(t)]+list(tabelle(t));cand.sort(key=lambda x:-len(x));r=next(filter(None,(quadra(x,y,8 if lg[:3] in("AND","GIB","LTU","LVA","FRO","MDA","MNE","GEO","KOS","MKD","IRL","ALB") else 10) for x in cand)),None) # prima la tabella con più squadre: i gironi vengono dopo
+                cand=[modulo(b) for b in moduli(t)]+[modello(t)]+list(tabelle(t));cand.sort(key=lambda x:-len(x));r=next(filter(None,(quadra(x,y,8 if lg[:3] in("AND","GIB","LTU","LVA","FRO","MDA","MNE","GEO","KOS","MKD","IRL","ALB","BIH","ISL","FIN","SVN") else 10) for x in cand)),None) # prima la tabella con più squadre: i gironi vengono dopo
             if r:r.sort(key=lambda x:-(3*x[2]+x[3])*1000-(x[5]-x[6]));S[f"{lg}_{y}"]=r;print(lg,y,len(r),r[0][0],3*r[0][2]+r[0][3])
             else:male.append((lg,y,"voce assente" if not t else "classifica non letta: "+str([(len(x),sum(q[5]-q[6] for q in x)) for x in cand if x][:4])))
     json.dump(S,open(f,"w",encoding="utf8"),ensure_ascii=False,separators=(",",":"));print("DA SISTEMARE",*male,sep="\n ")

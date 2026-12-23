@@ -4601,13 +4601,6 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f2/FC_Koper_logo.svg/250px-FC_Koper_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/f/f2/FC_Koper_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Olimpija Ljublja": {
-"chiesta": "NK Olimpija Ljubljana (2005)",
-"voce": "NK Olimpija Ljubljana",
-"file": "NK_Olimpija_Ljubljana_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/NK_Olimpija_Ljubljana_logo.svg/250px-NK_Olimpija_Ljubljana_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/NK_Olimpija_Ljubljana_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Maribor": {
 "chiesta": "NK Maribor",
 "voce": "NK Maribor",
@@ -4621,13 +4614,6 @@
 "file": "NK_Bravo_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bd/NK_Bravo_logo.svg/250px-NK_Bravo_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/b/bd/NK_Bravo_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Nafta": {
-"chiesta": "NK Nafta 1903",
-"voce": "NK Nafta 1903",
-"file": "NK_Nafta_1903_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5a/NK_Nafta_1903_logo.svg/250px-NK_Nafta_1903_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/5/5a/NK_Nafta_1903_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Aluminij": {
 "chiesta": "NK Aluminij",
@@ -4776,13 +4762,6 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c8/FC_Milsami_Orhei_logo.svg/250px-FC_Milsami_Orhei_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/c/c8/FC_Milsami_Orhei_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Vikingur": {
-"chiesta": "Knattspyrnufélagið Víkingur",
-"voce": "Víkingur Reykjavík",
-"file": "Vikingur.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Vikingur.svg/250px-Vikingur.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Vikingur.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Valur": {
 "chiesta": "Valur (men's football)",
 "voce": "Valur (men's football)",
@@ -4797,47 +4776,12 @@
 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Stjarnan_Logo.png/250px-Stjarnan_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Stjarnan_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Breidablik": {
-"chiesta": "Breiðablik UBK",
-"voce": "Breiðablik (sports club)",
-"file": "Breiðablik_UBK_Logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Brei%C3%B0ablik_UBK_Logo.svg/250px-Brei%C3%B0ablik_UBK_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/d/d9/Brei%C3%B0ablik_UBK_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Akureyri": {
-"chiesta": "Knattspyrnufélag Akureyrar",
-"voce": "Knattspyrnufélag Akureyrar",
-"file": "Ka-logo-new.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ka-logo-new.svg/250px-Ka-logo-new.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Ka-logo-new.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Zrinjski Mostar": {
 "chiesta": "HŠK Zrinjski Mostar",
 "voce": "HŠK Zrinjski Mostar",
 "file": "HŠK_Zrinjski_Mostar.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/69/H%C5%A0K_Zrinjski_Mostar.svg/250px-H%C5%A0K_Zrinjski_Mostar.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/6/69/H%C5%A0K_Zrinjski_Mostar.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"FK Sarajevo": {
-"chiesta": "FK Sarajevo",
-"voce": "FK Sarajevo",
-"file": "FK_Sarajevo_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/04/FK_Sarajevo_logo.svg/250px-FK_Sarajevo_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/0/04/FK_Sarajevo_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Velez Mostar": {
-"chiesta": "FK Velež Mostar",
-"voce": "FK Velež Mostar",
-"file": "FK_Velez_Mostar.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/be/FK_Velez_Mostar.svg/250px-FK_Velez_Mostar.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/b/be/FK_Velez_Mostar.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Zeljeznicar": {
-"chiesta": "FK Željezničar Sarajevo",
-"voce": "FK Željezničar Sarajevo",
-"file": "Zeljeznicar_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/Zeljeznicar_logo.svg/250px-Zeljeznicar_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/9/9e/Zeljeznicar_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Noah": {
 "chiesta": "FC Noah",
@@ -4880,27 +4824,6 @@
 "file": "FC_Inter_Turku_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/FC_Inter_Turku_logo.svg/250px-FC_Inter_Turku_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/c/cd/FC_Inter_Turku_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"HJK Helsinki": {
-"chiesta": "Helsingin Jalkapalloklubi",
-"voce": "Helsingin Jalkapalloklubi",
-"file": "HJK_Helsinki_Logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/02/HJK_Helsinki_Logo.svg/250px-HJK_Helsinki_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/0/02/HJK_Helsinki_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Ilves Tampere": {
-"chiesta": "FC Ilves",
-"voce": "Ilves (football)",
-"file": "Ilves_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b6/Ilves_logo.svg/250px-Ilves_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/b/b6/Ilves_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Seinajoki": {
-"chiesta": "Seinäjoen Jalkapallokerho",
-"voce": "Seinäjoen Jalkapallokerho",
-"file": "Seinajoen_Jalkapallokerho_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b2/Seinajoen_Jalkapallokerho_logo.svg/250px-Seinajoen_Jalkapallokerho_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/b/b2/Seinajoen_Jalkapallokerho_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Ordabasy": {
 "chiesta": "FC Ordabasy",
@@ -12573,5 +12496,712 @@
 "file": "Erzeni_Club_Logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c5/Erzeni_Club_Logo.svg/250px-Erzeni_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/c/c5/Erzeni_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sarajevo": {
+"chiesta": "FK Sarajevo",
+"voce": "FK Sarajevo",
+"file": "FK_Sarajevo_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/04/FK_Sarajevo_logo.svg/250px-FK_Sarajevo_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/04/FK_Sarajevo_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"BSK Banja Luka": {
+"chiesta": "FK BSK Banja Luka",
+"voce": "FK BSK Banja Luka",
+"file": "FK_BSK_Banja_Luka_(1).png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/15/FK_BSK_Banja_Luka_%281%29.png/250px-FK_BSK_Banja_Luka_%281%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/15/FK_BSK_Banja_Luka_%281%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Široki Brijeg": {
+"chiesta": "NK Široki Brijeg",
+"voce": "NK Široki Brijeg",
+"file": "Logo_NKSB_final.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Logo_NKSB_final.png/250px-Logo_NKSB_final.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Logo_NKSB_final.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Čelik Zenica": {
+"chiesta": "NK Čelik Zenica",
+"voce": "NK Čelik Zenica",
+"file": "NK_Čelik_Zenica_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/NK_%C4%8Celik_Zenica_Logo.svg/250px-NK_%C4%8Celik_Zenica_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/71/NK_%C4%8Celik_Zenica_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Radnik Bijeljina": {
+"chiesta": "FK Radnik Bijeljina",
+"voce": "FK Radnik Bijeljina",
+"file": "FK_Radnik_Bijeljina_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0d/FK_Radnik_Bijeljina_logo.svg/250px-FK_Radnik_Bijeljina_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0d/FK_Radnik_Bijeljina_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Velež Mostar": {
+"chiesta": "FK Velež Mostar",
+"voce": "FK Velež Mostar",
+"file": "FK_Velez_Mostar.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/be/FK_Velez_Mostar.svg/250px-FK_Velez_Mostar.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/be/FK_Velez_Mostar.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Željezničar": {
+"chiesta": "FK Željezničar Sarajevo",
+"voce": "FK Željezničar Sarajevo",
+"file": "Zeljeznicar_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/Zeljeznicar_logo.svg/250px-Zeljeznicar_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9e/Zeljeznicar_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sloga Doboj": {
+"chiesta": "FK Sloga Doboj",
+"voce": "FK Sloga Doboj",
+"file": "FK_Sloga_Doboj_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8c/FK_Sloga_Doboj_logo.svg/250px-FK_Sloga_Doboj_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8c/FK_Sloga_Doboj_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Víkingur Reykjavík": {
+"chiesta": "Knattspyrnufélagið Víkingur",
+"voce": "Víkingur Reykjavík",
+"file": "Vikingur.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Vikingur.svg/250px-Vikingur.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Vikingur.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Fram": {
+"chiesta": "Knattspyrnufélagið Fram",
+"voce": "Knattspyrnufélagið Fram",
+"file": "Knattspyrnufélagið_Fram_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5b/Knattspyrnuf%C3%A9lagi%C3%B0_Fram_logo.svg/250px-Knattspyrnuf%C3%A9lagi%C3%B0_Fram_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/5b/Knattspyrnuf%C3%A9lagi%C3%B0_Fram_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"KR": {
+"chiesta": "Knattspyrnufélag Reykjavíkur",
+"voce": "Knattspyrnufélag Reykjavíkur",
+"file": "Knattspyrnufélag_Reykjavíkur_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/94/Knattspyrnuf%C3%A9lag_Reykjav%C3%ADkur_logo.svg/250px-Knattspyrnuf%C3%A9lag_Reykjav%C3%ADkur_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/94/Knattspyrnuf%C3%A9lag_Reykjav%C3%ADkur_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Breiðablik": {
+"chiesta": "Breiðablik",
+"voce": "Breiðablik",
+"file": null,
+"url": null,
+"orig": null
+},
+"ÍA": {
+"chiesta": "Íþróttabandalag Akraness",
+"voce": "Íþróttabandalag Akraness",
+"file": "Íþróttabandalag_Akraness_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c6/%C3%8D%C3%BEr%C3%B3ttabandalag_Akraness_logo.svg/250px-%C3%8D%C3%BEr%C3%B3ttabandalag_Akraness_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c6/%C3%8D%C3%BEr%C3%B3ttabandalag_Akraness_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Keflavík": {
+"chiesta": "Knattspyrnudeild Keflavík",
+"voce": "Knattspyrnudeild Keflavík",
+"file": "Knattspyrnudeild_Keflavík_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0a/Knattspyrnudeild_Keflav%C3%ADk_logo.svg/250px-Knattspyrnudeild_Keflav%C3%ADk_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0a/Knattspyrnudeild_Keflav%C3%ADk_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FH": {
+"chiesta": "Fimleikafélag Hafnarfjarðar",
+"voce": "Fimleikafélag Hafnarfjarðar",
+"file": "Logo_FH_Hafnarfjördur.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Logo_FH_Hafnarfj%C3%B6rdur.svg/250px-Logo_FH_Hafnarfj%C3%B6rdur.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/4/49/Logo_FH_Hafnarfj%C3%B6rdur.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Þór Akureyri": {
+"chiesta": "Þór Akureyri",
+"voce": "Þór Akureyri",
+"file": "Thorsmerki.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/55/Thorsmerki.jpg/250px-Thorsmerki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/55/Thorsmerki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"KA": {
+"chiesta": "Knattspyrnufélag Akureyrar",
+"voce": "Knattspyrnufélag Akureyrar",
+"file": "Ka-logo-new.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ka-logo-new.svg/250px-Ka-logo-new.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Ka-logo-new.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"ÍBV": {
+"chiesta": "Íþróttabandalag Vestmannaeyja",
+"voce": "Íþróttabandalag Vestmannaeyja",
+"file": "Íþróttabandalag_Vestmannaeyja.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/07/%C3%8D%C3%BEr%C3%B3ttabandalag_Vestmannaeyja.png/250px-%C3%8D%C3%BEr%C3%B3ttabandalag_Vestmannaeyja.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/07/%C3%8D%C3%BEr%C3%B3ttabandalag_Vestmannaeyja.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"HJK": {
+"chiesta": "Helsingin Jalkapalloklubi",
+"voce": "Helsingin Jalkapalloklubi",
+"file": "HJK_Helsinki_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/02/HJK_Helsinki_Logo.svg/250px-HJK_Helsinki_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/02/HJK_Helsinki_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gnistan": {
+"chiesta": "IF Gnistan",
+"voce": "IF Gnistan",
+"file": "IF_Gnistan_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/IF_Gnistan_logo.svg/250px-IF_Gnistan_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/d/d0/IF_Gnistan_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"AC Oulu": {
+"chiesta": "AC Oulu",
+"voce": "AC Oulu",
+"file": "AC_Oulu_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/AC_Oulu_logo.svg/250px-AC_Oulu_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/d/d5/AC_Oulu_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"VPS": {
+"chiesta": "Vaasan Palloseura",
+"voce": "Vaasan Palloseura",
+"file": "Vaasan_Palloseura_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/51/Vaasan_Palloseura_logo.svg/250px-Vaasan_Palloseura_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/51/Vaasan_Palloseura_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lahti": {
+"chiesta": "FC Lahti",
+"voce": "FC Lahti",
+"file": "FC_Lahti_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/FC_Lahti_logo.svg/250px-FC_Lahti_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/00/FC_Lahti_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"TPS": {
+"chiesta": "Turun Palloseura",
+"voce": "Turun Palloseura",
+"file": "Turun_Palloseura_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c7/Turun_Palloseura_logo.svg/250px-Turun_Palloseura_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c7/Turun_Palloseura_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ilves": {
+"chiesta": "FC Ilves",
+"voce": "Ilves (football)",
+"file": "Ilves_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b6/Ilves_logo.svg/250px-Ilves_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b6/Ilves_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"SJK": {
+"chiesta": "Seinäjoen Jalkapallokerho",
+"voce": "Seinäjoen Jalkapallokerho",
+"file": "Seinajoen_Jalkapallokerho_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b2/Seinajoen_Jalkapallokerho_logo.svg/250px-Seinajoen_Jalkapallokerho_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b2/Seinajoen_Jalkapallokerho_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Jaro": {
+"chiesta": "FF Jaro",
+"voce": "FF Jaro",
+"file": "FF_Jaro_logotype.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9f/FF_Jaro_logotype.svg/250px-FF_Jaro_logotype.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9f/FF_Jaro_logotype.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"IFK Mariehamn": {
+"chiesta": "IFK Mariehamn",
+"voce": "IFK Mariehamn",
+"file": "IFK_Mariehamnin_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/IFK_Mariehamnin_logo.svg/250px-IFK_Mariehamnin_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/00/IFK_Mariehamnin_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Olimpija Ljubljana": {
+"chiesta": "NK Olimpija Ljubljana",
+"voce": "NK Olimpija Ljubljana",
+"file": "NK_Olimpija_Ljubljana_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/NK_Olimpija_Ljubljana_logo.svg/250px-NK_Olimpija_Ljubljana_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/NK_Olimpija_Ljubljana_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Nafta 1903": {
+"chiesta": "NK Nafta Lendava",
+"voce": "NK Nafta Lendava",
+"file": "Naftalendava.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8c/Naftalendava.png/60px-Naftalendava.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8c/Naftalendava.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Brinje Grosuplje": {
+"chiesta": "NK Brinje Grosuplje",
+"voce": "NK Brinje Grosuplje",
+"file": "NK_Brinje-Grosuplje.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3f/NK_Brinje-Grosuplje.svg/250px-NK_Brinje-Grosuplje.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3f/NK_Brinje-Grosuplje.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Radomlje": {
+"chiesta": "NK Radomlje",
+"voce": "NK Radomlje",
+"file": "NK_Radomlje.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b6/NK_Radomlje.svg/250px-NK_Radomlje.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b6/NK_Radomlje.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Modriča": {
+"chiesta": "Modriča F.C.",
+"voce": "Modriča F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Slavija Sarajevo": {
+"chiesta": "Slavija Sarajevo F.C.",
+"voce": "Slavija Sarajevo F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Jedinstvo Bihać": {
+"chiesta": "Jedinstvo Bihać F.C.",
+"voce": "Jedinstvo Bihać F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Žepče": {
+"chiesta": "Žepče F.C.",
+"voce": "Žepče F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Leotar": {
+"chiesta": "FK Leotar",
+"voce": "FK Leotar",
+"file": "FK_Leotar_Trebinje_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7c/FK_Leotar_Trebinje_Logo.png/250px-FK_Leotar_Trebinje_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7c/FK_Leotar_Trebinje_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Posušje": {
+"chiesta": "HŠK Posušje",
+"voce": "HŠK Posušje",
+"file": "HŠK_Posušje_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0c/H%C5%A0K_Posu%C5%A1je_Logo.svg/250px-H%C5%A0K_Posu%C5%A1je_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0c/H%C5%A0K_Posu%C5%A1je_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sloboda Tuzla": {
+"chiesta": "FK Sloboda Tuzla",
+"voce": "FK Sloboda Tuzla",
+"file": "Logo_FK_Sloboda.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6c/Logo_FK_Sloboda.png/250px-Logo_FK_Sloboda.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6c/Logo_FK_Sloboda.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Orašje": {
+"chiesta": "Orašje F.C.",
+"voce": "Orašje F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Travnik": {
+"chiesta": "NK Travnik",
+"voce": "NK Travnik",
+"file": "NK_Travnik.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9f/NK_Travnik.png/120px-NK_Travnik.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9f/NK_Travnik.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Budućnost Banovići": {
+"chiesta": "Budućnost Banovići F.C.",
+"voce": "Budućnost Banovići F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Laktaši": {
+"chiesta": "Laktaši F.C.",
+"voce": "Laktaši F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Zvijezda Gradačac": {
+"chiesta": "Zvijezda Gradačac F.C.",
+"voce": "Zvijezda Gradačac F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Olimpic Sarajevo": {
+"chiesta": "Olimpic Sarajevo F.C.",
+"voce": "Olimpic Sarajevo F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Rudar Prijedor": {
+"chiesta": "FK Rudar Prijedor",
+"voce": "FK Rudar Prijedor",
+"file": "FK_Rudar_Prijedor_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/FK_Rudar_Prijedor_logo.svg/250px-FK_Rudar_Prijedor_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/cd/FK_Rudar_Prijedor_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Drina Zvornik": {
+"chiesta": "Drina Zvornik F.C.",
+"voce": "Drina Zvornik F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"GOŠK Gabela": {
+"chiesta": "NK GOŠK Gabela",
+"voce": "NK GOŠK Gabela",
+"file": "NK_GOŠK_Gabela_crest.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/NK_GO%C5%A0K_Gabela_crest.png/250px-NK_GO%C5%A0K_Gabela_crest.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/NK_GO%C5%A0K_Gabela_crest.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kozara": {
+"chiesta": "Kozara F.C.",
+"voce": "Kozara F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Gradina Srebrenik": {
+"chiesta": "Gradina Srebrenik F.C.",
+"voce": "Gradina Srebrenik F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Vitez": {
+"chiesta": "Vitez F.C.",
+"voce": "Vitez F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Mladost Velika Obarska": {
+"chiesta": "Mladost Velika Obarska F.C.",
+"voce": "Mladost Velika Obarska F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Mladost Doboj Kakanj": {
+"chiesta": "Mladost Doboj Kakanj F.C.",
+"voce": "Mladost Doboj Kakanj F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Krupa": {
+"chiesta": "FK Krupa",
+"voce": "FK Krupa",
+"file": "FK_Krupa_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/ff/FK_Krupa_Logo.png/120px-FK_Krupa_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/ff/FK_Krupa_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Metalleghe-BSI": {
+"chiesta": "Metalleghe-BSI F.C.",
+"voce": "Metalleghe-BSI F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Zvijezda 09": {
+"chiesta": "FK Zvijezda 09",
+"voce": "FK Zvijezda 09",
+"file": "FK_Zvijezda_09_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ef/FK_Zvijezda_09_Logo.png/250px-FK_Zvijezda_09_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/ef/FK_Zvijezda_09_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tuzla City": {
+"chiesta": "FK Tuzla City",
+"voce": "FK Tuzla City",
+"file": "FK_Tuzla_City_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/15/FK_Tuzla_City_Logo.png/250px-FK_Tuzla_City_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/15/FK_Tuzla_City_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Igman Konjic": {
+"chiesta": "FK Igman Konjic",
+"voce": "FK Igman Konjic",
+"file": "FK_Igman_Konjic_(crest).png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a9/FK_Igman_Konjic_%28crest%29.png/120px-FK_Igman_Konjic_%28crest%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a9/FK_Igman_Konjic_%28crest%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Fylkir": {
+"chiesta": "Fylkir",
+"voce": "Fylkir",
+"file": "Fylkir_Reykjavík.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Fylkir_Reykjav%C3%ADk.svg/250px-Fylkir_Reykjav%C3%ADk.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Fylkir_Reykjav%C3%ADk.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Grindavík": {
+"chiesta": "Grindavík men's football",
+"voce": "Grindavík (men's football)",
+"file": "Ungmennafélag_Grindavíkur.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/61/Ungmennaf%C3%A9lag_Grindav%C3%ADkur.png/250px-Ungmennaf%C3%A9lag_Grindav%C3%ADkur.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/61/Ungmennaf%C3%A9lag_Grindav%C3%ADkur.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Þróttur Reykjavík": {
+"chiesta": "Þróttur Reykjavík",
+"voce": "Knattspyrnufélagið Þróttur",
+"file": "Knattspyrnufélagið_Þróttur_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0e/Knattspyrnuf%C3%A9lagi%C3%B0_%C3%9Er%C3%B3ttur_logo.png/120px-Knattspyrnuf%C3%A9lagi%C3%B0_%C3%9Er%C3%B3ttur_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0e/Knattspyrnuf%C3%A9lagi%C3%B0_%C3%9Er%C3%B3ttur_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"HK": {
+"chiesta": "Handknattleiksfélag Kópavogs",
+"voce": "Handknattleiksfélag Kópavogs",
+"file": "Handknattleiksfélag_Kópavogs.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/67/Handknattleiksf%C3%A9lag_K%C3%B3pavogs.png/120px-Handknattleiksf%C3%A9lag_K%C3%B3pavogs.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/67/Handknattleiksf%C3%A9lag_K%C3%B3pavogs.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Fjölnir": {
+"chiesta": "Ungmennafélagið Fjölnir",
+"voce": "Ungmennafélagið Fjölnir",
+"file": "Fjolnir.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2d/Fjolnir.png/120px-Fjolnir.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2d/Fjolnir.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Haukar": {
+"chiesta": "Haukar F.C.",
+"voce": "Haukar F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Selfoss": {
+"chiesta": "Selfoss F.C.",
+"voce": "Selfoss F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Víkingur Ólafsvík": {
+"chiesta": "Víkingur Ólafsvík F.C.",
+"voce": "Víkingur Ólafsvík F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Leiknir Reykjavík": {
+"chiesta": "Leiknir Reykjavík",
+"voce": "Leiknir Reykjavík",
+"file": "Leiknirlogo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/29/Leiknirlogo.png/250px-Leiknirlogo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/29/Leiknirlogo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Grótta": {
+"chiesta": "Grótta F.C.",
+"voce": "Grótta F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Vestri": {
+"chiesta": "Íþróttafélagið Vestri",
+"voce": "Íþróttafélagið Vestri",
+"file": "Vestri_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/64/Vestri_logo.png/250px-Vestri_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/64/Vestri_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Afturelding": {
+"chiesta": "Ungmennafélagið Afturelding",
+"voce": "Ungmennafélagið Afturelding",
+"file": "Afturelding.JPG",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/48/Afturelding.JPG/120px-Afturelding.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/48/Afturelding.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"MYPA": {
+"chiesta": "Myllykosken Pallo −47",
+"voce": "Myllykosken Pallo −47",
+"file": "Myllykosken_Pallo_-47_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/92/Myllykosken_Pallo_-47_logo.svg/250px-Myllykosken_Pallo_-47_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/92/Myllykosken_Pallo_-47_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tampere United": {
+"chiesta": "Tampere United",
+"voce": "Tampere United",
+"file": "Tampere-United-logo-2016.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8e/Tampere-United-logo-2016.svg/250px-Tampere-United-logo-2016.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8e/Tampere-United-logo-2016.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Haka": {
+"chiesta": "FC Haka",
+"voce": "FC Haka",
+"file": "FC_Haka_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/44/FC_Haka_logo.svg/250px-FC_Haka_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/44/FC_Haka_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"AC Allianssi": {
+"chiesta": "AC Allianssi F.C.",
+"voce": "AC Allianssi F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"FC KooTeePee": {
+"chiesta": "FC KooTeePee F.C.",
+"voce": "FC KooTeePee F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"RoPS": {
+"chiesta": "Rovaniemen Palloseura",
+"voce": "Rovaniemen Palloseura",
+"file": "Rovaniemen_Palloseura_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/33/Rovaniemen_Palloseura_logo.svg/250px-Rovaniemen_Palloseura_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/33/Rovaniemen_Palloseura_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"TP-47": {
+"chiesta": "TP-47 F.C.",
+"voce": "TP-47 F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Honka": {
+"chiesta": "Honka F.C.",
+"voce": "Honka F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"FC Viikingit": {
+"chiesta": "FC Viikingit F.C.",
+"voce": "FC Viikingit F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"JJK": {
+"chiesta": "JJK Jyväskylä",
+"voce": "JJK Jyväskylä",
+"file": "FC_JJK.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a6/FC_JJK.svg/250px-FC_JJK.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a6/FC_JJK.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"HIFK": {
+"chiesta": "HIFK Fotboll",
+"voce": "HIFK Fotboll",
+"file": "HIFK-Jalkapallo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/HIFK-Jalkapallo.svg/250px-HIFK-Jalkapallo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/8/81/HIFK-Jalkapallo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"KTP": {
+"chiesta": "Kotkan Työväen Palloilijat",
+"voce": "Kotkan Työväen Palloilijat",
+"file": "FC_KTP_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/FC_KTP_logo.svg/250px-FC_KTP_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/a/ab/FC_KTP_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"PS Kemi Kings": {
+"chiesta": "PS Kemi Kings F.C.",
+"voce": "PS Kemi Kings F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"PK-35 Vantaa": {
+"chiesta": "PK-35 Vantaa F.C.",
+"voce": "PK-35 Vantaa F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"KPV": {
+"chiesta": "Kokkolan Palloveikot",
+"voce": "Kokkolan Palloveikot",
+"file": "Kokkolan_Palloveikot_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d7/Kokkolan_Palloveikot_logo.svg/250px-Kokkolan_Palloveikot_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d7/Kokkolan_Palloveikot_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"EIF": {
+"chiesta": "Ekenäs IF",
+"voce": "Ekenäs IF",
+"file": "Ekenäs_IF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a9/Eken%C3%A4s_IF_logo.svg/250px-Eken%C3%A4s_IF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a9/Eken%C3%A4s_IF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Nova Gorica": {
+"chiesta": "ND Gorica",
+"voce": "ND Gorica",
+"file": "ND_Gorica_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/26/ND_Gorica_logo.svg/250px-ND_Gorica_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/26/ND_Gorica_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Domžale": {
+"chiesta": "Domžale F.C.",
+"voce": "Domžale F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Drava Ptuj": {
+"chiesta": "NK Drava Ptuj",
+"voce": "NK Drava Ptuj (1933)",
+"file": "NK_Drava_Ptuj.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/58/NK_Drava_Ptuj.svg/250px-NK_Drava_Ptuj.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/58/NK_Drava_Ptuj.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Primorje Ajdovščina": {
+"chiesta": "NK Primorje",
+"voce": "NK Primorje",
+"file": "NK_Primorje.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/65/NK_Primorje.png/250px-NK_Primorje.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/65/NK_Primorje.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bela Krajina": {
+"chiesta": "Bela Krajina F.C.",
+"voce": "Bela Krajina F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Rudar Velenje": {
+"chiesta": "NK Rudar Velenje",
+"voce": "NK Rudar Velenje",
+"file": "NK_Rudar_Velenje.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/74/NK_Rudar_Velenje.svg/250px-NK_Rudar_Velenje.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/74/NK_Rudar_Velenje.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Interblock": {
+"chiesta": "Interblock F.C.",
+"voce": "Interblock F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Livar": {
+"chiesta": "Livar F.C.",
+"voce": "Livar F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Triglav Kranj": {
+"chiesta": "NK Triglav Kranj",
+"voce": "NK Triglav Kranj",
+"file": "NK_Triglav_Kranj.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2c/NK_Triglav_Kranj.svg/250px-NK_Triglav_Kranj.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2c/NK_Triglav_Kranj.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Zavrč": {
+"chiesta": "Zavrč F.C.",
+"voce": "Zavrč F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Krka": {
+"chiesta": "NK Krka",
+"voce": "NK Krka",
+"file": "NK_Krka.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/25/NK_Krka.png/250px-NK_Krka.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/25/NK_Krka.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Krško": {
+"chiesta": "NK Krško",
+"voce": "NK Krško Posavje",
+"file": "NK_Krsko_Posavje.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bb/NK_Krsko_Posavje.svg/250px-NK_Krsko_Posavje.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/bb/NK_Krsko_Posavje.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ankaran": {
+"chiesta": "Ankaran F.C.",
+"voce": "Ankaran F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Tabor Sežana": {
+"chiesta": "NK Tabor Sežana",
+"voce": "NK Tabor Sežana",
+"file": "NK_Tabor_Sežana_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/NK_Tabor_Se%C5%BEana_logo.svg/250px-NK_Tabor_Se%C5%BEana_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/47/NK_Tabor_Se%C5%BEana_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rogaška": {
+"chiesta": "NK Rogaška",
+"voce": "NK Rogaška",
+"file": "NK_Rogaška_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d6/NK_Roga%C5%A1ka_logo.svg/250px-NK_Roga%C5%A1ka_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d6/NK_Roga%C5%A1ka_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 }
 }
