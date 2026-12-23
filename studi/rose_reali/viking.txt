@@ -1,0 +1,27 @@
+Arild Østbø|NOR|1991-04-19|P|||14 13 9 1 1 1 13 15|19|Goalkeeper|
+Ľubomír Belko|SVK|2002-02-04|P|||14 12 10 1 1 1 14 11|11|Goalkeeper|
+Jonas Hetland|NOR|2007-03-01|P|||11 7 6 1 1 1 11 10||inventato|R
+Henrik Heggheim|NOR|2001-04-22|D||C|1 15 12 11 11* 13 15 14|29 g10|Centre-back|
+Henrik Falchener|NOR|2003-05-08|D||C|1 14 11 10 7 13 16* 12|23 g2|Centre-back|
+Jesper Daland|NOR|2000-01-06|D||C|1 13 11 9 6 12 15 13|7|Centre-back|
+Anders Bærtelsen|DEN|2000-05-09|D||C|1 13 12 10 5 12 14 12|11|Centre back|
+Martin Ove Roseth|NOR|1998-07-10|D||C|1 12 10 8 6 11 15 12||Centre-back|
+Viljar Vevatne|NOR|1994-12-07|D||C|1 13 10 9 5 11 14 14|6|Defender|
+Kristoffer Haugen|NOR|1994-02-21|D|C|S|1 14 14 12 10 14 12 14|21 g4|Left-back|
+Vetle Auklend|NOR|2005-03-22|D|C|S|1 12 14 12 7 16 12 12|21|Left-back|
+Herman Haugen|NOR|2000-04-25|D|C|D|1 13 14 11 8 15 13 13|23|Right-back|
+Sondre Bjørshol|NOR|1994-04-30|D||D|1 12 12 11 8 15 12 13|12 g1|Right-back|
+Gianni Stensness|AUS|1999-02-07|C|D|C|1 17 14 11 11 14 16 15|28 g6|Defensive midfielder, Centre-back|
+Joe Bell|NZL|1999-04-27|C||C|1 17 16* 12 9 11 12 16|23|Defensive midfielder|
+Kristoffer Askildsen|NOR|2001-01-09|C|A|C|1 12 16 14 13 12 16 13|26 g6|Midfielder|
+Simen Kvia-Egeskog|NOR|2003-05-26|C|A|C|1 11 16 15 16 16 14 14|30 g9|Midfielder|
+Henrik Bjørdal|NOR|1997-02-04|C|A|C|1 11 15 15 13 12 12 12|12 g3|Midfielder|
+Tobias Moi|NOR|2006-03-03|C|A|CD|1 10 16 15 11 14 10 12|23 g1|Midfielder|
+Jakob Segadal Hansen|NOR|2005-06-16|C||C|1 11 15 12 9 12 11 11|12|Midfielder|
+Zlatko Tripić|NOR|1992-12-02|A|C|S|1 7 17* 16 14 10 12 16|28 g8|Winger|S
+Peter Christiansen|DEN|1999-12-02|A||C|1 6 10 14 17* 14 15 14|29 g21|Striker|S
+Erik Botheim|NOR|2000-01-10|A||C|1 6 12 13 16 13 13 12|12 g6|Forward|
+Niklas Fuglestad|NOR|2006-05-20|A|C|D|1 7 12 15 12 16 10 11|22 g4|MF|
+Veton Berisha|NOR|1994-04-13|A||CS|1 7 11 13 14 12 12 13|3 g2|Forward|
+Amin Cosic|ISL|2005-10-27|A||S|1 6 11 14 11 16 9 10|8|Left winger|
+Even Sørbø|NOR|2008-04-01|A|C|D|1 6 10 12 10 14 9 10||inventato|

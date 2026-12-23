@@ -1,0 +1,26 @@
+Mateusz Lis|POL|1997-02-27|P|||15 11 9 1 1 1 14 13|14|Goalkeeper|
+Karl-Johan Johnsson|SWE|1990-01-28|P|||13 11 9 1 1 1 13 14|0|Goalkeeper|
+Wiktor Obremski|POL|2008-03-08|P|||11 7 6 1 1 1 12 10|0||R
+Joel Pereira|POR|1996-09-28|D|C|D|1 14 16* 13 9 14 12 14|13+1|Right-back|
+Robert Gumny|POL|1998-06-04|D||D|1 14 12 11 9 14 12 12|2+7 g1|Right-back|
+Michał Gurgul|POL|2006-01-30|D|C|S|1 14 14 12 9 14 14 13|13+1 g1|Left-back|
+João Moutinho|POR|1998-01-12|D|C|S|1 13 14 12 7 13 11 12|1|Defender|
+Terry Yegbe|GHA|2001-01-25|D||C|1 14 10 9 7 13 17* 12|7+1|Centre-back|
+Mateusz Skrzypczak|POL|2000-08-22|D|C|C|1 14 12 9 7 12 14 15|12|Centre-back, Defensive midfielder|
+Wojciech Mońka|POL|2007-01-18|D||C|1 14 12 11 5 13 14 12|9+1|Centre-back|
+Alex Douglas|SWE|2001-08-17|D||C|1 13 10 9 5 13 13 11|0|Centre-back|
+Antoni Kozubal|POL|2004-08-18|C||C|1 14 16* 14 11 12 11 14|9+1 g2|Midfielder|
+Radosław Murawski|POL|1994-04-22|C||C|1 18 14 11 7 10 14 16*|12+2|Midfielder|
+Gustav Berggren|SWE|1997-09-07|C||C|1 15 15 11 9 12 13 14|2+7|Central midfielder|
+Filip Jagiełło|POL|1997-08-08|C|A|C|1 12 15 13 11 12 11 12|7+5 g1|Midfielder|
+Pablo Rodríguez|ESP|2001-08-04|C|A|C|1 9 18 16* 14 14 10 12|10+2 g6|Attacking midfielder|
+Leo Bengtsson|SWE|1998-05-26|C|A|SD|1 10 15 14 12 15 11 13|6+4 g1|Midfielder|
+Karol Delikat|POL|2008-03-11|C|A|C|1 10 12 12 10 12 10 10|0+1 g1||
+Patrik Wålemark|SWE|2001-10-14|A|C|DS|1 7 14 16* 14 15 11 12|11+2 g7|Winger, attacking midfielder|S
+Luis Palma|HON|2000-01-17|A|C|S|1 8 13 14 15* 14 12 11|6+7 g2|Winger|
+Ali Gholizadeh|IRN|1996-03-10|A|C|D|1 8 13 16* 11 14 8 11|0|Forward, winger|
+Allahyar Sayyadmanesh|IRN|2001-06-29|A||SC|1 8 11 13 13 16 13 13|6+2 g5|Forward, winger|
+Daniel Håkans|FIN|2000-10-26|A||SD|1 9 12 12 12 16 10 12|1+6|Winger|
+Mikael Ishak|SWE|1993-03-31|A||C|1 6 12 14 16* 10 15 17*|6+3 g3|Forward|S
+Yannick Agnero|CIV|2003-02-20|A||C|1 6 10 10 14 14 16 11|7+7 g5|Forward|
+Wojciech Szymczak|POL|2008-01-05|A||C|1 6 8 9 11 12 12 10|0+2||
