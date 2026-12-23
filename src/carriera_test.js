@@ -1,6 +1,6 @@
 // Prove della carriera, divise in 4 processi alla volta. Uso: node carriera_test.js [stagioni per squadra=60] [parte: p, r, e, 0-7]
 // 1) peso delle scelte sul gioco vero; 2) obiettivi, esoneri; 3) salvataggio a metà partita
-"use strict";
+"use strict";require("./manager.js").auto.si=true;
 const E=require("./engine.js"),World=require("./world.js"),C=require("./carriera.js"),L=require("./leagues.js")(),F=require("./blasone.json").fuori;
 const N=+(process.argv[2]||60),cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,c)=>{console.log((c?"ok  ":"KO  ")+n);if(!c)ko++};
 const Z=process.argv[3];

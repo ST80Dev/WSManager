@@ -642,6 +642,8 @@ function passa(W,id,da,a,vivaio){
   nuova_(A,a,function(G){if(a!==io){var w=G.filter(function(x){return x.r===g.r}).sort(function(x,y){return x.v-y.v})[0];if(w)G=G.filter(function(x){return x!==w})}G.push(g);return G});
   if(io===da||io===a)misura(W,io);var V=vicine(W);if(!V[a])sana(g);[da,a].forEach(function(n){if(V[n])giorno(W.rose[n],T[n].t,diCoppa(W,T[n].id,W.pr))});return true;
 }
+/* l'utente ha cambiato club a stagione in corso: chi ora è lontano perde acciacchi e squalifiche, come in annata */
+function cambiata(W){if(!W.rose)return;var V=vicine(W);for(var n in W.rose)if(!V[n])W.rose[n].g.forEach(sana);forze(W)}
 /* annata nuova, dopo World.prossima: un anno in più, ritiri, giovani e pochi cambi. Chi entra nelle serie riceve una rosa, chi esce la perde */
 var QUOTA_GIOV=.5; /* quanta parte della crescita imprevista dei titolari giovani resta alla squadra: il resto lo pagano i compagni */
 function annata(W,LEGHE){
@@ -692,6 +694,6 @@ function controlla(W){
   return null;
 }
 return {mezza:mezza,passa:passa,noto:noto,precisione:precisione,vista:vista,misura:misura,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
-  vicine:vicine,proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
+  vicine:vicine,cambiata:cambiata,proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./reali.js"):Reali);
 if(typeof module!=="undefined")module.exports=Campo;

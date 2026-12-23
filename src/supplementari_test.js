@@ -1,5 +1,5 @@
 // Prove di supplementari e rigori giocati a tratti. Uso: node supplementari_test.js [prove=3000] [seme=21]
-"use strict";
+"use strict";require("./manager.js").auto.si=true;
 const E=require("./engine.js"),World=require("./world.js"),C=require("./carriera.js"),Q=require("./coppe.js"),Stat=require("./partita_stat.js"),L=require("./leagues.js")(),F=require("./blasone.json").fuori;
 const N=+(process.argv[2]||3000),cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,c)=>{console.log((c?"ok  ":"KO  ")+n);if(!c)ko++},som=a=>a.reduce((x,y)=>x+y,0);
 /* porta la partita in corso al 90' in parità, contando l'andata */

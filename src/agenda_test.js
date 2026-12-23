@@ -1,5 +1,5 @@
 // Prove dell'agenda: ogni partita dell'utente compare una volta, nella settimana giusta e col risultato vero; le settimane avanzano una alla volta
-"use strict";
+"use strict";require("./manager.js").auto.si=true;
 const L=require("./leagues.js")(),F=require("./blasone.json").fuori,W_=require("./world.js"),C=require("./carriera.js"),A=require("./agenda.js"),Coppe=require("./coppe.js");
 let ko=0;const ok=(n,c,x="")=>{console.log((c?"ok  ":"KO  ")+n+" "+x);if(!c)ko++};
 const err={},no=(k,x)=>{err[k]=err[k]||x},tipi={};let sett=0,eu=0,vuote=0,doppie=0,note=0;

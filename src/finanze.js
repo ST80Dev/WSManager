@@ -40,6 +40,7 @@ function sponsor(F){return F.spb*(1+.03*F.x.tab)}
 /* stipendio annuo di un giocatore: dipende dalla bravura, non dal prezzo. Dopo una retrocessione scende verso il livello della serie, ma mai sotto il 60% */
 function stipendio(g,L,sce){var v=mercato().base(g.v)/1e6,x=.9e6*Math.pow(v,v>=1?.65:.75);if(!sce)return x;v=mercato().base(LEV(L))/1e6;return Math.max(.6*x,Math.min(x,1.35e6*Math.pow(v,v>=1?.65:.75)))}
 function LEV(L){return ROSA().LIV(L.level)}
+function MAN(){return typeof module!=="undefined"?require("./manager.js"):Manager}
 function ROSA(){return typeof module!=="undefined"?require("./rosa.js"):Rosa}
 function stipendi(W,LEGHE){var R=W.rose&&W.rose[W.mio.n],q=squadra(W);return R?R.g.reduce(function(a,g){return a+stipendio(g,LEGHE[q.id],W.mio.fin&&W.mio.fin.sce)},0):0}
 function gestione(W,LEGHE){return log(LEGHE[squadra(W).id].level,LIV,GEST)*(inEuropa(W)?1.25:1)}
@@ -147,9 +148,11 @@ function nuovo(W,LEGHE){
   var F=W.mio.fin={ver:2,n:W.mio.n,s:W.sett,cassa:0,T:T,f:0,l:I.l,x:I.x,pr:{},lav:[],pre:null,spb:0,sce:0,mov:{},prec:null,ult:null,ap:0};
   F.er=Math.round(Math.max(0,posti(F)-1.2*T));var A=fasce(F,1);ORF.forEach(function(b){F.pr[b]=Math.max(1,Math.round(giusto(F,L,b,A)))});
   /* sponsor: quanto serve perché, coi giocatori di partenza, un anno normale chiuda con un utile piccolo; poi seguono i risultati */
-  var a=annoTipo(W,LEGHE),x=posto(W,LEGHE),w=-a.sti,eu=!inEuropa(W)?0:L.level>70&&x.p<=4?8e6:L.level>55?4e6:0;
-  F.spb=Math.round(Math.max(.12*w,1.06*w-a.ges-a.man-a.tv-a.big-a.neg-a.pre-eu)/(1+.03*F.x.tab));F.cassa=Math.round(.22*w);F.ap=F.cassa;return F;
+  var a=annoTipo(W,LEGHE),x=posto(W,LEGHE),w=-a.sti,sal=MAN().salute(W,W.mio.n),pro=MAN().PROG[MAN().progetto(W,LEGHE,W.mio.n,sal).k].c,eu=!inEuropa(W)?0:L.level>70&&x.p<=4?8e6:L.level>55?4e6:0;
+  F.spb=Math.round(Math.max(.12*w,(1.06+.05*sal)*w-a.ges-a.man-a.tv-a.big-a.neg-a.pre-eu)/(1+.03*F.x.tab));F.cassa=Math.round((.22+.15*sal+pro)*w);F.ap=F.cassa;return F;
 }
+/* finanze che l'utente troverebbe arrivando adesso nel club n. Non modifica nulla */
+function stima(W,LEGHE,n){var V={};for(var k in W)V[k]=W[k];V.mio={n:n};return nuovo(V,LEGHE)}
 function assicura(W,LEGHE){
   if(!W.mio||!squadra(W))return;var V=W.mio.fin;if(V&&V.ver===2&&V.n===W.mio.n)return;nuovo(W,LEGHE);
   if(V&&V.ver!==2&&V.n===W.mio.n){var F=W.mio.fin;["cassa","T","l","x","lav","er","ap"].forEach(function(k){if(V[k]!==undefined)F[k]=V[k]})} /* prima versione: restano cassa, stadio e tifosi */
@@ -208,6 +211,6 @@ function controlla(W){
 }
 /* 1,2 mln €; 850 mila €; 2.500 € */
 function scrivi(x){var a=Math.abs(x),s=x<0?"−":"";return s+(a>=999500?(a/1e6).toFixed(a<1e8?1:0).replace(".",",").replace(",0","")+" mln €":a>=1e4?Math.round(a/1e3)+" mila €":String(Math.round(a)).replace(/(\d)(\d{3})$/,"$1.$2")+" €")}
-return {vero:vero,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,previsione:previsione,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
+return {vero:vero,stima:stima,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,previsione:previsione,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./agenda.js"):Agenda,typeof module!=="undefined"?require("./stadi.js"):Stadi);
 if(typeof module!=="undefined")module.exports=Finanze;

@@ -1,5 +1,5 @@
 // Prove di assist e portieri su stagioni intere di un paese. Uso: node assist_test.js [stagioni=2]
-"use strict";
+"use strict";require("./manager.js").auto.si=true;
 const World=require("./world.js"),C=require("./carriera.js"),Rosa=require("./rosa.js"),L=require("./leagues.js")(),F=require("./blasone.json").fuori;
 let ko=0;const ok=(n,c)=>{console.log((c?"ok  ":"KO  ")+n);if(!c)ko++},N=+process.argv[2]||2,cl=x=>JSON.parse(JSON.stringify(x));
 const m=a=>a.reduce((x,y)=>x+y,0)/a.length,cor=(a,b)=>{const x=m(a),y=m(b);let s=0,u=0,v=0;a.forEach((q,i)=>{s+=(q-x)*(b[i]-y);u+=(q-x)**2;v+=(b[i]-y)**2});return s/Math.sqrt(u*v)};

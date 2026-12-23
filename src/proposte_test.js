@@ -1,5 +1,5 @@
 // Prove dei cambi proposti quando si cambia atteggiamento. Uso: node proposte_test.js
-"use strict";
+"use strict";require("./manager.js").auto.si=true;
 const S="./", World=require(S+"world.js"),C=require(S+"carriera.js"),L=require(S+"leagues.js")(),F=require(S+"blasone.json").fuori;
 const cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,c)=>{console.log((c?"ok  ":"KO  ")+n);if(!c)ko++};
 // proposte: solo moduli veri, anche tornando all'equilibrio; con l'assetto di partenza un cambio uomo per uomo
