@@ -2267,7 +2267,7 @@ var LIV=[-26,39.7,55.1,74.8,84.7],QUOTA=[26e3,.45e6,2.6e6,16e6,38e6],P3=[4,7,11,
 var BX=[-60,-26,0,20,40,47,60,71,80,90,100],BY=[500,800,1500,2200,4500,7500,14000,25000,40000,68000,88000];
 var NEOP=[.6,.8,1],INT={1:.05,2:.10},TETTO=70000;
 var EU={CL:{FC:3e6,vit:.5e6,OT:2e6,QF:3e6,SF:4e6,FI:4e6,v:5e6},EL:{FC:1e6,vit:.2e6,OT:.8e6,QF:1.2e6,SF:1.6e6,FI:1.6e6,v:2.2e6},CO:{FC:.4e6,vit:.1e6,OT:.3e6,QF:.5e6,SF:.6e6,FI:.7e6,v:.9e6}},PREL=2e4,TPREL=["Q1","Q2","Q3","PO"];
-var VOCI=[["quota","Quota della società"],["big","Biglietti"],["neg","Negozi"],["spo","Sponsor e suite"],["pre","Premi"],["pst","Prestito"],["ges","Costi di gestione"],["lav","Lavori allo stadio"],["rat","Rate del prestito"]];
+var VOCI=[["quota","Quota della società"],["big","Biglietti"],["neg","Negozi"],["spo","Sponsor e suite"],["pre","Premi"],["ces","Cessioni"],["pst","Prestito"],["ges","Costi di gestione"],["acq","Acquisti"],["lav","Lavori allo stadio"],["rat","Rate del prestito"]];
 function lim(x,a,b){return x<a?a:x>b?b:x}
 function log(x,X,Y){var n=X.length-1,i=0;if(x<=X[0])return Y[0];if(x>=X[n])return Y[n];while(x>X[i+1])i++;return Y[i]*Math.pow(Y[i+1]/Y[i],(x-X[i])/(X[i+1]-X[i]))}
 function squadra(W){var q=World&&Agenda.trova(W,W.mio.n);return q&&{id:q.id,t:W.leghe[q.id].teams[q.i]}}
@@ -2385,7 +2385,7 @@ function controlla(W){
 }
 /* 1,2 mln €; 850 mila €; 2.500 € */
 function scrivi(x){var a=Math.abs(x),s=x<0?"−":"";return s+(a>=999500?(a/1e6).toFixed(a<1e8?1:0).replace(".",",").replace(",0","")+" mln €":a>=1e4?Math.round(a/1e3)+" mila €":String(Math.round(a)).replace(/(\d)(\d{3})$/,"$1.$2")+" €")}
-return {LATI:LATI,ORD:ORD,EXTRA:EXTRA,VOCI:VOCI,INT:INT,posti:posti,stelle:stelle,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,lavori:lavori,costruisci:costruisci,prezzo:prezzo,quota:quota,gestione:gestione,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
+return {muovi:muovi,LATI:LATI,ORD:ORD,EXTRA:EXTRA,VOCI:VOCI,INT:INT,posti:posti,stelle:stelle,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,lavori:lavori,costruisci:costruisci,prezzo:prezzo,quota:quota,gestione:gestione,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
 })(Engine,World,Agenda);
 
 /* Disegno dello stadio in assonometria, a pezzi: rustico in piccolo, arena con gli anelli. Aspetto deciso in docs/FINANZE.md, prova in studi/stadio/bozza.html.
