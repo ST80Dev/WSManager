@@ -152,3 +152,8 @@ Hajduk Split|CRO_1|4-3-3|18 11
 Heart of Midlothian|SCO_1|4-3-3|17 17
 Young Boys|SUI_1|4-3-3|16 15
 Malmö|SWE_1|4-3-3|19 11
+Bahia|BRA_A|4-3-3|9 3
+Athletico Paranaense|BRA_A|4-3-3|6 9
+Santos|BRA_A|4-3-3|12 4
+Atlético Mineiro|BRA_A|4-3-3|14 2
+São Paulo|BRA_A|4-3-3|17 1
