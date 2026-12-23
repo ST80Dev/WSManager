@@ -25,50 +25,35 @@ Juventus|Manuel Locatelli|1 18 19 17 12 11 14 14
 Olympiacos|Lorenzo Pirola|1 16 14 11 9 12 17 13
 Paris FC|Diego Coppola|1 16 9 9 9 11 18 13
 Nottingham Forest|Nicolò Savona|1 16 11 11 10 14 15 12
-Manchester United|Youri Tielemans|1 16 20 18 17 9 15 14
 Napoli|Kevin De Bruyne|1 12 20 20 18 11 13 16
-Real Madrid|Trent Alexander-Arnold|1 15 20 18 16 16 15 12
 Chelsea|Emiliano Martínez|18 14 11 1 1 1 16 18
 Barcelona|Frenkie de Jong|1 17 20 20 9 15 14 14
 Manchester United|Bruno Fernandes|1 15 20 19 19 14 14 18
-Manchester United|Kobbie Mainoo|1 16 17 19 12 15 13 14
 Barcelona|Anthony Gordon|1 11 15 16 16 19 14 16
 Arsenal|Eberechi Eze|1 11 15 19 17 16 13 13
 Chelsea|Jordan Henderson|1 19 19 15 12 8 12 19
 Tottenham Hotspur|Dominic Solanke|1 12 15 16 15 14 17 14
-Juventus|Randal Kolo Muani|1 7 15 15 15 19 17 12
 Paris Saint-Germain|Warren Zaïre-Emery|1 18 17 16 11 16 18 14
-Paris Saint-Germain|Lucas Chevalier|18 13 16 1 1 1 14 9
 Real Madrid|Ibrahima Konaté|1 17 12 10 7 16 19 12
 Real Madrid|Eduardo Camavinga|1 18 16 18 11 17 16 13
-Paris Saint-Germain|Maghnes Akliouche|1 12 18 17 17 18 14 11
 Chelsea|Malo Gusto|1 16 17 14 8 17 13 14
 Crystal Palace|Jean-Philippe Mateta|1 6 11 13 19 15 19 14
 Paris Saint-Germain|Lucas Hernandez|1 18 11 11 7 14 17 15
 Liverpool|Bradley Barcola|1 8 15 19 17 19 11 13
-Paris Saint-Germain|Fabián Ruiz|1 19 18 17 15 11 18 12
 Real Sociedad|Mikel Oyarzabal|1 9 16 16 19 14 14 18
 Paris Saint-Germain|Ferran Torres|1 10 14 17 18 16 12 13
 Crystal Palace|Yeremy Pino|1 10 15 18 16 16 9 14
 Real Sociedad|Carlos Soler|1 16 18 16 14 12 12 15
 Real Sociedad|Álex Remiro|18 14 14 1 1 1 13 14
-Juventus|Nick Woltemade|1 6 15 19 15 11 18 12
-Real Madrid|Antonio Rüdiger|1 15 15 10 10 15 19 16
 Bayern München|Serge Gnabry|1 9 16 17 17 16 14 11
 Barcelona|Karim Adeyemi|1 7 15 17 15 20 13 10
-Manchester United|Diogo Dalot|1 16 15 15 12 15 15 13
 Barcelona|João Cancelo|1 16 16 17 13 16 14 12
-Juventus|Francisco Conceição|1 9 15 19 13 19 8 14
-Fiorentina|Pedro Gonçalves|1 8 18 17 16 14 9 11
-Tottenham Hotspur|Xavi Simons|1 13 19 17 18 19 11 10
-Juventus|Teun Koopmeiners|1 16 18 15 15 13 16 12
 Napoli|Noa Lang|1 6 17 17 13 17 10 12
 Twente|Wout Weghorst|1 11 15 14 17 9 18 18
 Roma|Marten de Roon|1 18 17 13 11 13 17 17
 Liverpool|Federico Chiesa|1 8 14 16 16 16 12 15
 Napoli|Matteo Politano|1 12 16 18 13 16 9 14
 Como|Samuele Ricci|1 19 17 16 9 13 14 13
-Fiorentina|Nicolò Fagioli|1 14 19 18 12 12 10 11
 Fulham|Timothy Castagne|1 17 12 11 10 15 15 14
 Milan|Alexis Saelemaekers|1 16 16 16 13 16 14 14
 Sunderland|Malick Fofana|1 7 13 18 14 19 10 11
@@ -76,18 +61,13 @@ Sunderland|Thomas Meunier|1 18 11 11 11 10 16 13
 Barcelona|Dominik Livaković|16 15 12 1 1 1 16 14
 PSV Eindhoven|Ivan Perišić|1 12 17 16 14 11 13 19
 Como|Martin Baturina|1 10 19 18 15 17 11 13
-Fiorentina|Marin Pongračić|1 17 13 11 5 13 16 8
 Crystal Palace|Jørgen Strand Larsen|1 7 15 15 16 13 19 12
 Fulham|Oscar Bobb|1 9 15 18 14 16 10 12
 Genoa|Leo Østigård|1 15 11 9 11 12 18 17
 Sassuolo|Kristian Thorstvedt|1 14 16 14 14 14 17 13
-Tottenham Hotspur|Richarlison|1 11 12 15 17 14 18 14
 Real Madrid|Endrick|1 7 11 16 18 16 16 12
 Barcelona|Gabriel Jesus|1 13 15 17 15 15 15 17
-Juventus|Douglas Luiz|1 15 19 17 13 13 15 11
 Flamengo|Danilo|1 19 15 11 8 10 15 16
-Manchester United|Lisandro Martínez|1 19 19 15 9 12 12 17
-Juventus|Nico González|1 12 13 17 14 16 16 15
 Lyon|Nicolás Tagliafico|1 18 14 11 10 13 14 19
 Roma|Nahuel Molina|1 15 18 17 14 17 14 13
 Real Betis|Giovanni Lo Celso|1 14 18 18 18 12 13 14
@@ -182,3 +162,23 @@ River Plate|Ángel Correa|1 7 16 17 15 14 12 14
 Rosario Central|Ángel Di María|1 6 17 19 15 9 9 16
 Fluminense|Luciano Acosta|1 10 20 20 17 13 8 12
 Racing Club|Adrián Martínez|1 7 11 14 16 15 17 17
+Manchester United|Lisandro Martínez|1 18 19 14 9 11 12 17
+Manchester United|Youri Tielemans|1 16 19 17 16 10 14 13
+Manchester United|Diogo Dalot|1 16 14 14 12 14 15 13
+Manchester United|Kobbie Mainoo|1 16 17 19 12 14 12 14
+Paris Saint-Germain|Fabián Ruiz|1 18 17 17 14 11 17 12
+Paris Saint-Germain|Lucas Chevalier|17 13 15 1 1 1 13 9
+Paris Saint-Germain|Maghnes Akliouche|1 12 18 17 16 17 13 11
+Tottenham Hotspur|Xavi Simons|1 12 19 17 17 18 10 10
+Tottenham Hotspur|Richarlison|1 11 11 15 16 13 17 14
+Fiorentina|Pedro Gonçalves|1 8 17 16 16 13 9 11
+Fiorentina|Marin Pongračić|1 16 12 10 5 12 16 8
+Fiorentina|Nicolò Fagioli|1 14 19 18 12 11 9 11
+Real Madrid|Antonio Rüdiger|1 15 14 10 10 15 18 16
+Real Madrid|Trent Alexander-Arnold|1 15 20 17 16 15 14 12
+Juventus|Teun Koopmeiners|1 16 18 15 14 12 15 12
+Juventus|Randal Kolo Muani|1 7 14 15 15 18 16 12
+Juventus|Nick Woltemade|1 6 14 19 15 10 17 12
+Juventus|Douglas Luiz|1 14 19 16 13 12 15 11
+Juventus|Francisco Conceição|1 9 14 19 13 18 8 14
+Juventus|Nico González|1 12 13 16 14 15 16 15
