@@ -74,7 +74,7 @@ META.NOR_1.formula="poule";META.ARG_1.season=META.USA_1.season="2026";
 META.USA_1.gironi=["Eastern Conference","Western Conference"];META.USA_1.est=["Atlanta United","Charlotte","Chicago Fire","FC Cincinnati","Columbus Crew","D.C. United","Inter Miami","Montréal","Nashville SC","New England Revolution","New York City","New York Red Bulls","Orlando City","Philadelphia Union","Toronto FC"];
 }
 // freno: i divari di forza non superano quelli di partenza (world.js, prossima); senza, la prima squadra si gonfiava anno dopo anno
-for(const k of ["ESP_1","GER_1","POR_1","NED_1"])META[k].freno=true;
+for(const k of ["ESP_1","GER_1","POR_1","NED_1","ARG_1","USA_1"])META[k].freno=true;
 META.NED_2=EUR("Eerste Divisie","Olanda","ENG",1.5,1.25,ENGZ.promo(2,8),99); // nessuna retrocessione
 {const X=require("./eur_data.js");for(const id of Object.keys(META))if(X[id+"_26"]){const r=X[id+"_26"].rows,p=r.map(t=>t[4]);
   META[id].real={season:/^(NOR|ARG|USA)/.test(id)?"2025":"2025-26",gpm:+(2*r.reduce((s,t)=>s+t[2],0)/r.reduce((s,t)=>s+t[1],0)).toFixed(2),champ:Math.max(...p),last:Math.min(...p)};}}
