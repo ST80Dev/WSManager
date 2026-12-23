@@ -95,3 +95,16 @@ Strasbourg|FRA_1|4-3-3
 Auxerre|FRA_1|4-3-3
 Angers|FRA_1|4-4-2
 Le Havre|FRA_1|4-3-3
+PSV Eindhoven|NED_1|4-3-3
+Ajax|NED_1|4-3-3|3 1
+Twente|NED_1|4-3-3
+Feyenoord|NED_1|4-3-3
+AZ|NED_1|4-3-3
+Porto|POR_1|4-3-3
+Benfica|POR_1|4-4-2
+Sporting CP|POR_1|3-4-3
+Braga|POR_1|3-4-3
+Flamengo|BRA_A|4-4-2|2 0
+Palmeiras|BRA_A|4-3-3
+Cruzeiro|BRA_A|4-4-2
+Fluminense|BRA_A|4-3-3

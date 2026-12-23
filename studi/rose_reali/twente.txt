@@ -1,0 +1,26 @@
+Lars Unnerstall|GER|1990-07-20|P|||16 11 10 1 1 1 14 14||Goalkeeper|S
+Joël Drommel|NED|1996-11-16|P|||14 11 11 1 1 1 14 11||Goalkeeper|
+Remko Pasveer|NED|1983-11-08|P|||12 11 12 1 1 1 9 16*||Goalkeeper|R
+Yannick Gerritsen|NED|2006-01-01|P|||11 8 8 1 1 1 11 8|||R
+Bart van Rooij|NED|2001-05-26|D|C|D|1 15 15 13 10 15 13 13||Right-back|S
+Robin Pröpper|NED|1993-09-23|D||C|1 16 13 10 9 11 15 15||Centre-back|S
+Max Bruns|NED|2002-11-06|D|C|C|1 16 11 10 11 10 15 13||Centre-back|
+Ruud Nijstad|NED|2008-01-17|D||CS|1 15 13 12 8 14 14 11||Defender|S
+Stav Lemkin|ISR|2003-04-02|D||C|1 14 11 9 6 13 16 11||Center-back|
+Juliën Mesbahi|MAR|2006-01-31|D||C|1 13 10 8 5 12 14 10||Centre-back|R
+Aske Adelgaard|DEN|2003-11-10|D||S|1 14 10 11 7 14 13 11||Left-back|
+Krzysztof Kurowski|POL|2006-08-29|D|C|S|1 12 13 12 7 17 12 10||Left-back|S
+Michał Rosiak|POL|2005-10-12|D|C|DC|1 14 12 11 8 14 13 11||Defender, midfielder|
+Ramiz Zerrouki|ALG|1998-05-26|C||C|1 17 17 14 9 11 13 15||Central midfielder|S
+Thomas van den Belt|NED|2001-06-18|C||C|1 15 15 13 10 12 12 13||Midfielder|
+Daouda Weidmann|FRA|2003-05-04|C||C|1 15 14 14 12 14 16 11||Midfielder|S
+Kristian Hlynsson|ISL|2004-01-23|C|A|C|1 11 16 15 14 14 14 11||Midfielder|S
+Younes Taha|MAR|2002-11-27|C|A|CS|1 10 15 16 12 15 10 10||Midfielder|
+Gijs Besselink|NED|2004-06-16|C||C|1 15 13 12 9 12 12 11||Midfielder|
+Sondre Ørjasæter|NOR|2003-11-28|A|C|SD|1 9 13 16 12 16 11 11||Winger|S
+Daan Rots|NED|2001-07-25|A|C|D|1 9 12 15 14 15 10 12||Winger|S
+Marko Pjaca|CRO|1995-05-06|A|C|S|1 8 12 15 11 12 12 11|g4|Winger|
+Naci Ünüvar|TUR|2003-06-13|A|C|SC|1 7 12 15 10 13 7 9||Winger, attacking midfielder|
+Wout Weghorst|NED|1992-08-07|A||C|1 11 15 14 16* 9 18* 18*|g9|Striker|S
+Lucas Vennegoor of Hesselink|NED|2006-03-14|A||C|1 6 9 10 12 12 17 10||Forward|
+Filip Thorvaldsen|NOR|2006-04-15|A||C|1 6 9 11 11 14 12 10||Forward|

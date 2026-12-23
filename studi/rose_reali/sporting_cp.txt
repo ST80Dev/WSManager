@@ -1,0 +1,29 @@
+Rui Silva|POR|1994-02-07|P|||17* 14 14 1 1 1 15 15|8|Goalkeeper|S
+Kaique Pereira|BRA|2003-04-16|P|||16 11 14 1 1 1 15 11|6|Goalkeeper|
+Diego Callai|BRA|2004-07-18|P|||13 11 11 1 1 1 14 11|0|Goalkeeper|R
+Francisco Silva|POR|2005-11-20|P|||12 11 12 1 1 1 13 10|0|Goalkeeper|R
+Gonçalo Inácio|POR|2001-08-25|D||CS|1 17* 17* 13 10 17 15 15|13 g2|Centre-back|S
+Zeno Debast|BEL|2003-10-24|D|C|CD|1 18 17* 14 10 14 12 12|5|Centre-back, defensive midfielder|
+Eduardo Quaresma|POR|2002-03-02|D||CD|1 16 12 13 7 17 15 13|6+2|Centre-back|S
+Ibrahima Ba|SEN|2005-05-26|D||C|1 15 11 9 5 15 16 11|3+1|Centre-back|
+Eduardo Felicíssimo|POR|2007-01-08|D|C|C|1 15 15 11 7 12 14 12|1|Defensive midfielder|
+Iván Fresneda|ESP|2004-09-28|D|C|D|1 16 14 13 10 17 14 15|12+2|Right-back, Wing-back|S
+Georgios Vagiannidis|GRE|2001-09-12|D|C|D|1 16 15 14 8 16 12 13|3+4|Right-back|
+Moncef Zekri|MAR|2008-09-20|D||S|1 13 12 13 7 16 12 11|0|Left-back|
+Nuno Santos|POR|1995-02-13|D|A|S|1 14 18 14 13 13 13 14|0|Winger, wing-back|
+Rodrigo Dias|POR|2005-07-12|D||S|1 14 12 11 6 14 12 11|1|Left back|R
+Maximiliano Araújo|URU|2000-02-15|C|D|S|1 16 15 17 15 17* 15 18*|12+1 g2|Left-back, left midfielder|S
+Sergi Altimira|ESP|2001-08-25|C||C|1 18 17 15 10 14 15 15|14 g1|Defensive midfielder|S
+Silas Andersen|DEN|2004-06-13|C||C|1 17 17 14 11 12 16 13|6+6|Midfielder|
+Issa Doumbia|ITA|2003-10-16|C||C|1 17 15 15 15 16 17 14|11+2|Midfielder|S
+João Simões|POR|2007-01-06|C||C|1 15 15 15 11 15 15 14|2+3|Midfielder|
+Pedro Lima|BRA|2003-03-27|C||C|1 17 15 14 11 14 16 12|1+3 g1|Defensive midfielder|
+Rodrigo Zalazar|URU|1999-08-12|C|A|C|1 12 18 18 18* 16 14 15|7+4 g5|Attacking midfielder|S
+Flávio Gonçalves|POR|2007-05-30|C|A|SC|1 9 17 18 17 16 11 12|9+3 g3|Winger, attacking midfielder|
+Geny Catamo|MOZ|2001-01-26|A|C|D|1 12 15 17* 15 17* 11 13|10+4 g2|Right winger|S
+Nestory Irankunda|AUS|2006-02-09|A||DS|1 8 11 15 15 19* 12 9|5+6|Winger|
+Luis Guilherme|BRA|2006-02-09|A|C|D|1 9 14 16 14 17* 13 12|5+7 g2|Winger|
+Jesse Derry|ENG|2007-06-30|A||S|1 7 12 17 11 15 9 11|0+4|Winger|
+Luis Suárez|COL|1997-12-02|A||C|1 9 14 16 18* 16 14 18*|11+3 g9|Forward|S
+Fotis Ioannidis|GRE|2000-01-10|A||C|1 9 12 16 15 14 17* 14|3+8 g2|Forward|
+Rafael Nel|POR|2005-04-03|A||C|1 7 9 12 13 15 16 12|0+1|Forward|
