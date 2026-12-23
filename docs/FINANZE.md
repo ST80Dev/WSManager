@@ -112,7 +112,7 @@ Valore dello stadio = c x posti. Posti per anello: tribuna e distinti 12, 7 e 9 
 - Con il secondo e il terzo anello: arena color crema con finestre, più alta a ogni anello (14, 33 e 55 metri); con tre anelli su tutti i lati anche le torri cilindriche, stile San Siro.
 - Coperture sospese, senza pilastri in mezzo alle tribune.
 - Tabellone in diagonale nell'angolo (provato a metà curva: di lato non si leggeva): appeso al tetto se l'angolo è coperto, sul bordo dell'ultima fila se è scoperto, a terra senza angoli; al terzo livello anche nell'angolo destro. Spalti a tinta unita del club con l'ultima fila del secondo colore, pubblico tenue nelle arene. Luci lungo il bordo del tetto dove c'è la copertura, pali solo dove manca, a ridosso della struttura e rivolti al campo; palazzi ai due lati della strada, muro dello stadio color crema per staccarlo dall'asfalto (23 dicembre 2026).
-- **Segnalini** (chiesti dall'utente il 23 dicembre 2026) su ogni lato ed elemento che si può migliorare: verde = si può fare adesso, grigio = manca la cassa o un requisito, arancione = lavori in corso, nessuno = già al massimo.
+- **Etichette col costo** (chieste dall'utente il 23 dicembre 2026) su ogni lato ed elemento che si può migliorare, sempre visibili anche senza soldi: verde = si può fare adesso, rossa = mancano i soldi, grigia = manca un requisito, arancione = lavori in corso con le settimane, nessuna = già al massimo.
 - Il pubblico disegnato segue il riempimento vero del settore; durante i lavori c'è la gru.
 
 Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `/* disegno` e `const T0` e non dipendono dal resto della pagina, tranne lo stato `S`.
