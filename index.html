@@ -3743,13 +3743,18 @@ function completo(g){for(var j=1;j<7;j++)if(TIPO[g.r][j]==="e"&&g.a[j]>SOGLIA_E)
 
 /* ---- formazione ---- */
 /* mette i giocatori l nei posti P ([{p,l}]) in modo che la somma dei rendimenti sia la più alta possibile (metodo ungherese).
-   Restituisce un giocatore, o null, per ogni posto. oggi = vero: conta anche la Condizione */
-function assegna(l,P,oggi){
-  var suo=l.map(function(g){return grezzo(g,g.r)}),stanco=l.map(function(g,i){var k=oggi?calo(g):0;return k?k*PEN(suo[i])/.3:0}),n=P.length,m=Math.max(l.length,n),i,j,u=[],v=[],p=[],via=[],K={},costo=P.map(function(q){var k=q.p+q.l;
-    return K[k]||(K[k]=l.map(function(g,ig){return (g.r==="P")!==(q.p==="P")?300-valEsatto(g,q.p,q.l,suo[ig]):stanco[ig]-valEsatto(g,q.p,q.l,suo[ig])}))});
+   Restituisce un giocatore, o null, per ogni posto. oggi = vero: conta anche la Condizione.
+   mem (facoltativa) = {} da ripassare a ogni chiamata con gli stessi l e P: si rifanno i conti solo dei giocatori in mem.x, un elenco di posizioni in l; senza mem.x si rifanno tutti */
+function assegna(l,P,oggi,mem){
+  var n=P.length,m=Math.max(l.length,n),i,j,u=[],v=[],p=[],via=[],minv=[],us=[],K,costo;
+  function uno(q,g,suo,st){return (g.r==="P")!==(q.p==="P")?300-valEsatto(g,q.p,q.l,suo):st-valEsatto(g,q.p,q.l,suo)}
+  function base(g){var s=grezzo(g,g.r),k=oggi?calo(g):0;return [s,k?k*PEN(s)/.3:0]}
+  if(mem&&mem.x&&mem.K){K=mem.K;costo=mem.c;mem.x.forEach(function(ig){var g=l[ig],b=base(g);for(var k in K)K[k].c[ig]=uno(K[k].q,g,b[0],b[1])})}
+  else{var B=l.map(base);K={};costo=P.map(function(q){var k=q.p+q.l;return (K[k]||(K[k]={q:q,c:l.map(function(g,ig){return uno(q,g,B[ig][0],B[ig][1])})})).c});if(mem){mem.K=K;mem.c=costo}}
+  if(mem)mem.x=[];
   for(j=0;j<=m;j++){v.push(0);p.push(0);via.push(0)}for(i=0;i<=n;i++)u.push(0);
   for(i=1;i<=n;i++){
-    p[0]=i;var j0=0,minv=[],us=[];for(j=0;j<=m;j++){minv.push(Infinity);us.push(false)}
+    p[0]=i;var j0=0;for(j=0;j<=m;j++){minv[j]=Infinity;us[j]=false}
     do{us[j0]=true;var i0=p[j0],d=Infinity,j1=0,c=costo[i0-1];
       for(j=1;j<=m;j++)if(!us[j]){var x=(j<=l.length?c[j-1]:1e4)-u[i0]-v[j];if(x<minv[j]){minv[j]=x;via[j]=j0}if(minv[j]<d){d=minv[j];j1=j}}
       for(j=0;j<=m;j++)if(us[j]){u[p[j]]+=d;v[j]-=d}else minv[j]-=d;
@@ -3760,9 +3765,9 @@ function assegna(l,P,oggi){
 }
 /* undici titolari nei posti del modulo; assenti = elenco facoltativo di id non disponibili.
    Questa non guarda squalifiche, infortuni e Condizione (salvo oggi = vero): serve a taratura e invecchiamento, che non devono dipendere da un rosso */
-function migliore(rosa,modulo,assenti,oggi){
+function migliore(rosa,modulo,assenti,oggi,mem){
   var m=modulo||rosa.modulo,P=POSTI[m],t=[];
-  assegna(assenti&&assenti.length?rosa.g.filter(function(g){return assenti.indexOf(g.id)<0}):rosa.g,P,oggi).forEach(function(g,i){if(g)t.push({g:g,p:P[i].p,l:P[i].l})});
+  assegna(assenti&&assenti.length?rosa.g.filter(function(g){return assenti.indexOf(g.id)<0}):rosa.g,P,oggi,mem).forEach(function(g,i){if(g)t.push({g:g,p:P[i].p,l:P[i].l})});
   return {modulo:m,t:t};
 }
 /* chi oggi non può giocare: squalificato (g.q) o infortunato (g.i) */
@@ -3882,32 +3887,32 @@ function neutra(rosa){return {modulo:rosa.modulo,g:rosa.g.map(function(g){if(g.m
 var GIOV=24, SAZIO=94; /* da SAZIO-20 in su un giovane del computer cresce sempre meno: i ritocchi non lo frenano più */
 function ritocca(rosa,sq,rng,giovani){livella(sq);
   function fermo(g){return giovani&&g.eta<=GIOV}
-  var R=neutra(rosa),f=migliore(R),e=errori(f,sq),toccati={},blocco={},giro,fughe=0,top=1e9,cop;
+  var R=neutra(rosa),mem={},f=migliore(R,0,0,0,mem),e=errori(f,sq),toccati={},blocco={},giro,fughe=0,top=1e9,cop;
   function norma(e){return e[0]*e[0]+e[1]*e[1]+e[2]*e[2]}
   function segna(){var n=norma(e);if(n<top){top=n;cop=R.g.map(function(x){return x.a.slice()})}} /* la mossa a caso può peggiorare: alla fine si torna al punto migliore */
-  function torna(){R.g.forEach(function(x,i){for(var j=0;j<x.a.length;j++)x.a[j]=cop[i][j]})}
+  function torna(){R.g.forEach(function(x,i){for(var j=0;j<x.a.length;j++)x.a[j]=cop[i][j]});mem.x=null}
   for(giro=0;giro<900;giro++){
     var n0=norma(e);if(n0<0.02)break;
     var wa=0,wd=0,mosse=[];f.t.forEach(function(x){wa+=PA[x.p];wd+=PD[x.p]});
-    f.t.forEach(function(x){if(fermo(x.g))return;for(var j=0;j<8;j++){
-      if(TIPO[x.p][j]==="e"||TIPO[x.g.r][j]==="e")continue;
-      for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=x.g.id+j+s;if(v<1||v>20||blocco[k])continue;
+    f.t.forEach(function(x){if(fermo(x.g))return;var bl=blocco[x.g.id],tc=toccati[x.g.id],TX=TIPO[x.p],TG=TIPO[x.g.r],OP=OFF[x.p],DP=DFE[x.p],pa=PA[x.p],pd=PD[x.p];for(var j=0;j<8;j++){
+      if(TX[j]==="e"||TG[j]==="e")continue;
+      for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=2*j+(s>0?1:0);if(v<1||v>20||bl&&bl[k])continue;
         var ea=e[0],ed=e[1],eq=e[2];
-        if(j===CRT)eq-=s*K_CAR/f.t.length;else{var da=s*2.5*PA[x.p]*OFF[x.p][j]/wa,dd=s*2.5*PD[x.p]*DFE[x.p][j]/wd;ea-=(da+dd)/COMP+(da-dd)/P2;ed-=(da+dd)/COMP-(da-dd)/P2}
+        if(j===CRT)eq-=s*K_CAR/f.t.length;else{var da=s*2.5*pa*OP[j]/wa,dd=s*2.5*pd*DP[j]/wd;ea-=(da+dd)/COMP+(da-dd)/P2;ed-=(da+dd)/COMP-(da-dd)/P2}
         var n1=ea*ea+ed*ed+eq*eq;
-        if(n1<n0-1e-9)mosse.push({x:x,j:j,s:s,k:k,n:n1,c:toccati[x.g.id+j]||0});
+        if(n1<n0-1e-9)mosse.push({x:x,j:j,s:s,k:k,n:n1,c:tc&&tc[j]||0});
       }}});
     if(!mosse.length){ /* bloccati perché ogni ritocco cambia gli undici: una mossa a caso dal punto migliore e si riprova */
       segna();if(n0<.06||fughe++>=(top>.25?40:8))break;torna();var y=f.t[Math.floor(rng()*f.t.length)].g,h=Math.floor(7*rng());
-      if(TIPO[y.r][h]!=="e"&&!fermo(y))y.a[h]=lim(y.a[h]+(rng()<.5?1:-1),1,20);blocco={};f=migliore(R);e=errori(f,sq);continue}
+      if(TIPO[y.r][h]!=="e"&&!fermo(y))y.a[h]=lim(y.a[h]+(rng()<.5?1:-1),1,20);blocco={};f=migliore(R,0,0,0,mem);e=errori(f,sq);continue}
     /* lontano dal bersaglio: mossa a caso tra le utili, per non caricare sempre le stesse caratteristiche; vicino: la migliore */
     var m;
     if(n0>1.5){var mn=Math.min.apply(null,mosse.map(function(q){return q.c}));var l=mosse.filter(function(q){return q.c===mn});m=l[Math.floor(rng()*l.length)]}
     else{mosse.sort(function(a,b){return a.n-b.n});m=mosse[0]}
-    m.x.g.a[m.j]+=m.s;
-    var f2=migliore(R),e2=errori(f2,sq);
-    if(norma(e2)>=n0-1e-9){m.x.g.a[m.j]-=m.s;blocco[m.k]=1;continue}
-    toccati[m.x.g.id+m.j]=(toccati[m.x.g.id+m.j]||0)+1;f=f2;e=e2;blocco={};
+    m.x.g.a[m.j]+=m.s;var chi=R.g.indexOf(m.x.g);mem.x.push(chi);
+    var f2=migliore(R,0,0,0,mem),e2=errori(f2,sq);
+    if(norma(e2)>=n0-1e-9){m.x.g.a[m.j]-=m.s;mem.x.push(chi);(blocco[m.x.g.id]=blocco[m.x.g.id]||{})[m.k]=1;continue}
+    var tm=toccati[m.x.g.id]=toccati[m.x.g.id]||{};tm[m.j]=(tm[m.j]||0)+1;f=f2;e=e2;blocco={};
   }
   segna();if(norma(e)>top)torna();
   rosa.g.forEach(aggiorna);
@@ -4079,8 +4084,9 @@ function aggiornaMorale(rosa,p){
 var ASS0=11.5, PAR0=15; /* livelli tipici di passaggio e tecnica, e di Parata */
 var VOTO0=6.2, PESO_GOL={P:0,D:1,C:3,A:6};
 /* chi segna: un id per ogni gol, estratto per posizione e Tiro (posizioni e abilità contano più del caso) */
+/* x.q (facoltativo) = parte di partita giocata, per chi entra dalla panchina */
 function marcatori(f,gol,rng){
-  var w={},i,o=[];f.t.forEach(function(x){w[x.g.id]=PESO_GOL[x.p]*x.g.a[TIR]});
+  var w={},i,o=[];f.t.forEach(function(x){w[x.g.id]=PESO_GOL[x.p]*x.g.a[TIR]*(x.q||1)});
   for(i=0;i<gol;i++)o.push(pesca(w,rng));
   return o;
 }
@@ -4089,7 +4095,7 @@ function marcatori(f,gol,rng){
 var PESO_ASS={P:.1,D:1.35,C:1.45,A:2.2}, QUOTA_ASS=.70;
 function piede(g){return .6*g.a[PAS]+.4*g.a[TEC]}
 function assist(f,id,rng){
-  var w={},s=0,n=0;f.t.forEach(function(x){if(x.p!=="P"){s+=piede(x.g);n++}if(x.g.id!==id)w[x.g.id]=PESO_ASS[x.p]*Math.pow(piede(x.g),1.5)});
+  var w={},s=0,n=0;f.t.forEach(function(x){if(x.p!=="P"){s+=piede(x.g);n++}if(x.g.id!==id)w[x.g.id]=PESO_ASS[x.p]*Math.pow(piede(x.g),1.5)*(x.q||1)});
   return n&&rng()<lim(QUOTA_ASS+.015*(s/n-ASS0),.6,.8)?pesca(w,rng):"";
 }
 /* il gol subito è una papera del portiere? In media circa uno su 35; pesano Parata e Carattere */
@@ -4924,6 +4930,43 @@ function aCoseFatte(rosa,lega,p,r){
   p.es=es;return S;
 }
 
+/* ---- squadre vicine e lontane (deciso dall'utente il 23 dicembre 2026) ----
+   Vicine = il campionato dell'utente e le avversarie delle sue coppe in questa stagione: formazione, cambi, stanchezza, cartellini, infortuni e morale di ogni partita.
+   Lontane = tutte le altre: il risultato è vero, il resto è un conto rapido (leggera) da cui escono comunque presenze, voti, gol, assist, parate e MoM che tornano con i risultati.
+   L'elenco si ricava dallo stato e in una stagione può solo allungarsi. Restituisce {nome: 1} */
+var vicine_=new WeakMap();
+function vicine(W){
+  var M=W.mio,n=M&&M.n,k=[n,W.anno,W.pr,W.eu&&W.eu.sett,W.sp&&W.sp.f].join("|"),v=vicine_.get(W),o={};if(v&&v.k===k)return v.o;
+  if(n){o=lega(W,n);if(W.eu)for(var s=1;s<=World.SETT;s++)Coppe.partite(W,s,n).forEach(agg);Spareggi.di(W,n).forEach(function(y){agg(y.m)})}
+  function agg(m){o[m.h]=o[m.a]=1}
+  vicine_.set(W,{k:k,o:o});return o;
+}
+function lega(W,n){var o={};for(var id in W.leghe)if(W.leghe[id].teams.some(function(t){return t.n===n}))W.leghe[id].teams.forEach(function(t){o[t.n]=1});return o}
+/* chi passa tra le lontane non ha più acciacchi né squalifiche: lì non si scontano */
+function sana(g){delete g.i;delete g.q;delete g.c;delete g.y}
+/* scarto del giorno di una squadra lontana: stessa media, ampiezza e durata nel tempo di quelli calcolati uomo per uomo (misurati su 682 squadre). x = scarto comune ad attacco e difesa, y = differenza tra i due */
+var LONTANO={X:[-3.7,.02],SX:4.2,Y:-1,SY:10,DURA:.76};
+function aCaso(t,r){
+  var L=LONTANO,mx=lim(L.X[0]+L.X[1]*(t.attAbs+t.difAbs)/2,-5,-1.4),k=L.DURA,q=Math.sqrt(1-k*k),x,y;
+  if(t.oa===undefined){k=0;q=1;x=y=0}else{x=(t.oa+t.od)/2-mx;y=t.oa-t.od-L.Y}
+  x=mx+k*x+q*L.SX*Rosa.gauss(r);y=L.Y+k*y+q*L.SY*Rosa.gauss(r);t.oa=Math.round(100*(x+y/2))/100;t.od=Math.round(100*(x-y/2))/100;
+}
+/* chi gioca in una squadra lontana: i migliori del reparto, con un po' di rotazione. Ogni quattro settimane qualcuno è fuori, sempre gli stessi per tutto il periodo.
+   Dalla panchina entrano due o tre uomini abbastanza a lungo da avere il voto: q = parte di partita */
+var RUOTA={P:.05,D:.2,C:.2,A:.2},MANCA=.09,PANCA=[.6,.95,1];
+function leggera(W,rosa,camp,p,r){
+  var M=Rosa.MODULI[rosa.modulo],k="/"+W.anno+"/"+(W.pr>>3),l={P:[],D:[],C:[],A:[]},f={t:[]},B=[],K={},x,i;
+  rosa.g.forEach(function(g){l[g.r].push({g:g,v:g.v/Rosa.AMPV(g.v)+RUOTA[g.r]*Rosa.gauss(r)-(Mercato.sorte(g.id+k)<MANCA?20:0)})});
+  for(x in l)l[x].sort(function(a,b){return b.v-a.v}).forEach(function(y,j){if(j<M[x])f.t.push({g:y.g,p:x});else if(x!=="P"&&y.v>-5)B.push(y)});
+  B.forEach(function(y){y.v+=.7*Rosa.gauss(r)});B.sort(function(a,b){return b.v-a.v});
+  for(i=0;i<3&&i<B.length;i++)if(r()<PANCA[2-i])f.t.push({g:B[i].g,p:B[i].g.r,q:.4});
+  var gol=Rosa.marcatori(f,p.gf,r),as=[],P=f.t[0].g,att=Stat.parate(p.ls,p.lf),o=K[P.id]={gs:p.gs,pap:0,par:Stat.pois(att,r),d:1,att:att};
+  gol.forEach(function(id){var a=Rosa.assist(f,id,r);if(a)as.push(a)});for(i=0;i<p.gs;i++)if(Rosa.papera(P,r))o.pap++;
+  p.es=[];p.R={fini:{}};Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:gol,assist:as,porta:K,avv:p.avv,fini:p.R.fini,lega:camp},r);Rosa.segnaPorta(P,o,camp);
+}
+/* una squadra in una partita già decisa: nel dettaglio se è vicina, se no il conto rapido */
+function gioca(W,rosa,id,p,r){if(vicine(W)[rosa.n])aCoseFatte(rosa,id,p,r);else leggera(W,rosa,id!=="eu",p,r)}
+
 /* MoM di una partita tra gli altri: rose e p di aCoseFatte per i due lati, null dove la rosa non c'è. Gli espulsi non lo vincono */
 function premio(R,P,d,lega,r){
   var l=[],manca=!R[0]?0:!R[1]?1:undefined;P.forEach(function(p,c){if(!p)return;var I=indice(R[c]);for(var id in p.R.fini)if(p.es.indexOf(id)<0)l.push({id:id,c:c,p:I[id].r==="P",v:p.R.fini[id]})});
@@ -4992,13 +5035,13 @@ function giorno(rosa,t,eu){var y=calcola(rosa,eu),f=y.x;oggi_.set(rosa,y);var n=
 /* 1 se nella data k le squadre della lega id giocano semmai in coppa o negli spareggi, dove le squalifiche del campionato non contano; 0 se giocano in campionato */
 function diCoppa(W,id,k){return World.inData(W,k).indexOf(id)>=0?0:k>=2*Spareggi.INIZIO||k%2===0?1:0}
 function forze(W){
-  var n=0,s=0,id;
-  for(id in W.leghe)W.leghe[id].teams.forEach(function(t){giorno(W.rose[t.n],t,diCoppa(W,id,W.pr));s+=t.oa+t.od;n+=2});
+  var n=0,s=0,id,V=vicine(W),r=World.gen(W,"lontane",W.pr);
+  for(id in W.leghe){var c=diCoppa(W,id,W.pr);W.leghe[id].teams.forEach(function(t){if(V[t.n])giorno(W.rose[t.n],t,c);else aCaso(t,r);s+=t.oa+t.od;n+=2})}
   s=+(s/n).toFixed(2);function m(t){t.oa=t.od=s}
   for(id in W.fuori)W.fuori[id].forEach(m);if(W.eu)for(id in W.eu.est)W.eu.est[id].forEach(m);
 }
 /* vigilia di un turno: mezza settimana di riposo per tutti, poi le forze del giorno. k = 2 x settimana (coppe) o 2 x settimana + 1 (campionato) */
-function prepara(W,k){if(W.pr>=k)return;while(W.pr<k){W.pr++;for(var n in W.rose){Rosa.riposo(W.rose[n]);oggi_.delete(W.rose[n])}}for(n in W.rose)variaModulo(W,n);if(k%2||W.eu&&W.eu.sett<k/2&&Coppe.partite(W,k/2).length||World.inData(W,k).length||Spareggi.inCorso(W,k))forze(W)}
+function prepara(W,k){if(W.pr>=k)return;var V=vicine(W),n;while(W.pr<k){W.pr++;for(n in V)if(rosaDi(W,n)){Rosa.riposo(W.rose[n]);oggi_.delete(W.rose[n])}}for(n in V)if(rosaDi(W,n))variaModulo(W,n);if(k%2||W.eu&&W.eu.sett<k/2&&Coppe.partite(W,k/2).length||World.inData(W,k).length||Spareggi.inCorso(W,k))forze(W)}
 /* gare a eliminazione L che stanno per essere giocate: ricorda gol attesi e forze della vigilia e restituisce la funzione che, a risultati scritti, aggiorna le rose.
    leggi(m) = risultato della gara, chiave = parte dei generatori casuali */
 function gareCoppa(W,L,esito,v,chiave,leggi){
@@ -5006,7 +5049,7 @@ function gareCoppa(W,L,esito,v,chiave,leggi){
   return function(){L.forEach(function(m,k){
     var r=World.gen.apply(null,[W,"campo"].concat(chiave,[m.c,m.t,m.p,k])),R=[rosaDi(W,m.h),rosaDi(W,m.a)];if(!R[0]&&!R[1])return;
     if(esito&&m.h===esito.h&&m.a===esito.a){chiudi(W,v,[esito.gh+(esito.s?esito.s[0]:0),esito.ga+(esito.s?esito.s[1]:0)],avv[k],undefined,0,r);return}
-    var y=leggi(m),P=R.map(function(z,j){if(!z)return null;var p={gf:y[j],gs:y[1-j],lf:x[k][j],ls:x[k][1-j],avv:avv[k][1-j]};aCoseFatte(z,"eu",p,r);return p});premio(R,P,y[0]-y[1],false,World.gen.apply(null,[W,"mom"].concat(chiave,[m.c,m.t,m.p,k])))})};
+    var y=leggi(m),P=R.map(function(z,j){if(!z)return null;var p={gf:y[j],gs:y[1-j],lf:x[k][j],ls:x[k][1-j],avv:avv[k][1-j]};gioca(W,z,"eu",p,r);return p});premio(R,P,y[0]-y[1],false,World.gen.apply(null,[W,"mom"].concat(chiave,[m.c,m.t,m.p,k])))})};
 }
 /* turno di coppa della settimana s, se non è già stato giocato. esito e v: partita dell'utente */
 function coppa(W,s,esito,v){
@@ -5027,7 +5070,7 @@ function inData(W,LEGHE,k,esito,v,fai){
   Object.keys(att).forEach(function(id){var l=W.leghe[id],g=l.played-1;
     l.cal[g].forEach(function(m,k){var r=World.gen(W,"campo",id,g,k),x=att[id][k];
       if(v&&esito&&esito.id===id&&esito.k===k&&v.campo){chiudi(W,v,[m.gh,m.ga],x[1],id,g+1,r);return}
-      var R=[rosaDi(W,l.teams[m.h].n),rosaDi(W,l.teams[m.a].n)],P=[[m.gh,m.ga],[m.ga,m.gh]].map(function(y,j){var p={gf:y[0],gs:y[1],lf:x[0][j],ls:x[0][1-j],avv:x[1][1-j],pg:g+1};aCoseFatte(R[j],id,p,r);return p});premio(R,P,m.gh-m.ga,true,World.gen(W,"mom",id,g,k))})});
+      var R=[rosaDi(W,l.teams[m.h].n),rosaDi(W,l.teams[m.a].n)],P=[[m.gh,m.ga],[m.ga,m.gh]].map(function(y,j){var p={gf:y[0],gs:y[1],lf:x[0][j],ls:x[0][1-j],avv:x[1][1-j],pg:g+1};gioca(W,R[j],id,p,r);return p});premio(R,P,m.gh-m.ga,true,World.gen(W,"mom",id,g,k))})});
   if(poi)poi();
 }
 /* metà settimana dopo le coppe: turni infrasettimanali di campionato e spareggi. Non fa nulla se non ce ne sono o se sono già stati giocati. esito e v: partita dell'utente */
@@ -5058,7 +5101,7 @@ function passa(W,id,da,a,vivaio){
   function nuova_(R,n,f){var o={};for(var k in R)o[k]=R[k];o.g=f(R.g.slice());if(o.f)o.f={m:o.f.m,t:o.f.t.map(function(x){return x&&o.g.some(function(y){return y.id===x})?x:""})};o.g.sort(function(x,y){return "PDCA".indexOf(x.r)-"PDCA".indexOf(y.r)});W.rose[n]=o;return o}
   nuova_(D,da,function(G){G=G.filter(function(x){return x!==g});if(da!==io||vivaio){var b=Mercato.livello(T[da].t,D),s=Rosa.AMPV(b),r=World.gen(W,"promosso",id);G.push(Rosa.arrivo({g:G,paese:D.paese},g.r,Math.max(9,b-2*s+.6*s*Rosa.gauss(r)),true,r,g.l&&g.l[0]))}return G});
   nuova_(A,a,function(G){if(a!==io){var w=G.filter(function(x){return x.r===g.r}).sort(function(x,y){return x.v-y.v})[0];if(w)G=G.filter(function(x){return x!==w})}G.push(g);return G});
-  if(io===da||io===a)misura(W,io);[da,a].forEach(function(n){giorno(W.rose[n],T[n].t,diCoppa(W,T[n].id,W.pr))});return true;
+  if(io===da||io===a)misura(W,io);var V=vicine(W);if(!V[a])sana(g);[da,a].forEach(function(n){if(V[n])giorno(W.rose[n],T[n].t,diCoppa(W,T[n].id,W.pr))});return true;
 }
 /* annata nuova, dopo World.prossima: un anno in più, ritiri, giovani e pochi cambi. Chi entra nelle serie riceve una rosa, chi esce la perde */
 var QUOTA_GIOV=.5; /* quanta parte della crescita imprevista dei titolari giovani resta alla squadra: il resto lo pagano i compagni */
@@ -5075,6 +5118,7 @@ function annata(W,LEGHE){
   mosse=Mercato.scambi(C,World.gen(W,"mercato"));
   C.forEach(function(c){R[c.n]=Rosa.riallinea(c.R,c.t,World.gen(W,"ritocchi",c.n),0,true).rosa;if(c.d)R[c.n].d=c.d});
   var x=mio&&rosaDi(W,mio);if(x&&x.f&&R[mio]){var I=indice(R[mio]);R[mio].f={m:x.f.m,t:x.f.t.map(function(id){return I[id]?id:""})};if(x.k)R[mio].k=x.k} /* chi resta in panchina ritrova le sue scelte */
+  var V=M?lega(W,M.fine&&M.fine.scelta||M.n):{};for(var n in R)if(!V[n])R[n].g.forEach(sana);
   if(M)delete M.nov;W.rose=R;W.pr=1;if(mio)misura(W,mio);forze(W);return mosse;
 }
 
@@ -5109,7 +5153,7 @@ function controlla(W){
   return null;
 }
 return {mezza:mezza,passa:passa,noto:noto,precisione:precisione,vista:vista,misura:misura,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
-  proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
+  vicine:vicine,proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
 })(Engine,World,Rosa,Coppe,PartitaStat,Spareggi,Mercato,Reali);
 /* Mercato della squadra dell'utente: ricerca, acquisti, cessioni, giocatori fissati, elenco dei trasferimenti. Regole in docs/MERCATO.md. Nessun accesso alla pagina.
    Ogni trattativa ha due cifre segrete, il minimo di chi vende e il massimo di chi compra, calcolate allo stesso modo quando l'utente compra e quando vende. Il caso ha una chiave (annata, finestra, giocatore, club):
@@ -5705,14 +5749,22 @@ function scriviIndice(o){o.put({posto:posto,ind:IND,prec:PREC},"indice")}
 function salva(){
   var x=riassunto(W),v=IND[posto];if(x&&v&&v.s===x.s)x.esp=v.esp;IND[posto]=x;
   if(!DB){salvaOk=false;infoSalva();return}
-  try{var t=DB.transaction("partite","readwrite"),o=t.objectStore("partite");o.put(JSON.stringify(W),CH[posto]);scriviIndice(o);
-    t.oncomplete=function(){salvaOk=true;infoSalva()};t.onerror=t.onabort=function(){salvaOk=false;infoSalva()};
+  var k=CH[posto],t=JSON.stringify(W),p={};FRESCO[k]=p;
+  registraS(k,t,function(){if(FRESCO[k]===p&&typeof CompressionStream!=="undefined")comprimi(t).then(function(b){return b.arrayBuffer()}).then(function(b){if(FRESCO[k]===p)registraS(k,b)}).catch(function(){})});
+}
+/* il salvataggio si scrive subito com'è, così non si perde nulla se la pagina si chiude, e un attimo dopo viene sostituito dalla copia compressa (circa un quarto del peso).
+   FRESCO = ultimo salvataggio di ogni posto: se intanto ne è arrivato un altro, o la carriera è stata spostata, la copia compressa si butta */
+var FRESCO={};
+function registraS(k,x,poi){
+  try{var t=DB.transaction("partite","readwrite"),o=t.objectStore("partite");o.put(x,k);scriviIndice(o);
+    t.oncomplete=function(){salvaOk=true;infoSalva();if(poi)poi()};t.onerror=t.onabort=function(){salvaOk=false;infoSalva()};
   }catch(e){salvaOk=false;infoSalva()}
 }
-/* testo salvato sotto una chiave, o null */
+/* quello che c'è sotto una chiave, già decompresso, o null */
 function grezzo(k,fine){
   if(!DB)return fine(null);
-  try{var q=DB.transaction("partite").objectStore("partite").get(k);q.onsuccess=function(){fine(q.result||null)};q.onerror=function(){fine(null)}}catch(e){fine(null)}
+  try{var q=DB.transaction("partite").objectStore("partite").get(k);q.onsuccess=function(){var x=q.result||null;if(!(x instanceof ArrayBuffer))return fine(x);
+      decomprimi(x).then(function(t){fine(t)},function(){fine(null)})};q.onerror=function(){fine(null)}}catch(e){fine(null)}
 }
 /* dal testo al mondo: {w} se va bene, {err} se no */
 function interpreta(tx){
@@ -5730,7 +5782,7 @@ function riprendi(w,dove,msg){
 function avviso(t){msgS=t||"";$("salMsg").textContent=msgS;var e=$("hMsg");if(e)e.textContent=msgS}
 /* mette da parte la carriera del posto i: si può ripristinare dalla Home. Le scritture vanno in fila, quindi un salva() subito dopo non la tocca */
 function archivia(i,via){
-  if(!DB||!IND[i])return;PREC[i]=IND[i];if(via)IND[i]=null;
+  if(!DB||!IND[i])return;delete FRESCO[CH[i]];PREC[i]=IND[i];if(via)IND[i]=null;
   var o=DB.transaction("partite","readwrite").objectStore("partite"),q=o.get(CH[i]);q.onsuccess=function(){if(q.result)o.put(q.result,"prec"+i);if(via)o.delete(CH[i]);scriviIndice(o)};
 }
 function apriPosto(i,poi){grezzo(CH[i],function(tx){var r=interpreta(tx);if(r.err)return avviso("Carriera non aperta: "+r.err+".");riprendi(r.w,i,IND[i].n?"Ora giochi con "+nomeS(IND[i])+".":"Campionati aperti.");if(poi)poi()})}
@@ -5753,12 +5805,14 @@ function infoSalva(){$("salInfo").textContent=salvaOk===false?"Questo browser no
 
 /* ---- file: "WSM1:" + gzip in base64. È testo (.txt) perché i telefoni accettano di condividere solo pochi tipi di file ---- */
 function base64(blob){return new Promise(function(si,no){var r=new FileReader();r.onload=function(){si(r.result.slice(r.result.indexOf(",")+1))};r.onerror=no;r.readAsDataURL(blob)})}
-function impacca(tx){return typeof CompressionStream==="undefined"?Promise.resolve(tx):new Response(new Blob([tx]).stream().pipeThrough(new CompressionStream("gzip"))).blob().then(base64).then(function(b){return "WSM1:"+b})}
+function comprimi(tx){return new Response(new Blob([tx]).stream().pipeThrough(new CompressionStream("gzip"))).blob()}
+function decomprimi(b){return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
+function impacca(tx){return typeof CompressionStream==="undefined"?Promise.resolve(tx):comprimi(tx).then(base64).then(function(b){return "WSM1:"+b})}
 function spacca(tx){
   tx=tx.trim();if(tx.slice(0,5)!=="WSM1:")return Promise.resolve(tx);
   if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("questo browser è troppo vecchio per leggerlo"));
   var b=atob(tx.slice(5)),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
-  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  return decomprimi(u);
 }
 function scarica(f){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 /* i = posto da copiare. Sul telefono apre il menu Condividi, sul computer (o se il menu non va) scarica */
