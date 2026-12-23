@@ -1,0 +1,29 @@
+Everson|BRA|1990-07-22|P|||17* 14 16* 1 1 1 13 15|28|Goalkeeper|S
+Gabriel Delfim|BRA|2002-07-10|P|||15 12 11 1 1 1 15 11|10|Goalkeeper|
+Robert Pinto Alves Assunção|BRA|2005-06-01|P|||13 10 9 1 1 1 13 9|||R
+Ruan Tressoldi|BRA|1999-06-07|D||C|1 16 12 10 9 14 17* 13|24 g2|Centre-back|
+Lyanco|BRA|1997-02-01|D||C|1 16* 12 10 8 14 18 12|11+2 g1|Centre-back|
+Vitor Hugo|BRA|1991-05-20|D||C|1 17 12 9 13 9 17 14|12+8 g3|Centre-back|
+Léo Duarte|BRA|1996-07-17|D||C|1 16 14 10 8 13 16 13|5+2|Centre-back|
+Vitão|BRA|2008-03-04|D||C|1 15 12 11 7 14 15 11|11 g1|Centre-back|
+Renan Lodi|BRA|1998-04-08|D|C|S|1 15 17 15 12 16* 15 14|30+2 g2|Left-back|S
+Kauã Pascini|BRA|2008-03-05|D||S|1 13 13 13 9 17 13 10|9+4|Left-back|
+Natanael|BRA|2002-01-05|D|C|D|1 16 13 13 9 16* 14 13|28|Right-back|
+Ángelo Preciado|ECU|1998-02-18|D|C|D|1 14 12 12 9 17* 16 12|10+4|Right-back, winger|
+Alan Franco|ECU|1998-08-21|C||C|1 16* 17 15 11 15 16 14|24+1|Midfielder|
+Kevin Castaño|COL|2000-09-29|C||C|1 17 17 15 9 12 15 12|7+6|Defensive midfielder|
+Tomás Pérez|ARG|2005-08-26|C||C|1 18 17 13 9 12 17 11|15+4|Defensive midfielder|
+Maycon|BRA|1997-07-15|C||C|1 15 17 16 14 12 14 13|17+4 g2|Midfielder|
+Fred|BRA|1993-03-05|C||C|1 16 16* 17 14 14 14 16*|7+2|Midfielder|S
+Victor Hugo|BRA|2004-05-11|C|A|C|1 12 17 17 16 16 12 12|23+6 g4|Midfielder|
+Alexsander|BRA|2003-10-08|C||C|1 15 16 16 11 14 12 12|6+11|Midfielder|
+Igor Gomes|BRA|1999-03-17|C|A|C|1 11 16 16 15 15 15 12|9+9 g2|Midfielder|
+Mamady Cissé|GUI|2007-01-01|C||C|1 14 13 16 11 17 16 11|9+13 g1|Midfielder|
+Gustavo Scarpa|BRA|1994-01-05|C|A|CD|1 12 18* 18 18 12 11 13|5+12 g1|Attacking midfielder, winger|
+Bernard|BRA|1992-09-08|A|C|SC|1 9 16 17* 15 15 9 14|23+8 g5|Left winger, attacking midfielder|
+Reinier Jesus|BRA|2002-01-19|A|C|C|1 7 15 16 16 12 13 11|14+10 g4|Attacking midfielder|
+Tomás Cuello|ARG|2000-03-05|A|C|SD|1 10 15 16 15 16* 12 14|25+5 g6|Winger|
+Alan Minda|ECU|2003-05-14|A||DS|1 7 12 16 15 18* 12 10|8+12 g2|Winger|
+Dudu|BRA|1992-01-07|A|C|SC|1 6 16* 17* 15 14 7 12|3+17 g2|Winger, attacking midfielder|
+Mateo Cassierra|COL|1997-04-13|A||C|1 6 12 14 17 13 17* 11|11+12 g3|Forward|
+Thiago Borbas|URU|2002-04-07|A||C|1 6 11 14 17 13 14 11|6+2 g2|Forward|
