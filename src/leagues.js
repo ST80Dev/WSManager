@@ -1,8 +1,8 @@
 // Costruisce la configurazione delle leghe da ratings.json (usato dal test e dal build)
 const R=require("./ratings.json");
 let BL={squadre:{}};try{BL=require("./blasone.json")}catch(e){}
-/* correzioni volute dall'utente, in punti di attacco e difesa: valgono anche per il blasone. PSG (23 dicembre 2026): la misura lo dava 13° club, troppo sotto la sua rosa vera */
-const AGGIUNTE={"Paris Saint-Germain":[5,1]};
+/* correzioni volute dall'utente, in punti di attacco e difesa: valgono anche per il blasone. PSG (23 dicembre 2026): la misura, fatta solo sul campionato, lo dava 13° club; ClubElo, che conta anche le coppe, 5°. Ora vale quanto la sua rosa vera. Con questa aggiunta ALLUNGO.FRA in coppe.js è più basso */
+const AGGIUNTE={"Paris Saint-Germain":[10,4]};
 let CAL={};try{CAL=require("./calib.json")}catch(e){}
 const META={
   BRA_A:{name:"Série A",country:"Brasile",season:"2026",rule:"BRA",mu:1.30,homeRatio:1.45,
