@@ -107,6 +107,7 @@ La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 - **Limiti**: massimo 30 in rosa; vendendo sotto i 20, o sotto 2 portieri, 5 difensori, 5 centrocampisti e 3 attaccanti, arriva un giovane del vivaio (prima la vendita era vietata, e un club in debito restava bloccato); niente acquisti senza cassa; chi è appena arrivato non si rivende nella stessa finestra, altrimenti si guadagnava comprando riserve e rivendendole subito.
 - `Campo.passa` sposta un giocatore: la forza dell'utente cambia subito; chi vende promuove un giovane e resta più debole fino all'estate; chi compra lascia andare il più debole del ruolo.
 - **Vendita forzata**: cassa sotto zero alla fine di due finestre di fila, la società vende a 0,8 il giocatore più economico che copre il debito.
+- **Quanto si può spendere**: il Mercato mostra `Finanze.margine`, non la cassa, perché TV e sponsor entrano a inizio stagione ma servono per gli stipendi. È un avviso: si può spendere di più se poi si vende.
 - **Trasferimenti**: i passaggi dell'utente e, dalla seconda stagione, quelli estivi più importanti delle altre squadre.
 
 ### Prova con il bilancio nuovo (tre stagioni, giocatori reali)

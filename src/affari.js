@@ -76,8 +76,8 @@ function osserva(W,l){
   var S=stato(W),F=W.mio.fin,o=S.os||{l:0,d:0},c;if(!(l>=0&&l<Finanze.OSS.length&&l===Math.floor(l)))return false;
   if(l>o.l){c=Finanze.OSS[l]-Finanze.OSS[o.l];if(F.cassa<c)return false;Finanze.muovi(F,"oss",-c);o.l=l}o.d=l;S.os=o;return true;
 }
-/* a inizio stagione si rinnova il livello scelto, o il più alto che la cassa permette */
-function rinnova(W){var o=stato(W).os,F=W.mio.fin,l;if(!o)return;l=o.d;while(l>0&&Finanze.OSS[l]>F.cassa)l--;o.l=o.d=l;if(l)Finanze.muovi(F,"oss",-Finanze.OSS[l])}
+/* a inizio stagione si rinnova il livello scelto, o il più alto che i conti permettono fino a fine stagione */
+function rinnova(W,LEGHE){var o=stato(W).os,F=W.mio.fin,l,m;if(!o)return;l=o.d;m=LEGHE?Finanze.margine(W,LEGHE):F.cassa;while(l>0&&Finanze.OSS[l]>m)l--;o.l=o.d=l;if(l)Finanze.muovi(F,"oss",-Finanze.OSS[l])}
 /* ---- giocatori fissati ---- */
 function fissato(W,id){return stato(W).des.some(function(x){return x.id===id})}
 function fissa(W,id){
@@ -187,8 +187,8 @@ function elenco(W,mosse){
   var l=(mosse||[]).map(function(m){var u=World.gen(W,"prezzo",m.g.id)();return voce(m.g,m.da,m.a,Mercato.tondo(Mercato.valore(m.g)*(1+.1*momento(m.g)+.16*(u-.5))))}).sort(function(a,b){return b.e-a.e});
   S.est=l.filter(function(x,i){return i<40||L[x.da]||L[x.a]||fissato(W,x.id)}).slice(0,160);
 }
-function annata(W,mosse){
-  var S=stato(W),io=W.mio.n,id;elenco(W,mosse);delete S.pe;S.ven=[];delete S.h;rinnova(W);
+function annata(W,mosse,LEGHE){
+  var S=stato(W),io=W.mio.n,id;elenco(W,mosse);delete S.pe;S.ven=[];delete S.h;rinnova(W,LEGHE);
   var qui={};W.rose[io].g.forEach(function(g){qui[g.id]=1});for(id in S.vo)if(!qui[id])delete S.vo[id];S.via=S.via.filter(function(x){return qui[x]});
 }
 function controlla(W){
