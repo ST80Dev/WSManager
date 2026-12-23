@@ -236,7 +236,7 @@ function verifica(W,LEGHE){
 function accetta(W,LEGHE,n){
   var M=W.mio,A=M&&M.man;if(!A||W.live||W.fine||(M.eso?M.eso.off:A.off).indexOf(n)<0)return false;
   if(!M.eso)lascia(W,LEGHE,"via");
-  Campo.imposta(W,M.n,null);A.no.push(M.n);delete M.eso;delete M.nov;M.n=n;M.fid=FID_NUOVA;
+  Campo.imposta(W,M.n,null);A.no.push(M.n);delete M.eso;delete M.nov;M.n=n;M.fid=FID_NUOVA;Campo.cambiata(W);
   A.da=A.v=W.sett;A.ult=0;A.viva=0;Manager.rifai(W);A.ver=[];A.off=[];A.gia=[];A.gia=cammini(W).filter(function(x){return x&&x.v&&x.t==="FI"}).map(function(x){return x.c});
   M.ob=obiettivo(W,LEGHE,n);M.fin=null;Finanze.assicura(W,LEGHE);return true;
 }
