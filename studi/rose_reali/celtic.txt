@@ -1,0 +1,28 @@
+Sam Johnstone|ENG|1993-03-25|P|||15 15 12 1 1 1 15 13|10|Goalkeeper|
+Viljami Sinisalo|FIN|2001-10-11|P|||15 13 11 1 1 1 15 11|8|Goalkeeper|
+Ross Doohan|SCO|1998-03-29|P|||13 11 10 1 1 1 13 11|0|Goalkeeper|R
+Alistair Johnston|CAN|1998-10-08|D|C|D|1 15 14 13 9 15 15 16*|3|Right-back|
+Kieran Tierney|SCO|1997-06-05|D|C|S|1 15 17 13 10 15 14 17*|16 g1|Left-back, centre-back|S
+Cameron Carter-Vickers|USA|1997-12-31|D||C|1 17 13 10 7 11 18* 14|13|Center-back|
+Liam Scales|IRL|1998-08-08|D||CS|1 17 13 10 10 11 16 14|16 g4|Centre-back, left-back|
+Auston Trusty|USA|1998-08-12|D||CS|1 15 12 9 8 13 17 11|10|Defender|
+Dane Murray|SCO|2003-06-26|D||C|1 14 11 9 6 13 14 12|9|Centre-back|
+Colby Donovan|SCO|2006-09-07|D||D|1 13 13 12 8 17 13 13|16|Right-back|
+Jordan Lotomba|SUI|1998-09-29|D||DS|1 15 13 12 8 16* 12 11|1|Right-back|
+Anthony Ralston|SCO|1998-11-16|D||D|1 14 11 10 9 13 15 15*|3|Right-back|
+Callum McGregor|SCO|1993-06-14|C||C|1 17 17* 17 15 10 11 19*|16 g2|Midfielder|S
+Benjamin Nygren|SWE|2001-07-08|C|A|CD|1 11 17 17 16* 15 14 13|15 g6|Attacking midfielder, winger, forward|
+Mika Baur|GER|2004-07-09|C||C|1 12 16 16 14 14 15 12|11 g2|Midfielder|
+Alex Oxlade-Chamberlain|ENG|1993-08-15|C|A|C|1 11 17 16 16 12 15 12|11 g1|Midfielder|
+Oliver Sørensen|DEN|2002-03-10|C||C|1 12 17 16 14 12 14 11|7|Midfielder|
+Luke McCowan|SCO|1997-12-09|C|A|C|1 13 16 13 17 13 13 16*|11 g3|Midfielder, left wing-back|
+Joël van den Berg|NED|2007-02-11|C||C|1 16 15 12 9 11 16 11|4 g1|Midfielder|
+Camilo Durán|COL|2002-02-10|A||CS|1 7 12 15 17* 17* 15 13|18 g13|Forward|
+Kasper Høgh|DEN|2000-12-06|A||C|1 7 12 14 16* 14 18 13|11 g3|Striker|
+Jota|POR|1999-03-30|A|C|SD|1 7 14 17* 16 16 9 11|8|Winger|
+Haissem Hassan|EGY|2002-02-08|A|C|DS|1 7 16 16* 12 17* 10 11|10|Right winger|
+Yang Hyun-jun|KOR|2002-05-25|A|C|DS|1 9 12 18 12 17* 10 13|11 g2|Winger|
+Sebastian Tounekti|TUN|2002-07-13|A|C|SD|1 7 14 17 12 17* 11 11|12|Left winger|
+James Forrest|SCO|1991-07-07|A|C|DS|1 9 14 15 15 11 9 17*|15 g1|Winger|
+Shim Mheuka|ENG|2007-10-20|A||C|1 5 11 12 15 15 14 11|10|Forward|
+Callum Osmand|ENG|2005-11-08|A||C|1 6 10 11 15 16 14 12|8 g2|Forward|
