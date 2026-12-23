@@ -1,6 +1,8 @@
 // Tara per ogni lega: mu (media gol) e ampiezza k degli scarti, sui dati dell'ultima stagione completa
 const E=require("./engine.js"), build=require("./leagues.js"), fs=require("fs");
 if(process.env.SIGMA)E.config({SIGMA:+process.env.SIGMA});
+// formule con fase finale divisa: si tara su andata e ritorno, come i dati veri (nella fase finale le forti giocano tra loro e i punti si avvicinano)
+const tara=()=>{const L=build();for(const k in L)if(/^(poule|seiotto|tregiri)$/.test(L[k].formula))delete L[k].formula;return L};
 const FULL={ // punti finali ultima stagione completa
   BRA_A:[82,75,72,63,60,58,56,53,53,52,49,47,47,44,44,44,43,41,32,25],
   BRA_B:[73,71,66,65,62,61,59,58,58,57,53,51,48,47,46,44,43,35,29,15],
@@ -17,10 +19,10 @@ const GPM={BRA_A:2.62,BRA_B:2.30,ITA_A:2.74,ITA_B:2.62,SMR:2.82,ENG_1:2.85,ENG_2
 // Paesi di eur_data.js: ricavati dalle classifiche di eur_data.js. Punti dell'ultima stagione completa, dispersione media di tre stagioni,
 // gol/partita come per l'Italia (stagione in corso 1, scorsa 0,5)
 {const X=require("./eur_data.js"),sd0=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
-for(const id of [...new Set(Object.keys(X).map(k=>k.slice(0,5)))]){const r=y=>X[id+"_"+y].rows,g=y=>r(y).reduce((s,t)=>s+t[2],0),p=y=>r(y).reduce((s,t)=>s+t[1],0)/2;
+const FORMULE=tara();for(const id of [...new Set(Object.keys(X).map(k=>k.slice(0,5)))]){const r=y=>X[id+"_"+y].rows,g=y=>r(y).reduce((s,t)=>s+t[2],0),p=y=>r(y).reduce((s,t)=>s+t[1],0)/2;
   FULL[id]=r(26).map(t=>t[4]);
   // se il numero di giornate è cambiato (Belgio 30 -> 34, Turchia 38 -> 34) la dispersione dei punti si riporta a quelle di oggi: cresce poco meno che in proporzione
-  const G=2*r(27).length-2,q=y=>Math.pow(G/(p(y)*2/r(y).length),.8);
+  const G=E.gareMedie(r(27).length,(FORMULE[id]||{}).formula),q=y=>Math.pow(G/(p(y)*2/r(y).length),.8);
   TYPICAL[id]=+([26,25,24].reduce((s,y)=>s+sd0(r(y).map(t=>t[4]))*q(y),0)/3).toFixed(1);
   // dal Portogallo in poi: media semplice di quattro stagioni, perché mezza stagione anomala sposta troppo (Eredivisie 2026-27: 3,64 gol contro 3,11 in sei anni)
   const y=/^(ESP|GER|FRA)/.test(id)?[[27,1],[26,.5]]:[[27,1],[26,1],[25,1],[24,1]];GPM[id]=+(y.reduce((s,[a,w])=>s+w*g(a),0)/y.reduce((s,[a,w])=>s+w*p(a),0)).toFixed(2);}}
@@ -37,7 +39,7 @@ function simSd(lg,k,seeds){
   const L=apply(lg,k,muFor(lg,k));
   return E.montecarlo(L,seeds,4242).sd;}
 let OLD={};try{OLD=JSON.parse(fs.readFileSync(__dirname+"/calib.json"))}catch(e){}
-const L=build(),out={};
+const L=tara(),out={};
 // SOLO=ESP,GER,FRA node calibrate.js -> tara solo quelle leghe e lascia le altre come sono
 const SOLO=process.env.SOLO?process.env.SOLO.split(","):null;
 for(const id of Object.keys(L)){

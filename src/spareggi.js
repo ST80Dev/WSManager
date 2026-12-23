@@ -6,7 +6,7 @@
 var Spareggi=(function(){
 "use strict";
 var INIZIO=47,DATE=8,LG={};
-var NOMI=["Turno preliminare","Primo turno","Quarto di finale","Semifinale","Finale","Playoff","Playout","Spareggio promozione","Spareggio tra le serie","Playoff Conference League","Finale playoff Conference League"];
+var NOMI=["Turno preliminare","Primo turno","Ottavo di finale","Quarto di finale","Semifinale","Finale","Finale scudetto","Playoff","Playout","Spareggio promozione","Spareggio tra le serie","Playoff Conference League","Finale playoff Conference League"];
 function data(k){return k-2*INIZIO}
 function slot(t){return 2*INIZIO+t}
 /* nomi, gol e fattore campo di ogni lega: servono alle coppe e alla pagina */
@@ -36,7 +36,7 @@ function controlla(W,I){
   var S=W.sp;if(S===undefined)return null;
   function int(x){return typeof x==="number"&&x>=0&&x===Math.floor(x)}function ris(x){return Array.isArray(x)&&x.length===2&&x.every(int)}
   var d=2*(W.sett-INIZIO+1);
-  return S&&int(S.f)&&(S.f===d||S.f===d+1)&&S.f<=DATE&&Array.isArray(S.g)&&S.g.length<80&&S.g.every(function(m){var u=m.t+(m.due?1:0);
+  return S&&int(S.f)&&(S.f===d||S.f===d+1)&&S.f<=DATE&&Array.isArray(S.g)&&S.g.length<200&&S.g.every(function(m){var u=m.t+(m.due?1:0);
     return !!LG["S"+m.id]&&int(m.i)&&int(m.t)&&NOMI.indexOf(m.nome)>=0&&[m.h,m.a].every(function(n){return typeof n==="string"&&Object.prototype.hasOwnProperty.call(I,n)})&&m.h!==m.a
       &&(m.t<S.f?ris(m.r1):!m.r1)&&(!m.due||(u<S.f?ris(m.r2):!m.r2))&&(u<S.f?m.v===m.h||m.v===m.a:!m.v)&&(!m.s||ris(m.s))&&(!m.d||ris(m.d))})?null:"spareggi non validi";
 }

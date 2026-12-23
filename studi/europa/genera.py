@@ -3,7 +3,7 @@
 import json,os
 Q=os.path.dirname(os.path.abspath(__file__))+'/'
 S=json.load(open(Q+'storia_eu.json',encoding='utf8'));S.update(json.load(open(Q+'classifiche.json',encoding='utf8')))
-PAESI=("ESP","GER","FRA","POR","NED","TUR","BEL","POL","NOR","KSA") # da POR in poi: scaricati con scarica_storia.py
+PAESI=("ESP","GER","FRA","POR","NED","TUR","BEL","POL","NOR","KSA","CZE","GRE","AUT","SCO","DEN","CRO","SRB","ARG","USA") # da POR in poi: scaricati con scarica_storia.py
 ALIAS={"Betis":"Real Betis","Celta":"Celta Vigo","Celta de Vigo":"Celta Vigo","Deportivo A Coruña":"Deportivo La Coruña","RC Deportivo":"Deportivo La Coruña","Gimnàstic de Tarragona":"Gimnàstic","Racing":"Racing Santander","Recreativo Huelva":"Recreativo",
  "Bayern Munich":"Bayern München","Bayern Munich II":"Bayern München II","1860 Munich":"1860 München","1899 Hoffenheim":"TSG Hoffenheim","FSV Mainz 05":"Mainz 05","LR Ahlen":"Rot Weiss Ahlen","SC Paderborn 07":"SC Paderborn","SV Darmstadt 98":"Darmstadt 98","SV Wehen Wiesbaden":"Wehen Wiesbaden","SpVgg Greuther Fürth":"Greuther Fürth",
  "Clermont Foot":"Clermont","SC Bastia":"Bastia","Stade Reims":"Reims","FC Gueugnon":"Gueugnon","Évian":"Evian","Bourg-Péronnas":"Bourg-en-Bresse"}
@@ -15,7 +15,15 @@ ALIAS_P={"POR":{"AFS":"AVS","Estoril Praia":"Estoril","Vitória de Guimarães":"
  "BEL":{"Union SG":"Union Saint-Gilloise","Waasland-Beveren":"Beveren","Germinal Beerschot":"Beerschot","Dender EH":"Dender","Excel Mouscron":"Mouscron","Mouscron-Péruwelz":"Mouscron","Molenbeek Brussels Strombeek":"Brussels"},
  "POL":{"KS Cracovia":"Cracovia","Legia Warsaw":"Legia","Polonia Warsaw":"Polonia Warszawa","Dyskobolia Grodzisk":"Dyskobolia","Bruk-Bet Termalica Nieciecza":"Bruk-Bet Termalica","Nieciecza":"Bruk-Bet Termalica"},
  "NOR":{"Ham-Kam":"HamKam","KFUM Oslo":"KFUM","Sarpsborg 08":"Sarpsborg","Odd Grenland":"Odd"},
- "KSA":{"Al-Qadisiyah":"Al-Qadsiah"}}
+ "KSA":{"Al-Qadisiyah":"Al-Qadsiah"},
+ "ARG":{"Central Córdoba (SdE)":"Central Córdoba","Estudiantes (LP)":"Estudiantes","Estudiantes (RC)":"Estudiantes Río Cuarto","Gimnasia y Esgrima (LP)":"Gimnasia La Plata","Gimnasia y Esgrima (J)":"Gimnasia de Jujuy","Gimnasia y Esgrima (M)":"Gimnasia de Mendoza","San Martín (SJ)":"San Martín de San Juan","San Martín (T)":"San Martín de Tucumán","Sarmiento (J)":"Sarmiento","Talleres (C)":"Talleres","Atlético Rafaela":"Atlético de Rafaela","Racing":"Racing Club","Arsenal":"Arsenal de Sarandí"},
+ "USA":{"Atlanta United FC":"Atlanta United","Atlanta Utd":"Atlanta United","CF Montréal":"Montréal","CF Montreal":"Montréal","Montreal Impact":"Montréal","Charlotte FC":"Charlotte","Chicago Fire FC":"Chicago Fire","Columbus Crew SC":"Columbus Crew","DC United":"D.C. United","Dallas Burn":"FC Dallas","Houston Dynamo FC":"Houston Dynamo","Inter Miami CF":"Inter Miami","Kansas City Wizards":"Sporting Kansas City","Los Angeles Galaxy":"LA Galaxy","Los Angeles FC":"LAFC","MetroStars":"New York Red Bulls","Minnesota United FC":"Minnesota United","New York City FC":"New York City","Orlando City SC":"Orlando City","Seattle Sounders FC":"Seattle Sounders","St. Louis City SC":"St. Louis City","Vancouver Whitecaps FC":"Vancouver Whitecaps"},
+ "DEN":{"Aalborg":"AaB","Aarhus":"AGF","Brøndby IF":"Brøndby","Copenhagen":"København","Esbjerg fB":"Esbjerg","AC Horsens":"Horsens","Lyngby Boldklub":"Lyngby","Odense":"OB","Randers FC":"Randers","Silkeborg IF":"Silkeborg","SønderjyskE":"Sønderjyske","Viborg FF":"Viborg"},
+ "GRE":{"A.E. Kifisia":"Kifisia","Athens Kallithea":"Kallithea","Skoda Xanthi":"Xanthi"},
+ "CZE":{"Slavia Prague":"Slavia Praha","Sparta Prague":"Sparta Praha","Brno":"Zbrojovka Brno","Fastav Zlín":"Zlín","Tescoma Zlín":"Zlín","Trinity Zlín":"Zlín","Marila Příbram":"Příbram","České Budějovice":"Dynamo České Budějovice","Bohemians Prague (Střížkov)":"Bohemians Střížkov"},
+ "AUT":{"Admira Wacker":"Admira","Admira Wacker Mödling":"Admira","LASK Linz":"LASK","Rheindorf Altach":"Altach","SCR Altach":"Altach","SK Rapid":"Rapid Wien","SV Ried":"Ried","TSV Hartberg":"Hartberg","Wacker Tirol":"Wacker Innsbruck","Wolfsberg":"Wolfsberger AC","Wolfsberger":"Wolfsberger AC"},
+ "CRO":{"Varteks":"Varaždin","Pula":"Istra 1961","Pula Staro Češko":"Istra 1961"},
+ "SRB":{"Red Star Belgrade":"Stella Rossa","Red Star":"Stella Rossa","Banat":"Banat Zrenjanin","Javor Ivanjica":"Javor","Javor-Matis":"Javor","Mačva Šabac":"Mačva","Metalac G.M.":"Metalac","Metalac Gornji Milanovac":"Metalac","Mladost":"Mladost Lučani","Mladost GAT":"Mladost Novi Sad","Napredak Kruševac":"Napredak","Radnik Surdulica":"Radnik","Radnički":"Radnički Niš","Železničar Pančevo":"Železničar","Sloboda Point Sevojno":"Sloboda Užice","Spartak Zlatibor Voda":"Spartak Subotica","Zlatibor":"Zlatibor Čajetina"}}
 T={}
 for k,v in S.items():
     if k[:3] not in PAESI or not v:continue
@@ -24,7 +32,8 @@ for k,v in S.items():
 o=["// Classifiche dei campionati europei aggiunti dopo Italia e Inghilterra, generate da studi/europa/genera.py (fonte: Wikipedia, 21 dicembre 2026).",
 "// Squadra,P,V,N,S,GF,GS. I punti si ricavano da vittorie e pareggi: penalizzazioni escluse.","const T={"]
 for lg in sorted({k[:5] for k in T},key=lambda x:(PAESI.index(x[:3]),x)):
-    for y in (2026,2025,2024,2023):o.append(f"{lg}_{(y+1)%100}:`"+"\n".join(",".join(map(str,r)) for r in T[f"{lg}_{y}"])+"`,")
+    for y in (2026,2025,2024,2023):
+        if f"{lg}_{y}" in T:o.append(f"{lg}_{(y+1)%100}:`"+"\n".join(",".join(map(str,r)) for r in T[f"{lg}_{y}"])+"`,")
 o+=["};","const out={};",'for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};',"module.exports=out;"]
 open(Q+'../../src/eur_data.js','w',encoding='utf8').write("\n".join(o)+"\n")
 f=Q+'../blasone/storia.json';H=json.load(open(f,encoding='utf8'));H={k:v for k,v in H.items() if k[:3] not in PAESI}

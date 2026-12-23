@@ -45,8 +45,7 @@ function settimana(W,n,s){
 
 /* classifica di una lega dopo k giornate */
 function dopo(W,LEGHE,id,k){
-  var l=W.leghe[id],ms=[];for(var i=0;i<Math.min(k,l.played);i++)ms=ms.concat(l.cal[i]);
-  return E.standings(l.teams.length,ms,LEGHE[id].rule,l.teams.map(function(t){return t.n}));
+  return World.classifica(W,LEGHE,id,k);
 }
 function posto(W,LEGHE,n,k){
   var q=trova(W,n),t=dopo(W,LEGHE,q.id,k===undefined?1e3:k);
@@ -70,7 +69,7 @@ function serie(W,n){
 
 /* notizie della settimana, dalla più importante. Ognuna è {k:tipo, t:testo}; i testi contengono nomi da proteggere in pagina */
 function notizie(W,LEGHE,n,ob){
-  var o=[],q=trova(W,n),l=W.leghe[q.id],G=l.cal.length,x=posto(W,LEGHE,n),u=ultime(W,n,1)[0],P=prossime(W,n,3),restano=G-l.played,ora=W.sett+1;
+  var o=[],q=trova(W,n),l=W.leghe[q.id],G=l.cal.length,x=posto(W,LEGHE,n),u=ultime(W,n,1)[0],P=prossime(W,n,3),restano=l.cal.slice(l.played).filter(function(g){return !g.length||g.some(function(m){return m.h===q.i||m.a===q.i})}).length,ora=W.sett+1;
   function metti(k,t){o.push({k:k,t:t})}
   function gior(k){return k===1?"1 giornata":k+" giornate"}
   function pti(k){return k===1?"1 punto":k+" punti"}
@@ -79,9 +78,10 @@ function notizie(W,LEGHE,n,ob){
       :(u.passa?"Turno superato in ":"Eliminati in ")+Coppe.NOMI[u.eu.c]+": "+Coppe.TURNI[u.eu.t].toLowerCase()+".");
   var c=Coppe.cammino(W,n);
   if(c&&c.t==="FC"&&W.eu.sett>=31&&W.eu.sett<=33)metti(c.fuori?"giu":"su",Coppe.NOMI[c.c]+": fase campionato chiusa al "+c.pos+"º posto"+(c.pos<=8?", agli ottavi senza spareggio.":c.fuori?", eliminati.":", si va agli spareggi."));
+  if(c&&c.t==="GI"&&W.eu.sett>=26&&W.eu.sett<=28)metti(c.fuori?"giu":"su",Coppe.NOMI[c.c]+": girone chiuso al "+c.pos+"º posto"+(c.fuori?", eliminati.":", turno superato."));
   if(l.played){
     var t=x.tab,io=x.r,mg=3*restano;
-    if(restano>0&&x.p===1&&t[1]&&io.pt-t[1].pt>mg)metti("su","Siete campioni con "+gior(restano)+" di anticipo.");
+    if(restano>0&&x.p===1&&t[1]&&io.pt-t[1].pt>mg)metti("su",(LEGHE[q.id].formula==="gironi"?"Primo posto in classifica sicuro con ":"Siete campioni con ")+gior(restano)+" di anticipo.");
     /* solo se il campionato si è giocato nell'ultima settimana conclusa */
     if(l.played>1&&l.sett[l.played-1]===W.sett){var pr=posto(W,LEGHE,n,l.played-1).p;
       if(pr!==x.p)metti(x.p<pr?"su":"giu",(x.p<pr?"Salite":"Scendete")+" dal "+pr+"º al "+x.p+"º posto.")}
