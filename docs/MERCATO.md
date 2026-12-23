@@ -59,7 +59,7 @@ Sostituisce le percentuali separate per titolari, riserve, rivali, giovani, trop
 **Non trattano**: circa un titolare su cinque, tra quelli difficili da sostituire. Il giocatore rifiuta sempre un club troppo debole.
 **Tra le squadre del computer** i rilanci non si simulano: il prezzo mostrato è il valore, spostato da momento e caso (±8%).
 
-Misure: titolare comprato al minimo 1,01 volte il valore (mediana), venduto al meglio 1,01; riserva 0,92 comprando. Prima offerta ricevuta 0,85, in forma 1,0-1,06. Tre stagioni, con forma e fama limitate: gestione tranquilla Inter da 87 a 90, Bologna da 77 a 79, conti in pari; programma spietato (oltre 25 operazioni l'anno, sempre il migliore al mondo) Inter a 97-101 (era 103).
+Misure: titolare comprato al minimo 1,01 volte il valore (mediana), venduto al meglio 1,01; riserva 0,92 comprando. Prima offerta ricevuta 0,85, in forma 1,0-1,06. Tre stagioni con l'Inter (da 87), forma e fama limitate e valori stimati: gestione tranquilla 88, programma spietato (oltre 20 operazioni l'anno, sempre il migliore al mondo) 94 (era 103).
 
 ### Collegamenti con le finanze
 Regole complete in `docs/FINANZE.md` (ramo `claude/finanze`); formula e prezzo chiesto non cambiano.
