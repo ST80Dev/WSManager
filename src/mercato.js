@@ -30,9 +30,11 @@ function spinta(g){return g.o?Math.round(100*(euro(g,g.o)/euro(g,0)-1)):0}
 /* livello medio della squadra t e stacco del giocatore dai compagni, in ampiezze */
 function stacco(g,m){return lim((g.v-m)/Rosa.AMPV(m),-2,3)}
 function medio(t){return Rosa.LIV((t.attAbs+t.difAbs)/2)}
+/* livello della rosa R della squadra t: con i giocatori reali può scostarsi dalla forza del club (R.d) */
+function livello(t,R){var d=R&&R.d||[0,0];return medio({attAbs:t.attAbs-d[0],difAbs:t.difAbs-d[1]})}
 /* ogni OGNI settimane: conta chi fa meglio del previsto, non chi è forte (quello è già nel valore) */
 function rivaluta(W){
-  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var R=W.rose[t.n],m=medio(t);if(R)R.g.forEach(function(g){
+  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var R=W.rose[t.n],m=livello(t,R);if(R)R.g.forEach(function(g){
     var e=g.e,o=g.o||0,f=0;if(!e&&!o)return;
     if(e)f=2*(resa(g.r,e[0],e[1],e[2],8)-ATTESA[0]-ATTESA[1]*stacco(g,m))*Math.min(1,(g.s?g.s[0]:0)/8);
     f=Math.round(100*lim(lim(f,FORMA[0],FORMA[1]),o-PASSO,o+PASSO))/100;if(f)g.o=f;else delete g.o;
@@ -84,6 +86,6 @@ function scambi(C,rng){
 }
 /* 1,2 mln; 850 mila; 2.500 */
 function scrivi(x){return x>=1e6?(x/1e6).toFixed(x<1e7&&x%1e6?1:0).replace(".",",")+" mln":x>=1e4?Math.round(x/1e3)+" mila":String(Math.round(x)).replace(/(\d)(\d{3})$/,"$1.$2")}
-return {MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,scrivi:scrivi};
+return {MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./rosa.js"):Rosa);
 if(typeof module!=="undefined")module.exports=Mercato;

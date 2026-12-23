@@ -1,6 +1,6 @@
 /* Carriera dell'utente: squadra scelta, partita a tratti, atteggiamento, obiettivo della società, fiducia, esonero e offerte.
    Stato in W.mio (carriera) e W.live (partita in corso), salvati insieme al mondo. Nessun accesso alla pagina. */
-var Carriera=(function(E,World,Stat,Coppe,Campo,Spareggi,Finanze){
+var Carriera=(function(E,World,Stat,Coppe,Campo,Spareggi,Finanze,Affari){
 "use strict";
 /* effetto dell'atteggiamento: [ritmo dei propri gol, ritmo di quelli avversari]. Tarato con carriera_test.js:
    adattarsi alla situazione vale 2-4 punti a stagione, ripetere sempre la stessa scelta non rende */
@@ -195,7 +195,7 @@ function chiudi(W,LEGHE){
   var x=v.eu?{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null}:{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga},k=v.eu?v.eu.slot||2*v.eu.sett:World.quando(W.leghe[v.id],v.g);
   W.live=null;
   if(v.eu&&!v.eu.slot)Campo.coppa(W,v.eu.sett,x,v);else if(k%2===0)Campo.mezza(W,LEGHE,x,v); /* la settimana finisce con il fine settimana */
-  else{Campo.settimana(W,LEGHE,x,v);Finanze.aggiorna(W,LEGHE);giudizio(W,LEGHE)}
+  else{Campo.settimana(W,LEGHE,x,v);Finanze.aggiorna(W,LEGHE);Affari.settimana(W);giudizio(W,LEGHE)}
   return true;
 }
 /* una settimana senza fermarsi: se c'è la partita dell'utente la gioca con le regole automatiche */
@@ -205,7 +205,7 @@ function settimana(W,LEGHE){
   var s0=W.sett;for(;;){var P=W.live||prossimaPartita(W);
     if(!W.live&&!(P&&P.sett===W.sett+1))break;
     if(!W.live)inizia(W,LEGHE);finoAllaFine(W);chiudi(W,LEGHE);if(W.sett>s0)return true}
-  var x=Campo.settimana(W,LEGHE);Finanze.aggiorna(W,LEGHE);giudizio(W,LEGHE);return x;
+  var x=Campo.settimana(W,LEGHE);Finanze.aggiorna(W,LEGHE);Affari.settimana(W);giudizio(W,LEGHE);return x;
 }
 
 /* ---- giudizio di fine stagione ---- */
@@ -241,8 +241,8 @@ function deveScegliere(W){var f=W.mio&&W.mio.fine;return !!(f&&(f.es||f.via)&&!f
 function prossima(W,LEGHE){
   if(!W.fine||deveScegliere(W))return false;
   var M=W.mio;if(!World.prossima(W,LEGHE))return false;
-  Campo.annata(W,LEGHE);
-  if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;M.ob=obiettivo(W,LEGHE,M.n);Finanze.annata(W,LEGHE)}
+  var mosse=Campo.annata(W,LEGHE);
+  if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;M.ob=obiettivo(W,LEGHE,M.n);Finanze.annata(W,LEGHE);Affari.annata(W,mosse)}
   return true;
 }
 
@@ -251,7 +251,7 @@ function prossima(W,LEGHE){
 function aggiorna(W,LEGHE,fuori){W=World.aggiorna(W,LEGHE,fuori);try{Campo.aggiorna(W,LEGHE);Finanze.assicura(W,LEGHE)}catch(e){}return W}
 function controlla(W,LEGHE){
   var e=World.controlla(W,LEGHE);if(e)return e;
-  try{e=Campo.controlla(W)}catch(x){e="rose non valide"}if(e)return e;e=Finanze.controlla(W);if(e)return e;
+  try{e=Campo.controlla(W)}catch(x){e="rose non valide"}if(e)return e;e=Finanze.controlla(W);if(e)return e;e=Affari.controlla(W);if(e)return e;
   function num(x){return typeof x==="number"&&isFinite(x)}function int(x){return num(x)&&x>=0&&x===Math.floor(x)}function str(x){return typeof x==="string"&&x.length<120}
   function europa(x){return !x||!!(Coppe.NOMI[x.c]&&Coppe.TURNI[x.t])}
   try{
@@ -273,5 +273,5 @@ function controlla(W,LEGHE){
   }catch(x){return "carriera incompleta o danneggiata"}
 }
 return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,daIniziare:daIniziare,annulla:annulla,passo:passo,pagelle:pagelle,mom:mom,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,candidati:candidati,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,deveScegliere:deveScegliere,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
-})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./finanze.js"):Finanze);
+})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./finanze.js"):Finanze,typeof module!=="undefined"?require("./affari.js"):Affari);
 if(typeof module!=="undefined")module.exports=Carriera;
