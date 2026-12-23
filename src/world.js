@@ -6,6 +6,7 @@ var World=(function(E,Coppe,Sp){
 /* Ogni settimana ha un turno infrasettimanale (coppe, coppe.js e nazionali.js) e poi un fine settimana (campionati).
    Settimane 1-4: pausa estiva, con i primi preliminari europei. Dalla PRIMA alla ULTIMA: campionati. Dopo: playoff, playout e spareggi (spareggi.js).
    SOSTE: fine settimana senza campionato, in ordine di precedenza: chi ha 38 giornate usa le prime quattro, chi ne ha 34 tutte. */
+var RISULTATI=.5; /* parte della variazione annua della forza che viene dai risultati (chiesto dall'utente il 23 dicembre 2026); il resto è caso. La variazione totale resta quella misurata sui dati */
 var VERSIONE=1, SETT=50, PRIMA=5, ULTIMA=46, SOSTE=[10,14,19,38,25,26,30,41];
 /* piramidi: serie dall'alto in basso e regole di scambio. giu = retrocesse dirette, po = spareggi promozione, pout = playout,
    spar = spareggio in due gare tra la prima squadra sopra le retrocesse dirette e la sfidante della serie sotto ("alta": ritorno in casa
@@ -13,23 +14,29 @@ var VERSIONE=1, SETT=50, PRIMA=5, ULTIMA=46, SOSTE=[10,14,19,38,25,26,30,41];
    eu = playoff per l'ultimo posto europeo tra le quattro squadre che partono da quel posto;
    entranoB = serie chiusa: un posto si libera solo se una squadra B deve uscire, e da fuori entrano per prime altre squadre B */
 var PIRAMIDI={
-  "Italia":{c:"ITA",serie:["ITA_A","ITA_B"]},
+  "Italia":{c:"ITA",serie:["ITA_A","ITA_B","ITA_C"]},
   "Inghilterra":{c:"ENG",serie:["ENG_1","ENG_2","ENG_3","ENG_4"]},
   "Spagna":{c:"ESP",serie:["ESP_1","ESP_2"]},
   "Germania":{c:"GER",serie:["GER_1","GER_2","GER_3"]},
   "Francia":{c:"FRA",serie:["FRA_1","FRA_2"]},
   "Portogallo":{c:"POR",serie:["POR_1","POR_2"]},
   "Olanda":{c:"NED",serie:["NED_1","NED_2"]},
+  "Turchia":{c:"TUR",serie:["TUR_1"]},
+  "Belgio":{c:"BEL",serie:["BEL_1"]},
+  "Polonia":{c:"POL",serie:["POL_1"]},
+  "Norvegia":{c:"NOR",serie:["NOR_1"]},
+  "Arabia Saudita":{c:"KSA",serie:["KSA_1"]},
   "Brasile":{c:"BRA",serie:["BRA_A","BRA_B"]},
   "San Marino":{c:"SMR",serie:["SMR"]}};
 var REGOLE={
-  ITA_A:{giu:3}, ITA_B:{su:2,po:"ITA",giu:3,pout:true},
+  ITA_A:{giu:3}, ITA_B:{su:2,po:"ITA",giu:3,pout:true}, ITA_C:{su:3,po:"ENG4",giu:2,pout:true},
   ENG_1:{giu:3}, ENG_2:{su:2,po:"ENG6",giu:3}, ENG_3:{su:2,po:"ENG4",giu:4}, ENG_4:{su:3,po:"ENG4",giu:2},
   ESP_1:{giu:3}, ESP_2:{su:2,po:"ENG4",giu:4,riserve:true},
   GER_1:{giu:2,spar:"bassa"}, GER_2:{su:2,sfida:"terza",giu:2,spar:"bassa"}, GER_3:{su:2,sfida:"terza",giu:4,riserve:true},
   FRA_1:{giu:2,spar:"alta"}, FRA_2:{su:2,sfida:"FRA",giu:2,spar:"alta"},
   POR_1:{giu:2,spar:"bassa"}, POR_2:{su:2,sfida:"terza",giu:2,spar:"bassa",riserve:true},
   NED_1:{giu:2,spar:"alta",eu:true}, NED_2:{su:2,sfida:"NED",giu:0,riserve:true,entranoB:true},
+  TUR_1:{giu:3}, BEL_1:{giu:2}, POL_1:{giu:3}, NOR_1:{giu:2,spar:"alta"}, KSA_1:{giu:3},
   BRA_A:{giu:4}, BRA_B:{su:2,po:"BRA",giu:4}, SMR:{}};
 /* squadre B e loro prima squadra: non possono stare nella stessa serie, e non salgono nelle serie simulate */
 var RISERVE={"Real Sociedad B":"Real Sociedad","Celta Fortuna":"Celta Vigo","Barcelona B":"Barcelona","Real Madrid Castilla":"Real Madrid","Bilbao Athletic":"Athletic Bilbao","Sevilla Atlético":"Sevilla","Villarreal B":"Villarreal","Málaga B":"Málaga",
@@ -37,9 +44,10 @@ var RISERVE={"Real Sociedad B":"Real Sociedad","Celta Fortuna":"Celta Vigo","Bar
   "Benfica B":"Benfica","Porto B":"Porto","Sporting CP B":"Sporting CP","Braga B":"Braga","Vitória Guimarães B":"Vitória Guimarães","Marítimo B":"Marítimo",
   "Jong Ajax":"Ajax","Jong PSV":"PSV Eindhoven","Jong AZ":"AZ","Jong FC Utrecht":"Utrecht","Jong FC Twente":"Twente","Jong Sparta":"Sparta Rotterdam","Jong Almere City":"Almere City"};
 /* club dello storico che non esistono più con quella società o quel nome: non risalgono */
-var SCOMPARSE=["Chievo","Pordenone","Portogruaro","Gallipoli","Virtus Lanciano","Bury","Rushden & Diamonds","Hereford United","Chester City","Grêmio Barueri","Guaratinguetá",
+var SCOMPARSE=["Chievo","Pordenone","Portogruaro","Gallipoli","Virtus Lanciano","Feralpisalò","Bury","Rushden & Diamonds","Hereford United","Chester City","Grêmio Barueri","Guaratinguetá",
   "Ciudad de Murcia","Granada 74","Alicante","Lorca Deportiva","Lorca FC","Poli Ejido","Salamanca","Reus","Extremadura","Lleida","Xerez","Vecindario","Evian","Libourne-Saint-Seurin","Gazélec Ajaccio","CA Bastia","Arles-Avignon",
-  "Boavista","B-SAD","Naval 1º de Maio","Desportivo das Aves","União da Madeira","Maia","Marco","Vilafranquense","Cova da Piedade","Haarlem","Veendam"];
+  "Boavista","B-SAD","Naval 1º de Maio","Desportivo das Aves","União da Madeira","Maia","Marco","Vilafranquense","Cova da Piedade","Haarlem","Veendam",
+  "Gaziantepspor","Karabükspor","Bucaspor","Hacettepe","Kayseri Erciyesspor","Mersin İdman Yurdu","Orduspor","Manisaspor","Diyarbakırspor","Lokeren","Oostende","Mouscron","Roeselare","Brussels","Mons","Lierse","Amica Wronki","Dyskobolia"];
 
 function seme(){var s=Array.prototype.join.call(arguments,"|"),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1540483477);return (h^h>>>15)>>>0}
 function gen(W){return E.mulberry32(seme.apply(null,[W.seed,W.anno].concat(Array.prototype.slice.call(arguments,1))))}
@@ -64,7 +72,7 @@ function paese(W,LEGHE,fuori,p){
   var P=PIRAMIDI[p];P.serie.forEach(function(id){W.leghe[id]={teams:LEGHE[id].teams.map(squadra)}});
   W.rif[p]=media(W.leghe[P.serie[0]].teams.map(E.forza));
     var f=(fuori&&fuori[P.c])||{};
-    W.fuori[p]=Object.keys(f).filter(function(n){return SCOMPARSE.indexOf(n)<0}).map(function(n){return squadra({n:n,attAbs:f[n],difAbs:f[n],qualAbs:f[n],blas:f[n]})});
+    W.fuori[p]=Object.keys(f).filter(function(n){return SCOMPARSE.indexOf(n)<0}).map(function(n){var z=[].concat(f[n]);return squadra({n:n,attAbs:z[0],difAbs:z[0],qualAbs:z[0],blas:z[z.length-1]})});
 }
 /* salvataggi fatti prima che un paese entrasse nel gioco: lo aggiunge e lo porta alla settimana in corso */
 function aggiorna(W,LEGHE,fuori){
@@ -236,20 +244,21 @@ function nome(t){return t.n}
 function prossima(W,LEGHE){
   if(!W.fine)return false;
   var F=W.fine,A=Coppe.fine(W,LEGHE);
+  var sor={};Object.keys(W.leghe).forEach(function(id){var T=W.leghe[id].teams,P=[],z;classifica(W,LEGHE,id).forEach(function(x){P[x.i]=x.pt});z=E.sorpresa(T.map(E.forza),P);T.forEach(function(t,i){sor[t.n]=z[i]})});
   Object.keys(PIRAMIDI).forEach(function(p){
     var s=PIRAMIDI[p].serie,tutte={},r=gen(W,p,"evoluzione"),dove={};
     s.forEach(function(id){W.leghe[id].teams.forEach(function(t){tutte[t.n]=t;dove[t.n]=id})});
     W.fuori[p].forEach(function(t){tutte[t.n]=t;dove[t.n]=""});
     s.forEach(function(id,i){if(i)F.leghe[id].su.forEach(function(n){dove[n]=s[i-1]});F.leghe[id].giu.forEach(function(n){dove[n]=s[i+1]||""})});
     F.entrate[p].forEach(function(n){dove[n]=s[s.length-1]});
-    var nuove={};Object.keys(tutte).sort().forEach(function(n){nuove[n]=E.evolve(tutte[n],r,{SHOCK:LEGHE[s[0]].scossa})});
+    var nuove={};Object.keys(tutte).sort().forEach(function(n){var x=sor[n],k=LEGHE[s[0]].scossa;nuove[n]=E.evolve(tutte[n],r,{SHOCK:x===undefined?k:k*Math.sqrt(1-RISULTATI*RISULTATI)});if(x!==undefined){var b=nuove[n].blas;E.sposta(nuove[n],k*RISULTATI*x);nuove[n].blas=b;nuove[n].sor=Math.round(100*x)/100}else delete nuove[n].sor});
     function in_(id){return Object.keys(nuove).filter(function(n){return dove[n]===id}).map(function(n){return nuove[n]})}
     s.forEach(function(id){W.leghe[id].teams=in_(id)});W.fuori[p]=in_("");
     var d=W.rif[p]-media(W.leghe[s[0]].teams.map(E.forza));
     Object.keys(nuove).forEach(function(n){E.sposta(nuove[n],d)});
     /* freno (solo dove la lega ha un divario massimo): neopromosse deboli e media tenuta ferma gonfiano le grandi anno dopo anno.
        Se le forze della prima serie sono più sparse del divario di partenza, ogni squadra si riavvicina alla media in proporzione. Il blasone non si tocca */
-    var mx=LEGHE[s[0]].divario,T=W.leghe[s[0]].teams;
+    var mx=LEGHE[s[0]].divario,T=W.leghe[s[0]].teams.filter(function(t){return !W.mio||t.n!==W.mio.n}); /* la squadra dell'utente ha la forza della sua rosa e non deve frenare le altre */
     if(mx){var v=Math.sqrt(media(T.map(function(t){return Math.pow(E.forza(t)-W.rif[p],2)})));if(v>mx)T.forEach(function(t){var b=t.blas;E.sposta(t,(mx/v-1)*(E.forza(t)-W.rif[p]));t.blas=b})}});
   W.anno++;avvia(W,LEGHE);Coppe.poi(W,A);return true;
 }

@@ -18,7 +18,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (20, 396 squadre)
+### Leghe (26, 504 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|
@@ -35,10 +35,16 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 | Eredivisie | 18 | 1.562 | 73 |
 | Liga Portugal 2 | 18 | 1.423 | 66 |
 | Eerste Divisie | 20 | 1.318 | 61 |
+| Süper Lig | 18 | 1.616 | 76 |
+| Pro League belga | 18 | 1.606 | 75 |
+| Ekstraklasa | 18 | 1.540 | 72 |
+| Eliteserien | 16 | 1.521 | 71 |
+| Saudi Pro League | 18 | 1.474 | 69 |
 | Brasileirão Série A | 20 | 1.718 | 81 |
 | Brasile Série B | 20 | 1.611 | 76 |
 | Championship | 24 | 1.606 | 76 |
 | Serie B | 20 | 1.542 | 72 |
+| Serie C (girone unico) | 20 | 1.416 (21/12) | 66 |
 | League One | 24 | 1.493 | 70 |
 | League Two | 24 | 1.388 | 65 |
 | San Marino | 16 | Virtus 1.136, La Fiorita 1.102, Tre Fiori 966 | 31 |
@@ -51,6 +57,9 @@ Classifiche aggiornate al **21 dicembre 2026** (Wikipedia in inglese): 16 giorna
 - **Formazione** (rifatta il 22 dicembre 2026, chiesto dall'utente): campo stretto e alto a sinistra, con le tessere dello stesso reparto sfalsate, a destra tutti i giocatori, prima i titolari e poi le riserve, con condizione, valore, presenze, voto medio, gol e assist. Si cambia toccando due giocatori, sul campo o nell'elenco, in qualunque ordine. Le tabelle con più di 12 righe tengono ferma l'intestazione (`intestazioni` in `page.html`).
 - Vista **Campionati** (in carriera senza comandi): classifica, risultati per giornata (con la settimana), comandi (giornata, +5, fino alla fine, stagione successiva), spareggi e promozioni a fine anno, sezioni chiuse "Albo d'oro e movimenti", "Partita salvata" e "Overall delle squadre".
 - **Carriera e Campionati sono due modi alternativi** (22 dicembre 2026, chiesto dall'utente): si sceglie dalla Home. In Carriera le schede sono Home, Carriera, Campionati e Coppe, ma Campionati è in sola lettura: classifiche, risultati e albo di tutte le leghe, senza comandi per simulare. Senza squadra le schede sono Home, Campionati e Coppe. I Campionati sono una storia a sé, che occupa uno dei tre posti di salvataggio (`apriCampi`); la carriera aperta resta salvata nel suo. La vista «Test e metodo» (banco di prova, partita tra leghe, spiegazione) è stata tolta perché superata.
+- **Curva dei valori dei giocatori** (22 dicembre 2026, voluta dall'utente): nel gioco con giocatori inventati i valori vanno da circa 8 (San Marino) a 97 (stelle), con rari fuori categoria nelle serie minori. Forze, gol e classifiche invariati. È la base per i valori di mercato (`docs/MERCATO.md`, ramo `claude/valori-mercato`). Rose reali: ancora fuori. Dettagli in `docs/ROSE.md` §3.
+- **Valori di mercato** (23 dicembre 2026): prezzo in euro di ogni giocatore, rivalutato ogni 4 settimane con la forma recente. Le squadre del computer si scambiano giocatori veri ogni estate e la loro forza segue anche i risultati; la forza della squadra dell'utente viene dalla rosa. Acquisti e cessioni dell'utente da fare. Tutto in `docs/MERCATO.md`.
+- **MoM e classifiche dei giocatori** (22 dicembre 2026, chiesto dall'utente): migliore in campo a ogni partita, contato per ogni giocatore; marcatori, assist, media voto, MoM e portieri di ogni campionato sotto la classifica. Dettagli e uso previsto nel mercato in `docs/ROSE.md`.
 - Un seed per tutta la storia: stesso seed = stessi calendari, risultati e stagioni, anche dopo aver ricaricato un salvataggio.
 
 ### Indice 0-100
@@ -70,7 +79,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Qualità** = forza ricavata dai punti a partita (regressione punti→forza dentro ogni lega). Nel motore conta lo scarto Qualità − forza dai gol ("punti oltre i gol").
 - Pesi per partita: stagione in corso 1; precedente 0,5; due e tre anni prima 0,25 e 0,125 (solo Italia e Inghilterra); 10 partite fittizie "nella media" (N0).
 - **Promosse e retrocesse**: la stagione precedente pesa 0,15 per partita (in altra serie non predice quasi nulla); il punto di partenza è la promossa/retrocessa *tipica* misurata su ogni confine (es. le retrocesse dalla Premier finiscono quasi sempre in alto in Championship).
-- Neopromosse dalla serie non simulata (es. dalla Serie C): punto di partenza −0,15 (per lato) sotto la media.
+- Neopromosse dalla serie non simulata (es. dalla Serie C, che ha forze da ClubElo e non storico delle classifiche): punto di partenza −0,15 (per lato) sotto la media.
 - Compressione morbida degli outlier: `tanh` con soglia = 1,7 × dispersione degli scarti della propria lega (evita Inter campione all'80%+).
 
 **Livello della lega**
@@ -105,14 +114,25 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Annata di **50 settimane** (calendario rifatto il 22 dicembre 2026, chiesto dall'utente), ognuna con una data a metà settimana e un fine settimana. **1-4**: pausa estiva, con i primi due preliminari europei (qui andrà il mercato). **5-46**: tutti i campionati, che cominciano e finiscono insieme; chi ha 38 giornate riposa 4 fine settimana, chi ne ha 34 otto (`SOSTE`), chi ne ha 42 mai; chi ne ha 46 (Championship, League One e Two) gioca anche 4 turni infrasettimanali, dove non ci sono coppe. **47-50**: playoff, playout e spareggi.
 - **Spareggi giocabili** (`src/spareggi.js`, stato `W.sp`): 8 date (4 a metà settimana, 4 nel fine settimana), partite vere anche per l'utente, con andata e ritorno, supplementari e rigori; dove conta il piazzamento (Serie B) a parità passa la meglio piazzata. Le regole dei paesi restano in `regole` di `src/world.js`, che si ripassa dopo ogni data e mette in programma le gare di cui si conoscono le due squadre. Le squalifiche di campionato lì non contano. Il giudizio della società arriva alla settimana 50.
 - **Coppe europee: 25 turni infrasettimanali** già collocati (`SETT` e `FASE` in `src/coppe.js`): 8 di preliminari + 17 di Champions (8 di fase campionato, spareggi, ottavi, quarti, semifinali in due gare, finale; formato 2026-27). Le altre 25 sono delle coppe nazionali (`docs/COPPE_NAZIONALI.md`). Tutte finiscono alla settimana 50 e giocano in parallelo.
-- **Scambi**: Serie A 3 retrocesse; Serie B 2 + playoff 3ª-8ª, 3 retrocesse + playout; Premier 3; Championship 2 + playoff 3ª-8ª (formato nuovo dal 2026-27); League One 2 + playoff, 4 retrocesse; League Two 3 + playoff, 2 retrocesse; Brasile 4 su e 4 giù (2 dirette + due spareggi 3ª-6ª e 4ª-5ª).
+- **Scambi**: Serie A 3 retrocesse; Serie B 2 + playoff 3ª-8ª, 3 retrocesse + playout; Serie C 3 + playoff 4ª-7ª, 2 retrocesse + playout; Premier 3; Championship 2 + playoff 3ª-8ª (formato nuovo dal 2026-27); League One 2 + playoff, 4 retrocesse; League Two 3 + playoff, 2 retrocesse; Brasile 4 su e 4 giù (2 dirette + due spareggi 3ª-6ª e 4ª-5ª).
 - **Spagna**: 3 retrocesse; Segunda 2 + playoff 3ª-6ª, 4 retrocesse. **Germania**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto (vale anche tra 2. Bundesliga e 3. Liga), 4 retrocesse dalla 3. Liga. **Francia**: 2 retrocesse + spareggio della 16ª contro chi vince i playoff 3ª-5ª di Ligue 2; la 16ª di Ligue 2 sfida un club delle serie non simulate.
 - **Portogallo**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto, in entrambe le serie. **Olanda**: 2 retrocesse + la 16ª contro chi vince la nacompetitie (3ª-8ª di Eerste Divisie); Eerste Divisie senza retrocessioni; playoff per il posto in Conference League. Stime e semplificazioni in `docs/NUOVO_PAESE.md`.
+- **Turchia, Belgio, Polonia, Norvegia, Arabia Saudita**: solo la prima serie. Retrocesse 3, 2, 3, 2 e 3, sostituite dai club più forti fuori dalle serie; in Norvegia la 14ª gioca anche lo spareggio. L'Arabia è fuori dalle coppe europee. Dettagli in `docs/NUOVO_PAESE.md`.
 - **Squadre B** (`RISERVE`): non salgono nelle serie simulate; se la prima squadra arriva nella loro serie, retrocedono.
 - **Salvataggi vecchi** (`aggiorna`): i paesi aggiunti dopo entrano nell'anno in corso e recuperano le giornate fino alla settimana del salvataggio.
 - Championship: si assume che la 3ª trovi in semifinale la peggio piazzata rimasta (da verificare sul regolamento).
 - **Cuscinetto**: club reali dello storico 2005-2026 fuori dalle serie; salgono i più forti con un po' di sorte. Esclusi alcuni club scomparsi (`SCOMPARSE`).
 - Prove: `node src/world_test.js`.
+
+### Serie C italiana (22 dicembre 2026, chiesta dall'utente)
+- **Girone unico di 20 squadre**, non i tre gironi veri; niente seconde squadre. Dati in `src/ita_c.js`: Spezia, Brescia, Ravenna, Bari, Catania, Salernitana, Pescara, Reggiana, Cosenza, Torres, Campobasso, Perugia, Forlì, Gubbio, Livorno, Vis Pesaro, Pro Vercelli, Carpi, Sambenedettese, Foggia. Scelte per seguito, regioni diverse e zone vicine a Pesaro, con abbastanza squadre al livello della Vis Pesaro. «Brescia» è l'attuale Union Brescia, nata dal Feralpisalò (ora in `SCOMPARSE`).
+- **Forze da ClubElo**, tutte e venti vere (21 dicembre 2026): le classifiche dei gironi non sono confrontabili tra loro e servono solo a dividere attacco e difesa. Ampiezza tarata come nelle altre leghe (0,84): gli scarti si stringono un po' e la Vis Pesaro ci guadagna circa 1 punto interno.
+- **Scambi**: con la B 4 e 4 (3 dirette + playoff 4ª-7ª, formato inglese); verso il basso 3 (2 dirette + playout 17ª-18ª), la proporzione vera della C (3 su 20 per girone).
+- **Sotto**: 31 squadre. Undici con Elo vero, ma nessuna vale più della media della C meno 5 punti, quindi Cittadella, Treviso, Lecco, Latina, Crotone, Potenza, Trento, Casertana e AlbinoLeffe sono abbassate; venti con forza **ipotizzata** (`STIMA`), anche Ancona, Fermana, Fano, Maceratese e Rimini.
+- **Blasone**: gli anni fuori da A e B valgono al massimo la forza di oggi. In `blasone.json` i club sotto la C hanno [forza, blasone]. Forze e blasone di A e B non sono cambiati.
+- **Stimati**: cartellini (quelli della B), forma stagionale 5, colori. Coppa Italia: le quattro di C del preliminare escono dalla Serie C del gioco; le altre 16 non partecipano.
+- **Controllo** (`node studi/europa/serie_c.js [anni] [storie]`, pochi secondi): 60 storie di 30 anni, scambi sempre pari; livello della C 42,5 il primo anno, 43,8 negli anni 2-10, 42,9 negli anni 21-30; la B passa da 55,1 a 54,0 (prima saliva a 56,5). Vis Pesaro: 15ª in media nel primo anno, retrocessa nel 29% dei casi (600 storie).
+- Chi guida una squadra che retrocede dalla C deve sceglierne un'altra, come in ogni ultima serie.
 
 ### Tra una stagione e l'altra (`evolve`, `sposta`)
 - **Blasone** (`src/blasone.js`): media delle classifiche 2005-2026, peso dimezzato ogni 10 anni. San Marino non ha dati: blasone = forza iniziale.
@@ -148,7 +168,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Indice ancorato a 15 e 100** (non 0): una squadra a 0 suggerirebbe "non sa giocare".
 - Il divario dentro San Marino è reale (Murata 1V 4N 25P, 20-83) e non va compresso.
 - Punti delle classifiche **al netto delle penalizzazioni amministrative**.
-- **Stemmi** reali nella cartella `stemmi/` (922 squadre su 938), pubblicati per scelta dell'utente: i diritti sono dei club. Per toglierli: `stemmi/LEGGIMI.md`; restano scudetti disegnati con i colori.
+- **Stemmi** reali nella cartella `stemmi/` (937 squadre su 953), pubblicati per scelta dell'utente: i diritti sono dei club. Per toglierli: `stemmi/LEGGIMI.md`; restano scudetti disegnati con i colori.
 - **Bandiere** incorporate come SVG (le emoji non si vedono su Windows; la pagina pubblicata blocca le immagini esterne).
 - **Blasone al 5%** (scelto dall'utente, dicembre 2026): il valore più fedele ai dati; dal 15% in su i dati lo contraddicono e le scalate alla Como o all'Atalanta sparirebbero.
 - **Stagioni allineate**: tutte le leghe (anche Brasile e nordiche) giocano nella stessa annata, senza date reali.
@@ -164,6 +184,8 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
    - 3-4 livelli: Inghilterra, Italia
    - Spagna (2), Germania (3), Francia (2): **FATTE** (dicembre 2026, dati in `studi/europa/`)
    - Portogallo (2), Olanda (2): **FATTE** (dicembre 2026)
+   - Turchia, Belgio, Polonia, Norvegia, Arabia Saudita (1 ciascuna): **FATTE** (23 dicembre 2026)
+   - Poi, dopo una modifica al calendario da confermare con l'utente (sola andata, più di due gare tra le stesse squadre, gironi finali): Argentina, Stati Uniti, Danimarca, Grecia, Rep. Ceca, Scozia, Austria, Croazia, Serbia
    - 1 livello: Belgio, Turchia, Scozia, Austria, Svizzera, Grecia, Danimarca, Norvegia, Svezia, Croazia, Serbia, Repubblica Ceca, Polonia
    - Brasile e San Marino restano (Brasile fuori dalle coppe europee).
 5. **Procedura "nuovo paese"** — FATTA: `docs/NUOVO_PAESE.md`, con script in `studi/`.
@@ -201,6 +223,10 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
   - `src/agenda.js` ricava tutto dallo stato del mondo: non salva nulla e non cambia i risultati. Prova: `node src/agenda_test.js`.
 - **Rosa e Formazione (dicembre 2026)**: due schede nuove nella Carriera. *Rosa*: giocatori ordinabili, otto caratteristiche, condizione, morale, media voto, gol, diffide, squalifiche, infortuni. *Formazione*: modulo e undici scelti a mano oppure lasciati allo staff; chi manca è sostituito da solo e poi riprende il posto. La scheda Settimana mostra indisponibili, diffidati, stanchi, marcatori e voti. Una sola logica, in `campo.js` (`Carriera.rosa`, `Carriera.schiera`, `W.mio.nov`): la pagina mostra soltanto. Si usa il **valore medio dell'undici**, sulla scala dei giocatori, non l'Overall di squadra, che è su un'altra scala. **Assist e portieri** (chiesti dall'utente): circa il 70% dei gol ha un assist, secondo ruolo, Passaggio e Tecnica; per i portieri porte inviolate, gol subiti, parate e papere; tutto visibile in cronaca, pagelle, scheda Settimana e scheda Rosa (`docs/ROSE.md` §6). Limite noto: chi è squalificato in campionato resta fuori anche in coppa.
 - **Punto di partenza (dicembre 2026)**: la pagina si apre sulla Home (Allena una squadra / Continua / Campionati). La scelta va per nazione, serie e squadra, con forza e obiettivo della società prima di confermare. Se una storia è già cominciata la carriera parte da una nuova, e la vecchia si perde solo alla conferma.
+
+### Finanze e stadio — PRIMA PARTE FATTA (23 dicembre 2026, `src/finanze.js`, `src/stadio_vista.js`, dettagli in `docs/FINANZE.md`)
+- **Deciso dall'utente**: una cassa sola, stadio e negozi come leva principale, niente stipendi da gestire. Schede Stadio (lavori, biglietti, disegno) e Finanze (cassa, prestito) nella Carriera.
+- Manca il mercato: per ora la cassa serve solo allo stadio.
 
 ### Regole di fondo
 - **Chi non fa niente peggiora**: lasciare andare le cose fa perdere forza alla squadra.

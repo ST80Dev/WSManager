@@ -2,21 +2,26 @@
 Uso: python3 scarica_storia.py cartella_cache POR NED     (cartella_cache: dove tenere i testi scaricati, fuori dal progetto)
 Per un paese nuovo si aggiunge una riga a VOCI. Righe scritte: squadra, partite, V, N, P, GF, GS (punti sempre ricavati: niente penalizzazioni).
 Scarta le classifiche che non quadrano (gol fatti = subiti, vittorie = sconfitte, stesse partite per tutte) ed elenca quelle da sistemare a mano.
-Tollera un solo gol di differenza (refusi di Wikipedia, segnalati) e, nel 2019-20, stagioni interrotte. Le squadre ritirate a metà stagione si tolgono."""
+Tollera un solo gol di differenza, qualcuno in più prima del 2022 dove contano solo i punti (refusi di Wikipedia, segnalati) e, nel 2019-20, stagioni interrotte. Le squadre ritirate a metà stagione si tolgono."""
 import json,os,re,sys,time,urllib.parse,urllib.request,urllib.error
 Q=os.path.dirname(os.path.abspath(__file__))+'/';DA,A=2005,2024
 VOCI={ # serie -> nomi possibili della voce, senza la stagione davanti
  "POR1":["Primeira Liga"],"POR2":["Liga Portugal 2","LigaPro","Segunda Liga","Liga de Honra"],
- "NED1":["Eredivisie"],"NED2":["Eerste Divisie"]}
+ "NED1":["Eredivisie"],"NED2":["Eerste Divisie"],
+ "TUR1":["Süper Lig"],"BEL1":["Belgian Pro League","Belgian First Division A","Belgian First Division"],"POL1":["Ekstraklasa"],
+ "NOR1":["Eliteserien","Tippeligaen","Norwegian Premier League"],"KSA1":["Saudi Pro League","Saudi Professional League","Saudi Premier League"]}
+SOLARE=("NOR",) # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
 def api(p):
     u="https://en.wikipedia.org/w/api.php?"+urllib.parse.urlencode(p)
-    for i in range(8):
+    for i in range(40):
         try:return json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"league-table-study/1.0 (non-commercial)"}),timeout=30))
         except urllib.error.HTTPError as e:
             if e.code!=429:raise
-            time.sleep(int(e.headers.get("Retry-After") or 5))
+            time.sleep(max(15,int(e.headers.get("Retry-After") or 0)))
     raise SystemExit("limite di richieste")
-def stagione(y):return f"{y}–{'2000' if y==1999 else '%02d'%((y+1)%100)}"
+def stagione(y,lg=""):
+    if lg[:3] in SOLARE:return str(y)
+    return f"{y}–{'2000' if y==1999 else '%02d'%((y+1)%100)}"
 def testi(titoli):
     o={}
     for i in range(0,len(titoli),20):
@@ -69,13 +74,13 @@ def tabelle(t):
             i=c.index(nm[0]);z=re.findall(r"[+−–\-]?\d+"," ".join(re.sub(r"(\d)[-–:](\d)",r"\1 \2",x) for x in c[i+1:] if re.fullmatch(r"[+−–\-]?\d+[.:]?|\d+[-–:]\d+",x)));z=[int(q.replace("−","-").replace("–","-")) for q in z]
             for s in range(0,2): # con o senza la colonna dei punti prima delle vittorie
                 if len(z)>=6+s and z[0]==z[1+s]+z[2+s]+z[3+s]:r.append([nm[0],z[0]]+z[1+s:6+s]);break
-        if len(r)>=14:yield r
+        if len(r)>=12:yield r
 def quadra(r,y):
-    if len(r)<14:return None
+    if len(r)<12:return None
     mx=max(x[1] for x in r);r=[x for x in r if x[1]>=.7*mx];s=lambda i:sum(x[i] for x in r) # fuori le squadre ritirate
     pari=len({x[1] for x in r})==1 or y==2019 and min(x[1] for x in r)>=mx-3
-    if len(r)>=14 and abs(s(5)-s(6))<=1 and s(2)==s(4) and len({x[0] for x in r})==len(r) and pari and mx>=20:
-        if s(5)!=s(6):print("  attenzione: un gol di differenza tra fatti e subiti",y)
+    if len(r)>=12 and abs(s(5)-s(6))<=(1 if y>=2022 else 9) and s(2)==s(4) and len({x[0] for x in r})==len(r) and pari and mx>=20:
+        if s(5)!=s(6):print("  attenzione: gol fatti e subiti diversi di",abs(s(5)-s(6)),y)
         return r
 def modelli_tab(X):
     """le classifiche spostate in un modello a parte: {{2012–13 Primeira Liga table}}"""
@@ -88,11 +93,11 @@ if __name__=="__main__":
     CACHE=sys.argv[1].rstrip("/")+"/";PAESI=sys.argv[2:]
     os.makedirs(CACHE,exist_ok=True);f=Q+"storia_eu.json";S=json.load(open(f,encoding="utf8"));male=[]
     for lg in [k for k in VOCI if k[:3] in PAESI]:
-        T=[f"{stagione(y)} {v}" for y in range(DA,A+1) for v in VOCI[lg]];c=CACHE+lg+".json"
+        T=[f"{stagione(y,lg)} {v}" for y in range(DA,A+1) for v in VOCI[lg]];c=CACHE+lg+".json"
         if not os.path.exists(c):json.dump(modelli_tab(testi(T)),open(c,"w"))
         X=json.load(open(c))
         for y in range(DA,A+1):
-            t=next((X[k] for k in(f"{stagione(y)} {v}" for v in VOCI[lg]) if k in X),None);r=None
+            t=next((X[k] for k in(f"{stagione(y,lg)} {v}" for v in VOCI[lg]) if k in X),None);r=None
             if t:
                 cand=[modulo(b) for b in moduli(t)]+[modello(t)]+list(tabelle(t));r=next(filter(None,(quadra(x,y) for x in cand)),None)
             if r:r.sort(key=lambda x:-(3*x[2]+x[3])*1000-(x[5]-x[6]));S[f"{lg}_{y}"]=r;print(lg,y,len(r),r[0][0],3*r[0][2]+r[0][3])

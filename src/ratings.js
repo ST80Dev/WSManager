@@ -117,6 +117,11 @@ const LEAGUES = {
   POR_2: { cur: "POR_2_27", prev: ["POR_2_26", "POR_1_26"], older: [["POR_2_25",0.25],["POR_2_24",0.125]] },
   NED_1: { cur: "NED_1_27", prev: ["NED_1_26", "NED_2_26"], older: [["NED_1_25",0.25],["NED_1_24",0.125]] },
   NED_2: { cur: "NED_2_27", prev: ["NED_2_26", "NED_1_26"], older: [["NED_2_25",0.25],["NED_2_24",0.125]] },
+  TUR_1: { cur: "TUR_1_27", prev: ["TUR_1_26"], older: [["TUR_1_25",0.25],["TUR_1_24",0.125]] },
+  BEL_1: { cur: "BEL_1_27", prev: ["BEL_1_26"], older: [["BEL_1_25",0.25],["BEL_1_24",0.125]] },
+  POL_1: { cur: "POL_1_27", prev: ["POL_1_26"], older: [["POL_1_25",0.25],["POL_1_24",0.125]] },
+  NOR_1: { cur: "NOR_1_27", prev: ["NOR_1_26"], older: [["NOR_1_25",0.25],["NOR_1_24",0.125]] },
+  KSA_1: { cur: "KSA_1_27", prev: ["KSA_1_26"], older: [["KSA_1_25",0.25],["KSA_1_24",0.125]] },
 };
 // passaggi di stagione usati per misurare i divari tra serie adiacenti: [serie superiore, inferiore, stagione nuova, stagione vecchia]
 const TRANSITIONS = {
@@ -214,7 +219,9 @@ const ELO = { ITA_A:1739, ITA_B:1542, ENG_1:1838, ENG_2:1606, ENG_3:1493, ENG_4:
   // Spagna, Germania e Francia: clubelo.com/Ranking del 21 dicembre 2026 (studi/europa). GER_3: 1478 su 17 squadre, corretto per le tre neopromosse assenti (stimate 1430)
   ESP_1:1766, ESP_2:1618, GER_1:1751, GER_2:1594, GER_3:1471, FRA_1:1715, FRA_2:1541,
   // Portogallo e Olanda: stessa pagina e stessa data, medie su tutte le squadre della serie
-  POR_1:1597, POR_2:1423, NED_1:1562, NED_2:1318 };
+  POR_1:1597, POR_2:1423, NED_1:1562, NED_2:1318,
+  // stessa pagina e stessa data. Turchia: media rifatta con il Çorum, che il sito elencava ancora nella serie sotto
+  TUR_1:1616, BEL_1:1606, POL_1:1540, NOR_1:1521, KSA_1:1474 };
 const ELO_SMR_TOP3 = { names:["Virtus","La Fiorita","Tre Fiori"], mean:(1136+1102+966)/3 }; // solo 3 club coperti, dati 2025
 const ELO_TO_LOG = 0.25/100;
 for (const lg of Object.keys(ELO)) if (lg!=="ITA_A") LEVEL[lg] = LEVEL.ITA_A + (ELO[lg]-ELO.ITA_A)*ELO_TO_LOG;
@@ -281,6 +288,12 @@ for (const lg of Object.keys(out)){
     qr:+(soft(SC*K(lg)*t.sp/2)-(soft(SC*K(lg)*t.a)+soft(SC*K(lg)*t.d))/2).toFixed(1), // qualità meno forza dai gol: è ciò che il motore usa
     gcur:t.gcur,gprev:t.gprev,older:t.older,prev:t.prev
   }))};
+}
+{ // Serie C a girone unico: scarto = ClubElo rispetto alla media delle venti; i gol fatti e subiti decidono solo lo stile (attacco contro difesa)
+  const X=require("./ita_c.js"),el=X.SQUADRE.map(t=>t[1]),m=el.reduce((a,b)=>a+b,0)/el.length,k=K("ITA_C"),mu=X.GOL/2;
+  const st=X.SQUADRE.map(([,,a,b])=>{const r=[[a,1],[b,.5]].filter(x=>x[0]),g=i=>r.reduce((s,[x,w])=>s+w*x[i],mu*N0)/r.reduce((s,[x,w])=>s+w*x[0],N0);return SC*Math.log(g(1)*g(2)/mu/mu)/2}),ms=st.reduce((a,b)=>a+b,0)/st.length;
+  R.ITA_C={level:+(BASE+SC*(LEVEL.ITA_A+(m-ELO.ITA_A)*ELO_TO_LOG)).toFixed(2),k,gap:null,teams:X.SQUADRE.map(([n,e,a,b],i)=>{const q=k*SC*(e-m)*ELO_TO_LOG,s=k*(st[i]-ms);
+    return {n,att:+(q+s).toFixed(1),dif:+(q-s).toFixed(1),qual:+q.toFixed(1),qr:0,gcur:a[0],gprev:b?b[0]:0,older:0,prev:null}})};
 }
 fs.writeFileSync(__dirname+"/ratings.json",JSON.stringify(R));
 

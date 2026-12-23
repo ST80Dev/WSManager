@@ -23,6 +23,7 @@ La finale è sempre gara unica in campo neutro. Le squadre B non giocano. In Por
 ## Semplificazioni
 - **Date**: le coppe occupano solo le settimane lasciate libere dalle europee, quindi alcuni turni cadono qualche settimana prima o dopo il vero. Nessuna squadra ha mai due coppe nella stessa settimana.
 - **Accoppiamenti**: il 2026-27 parte con le squadre vere che entrano più avanti (Italia, Spagna, Portogallo, Olanda, San Marino), ma il sorteggio è del gioco.
+- **Italia**: le quattro di Serie C del preliminare sono prese tra le più forti della C del gioco, con un po' di sorte.
 - **Germania**: entra tutta la 3. Liga (senza squadre B) e le quattro "ultime di 2. Bundesliga" dell'urna bassa sono scelte per forza.
 - **Club aggiunti** (`MINORI`): 82 tra Inghilterra, Francia, Portogallo e Olanda; negli altri paesi bastano quelli già nel gioco. Forza fissa: media dell'ultima serie simulata meno 10 punti. I club retrocessi fuori dalle serie valgono al massimo quella media meno 5. Nelle partite hanno colori e scudetto generici.
 
@@ -45,6 +46,9 @@ I campioni veri sono piccoli: Italia e Francia sembrano un po' più sorprendenti
 
 ## Salvataggi
 Stato in `W.cn`. In una carriera di prima, `aggiorna` crea solo le coppe non ancora cominciate a quella settimana; le altre partono dalla stagione dopo.
+
+## Turchia, Belgio, Polonia, Norvegia, Arabia Saudita
+Tabellone semplice (`gen` in `F`): si parte dai sedicesimi con 32 squadre, la prima serie più i club più forti fuori dalle serie; chi è di serie inferiore gioca in casa. Confrontato con le voci di Wikipedia 2026-27: in Arabia e Polonia i sedicesimi sono proprio così (in Polonia comprese le cinque squadre europee), in Norvegia corrispondono al terzo turno, in Belgio le semifinali sono in due gare. **Semplificazioni**: niente turni prima dei sedicesimi, date diverse dal vero (in Norvegia la coppa vera scavalca l'anno) e in Turchia niente fase a gironi.
 
 ## Nuovo paese
 Aggiungere una voce in `F` (turni, settimane libere, `mu` e `campo` della prima serie), il sorteggio in `avvia`/`sorteggia`, se serve `VERI` e `MINORI`, e in `src/page.html` la frase in `REGOLE_NAZ`. `nazionali_test.js` segnala un paese senza coppa.

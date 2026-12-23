@@ -69,6 +69,16 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Turchia, Belgio, Polonia, Norvegia, Arabia Saudita: scelte, stime, semplificazioni
+- **Una sola serie**: ClubElo copre poche squadre delle seconde serie.
+- **Stimato**: livello di chi entra da fuori (`SOTTO` 10-12), colori (a memoria), forma stagionale 4 e scossa 3,4 ovunque. Freno non necessario tranne, forse, in Polonia (dispersione dei punti 13,5; vera 10,9, ma quasi sempre con 30 giornate invece di 34).
+- **Belgio**: dal 2026-27 niente playoff. Lo storico usa la stagione regolare; il 2005-06 manca (la classifica di Wikipedia non quadra).
+- **Turchia**: media ClubElo rifatta con il Çorum (1.616), che il sito elencava nella serie sotto.
+- **Norvegia**: anno solare, allineata alle altre come il Brasile; 2026 completo. I file `NOR1_2026` sono la stagione 2026.
+- **Arabia Saudita**: fuori dall'UEFA, quindi niente coppe internazionali, come il Brasile. Gli storici 2005-2010 hanno 12 squadre e 22 giornate.
+- **Dispersione dei punti**: se il numero di giornate cambia, `calibrate.js` la riporta a quello di oggi.
+- **football-data.co.uk**: Polonia, Norvegia e altri paesi "extra" stanno in un file solo (`/new/POL.csv`); `campo.py` li legge.
+
 ## Portogallo e Olanda: scelte, stime, semplificazioni
 - **Stimato**: livello di chi viene da fuori (`SOTTO` 9 punti sotto la seconda serie), forza di Jong Sparta e Jong Almere City, forma stagionale (4 nelle prime serie, 5 nelle seconde), colori (a memoria).
 - **Nacompetitie olandese**: tabellone del 2025-26 (terza e quarta saltano il primo turno, la 16ª di Eredivisie gioca solo la finale). Per il 2026-27 lo conferma una fonte sola (Ziggo); il regolamento KNVB non è stato letto. Al posto delle quattro vincitrici di periodo entrano le classificate dalla terza all'ottava, senza le Jong.

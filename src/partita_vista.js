@@ -8,6 +8,7 @@
             rigori: {p: chi comincia, h:[1,0,…], a:[…]}, passa: "h"|"a" se la gara decide il turno, coppa: true se è la finale
             pag: {h, a} da Carriera.pagelle: giocatori con il voto a ogni blocco; null se la squadra non ha una rosa
             (azioni facoltative per i cambi: distinta() da Carriera.campo, cambio(idEsce, idEntra) -> null o motivo del rifiuto)
+            mom: {id, c, n} da Carriera.mom a gara finita: il migliore in campo
             via: true prima del calcio d'inizio: solo formazioni e scelta di come cominciare (azione in più: indietro())
      azioni att(k), riprendi(), finoAllaFine(), continua() */
 var PartitaVista=(function(Stat,Colori,Stemmi,Sigle){
@@ -71,7 +72,7 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 +'.dcam em{font-style:normal;font-size:12px;font-weight:600;border-radius:3px;padding:1px 6px;background:var(--surface-2);color:var(--fg)}.dcam em.me{background:var(--po);color:#16211C}.dcam em.no{background:var(--rel);color:var(--on-accent)}.dcam .va{margin-top:auto;padding-top:3px;font-size:13px;color:var(--muted)}.dcam .va strong{font-family:var(--font-display);font-size:26px;font-weight:600;line-height:1;color:var(--fg);margin-left:4px}.dcam .piu{color:var(--z1)}.dcam .men{color:var(--rel)}.dcam .riep{margin:10px 0 0;padding:8px 11px;border-radius:8px;background:var(--surface-2);color:var(--fg);font-size:14px}.dcam .riep+.riep{margin-top:4px}'
 +'.dcam .bt{display:flex;gap:8px;margin:14px -16px -16px;padding:10px 16px 16px;position:sticky;bottom:-16px;background:var(--surface)}.dcam .bt button{flex:1;padding:11px 10px;font-size:14.5px}.dcam .scelta{display:grid;gap:6px;margin-top:6px}.dcam .scelta button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;text-align:left;font-weight:400;padding:8px 11px}.dcam .scelta .nu{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;font-size:15px}.dcam .scelta .do{grid-column:1;display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;color:var(--muted)}.dcam .scelta .va{grid-column:2;grid-row:1/3;margin:0;padding:0;text-align:right}.dcam .scelta .va b{display:block;font-size:12px}.dcam .chi{margin-top:14px;font-weight:600;color:var(--fg)}.dcam .err{color:var(--rel);font-weight:600}'
 /* prima del calcio d'inizio: formazioni e scelta del piano, in grande */
-+'.pv.via .o1,.pv.via .o3,.pv.via .o4,.pv.via .o5,.pv.via .o6,.pv.via .legf{display:none}.pv.via .quadro{grid-template-columns:minmax(0,1fr);grid-template-areas:"pag";grid-template-rows:auto}.pv.via .str,.pv.via .vt{display:none}.pv.via .gio{grid-template-columns:17px minmax(0,1fr)}.pv.via .ctl{position:static;order:0;display:block;margin:0;padding:16px!important;box-shadow:none;border-top:4px solid var(--gold)}'
++'.pv.via .o1,.pv.via .o3,.pv.via .o4,.pv.via .o5,.pv.via .o6,.pv.via .legf{display:none}.pv.via .quadro{grid-template-columns:minmax(0,1fr);grid-template-areas:"pag";grid-template-rows:auto}.pv.via .vt{display:none}.pv.via .gio{grid-template-columns:17px minmax(0,1fr)}.pv.via .ctl{position:static;order:0;display:block;margin:0;padding:16px!important;box-shadow:none;border-top:4px solid var(--gold)}'
 +'.via-t{margin:0;font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;line-height:1.15}.via-s{margin:2px 0 12px;font-size:13.5px;color:var(--muted)}.via .ctl .att{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;overflow:visible}.via .ctl .att button,.via .ctl .att button+button{display:flex;flex-direction:column;gap:3px;align-items:center;white-space:normal;padding:14px 8px;font-size:15px;line-height:1.25;border:2px solid var(--line);border-radius:10px}'
 +'.via .ctl .att .pi{width:28px;height:28px}.via .ctl .att small{font-weight:400;font-size:12px;opacity:.8}.via .ctl .att button[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--surface));color:var(--fg)}.via .ctl .dx{margin:14px 0 0;gap:8px;flex-wrap:wrap}.via .ctl .dx button{background:none;padding:10px 12px}.via .ctl .dx button.primary{flex:1 1 240px;order:-1;justify-content:center;background:#F0B93A;border-color:#F0B93A;color:#16211C;font-family:var(--font-display);font-size:19px;letter-spacing:.05em;text-transform:uppercase;padding:12px 18px}.via .ctl .dx .primary .pi{display:block!important}.via .ctl .dx .lungo{display:inline!important}'
 /* griglia dei riquadri */
@@ -93,12 +94,12 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 +'.pv .altre{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));font-size:12px;gap:6px 14px}.pv .altre div{display:block;border-left:2px solid var(--line);padding-left:7px}.pv .altre span{display:flex;align-items:center;line-height:18px}.pv .altre i{font-style:normal;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pv .altre b{font-family:var(--font-display);font-size:14px;font-weight:500;padding-left:6px;font-variant-numeric:tabular-nums}.pv .altre .su{font-weight:600}.pv .altre .su b{font-weight:700;color:var(--gold)}.pv .altre .stemma.p{width:14px;height:14px;margin-right:5px}'
 /* giocatori */
 +'.pagd{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.pagd>div{min-width:0;container-type:inline-size}.pagd h3{display:flex;align-items:center;font-size:13.5px;margin:0 0 2px;white-space:nowrap}.pagd h3 span{overflow:hidden;text-overflow:ellipsis}.pagd h3 small{margin-left:auto;padding-left:6px;font-weight:400;color:var(--muted);font-size:12px}'
-+'.gio{display:grid;grid-template-columns:17px minmax(0,1fr) auto 38px 27px;gap:0 5px;align-items:center;height:24px;border-bottom:1px solid var(--line);font-size:13px}.gio>i{font-style:normal;font-size:10px;text-align:center;border-radius:3px;background:color-mix(in srgb,var(--c) 22%,var(--surface));line-height:16px}.gio>.via{background:none}'
++'.gio{display:grid;grid-template-columns:17px minmax(0,1fr) auto 27px;gap:0 5px;align-items:center;height:24px;border-bottom:1px solid var(--line);font-size:13px}.gio>i{font-style:normal;font-size:10px;text-align:center;border-radius:3px;background:color-mix(in srgb,var(--c) 22%,var(--surface));line-height:16px}.gio>.via{background:none}'
 +'.gio .nm{min-width:0;display:flex;align-items:center;white-space:nowrap}.gio .nm>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.gio button.nm{border:0;background:none;padding:0;font:inherit;color:inherit;height:100%;text-align:left}.gio button.nm:hover>span{text-decoration:underline}.gio .in{display:none}.gio.ris .nm{padding-left:8px}.gio.fuori .nm>span{color:var(--muted)}'
 +'.fr{flex:none;display:inline-flex;align-items:center;color:var(--muted);font-size:11px;margin-left:4px;font-variant-numeric:tabular-nums}.fr .pi{width:12px;height:12px}'
-+'.gio .ic{display:flex;gap:1px;align-items:center;font-size:11px;color:var(--muted)}.gio .ic .pi{width:13px;height:13px;color:var(--fg)}.gio .str{display:flex;align-items:flex-end;gap:2px;height:16px}.gio .str b{flex:1;max-width:5px;background:var(--muted);border-radius:1px;opacity:.55}.gio .str b:last-child{opacity:1;background:var(--c)}'
++'.gio .ic{display:flex;gap:1px;align-items:center;font-size:11px;color:var(--muted)}.gio .ic .pi{width:13px;height:13px;color:var(--fg)}'
 +'.vt{font-family:var(--font-display);font-size:15px;font-weight:600;text-align:center;border-radius:4px;line-height:20px;background:var(--surface-2);position:relative;font-variant-numeric:tabular-nums}.vt.su{background:color-mix(in srgb,var(--z1) 24%,var(--surface))}.vt.top{background:var(--z1);color:var(--on-accent)}.vt.giu{background:color-mix(in srgb,var(--rel) 24%,var(--surface))}.vt.sv{font-size:11px;font-weight:400;color:var(--muted)}.vt em{position:absolute;right:1px;top:-2px;font:700 7.5px/10px var(--font-body);font-style:normal}'
-+'.pnc{font-size:11.5px;line-height:1.35;color:var(--muted);margin:3px 0 0!important;border:0;background:none}.pnc summary{padding:2px 0;font:600 11.5px/1.4 var(--font-body);letter-spacing:0;text-transform:none}.schede{display:none!important}@container(max-width:285px){.gio{grid-template-columns:17px minmax(0,1fr) auto 27px}.gio .str{display:none}.gio .no1{display:none}.gio .in{display:inline}}'
++'.gio .mom{font:600 9.5px/1 var(--font-display);letter-spacing:.04em;background:var(--po);color:#16211C;border-radius:3px;padding:3px 4px;margin-right:2px}.pnc{font-size:11.5px;line-height:1.35;color:var(--muted);margin:3px 0 0!important;border:0;background:none}.pnc summary{padding:2px 0;font:600 11.5px/1.4 var(--font-body);letter-spacing:0;text-transform:none}.schede{display:none!important}@container(max-width:285px){.gio{grid-template-columns:17px minmax(0,1fr) auto 27px}.gio .no1{display:none}.gio .in{display:inline}}'
 +'@media(max-width:1024px){.gio .no1{display:none}.gio .in{display:inline;margin-right:.25em}}'
 +'.legf{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11px;color:var(--muted);margin:0}.legf svg{width:12px;height:12px;vertical-align:-2px;margin-right:3px}'
 /* tablet in verticale: giocatori sopra, il resto in due colonne */
@@ -111,6 +112,15 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 +'@media(max-width:599px){.schede{display:flex!important;flex:1 1 auto;max-width:250px}.schede button{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;padding:5px 7px;font-size:12.5px}.schede button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.schede .stemma.p{width:15px;height:15px;margin-right:4px}.pagd{grid-template-columns:minmax(0,1fr)}.pagd>[data-lato]{display:none}.pagd>.vista{display:block}.pagd h3{display:none}.gio{height:28px;font-size:14px}'
 +'.tab-r{gap:0 6px}.tab-s{flex-direction:column;align-items:flex-start;gap:3px}.tab-s.a{flex-direction:column;align-items:flex-end}.tab-s .stemma.g{width:32px;height:32px}.tab-n{font-size:14px}.tab-g{font-size:11px;gap:0 5px}.tab-p{font-size:36px;padding:0 2px}.tab-m,.tab-c{display:block;margin:0 auto}.tab-c{font-size:10.5px;max-width:130px}'
 +'.ctl{position:sticky;bottom:0;z-index:15;order:9;box-shadow:0 -4px 14px rgba(0,0,0,.14);margin-inline:-8px}.ctl{padding:7px 8px!important}.ctl .att button{flex-direction:column;gap:1px;padding:4px 5px;font-size:10px}.ctl .dx{gap:4px}.ctl .dx button,.ctl .dx .muto{padding:9px 6px}.ctl .dx .primary{padding:9px 11px;font-size:14px}.ctl .dx .primary .pi{display:none}.ctl .dx .lungo{display:none}.ctl .txt{flex-basis:100%}.crn{position:static;max-height:260px}.cro{min-height:0}.o5{order:2}.o1{order:3}.o3{order:4}.o4{order:5}.o6{order:6}.opag{order:1}.legf{order:8}}'
+/* rigori a tutto schermo: sempre scuri, come una grafica televisiva */
++'.rgv{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0C110E;color:#F3F6F1;color-scheme:dark;--ok:#3DBB82;--ko:#F0503F;--oro:#F0B93A}.rgv[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}.rgv .h{--c:var(--hs)}.rgv .a{--c:var(--as)}'
++'.rgh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:clamp(8px,2vh,20px) clamp(10px,4vw,60px);background:linear-gradient(100deg,color-mix(in srgb,var(--hs) 45%,#0C110E),#0C110E 45% 55%,color-mix(in srgb,var(--as) 45%,#0C110E))}.rgs{display:flex;align-items:center;gap:clamp(6px,1.5vw,18px);min-width:0;opacity:.45;transition:opacity .3s}.rgs.on{opacity:1}.rgs.a{flex-direction:row-reverse;text-align:right}.rgs .stemma.g{width:clamp(44px,9vh,92px);height:clamp(44px,9vh,92px);flex:none}.rgs b{font:600 clamp(16px,3vw,34px)/1.1 var(--font-display);min-width:0;overflow-wrap:anywhere}'
++'.rgc{text-align:center}.rgp{font:600 clamp(48px,11vh,104px)/1 var(--font-display);white-space:nowrap}.rgc small{color:#C5CFC4;font-size:12.5px}'
++'.rgd{text-align:center;padding:clamp(6px,1.4vh,14px) 12px;background:#050806}.rgd b{display:block;font:600 clamp(25px,5.4vh,50px)/1.15 var(--font-display)}.rgd>span{display:inline-block;font-size:clamp(14px,2.2vh,19px);line-height:1.35;color:#C5CFC4;padding:1px 14px;border-radius:99px}.rgd.posta>span{background:var(--oro);color:#14180F;font-weight:700}.rgd.ok b{color:var(--ok)}.rgd.ko b{color:var(--ko)}'
++'.rgr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-auto-rows:minmax(48px,1fr);gap:clamp(4px,1vh,10px) clamp(5px,1.4vw,18px);padding:clamp(8px,1.6vh,18px) clamp(8px,4vw,60px);overflow-y:auto;align-items:stretch}.rgr.tante{grid-auto-rows:minmax(48px,max-content)}.rgn{align-self:center;min-width:16px;text-align:center;font:600 clamp(15px,2.4vh,24px)/1 var(--font-display);color:#8C988D}'
++'.rgt{display:flex;align-items:center;gap:clamp(6px,1.4vw,18px);justify-content:flex-end;text-align:right;min-width:0;padding:0 clamp(6px,1.2vw,16px);border-radius:10px;background:#151C17;border:2px solid transparent;color:#AEB9AE;font-size:clamp(15px,3vh,28px)}.rgt.a{flex-direction:row-reverse;text-align:left}.rgt>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rgt i{flex:none;width:clamp(36px,7.2vh,66px);aspect-ratio:1;border-radius:50%;border:3px solid #3C483F;display:grid;place-items:center}.rgt i svg{width:70%;height:70%;fill:none;stroke:#fff;stroke-width:3.600;stroke-linecap:round;stroke-linejoin:round}'
++'.rgt.ok,.rgt.ko{color:#F3F6F1}.rgt.ok i{background:#1E8A5A;border-color:var(--ok)}.rgt.ko i{background:#B32C1F;border-color:var(--ko)}.rgt.ora{color:#fff;font-weight:600;border-color:var(--oro);background:color-mix(in srgb,var(--c) 30%,#151C17)}.rgt.ora i{border-color:var(--oro);animation:rgo 1.1s ease-in-out infinite}@keyframes rgo{50%{box-shadow:0 0 0 7px #f0b93a40}}.rgt.nuovo.ok{background:#1E8A5A66}.rgt.nuovo.ko{background:#B32C1F66}.rgt.nuovo i{animation:rgn .45s cubic-bezier(.2,1.6,.4,1)}@keyframes rgn{from{transform:scale(2.2);opacity:0}}'
++'.rgb{display:flex;justify-content:center;gap:10px;padding:8px 12px max(12px,env(safe-area-inset-bottom))}.rgb button{display:inline-flex;align-items:center;gap:6px;padding:11px 22px;font-size:15px}.rgb button:not(.primary){background:#1B241E;color:#F3F6F1;border-color:#4A574D}@media(max-width:600px){.rgt .np{display:none}.rgt{font-size:15.5px;gap:6px}.rgt i{width:38px}.rgn{min-width:12px}.rgs{flex-direction:column;align-items:flex-start;gap:3px}.rgs.a{flex-direction:column;align-items:flex-end}}@media(prefers-reduced-motion:reduce){.rgt i{animation:none!important}}'
 +'@media(prefers-reduced-motion:reduce){.gol-ora .tab-p{animation:none}.st u i{transition:none}}';
 
 /* ---- stato della vista (non della partita) ---- */
@@ -260,13 +270,13 @@ function squadra(D,c,m){
     var d=u!==null&&u!==undefined&&pr!==null&&!(es&&v[v.length-2][0]>=x.a)?u-pr:0,ics=x.gol.filter(function(y){return y<=m+1e-6}).map(function(){return ico("gol")}).join("")+x.ass.filter(function(y){return y<=m+1e-6}).map(function(){return ico("assist")}).join("")+x.pap.filter(function(y){return y<=m+1e-6}).map(function(){return ico("papera")}).join("");
     var pr_=x.par&&x.par.filter(function(y){return y<=m+1e-6}).length;
     var gi=D.S.gi.filter(function(y){return y.c===c&&y.n===x.n&&y.m<=m+.01}).length,q=[];
+    var mig=D.mom&&D.mom.id===x.id&&D.mom.c===c&&m>=D.m-1e-6;if(mig)q.push("migliore in campo");
     if(gi)ics+=ico("giallo");if(es&&x.es)ics+=ico("rosso");else if(es&&x.inf)ics+=ico("infortunio");
     var fr="";if(x.per){q.push("entrato al "+Stat.etichetta(x.da)+"'");fr+=freccia("su",x.da)}if(es){q.push((x.es?"espulso al ":"uscito al ")+Stat.etichetta(x.a)+"'");fr+=freccia("giu",x.a)}if(pr_){q.push(pr_===1?"1 parata":pr_+" parate");ics=ico("porta")+pr_+ics}
     var puoi=c===D.mia&&D.restano>0&&!es;
-    var str=v.filter(function(y){return y[1]!==null&&(x.a===null||y[0]<=x.a+18)}).map(function(y){return '<b style="height:'+(y[1]*10)+'%"></b>'}).join("");
     var t=u===undefined?"–":u===null?"s.v.":u,cl=u===undefined||u===null?"sv":u>=8?"top":u>=7?"su":u<=4?"giu":"";
     var det=esc(x.n)+", "+RUO[x.r][1]+(q.length?", "+q.join(", "):"")+", voto "+(u===undefined?"non ancora assegnato":u===null?"senza voto":u)+(d?d>0?", in salita":", in calo":"")+(gi?", ammonito":"")+(x.gol.length&&ics?", "+x.gol.filter(function(y){return y<=m+1e-6}).length+" gol":"")+(x.ass.some(function(y){return y<=m+1e-6})?", "+x.ass.filter(function(y){return y<=m+1e-6}).length+" assist":"")+(x.pap.some(function(y){return y<=m+1e-6})?", papera":"");
-    h+='<div class="gio'+(sub?" ris":"")+(es?" fuori":"")+'" role="listitem" aria-label="'+det+'">'+(es?'<i class="via"></i>':'<i>'+RUO[x.r][0]+'</i>')+(puoi?'<button class="nm" data-esce="'+esc(x.id)+'"':'<span class="nm"')+' title="'+esc(x.n)+(q.length?" · "+q.join(" · "):"")+(puoi?" · tocca per sostituirlo":"")+'"><span>'+nomeCorto(x.n,tutti)+'</span>'+fr+(puoi?"</button>":"</span>")+'<span class="ic">'+ics+'</span><span class="str" aria-hidden="true">'+str+'</span><span class="vt '+cl+'">'+t+(d?'<em>'+(d>0?"▲":"▼")+'</em>':"")+'</span></div>';
+    h+='<div class="gio'+(sub?" ris":"")+(es?" fuori":"")+'" role="listitem" aria-label="'+det+'">'+(es?'<i class="via"></i>':'<i>'+RUO[x.r][0]+'</i>')+(puoi?'<button class="nm" data-esce="'+esc(x.id)+'"':'<span class="nm"')+' title="'+esc(x.n)+(q.length?" · "+q.join(" · "):"")+(puoi?" · tocca per sostituirlo":"")+'"><span>'+nomeCorto(x.n,tutti)+'</span>'+fr+(puoi?"</button>":"</span>")+'<span class="ic">'+(mig?'<b class="mom" title="Migliore in campo">MoM</b>':"")+ics+'</span><span class="vt '+cl+'">'+t+(d?'<em>'+(d>0?"▲":"▼")+'</em>':"")+'</span></div>';
     dentro.forEach(function(y){if(sotto(y)===x.id)riga(y,true)});
   }
   "PDCA".split("").forEach(function(r){dentro.forEach(function(x){if(!x.per&&x.r===r)riga(x,false)})});dentro.forEach(function(x){riga(x,!!x.per)});
@@ -282,6 +292,52 @@ function accorcia(b){
   var l=Array.prototype.slice.call(b.querySelectorAll("li"));l.forEach(function(x){x.classList.remove("corto")});
   l.filter(function(x){var t=x.querySelector(".tx");return t.querySelector(".np")&&t.offsetHeight>1.6*parseFloat(getComputedStyle(t).lineHeight)}).forEach(function(x){x.classList.add("corto")});
 }
+/* ---- rigori finali a tutto schermo ----
+   Una riga per ogni coppia di tiri: nome, spunta o X. Prima di ogni tiro si aspetta, di più se decide. fine = da chiamare quando si chiude */
+var ATTESA=2600,DECISIVO=3900,ESITO=1600;
+function rigoriVista(pv,D,fine){
+  var R=D.rigori,A=R.p,B=A==="h"?"a":"h",N=R.h.length+R.a.length,k=0,tm=0,av=null,d=document.createElement("dialog"),righe=5;
+  d.className="rgv";d.setAttribute("aria-label","Calci di rigore");
+  function di(n){return n%2?B:A}
+  function quanti(c,n){return c===A?Math.ceil(n/2):Math.floor(n/2)}
+  function gol(c,n){return R[c].slice(0,quanti(c,n)).filter(Boolean).length}
+  function nome(c,i){var t=D.tiratori&&D.tiratori[c];return t&&t.length?t[i%t.length]:""}
+  /* che cosa vale questo tiro, con le stesse regole di Carriera.rigori */
+  function posta(n){
+    var c=di(n),o=c==="h"?"a":"h",g=gol(c,n),s=gol(o,n);if(n>=10&&n%2===0)return "";
+    if(g+1-s>Math.max(0,5-quanti(o,n)))return "Se segna, "+nomeDi(D,c)+(D.coppa?" vince la coppa":" passa");
+    return s-g>Math.max(0,4-quanti(c,n))?"Se sbaglia, "+nomeDi(D,c)+(D.coppa?" perde la finale":" è fuori"):"";
+  }
+  function lato(c){return '<div class="rgs '+c+'" data-c="'+c+'">'+Stemmi.di(nomeDi(D,c),"g")+'<b>'+esc(nomeDi(D,c))+'</b></div>'}
+  function cella(c,i,ora){
+    var fatto=i<quanti(c,k),x=R[c][i],n=nome(c,i),tocca=ora&&di(k)===c&&quanti(c,k)===i;
+    return '<div class="rgt '+c+(fatto?x?" ok":" ko":tocca?" ora":"")+(k&&fatto&&di(k-1)===c&&i===quanti(c,k)-1&&!ora?" nuovo":"")+'"><span>'+(n?nomeCro(n):(i+1)+"º tiro")+'</span><i>'+(fatto?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(x?"M5 12.500l5 5L19.500 7":"M6 6l12 12M18 6L6 18")+'"/></svg><span class="sr">'+(x?"segnato":"sbagliato")+'</span>':"")+'</i></div>';
+  }
+  function tabella(ora){
+    righe=Math.max(5,Math.ceil((k+(ora?1:0))/2));var h="",i;for(i=0;i<righe;i++)h+=cella("h",i,ora)+'<b class="rgn">'+(i+1)+'</b>'+cella("a",i,ora);
+    var b=d.querySelector(".rgr");b.innerHTML=h;b.classList.toggle("tante",righe>5);d.querySelector(".rgp").textContent=gol("h",k)+"–"+gol("a",k);
+    Array.prototype.forEach.call(d.querySelectorAll("[data-c]"),function(e){e.classList.toggle("on",!ora||e.getAttribute("data-c")===di(k))});
+    var q=b.querySelector(".ora,.nuovo");if(q&&righe>5)q.scrollIntoView({block:"nearest"});
+  }
+  function dico(t,s,cl){var e=d.querySelector(".rgd");e.className="rgd "+(cl||"");e.innerHTML="<b>"+t+"</b><span>"+(s||"&nbsp;")+"</span>"}
+  function dopo(ms,f){clearTimeout(tm);av=f;tm=setTimeout(function(){av=null;if(d.isConnected)f()},ms)}
+  function tira(){
+    if(k>=N)return chiuso();
+    var c=di(k),i=quanti(c,k),n=nome(c,i),p=posta(k);tabella(true);dico(n?"Tira "+nomeCro(n):"Tira "+esc(nomeDi(D,c)),esc(p),p?"posta":"");
+    dopo(p?DECISIVO:ATTESA,function(){var x=R[c][i];k++;tabella(false);dico(x?"GOL!":"SBAGLIATO!",n?esc(n):esc(nomeDi(D,c)),x?"ok":"ko");dopo(p?ESITO+700:ESITO,tira)});
+  }
+  function chiuso(){
+    clearTimeout(tm);av=null;k=N;tabella(false);var n=d.querySelector(".nuovo");if(n)n.classList.remove("nuovo");var v=gol("h",N)>gol("a",N)?"h":"a";
+    Array.prototype.forEach.call(d.querySelectorAll("[data-c]"),function(e){e.classList.toggle("on",e.getAttribute("data-c")===v)});
+    dico(esc(nomeDi(D,v))+(D.coppa?" vince la coppa":" passa"),"Ai rigori "+Math.max(gol("h",N),gol("a",N))+"–"+Math.min(gol("h",N),gol("a",N)),v===D.mia?"ok":"ko");
+    d.querySelector(".rgb").innerHTML='<button class="primary" data-ok>Continua'+ico("avanti")+'</button>';d.querySelector("[data-ok]").onclick=esci;d.querySelector("[data-ok]").focus();
+  }
+  function esci(){clearTimeout(tm);if(d.open)d.close();d.remove();fine()}
+  d.innerHTML='<div class="rgh">'+lato("h")+'<div class="rgc"><div class="rgp">0–0</div><small>'+D.gh+"–"+D.ga+' in partita</small></div>'+lato("a")+'</div><div class="rgd" aria-live="polite"></div><div class="rgr"></div><div class="rgb"><button data-av>Tira subito</button><button data-sa>Salta'+ico("fine")+'</button></div>';
+  d.oncancel=function(e){e.preventDefault();if(k>=N)esci();else chiuso()};
+  d.querySelector("[data-av]").onclick=function(){if(av){var f=av;av=null;clearTimeout(tm);f()}};d.querySelector("[data-sa]").onclick=chiuso;
+  pv.appendChild(d);d.showModal();tira();
+}
 /* ---- montaggio ---- */
 function mostra(box,D,Az){
   preparaPagina();var C=Colori.coppia(D.casa,D.ospiti),id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
@@ -294,7 +350,7 @@ function mostra(box,D,Az){
     +'<section class="card o1"><h2>Andamento<span class="nota" data-p="nota"></span></h2><div class="and" data-p="and" role="img"></div></section>'
       +'<section class="card o4"><h2>I numeri<span class="sel" role="group" aria-label="Periodo"><button data-f="tot">Partita</button><button data-f="ult">Ultimi 15\'</button></span></h2><div data-p="barre"></div></section>'
       +'<section class="card o3"><h2>Il campo</h2><div data-p="campo"></div></section></div>'
-    +'<p class="legf">'+LEG+'<span>'+ico("assist")+'assist</span><span>'+ico("papera")+'papera</span><span>barrette: voto di ogni quarto d\'ora</span><span>s.v.: meno di 18 minuti in campo</span></p></div>';
+    +'<p class="legf">'+LEG+'<span>'+ico("assist")+'assist</span><span>'+ico("papera")+'papera</span><span>▲▼ voto in salita o in calo</span><span>s.v.: meno di 18 minuti in campo</span></p></div>';
   var pv=box.firstChild,P={};Array.prototype.forEach.call(pv.querySelectorAll("[data-p]"),function(e){P[e.getAttribute("data-p")]=e});
   function pannelli(m){var R=finestra==="ult"?Stat.intervallo(S,Math.max(0,m-15),m):Stat.riassunto(S,m);
     P.campo.innerHTML=campo(D,R,S.ti.filter(function(t){return t.m<=m&&(finestra!=="ult"||t.m>m-15)}));P.barre.innerHTML=barre(R);
@@ -309,7 +365,7 @@ function mostra(box,D,Az){
   function legaScelte(c){
     Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(b){b.onclick=function(){D.att=b.getAttribute("data-att");Az.att(D.att);
       Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)});if(!D.via)consiglia(D.att)}});
-    Array.prototype.forEach.call(pv.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="salta")arrivo();else Az[z]()}});
+    Array.prototype.forEach.call(pv.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="salta"){if(D.rigori)tiri();else arrivo()}else Az[z]()}});
   }
   function scelte(c){
     if(D.via){
@@ -318,13 +374,13 @@ function mostra(box,D,Az){
       return legaScelte(c)}
     var tira=c&&D.rigori&&D.da>=D.m-.01;
     var att='<div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'" title="'+ATTT[k][1]+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'</button>'}).join("")+'</div>',rig=D.poi==="rig";
-    var testo=D.fine&&!c?riepilogo(D):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?(D.diretti?"Parità, niente supplementari":"Dopo 120 minuti è ancora parità")+": cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
+    var testo=D.fine&&!c?riepilogo(D)+(D.mom?" Migliore in campo: "+D.mom.n+" ("+nomeDi(D,D.mom.c)+").":""):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?(D.diretti?"Parità, niente supplementari":"Dopo 120 minuti è ancora parità")+": cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
     P.scelte.innerHTML=(D.fine&&!c||tira||rig&&!c?"":att)+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'
       +(D.fine&&!c?"":'<button class="muto" data-anim aria-pressed="'+animato()+'" title="Fai scorrere i minuti">'+ico("supplementari")+'<span class="sr">Fai scorrere i minuti</span></button>')
       +(D.fine&&!c?'<button class="primary" data-z="continua">Continua'+ico("avanti")+'</button>':c?'<button class="primary" data-z="salta">Salta'+ico("fine")+'</button>'
         :(rig?"":'<button data-z="finoAllaFine" title="Gioca fino alla fine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button>')+'<button class="primary" data-z="riprendi">'+(rig?"Rigori":"Avanti")+ico("avanti")+'</button>')+'</div>';
     legaScelte(c);
-    var an=P.scelte.querySelector("[data-anim]");if(an)an.onclick=function(){var si=!animato();try{localStorage.setItem("simcamp_tempo",si?"si":"no")}catch(e){}an.setAttribute("aria-pressed",si);if(c&&!si)arrivo()};
+    var an=P.scelte.querySelector("[data-anim]");if(an)an.onclick=function(){var si=!animato();try{localStorage.setItem("simcamp_tempo",si?"si":"no")}catch(e){}an.setAttribute("aria-pressed",si);if(c&&!si){if(D.rigori)tiri();else arrivo()}};
     if(fuoco){var b=P.scelte.querySelector(".primary");if(b)b.focus({preventScroll:true})}
   }
   /* un giocatore nella finestra dei cambi: ruoli e lati suoi, posto in cui gioca, avviso se non è il suo, valore in quel posto */
@@ -377,25 +433,21 @@ function mostra(box,D,Az){
     var x=S.mo[i],t=S.ti.filter(function(t){return Math.ceil(t.m-1e-9)===i+1&&t.m<=ora}).map(function(t){return {g:"gol",p:"tiro parato",f:"tiro fuori o respinto"}[t.e]+" ("+nomeDi(D,t.c)+")"});
     P.nota.textContent=Stat.etichetta(i+1)+"': "+(Math.abs(x)<8?"equilibrio":(Math.abs(x)>45?"spinge forte ":"spinge ")+nomeDi(D,x>0?"h":"a"))+(t.length?" · "+t.join(", "):"")};
   P.and.onpointerleave=function(){P.nota.innerHTML=NOTA};
-  if(!corre)return arrivo();
+  /* i rigori si guardano sempre, anche con il tempo che non scorre */
+  var tirando=false;
+  function tiri(){if(arrivato||tirando||id!==corsa)return;tirando=true;disegna(D.m,true);cambia(P.tab,tabellone(D,D.m,true,0));rigoriVista(pv,D,arrivo)}
+  if(!corre)return D.rigori&&D.da!==null&&D.da!==undefined?tiri():arrivo();
   disegna(D.da,true);scelte(true);
   var gol=golDi(D,D.m).filter(function(e){return e.m>D.da+1e-9}).map(function(e){return e.m}),passo=Math.min(VEL,5000/(D.m-D.da)),m=D.da,prima=null,pausa=0,ultimo=Math.floor(m);
   function quadro(t){
-    if(arrivato||id!==corsa||!pv.isConnected)return;
+    if(arrivato||tirando||id!==corsa||!pv.isConnected)return;
     var dt=prima===null?0:Math.min(200,t-prima);prima=t;
     if(pausa>0)pausa-=dt;
     else{m+=dt/passo;
       if(gol.length&&m>=gol[0]){m=gol.shift();pausa=m>=D.m-1e-9?450:800;disegna(m,true);P.tab.classList.remove("gol-ora");void P.tab.offsetWidth;P.tab.classList.add("gol-ora")}
-      else if(m>=D.m){if(!D.rigori)return arrivo();return calcia(0)}
+      else if(m>=D.m){return D.rigori?tiri():arrivo()}
       else if(Math.floor(m)!==ultimo){ultimo=Math.floor(m);disegna(m,true)}}
     requestAnimationFrame(quadro);
-  }
-  /* un rigore alla volta */
-  function calcia(k){
-    if(arrivato||id!==corsa||!pv.isConnected)return;
-    if(k===0)disegna(D.m,true);cambia(P.tab,tabellone(D,D.m,true,k));
-    if(k>=D.rigori.h.length+D.rigori.a.length)return setTimeout(arrivo,900);
-    setTimeout(function(){calcia(k+1)},k?750:500);
   }
   requestAnimationFrame(quadro);
 }

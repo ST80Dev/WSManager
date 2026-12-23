@@ -6,22 +6,25 @@ const ALIAS={"AC Milan":"Milan","Internazionale":"Inter","Inter Milan":"Inter","
   "Atlético Paranaense":"Athletico Paranaense","Atlético-PR":"Athletico Paranaense","Bragantino":"Red Bull Bragantino","Sport Recife":"Sport","Vasco":"Vasco da Gama",
   "AFC Bournemouth":"Bournemouth","Barueri":"Grêmio Barueri","Grêmio Prudente":"Grêmio Barueri","Americana":"Guaratinguetá"};
 const PPG=0.042;                          // punti a partita per ogni punto interno di forza (misurato sul motore, 0,039-0,045)
-const SOTTO={ITA:11,ENG:9,BRA:9,ESP:11,GER:9,FRA:8,POR:9,NED:9};         // stagioni fuori dalle serie coperte: tanti punti sotto il livello dell'ultima serie
+const SOTTO={ITA:11,ENG:9,BRA:9,ESP:11,GER:9,FRA:8,POR:9,NED:9,TUR:10,BEL:12,POL:10,NOR:12,KSA:12};         // stagioni fuori dalle serie coperte: tanti punti sotto il livello dell'ultima serie
 const DIMEZZA=10;
 const out={squadre:{},fuori:{}};
 // squadre che possono entrare ma non sono nello storico: partono dal livello "fuori dalle serie" (stima)
 const AGGIUNTE={NED:["Jong Sparta","Jong Almere City"]}; // le due squadre B della Tweede Divisie 2026-27, le sole che possono salire
 for(const c of Object.keys(SOTTO)){
-  const serie=Object.keys(R).filter(k=>k.startsWith(c)), base=Math.min(...serie.map(k=>R[k].level))-SOTTO[c];
+  const serie=Object.keys(R).filter(k=>k.startsWith(c)), base=Math.min(...serie.filter(k=>k!=="ITA_C").map(k=>R[k].level))-SOTTO[c]; // la C non ha storico: SOTTO resta riferito alla B
+  /* Italia: forza di oggi delle squadre di C e di quelle sotto. Gli anni fuori da A e B valgono al massimo quella, altrimenti il blasone di chi in B non c'è mai stato sarebbe quello di una squadra da alta C */
+  const oggi={};if(c==="ITA"){const m=R.ITA_C.level,X=require("./ita_c.js"),int=e=>R.ITA_A.level+(e-1739)*.1;R.ITA_C.teams.forEach(t=>{oggi[t.n]=m+.4*(t.att+t.dif)/2+.6*t.qual});
+    for(const x of [X.ELO,X.STIMA])for(const n of Object.keys(x))oggi[n]=Math.min(int(x[n]),m-X.SOTTO);}
   const V={}, anni={};
   for(const k of Object.keys(H)){ if(!k.startsWith(c)||!H[k].length)continue;
     const rs=H[k].filter(r=>r[1]>0), lg=k.slice(0,5), y=+k.slice(6), ppg=rs.map(r=>(3*r[2]+r[3])/r[1]), m=ppg.reduce((a,b)=>a+b,0)/ppg.length;
     anni[y]=1; rs.forEach((r,i)=>{const n=ALIAS[r[0]]||r[0];(V[n]=V[n]||{})[y]=R[lg].level+(ppg[i]-m)/PPG;}); }
   const Y=Object.keys(anni).map(Number), ult=Math.max(...Y), ora={};
   serie.forEach(k=>R[k].teams.forEach(t=>{ora[t.n]=k;}));
-  const nomi=new Set([...Object.keys(V),...Object.keys(ora),...(AGGIUNTE[c]||[])]);
-  for(const n of nomi){ let s=0,w=0; Y.forEach(y=>{const p=Math.pow(.5,(ult-y)/DIMEZZA);w+=p;s+=p*(V[n]&&V[n][y]!==undefined?V[n][y]:base);});
-    if(ora[n])(out.squadre[ora[n]]=out.squadre[ora[n]]||{})[n]=+(s/w).toFixed(1); else (out.fuori[c]=out.fuori[c]||{})[n]=+(s/w).toFixed(1); }
+  const nomi=new Set([...Object.keys(V),...Object.keys(ora),...(AGGIUNTE[c]||[]),...Object.keys(oggi)]);
+  for(const n of nomi){ let s=0,w=0;const b0=oggi[n]===undefined?base:Math.min(base,oggi[n]); Y.forEach(y=>{const p=Math.pow(.5,(ult-y)/DIMEZZA);w+=p;s+=p*(V[n]&&V[n][y]!==undefined?V[n][y]:b0);});
+    if(ora[n])(out.squadre[ora[n]]=out.squadre[ora[n]]||{})[n]=+(s/w).toFixed(1); else (out.fuori[c]=out.fuori[c]||{})[n]=oggi[n]===undefined?+(s/w).toFixed(1):[+oggi[n].toFixed(1),+(s/w).toFixed(1)]; } // [forza, blasone] quando la forza di oggi è nota
 }
 fs.writeFileSync(__dirname+"/blasone.json",JSON.stringify(out));
 if(require.main===module)for(const k of Object.keys(out.squadre))console.log(k,Object.entries(out.squadre[k]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]+" "+Math.round(x[1])).join(", "));

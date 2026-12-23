@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Bozza dello stadio</title>
+<meta name="claude:search" content="Bozza giocabile di uno stadio di calcio che cresce a pezzi, in assonometria 3D: campetto rustico di paese con legno, mattoni, cipressi e campanile, poi arena moderna. Si tocca un settore, si costruiscono posti, sedili, copertura, secondo e terzo anello, si fissano i prezzi dei biglietti e si avanza di settimana. Simile alla gestione dello stadio nei giochi manageriali di calcio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Oswald:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F6F2,#11150F);--sup:light-dark(#fff,#1A1F19);--ink:light-dark(#16211C,#E7EDE4);--mu:light-dark(#56635C,#9DA99B);--li:light-dark(#D6DAD2,#2E372B);--ac:light-dark(#0B6E4F,#3FA97F);--on:light-dark(#fff,#0C120E);--go:light-dark(#8F5F00,#E0A72E);--terra:light-dark(#8FA57F,#26331F);--terra2:light-dark(#A9B0A4,#343B34);--disp:Oswald,"Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0;font-weight:700}h1{font-size:28px}h2{font-size:24px}h3{font-size:18px;font-weight:500}
+.w{max-width:1240px;margin:auto;padding:14px 16px}
+p{margin:4px 0;color:var(--mu)}
+button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:8px 13px;border:1px solid var(--li);border-radius:7px;background:var(--sup);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.ch{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#pal{background:var(--terra)}#sv{display:block;width:100%;height:min(68vh,96vw);margin:auto}
+#sv g[data-l]{cursor:pointer}
+.num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}.num b{display:block;font:700 22px/1.15 var(--disp)}.num span{font-size:13px;color:var(--mu)}
+.due{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:start}
+.lav{display:grid;gap:8px;margin-top:10px}
+.lav button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;width:100%}.lav small{font-weight:400;font-size:13px;color:var(--mu)}.lav i{font-style:normal;color:var(--go);text-align:right}
+.pr{display:flex;align-items:center;gap:8px;border-top:1px solid var(--li);padding:7px 0}.pr div{flex:1}.pr small{color:var(--mu);font-size:13px;display:block}.pr button{width:44px;padding:0;font-size:20px}.pr output{width:62px;text-align:center;font:700 19px var(--disp)}
+.st{color:var(--go);letter-spacing:1px}.az{background:var(--ac);color:var(--on);border-color:var(--ac)}
+input[type=range]{width:100%;accent-color:var(--ac);height:44px}
+@media(max-width:700px){.due{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<div class="w"><h1>Bozza dello stadio</h1><p>Scegli da dove partire, poi tocca un settore. Cifre e club di prova.</p><div class="ch" id="pre"></div></div>
+<div id="pal"><svg id="sv" role="img" aria-label="Lo stadio visto dall'alto"></svg></div>
+<div class="w"><div class="num" id="num"></div>
+<div class="ch"><button class="az" id="sett">Avanza 1 settimana</button><button id="fine">Fine lavori</button><button id="ann">Annulla</button></div><p id="msg" aria-live="polite"></p></div>
+<div class="w due"><section><div class="ch" id="lati" style="margin:0 0 14px"></div><div id="pan"></div></section>
+<section><h2>Biglietti</h2><p>Un prezzo per ogni qualità di posto.</p><div id="prz"></div>
+<h2 style="margin-top:20px">Tifosi interessati: <span id="tn"></span></h2><p>Nel gioco cambiano con i risultati. Qui li sposti tu, per vedere lo stadio pieno o vuoto.</p><input type="range" id="tif" min="0" max="100" step="0.5" aria-label="Tifosi interessati"></section></div>
+<script>
+{
+const $=i=>document.getElementById(i),lim=(x,a,b)=>Math.max(a,Math.min(b,x)),nf=n=>Math.round(n).toLocaleString('it-IT',{useGrouping:'always'});
+const eu=v=>{const a=Math.abs(v);return a>=1e6?(v/1e6).toLocaleString('it-IT',{maximumFractionDigits:1})+' mln':a>=1e4?nf(v/1e3)+' mila €':nf(v)+' €'};
+/* max = posti per anello */
+const L={t:{n:'Tribuna',max:[12000,7000,9000],k:2.2,q:3,w:8},d:{n:'Distinti',max:[12000,7000,9000],k:1.5,q:2,w:6},o:{n:'Curva ovest',max:[9000,5000,6000],k:1,q:1,w:4},e:{n:'Curva est',max:[9000,5000,6000],k:1,q:1,w:4},a:{n:'Angoli',max:[4000],k:1.5,q:2,w:4}};
+const LT=['t','d','o','e','a'],M=[0,.5,.75,1,1.5,2.2];
+const la=(p,s,c,r)=>({p,s,c,r:r||1});
+const PRE=[
+ {n:'San Marino',c:['#5AAEE8','#fff'],p3:4,T:700,cassa:4e4,l:{t:la(500,1,0),d:la(200,0,0),o:la(0,0,0),e:la(0,0,0),a:la(0,0,0)},x:{tab:0,neg:0,sui:0}},
+ {n:'Serie B',c:['#D9527F','#1A1A1A'],p3:11,T:8500,cassa:4e6,l:{t:la(3000,1,1),d:la(2500,1,0),o:la(1250,0,0),e:la(1250,0,0),a:la(0,0,0)},x:{tab:1,neg:1,sui:0}},
+ {n:'Serie A',c:['#8A1538','#F5C400'],p3:20,T:28000,cassa:25e6,l:{t:la(8000,1,1),d:la(7000,1,0),o:la(5000,1,0),e:la(5000,1,0),a:la(0,0,0)},x:{tab:1,neg:2,sui:1}},
+ {n:'Top club (70 mila)',c:['#1057B8','#16181c'],p3:28,T:85000,cassa:7e7,l:{t:la(19000,1,1,2),d:la(19000,1,1,2),o:la(14000,1,0,2),e:la(14000,1,0,2),a:la(4000,1,0)},x:{tab:2,neg:3,sui:3}},
+ {n:'Tutto costruito (100 mila)',c:['#C8102E','#fff'],p3:28,T:105000,cassa:2e7,l:{t:la(28000,1,1,3),d:la(28000,1,1,3),o:la(20000,1,1,3),e:la(20000,1,1,3),a:la(4000,1,1)},x:{tab:3,neg:5,sui:4}}];
+const nuovo=i=>{const p=JSON.parse(JSON.stringify(PRE[i])),z={pre:i,c:p.c,p3:p.p3,T:p.T,cassa:p.cassa,l:p.l,x:p.x,w:1,lav:[],sel:'t',pr:{},msg:''};for(let s=1;s<6;s++)z.pr[s]=Math.max(1,Math.round(p.p3*M[s]));return z};
+let S,prima=null;
+const stelle=k=>L[k].q+S.l[k].s+S.l[k].c,posti=()=>LT.reduce((a,k)=>a+S.l[k].p,0),cb=()=>Math.max(60,40*Math.pow(posti()/1000,.65)),val=()=>cb()*posti();
+const chiuso=k=>S.lav.some(x=>x.k===k&&x.ch),incorso=k=>S.lav.some(x=>x.k===k);
+const pieno=k=>{if(chiuso(k)||!S.l[k].p)return 0;const s=stelle(k),u=S.T/Math.max(1,LT.reduce((a,j)=>a+(chiuso(j)?0:S.l[j].p),0));return lim(u*(1.8-.8*S.pr[s]/(S.p3*M[s])),0,1)};
+const gara=()=>{let sp=0,b=0;for(const k of LT){const n=S.l[k].p*pieno(k);sp+=n;b+=n*S.pr[stelle(k)]}const ne=sp*S.x.neg*.05*S.p3,al=val()/19*(S.x.tab*.035+S.x.sui*.065);return{sp,b,ne,al,tot:b+ne+al}};
+const base=(k)=>k==='a'?S.l[k].p:Math.min(S.l[k].p,L[k].max[0]);
+/* lavori possibili in un lato */
+const passo=p=>p<500?100:p<2000?250:p<5000?1000:2000;
+function lavori(k){const l=S.l[k],d=L[k],c=cb(),o=[],pre=l.s*.5+l.c*.8;
+ if(l.r===1){const r=d.max[0]-l.p,ok=k!=='a'||['t','d','o','e'].every(j=>S.l[j].p>=.4*L[j].max[0]);
+  if(r>0){const n=Math.min(r,k==='a'?r:passo(l.p));o.push({t:'+'+nf(n)+' posti',e:l.p?'Stessa qualità del settore':'Settore nuovo',c:n*c*(d.k+pre),w:d.w,no:ok?'':'Servono i quattro lati almeno al 40%',f:{p:n}})}}
+ if(l.p){if(!l.s)o.push({t:'Sedili',e:'Una stella in più. Settore chiuso',c:l.p*c*.5,w:2,ch:1,f:{s:1}});
+  if(!l.c)o.push({t:'Copertura',e:'Una stella in più',c:l.p*c*.8,w:6,no:l.s?'':'Prima servono i sedili',f:{c:1}})}
+ if(k!=='a'&&l.r<3){const n=d.max[l.r];o.push({t:(l.r+1)+'° anello, +'+nf(n)+' posti',e:'Settore chiuso durante i lavori',c:n*c*1.6,w:l.r===1?12:16,ch:1,no:l.p<d.max.slice(0,l.r).reduce((a,b)=>a+b)?'Prima il settore va portato al massimo ('+nf(d.max[0])+')':l.s?'':'Prima servono i sedili',f:{p:n,r:1}})}
+ return o}
+function extra(){const v=val(),x=S.x;return[
+ {t:'Tabellone '+(x.tab+1),e:'Più sponsor',c:v*.05,w:2,no:x.tab>2?'Già al massimo':'',f:{tab:1}},
+ {t:'Negozi, livello '+(x.neg+1),e:'Più incasso per ogni spettatore',c:v*.1,w:4,no:x.neg>4?'Già al massimo':'',f:{neg:1}},
+ {t:'10 suite',e:'Incasso fisso a ogni gara',c:v*.1,w:6,no:x.sui>3?'Già al massimo':posti()<1e4?'Servono almeno 10 mila posti':!S.l.t.c?'Serve la tribuna coperta':'',f:{sui:1}}]}
+/* disegno: assonometria ruotata di 20 gradi. x lungo il campo, y verso chi guarda, z altezza, in metri */
+const CT=Math.cos(.35),ST=Math.sin(.35),PX=52.5,PY=34,D0=8;let KY=.66,KZ=.75,B=null;
+const P=(x,y,z)=>{const a=x*CT-y*ST,b=(x*ST+y*CT)*KY-(z||0)*KZ;if(B){B[0]=Math.min(B[0],a);B[1]=Math.min(B[1],b);B[2]=Math.max(B[2],a);B[3]=Math.max(B[3],b)}return a.toFixed(1)+','+b.toFixed(1)};
+const libero=f=>{const b=B;B=null;const r=f();B=b;return r};
+const pt=(k,u,d,z)=>k==='t'?P(u,-PY-d,z):k==='d'?P(u,PY+d,z):k==='o'?P(-PX-d,u,z):P(PX+d,u,z);
+const AN=[[1,-1,'t','e'],[-1,-1,'t','o'],[1,1,'d','e'],[-1,1,'d','o']];
+const pa=(q,a,d,z)=>P(q[0]*(PX+d*Math.sin(a)),q[1]*(PY+d*Math.cos(a)),z);
+const poly=(p,f,x)=>`<polygon points="${p.join(' ')}" fill="${f}" ${x||''}/>`,line=(p,c,w,x)=>`<polyline points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" ${x||''}/>`;
+/* scritta su una parete rivolta a chi guarda */
+const scritta=(x,y,z,t,h,c)=>{const[a,b]=P(x,y,z).split(',');return`<text transform="matrix(${CT.toFixed(3)} ${(ST*KY).toFixed(3)} 0 ${KZ} ${a} ${b})" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="${h}" fill="${c}">${t}</text>`};
+const box=(x,y,w,d,h,f,e,t,z=0)=>poly([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)],f)+poly([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],e)+poly([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],t);
+const ombra=(x,y,r)=>{const[a,b]=P(x+r*.6,y,0).split(',');return`<ellipse cx="${a}" cy="${b}" rx="${r*1.25}" ry="${r*.55}" fill="#1d2b16" opacity=".28"/>`};
+const cipresso=(x,y,h)=>{const[a,b]=P(x,y,0).split(',').map(Number),t=b-h*KZ;return ombra(x,y,h*.16)+`<path d="M${a} ${t}C${a+h*.17} ${b-h*.4} ${a+h*.15} ${b} ${a} ${b}S${a-h*.17} ${b-h*.4} ${a} ${t}" fill="#2f5a34"/><path d="M${a} ${t}C${a-h*.17} ${b-h*.4} ${a-h*.15} ${b} ${a-h*.03} ${b}Q${a-h*.06} ${b-h*.4} ${a} ${t}" fill="#4b7d46"/>`};
+const albero=(x,y,h)=>{const[a,b]=P(x,y,0).split(',').map(Number),r=h*.32;return ombra(x,y,r*1.1)+`<path d="M${a} ${b}v${-h*.4}" stroke="#6b4a2c" stroke-width="${h*.1}"/><circle cx="${a}" cy="${b-h*.55}" r="${r}" fill="#3f7038"/><circle cx="${a-r*.25}" cy="${b-h*.62}" r="${r*.7}" fill="#5d9148"/><circle cx="${a-r*.4}" cy="${b-h*.7}" r="${r*.34}" fill="#80ae5c"/>`};
+const fin=(x,y,z,w,h,c='#41525c')=>poly([P(x,y,z),P(x+w,y,z),P(x+w,y,z+h),P(x,y,z+h)],c);
+/* casa col tetto di coppi */
+const casa=(x,y,w,d,h,f,e,fn)=>{const r=d*.36,m=y+d/2;let o=ombra(x+w,m,w*.5)+box(x,y,w,d,h,f,e,e)+poly([P(x+w,y,h),P(x+w,y+d,h),P(x+w,m,h+r)],e)+poly([P(x-1,y-1,h-.3),P(x+w+1,y-1,h-.3),P(x+w+1,m,h+r),P(x-1,m,h+r)],'#8f3f25')+poly([P(x-1,y+d+1,h-.4),P(x+w+1,y+d+1,h-.4),P(x+w+1,m,h+r),P(x-1,m,h+r)],'#C4623A');
+ for(let i=0;i<=w+1;i+=1.7)o+=line([P(x-1+i,y+d+1,h-.4),P(x-1+i,m,h+r)],'#a44d2c',.5);
+ o+=box(x+w*.2,m-1,1.6,1.6,r*.9+1.6,'#b99a7c','#94775c','#5b4636',h+r*.2);
+ if(fn)for(let i=0;i<fn;i++){const q=x+w*(i+.5)/fn-.8;for(let z=1.2;z<h-1.6;z+=3.2)o+=fin(q,y+d,z,1.6,1.7,'#33464d')+fin(q-.7,y+d,z,.6,1.7,'#3e6b4a')+fin(q+1.7,y+d,z,.6,1.7,'#3e6b4a')}return o};
+const campanile=(x,y)=>ombra(x+3,y+3,5)+box(x,y,5.5,5.5,22,'#dcc7a2','#b39b76','#8f3f25')+fin(x+1.7,y+5.5,16,2.1,4,'#3a2f28')+fin(x+2.1,y+5.5,8,1.3,2,'#3a2f28')+line([P(x,y+5.5,15),P(x+5.5,y+5.5,15),P(x+5.5,y,15)],'#8d7756',.7)+poly([P(x-.6,y+6.1,22),P(x+6.1,y+6.1,22),P(x+2.7,y+2.7,28)],'#C4623A')+poly([P(x+6.1,y-.6,22),P(x+6.1,y+6.1,22),P(x+2.7,y+2.7,28)],'#8f3f25')+line([P(x+2.7,y+2.7,28),P(x+2.7,y+2.7,31)],'#4a4038',.6)+line([P(x+1.9,y+2.7,30),P(x+3.5,y+2.7,30)],'#4a4038',.6);
+const auto=(x,y,c)=>ombra(x+2.4,y+1.4,2.4)+box(x,y,4.6,2.2,1.1,c,'#0004','#fff5',.3)+box(x,y,4.6,2.2,.01,c,c,c,1.4)+box(x+1,y+.2,2.6,1.8,.9,'#33464d','#22313a',c,1.4);
+const palazzo=(x,y,w,d,h,f,e)=>{let o=ombra(x+w,y+d/2,w*.6)+box(x,y,w,d,h,f,e,'#b9b4a8');for(let z=2;z<h-2;z+=3.6)for(let i=1.3;i<w-1.5;i+=3.4)o+=fin(x+i,y+d,z,1.7,1.9,(i*7+z*3)%5<1?'#f2d58a':'#4b6472');return o};
+const staccionata=(x0,x1,y,c)=>{let o=line([P(x0,y,.6),P(x1,y,.6)],c,.55)+line([P(x0,y,1.3),P(x1,y,1.3)],c,.55);for(let x=x0;x<=x1;x+=4)o+=line([P(x,y,0),P(x,y,1.7)],c,.75);return o};
+const banco=(x,y,c,t)=>ombra(x+4,y+3,5)+box(x,y,8,4.5,3.4,'#efe3c8','#c9b78f','#a58a5c')+fin(x+.8,y+4.5,.9,6.4,1.6,'#3a2f28')+[0,1,2,3].map(i=>poly([P(x-.4+i*2.2,y+4.5,3.8),P(x+1.8+i*2.2,y+4.5,3.8),P(x+1.8+i*2.2,y+7,2.7),P(x-.4+i*2.2,y+7,2.7)],i%2?'#fff':c)).join('')+(t?scritta(x+4,y+4.6,4.1,t,2.4,'#5b3a1e'):'');
+/* materiali di un settore: legno e mattoni in piccolo, intonaco, poi cemento */
+const mat=k=>S.l[k].r>1?2:base(k)<1500?0:1;
+const MUR=[['url(#mat)','#8d4a30'],['#e6d9bb','#bba984'],['#cfd3cc','#9aa099']];
+function misura(k){const l=S.l[k],f=base(k)/L[k].max[0],lf=lim(1.8*Math.sqrt(f),.25,1),h=(k==='t'||k==='d'?PX:PY)*lf,D=Math.max(5.5,26*Math.pow(lim(f/lf,0,1),.7)),a=[{d:D0,D,z0:1.4,z1:1.4+D*.48}];
+ if(l.r>1)a.push({d:D0+24,D:18,z0:17,z1:29});if(l.r>2)a.push({d:D0+40,D:19,z0:33,z1:49});return{h,a,out:a[a.length-1].d+a[a.length-1].D,top:a[a.length-1].z1}}
+function gradoni(cv,g,seat,fill,seme,mt){const n=Math.max(3,Math.round(g.D/2.7)),z=i=>g.z0+(g.z1-g.z0)*i/n,d=i=>g.d+g.D*i/n;let o='';
+ o+=poly(cv(d(0),g.z0),'none')+poly(cv(d(0),Math.max(0,g.z0-1.5)).concat(cv(d(0),g.z0).reverse()),mt?S.c[1]==='#fff'?'#e9ece8':S.c[1]:'#7a4a26');
+ o+=poly(cv(d(0),g.z0).concat(cv(d(n),g.z1).reverse()),mt?'#858b87':'#6f4524');
+ for(let i=0;i<n;i++){const r=cv(d(i+.55),z(i+.55)),st=seat?(i===(n>>1)?S.c[1]:S.c[0]):mt?(i%2?'#bcc0ba':'#a9aea8'):(i%2?'#c08a52':'#a87343');o+=line(r,st,1.6);
+  if(fill>.03){const g1=.9/fill-.9+.12,s2=(g1*2+1).toFixed(2);o+=line(r,['#f4e3d0','#2b3038','#f7f7f4'][(i+seme)%3],1.35,`stroke-dasharray="1 ${s2}" stroke-dashoffset="${(i*1.7+seme)%5}"`)+line(r,i%2?S.c[0]:'#d8a47f',1.35,`stroke-dasharray="1 ${s2}" stroke-dashoffset="${(i*1.7+seme)%5+1+g1}"`)}}
+ return o}
+function bandiere(k,m){let o='';const n=Math.max(2,Math.round(m.h/9));for(let i=0;i<=n;i++){const u=-m.h+2*m.h*i/n,z=m.top+(S.l[k].c?8:0),[a,b]=pt(k,u,m.out,z+5).split(',').map(Number);o+=line([pt(k,u,m.out,z),pt(k,u,m.out,z+5)],'#5b4636',.5)+`<path d="M${a} ${b}q2 -1.2 3.6 0t3.6 0v2.5q-2 1.2 -3.6 0t-3.6 0z" fill="${S.c[i%2]}" stroke="#0003" stroke-width=".2"/>`}return o}
+function lato(k){const l=S.l[k],sel=S.sel===k,m=misura(k),mt=mat(k),cv=(d,z)=>[pt(k,-m.h,d,z),pt(k,m.h,d,z)],ha=k==='t'||k==='d'?PX:PY;let o='';
+ if(!l.p){const[a,b]=pt(k,0,D0+3.5,0).split(',').map(Number);return`<g data-l="${k}">${poly([pt(k,-ha*.6,D0,0),pt(k,ha*.6,D0,0),pt(k,ha*.6,D0+7,0),pt(k,-ha*.6,D0+7,0)],'#ffffff2e',`stroke="${sel?'#FFD23F':'#fff'}" stroke-width=".8" stroke-dasharray="2.5 2"`)}<circle cx="${a}" cy="${b}" r="4.4" fill="#fff"/><path d="M${a-2.3} ${b}h4.6M${a} ${b-2.3}v4.6" stroke="#2f5a34" stroke-width="1.2"/></g>`}
+ o+=poly([pt(k,-m.h,D0,0),pt(k,m.h,D0,0),pt(k,m.h,m.out,0),pt(k,-m.h,m.out,0)].map((p,i)=>{const[a,b]=p.split(',').map(Number);return(a+m.top*.7)+','+(b+m.top*.12)}),'#1d2b16','opacity=".3"');
+ const f=pieno(k);
+ m.a.forEach((g,i)=>{o+=gradoni(cv,g,l.s,f,i+k.charCodeAt(0),mt);
+  for(let x=-m.h+11;x<m.h-4;x+=13)o+=line([pt(k,x,g.d,g.z0),pt(k,x,g.d+g.D,g.z1)],mt?'#e0e3dd':'#dcb98a',.9);
+  if(k==='t'&&i===0&&S.x.sui){const w=m.h*S.x.sui/4,q=g.d+g.D;o+=poly([pt(k,-w,q,g.z1+.4),pt(k,w,q,g.z1+.4),pt(k,w,q,g.z1+4),pt(k,-w,q,g.z1+4)],'#FFE39A','stroke="#3b4148" stroke-width=".6"');for(let x=-w;x<w;x+=5)o+=line([pt(k,x,q,g.z1+.4),pt(k,x,q,g.z1+4)],'#3b4148',.5)}
+  /* fianco */
+  o+=poly([pt(k,m.h,g.d,i?g.z0-3:0),pt(k,m.h,g.d,g.z0),pt(k,m.h,g.d+g.D,g.z1),pt(k,m.h,g.d+g.D,i?g.z1-7:0)],k==='o'||k==='e'?MUR[mt][0]:MUR[mt][1])+line([pt(k,m.h,g.d,g.z0),pt(k,m.h,g.d+g.D,g.z1)],mt?'#f3efe2':'#dcb98a',.9)});
+ /* parete esterna, solo dei lati verso chi guarda */
+ if(k==='d'||k==='e'){o+=poly(cv(m.out,m.top).concat(cv(m.out,0).reverse()),MUR[mt][k==='e'?1:0]);
+  if(mt)for(let x=-m.h+4;x<m.h-1;x+=8){o+=poly([pt(k,x,m.out,0),pt(k,x+4.4,m.out,0),pt(k,x+4.4,m.out,Math.min(m.top*.5,6)),pt(k,x+2.2,m.out,Math.min(m.top*.64,7.6)),pt(k,x,m.out,Math.min(m.top*.5,6))],k==='e'?'#5b5548':'#6d6657');for(let z=11;z<m.top-6;z+=8)o+=poly([pt(k,x-.6,m.out,z),pt(k,x+5,m.out,z),pt(k,x+5,m.out,z+3.4),pt(k,x-.6,m.out,z+3.4)],'#4b6472')}
+  else for(let x=-m.h;x<=m.h+.1;x+=m.h/3)o+=line([pt(k,x,m.out,0),pt(k,x,m.out,m.top)],'#6e3621',1.1);
+  o+=poly(cv(m.out,m.top+.6).concat(cv(m.out,m.top-(mt?1.8:.7)).reverse()),mt?S.c[0]:'#dcb98a');
+  if(k==='d'&&mt===2)o+=scritta(0,PY+m.out,m.top*.5+3.2,'ARENA',7,S.c[0])}
+ if(l.c)o+=tetto(cv,m,mt,k,()=>{let s='';for(let x=-m.h;x<=m.h+.1;x+=m.h/(mt?4:8))s+=line([pt(k,x,m.out+1.5,m.top+6),pt(k,x,m.out-(m.out-D0)*.7,m.top+8)],mt?'#fff':'#7b3f22',.7);return s});
+ if(mt<2)o+=bandiere(k,m);
+ if(sel)o+=poly([pt(k,-m.h,D0,0),pt(k,m.h,D0,0),pt(k,m.h,m.out,m.top),pt(k,-m.h,m.out,m.top)],'none','stroke="#FFD23F" stroke-width="1.5" stroke-linejoin="round"');
+ if(incorso(k))o+=gru(pt(k,m.h*.45,m.out+3,0));
+ return`<g data-l="${k}">${o}</g>`}
+function tetto(cv,m,mt,k,co){const q=m.out-(m.out-D0)*.7,a=cv(m.out+1.5,m.top+6),b=cv(q,m.top+8),v=k==='d'||k==='e'||k==='a';let o='';
+ if(k!=='a')for(const i of[0,1])o+=line([cv(q+1,m.top*.5)[i],b[i]],mt?'#e9ece8':'#6b4a2c',1);
+ return o+poly(a.concat(b.slice().reverse()),mt?'#eef2f0':'#B5623A',`fill-opacity="${mt?.5:v?.6:.86}"`)+co()+line(b,mt?'#fff':'#dba06f',1.3)+line(a,mt?S.c[0]:'#7b3f22',1.3)}
+function gru(p){const[x,y]=p.split(',').map(Number);return`<g stroke="#F2A900" stroke-width="1.3" fill="none"><path d="M${x} ${y}v-46M${x-12} ${y-40}h40M${x} ${y-46}l-12 6M${x} ${y-46}l28 6"/><path d="M${x+22} ${y-40}v17" stroke-width=".6"/></g><rect x="${x-14}" y="${y-42}" width="5" height="5" fill="#5b615c"/><rect x="${x+19}" y="${y-23}" width="6" height="3" fill="#B2442E"/>`}
+function angolo(q){const l=S.l.a;if(!l.p)return'';const A=misura(q[2]),C=misura(q[3]),n=Math.min(A.a.length,C.a.length),v=[];let o='';for(let i=0;i<=8;i++)v.push(i/8*Math.PI/2);
+ const seg=i=>(d01,z01)=>v.map((a,j)=>{const t=j/8,g=A.a[i],h=C.a[i];return pa(q,a,(g.d+g.D*d01)*(1-t)+(h.d+h.D*d01)*t,(g.z0+(g.z1-g.z0)*z01)*(1-t)+(h.z0+(h.z1-h.z0)*z01)*t)});
+ for(let i=0;i<n;i++){const g=A.a[i],s=seg(i);o+=gradoni((d,z)=>s((d-g.d)/g.D,(z-g.z0)/(g.z1-g.z0)),g,l.s,pieno('a'),i+2,1)}
+ const g=A.a[n-1],m={out:g.d+g.D,top:g.z1};
+ if(q[0]>0||q[1]>0)v.slice(0,-1).forEach((a,j)=>{const b=v[j+1],w=(a+b)/2,nx=q[0]*Math.sin(w),ny=q[1]*Math.cos(w);if(nx*ST+ny*CT>0)o+=poly([pa(q,a,m.out,m.top),pa(q,b,m.out,m.top),pa(q,b,m.out,0),pa(q,a,m.out,0)],nx*CT-ny*ST>.5?'#a3a9a1':'#bcc1b9')+line([pa(q,a,m.out,m.top-1),pa(q,b,m.out,m.top-1)],S.c[0],2)});
+ if(l.c)o+=tetto((d,z)=>v.map(a=>pa(q,a,d,z)),m,1,'a',()=>'');
+ if(S.sel==='a')o+=line(v.map(a=>pa(q,a,m.out,m.top)),'#FFD23F',1.6)+line(v.map(a=>pa(q,a,D0,0)),'#FFD23F',1.6);
+ return`<g data-l="a">${o}${incorso('a')?gru(pa(q,.8,m.out+2,0)):''}</g>`}
+function campo(ru){let c=poly([P(-PX-6,-PY-6),P(PX+6,-PY-6),P(PX+6,PY+6),P(-PX-6,PY+6)],ru?'#6f9a48':'#2f7437');const v=ru?['#7fae50','#76a54a']:['#43a04e','#38893f'];
+ for(let i=0;i<10;i++)c+=poly([P(-PX+i*10.5,-PY),P(-PX+i*10.5+10.5,-PY),P(-PX+i*10.5+10.5,PY),P(-PX+i*10.5,PY)],v[i%2]);
+ const w='stroke="#fff" stroke-width=".7" fill="none"',giro=(x,y,r,f,e)=>{const a=[];for(let i=0;i<=24;i++)a.push(P(x+r*Math.cos(i/24*6.283)*(1+(e||0)*Math.sin(i*2.4)),y+r*(e?1.5:1)*Math.sin(i/24*6.283)*(1+(e||0)*Math.cos(i*1.7))));return f?poly(a,f,'opacity=".55"'):line(a,'#fff',.7)},rt=(x,h,d)=>line([P(x,-h),P(x+d,-h),P(x+d,h),P(x,h)],'#fff',.7);
+ if(ru)c+=giro(-PX+5,0,5,'#b08d55',.2)+giro(PX-5,0,5,'#b08d55',.2)+giro(0,1,4,'#b08d55',.25)+giro(-20,-PY+5,4,'#a59a55',.3)+giro(24,14,3.5,'#a59a55',.3);
+ c+=poly([P(-PX,-PY),P(PX,-PY),P(PX,PY),P(-PX,PY)],'none','stroke="#fff" stroke-width=".7"')+line([P(0,-PY),P(0,PY)],'#fff',.7)+giro(0,0,9.15)+rt(-PX,20,16.5)+rt(PX,20,-16.5)+rt(-PX,9,5.5)+rt(PX,9,-5.5);
+ for(const s of[-1,1])c+=poly([P(s*PX,-3.7),P(s*PX,-3.7,2.6),P(s*(PX+2.4),-3.7,0)],'#fff6')+poly([P(s*PX,-3.7,2.6),P(s*PX,3.7,2.6),P(s*(PX+2.4),3.7),P(s*(PX+2.4),-3.7)],'#fff6')+line([P(s*PX,-3.7),P(s*PX,-3.7,2.6),P(s*PX,3.7,2.6),P(s*PX,3.7)],'#fff',1);
+ for(const x of[-PX,PX])for(const y of[-PY,PY])c+=line([P(x,y),P(x,y,2.4)],'#fff',.4)+poly([P(x,y,2.4),P(x+1.6,y,2),P(x,y,1.5)],'#e3341f');
+ /* panchine e bordo campo */
+ for(const x of[-17,9])c+=box(x,-PY-5.2,8,1.8,2,ru?'#c08a52':'#cfe3ea','#6b4a2c',S.c[0]);
+ if(ru)c+=staccionata(-PX-4,PX+4,-PY-6,'#f3ead2');else{for(let i=0;i<13;i++)c+=fin(-PX+i*8.1,-PY-6,0,7.8,1.5,[S.c[0],'#fff','#F2C200','#1B2F5B'][i%4])}
+ return c}
+function luce(x,y,h,ru){const[a,b]=P(x,y,h).split(',').map(Number);return line([P(x,y),P(x,y,h)],ru?'#6b4a2c':'#7d868a',ru?1:1.6)+(ru?`<path d="M${a-3} ${b}h6" stroke="#6b4a2c"/><circle cx="${a-2.4}" cy="${b+1}" r="1.2" fill="#fff3b8"/><circle cx="${a+2.4}" cy="${b+1}" r="1.2" fill="#fff3b8"/>`:`<rect x="${a-5}" y="${b-5}" width="10" height="6" rx=".6" fill="#59636a"/>`+[0,1,2].map(i=>[0,1].map(j=>`<circle cx="${a-3.2+i*3.2}" cy="${b-3.6+j*2.9}" r="1.1" fill="#fff3b8"/>`).join('')).join(''))}
+function tab(x,y,z,ru){const h=6+S.x.tab*2,b=h*2;return line([P(x-b/3,y,0),P(x-b/3,y,z)],ru?'#6b4a2c':'#59636a',1.3)+line([P(x+b/3,y,0),P(x+b/3,y,z)],ru?'#6b4a2c':'#59636a',1.3)+box(x-b/2,y-1,b,1,h,ru?'#2f4a3a':'#0b120e',ru?'#6b4a2c':'#3b4148',ru?'#a87343':'#59636a',z)+line([P(x-b/2,y,z),P(x+b/2,y,z),P(x+b/2,y,z+h),P(x-b/2,y,z+h),P(x-b/2,y,z)],ru?'#a87343':'#59636a',.9)+scritta(x,y,z+h*.2,'2-1',h*.75,ru?'#f7f7ee':'#FFD23F')}
+function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const N=posti(),ru=N<3500,gr=N>=20000,alto=['t','d','o','e'].some(k=>S.l[k].r>1),oo=k=>S.l[k].p?m[k].out:14;
+ KY=alto?.8:.66;KZ=alto?.6:.75;B=[1e9,1e9,-1e9,-1e9];
+ const yN=-PY-oo('t'),yS=PY+oo('d'),xO=-PX-oo('o'),xE=PX+oo('e');let dietro='',davanti='',suolo='';
+ suolo=libero(()=>{const r=(a,b,c,d,f,x)=>poly([P(a,b),P(c,b),P(c,d),P(a,d)],f,x);let s=r(-900,-900,900,900,ru?'#9DB56B':gr?'#A8AF9F':'#9FB07C');
+  if(ru){s+=r(xO-150,yN-190,xO-14,yN-44,'#D9BE6A')+r(xE+16,yN-150,xE+150,yN+30,'#88A654')+r(xO-160,yN-26,xO-16,yS+40,'#B4C27A');
+   for(let i=0;i<14;i++)s+=line([P(xE+22+i*7,yN-120),P(xE+22+i*7,yN+24)],'#5F8238',2.6,'stroke-dasharray="3 1.4"');for(let i=0;i<20;i++)s+=line([P(xO-145+i*7,yN-186),P(xO-145+i*7,yN-48)],'#c7a950',1)}
+  else for(const[a,b]of[[xO-60,yS-30],[xE+12,yS-50]]){s+=r(a,b,a+48,b+40,'#8b918d');for(let i=0;i<=12;i++)s+=line([P(a+i*4,b+3),P(a+i*4,b+15)],'#fff9',.5)+line([P(a+i*4,b+24),P(a+i*4,b+36)],'#fff9',.5)}
+  const st=ru?'#D8C79C':'#7f8583';s+=r(-900,yS+27,900,yS+38,st)+r(xO-13,-900,xO-5,yS+27,st);if(!ru)s+=line([P(-900,yS+32.5),P(900,yS+32.5)],'#fff',.8,'stroke-dasharray="6 5"');
+  return s+r(xO-4,yN-5,xE+5,yS+24,ru?'#C9BB8F':'#BFC3BA')});
+ if(ru){dietro+=libero(()=>{let s='';for(let i=0;i<9;i++)s+=cipresso(xE+30-i*4,yN-34-i*.5,13+(i*5)%4);for(let i=0;i<5;i++)s+=albero(xO-24-i*13,yN-34+(i%2)*6,10+i%3*2);return s});
+  dietro+=campanile(-14,yN-34)+casa(-46,yN-31,24,13,7,'#e9cfa0','#c2a273',4)+casa(4,yN-27,17,11,6,'#d99b77','#b0714f',3)+casa(-6,yN-28,8,10,8,'#f0e2c2','#c9b78f',1)+cipresso(26,yN-14,14)+cipresso(31,yN-15,11);
+  dietro+=albero(xO-9,-12,10);davanti+=albero(xE+11,-20,11)+albero(xE+12,6,9)+staccionata(xO+2,xE-4,yS+23,'#8a5f36')+banco(-44,yS+9,S.c[0],'BAR')+auto(-24,yS+16,'#e8e4d8')+auto(-16,yS+16,'#C8102E')+auto(-8,yS+16,'#5AAEE8')+cipresso(xE-3,yS+16,13);
+  davanti+=libero(()=>albero(xO-22,yS+8,12)+albero(xE+22,yS+12,13)+albero(20,yS+48,12)+albero(-60,yS+50,13)+cipresso(50,yS+48,13))}
+ else{dietro+=libero(()=>{let s='';for(let i=-6;i<8;i++)if(!gr||i%2)s+=palazzo(i*25-8,yN-46-(i&1)*9,17,12,12+((i+9)*7)%13,['#e3cfae','#d9b08c','#e8e2d2','#c9b3a0'][(i+8)%4],['#b9a27e','#ac8160','#bdb6a2','#9b8571'][(i+8)%4]);return s});
+  dietro+=libero(()=>{let s='';for(let x=xO;x<xE+8;x+=13)s+=albero(x,yN-13,9);return s});
+  davanti+=libero(()=>{let s='';for(let i=0;i<10;i++)if(i%4!==2)s+=auto(xE+13+(i%5)*8.1,yS-46+(i>4?21:0),['#e8e4d8','#C8102E','#1057B8','#2b3038','#F5C400'][i%5]);for(let y=yS-60;y>yN;y-=16)s=albero(xE+9,y,9)+s;for(let x=xO;x<xE;x+=15)s+=albero(x,yS+44,9);return s})}
+ for(let i=0;i<S.x.neg;i++)davanti+=banco((i-(S.x.neg-1)/2)*13+(ru?18:0),yS+9,S.c[0],'');
+ let o='';const lh=ru?15:Math.max(24,m.t.top+16),lx=PX+(alto?m.t.out:14),la1=luce(-lx,yN-1,lh,ru)+luce(lx,yN-1,lh,ru),la2=alto?'':luce(-lx,yS,lh,ru)+luce(lx,yS,lh,ru);
+ o+=campo(ru)+la1+angolo(AN[1])+lato('t');
+ if(S.x.tab)o+=tab(-PX-oo('o')*.45,yN+4,S.l.a.p?m.t.top+3:7,ru);if(S.x.tab>2)o+=tab(PX+oo('e')*.45,yN+4,S.l.a.p?m.t.top+3:7,ru);
+ o+=lato('o')+angolo(AN[0])+angolo(AN[3])+lato('e')+lato('d')+angolo(AN[2])+la2;
+ if(S.lav.some(x=>x.k==='x'))davanti+=gru(P(xE-14,yS+18,0));
+ const q=3,b=B;B=null;$('sv').setAttribute('viewBox',[b[0]-q,b[1]-q,b[2]-b[0]+2*q,b[3]-b[1]+2*q].map(v=>v.toFixed(1)).join(' '));
+ $('sv').innerHTML='<defs><pattern id="mat" width="4" height="2.4" patternUnits="userSpaceOnUse"><rect width="4" height="2.4" fill="#d9a27f"/><path d="M.1 .1h3.6v.95H.1zM-1.9 1.3h3.6v.95h-3.6zM2.1 1.3h3.6v.95H2.1z" fill="#B4603F"/></pattern></defs>'+suolo+dietro+o+davanti}
+const T0=300,T1=160000,barra=t=>100*Math.log(t/T0)/Math.log(T1/T0);
+let voci=[];
+function mostra(){disegna();const g=gara();
+ $('pre').innerHTML=PRE.map((p,i)=>`<button data-p="${i}" aria-pressed="${S.pre===i}">${p.n}</button>`).join('');
+ $('num').innerHTML=[[nf(posti()),'posti'],[nf(g.sp),'spettatori previsti'],[eu(g.tot),'incasso per gara'],[eu(S.cassa),'cassa, settimana '+S.w]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('msg').textContent=S.lav.length?'In corso: '+S.lav.map(x=>(L[x.k]?L[x.k].n+', ':'')+x.t.toLowerCase()+' ('+x.r+' sett.)').join('; '):S.msg||'Una gara in casa ogni due settimane.';
+ $('fine').disabled=!S.lav.length;$('ann').disabled=!prima;
+ $('lati').innerHTML=LT.concat('x').map(k=>`<button data-l="${k}" aria-pressed="${S.sel===k}">${k==='x'?'Extra':L[k].n}</button>`).join('');
+ const k=S.sel,x=k==='x';voci=x?extra():lavori(k);let h;
+ if(x)h=`<h2>Extra</h2><p>Tabellone ${S.x.tab} di 3, negozi ${S.x.neg} di 5, suite ${S.x.sui*10} di 40.</p>`;
+ else{const l=S.l[k],s=stelle(k);h=`<h2>${L[k].n}</h2>`+(l.p?`<p><span class="st" aria-label="${s} stelle">${'★'.repeat(s)}${'☆'.repeat(5-s)}</span> ${nf(l.p)} posti ${l.s?'con sedili':'su gradoni'}, ${l.c?'coperti':'scoperti'}${l.r>1?', '+l.r+' anelli':''}. ${chiuso(k)?'Chiuso per lavori.':'Pieno al '+Math.round(100*pieno(k))+'%.'}</p>`:'<p>Non ancora costruito.</p>')}
+ const occ=incorso(k);h+='<div class="lav">'+voci.map((v,i)=>{const no=v.no||(occ?'Un lavoro per volta qui':v.c>S.cassa?'Cassa insufficiente':'');return`<button data-v="${i}" id="v${i}" ${no?'disabled':''}><span>${v.t}</span><i>${/massimo$/.test(v.no||'')?'':eu(v.c)}</i><small>${no||v.e}</small><small>${v.w} sett.</small></button>`}).join('')+(voci.length?'':'<p>Qui è tutto costruito.</p>')+'</div>';$('pan').innerHTML=h;
+ const q=[...new Set(LT.filter(j=>S.l[j].p).map(stelle))].sort();$('prz').innerHTML=q.map(s=>{const z=LT.filter(j=>S.l[j].p&&stelle(j)===s);return`<div class="pr"><div><span class="st" aria-label="${s} stelle">${'★'.repeat(s)}</span><small>${z.map(j=>L[j].n+' '+Math.round(100*pieno(j))+'%').join(', ')}</small></div><button data-m="${s}" id="m${s}" aria-label="Abbassa il prezzo a ${s} stelle">−</button><output>${S.pr[s]} €</output><button data-u="${s}" id="u${s}" aria-label="Alza il prezzo a ${s} stelle">+</button></div>`}).join('');
+ $('tn').textContent=nf(S.T);$('tif').value=barra(S.T);
+ try{localStorage.setItem('wsm-stadio',JSON.stringify(S))}catch(e){}}
+function settimana(){S.w++;S.msg='';if(S.w%2===0){const g=gara();S.cassa+=g.tot;S.msg='Ultima gara: '+nf(g.sp)+' spettatori. Biglietti '+eu(g.b)+', negozi '+eu(g.ne)+', sponsor e suite '+eu(g.al)+'.'}
+ for(const x of S.lav)if(--x.r<=0){const o=x.k==='x'?S.x:S.l[x.k];for(const j in x.f)o[j]+=x.f[j]}S.lav=S.lav.filter(x=>x.r>0)}
+const salva=()=>{prima=JSON.stringify(S)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-l],[data-v],[data-m],[data-u],#sett,#fine,#ann');if(!b||b.disabled)return;const d=b.dataset,id=b.id;
+ if(d.p){salva();S=nuovo(+d.p)}else if(d.l)S.sel=d.l;
+ else if(d.v){const v=voci[+d.v];salva();S.cassa-=v.c;S.lav.push({k:S.sel,t:v.t,r:v.w,ch:v.ch||0,f:v.f})}
+ else if(d.m||d.u){const s=+(d.m||d.u),q=S.pr[s]>=40?5:1;S.pr[s]=Math.max(1,S.pr[s]+(d.u?q:-q))}
+ else if(id==='sett'){salva();settimana()}else if(id==='fine'){salva();let n=0;while(S.lav.length&&n++<60)settimana()}
+ else if(id==='ann'&&prima){S=JSON.parse(prima);prima=null}
+ mostra();if(id&&$(id))$(id).focus({preventScroll:true})});
+$('tif').addEventListener('input',e=>{S.T=Math.round(T0*Math.pow(T1/T0,e.target.value/100));mostra()});
+const via=d=>{let z=d&&d.l?d:null;if(!z)try{z=JSON.parse(localStorage.getItem('wsm-stadio'))}catch(e){}S=z&&z.l&&z.x?z:nuovo(2);mostra()},H=window.claude?.hot;H?.snapshot?.(()=>S);H?.ready?H.ready(via):via(H?.data);
+}
+</script></body></html>
