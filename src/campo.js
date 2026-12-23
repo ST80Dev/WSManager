@@ -566,12 +566,12 @@ function meno(t,d){if(!d)return t;var c={},k;for(k in t)c[k]=t[k];c.attAbs-=d[0]
 /* con i giocatori reali nessun inventato parte più di 5 punti sopra il livello della sua squadra, né sopra 75 (deciso dall'utente: chi vale di più giocherebbe in uno dei club con la rosa vera).
    Fino a 70 può sempre arrivare, così restano i fuori categoria delle squadre deboli. Negli anni si può crescere oltre */
 function tetto(t){return Math.max(70,Math.min(75,Rosa.LIV((t.attAbs+t.difAbs)/2)+5))}
-/* nessun inventato vale più del 23° giocatore vero della sua nazionalità, cioè della rosa della nazionale (deciso dall'utente). Vale per le nazioni con almeno 23 giocatori veri;
-   per chi gioca nel campionato di casa si guarda l'11°, perché lì molte squadre non hanno la rosa vera */
+/* nessun inventato vale più del 30° giocatore vero della sua nazionalità, cioè del giro della nazionale (deciso dall'utente), nelle nazioni con almeno 40 giocatori veri; con 23-39 si guarda il 23°.
+   Per chi gioca in casa, in Arabia e nelle nazioni con meno di 40, si guarda l'11°: lì molti nazionali stanno in squadre senza rosa vera */
 var VERI=null;
 function limite(naz,casa){
   if(!VERI){VERI={};Object.keys(Reali.DATI).forEach(function(n){Reali.leggi(n).g.forEach(function(g){(VERI[g.naz]=VERI[g.naz]||[]).push(Rosa.valore(g))})});for(var k in VERI)VERI[k].sort(function(a,b){return b-a})}
-  var l=VERI[naz];return l&&l.length>=23?l[casa?10:22]:99;
+  var l=VERI[naz];return !l||l.length<23?99:casa&&(l.length<40||naz==="KSA")?l[10]:l.length<40?l[22]:l[29];
 }
 function nuova(W,LEGHE,id,t){var x=reale(W,LEGHE,id,t);return x?Mercato.passato(x,meno(t,x.d),World.gen(W,"fama",t.n),true):Mercato.passato(Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),{giovani:!!World.RISERVE[t.n],tetto:W.reali?tetto(t):0,limite:W.reali?limite:null}),t,World.gen(W,"fama",t.n))}
 /* scarto del giorno in due parti: le assenze (undici di oggi contro undici pieno, tutti riposati e col morale neutro) pesano di più, perché con la curva dei valori le riserve sono vicine ai titolari;
