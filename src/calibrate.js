@@ -19,7 +19,7 @@ const GPM={BRA_A:2.62,BRA_B:2.30,ITA_A:2.74,ITA_B:2.62,SMR:2.82,ENG_1:2.85,ENG_2
 // Paesi di eur_data.js: ricavati dalle classifiche di eur_data.js. Punti dell'ultima stagione completa, dispersione media di tre stagioni,
 // gol/partita come per l'Italia (stagione in corso 1, scorsa 0,5)
 {const X=require("./eur_data.js"),sd0=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
-const FORMULE=tara();for(const id of [...new Set(Object.keys(X).map(k=>k.slice(0,5)))]){const r=y=>X[id+"_"+y].rows,g=y=>r(y).reduce((s,t)=>s+t[2],0),p=y=>r(y).reduce((s,t)=>s+t[1],0)/2;
+const FORMULE=tara();for(const id of [...new Set(Object.keys(X).map(k=>k.slice(0,5)))]){const r=y=>(X[id+"_"+y]||X[id+"_26"]).rows,g=y=>r(y).reduce((s,t)=>s+t[2],0),p=y=>r(y).reduce((s,t)=>s+t[1],0)/2;
   FULL[id]=r(26).map(t=>t[4]);
   // se il numero di giornate è cambiato (Belgio 30 -> 34, Turchia 38 -> 34) la dispersione dei punti si riporta a quelle di oggi: cresce poco meno che in proporzione
   const G=E.gareMedie(r(27).length,(FORMULE[id]||{}).formula),q=y=>Math.pow(G/(p(y)*2/r(y).length),.8);

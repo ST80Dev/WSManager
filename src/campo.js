@@ -22,7 +22,7 @@ function lim(x,a,b){return x<a?a:x>b?b:x}
 function rosaDi(W,n){return W.rose&&Object.prototype.hasOwnProperty.call(W.rose,n)?W.rose[n]:null}
 /* rosa di chi scende in campo contro l'utente. I club fuori dalle leghe del gioco (esteri, serie inferiori) non ne hanno una salvata: si crea quando serve, sempre uguale nella stessa annata, e non entra nel salvataggio */
 /* paesi senza nomi propri: giocatori di un paese vicino */
-var VICINO={AZE:"TUR",ARM:"GEO",KAZ:"RUS",MLT:"ITA",FRO:"DEN",GIB:"ENG",AND:"ESP",LIE:"SUI",EST:"FIN",LVA:"RUS",LTU:"POL",MDA:"ROU"};
+var VICINO={AZE:"TUR",ARM:"GEO",KAZ:"RUS",MLT:"ITA",FRO:"DEN",LIE:"SUI",LVA:"RUS",LTU:"POL",MDA:"ROU"};
 var ospiti={k:"",r:{}};
 function rosaGara(W,n){
   var x=rosaDi(W,n);if(x||!W.rose)return x;

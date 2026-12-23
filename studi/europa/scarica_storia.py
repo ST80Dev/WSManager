@@ -12,8 +12,9 @@ VOCI={ # serie -> nomi possibili della voce, senza la stagione davanti
  "NOR1":["Eliteserien","Tippeligaen","Norwegian Premier League"],"KSA1":["Saudi Pro League","Saudi Professional League","Saudi Premier League"],
  "ARG1":["Argentine Primera División"],"USA1":["Major League Soccer season"],"DEN1":["Danish Superliga"],"GRE1":["Super League Greece","Alpha Ethniki"],"CZE1":["Czech First League"],
  "SCO1":["Scottish Premiership","Scottish Premier League"],"AUT1":["Austrian Football Bundesliga"],"CRO1":["Croatian Football League","Croatian First Football League","Prva HNL"],"SRB1":["Serbian SuperLiga"],
- "SUI1":["Swiss Super League"],"SWE1":["Allsvenskan"]}
-SOLARE=("NOR","USA","SWE") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
+ "SUI1":["Swiss Super League"],"SWE1":["Allsvenskan"],
+ "AND1":["Primera Divisió"],"GIB1":["Gibraltar Football League","Gibraltar National League","Gibraltar Premier Division"],"EST1":["Meistriliiga"]}
+SOLARE=("NOR","USA","SWE","EST") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
 def api(p):
     u="https://en.wikipedia.org/w/api.php?"+urllib.parse.urlencode(p)
     for i in range(40):
@@ -78,11 +79,11 @@ def tabelle(t):
             for s in range(0,2): # con o senza la colonna dei punti prima delle vittorie
                 if len(z)>=6+s and z[0]==z[1+s]+z[2+s]+z[3+s]:r.append([nm[0],z[0]]+z[1+s:6+s]);break
         if len(r)>=10:yield r
-def quadra(r,y):
-    if len(r)<10:return None
+def quadra(r,y,minimo=10):
+    if len(r)<minimo:return None
     mx=max(x[1] for x in r);r=[x for x in r if x[1]>=.7*mx];s=lambda i:sum(x[i] for x in r) # fuori le squadre ritirate
     pari=len({x[1] for x in r})==1 or y==2019 and min(x[1] for x in r)>=mx-3
-    if len(r)>=10 and abs(s(5)-s(6))<=(1 if y>=2022 else 9) and s(2)==s(4) and len({x[0] for x in r})==len(r) and pari and mx>=20:
+    if len(r)>=minimo and abs(s(5)-s(6))<=(1 if y>=2022 else 9) and s(2)==s(4) and len({x[0] for x in r})==len(r) and pari and mx>=20:
         if s(5)!=s(6):print("  attenzione: gol fatti e subiti diversi di",abs(s(5)-s(6)),y)
         return r
 def modelli_tab(X):
@@ -102,7 +103,7 @@ if __name__=="__main__":
         for y in range(DA,A+1):
             t=next((X[k] for k in(f"{stagione(y,lg)} {v}" for v in VOCI[lg]) if k in X),None);r=None
             if t:
-                cand=[modulo(b) for b in moduli(t)]+[modello(t)]+list(tabelle(t));cand.sort(key=lambda x:-len(x));r=next(filter(None,(quadra(x,y) for x in cand)),None) # prima la tabella con più squadre: i gironi vengono dopo
+                cand=[modulo(b) for b in moduli(t)]+[modello(t)]+list(tabelle(t));cand.sort(key=lambda x:-len(x));r=next(filter(None,(quadra(x,y,8 if lg[:3] in("AND","GIB") else 10) for x in cand)),None) # prima la tabella con più squadre: i gironi vengono dopo
             if r:r.sort(key=lambda x:-(3*x[2]+x[3])*1000-(x[5]-x[6]));S[f"{lg}_{y}"]=r;print(lg,y,len(r),r[0][0],3*r[0][2]+r[0][3])
             else:male.append((lg,y,"voce assente" if not t else "classifica non letta: "+str([(len(x),sum(q[5]-q[6] for q in x)) for x in cand if x][:4])))
     json.dump(S,open(f,"w",encoding="utf8"),ensure_ascii=False,separators=(",",":"));print("DA SISTEMARE",*male,sep="\n ")
