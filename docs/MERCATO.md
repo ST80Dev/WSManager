@@ -62,5 +62,13 @@ Nel gioco (due mondi, `src/mercato.js`): settimana 24, metà dei giocatori tra -
 - `Carriera.rosa(W)` dà `euro` e `spinta` (percentuale dovuta alla forma) per ogni giocatore.
 - In pagina: colonna Prezzo nella Rosa, con una freccia se la forma sposta almeno il 10%, valore della rosa intera e riga nella scheda del giocatore.
 
+## Forza della squadra dell'utente (confermato dall'utente il 23 dicembre 2026)
+- La forza viene dalla rosa: `Campo.misura(W, nome)` a inizio stagione (undici migliore, riposato, morale neutro). Va richiamata a ogni acquisto o cessione. Niente `riallinea` per la squadra che l'utente tiene; se cambia club, il vecchio torna alla regola delle altre e il nuovo comincia dalla rosa che trova.
+- Giovani fino a 23 anni (`Mercato.sboccio`): crescita x riuscita nascosta (un quarto 0,15, metà 1, un quarto 1,8) x minuti (da 0,35 senza giocare a 1,3 con 25 presenze) x rendimento (0,6-1,5). La riuscita viene dall'id del giocatore e non cambia mai.
+- Chi si ritira è sostituito da un giovane di 17-20 anni, in media 14 punti sotto l'undici tipico del club (blasone): il vivaio dipende dalla storia, non dalla rosa di oggi.
+- Senza interventi la rosa migliorava da sola di circa un punto interno l'anno (Serie A +10 in 12 anni). Con vivaio a -14 e `LOGORIO` 1 una rosa lasciata a sé resta quasi ferma o cala piano.
+- Le squadre del computer restano come prima: forza del club, rosa che si adatta.
+
 ## Aperto
-- Mercato tra le squadre del computer: i club ricchi devono comprare i fuori categoria delle serie basse (nella prova uno da 92 milioni in League Two).
+- **Mercato tra le squadre del computer** (chiesto dall'utente il 23 dicembre 2026): ricambio a caso ma coerente con l'andamento. Una grande che fallisce la stagione non può prendere uno dei migliori al mondo; una piccola che sale molto prende qualche buon giocatore.
+  Proposta, non ancora approvata: la forza del club resta il bersaglio della taratura, ma si sposta anche con i risultati della stagione; la rosa la raggiunge con trasferimenti veri tra club, al posto dei giocatori inventati di `riallinea`. I club ricchi comprano i fuori categoria delle serie basse.

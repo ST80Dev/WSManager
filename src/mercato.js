@@ -45,8 +45,12 @@ function passato(rosa,t,rng){
     g.h=[n,Math.round(n*(a[1]+.7*a[2]*x)),0,0,Math.floor(p+rng())]});
   return rosa;
 }
+/* quanto cresce un giovane (fino a 23 anni) della squadra dell'utente: riuscita nascosta x minuti x rendimento. Un quarto non sboccia, un quarto sboccia molto.
+   La riuscita viene dall'id, quindi non cambia mai e non occupa posto nel salvataggio */
+function riuscita(id){var h=2166136261,i;for(i=0;i<id.length;i++){h^=id.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;var u=(h>>>0)/4294967296;return u<.25?.15:u<.75?1:1.8}
+function sboccio(g){var s=g.s||[0,0,0,0,0],q=Math.min(1,s[0]/25);return riuscita(g.id)*(.35+.95*q)*lim(1+.25*resa(g.r,s[0],s[1],s[4]||0,8),.6,1.5)}
 /* 1,2 mln; 850 mila; 2.500 */
 function scrivi(x){return x>=1e6?(x/1e6).toFixed(x<1e7&&x%1e6?1:0).replace(".",",")+" mln":x>=1e4?Math.round(x/1e3)+" mila":String(Math.round(x)).replace(/(\d)(\d{3})$/,"$1.$2")}
-return {MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,valore:valore,spinta:spinta,rivaluta:rivaluta,passato:passato,stacco:stacco,medio:medio,scrivi:scrivi};
+return {MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./rosa.js"):Rosa);
 if(typeof module!=="undefined")module.exports=Mercato;

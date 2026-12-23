@@ -560,13 +560,19 @@ function settimana(W,LEGHE,esito,v){
   if(W.sett%Mercato.OGNI===0)Mercato.rivaluta(W);
   return true;
 }
+/* la forza della squadra dell'utente viene dalla rosa: l'undici migliore, riposato e col morale neutro. Da richiamare a ogni acquisto o cessione */
+function misura(W,n){
+  var t=null,id;for(id in W.leghe)W.leghe[id].teams.forEach(function(x){if(x.n===n)t=x});var R=rosaDi(W,n);if(!t||!R)return;
+  var x=Rosa.forzaPiena(R);t.attAbs=x.attAbs;t.difAbs=x.difAbs;t.qr=x.qr;t.qualAbs=(x.attAbs+x.difAbs)/2+x.qr;
+}
 /* annata nuova, dopo World.prossima: un anno in più, ritiri, giovani e pochi cambi. Chi entra nelle serie riceve una rosa, chi esce la perde */
 function annata(W,LEGHE){
   if(!W.rose)return;var R={};
   for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var r=World.gen(W,"rosa",t.n),x=rosaDi(W,t.n);
-    R[t.n]=x?Rosa.riallinea(Rosa.invecchia(x,r).rosa,t,r).rosa:nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG;
-    if(x&&x.f&&W.mio&&W.mio.n===t.n&&!(W.mio.fine&&W.mio.fine.scelta&&W.mio.fine.scelta!==t.n)){var I=indice(R[t.n]);R[t.n].f={m:x.f.m,t:x.f.t.map(function(id){return I[id]?id:""})};if(x.k)R[t.n].k=x.k}}); /* chi resta in panchina ritrova le sue scelte */
-  if(W.mio)delete W.mio.nov;W.rose=R;W.pr=1;forze(W);
+    var mia=!!x&&!!W.mio&&W.mio.n===t.n&&!(W.mio.fine&&W.mio.fine.scelta&&W.mio.fine.scelta!==t.n); /* resta all'utente: nessun ritocco verso la forza prevista */
+    R[t.n]=mia?Rosa.invecchia(x,r,Mercato.sboccio,t.blas===undefined?(t.attAbs+t.difAbs)/2:t.blas).rosa:x?Rosa.riallinea(Rosa.invecchia(x,r).rosa,t,r).rosa:nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG;
+    if(mia&&x.f){var I=indice(R[t.n]);R[t.n].f={m:x.f.m,t:x.f.t.map(function(id){return I[id]?id:""})};if(x.k)R[t.n].k=x.k}}); /* chi resta in panchina ritrova le sue scelte */
+  if(W.mio)delete W.mio.nov;W.rose=R;W.pr=1;if(W.mio)Object.keys(R).forEach(function(n){if(n===W.mio.n&&!(W.mio.fine&&W.mio.fine.scelta&&W.mio.fine.scelta!==n))misura(W,n)});forze(W);
 }
 
 function novOk(l){
@@ -599,7 +605,7 @@ function controlla(W){
   if(!carta(8,"u")(v.rossi)||!carta(44)(v.gialli)||!carta(22,"s")(v.inf)||!v.inf.every(function(x){return int(x.s,1,34)}))return "cartellini non validi";
   return null;
 }
-return {mezza:mezza,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
+return {mezza:mezza,misura:misura,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
   proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./mercato.js"):Mercato);
 if(typeof module!=="undefined")module.exports=Campo;

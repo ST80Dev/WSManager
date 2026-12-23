@@ -249,7 +249,7 @@ function prossima(W,LEGHE){
     Object.keys(nuove).forEach(function(n){E.sposta(nuove[n],d)});
     /* freno (solo dove la lega ha un divario massimo): neopromosse deboli e media tenuta ferma gonfiano le grandi anno dopo anno.
        Se le forze della prima serie sono più sparse del divario di partenza, ogni squadra si riavvicina alla media in proporzione. Il blasone non si tocca */
-    var mx=LEGHE[s[0]].divario,T=W.leghe[s[0]].teams;
+    var mx=LEGHE[s[0]].divario,T=W.leghe[s[0]].teams.filter(function(t){return !W.mio||t.n!==W.mio.n}); /* la squadra dell'utente ha la forza della sua rosa e non deve frenare le altre */
     if(mx){var v=Math.sqrt(media(T.map(function(t){return Math.pow(E.forza(t)-W.rif[p],2)})));if(v>mx)T.forEach(function(t){var b=t.blas;E.sposta(t,(mx/v-1)*(E.forza(t)-W.rif[p]));t.blas=b})}});
   W.anno++;avvia(W,LEGHE);Coppe.poi(W,A);return true;
 }
