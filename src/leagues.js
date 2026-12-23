@@ -1,6 +1,8 @@
 // Costruisce la configurazione delle leghe da ratings.json (usato dal test e dal build)
 const R=require("./ratings.json");
 let BL={squadre:{}};try{BL=require("./blasone.json")}catch(e){}
+/* correzioni volute dall'utente, in punti di attacco e difesa: valgono anche per il blasone. PSG (23 dicembre 2026): la misura lo dava 13° club, troppo sotto la sua rosa vera */
+const AGGIUNTE={"Paris Saint-Germain":[5,1]};
 let CAL={};try{CAL=require("./calib.json")}catch(e){}
 const META={
   BRA_A:{name:"Série A",country:"Brasile",season:"2026",rule:"BRA",mu:1.30,homeRatio:1.45,
@@ -89,6 +91,7 @@ function build(){
     out[k]=Object.assign({},m,{id:k,sigma:SIG[k],scossa:k.startsWith("BRA")?2.8:/^(ESP|POR|NED)/.test(k)?2.4:3.4,level:r.level,k:r.k,gap:r.gap,mu:(CAL[k]&&CAL[k].mu)||m.mu,teams:r.teams.map(t=>({
       n:t.n,tag:m.tags[t.n]||"",att:t.att,dif:t.dif,attAbs:r.level+t.att,difAbs:r.level+t.dif,
       qual:t.qual,qr:t.qr,blas:(BL.squadre[k]||{})[t.n],qualAbs:r.level+t.qual,gcur:t.gcur,gprev:t.gprev,older:t.older||0,prev:t.prev?SRCLBL[t.prev]:null,curLbl:k==="SMR"?"2025-26":null,lg:k}))});
+    for(const t of out[k].teams)if(AGGIUNTE[t.n]){const [a,d]=AGGIUNTE[t.n],q=(a+d)/2;t.att+=a;t.attAbs+=a;t.dif+=d;t.difAbs+=d;t.qual+=q;t.qualAbs+=q;t.blas+=q}
     if(m.freno){const v=out[k].teams.map(t=>.4*(t.attAbs+t.difAbs)/2+.6*t.qualAbs),u=v.reduce((a,b)=>a+b,0)/v.length;out[k].divario=+Math.sqrt(v.reduce((a,x)=>a+(x-u)**2,0)/v.length).toFixed(2)}
     delete out[k].tags;
   }
