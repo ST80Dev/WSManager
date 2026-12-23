@@ -1,0 +1,24 @@
+Elías Ólafsson|ISL|2000-03-11|P|||16 15 12 1 1 1 16* 14||Goalkeeper|
+Ovie Ejeheri|ENG|2003-04-23|P|||14 11 12 1 1 1 17 12||Goalkeeper|
+Nordin Bakker|NED|1997-10-31|P|||14 12 10 1 1 1 14 13||Goalkeeper|R
+Mads Bech Sørensen|DEN|1999-01-07|D||CS|1 16 15 11 9 12 16 16||Centre-back|
+Martin Erlić|CRO|1998-01-24|D||C|1 17 12 10 8 12 17* 16||Centre-back|
+Ousmane Diao|SEN|2004-06-08|D||C|1 15 12 11 10 16 17* 14||Centre-back, right-back|
+Andreas Maxsø|DEN|1994-03-18|D||C|1 17 14 10 8 9 15 17*||Centre-back|
+Magnus Jensen|DEN|1996-10-27|D||C|1 15 12 10 8 12 16 15||Centre-back|
+Rasmus Kristensen|DEN|1997-07-11|D|C|D|1 15 13 13 14 15 17* 16||Right-back|S
+Victor Bak|DEN|2003-10-03|D|C|S|1 15 16 14 9 17* 12 13||Left-back|
+Philip Billing|DEN|1996-06-11|C|A|C|1 13 17 17 18 14 18* 13||Midfielder|S
+Pedro Bravo|COL|2004-11-26|C||C|1 16 16 15 11 14 15 15||Midfielder|
+Denil Castillo|ECU|2004-03-24|C||C|1 16 16 15 14 15 15 14||Midfielder|
+Hong Hyun-seok|KOR|1999-06-16|C|A|C|1 11 18 17 15 15 11 16||Midfielder|
+Kjell Wätjen|GER|2006-02-16|C|A|C|1 12 17 15* 16 15 13 13||Midfielder|
+Sofus Johannesen|DEN|2007-05-04|C|A|C|1 9 16 17 12 15 10 12||Midfielder|
+Mikel Gogorza|DEN|2006-09-27|A|C|S|1 6 15 16* 15 17* 10 12||Left winger|
+Julius Emefile|DEN|2007-04-02|A|C|DS|1 6 12 17 12 16* 11 12||Winger|
+David Martínez|VEN|2006-02-07|A||DS|1 6 11 14 16 16* 12 13||Forward|
+Friday Etim|NGA|2002-05-21|A||C|1 7 11 15 16* 17 16 14|g6|Striker|
+Cho Gue-sung|KOR|1998-01-25|A||C|1 7 11 12 18 15 17* 16||Striker|
+Mikael Uhre|DEN|1994-09-30|A||CD|1 6 11 12 17 17* 16 14||Forward|
+Júnior Brumado|BRA|1999-05-15|A||C|1 6 11 14 16 15 17* 13||Forward|
+Mileta Rajović|DEN|1999-07-17|A||C|1 5 11 11 18 11 17* 14||Forward|

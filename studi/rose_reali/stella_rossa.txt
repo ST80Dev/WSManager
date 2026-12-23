@@ -1,0 +1,28 @@
+Matheus|BRA|1992-03-29|P|||16 14 13 1 1 1 12 14||Goalkeeper|
+Ivan Guteša|SRB|2002-04-04|P|||14 11 9 1 1 1 15 10||Goalkeeper|
+Savo Radanović|SRB|2009-02-28|P|||12 9 8 1 1 1 12 8||Goalkeeper|R
+Miloš Veljković|SRB|1995-09-26|D||C|1 17 14 11 8 11 16 14||Centre-back|
+Franklin Tebo Uchenna|NGA|2000-01-15|D||C|1 15 11 9 8 14 17* 11||Centre-back|
+Derrick Luckassen|GHA|1995-07-03|D||C|1 16 12 10 7 10 16 12||Centre-back|
+Stefan Gudelj|SRB|2006-05-18|D||C|1 15 11 10 9 12 16 12||Centre-back|
+Yūta Nakayama|JPN|1997-02-16|D|C|CS|1 16 14 11 9 12 14 13|||
+Mihailo Ristić|SRB|1995-10-31|D|C|S|1 15 16 12 13 11 15 13||Left-back, left wing-back, centre-back|
+Adem Avdić|SRB|2007-09-24|D||S|1 13 14 12 8 17 12 10||Left-back|
+Matej Strika|SRB|2009-08-20|D||S|1 12 9 10 6 16 11 9||Left-back|
+Loizos Loizou|CYP|2003-07-18|D|A|D|1 13 14 14 13 17* 14 12||Winger|
+Rade Krunić|BIH|1993-10-07|C||C|1 16 16 15 12 12 17 14||Midfielder|
+Timi Max Elšnik|SVN|1998-04-29|C||C|1 16 17 15 14 12 14 14||Central midfielder|
+Mahmudu Bajo|GAM|2004-08-15|C||C|1 17 15 12 8 15 17 12||Defensive midfielder|
+Tomás Händel|POR|2000-11-27|C||C|1 17 15* 17 10 13 12 12||Midfielder|
+Mohammad Abu Fani|ISR|1998-04-27|C||C|1 15 17 15 12 14 12 13||Midfielder|
+Mirko Ivanić|MNE|1993-09-13|C|A|C|1 11 17 18 18 12 12 16*||Attacking midfielder|
+Vasilije Kostov|SRB|2008-05-11|C|A|C|1 9 18 17* 18 16 12 12||Attacking midfielder|
+Muhammed Cham|AUT|2000-09-26|C|A|C|1 11 17 16* 17 15 12 10||Attacking midfielder|
+Matej Gashtarov|MKD|2006-11-15|C||C|1 14 13 13 9 14 14 10||Defensive midfielder|
+Aleksandar Katai|SRB|1991-02-06|A|C|SC|1 7 16 18 17* 9 10 15||Winger|S
+Osman Bukari|GHA|1998-12-13|A|C|DS|1 8 12 17 15 18* 11 11||Right winger|
+Kristiyan Balov|BUL|2006-07-26|A|C|DS|1 7 14 15 12 16 11 11||Winger, attacking midfielder|
+Vladimir Lučić|SRB|2002-06-28|A|C|S|1 8 14 14 14 15 11 11||Left winger|
+Kim Ye-geon|KOR|2008-08-07|A|C|SD|1 6 12 15 11 15 9 9||Midfielder, winger|
+Marko Arnautović|AUT|1989-04-19|A||C|1 6 16 18 17* 8 16 14||Striker|S
+Bamba Dieng|SEN|2000-03-23|A||CS|1 6 11 14 16 17* 14 11||Forward|
