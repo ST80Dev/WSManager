@@ -2791,7 +2791,7 @@ function posto(W,LEGHE){var q=squadra(W),l=W.leghe[q.id],n=l.teams.length,p;if(l
 function tv(L,x){return log(L.level,LIV,TV)*(.5+.5*(1.7-1.4*(x.p-1)/Math.max(1,x.n-1)))}
 function sponsor(F){return F.spb*(1+.03*F.x.tab)}
 /* sponsor di un anno secondo campionato e blasone, tabellone escluso: SPV per un club col blasone pari al livello della lega, SPK = quanto pesa ogni punto di blasone in più o in meno. Curve ricavate dai 734 club */
-var SPL=[-26,14,35,48,60,75,85],SPV=[2.9e5,7.5e5,1.64e6,5.1e6,19.8e6,45.6e6,45.6e6],SKL=[-26,30,60,85],SPK=[.016,.062,.088,.025];
+var SPL=[-26,14,35,48,60,75,85],SPV=[3.1e5,8.1e5,1.77e6,5.5e6,21.4e6,49.3e6,49.3e6],SKL=[-26,30,60,85],SPK=[.016,.062,.088,.025];
 function mercatoSpo(L,t){var i=0,x=lim(L.level,SKL[0],SKL[3]);while(x>SKL[i+1])i++;return log(L.level,SPL,SPV)*Math.exp((SPK[i]+(SPK[i+1]-SPK[i])*(x-SKL[i])/(SKL[i+1]-SKL[i]))*(blas(t)-L.level))}
 /* stipendio annuo di un giocatore: dipende dalla bravura, non dal prezzo. Dopo una retrocessione scende verso il livello della serie, ma mai sotto il 60% */
 function stipendio(g,L,sce){var v=mercato().base(g.v)/1e6,x=.9e6*Math.pow(v,v>=1?.65:.75);if(!sce)return x;v=mercato().base(LEV(L))/1e6;return Math.max(.6*x,Math.min(x,1.35e6*Math.pow(v,v>=1?.65:.75)))}
@@ -2948,7 +2948,7 @@ function nuovo(W,LEGHE){
   var F=W.mio.fin={ver:2,n:W.mio.n,s:W.sett,cassa:0,T:T,f:0,l:I.l,x:I.x,pr:{},lav:[],pre:null,spb:0,sce:0,mov:{},prec:null,ult:null,ap:0,der:1,ng:0,tp:posto(W,LEGHE)};dota(F,L);
   F.er=Math.round(Math.max(0,posti(F)-1.2*T));var A=fasce(F,1);ORF.forEach(function(b){F.pr[b]=Math.max(1,Math.round(giusto(F,L,b,A)))});
   /* sponsor: secondo campionato e blasone (mercatoSpo). u = utile o perdita di un anno normale, in quote degli stipendi: la proprietà attenua gli estremi, così il segno resta quello del club (rosa cara per il suo blasone = rosso) ma nessuno parte condannato: la perdita non supera il 60% della cassa iniziale. L'utile resta sotto i tre quarti degli incassi dello stadio: senza spettatori si chiude in rosso (chiesto dall'utente) */
-  var a=annoTipo(W,LEGHE),x=posto(W,LEGHE),w=-a.sti,sal=MAN().salute(W,W.mio.n),pro=MAN().PROG[MAN().progetto(W,LEGHE,W.mio.n,sal).k].c,eu=!inEuropa(W)?0:L.level>70&&x.p<=4?8e6:L.level>55?4e6:0,ca=.22+.15*sal+pro;
+  var a=annoTipo(W,LEGHE),x=posto(W,LEGHE),w=-a.sti,sal=MAN().salute(W,W.mio.n),pro=MAN().PROG[MAN().progetto(W,LEGHE,W.mio.n,sal).k].c,eu=!inEuropa(W)?0:L.level>70&&x.p<=4?8e6:L.level>55?4e6:0,ca=.28+.15*sal+pro;
   var al=a.ges+a.man+a.tv+a.big+a.neg+a.pre+eu,tb=1+.03*F.x.tab,u=Math.max(-.6*ca,Math.min(.75*(1-MVAR)*(a.big+a.neg)/w,PROP*Math.tanh((mercatoSpo(L,q.t)*tb+al-w)/w/.35)));
   F.spb=Math.round(Math.max(.12*w,(1+u)*w-al)/tb);F.cassa=Math.round(ca*w);F.ap=F.cassa;
   if(!F.s)anticipo(W,LEGHE);else{var u=F.s/World.SETT;F.gia={spo:Math.round((F.s<RATA?ANT:1)*sponsor(F)),tv:Math.round(a.tv)};F.cassa+=Math.round(F.gia.spo-sponsor(F)*u+F.gia.tv-a.tv*u);F.ap=F.cassa}
@@ -5612,7 +5612,7 @@ function salute(W,n){
 /* per il club dell'utente contano i soldi veri: cassa rispetto agli stipendi di un anno */
 function conti(W,LEGHE,n){
   var M=W.mio,F=M&&M.n===n&&M.fin;if(!F||F.n!==n||!W.rose)return salute(W,n);
-  var s=Finanze.stipendi(W,LEGHE);return s>0?lim((Finanze.netta(W,LEGHE)/s-.22)/.3,-1,1):salute(W,n);
+  var s=Finanze.stipendi(W,LEGHE);return s>0?lim((Finanze.netta(W,LEGHE)/s-.28)/.3,-1,1):salute(W,n);
 }
 /* si punta al meglio quando soldi e forza lo permettono; chi è sotto il proprio blasone ha più fretta; con i conti in rosso nessuna follia */
 function progetto(W,LEGHE,n,sal){ /* sal: conti già noti, facoltativi */
@@ -6947,7 +6947,7 @@ function carStadio(c){
   ogni("data-prz",function(s,b){var d=+b.getAttribute("data-d"),p=F.pr[s];Finanze.prezzo(W,s,p+d*(p>=100?10:p>=40?5:1));salva();rifai('[data-prz="'+s+'"][data-d="'+d+'"]')});
   ogni("data-lav",function(v){if(confSt!==k+v){confSt=k+v;return rifai('[data-lav="'+v+'"]')}confSt=null;if(Finanze.costruisci(W,k,v))salva();rifai()});
 }
-/* bilancio: voci di finanze.js raccolte in gruppi, ognuno col suo totale. Finora, previsione a fine stagione e stagione scorsa */
+/* bilancio: voci di finanze.js raccolte in gruppi, ognuno col suo totale. Finora e stagione scorsa */
 var GRUPPI=[["Ricavi",["tv","spo","big","neg","pre"]],["Costi",["sti","ges","oss","man"]],["Mercato e lavori",["ces","acq","lav"]],["Prestiti",["pst","rat"]]];
 function carFinanze(c){
   var mg,F=finDi(),S=Finanze.scrivi,P=F.prec,mx=Finanze.massimo(W,LEAGUES,durSt),NV={},re=Finanze.residuo(F),x3=confSt==="est";Finanze.VOCI.forEach(function(v){NV[v[0]]=v[1]});

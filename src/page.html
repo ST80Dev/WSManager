@@ -1132,7 +1132,7 @@ function carStadio(c){
   ogni("data-prz",function(s,b){var d=+b.getAttribute("data-d"),p=F.pr[s];Finanze.prezzo(W,s,p+d*(p>=100?10:p>=40?5:1));salva();rifai('[data-prz="'+s+'"][data-d="'+d+'"]')});
   ogni("data-lav",function(v){if(confSt!==k+v){confSt=k+v;return rifai('[data-lav="'+v+'"]')}confSt=null;if(Finanze.costruisci(W,k,v))salva();rifai()});
 }
-/* bilancio: voci di finanze.js raccolte in gruppi, ognuno col suo totale. Finora, previsione a fine stagione e stagione scorsa */
+/* bilancio: voci di finanze.js raccolte in gruppi, ognuno col suo totale. Finora e stagione scorsa */
 var GRUPPI=[["Ricavi",["tv","spo","big","neg","pre"]],["Costi",["sti","ges","oss","man"]],["Mercato e lavori",["ces","acq","lav"]],["Prestiti",["pst","rat"]]];
 function carFinanze(c){
   var mg,F=finDi(),S=Finanze.scrivi,P=F.prec,mx=Finanze.massimo(W,LEAGUES,durSt),NV={},re=Finanze.residuo(F),x3=confSt==="est";Finanze.VOCI.forEach(function(v){NV[v[0]]=v[1]});
