@@ -109,9 +109,9 @@ Valore dello stadio = c x posti. Posti per anello: tribuna e distinti 12, 7 e 9 
 **Aspetto** (chiesto dall'utente: 3D curato anche ai livelli bassi, rustico, caratteristico, non banale): assonometria ruotata, disegnata a pezzi con i colori del club; si tocca un lato per vederlo e ampliarlo.
 - Sotto 3.500 posti: paese con campanile, casali, cipressi, vigna e grano; gradinate di legno e mattoni, tetto di lamiera color ruggine, campo spelacchiato, chiosco del bar, tabellone di legno.
 - Poi: muri intonacati ad archi, palazzi, strada, parcheggio, torri faro.
-- Con il secondo e il terzo anello: arena color crema con finestre, molto più alta a ogni anello (14, 42 e 74 metri); con tre anelli su tutti i lati anche le torri cilindriche, stile San Siro.
+- Con il secondo e il terzo anello: arena color crema con finestre, più alta a ogni anello (14, 33 e 55 metri); con tre anelli su tutti i lati anche le torri cilindriche, stile San Siro.
 - Coperture sospese, senza pilastri in mezzo alle tribune.
-- Tabellone a metà della curva: appeso al bordo del tetto se la curva è coperta, altrimenti sul bordo dell'ultima fila (dietro la porta se la curva non c'è); al terzo livello anche sull'altra curva. Luci lungo il bordo del tetto dove c'è la copertura, pali solo dove manca, a ridosso della struttura e rivolti al campo; palazzi ai due lati della strada, muro dello stadio color crema per staccarlo dall'asfalto (23 dicembre 2026).
+- Tabellone in diagonale nell'angolo (provato a metà curva: di lato non si leggeva): appeso al tetto se l'angolo è coperto, sul bordo dell'ultima fila se è scoperto, a terra senza angoli; al terzo livello anche nell'angolo destro. Spalti a tinta unita del club con l'ultima fila del secondo colore, pubblico tenue nelle arene. Luci lungo il bordo del tetto dove c'è la copertura, pali solo dove manca, a ridosso della struttura e rivolti al campo; palazzi ai due lati della strada, muro dello stadio color crema per staccarlo dall'asfalto (23 dicembre 2026).
 - Il pubblico disegnato segue il riempimento vero del settore; durante i lavori c'è la gru.
 
 Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `/* disegno` e `const T0` e non dipendono dal resto della pagina, tranne lo stato `S`.

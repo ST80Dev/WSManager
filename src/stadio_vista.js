@@ -54,12 +54,13 @@ const spogliatoi=(x,y,n)=>{const w=[8,10,13,15][n],d=[3.4,5,6,7][n],h=[2.7,3.4,4
 const mat=k=>S.l[k].r>1?2:base(k)<1500?0:1;
 const MUR=[['url(#stmat)','#8d4a30'],['#e6d9bb','#bba984'],['#ecd9ae','#bf9d68']];
 function misura(k){const l=S.l[k],f=base(k)/L[k].m[0],lf=lim(1.8*Math.sqrt(f),.25,1),h=(k==='t'||k==='d'?PX:PY)*lf,D=Math.max(5.5,26*Math.pow(lim(f/lf,0,1),.7)),a=[{d:D0,D,z0:1.4,z1:1.4+D*.48}];
- if(l.r>1)a.push({d:D0+23,D:19,z0:22,z1:42});if(l.r>2)a.push({d:D0+39,D:20,z0:51,z1:74});return{h,a,out:a[a.length-1].d+a[a.length-1].D,top:a[a.length-1].z1}}
-function gradoni(cv,g,seat,fill,seme,mt){const n=Math.max(3,Math.round(g.D/2.7)),z=i=>g.z0+(g.z1-g.z0)*i/n,d=i=>g.d+g.D*i/n;let o='';
+ if(l.r>1)a.push({d:D0+23,D:19,z0:18,z1:33});if(l.r>2)a.push({d:D0+39,D:20,z0:38,z1:55});return{h,a,out:a[a.length-1].d+a[a.length-1].D,top:a[a.length-1].z1}}
+function gradoni(cv,g,seat,fill,seme,mt){const n=Math.max(3,Math.round(g.D/(mt===2?3.1:2.7))),z=i=>g.z0+(g.z1-g.z0)*i/n,d=i=>g.d+g.D*i/n;let o='';
  o+=poly(cv(d(0),g.z0),'none')+poly(cv(d(0),Math.max(0,g.z0-1.5)).concat(cv(d(0),g.z0).reverse()),mt?/^#fff/i.test(S.c[1])?'#e9ece8':S.c[1]:'#7a4a26');
- o+=poly(cv(d(0),g.z0).concat(cv(d(n),g.z1).reverse()),mt?'#858b87':'#6f4524');
- for(let i=0;i<n;i++){const r=cv(d(i+.55),z(i+.55)),st=seat?(i===(n>>1)?S.c[1]:S.c[0]):mt?(i%2?'#bcc0ba':'#a9aea8'):(i%2?'#c08a52':'#a87343');o+=line(r,st,1.6);
-  if(fill>.03){const g1=.9/fill-.9+.12,s2=(g1*2+1).toFixed(2);o+=line(r,['#f4e3d0','#2b3038','#f7f7f4'][(i+seme)%3],1.35,`stroke-dasharray="1 ${s2}" stroke-dashoffset="${(i*1.7+seme)%5}"`)+line(r,i%2?S.c[0]:'#d8a47f',1.35,`stroke-dasharray="1 ${s2}" stroke-dashoffset="${(i*1.7+seme)%5+1+g1}"`)}}
+ const G=mt===2?.55:1; /* nelle arene, viste da lontano, il pubblico è più tenue: i colori restano puliti */
+ o+=poly(cv(d(0),g.z0).concat(cv(d(n),g.z1).reverse()),seat?S.c[0]:mt?'#858b87':'#6f4524')+(seat?poly(cv(d(0),g.z0).concat(cv(d(n),g.z1).reverse()),'#000','opacity=".22"'):'');
+ for(let i=0;i<n;i++){const r=cv(d(i+.55),z(i+.55)),st=seat?(i===n-1?S.c[1]:S.c[0]):mt?(i%2?'#bcc0ba':'#a9aea8'):(i%2?'#c08a52':'#a87343');o+=line(r,st,1.6);
+  if(fill>.03&&i<n-(seat?1:0)){const g1=(.9/fill-.9+.12)*(mt===2?1.6:1),s2=(g1*2+1).toFixed(2);o+=line(r,['#f4e3d0','#2b3038','#f7f7f4'][(i+seme)%3],1.2,`opacity="${G}" stroke-dasharray="1 ${s2}" stroke-dashoffset="${((i*1.7+seme)%5).toFixed(1)}"`);if(mt<2)o+=line(r,i%2?S.c[0]:'#d8a47f',1.35,`stroke-dasharray="1 ${s2}" stroke-dashoffset="${((i*1.7+seme)%5+1+g1).toFixed(2)}"`)}}
  return o}
 function bandiere(k,m){let o='';const n=Math.max(2,Math.round(m.h/9));for(let i=0;i<=n;i++){const u=-m.h+2*m.h*i/n,z=m.top+(S.l[k].c?8:0),[a,b]=pt(k,u,m.out,z+5).split(',').map(Number);o+=line([pt(k,u,m.out,z),pt(k,u,m.out,z+5)],'#5b4636',.5)+`<path d="M${a} ${b}q2 -1.2 3.6 0t3.6 0v2.5q-2 1.2 -3.6 0t-3.6 0z" fill="${S.c[i%2]}" stroke="#0003" stroke-width=".2"/>`}return o}
 function lato(k){const l=S.l[k],sel=S.sel===k,m=misura(k),mt=mat(k),cv=(d,z)=>[pt(k,-m.h,d,z),pt(k,m.h,d,z)],ha=k==='t'||k==='d'?PX:PY;let o='';
@@ -67,7 +68,7 @@ function lato(k){const l=S.l[k],sel=S.sel===k,m=misura(k),mt=mat(k),cv=(d,z)=>[p
  o+=poly([pt(k,-m.h,D0,0),pt(k,m.h,D0,0),pt(k,m.h,m.out,0),pt(k,-m.h,m.out,0)].map((p,i)=>{const[a,b]=p.split(',').map(Number);return(a+m.top*.7)+','+(b+m.top*.12)}),'#1d2b16','opacity=".3"');
  
  m.a.forEach((g,i)=>{o+=gradoni(cv,g,l.s,pieno(k,i),i+k.charCodeAt(0),mt);
-  for(let x=-m.h+11;x<m.h-4;x+=13)o+=line([pt(k,x,g.d,g.z0),pt(k,x,g.d+g.D,g.z1)],mt?'#e0e3dd':'#dcb98a',.9);
+  for(let x=-m.h+11;x<m.h-4;x+=13)o+=line([pt(k,x,g.d,g.z0),pt(k,x,g.d+g.D,g.z1)],mt?'#e0e3dd':'#dcb98a',mt===2?.6:.9,mt===2?'opacity=".6"':'');
   if(k==='t'&&i===0&&S.x.sui){const w=m.h*S.x.sui/4,q=g.d+g.D;o+=poly([pt(k,-w,q,g.z1+.4),pt(k,w,q,g.z1+.4),pt(k,w,q,g.z1+4),pt(k,-w,q,g.z1+4)],'#FFE39A','stroke="#3b4148" stroke-width=".6"');for(let x=-w;x<w;x+=5)o+=line([pt(k,x,q,g.z1+.4),pt(k,x,q,g.z1+4)],'#3b4148',.5)}
   /* fianco */
   o+=poly([pt(k,m.h,g.d,i?g.z0-3:0),pt(k,m.h,g.d,g.z0),pt(k,m.h,g.d+g.D,g.z1),pt(k,m.h,g.d+g.D,i?g.z1-7:0)],k==='o'||k==='e'?MUR[mt][0]:MUR[mt][1])+line([pt(k,m.h,g.d,g.z0),pt(k,m.h,g.d+g.D,g.z1)],mt?'#f3efe2':'#dcb98a',.9)});
@@ -102,7 +103,7 @@ function gru(p){const[x,y]=p.split(',').map(Number);return`<g stroke="#F2A900" s
 function arco(q,a,b,m){const c=t=>a+(b-a)*t,h=Math.min(m.top*.5,6);let o=poly([pa(q,c(.2),m.out,0),pa(q,c(.75),m.out,0),pa(q,c(.75),m.out,h),pa(q,c(.475),m.out,h*1.27),pa(q,c(.2),m.out,h)],'#6d6657');for(let z=11;z<m.top-6;z+=8)o+=poly([pa(q,c(.12),m.out,z),pa(q,c(.83),m.out,z),pa(q,c(.83),m.out,z+3.4),pa(q,c(.12),m.out,z+3.4)],'#4b6472');return o}
 function angolo(q){const l=S.l.a;if(!l.p)return'';const A=misura(q[2]),C=misura(q[3]),n=Math.min(A.a.length,C.a.length),v=[];let o='';for(let i=0;i<=8;i++)v.push(i/8*Math.PI/2);
  const seg=i=>(d01,z01)=>v.map((a,j)=>{const t=j/8,g=A.a[i],h=C.a[i];return pa(q,a,(g.d+g.D*d01)*(1-t)+(h.d+h.D*d01)*t,(g.z0+(g.z1-g.z0)*z01)*(1-t)+(h.z0+(h.z1-h.z0)*z01)*t)});
- for(let i=0;i<n;i++){const g=A.a[i],s=seg(i);o+=gradoni((d,z)=>s((d-g.d)/g.D,(z-g.z0)/(g.z1-g.z0)),g,l.s,pieno('a',i),i+2,1)}
+ for(let i=0;i<n;i++){const g=A.a[i],s=seg(i);o+=gradoni((d,z)=>s((d-g.d)/g.D,(z-g.z0)/(g.z1-g.z0)),g,l.s,pieno('a',i),i+2,Math.max(1,mat(q[2])))}
  const g=A.a[n-1],m={out:g.d+g.D,top:g.z1};
  if(q[0]>0||q[1]>0)v.slice(0,-1).forEach((a,j)=>{const b=v[j+1],w=(a+b)/2,nx=q[0]*Math.sin(w),ny=q[1]*Math.cos(w);if(nx*ST+ny*CT>0)o+=poly([pa(q,a,m.out,m.top),pa(q,b,m.out,m.top),pa(q,b,m.out,0),pa(q,a,m.out,0)],MUR[Math.max(1,mat(q[2]))][nx*CT-ny*ST>.5?1:0])+arco(q,a,b,m)+line([pa(q,a,m.out,m.top-1),pa(q,b,m.out,m.top-1)],S.c[0],2)});
  if(l.c&&!S.x.tet)o+=tetto((d,z)=>v.map(a=>pa(q,a,d,z)),m,1,'a',()=>'');
@@ -136,13 +137,13 @@ function filaLuci(k,m,q){const[d,z]=gronda(k,m),n=[0,4,6,8,12][q],h=m[k].h*.94,v
  for(let i=0;i<n;i++){const[a,b]=pt(k,-h+2*h*(i+.5)/n,d,z).split(',').map(Number);if(q>3)o+=`<circle cx="${a}" cy="${b+1.6}" r="4.6" fill="#fff8cf" opacity=".33"/>`;
   o+=`<rect x="${a-2}" y="${b+.1}" width="4" height="3" rx=".6" fill="#3f484d"/>`+(v?`<circle cx="${a-.9}" cy="${b+1.6}" r=".85" fill="#fff3b8"/><circle cx="${a+.9}" cy="${b+1.6}" r=".85" fill="#fff3b8"/>`:`<path d="M${a-1.8} ${b+.4}h3.6" stroke="#fff3b8" stroke-width=".9"/>`)}
  return`<g data-e="luc">${line([pt(k,-h,d,z-1),pt(k,h,d,z-1)],'#fff',11,'stroke-opacity="0"')}${o}</g>`}
-/* tabellone a metà della curva, girato quanto basta per leggerlo: appeso al bordo del tetto se la curva è coperta, altrimenti in piedi sul bordo dell'ultima fila, o a terra dietro la porta se la curva non c'è */
-function tab(k,m,ru,i){const n=k==='o'?-1:1,l=S.l[k],tetto=l.p&&(l.c||S.x.tet),G=tetto&&gronda(k,m),x=n*(PX+(tetto?G[0]-1.5:l.p?m[k].out:20)),y=l.p?-Math.min(8,m[k].h*.5):0,h=6+Math.max(1,i)*2,b=h*2,z=tetto?G[1]-h-2:l.p?m[k].top+4:6,g=n<0?-1:.5,p=Math.cos(g)*b/3,t=Math.sin(g)*b/3,c=ru?'#6b4a2c':'#59636a';
- if(!i&&!l.p)return vuoto('tab',x,y,'TABELLONE');
- const[a,w]=P(x,y,z+h/2).split(',').map(Number);P(x,y,z+h+3);const area=`<rect x="${a-11}" y="${w-11}" width="22" height="22" fill="#fff" fill-opacity="0"/>`;
+/* tabellone in diagonale nell'angolo, rivolto al campo. n = -1 a sinistra, 1 a destra; z = altezza del bordo su cui poggia, o del tetto a cui è appeso */
+function tab(n,x,y,z,appeso,ru,i){const h=6+Math.max(1,i)*2,b=h*2,g=n<0?-.6:.35,p=Math.cos(g)*b/3,t=Math.sin(g)*b/3,c=ru?'#6b4a2c':'#59636a',v=appeso?z-h-2:z+(z?3:6);
+ if(!i&&!z)return vuoto('tab',x,y,'TABELLONE');
+ const[a,w]=P(x,y,v+h/2).split(',').map(Number);P(x,y,v+h+3);const area=`<rect x="${a-11}" y="${w-11}" width="22" height="22" fill="#fff" fill-opacity="0"/>`;
  if(!i)return`<g data-e="tab">${area}<circle cx="${a}" cy="${w}" r="3.6" fill="#fff" opacity=".85"/><path d="M${a-1.9} ${w}h3.8M${a} ${w-1.9}v3.8" stroke="#2f5a34" stroke-width="1"/><text x="${a}" y="${w+7.5}" text-anchor="middle" font-family="Oswald,sans-serif" font-size="3.6" fill="#2b3328">TABELLONE</text></g>`;
- const e=tetto?[z+h,z+h+2.5]:[l.p?m[k].top-.5:0,z],pali=[-1,1].map(s=>line([P(x+s*p,y+s*t,e[0]),P(x+s*p,y+s*t,e[1])],c,tetto?.8:1.3)).join('');
- return`<g data-e="tab">${area}${pali}${piano(x+n*.8,y,z,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#a87343':'#3b4148'}"/>`)}${piano(x,y,z,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#2f4a3a':'#0b120e'}" stroke="${ru?'#a87343':'#59636a'}" stroke-width=".9"/><text y="${-h*.2}" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="${h*.8}" fill="${ru?'#f7f7ee':'#FFD23F'}">2-1</text>`)}</g>`}
+ const e=appeso?[v+h,z]:[z,v],pali=[-1,1].map(s=>line([P(x+s*p,y+s*t,e[0]),P(x+s*p,y+s*t,e[1])],c,appeso?.8:1.3)).join('');
+ return`<g data-e="tab">${area}${pali}${piano(x,y-1,v,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#a87343':'#3b4148'}"/>`)}${piano(x,y,v,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#2f4a3a':'#0b120e'}" stroke="${ru?'#a87343':'#59636a'}" stroke-width=".9"/><text y="${-h*.2}" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="${h*.8}" fill="${ru?'#f7f7ee':'#FFD23F'}">2-1</text>`)}</g>`}
 function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const N=posti(),ru=N<3500,gr=N>=20000,alto=['t','d','o','e'].some(k=>S.l[k].r>1),oo=k=>S.l[k].p?m[k].out:14;
  KY=alto?.8:.66;KZ=alto?.6:.75;B=[1e9,1e9,-1e9,-1e9];
  const yN=-PY-oo('t'),yS=PY+oo('d'),xO=-PX-oo('o'),xE=PX+oo('e');let dietro='',davanti='',suolo='';
@@ -164,13 +165,14 @@ function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const
  davanti+=spogliatoi(PX-9,yS+5,S.x.spg);
  let o='';const q=S.x.luc,lh=(ru?[0,15,19,24,28]:[0,22,24,27,31])[q]+(ru?0:Math.max(0,m.t.top-10)),/* sul bordo dell'ultima fila se gli angoli ci sono, altrimenti a terra nell'angolo, accanto alle tribune */
  tre=S.l.a.p&&['t','d','o','e'].every(k=>S.l[k].r>2),bordo=(sx,sy,a)=>{const A=m[sy<0?'t':'d'],C=m[sx<0?'o':'e'],t=a/(Math.PI/2),d=A.out*(1-t)+C.out*t;return[sx*(PX+d*Math.sin(a)),sy*(PY+d*Math.cos(a)),A.top*(1-t)+C.top*t]},
- faro=(sx,sy)=>{const tetto=S.x.tet||S.l[sy<0?'t':'d'].c;if(tetto)return tre?torre(...bordo(sx,sy,.8).map((v,i)=>i<2?v:v+9)):'';if(!S.l.a.p)return sy<0?luce(sx<0?-PX-3:PX+9,-PY-13,lh,q,0):luce(sx*(PX+9),PY+9,lh,q,0);const[x,y,z]=bordo(sx,sy,sy<0&&!tre?.4:.8);if(tre)return torre(x,y,z+9)+luce(x,y,z+9+[0,8,9,11,13][q],q,z+9);return luce(x,y,z+[0,10,11,13,15][q],q,z-1)},
+ faro=(sx,sy)=>{const tetto=S.x.tet||S.l[sy<0?'t':'d'].c;if(tetto)return tre?torre(...bordo(sx,sy,.8).map((v,i)=>i<2?v:v+9)):'';if(!S.l.a.p)return sy<0?luce(sx<0?-PX+8:PX+9,-PY-13,lh,q,0):luce(sx*(PX+9),PY+9,lh,q,0);const[x,y,z]=bordo(sx,sy,sy<0&&!tre?.4:.8);if(tre)return torre(x,y,z+9)+luce(x,y,z+9+[0,8,9,11,13][q],q,z+9);return luce(x,y,z+[0,10,11,13,15][q],q,z-1)},
  la1=faro(-1,-1)+faro(1,-1),la2=faro(-1,1)+faro(1,1);
  o+=campo(ru,S.x.cam)+la1+angolo(AN[1])+lato('t');
- /* a terra si disegna prima delle tribune, sulla curva o appeso al tetto dopo, così niente lo copre */
- const app=k=>S.l[k].p,ta=(k,i)=>tab(k,m,ru,i),due=S.x.tab>2;if(!app('o'))o+=ta('o',S.x.tab);if(due&&!app('e'))o+=ta('e',S.x.tab);
+ /* con gli angoli costruiti: appeso al tetto se l'angolo è coperto, altrimenti in piedi sull'ultima fila, disegnato per ultimo così niente lo copre. Senza angoli: a terra nell'angolo */
+ const su=S.l.a.p,due=S.x.tab>2,ta=(n,i)=>{if(!su)return tab(n,n*(PX+12),-PY-11,0,0,ru,i);const cop=S.x.tet||S.l.a.c,w=tre&&!cop?1.25:.95,[x,y,z]=bordo(n,-1,w);if(!cop)return tab(n,x,y,z,0,ru,i);
+  const D=Math.hypot(Math.abs(x)-PX,Math.abs(y)-PY),d=S.x.tet?D0+3:D-(D-D0)*.7;return tab(n,n*(PX+d*Math.sin(.8)),-PY-d*Math.cos(.8),z+(S.x.tet?10:8),1,ru,i)},tb=ta(-1,S.x.tab)+(due?ta(1,S.x.tab):'');if(!su)o+=tb;
  o+=lato('o')+angolo(AN[0])+angolo(AN[3])+lato('e')+lato('d')+angolo(AN[2])+(S.x.tet?anello(m):'')+la2;
- for(const k of['t','o','e','d'])if(S.l[k].p&&(S.l[k].c||S.x.tet))o+=filaLuci(k,m,q);if(app('o'))o+=ta('o',S.x.tab);if(due&&app('e'))o+=ta('e',S.x.tab);
+ for(const k of['t','o','e','d'])if(S.l[k].p&&(S.l[k].c||S.x.tet))o+=filaLuci(k,m,q);if(su)o+=tb;
  if(S.lav.some(x=>x.k==='x'))davanti+=gru(P(xE-14,yS+18,0));
  const mg=3,b=B;B=null;const vb=[b[0]-mg,b[1]-mg,b[2]-b[0]+2*mg,b[3]-b[1]+2*mg].map(v=>v.toFixed(1)).join(' ');
  return '<svg class="stv" role="img" aria-label="Lo stadio, '+posti()+' posti" viewBox="'+vb+'"><defs><pattern id="stmat" width="4" height="2.4" patternUnits="userSpaceOnUse"><rect width="4" height="2.4" fill="#d9a27f"/><path d="M.1 .1h3.6v.95H.1zM-1.9 1.3h3.6v.95h-3.6zM2.1 1.3h3.6v.95H2.1z" fill="#B4603F"/></pattern></defs>'+suolo+dietro+o+davanti+'</svg>'}
