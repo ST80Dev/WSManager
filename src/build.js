@@ -13,7 +13,7 @@ const SD=require("path").join(__dirname,"..","stemmi"),SF=fs.existsSync(SD)?fs.r
 p=p.replace("/*COLORI*/",()=>fs.readFileSync(__dirname+"/colori.js","utf8").replace(/if\(typeof module[^\n]*\n?/,""));
 p=p.replace("/*STEMMI_JS*/",()=>fs.readFileSync(__dirname+"/stemmi.js","utf8").replace('typeof module!=="undefined"?require("./colori.js"):Colori',"Colori").replace(/if\(typeof module[^\n]*\n?/,""));
 for(const [k,f] of [["SIGLE","sigle"],["PARTITA_STAT","partita_stat"],["PARTITA_VISTA","partita_vista"],["AGENDA","agenda"],["FINANZE","finanze"],["STADIO_VISTA","stadio_vista"]])p=p.replace("/*"+k+"*/",()=>fs.readFileSync(__dirname+"/"+f+".js","utf8").replace(/typeof module!=="undefined"\?require\("[^"]+"\):/g,"").replace(/if\(typeof module[^\n]*\n?/,""));
-p=p.replace("/*CAMPO*/",()=>["nomi","bandiere","rosa","mercato","campo","formazione"].map(f=>fs.readFileSync(__dirname+"/"+f+".js","utf8")).join("").replace(/typeof module!=="undefined"\?require\("[^"]+"\):/g,"").replace(/if\(typeof module[^\n]*\n?/g,""));
+p=p.replace("/*CAMPO*/",()=>["nomi","reali","bandiere","rosa","mercato","campo","formazione"].map(f=>fs.readFileSync(__dirname+"/"+f+".js","utf8")).join("").replace(/typeof module!=="undefined"\?require\("[^"]+"\):/g,"").replace(/if\(typeof module[^\n]*\n?/g,""));
 p=p.replace("/*DATA*/",()=>JSON.stringify(L));
 p=p.replace("/*FUORI*/",()=>JSON.stringify(require("./blasone.json").fuori));
 p=p.replace("/*QUANTE*/",()=>Object.keys(L).length+" leghe · "+Object.values(L).reduce((s,l)=>s+l.teams.length,0)+" squadre");

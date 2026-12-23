@@ -39,10 +39,11 @@ function rivaluta(W){
     if(e){e=e.map(function(x){return Math.round(10*RESTA*x)/10});if(e[0]>=.5)g.e=e;else delete g.e}})});
 }
 /* rosa appena inventata: chi ha già giocato riceve un passato tipico per quanto si stacca dai compagni, scritto come stagioni finte che si consumano da sé */
-function passato(rosa,t,rng){
-  var m=medio(t);rosa.g.forEach(function(g){if(g.h||g.eta<20)return;
+function passato(rosa,t,rng,reale){
+  var m=medio(t);rosa.g.forEach(function(g){if(g.h||g.eta<20&&!(reale&&g.v>=85))return;
     var a=ATT[g.r],x=.45*stacco(g,m)+.5*Rosa.gauss(rng),n=20,p=n*a[0]*Math.exp(.6*x);
-    g.h=[n,Math.round(n*(a[1]+.7*a[2]*x)),0,0,Math.floor(p+rng())]});
+    g.h=[n,Math.round(n*(a[1]+.7*a[2]*x)),0,0,Math.floor(p+rng())];
+    if(reale)while(g.v>=85&&fama(g)<Math.min(4,(g.v-81)/3)){g.h[1]+=2;g.h[4]++}}); /* i campioni veri sono già famosi: 85 = +1,3, da 93 in su +4 */
   return rosa;
 }
 /* quanto cresce un giovane (fino a 23 anni) della squadra dell'utente: riuscita nascosta x minuti x rendimento. Un quarto non sboccia, un quarto sboccia molto.

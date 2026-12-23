@@ -1,6 +1,6 @@
 # Piano: modalità con le rose reali nel gioco
 
-Stato: **proposto il 23 dicembre 2026, in attesa del sì dell'utente**. Misure fatte su `main` 1383dc5.
+Stato: **approvato e fatto il 23 dicembre 2026** (risultato in `docs/ROSE.md`). Il mercato tra le squadre è arrivato da `main` (`Mercato.scambi`), quindi il ponte del passo 5 non è servito. Aggiunto su richiesta dell'utente: il livello dei paesi si muove negli anni (`docs/PROGETTO.md`). Misure fatte su `main` 1383dc5.
 
 ## Deciso dall'utente
 - Niente retrocompatibilità: le carriere salvate possono non funzionare più, nessuna conversione.
