@@ -5266,20 +5266,6 @@
 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/FC_Levadia_Tallinnin.png/250px-FC_Levadia_Tallinnin.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/commons/f/f8/FC_Levadia_Tallinnin.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Nomme Kalju": {
-"chiesta": "Nõmme Kalju FC",
-"voce": "Nõmme Kalju FC",
-"file": "Nõmme_Kalju_FC_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/22/N%C3%B5mme_Kalju_FC_logo.svg/250px-N%C3%B5mme_Kalju_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/2/22/N%C3%B5mme_Kalju_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Paide Linnameesk": {
-"chiesta": "Paide Linnameeskond",
-"voce": "Paide Linnameeskond",
-"file": "Paide_Linnameeskond_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1a/Paide_Linnameeskond_logo.svg/250px-Paide_Linnameeskond_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/1/1a/Paide_Linnameeskond_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Flora Tallinn": {
 "chiesta": "FC Flora",
 "voce": "FC Flora",
@@ -5518,13 +5504,6 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/66/BATE_Borisov_logo.svg/250px-BATE_Borisov_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/6/66/BATE_Borisov_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Santa Coloma": {
-"chiesta": "FC Santa Coloma",
-"voce": "FC Santa Coloma",
-"file": "FC_Santa_Coloma_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a4/FC_Santa_Coloma_logo.svg/250px-FC_Santa_Coloma_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/a/a4/FC_Santa_Coloma_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Atlètic Club d'Escaldes": {
 "chiesta": "Atlètic Club d'Escaldes",
 "voce": "Atlètic Club d'Escaldes",
@@ -5538,13 +5517,6 @@
 "file": "St_Joseph's_F.C._logo.png",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cf/St_Joseph%27s_F.C._logo.png/250px-St_Joseph%27s_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/c/cf/St_Joseph%27s_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Europa": {
-"chiesta": "Europa F.C.",
-"voce": "Europa F.C.",
-"file": "Europa_FC_logo.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Europa_FC_logo.png/250px-Europa_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/e/ea/Europa_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Arouca": {
 "chiesta": "F.C. Arouca",
@@ -10207,5 +10179,397 @@
 "file": "IFK_Varnamo_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/12/IFK_Varnamo_logo.svg/250px-IFK_Varnamo_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/1/12/IFK_Varnamo_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Paide Linnameeskond": {
+"chiesta": "Paide Linnameeskond",
+"voce": "Paide Linnameeskond",
+"file": "Paide_Linnameeskond_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1a/Paide_Linnameeskond_logo.svg/250px-Paide_Linnameeskond_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1a/Paide_Linnameeskond_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Nõmme Kalju": {
+"chiesta": "Nõmme Kalju FC",
+"voce": "Nõmme Kalju FC",
+"file": "Nõmme_Kalju_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/22/N%C3%B5mme_Kalju_FC_logo.svg/250px-N%C3%B5mme_Kalju_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/22/N%C3%B5mme_Kalju_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tammeka": {
+"chiesta": "Tartu JK Tammeka",
+"voce": "Tartu JK Tammeka",
+"file": "Tartu_JK_Tammeka_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Tartu_JK_Tammeka_logo.svg/250px-Tartu_JK_Tammeka_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/eb/Tartu_JK_Tammeka_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Harju JK": {
+"chiesta": "Harju JK Laagri",
+"voce": "Harju JK Laagri",
+"file": "Harjujk_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Harjujk_logo.png/250px-Harjujk_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/3/31/Harjujk_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vaprus": {
+"chiesta": "Pärnu JK Vaprus",
+"voce": "Pärnu JK Vaprus",
+"file": "Pärnu_JK_Vaprus_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/13/P%C3%A4rnu_JK_Vaprus_logo.svg/250px-P%C3%A4rnu_JK_Vaprus_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/13/P%C3%A4rnu_JK_Vaprus_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Nõmme United": {
+"chiesta": "FC Nõmme United",
+"voce": "FC Nõmme United",
+"file": "FC_Nõmme_United_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/34/FC_N%C3%B5mme_United_logo.svg/250px-FC_N%C3%B5mme_United_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/34/FC_N%C3%B5mme_United_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kuressaare": {
+"chiesta": "FC Kuressaare",
+"voce": "FC Kuressaare",
+"file": "FC_Kuressaare_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/09/FC_Kuressaare_logo.svg/250px-FC_Kuressaare_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/09/FC_Kuressaare_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Narva Trans": {
+"chiesta": "JK Narva Trans",
+"voce": "JK Narva Trans",
+"file": "JK_Narva_Trans_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/23/JK_Narva_Trans_logo.svg/250px-JK_Narva_Trans_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/23/JK_Narva_Trans_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"UE Santa Coloma": {
+"chiesta": "UE Santa Coloma",
+"voce": "UE Santa Coloma",
+"file": "UESantaColomacrest.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f6/UESantaColomacrest.png/250px-UESantaColomacrest.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f6/UESantaColomacrest.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FC Rànger's": {
+"chiesta": "FC Rànger's",
+"voce": "FC Rànger's",
+"file": "FC_Rànger's_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0a/FC_R%C3%A0nger%27s_logo.svg/250px-FC_R%C3%A0nger%27s_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0a/FC_R%C3%A0nger%27s_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FC Santa Coloma": {
+"chiesta": "FC Santa Coloma",
+"voce": "FC Santa Coloma",
+"file": "FC_Santa_Coloma_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a4/FC_Santa_Coloma_logo.svg/250px-FC_Santa_Coloma_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a4/FC_Santa_Coloma_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Penya Encarnada": {
+"chiesta": "Penya Encarnada d'Andorra",
+"voce": "Penya Encarnada d'Andorra",
+"file": "Penya_Encarnada_d'Andorra_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/08/Penya_Encarnada_d%27Andorra_logo.png/120px-Penya_Encarnada_d%27Andorra_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/08/Penya_Encarnada_d%27Andorra_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ordino": {
+"chiesta": "FC Ordino",
+"voce": "FC Ordino",
+"file": "Fc_ordino_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/34/Fc_ordino_logo.svg/250px-Fc_ordino_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/34/Fc_ordino_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"CE Carroi": {
+"chiesta": "CE Carroi",
+"voce": "CE Carroi",
+"file": "Ce_carroi_badge.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d1/Ce_carroi_badge.png/250px-Ce_carroi_badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d1/Ce_carroi_badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Esperança": {
+"chiesta": "CF Esperança d'Andorra",
+"voce": "CF Esperança d'Andorra",
+"file": "CF_Esperança_d'Andorra_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0e/CF_Esperan%C3%A7a_d%27Andorra_logo.png/120px-CF_Esperan%C3%A7a_d%27Andorra_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0e/CF_Esperan%C3%A7a_d%27Andorra_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pas de la Casa": {
+"chiesta": "FC Pas de la Casa",
+"voce": "FC Pas de la Casa",
+"file": "FC_Pas_de_la_Casa.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/81/FC_Pas_de_la_Casa.png/120px-FC_Pas_de_la_Casa.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/81/FC_Pas_de_la_Casa.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Magpies": {
+"chiesta": "F.C. Magpies",
+"voce": "F.C. Magpies",
+"file": "FCB_Magpies.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a6/FCB_Magpies.png/250px-FCB_Magpies.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a6/FCB_Magpies.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lions Gibraltar": {
+"chiesta": "Lions Gibraltar F.C.",
+"voce": "Lions Gibraltar F.C.",
+"file": "Lions_Gibraltar_F.C.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/01/Lions_Gibraltar_F.C.png/250px-Lions_Gibraltar_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/01/Lions_Gibraltar_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Glacis United": {
+"chiesta": "Glacis United F.C.",
+"voce": "Glacis United F.C.",
+"file": "Glacis_United_F.C.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ab/Glacis_United_F.C.png/250px-Glacis_United_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/ab/Glacis_United_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Europa FC": {
+"chiesta": "Europa F.C.",
+"voce": "Europa F.C.",
+"file": "Europa_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Europa_FC_logo.png/250px-Europa_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/ea/Europa_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Mons Calpe": {
+"chiesta": "Mons Calpe S.C.",
+"voce": "Mons Calpe S.C.",
+"file": "Mons_Calpe_S.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e3/Mons_Calpe_S.C._logo.svg/250px-Mons_Calpe_S.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e3/Mons_Calpe_S.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Europa Point": {
+"chiesta": "Europa Point F.C.",
+"voce": "Europa Point F.C.",
+"file": "Europa_Point_F.C.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d2/Europa_Point_F.C.png/250px-Europa_Point_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d2/Europa_Point_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lynx": {
+"chiesta": "Lynx F.C.",
+"voce": "Lynx F.C.",
+"file": "Lynx_football_club.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/78/Lynx_football_club.png/250px-Lynx_football_club.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/78/Lynx_football_club.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"College 1975": {
+"chiesta": "College 1975 F.C.",
+"voce": "College 1975 F.C.",
+"file": "College_1975_FC_logo.jpeg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/College_1975_FC_logo.jpeg/250px-College_1975_FC_logo.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dc/College_1975_FC_logo.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Hound Dogs": {
+"chiesta": "F.C. Hound Dogs",
+"voce": "F.C. Hound Dogs",
+"file": "F.C._Hound_Dogs_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b8/F.C._Hound_Dogs_logo.png/250px-F.C._Hound_Dogs_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b8/F.C._Hound_Dogs_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Manchester 62": {
+"chiesta": "Manchester 62 F.C.",
+"voce": "Manchester 62 F.C.",
+"file": "Manchester_62_FC_badge.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/Manchester_62_FC_badge.png/120px-Manchester_62_FC_badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/71/Manchester_62_FC_badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"TVMK Tallinn": {
+"chiesta": "TVMK Tallinn F.C.",
+"voce": "TVMK Tallinn F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Tulevik": {
+"chiesta": "Viljandi JK Tulevik",
+"voce": "Viljandi JK Tulevik",
+"file": "Viljandi_JK_Tulevik_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Viljandi_JK_Tulevik_logo.png/250px-Viljandi_JK_Tulevik_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Viljandi_JK_Tulevik_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Merkuur": {
+"chiesta": "Merkuur F.C.",
+"voce": "Merkuur F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Valga": {
+"chiesta": "Valga F.C.",
+"voce": "Valga F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Dünamo Tallinn": {
+"chiesta": "Dünamo Tallinn F.C.",
+"voce": "Dünamo Tallinn F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Maag": {
+"chiesta": "Maag F.C.",
+"voce": "Maag F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Lasnamäe Ajax": {
+"chiesta": "Lasnamäe Ajax F.C.",
+"voce": "Lasnamäe Ajax F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Warrior": {
+"chiesta": "Warrior F.C.",
+"voce": "Warrior F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Tallinna Kalev": {
+"chiesta": "JK Tallinna Kalev",
+"voce": "JK Tallinna Kalev",
+"file": "KalevTallinn.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/KalevTallinn.png/250px-KalevTallinn.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/0/01/KalevTallinn.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sillamäe Kalev": {
+"chiesta": "Sillamäe Kalev F.C.",
+"voce": "Sillamäe Kalev F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Lootus": {
+"chiesta": "Lootus F.C.",
+"voce": "Lootus F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Viljandi": {
+"chiesta": "Viljandi F.C.",
+"voce": "Viljandi F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Infonet Tallinn": {
+"chiesta": "Infonet Tallinn F.C.",
+"voce": "Infonet Tallinn F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Lokomotiv Jõhvi": {
+"chiesta": "Lokomotiv Jõhvi F.C.",
+"voce": "Lokomotiv Jõhvi F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Pärnu Linnameeskond": {
+"chiesta": "Pärnu Linnameeskond F.C.",
+"voce": "Pärnu Linnameeskond F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Rakvere Tarvas": {
+"chiesta": "Rakvere Tarvas F.C.",
+"voce": "Rakvere Tarvas F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Maardu Linnameeskond": {
+"chiesta": "Maardu Linnameeskond F.C.",
+"voce": "Maardu Linnameeskond F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Legion Tallinn": {
+"chiesta": "Legion Tallinn F.C.",
+"voce": "Legion Tallinn F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Sant Julià": {
+"chiesta": "UE Sant Julià",
+"voce": "UE Sant Julià",
+"file": "UE_Sant_Julia_copy.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/01/UE_Sant_Julia_copy.png/250px-UE_Sant_Julia_copy.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/01/UE_Sant_Julia_copy.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lusitans": {
+"chiesta": "Lusitans F.C.",
+"voce": "Lusitans F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"UE Engordany": {
+"chiesta": "UE Engordany",
+"voce": "UE Engordany",
+"file": "UE_Engordany_crest_2017.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/75/UE_Engordany_crest_2017.png/120px-UE_Engordany_crest_2017.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/75/UE_Engordany_crest_2017.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FC Encamp": {
+"chiesta": "FC Encamp F.C.",
+"voce": "FC Encamp F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"CE Jenlai": {
+"chiesta": "CE Jenlai F.C.",
+"voce": "CE Jenlai F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Atlètic Amèrica": {
+"chiesta": "Atlètic Amèrica F.C.",
+"voce": "Atlètic Amèrica F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"La Massana": {
+"chiesta": "FS La Massana",
+"voce": "FS La Massana",
+"file": "FS_La_Massana.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/FS_La_Massana.png/120px-FS_La_Massana.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/45/FS_La_Massana.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Britannia XI": {
+"chiesta": "Britannia XI F.C.",
+"voce": "Britannia XI F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Gibraltar United": {
+"chiesta": "Gibraltar United F.C.",
+"voce": "Gibraltar United F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Angels Gibraltar": {
+"chiesta": "Angels Gibraltar F.C.",
+"voce": "Angels Gibraltar F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Gibraltar Phoenix": {
+"chiesta": "Gibraltar Phoenix F.C.",
+"voce": "Gibraltar Phoenix F.C.",
+"file": "Gibraltar_Phoenix_Badge.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a3/Gibraltar_Phoenix_Badge.png/120px-Gibraltar_Phoenix_Badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a3/Gibraltar_Phoenix_Badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Boca Gibraltar": {
+"chiesta": "Boca Gibraltar F.C.",
+"voce": "Boca Gibraltar F.C.",
+"file": null,
+"url": null,
+"orig": null
 }
 }

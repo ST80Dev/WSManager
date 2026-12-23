@@ -1896,6 +1896,122 @@ Göteborg,30,8,10,12,33,37
 Brommapojkarna,30,10,3,17,40,53
 Degerfors,30,7,5,18,30,62
 Varberg,30,3,6,21,26,67`,
+EST_1_27:`Levadia Tallinn,36,28,7,1,97,29
+Paide Linnameeskond,36,19,7,10,56,43
+Flora Tallinn,36,20,2,14,68,51
+Nõmme Kalju,36,18,7,11,61,36
+Tammeka,36,17,2,17,50,60
+Harju JK,36,15,2,19,51,55
+Vaprus,36,11,7,18,51,69
+Nõmme United,36,12,2,22,59,81
+Kuressaare,36,10,7,19,36,55
+Narva Trans,36,6,5,25,29,79`,
+EST_1_26:`Flora Tallinn,36,26,4,6,84,31
+Levadia Tallinn,36,25,4,7,89,36
+Nõmme Kalju,36,23,5,8,69,37
+Paide Linnameeskond,36,21,7,8,63,32
+Narva Trans,36,15,6,15,53,52
+Vaprus,36,14,7,15,54,51
+Harju JK,36,10,6,20,49,70
+Tammeka,36,9,3,24,47,83
+Kuressaare,36,8,4,24,32,67
+Tallinna Kalev,36,5,2,29,32,113`,
+EST_1_25:`Levadia Tallinn,36,27,6,3,82,19
+Nõmme Kalju,36,21,9,6,79,44
+Paide Linnameeskond,36,23,3,10,74,39
+Flora Tallinn,36,21,7,8,69,43
+Tammeka,36,11,9,16,47,54
+Narva Trans,36,10,12,14,48,63
+Vaprus,36,9,8,19,35,57
+Kuressaare,36,8,10,18,46,67
+Tallinna Kalev,36,8,7,21,37,74
+Nõmme United,36,2,9,25,22,79`,
+EST_1_24:`Flora Tallinn,36,23,10,3,74,24
+Levadia Tallinn,36,22,11,3,67,24
+Paide Linnameeskond,36,13,14,9,50,34
+Tallinna Kalev,36,14,11,11,49,41
+Nõmme Kalju,36,12,13,11,50,42
+Vaprus,36,12,12,12,40,43
+Kuressaare,36,12,7,17,36,60
+Narva Trans,36,12,2,22,32,64
+Tammeka,36,5,12,19,33,65
+Harju JK,36,5,8,23,27,61`,
+AND_1_26:`Inter Club d'Escaldes,24,17,3,4,47,24
+UE Santa Coloma,24,15,6,3,45,13
+FC Rànger's,24,15,3,6,46,22
+FC Santa Coloma,24,13,5,6,45,20
+Atlètic Club d'Escaldes,24,10,4,10,31,26
+Penya Encarnada,24,7,3,14,19,41
+Ordino,24,6,4,14,27,42
+CE Carroi,24,4,5,15,15,55
+Esperança,24,2,5,17,15,47
+Pas de la Casa,27,8,5,14,35,36`,
+AND_1_25:`Inter Club d'Escaldes,27,18,8,1,84,19
+Atlètic Club d'Escaldes,27,16,7,4,70,25
+FC Santa Coloma,27,16,4,7,42,28
+UE Santa Coloma,27,14,7,6,56,24
+FC Rànger's,27,13,9,5,59,20
+Ordino,27,9,6,12,32,48
+Penya Encarnada,27,9,6,12,32,46
+Pas de la Casa,27,8,5,14,35,36
+Esperança,27,1,4,22,14,92
+La Massana,27,1,2,24,10,102`,
+AND_1_24:`UE Santa Coloma,27,20,6,1,57,12
+Inter Club d'Escaldes,27,20,3,4,66,16
+Atlètic Club d'Escaldes,27,19,3,5,71,21
+FC Santa Coloma,27,19,2,6,64,23
+Penya Encarnada,27,13,5,9,45,34
+Ordino,27,10,6,11,33,29
+Pas de la Casa,27,3,9,15,24,46
+Esperança,27,4,2,21,27,81
+CE Carroi,27,3,4,20,19,77
+Atlètic Amèrica,27,3,2,22,22,89`,
+GIB_1_27:`Lincoln Red Imps,13,10,2,1,33,5
+St Joseph's,12,8,4,0,35,3
+Magpies,14,7,6,1,32,13
+Lions Gibraltar,14,8,2,4,34,21
+Glacis United,14,7,3,4,24,16
+Europa FC,14,5,5,4,16,12
+Mons Calpe,13,6,2,5,19,17
+Europa Point,14,4,1,9,18,33
+Lynx,14,2,1,11,17,33
+College 1975,13,2,1,10,13,44
+Hound Dogs,13,1,1,11,6,50
+Manchester 62,22,6,1,15,29,77`,
+GIB_1_26:`Lincoln Red Imps,22,19,2,1,79,14
+St Joseph's,22,19,1,2,90,10
+Mons Calpe,22,15,1,6,55,24
+Europa FC,22,15,1,6,44,16
+Lions Gibraltar,22,12,2,8,47,34
+Lynx,22,10,4,8,34,33
+Magpies,22,8,2,12,22,37
+Europa Point,22,7,1,14,31,61
+Manchester 62,22,6,1,15,29,77
+College 1975,22,3,5,14,15,45
+Glacis United,22,3,3,16,18,57
+Hound Dogs,22,1,5,16,10,66`,
+GIB_1_25:`St Joseph's,20,17,3,0,53,13
+Lincoln Red Imps,20,16,3,1,57,7
+Europa FC,20,13,4,3,49,19
+Magpies,20,11,1,8,48,28
+Manchester 62,20,10,4,6,45,28
+Lions Gibraltar,20,8,4,8,33,33
+Glacis United,20,6,1,13,29,52
+College 1975,20,5,3,12,18,39
+Lynx,20,5,2,13,25,51
+Mons Calpe,20,4,1,15,23,54
+Europa Point,20,0,4,16,14,70`,
+GIB_1_24:`Lincoln Red Imps,20,17,1,2,63,12
+St Joseph's,20,16,2,2,49,15
+Magpies,20,13,3,4,52,28
+Mons Calpe,20,8,5,7,31,28
+Europa Point,20,8,4,8,27,22
+Manchester 62,20,9,1,10,39,41
+Lynx,20,8,3,9,29,31
+Europa FC,20,6,2,12,25,34
+Glacis United,20,5,1,14,21,47
+Lions Gibraltar,20,3,4,13,16,50
+College 1975,20,3,2,15,21,65`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};

@@ -69,6 +69,12 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Estonia, Andorra, Gibilterra: scelte, stime, semplificazioni
+- **Livello** (`ELO_CIMA` in `ratings.js`): ClubElo copre solo le prime, quindi il livello della lega è quello che dà a quelle squadre la loro media. Estonia quattro club, Andorra due (il sito scrive "Santa Coloma": intesa la FC). Gibilterra **stimata** (1180 per le prime tre). Medie: Estonia 13, Andorra 15, Gibilterra -16, San Marino -26. Andorra davanti all'Estonia è coerente con il coefficiente UEFA.
+- **Andorra**: classifica 2025-26, la nuova non è ancora su Wikipedia. Il Pas de la Casa, espulso quell'anno, resta con i numeri del 2024-25 per avere dieci squadre.
+- **Gibilterra**: le undici del 2026-27 più il Manchester 62, sciolto nel 2026, per avere un numero pari. Nessuna retrocessione.
+- Coppe nazionali: tabellone da 16 (`gen:16`). Fattore campo stimato in Andorra e Gibilterra, quello estone da 181 partite. Freno non necessario. Colori, forma e scossa stimati.
+
 ## Svizzera e Svezia: scelte, stime, semplificazioni
 - Svizzera: 12ª retrocessa, 11ª allo spareggio. Svezia: due retrocesse, 14ª allo spareggio. Livelli ClubElo; fattore campo da football-data.co.uk; `SOTTO`, colori, forma e scossa stimati. Manca la Svizzera 2011-12.
 - **Freno parziale in Svizzera** (`freno:1.4`): senza, la dispersione delle forze quasi raddoppiava (4,3 -> 8,2); pieno, i titoli erano troppo divisi rispetto alla storia vera. In Svezia non serve.

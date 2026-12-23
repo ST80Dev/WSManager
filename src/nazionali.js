@@ -6,7 +6,7 @@ var Nazionali=(function(E){
 "use strict";
 var X=null; /* funzioni di World: gen, PIRAMIDI, RISERVE, classifica */
 /* t = turni con le loro settimane (due = andata e ritorno); dir = turni senza supplementari, subito rigori ("*" = tutti); neutro = oltre alla finale;
-   gen = tabellone semplice da 32 squadre; mu e campo = gol e fattore campo della prima serie (leagues.js) */
+   gen = tabellone semplice da 32 squadre (o quante indicate da gen); mu e campo = gol e fattore campo della prima serie (leagues.js) */
 var F={
   ITA:{p:"Italia",nome:"Coppa Italia",t:{PR:[9],T1:[10],T2:[12],OT:[22],QF:[32],SF:[35,42],FI:[46]},dir:["PR","T1","T2","OT","QF"],mu:1.25,campo:1.18},
   ENG:{p:"Inghilterra",nome:"FA Cup",t:{T1:[18],T2:[22],T3:[28],T4:[32],T5:[35],QF:[38],SF:[42],FI:[46]},neutro:["SF"],mu:1.29,campo:1.20},
@@ -29,6 +29,9 @@ var F={
   SRB:{p:"Serbia",nome:"Coppa di Serbia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.28,campo:1.2},
   SUI:{p:"Svizzera",nome:"Coppa Svizzera",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.47,campo:1.24},
   SWE:{p:"Svezia",nome:"Coppa di Svezia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.37,campo:1.23},
+  EST:{p:"Estonia",nome:"Coppa d'Estonia",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.5,campo:1.15},
+  AND:{p:"Andorra",nome:"Copa Constitució",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.3,campo:1.05},
+  GIB:{p:"Gibilterra",nome:"Rock Cup",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.7,campo:1.02},
   ARG:{p:"Argentina",nome:"Copa Argentina",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.06,campo:1.31},
   USA:{p:"Stati Uniti",nome:"US Open Cup",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.45,campo:1.36},
   BRA:{p:"Brasile",nome:"Copa do Brasil",t:{T4:[9],T5:[13,16],OT:[28,30],QF:[32,35],SF:[45,46],FI:[49]},dir:"*",mu:1.24,campo:1.45},
@@ -48,6 +51,7 @@ var MINORI={
   SCO:["Arbroath","Ayr United","Raith Rovers","Queen's Park","Airdrieonians","Greenock Morton","Queen of the South","Cove Rangers","Montrose","Alloa Athletic","Stirling Albion","Peterhead","Kelty Hearts","Forfar Athletic","Elgin City","East Fife"],
   DEN:["Hillerød","Kolding","Roskilde","Middelfart","Aarhus Fremad","Næstved","B.93","Fremad Amager","Brabrand","Thisted","Skive","Nykøbing"],CRO:["Dugopolje","Jarun","Sesvete","Solin","Orijent","Bijelo Brdo","Croatia Zmijavci","Dubrava","Marsonia","Opatija","Radnik Križevci","Mosor","Grobničan","Zrinski Jurjevac","Zagorec Krapina","Segesta"],SRB:["Grafičar","Loznica","Dubočica"],
   SUI:["Wil","Stade Nyonnais","Étoile Carouge","Rapperswil-Jona","Kriens","Biel-Bienne","Chiasso","Baden","Cham","Brühl","Breitenrain","Bulle","Delémont","Wohlen","Le Mont"],SWE:["Sandviken","Utsikten","Oddevold","Umeå FC","Nordic United"],
+  EST:["Elva","Viimsi","Tabasalu","Welco","Pärnu JK"],AND:["Sporting Club d'Escaldes"],GIB:[],
   ARG:["Almirante Brown","Ferro Carril Oeste","All Boys","Deportivo Morón"],USA:["Louisville City","Sacramento Republic","Charleston Battery","Tampa Bay Rowdies","Pittsburgh Riverhounds","Phoenix Rising"]};
 var ESCLUSE={"San Marino Academy U22":1}; /* non ammessa alla coppa vera */
 
@@ -138,7 +142,7 @@ function sorteggia(W,c,t){
     else g=t==="OT"||t==="QF"?coppie(mesc(v,r)):coppie(v);
     g=casa(I,g);
   }else if(F[c].gen){ /* tabellone semplice: 32 squadre, la prima serie e le più forti fuori; chi è di serie inferiore gioca in casa */
-    q=v;if(!prima){q=tutte(W,c);q=q.concat(esterne(W,c,32-q.length,e,r))}
+    q=v;if(!prima){q=tutte(W,c);q=q.concat(esterne(W,c,(F[c].gen>1?F[c].gen:32)-q.length,e,r))}
     g=casa(I,coppie(mesc(q,r)),t==="FI"?0:1);
   }else{ /* SMR */
     q=t==="T1"?senza(tutte(W,c),e):t==="QF"?v.concat(e):v;g=casa(I,coppie(mesc(q,r)));
