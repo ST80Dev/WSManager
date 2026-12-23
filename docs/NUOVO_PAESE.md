@@ -69,6 +69,12 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Cipro e Ucraina: scelte, stime, semplificazioni
+- **Livello** (`ELO_CIMA`): media ClubElo delle prime otto. Medie di lega: 40 e 42. Fattore campo e gol dalle partite di Wikipedia delle ultime due stagioni (in Ucraina si gioca spesso in campo neutro: 1,11).
+- **Formule**: Cipro `seiotto` (vera: 26, poi gruppi da 6 e 8), tre retrocesse. Ucraina `poule` (vera: 30 giornate), due retrocesse e la 14ª allo spareggio (vera: anche la 13ª).
+- **Nomi**: il Kharkiv è l'ex Metalist 1925; il FC Kharkiv del 2005-2009 e il vecchio Metalist sono altri club. I club ucraini sciolti (Dnipro, Mariupol, Desna...) sono fuori dal gioco. Manca l'Ucraina 2021-22, interrotta.
+- **Freno** non necessario. Titoli della prima in 20 anni, gioco/vero: Cipro 13/10, Ucraina 14/14. Colori, `SOTTO`, forma e scossa stimati.
+
 ## Slovacchia, Bulgaria, Romania, Ungheria: scelte, stime, semplificazioni
 - **Livello** (`ELO_CIMA`): media ClubElo delle prime otto di ogni paese. Medie di lega: 37, 37, 45, 48. Fattore campo e gol dalle partite di Wikipedia delle ultime due stagioni; Romania 1,4 (calcolato 1,43).
 - **Formule**: Slovacchia e Ungheria `tregiri` (vere: 22+10 e 33), Bulgaria `seiotto`, Romania `poule` (vera: 30, poi gruppi da 6 e 10). Le forze usano la stagione regolare.

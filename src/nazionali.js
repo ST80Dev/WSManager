@@ -51,6 +51,8 @@ var F={
   BUL:{p:"Bulgaria",nome:"Coppa di Bulgaria",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.16,campo:1.24},
   ROU:{p:"Romania",nome:"Coppa di Romania",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.25,campo:1.4},
   HUN:{p:"Ungheria",nome:"Coppa d'Ungheria",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.46,campo:1.1},
+  CYP:{p:"Cipro",nome:"Coppa di Cipro",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.31,campo:1.22},
+  UKR:{p:"Ucraina",nome:"Coppa di Ucraina",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.21,campo:1.11},
   AND:{p:"Andorra",nome:"Copa Constitució",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.3,campo:1.05},
   GIB:{p:"Gibilterra",nome:"Rock Cup",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.7,campo:1.02},
   ARG:{p:"Argentina",nome:"Copa Argentina",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.06,campo:1.31},

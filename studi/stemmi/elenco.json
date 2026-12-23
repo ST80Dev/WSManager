@@ -4286,26 +4286,12 @@
 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/APOEL_%28logo_with_stars%29.svg/250px-APOEL_%28logo_with_stars%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/commons/9/93/APOEL_%28logo_with_stars%29.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Apollon Lemesos": {
-"chiesta": "Apollon Limassol FC",
-"voce": "Apollon Limassol FC",
-"file": "Apollon_Limassol_Logo.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0e/Apollon_Limassol_Logo.png/250px-Apollon_Limassol_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/0/0e/Apollon_Limassol_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "AEL Limassol": {
 "chiesta": "AEL Limassol",
 "voce": "AEL Limassol",
 "file": "AEL_Limassol_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/AEL_Limassol_logo.svg/250px-AEL_Limassol_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/commons/f/fe/AEL_Limassol_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Anorthosis": {
-"chiesta": "Anorthosis Famagusta FC",
-"voce": "Anorthosis Famagusta FC",
-"file": "Anorthosis_FC_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/Anorthosis_FC_logo.svg/250px-Anorthosis_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/5/50/Anorthosis_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Hammarby": {
 "chiesta": "Hammarby Fotboll",
@@ -4404,48 +4390,6 @@
 "file": "Futbolny_Klub_Dynamo_Kyiv_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Futbolny_Klub_Dynamo_Kyiv_logo.svg/250px-Futbolny_Klub_Dynamo_Kyiv_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/commons/d/db/Futbolny_Klub_Dynamo_Kyiv_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Polissya Zhytomy": {
-"chiesta": "FC Polissya Zhytomyr",
-"voce": "FC Polissya Zhytomyr",
-"file": "FC_Polissya_Zhytomyr.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9b/FC_Polissya_Zhytomyr.png/250px-FC_Polissya_Zhytomyr.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/9/9b/FC_Polissya_Zhytomyr.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Cherkasy": {
-"chiesta": "LNZ Cherkasy",
-"voce": "FC LNZ Cherkasy",
-"file": "LNZ_Cherkasy_logo.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/83/LNZ_Cherkasy_logo.png/250px-LNZ_Cherkasy_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/8/83/LNZ_Cherkasy_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Karpaty": {
-"chiesta": "FC Karpaty Lviv",
-"voce": "FC Karpaty Lviv",
-"file": "FC_Karpaty_Lviv.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a3/FC_Karpaty_Lviv.svg/250px-FC_Karpaty_Lviv.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/a/a3/FC_Karpaty_Lviv.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Zorya": {
-"chiesta": "FC Zorya Luhansk",
-"voce": "FC Zorya Luhansk",
-"file": "FC_Zorya_Luhansk_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/FC_Zorya_Luhansk_logo.svg/250px-FC_Zorya_Luhansk_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/3/37/FC_Zorya_Luhansk_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Metalist 1925": {
-"chiesta": "FC Metalist 1925 Kharkiv",
-"voce": "FC Kharkiv",
-"file": "FC_Kharkiv_new_logo.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7b/FC_Kharkiv_new_logo.png/250px-FC_Kharkiv_new_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/7/7b/FC_Kharkiv_new_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Bukovyna": {
-"chiesta": "FC Bukovyna Chernivtsi",
-"voce": "FSC Bukovyna Chernivtsi",
-"file": "Bukovyna_Chernivtsi.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/61/Bukovyna_Chernivtsi.png/120px-Bukovyna_Chernivtsi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/6/61/Bukovyna_Chernivtsi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Debrecen": {
 "chiesta": "Debreceni VSC",
@@ -14050,5 +13994,467 @@
 "file": "Kazincbarcikai_MTK_címere.jpg",
 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Kazincbarcikai_MTK_c%C3%ADmere.jpg/250px-Kazincbarcikai_MTK_c%C3%ADmere.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Kazincbarcikai_MTK_c%C3%ADmere.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Apollon Limassol": {
+"chiesta": "Apollon Limassol FC",
+"voce": "Apollon Limassol FC",
+"file": "Apollon_Limassol_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0e/Apollon_Limassol_Logo.png/250px-Apollon_Limassol_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0e/Apollon_Limassol_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Anorthosis Famagusta": {
+"chiesta": "Anorthosis Famagusta FC",
+"voce": "Anorthosis Famagusta FC",
+"file": "Anorthosis_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/Anorthosis_FC_logo.svg/250px-Anorthosis_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/50/Anorthosis_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Nea Salamis Famagusta": {
+"chiesta": "Nea Salamis Famagusta FC",
+"voce": "Nea Salamis Famagusta FC",
+"file": "Nea_Salamis_Famagusta_(Nea_Salamina)_Football_Club_logo_vector.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1d/Nea_Salamis_Famagusta_%28Nea_Salamina%29_Football_Club_logo_vector.svg/250px-Nea_Salamis_Famagusta_%28Nea_Salamina%29_Football_Club_logo_vector.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1d/Nea_Salamis_Famagusta_%28Nea_Salamina%29_Football_Club_logo_vector.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Omonia 29M": {
+"chiesta": "PAC Omonia 29M",
+"voce": "PAC Omonia 29M",
+"file": "PAC_Omonia_29M_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a6/PAC_Omonia_29M_logo.svg/250px-PAC_Omonia_29M_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a6/PAC_Omonia_29M_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Olympiakos Nicosia": {
+"chiesta": "Olympiakos Nicosia",
+"voce": "Olympiakos Nicosia",
+"file": "Olympiakos_Nicosia_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/31/Olympiakos_Nicosia_logo.svg/250px-Olympiakos_Nicosia_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/31/Olympiakos_Nicosia_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Krasava": {
+"chiesta": "Krasava ENY Ypsonas FC",
+"voce": "Krasava ENY Ypsonas FC",
+"file": "Logo_of_Krasava_ENY_Ypsonas_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/ca/Logo_of_Krasava_ENY_Ypsonas_FC.png/120px-Logo_of_Krasava_ENY_Ypsonas_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/ca/Logo_of_Krasava_ENY_Ypsonas_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Karmiotissa": {
+"chiesta": "Karmiotissa FC",
+"voce": "Karmiotissa FC",
+"file": "Karmiotissa_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5a/Karmiotissa_FC_logo.png/250px-Karmiotissa_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/5a/Karmiotissa_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Omonia Aradippou": {
+"chiesta": "Omonia Aradippou",
+"voce": "Omonia Aradippou",
+"file": "Omonia_Aradippou_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f6/Omonia_Aradippou_logo.svg/250px-Omonia_Aradippou_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f6/Omonia_Aradippou_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Polissya Zhytomyr": {
+"chiesta": "FC Polissya Zhytomyr",
+"voce": "FC Polissya Zhytomyr",
+"file": "FC_Polissya_Zhytomyr.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9b/FC_Polissya_Zhytomyr.png/250px-FC_Polissya_Zhytomyr.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9b/FC_Polissya_Zhytomyr.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Karpaty Lviv": {
+"chiesta": "FC Karpaty Lviv",
+"voce": "FC Karpaty Lviv",
+"file": "FC_Karpaty_Lviv.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a3/FC_Karpaty_Lviv.svg/250px-FC_Karpaty_Lviv.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a3/FC_Karpaty_Lviv.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"LNZ Cherkasy": {
+"chiesta": "FC LNZ Cherkasy",
+"voce": "FC LNZ Cherkasy",
+"file": "LNZ_Cherkasy_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/83/LNZ_Cherkasy_logo.png/250px-LNZ_Cherkasy_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/83/LNZ_Cherkasy_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kharkiv": {
+"chiesta": "FC Kharkiv",
+"voce": "FC Kharkiv",
+"file": "FC_Kharkiv_new_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7b/FC_Kharkiv_new_logo.png/250px-FC_Kharkiv_new_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7b/FC_Kharkiv_new_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Zorya Luhansk": {
+"chiesta": "FC Zorya Luhansk",
+"voce": "FC Zorya Luhansk",
+"file": "FC_Zorya_Luhansk_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/FC_Zorya_Luhansk_logo.svg/250px-FC_Zorya_Luhansk_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/37/FC_Zorya_Luhansk_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bukovyna Chernivtsi": {
+"chiesta": "FC Bukovyna Chernivtsi",
+"voce": "FSC Bukovyna Chernivtsi",
+"file": "Bukovyna_Chernivtsi.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/61/Bukovyna_Chernivtsi.png/120px-Bukovyna_Chernivtsi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/61/Bukovyna_Chernivtsi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kolos Kovalivka": {
+"chiesta": "FC Kolos Kovalivka",
+"voce": "FC Kolos Kovalivka",
+"file": "FCKolos2018.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/FCKolos2018.svg/250px-FCKolos2018.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/3/31/FCKolos2018.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Obolon Kyiv": {
+"chiesta": "FC Obolon Kyiv",
+"voce": "FC Obolon Kyiv",
+"file": "FC_Obolon_Kyiv.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/57/FC_Obolon_Kyiv.png/250px-FC_Obolon_Kyiv.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/57/FC_Obolon_Kyiv.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Veres Rivne": {
+"chiesta": "NK Veres Rivne",
+"voce": "NK Veres Rivne",
+"file": "Емблема_РНК_Верес_2020.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/%D0%95%D0%BC%D0%B1%D0%BB%D0%B5%D0%BC%D0%B0_%D0%A0%D0%9D%D0%9A_%D0%92%D0%B5%D1%80%D0%B5%D1%81_2020.png/250px-%D0%95%D0%BC%D0%B1%D0%BB%D0%B5%D0%BC%D0%B0_%D0%A0%D0%9D%D0%9A_%D0%92%D0%B5%D1%80%D0%B5%D1%81_2020.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/e/e1/%D0%95%D0%BC%D0%B1%D0%BB%D0%B5%D0%BC%D0%B0_%D0%A0%D0%9D%D0%9A_%D0%92%D0%B5%D1%80%D0%B5%D1%81_2020.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Livyi Bereh Kyiv": {
+"chiesta": "FC Livyi Bereh Kyiv",
+"voce": "FC Livyi Bereh Kyiv",
+"file": "FC_Livyi_Bereh_Kyiv_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e1/FC_Livyi_Bereh_Kyiv_logo.png/120px-FC_Livyi_Bereh_Kyiv_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e1/FC_Livyi_Bereh_Kyiv_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Epitsentr Kamianets-Podilskyi": {
+"chiesta": "FC Epitsentr Kamianets-Podilskyi",
+"voce": "FC Epitsentr Kamianets-Podilskyi",
+"file": "Epicentr_fc_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Epicentr_fc_logo.png/250px-Epicentr_fc_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Epicentr_fc_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Chornomorets Odesa": {
+"chiesta": "FC Chornomorets Odesa",
+"voce": "FC Chornomorets Odesa",
+"file": "Chornomorets_Odessa_Logo_2021.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/Chornomorets_Odessa_Logo_2021.svg/250px-Chornomorets_Odessa_Logo_2021.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/32/Chornomorets_Odessa_Logo_2021.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kryvbas Kryvyi Rih": {
+"chiesta": "FC Kryvbas Kryvyi Rih",
+"voce": "FC Kryvbas Kryvyi Rih",
+"file": "FC_Kryvbas_Kryvyi_Rih_(2020).png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/03/FC_Kryvbas_Kryvyi_Rih_%282020%29.png/250px-FC_Kryvbas_Kryvyi_Rih_%282020%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/03/FC_Kryvbas_Kryvyi_Rih_%282020%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kudrivka": {
+"chiesta": "FC Kudrivka",
+"voce": "FC Kudrivka",
+"file": "FC_Kudrivka_logoo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4e/FC_Kudrivka_logoo.svg/250px-FC_Kudrivka_logoo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4e/FC_Kudrivka_logoo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Enosis Neon Paralimni": {
+"chiesta": "Enosis Neon Paralimni FC",
+"voce": "Enosis Neon Paralimni FC",
+"file": "Enosis_Neon_Paralimni_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/Enosis_Neon_Paralimni_logo.svg/250px-Enosis_Neon_Paralimni_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2e/Enosis_Neon_Paralimni_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ethnikos Achna": {
+"chiesta": "Ethnikos Achna FC",
+"voce": "Ethnikos Achna FC",
+"file": "Ethnikos_Achna.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2a/Ethnikos_Achna.svg/250px-Ethnikos_Achna.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2a/Ethnikos_Achna.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Digenis Morphou": {
+"chiesta": "Digenis Akritas Morphou FC",
+"voce": "Digenis Akritas Morphou FC",
+"file": "Digenis_Morfou.gif",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a5/Digenis_Morfou.gif/60px-Digenis_Morfou.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a5/Digenis_Morfou.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"APOP Kinyras": {
+"chiesta": "APOP Kinyras F.C.",
+"voce": "APOP Kinyras F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"APEP": {
+"chiesta": "APEP F.C.",
+"voce": "APEP FC",
+"file": "APEP_FC_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/57/APEP_FC_Logo.png/120px-APEP_FC_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/57/APEP_FC_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"THOI Lakatamia": {
+"chiesta": "THOI Lakatamia F.C.",
+"voce": "THOI Lakatamia F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Ayia Napa": {
+"chiesta": "Ayia Napa F.C.",
+"voce": "Ayia Napa FC",
+"file": "Ayia_Napa_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e0/Ayia_Napa_FC_logo.svg/250px-Ayia_Napa_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e0/Ayia_Napa_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"AEP Paphos": {
+"chiesta": "AEP Paphos F.C.",
+"voce": "AEP Paphos FC",
+"file": "A.E.Pafou.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c0/A.E.Pafou.png/120px-A.E.Pafou.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c0/A.E.Pafou.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Doxa Katokopias": {
+"chiesta": "Doxa Katokopias FC",
+"voce": "Doxa Katokopias FC",
+"file": "Doxa_Katokopias_new.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c4/Doxa_Katokopias_new.jpg/250px-Doxa_Katokopias_new.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c4/Doxa_Katokopias_new.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Alki Larnaca": {
+"chiesta": "Alki Larnaca F.C.",
+"voce": "Alki Larnaca FC",
+"file": "Alki.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/35/Alki.png/250px-Alki.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/35/Alki.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Atromitos Yeroskipou": {
+"chiesta": "Atromitos Yeroskipou F.C.",
+"voce": "Atromitos Yeroskipou F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Ermis Aradippou": {
+"chiesta": "Ermis Aradippou FC",
+"voce": "Ermis Aradippou FC",
+"file": "Ermis.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/01/Ermis.jpg/250px-Ermis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/01/Ermis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Anagennisi Deryneia": {
+"chiesta": "Anagennisi Deryneia F.C.",
+"voce": "Anagennisi Deryneia F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"AEK Kouklia": {
+"chiesta": "AEK Kouklia F.C.",
+"voce": "AEK Kouklia",
+"file": "AEK_Kouklia_FC.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6e/AEK_Kouklia_FC.jpg/120px-AEK_Kouklia_FC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6e/AEK_Kouklia_FC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Othellos Athienou": {
+"chiesta": "Othellos Athienou FC",
+"voce": "Othellos Athienou FC",
+"file": "Othellos_Athienou.gif",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/01/Othellos_Athienou.gif/120px-Othellos_Athienou.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/01/Othellos_Athienou.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"AEZ Zakakiou": {
+"chiesta": "AEZ Zakakiou",
+"voce": "AEZ Zakakiou",
+"file": "AEZZakakiouLogo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/AEZZakakiouLogo.png/120px-AEZZakakiouLogo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/76/AEZZakakiouLogo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Alki Oroklini": {
+"chiesta": "Alki Oroklini F.C.",
+"voce": "Alki Oroklini F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"PAEEK": {
+"chiesta": "PAEEK",
+"voce": "PAEEK Kyrenia",
+"file": "PAEEKyreniaSC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/PAEEKyreniaSC.png/250px-PAEEKyreniaSC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/a/a9/PAEEKyreniaSC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Akritas Chlorakas": {
+"chiesta": "Akritas Chlorakas",
+"voce": "Akritas Chlorakas",
+"file": "Akritas_Chlorakas.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/61/Akritas_Chlorakas.png/250px-Akritas_Chlorakas.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/61/Akritas_Chlorakas.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dnipro": {
+"chiesta": "Dnipro F.C.",
+"voce": "Dnipro F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Mariupol": {
+"chiesta": "Mariupol F.C.",
+"voce": "Mariupol F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Metalist Kharkiv": {
+"chiesta": "FC Metalist Kharkiv",
+"voce": "FC Metalist Kharkiv",
+"file": "FC_Metalist_Kharkiv_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c2/FC_Metalist_Kharkiv_Logo.svg/250px-FC_Metalist_Kharkiv_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c2/FC_Metalist_Kharkiv_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Metalurh Donetsk": {
+"chiesta": "Metalurh Donetsk F.C.",
+"voce": "Metalurh Donetsk F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Tavriya Simferopol": {
+"chiesta": "SC Tavriya Simferopol",
+"voce": "SC Tavriya Simferopol",
+"file": "SC_Tavriya_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c4/SC_Tavriya_logo.svg/250px-SC_Tavriya_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c4/SC_Tavriya_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Metalurh Zaporizhzhia": {
+"chiesta": "FC Metalurh Zaporizhzhia",
+"voce": "FC Metalurh Zaporizhzhia",
+"file": "Metalurh_Zaporizhzhia_2025.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Metalurh_Zaporizhzhia_2025.png/120px-Metalurh_Zaporizhzhia_2025.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Metalurh_Zaporizhzhia_2025.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vorskla Poltava": {
+"chiesta": "FC Vorskla Poltava",
+"voce": "FC Vorskla Poltava",
+"file": "FC_Vorskla_Poltava_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bd/FC_Vorskla_Poltava_logo.svg/250px-FC_Vorskla_Poltava_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/bd/FC_Vorskla_Poltava_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Stal Alchevsk": {
+"chiesta": "Stal Alchevsk F.C.",
+"voce": "Stal Alchevsk F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Arsenal Kyiv": {
+"chiesta": "Arsenal Kyiv F.C.",
+"voce": "Arsenal Kyiv F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"FC Kharkiv 2005": {
+"chiesta": "FC Kharkiv 2005 F.C.",
+"voce": "FC Kharkiv 2005 F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Volyn Lutsk": {
+"chiesta": "FC Volyn Lutsk",
+"voce": "FC Volyn Lutsk",
+"file": "FC_Volyn_Lutsk.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/FC_Volyn_Lutsk.png/250px-FC_Volyn_Lutsk.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/77/FC_Volyn_Lutsk.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Hoverla Uzhhorod": {
+"chiesta": "Hoverla Uzhhorod F.C.",
+"voce": "Hoverla Uzhhorod F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Naftovyk-Ukrnafta Okhtyrka": {
+"chiesta": "FC Naftovyk Okhtyrka",
+"voce": "FC Naftovyk Okhtyrka",
+"file": "FC_Naftovyk_Okhtyrka_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fe/FC_Naftovyk_Okhtyrka_logo.png/120px-FC_Naftovyk_Okhtyrka_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fe/FC_Naftovyk_Okhtyrka_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lviv": {
+"chiesta": "Lviv F.C.",
+"voce": "Lviv F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Sevastopol": {
+"chiesta": "Sevastopol F.C.",
+"voce": "Sevastopol F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Oleksandriya": {
+"chiesta": "FC Oleksandriya",
+"voce": "FC Oleksandriya",
+"file": "FC_Oleksandriya_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7e/FC_Oleksandriya_logo.svg/250px-FC_Oleksandriya_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7e/FC_Oleksandriya_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Olimpik Donetsk": {
+"chiesta": "Olimpik Donetsk F.C.",
+"voce": "Olimpik Donetsk F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Stal Kamianske": {
+"chiesta": "Stal Kamianske F.C.",
+"voce": "Stal Kamianske F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Zirka Kropyvnytskyi": {
+"chiesta": "FC Zirka Kropyvnytskyi",
+"voce": "FC Zirka Kropyvnytskyi",
+"file": "Zirka-2012.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0b/Zirka-2012.png/120px-Zirka-2012.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0b/Zirka-2012.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Desna Chernihiv": {
+"chiesta": "Desna Chernihiv F.C.",
+"voce": "Desna Chernihiv F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Dnipro-1": {
+"chiesta": "Dnipro-1 F.C.",
+"voce": "Dnipro-1 F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Rukh Lviv": {
+"chiesta": "FC Rukh Lviv",
+"voce": "FC Rukh Lviv",
+"file": "Rukh_Lviv_logo_2019.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Rukh_Lviv_logo_2019.png/120px-Rukh_Lviv_logo_2019.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/7/73/Rukh_Lviv_logo_2019.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Inhulets Petrove": {
+"chiesta": "FC Inhulets Petrove",
+"voce": "FC Inhulets Petrove",
+"file": "FC_Inhulets_Petrove_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/62/FC_Inhulets_Petrove_logo.png/120px-FC_Inhulets_Petrove_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/62/FC_Inhulets_Petrove_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Mynai": {
+"chiesta": "Mynai F.C.",
+"voce": "Mynai F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Poltava": {
+"chiesta": "SC Poltava",
+"voce": "SC Poltava",
+"file": "SC_Poltava_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/91/SC_Poltava_logo.png/250px-SC_Poltava_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/91/SC_Poltava_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 }
 }

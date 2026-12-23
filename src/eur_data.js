@@ -2986,6 +2986,126 @@ Zalaegerszeg,33,12,7,14,54,60
 Újpest,33,11,4,18,45,67
 Kisvárda,33,9,4,20,40,55
 Mezőkövesd,33,5,6,22,31,63`,
+CYP_1_27:`AEK Larnaca,15,10,3,2,31,12
+Omonia,15,8,6,1,32,10
+APOEL,15,9,3,3,30,16
+Aris Limassol,15,9,3,3,22,19
+AEL Limassol,15,9,2,4,23,20
+Pafos,15,7,6,2,25,11
+Apollon Limassol,15,7,4,4,29,17
+Anorthosis Famagusta,15,6,0,9,19,24
+Nea Salamis Famagusta,15,5,2,8,23,29
+Omonia 29M,15,3,3,9,17,29
+Olympiakos Nicosia,15,1,8,6,15,23
+Krasava,15,3,2,10,12,29
+Karmiotissa,15,2,3,10,11,36
+Omonia Aradippou,15,1,5,9,11,25`,
+CYP_1_26:`Omonia,26,19,4,3,63,17
+AEK Larnaca,26,16,5,5,49,22
+Apollon Limassol,26,16,5,5,36,22
+Pafos,26,16,3,7,53,24
+APOEL,26,13,6,7,45,27
+Aris Limassol,26,12,7,7,48,26
+Omonia Aradippou,26,10,4,12,23,31
+AEL Limassol,26,10,3,13,31,38
+Anorthosis Famagusta,26,7,11,8,23,33
+Krasava,26,8,4,14,26,36
+Olympiakos Nicosia,26,6,10,10,22,37
+Akritas Chlorakas,26,7,5,14,23,48
+Ethnikos Achna,26,7,2,17,25,44
+Enosis Neon Paralimni,26,0,1,25,5,67`,
+CYP_1_25:`Pafos,26,20,2,4,50,12
+Aris Limassol,26,18,7,1,53,15
+AEK Larnaca,26,16,6,4,45,21
+Omonia,26,16,4,6,53,26
+APOEL,26,12,7,7,52,25
+Apollon Limassol,26,11,7,8,28,23
+Anorthosis Famagusta,26,10,7,9,34,33
+Ethnikos Achna,26,6,11,9,33,42
+Karmiotissa,26,7,6,13,26,51
+Omonia Aradippou,26,7,5,14,23,49
+AEL Limassol,26,6,6,14,26,46
+Enosis Neon Paralimni,26,5,4,17,18,41
+Nea Salamis Famagusta,26,4,5,17,22,52
+Omonia 29M,26,3,5,18,19,46`,
+CYP_1_24:`APOEL,26,18,5,3,54,16
+Aris Limassol,26,18,2,6,53,21
+AEK Larnaca,26,15,7,4,44,26
+Pafos,26,15,5,6,48,20
+Omonia,26,14,7,5,49,30
+Anorthosis Famagusta,26,14,5,7,38,23
+Apollon Limassol,26,10,8,8,37,27
+Nea Salamis Famagusta,26,10,6,10,34,39
+AEL Limassol,26,9,3,14,34,45
+Ethnikos Achna,26,6,8,12,39,56
+Karmiotissa,26,5,5,16,31,53
+AEZ Zakakiou,26,2,10,14,28,59
+Othellos Athienou,26,3,6,17,20,52
+Doxa Katokopias,26,3,3,20,14,56`,
+UKR_1_27:`Polissya Zhytomyr,16,12,3,1,37,12
+Shakhtar Donetsk,15,9,5,1,23,6
+Dynamo Kyiv,15,10,2,3,23,13
+Karpaty Lviv,16,8,6,2,29,12
+LNZ Cherkasy,15,8,4,3,21,12
+Kharkiv,15,8,1,6,24,16
+Zorya Luhansk,16,7,4,5,19,16
+Bukovyna Chernivtsi,16,4,8,4,17,17
+Kolos Kovalivka,15,4,3,8,16,24
+Obolon Kyiv,16,3,6,7,12,24
+Veres Rivne,16,4,3,9,12,25
+Livyi Bereh Kyiv,15,2,7,6,11,17
+Epitsentr Kamianets-Podilskyi,16,3,4,9,13,27
+Chornomorets Odesa,15,3,3,9,12,18
+Kryvbas Kryvyi Rih,15,2,6,7,12,22
+Kudrivka,14,2,3,9,14,34`,
+UKR_1_26:`Shakhtar Donetsk,30,22,6,2,71,21
+LNZ Cherkasy,30,18,6,6,39,17
+Polissya Zhytomyr,30,18,5,7,51,21
+Dynamo Kyiv,30,17,6,7,66,36
+Kharkiv,30,13,12,5,36,19
+Kolos Kovalivka,30,13,10,7,30,25
+Kryvbas Kryvyi Rih,30,13,9,8,53,46
+Zorya Luhansk,30,12,10,8,42,36
+Karpaty Lviv,30,10,11,9,40,31
+Epitsentr Kamianets-Podilskyi,30,8,8,14,36,45
+Veres Rivne,30,7,10,13,26,40
+Obolon Kyiv,30,7,10,13,28,49
+Kudrivka,30,7,7,16,32,48
+Rukh Lviv,30,6,3,21,20,51
+Oleksandriya,30,3,8,19,24,58
+Poltava,30,2,7,21,23,74`,
+UKR_1_25:`Dynamo Kyiv,30,20,10,0,61,19
+Oleksandriya,30,20,7,3,46,22
+Shakhtar Donetsk,30,18,8,4,69,26
+Polissya Zhytomyr,30,12,12,6,38,28
+Kryvbas Kryvyi Rih,30,13,8,9,34,26
+Karpaty Lviv,30,13,7,10,42,36
+Zorya Luhansk,30,12,4,14,34,39
+Rukh Lviv,30,9,11,10,30,27
+Kolos Kovalivka,30,8,12,10,27,25
+Veres Rivne,30,9,9,12,33,44
+Obolon Kyiv,30,8,8,14,19,43
+LNZ Cherkasy,30,7,10,13,25,37
+Vorskla Poltava,30,6,9,15,24,38
+Livyi Bereh Kyiv,30,7,5,18,18,39
+Inhulets Petrove,30,5,9,16,21,47
+Chornomorets Odesa,30,6,5,19,20,45`,
+UKR_1_24:`Shakhtar Donetsk,30,22,5,3,63,24
+Dynamo Kyiv,30,22,3,5,72,28
+Kryvbas Kryvyi Rih,30,17,6,7,51,30
+Dnipro-1,30,14,10,6,40,27
+Polissya Zhytomyr,30,14,8,8,39,30
+Rukh Lviv,30,12,13,5,44,31
+LNZ Cherkasy,30,11,8,11,31,34
+Oleksandriya,30,8,10,12,30,38
+Vorskla Poltava,30,9,6,15,30,46
+Zorya Luhansk,30,7,11,12,29,37
+Chornomorets Odesa,30,10,2,18,38,47
+Kolos Kovalivka,30,7,11,12,22,31
+Veres Rivne,30,6,10,14,31,46
+Obolon Kyiv,30,5,11,14,18,41
+Mynai,30,5,10,15,27,50
+Kharkiv,30,5,8,17,32,57`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};
