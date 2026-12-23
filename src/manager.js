@@ -74,13 +74,17 @@ function settimana(W,LEGHE){
 function incrisi(W,LEGHE){
   var o=[];Object.keys(W.leghe).forEach(function(id){rendimento(W,LEGHE,id,0,W.sett).forEach(function(x,i){if(x.g>=7&&zeta(x)<-1.4&&!World.RISERVE[W.leghe[id].teams[i].n])o.push({n:W.leghe[id].teams[i].n,id:id,p:presti(W.leghe[id].teams[i])})})});return o;
 }
+/* ---- fascia bassa: club di prestigio sotto BASSO ---- (chiesto dall'utente il 23 dicembre 2026)
+   Tra i campionati piccoli gli allenatori girano di più: bastano una stagione discreta, si guarda fino a SALTO punti sopra il proprio club e anche un po' sotto, e si preferisce chi viene da un altro campionato */
+var BASSO=24,SALTO=11;
 function interessi(W,LEGHE,q,z){
   var M=W.mio,A=M.man,s=W.sett;if(s<12||s>ULTIMA_OFF||s-A.da<FERMO)return[];
   var r=World.gen(W,"interessi",s,M.n),mio=presti(W.leghe[q.id].teams[q.i]);if(r()>lim(.27+.09*z+.012*(A.fama-mio),.05,.7))return[];
-  return scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&A.no.indexOf(c.n)<0&&c.p>=Math.min(A.fama,mio)-7&&c.p<=A.fama+11}),q.id,mio,r,r()<.2?2:1);
+  return scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&A.no.indexOf(c.n)<0&&c.p>=Math.min(A.fama,mio)-7&&c.p<=Math.max(A.fama+11,mio<BASSO&&z>0?mio+SALTO:0)}),q.id,mio,r,r()<.2?2:1,mio<BASSO);
 }
-function scelti(l,id,mio,r,n){
-  return l.map(function(c){return {n:c.n,z:r()+(c.p>mio?.45:0)+(c.id.slice(0,3)===id.slice(0,3)?.35:0)}}).sort(function(a,b){return b.z-a.z}).slice(0,n).map(function(c){return c.n});
+/* fuori = vero: prima i club di altri campionati */
+function scelti(l,id,mio,r,n,fuori){
+  return l.map(function(c){return {n:c.n,z:r()+(c.p>mio?.45:0)+(fuori?c.id===id?-2:0:c.id.slice(0,3)===id.slice(0,3)?.35:0)}}).sort(function(a,b){return b.z-a.z}).slice(0,n).map(function(c){return c.n});
 }
 /* tre club per chi è stato esonerato: prima quelli in crisi, poi gli altri; mai più prestigiosi della sua fama, se si può */
 function ripieghi(W,LEGHE,crisi){
@@ -101,6 +105,11 @@ function tutti(W,mia){
 /* fine stagione: chi ha fatto molto bene, o è ormai più famoso del suo club, viene cercato da club più grandi */
 function estate(W,peggio,ok){
   var M=W.mio,A=M.man,q=Agenda.trova(W,M.n),mio=presti(W.leghe[q.id].teams[q.i]),r=World.gen(W,"offerte"),p=ok&&peggio>.8?.85:ok&&A.fama>mio+4?.5:.08;
+  if(mio<BASSO){ /* una buona stagione basta quasi sempre, una così così spesso, una cattiva di rado */
+    if(r()>(ok&&peggio>.6?.95:ok||peggio>.45?.7:.25))return[];
+    var l=tutti(W,M.n),su=scelti(l.filter(function(c){return c.p>mio&&c.p<=Math.max(A.fama+7,mio+(ok?SALTO:SALTO/2))}),q.id,101,r,ok&&peggio>.6?2:1,1),giu=scelti(l.filter(function(c){return c.p<=mio&&c.p>=mio-10}),q.id,101,r,1,1);
+    return su.concat(giu.filter(function(){return !su.length||r()<.5}));
+  }
   if(r()>p)return[];
   return scelti(tutti(W,M.n).filter(function(c){return c.p>mio+2&&c.p<=Math.max(A.fama+7,mio+5)&&c.p>=A.fama-10}),q.id,101,r,2);
 }
@@ -108,11 +117,15 @@ function estate(W,peggio,ok){
    A.base = valore costruito in carriera: si avvicina al voto della stagione, di un quarto se il voto è più alto, di un decimo se è più basso.
    A.forma = spinta temporanea delle ultime quattro stagioni (exploit, delusioni, esoneri). A.viva = andamento della stagione in corso. A.fama = la somma, da 0 a 100 */
 function tra(x,X,Y){var i=0,n=X.length-1;if(x<=X[0])return Y[0];if(x>=X[n])return Y[n];while(x>X[i+1])i++;return Y[i]+(Y[i+1]-Y[i])*(x-X[i])/(X[i+1]-X[i])}
-var SU=.25,GIU=.1,PESI=[1,.6,.3,.1],TETTO=20,ESO=-12;
+var SU=.25,GIU=.1,SU0=.4,NOTO=30,PESI=[1,.6,.3,.1],TETTO=20,ESO=-12;
 /* punti di ogni coppa: vinta, finale, semifinale, quarti, ottavi */
+/* sotto NOTO punti di fama tutto si muove più in fretta e fa meno male: il primo risultato pesa di più (SU0) e una delusione o un esonero tolgono da metà in su */
+function sale(b){return tra(b,[0,NOTO],[SU0,SU])}
+function male(e,b){return e<0?+(e*tra(b,[0,NOTO],[.4,1])).toFixed(1):e}
 var PUNTI={CL:[100,90,82,74,64],EL:[80,70,60,52,40],CO:[68,58,50,42,32],LIB:[78,68,60,50,40],SUD:[62,52,44,36,28],ACL:[62,52,44,36,28],AC2:[45,38,30,24,18],CNC:[56,46,38,30,22]};
-/* punti di chi vince un campionato: Premier 86, Serie A 80, B 50, C 35, San Marino 10 */
-function titolo(LEGHE,id){var l=LEGHE[id].level,p=World.PIRAMIDI[LEGHE[id].country].serie[0]===id;return tra(l,[-30,20,35,42,55,62,70,75,85],[10,18,27,35,50,57,72,80,86])+(p&&l>20&&l<70?5:0)}
+/* punti di chi vince un campionato: Premier 86, Serie A 80, B 50, C 36, San Marino 25. Le prime serie sotto quota 70 hanno 5 punti in più.
+   I campionati piccoli pesano più di quanto direbbe la loro forza (deciso dall'utente il 23 dicembre 2026): chi comincia lì deve poterne uscire */
+function titolo(LEGHE,id){var l=LEGHE[id].level,p=World.PIRAMIDI[LEGHE[id].country].serie[0]===id;return tra(l,[-30,20,35,42,55,62,70,75,85],[20,25,30,36,50,57,72,80,86])+(p&&l<70?5:0)}
 /* punti della posizione p su n; r = {camp, sale, scende} */
 function piazza(LEGHE,id,p,n,r){var T=titolo(LEGHE,id),q=(p-1)/Math.max(1,n-1);return T*(r.camp?1:r.scende?.35:Math.max(r.sale?.93:0,tra(q,[0,.05,.16,.3,.5,.85,1],[.92,.9,.85,.75,.62,.52,.42])))}
 function vinta(x){return !!(x&&x.v&&x.t==="FI")}
@@ -138,11 +151,11 @@ function rifai(W){
 /* a fine stagione, sull'ultima riga della storia */
 function bilancio(W,LEGHE,att,f){
   var M=W.mio,A=M.man,s=M.storia[M.storia.length-1],x=voto(LEGHE,M.storia,s,W.leghe[s.id].teams.length,att,f.scende),quota=(World.SETT-A.da)/World.SETT; /* chi è arrivato a stagione in corso ne risponde in parte */
-  s.v=x.v;s.e=x.e;A.viva=0;
-  if(x.v>A.base)A.base+=SU*quota*(x.v-A.base)/Math.pow(2,x.r);else if(!x.t)A.base-=GIU*quota*(A.base-x.v);A.base=+A.base.toFixed(2);rifai(W);
+  s.v=x.v;s.e=male(x.e,A.base);A.viva=0;
+  if(x.v>A.base)A.base+=sale(A.base)*quota*(x.v-A.base)/Math.pow(2,x.r);else if(!x.t)A.base-=GIU*quota*(A.base-x.v);A.base=+A.base.toFixed(2);rifai(W);
 }
 /* esonero a stagione in corso */
-function cacciato(W,s){W.mio.man.viva=0;s.e=ESO;rifai(W)}
+function cacciato(W,s){W.mio.man.viva=0;s.e=male(ESO,W.mio.man.base);rifai(W)}
 /* confronto tra carriere: media dei voti delle cinque stagioni migliori */
 function migliori(M){var l=M.storia.filter(function(s){return typeof s.v==="number"}).map(function(s){return s.v}).sort(function(a,b){return b-a}).slice(0,5);return {n:l.length,m:l.length?l.reduce(function(a,b){return a+b},0)/l.length:0}}
 
