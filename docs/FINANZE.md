@@ -29,17 +29,18 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - **Elementi toccabili** (23 dicembre 2026): bar, luci, campo, spogliatoi, tabellone e negozi si toccano nel disegno, anche nello stadio più piccolo, e si migliorano a livelli con costi proporzionati.
 - **Requisiti per giocare in casa**: insieme di posti, copertura ed elementi sopra un certo livello. Chi non è in regola **non è escluso**: gioca in uno stadio in affitto, senza incasso e con meno vantaggio del campo. Una stagione di deroga dopo una promozione, nessuna nelle coppe internazionali. Le squadre del computer sono fuori da queste regole.
 - **Tifosi e riempimento non esatti**: una forbice e giudizi a parole; i numeri veri si vedono dopo la partita in casa.
-- **Soldi cadenzati come nella realtà**: a inizio stagione si vede già quanto c'è per il mercato; costi ogni settimana, premi quando si conquistano. La pagina del bilancio con «a fine anno» resta.
+- **Soldi cadenzati come nella realtà**: a inizio stagione si vede già quanto c'è per il mercato; costi ogni settimana, premi quando si conquistano. **Niente previsione di fine anno** (cambiato lo stesso giorno: prima la colonna restava): il bilancio non dev'essere già definito, si scopre durante l'anno.
+- **L'anno può chiudere in utile o in rosso** (23 dicembre 2026) secondo spettatori, classifica e scelte. Senza spettatori si va in rosso.
 
 ## Regole
 - **Bilancio** (`src/finanze.js`): diritti TV e 70% degli sponsor a inizio stagione, 30% degli sponsor alla settimana 25; stipendi, gestione e manutenzione ogni settimana; biglietti a ogni gara in casa; premi delle coppe al turno raggiunto, di campionato a fine stagione. La cassa iniziale contiene quindi anche i soldi degli stipendi: la pagina dice quanto si può spendere senza andare sotto zero prima di fine stagione (`margine`). La salute dei conti vista dalla società usa la cassa senza gli anticipi (`netta`).
   - Diritti TV: media di lega dal livello (Serie A 52 milioni, B 9, Premier 105), metà uguale per tutti e metà secondo il piazzamento dell'anno prima (promossa = ultima, retrocessa = prima; il primo anno, posto previsto).
-  - Sponsor e proprietà: calcolati all'inizio perché un anno normale chiuda con un utile pari a circa il 6% degli stipendi; poi al massimo +10% o -12% l'anno secondo i risultati, -25% dopo una retrocessione. Il tabellone vale +3% per livello.
+  - Sponsor e proprietà (`mercatoSpo`): dal livello del campionato e dal blasone. La proprietà attenua gli estremi: un anno normale parte tra -14% e +14% degli stipendi (rosa cara per il blasone = rosso), la perdita non supera il 60% della cassa iniziale, l'utile resta sotto i tre quarti degli incassi dello stadio. Misurato sui 734 club: metà in rosso; a stadio vuoto in rosso tutti meno uno.
+  - Poi ogni anno: al massimo +10% o -12% secondo i risultati, +20% dopo una promozione, -25% dopo una retrocessione; in più si avvicina del 15% (in su) o del 5% (in giù) al valore di campionato e blasone. Il tabellone vale +3% per livello.
   - Stipendi: 0,9 x (valore per sola bravura, in milioni)^0,65 per giocatore, esponente 0,75 sotto il milione. Media di Serie A circa 93 milioni, B 21 (veri: 100 e 20).
   - Retrocessa: ogni stipendio scende verso 1,5 volte quello tipico della serie, mai sotto il 60%.
   - Costi di gestione: fissi dal livello della lega (A 14 milioni, B 3,5), +25% con le coppe europee.
   - Cassa iniziale: 22% degli stipendi di un anno, da 7% a 37% secondo la salute dei conti del club (nascosta, cambia ogni tre anni), +8% se il progetto è puntare in alto; la salute sposta anche lo sponsor (±5% degli stipendi). Deciso dall'utente il 23 dicembre 2026, `src/manager.js`.
-- **Anno tipo** (ricavi, costi, utile in milioni): Inter 224, 221, 3; Bologna 140, 133, 7; Lecce 53, 49, 3; Modena 52, 49, 3. Senza coppe europee.
   - Osservatori: spesa scelta dall'utente nella scheda Società, da 0 a 50 milioni l'anno, uguale per tutti i club (`osservatori`, effetto in `docs/MERCATO.md`).
 - **Biglietti** (`vendi`): 2 x tifosi persone con disponibilità diverse confrontano qualità e prezzo di ogni fascia e scelgono, o restano a casa. Prezzo giusto = prezzo della lega (A 20 euro) x qualità: suite 7, poltronissime 2,2, distinti e angoli 1,25, curve 0,8, 2° anello 0,75, 3° 0,55; nel primo anello x 0,5 sui gradoni scoperti, +0,2 con i sedili, +0,3 con la copertura.
 - **Prezzi e tifosi**: più cari del giusto, i tifosi calano (fino a -1,2% a gara in casa); popolari e stadio pieno oltre l'80%, crescono (fino a +0,4%).
@@ -56,7 +57,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - Giovani fino a 23 anni: riuscita nascosta (circa uno su quattro non sboccia, uno su quattro sboccia molto) x minuti giocati x rendimento. Media generale di crescita uguale a oggi, per non spostare i livelli delle leghe.
 - Premi (milioni): scudetto 5. Champions 25 in tutto: ingresso 3, vittoria nella fase campionato 0,5 (8 gare), ottavi 2, quarti 3, semifinale 4, finale 4, coppa 5. Europa League 10 (1; 0,2; 0,8; 1,2; 1,6; 1,6; 2,2). Conference 4 (0,4; 0,1 per 6 gare; 0,3; 0,5; 0,6; 0,7; 0,9). Turno preliminare superato 20 mila euro.
 - Contro la caduta: tifosi che calano piano, costi che scendono con la serie.
-- Pagina Finanze: ricavi, costi e utile, mercato e lavori, prestiti; colonne «finora», «a fine anno» (previsione) e stagione scorsa.
+- Pagina Finanze: ricavi, costi, mercato e lavori, prestiti; colonne «finora» e stagione scorsa. La cifra spendibile (`margine`) conta solo spese certe ed entrate garantite, non biglietti e premi.
 - Squadre del computer: solo un budget di mercato, nessuno stadio da gestire.
 
 ## Stadio
