@@ -1,0 +1,19 @@
+# Correzioni chieste dall'utente guardando l'elenco dei giocatori: squadra|nome|8 caratteristiche (PAR DIF PAS TEC TIR VEL FIS CAR) oppure «via». Le applica gioco.js dopo la taratura, senza spostare i compagni.
+Al-Nassr|Cristiano Ronaldo|1 3 13 16 18 11 16 19
+Rosario Central|Ángel Di María|1 6 17 19 16 10 9 16
+Inter Miami|Luis Suárez|1 5 16 17 18 5 15 19
+Fluminense|Fábio|17 13 13 1 1 1 8 19
+Fluminense|Thiago Silva|1 19 19 12 8 4 14 19
+Villarreal|Georges Mikautadze|1 7 16 17 17 18 13 14
+Brighton & Hove Albion|Diego Gómez|1 16 16 16 15 17 18 15
+Borussia Dortmund|Gregor Kobel|18 15 13 1 1 1 17 15
+São Paulo|Alisson|via
+Arsenal|Daniel Reid|1 15 16 15 9 13 13 12
+Atlético Madrid|Eric Carmona|1 14 11 11 8 16 14 12
+Inter|Pietro Amato|1 7 13 16 13 16 12 10
+Napoli|Cheikh Diallo|1 11 15 15 9 18 16 11
+Nottingham Forest|Cameron Barnett|1 14 16 14 11 13 14 13
+Palmeiras|Thiago Monteiro|1 4 9 12 15 16 17 9
+Real Betis|Gonzalo Vega|1 13 13 12 4 17 13 11
+SC Freiburg|Moritz Krämer|1 4 13 16 12 17 12 9
+Sevilla|Víctor Durán|1 13 17 15 7 15 13 12
