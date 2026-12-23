@@ -98,8 +98,6 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
 - Se l'utente cambia squadra, cassa e stadio ripartono da quelli del club nuovo.
 
 ## Da risolvere
-- Oggi `invecchia` (`src/rosa.js`) fa crescere i giovani solo per età e caso: minuti e rendimento non contano.
-- Oggi `riallinea` (`src/rosa.js`) riporta ogni anno la rosa alla forza della squadra con cambi automatici. Per la squadra dell'utente va invertito: la forza deve venire dalla rosa, altrimenti gli acquisti si annullano. Da concordare con la sessione principale.
 - Entrate della Serie C e delle altre leghe: misurate solo Premier, Serie A, Serie B, League Two e San Marino.
 
 ## Prossimo passo

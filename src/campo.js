@@ -599,6 +599,7 @@ function passa(W,id,da,a,vivaio){
   if(io===da||io===a)misura(W,io);[da,a].forEach(function(n){giorno(W.rose[n],T[n].t,diCoppa(W,T[n].id,W.pr))});return true;
 }
 /* annata nuova, dopo World.prossima: un anno in più, ritiri, giovani e pochi cambi. Chi entra nelle serie riceve una rosa, chi esce la perde */
+var QUOTA_GIOV=.5; /* quanta parte della crescita imprevista dei titolari giovani resta alla squadra: il resto lo pagano i compagni */
 function annata(W,LEGHE){
   if(!W.rose)return[];var R={},C=[],M=W.mio,mio=M&&!(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n)?M.n:"",mosse; /* mio = squadra che resta all'utente: nessun ritocco verso la forza prevista */
   function ogni(f){for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){f(t,id)})}
@@ -606,11 +607,11 @@ function annata(W,LEGHE){
   ogni(function(t,id){var x=rosaDi(W,t.n),r=gen(t),y={};if(x)scarto(y,x.d,RIENTRO);
     if(!x)R[t.n]=nuova(W,LEGHE,id,t);
     else if(t.n===mio)R[t.n]=Rosa.invecchia(x,r,Mercato.sboccio,t.blas===undefined?(t.attAbs+t.difAbs)/2:t.blas).rosa;
-    else{R[t.n]=Rosa.invecchia(x,r).rosa;if(x.b===1)R[t.n]=Rosa.riallinea(R[t.n],t,r).rosa;else C.push({n:t.n,t:meno(t,y.d),R:R[t.n],id:id,d:y.d})}
+    else{var z=Rosa.invecchia(x,r,null,0,x.b===1?null:Mercato.dote),q=QUOTA_GIOV*z.extra;R[t.n]=z.rosa;t.attAbs+=q;t.difAbs+=q;t.qualAbs+=q;if(x.b===1)R[t.n]=Rosa.riallinea(R[t.n],t,r).rosa;else C.push({n:t.n,t:meno(t,y.d),R:R[t.n],id:id,d:y.d})}
     if(y.d)R[t.n].d=y.d;
     t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
   mosse=Mercato.scambi(C,World.gen(W,"mercato"));
-  C.forEach(function(c){R[c.n]=Rosa.riallinea(c.R,c.t,World.gen(W,"ritocchi",c.n),0).rosa;if(c.d)R[c.n].d=c.d});
+  C.forEach(function(c){R[c.n]=Rosa.riallinea(c.R,c.t,World.gen(W,"ritocchi",c.n),0,true).rosa;if(c.d)R[c.n].d=c.d});
   var x=mio&&rosaDi(W,mio);if(x&&x.f&&R[mio]){var I=indice(R[mio]);R[mio].f={m:x.f.m,t:x.f.t.map(function(id){return I[id]?id:""})};if(x.k)R[mio].k=x.k} /* chi resta in panchina ritrova le sue scelte */
   if(M)delete M.nov;W.rose=R;W.pr=1;if(mio)misura(W,mio);forze(W);return mosse;
 }
