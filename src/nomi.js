@@ -309,7 +309,7 @@ var ESCLUSI=L("Tyler Adams,Brian White,Matt Turner,Sean Johnson,Austin Long,Jord
 function chiave(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 var NO={};ESCLUSI.forEach(function(s){NO[chiave(s)]=1});
 /* nazionalità presenti solo tra i giocatori veri */
-var ALTRE={IDN:"Indonesia",DOM:"Repubblica Dominicana",CGO:"Congo",HAI:"Haiti",MTN:"Mauritania",GAB:"Gabon",CTA:"Repubblica Centrafricana",GNB:"Guinea-Bissau",GLP:"Guadalupa",NIG:"Niger",MTQ:"Martinica",GAM:"Gambia",ANG:"Angola",TOG:"Togo",SLE:"Sierra Leone",BEN:"Benin",COM:"Comore",SUR:"Suriname",ZAM:"Zambia",ARM:"Armenia",TAN:"Tanzania",BDI:"Burundi",CUW:"Curaçao",KEN:"Kenya",JOR:"Giordania",PHI:"Filippine",THA:"Thailandia",MOZ:"Mozambico",EQG:"Guinea Equatoriale",LTU:"Lituania",EST:"Estonia"};
+var ALTRE={IDN:"Indonesia",DOM:"Repubblica Dominicana",CGO:"Congo",HAI:"Haiti",MTN:"Mauritania",GAB:"Gabon",CTA:"Repubblica Centrafricana",GNB:"Guinea-Bissau",GLP:"Guadalupa",NIG:"Niger",MTQ:"Martinica",GAM:"Gambia",ANG:"Angola",TOG:"Togo",RSA:"Sudafrica",MDA:"Moldavia",SLE:"Sierra Leone",BEN:"Benin",COM:"Comore",SUR:"Suriname",ZAM:"Zambia",ARM:"Armenia",TAN:"Tanzania",BDI:"Burundi",CUW:"Curaçao",KEN:"Kenya",JOR:"Giordania",PHI:"Filippine",THA:"Thailandia",MOZ:"Mozambico",EQG:"Guinea Equatoriale",LTU:"Lituania",EST:"Estonia"};
 function escludi(l){l.forEach(function(s){NO[chiave(s)]=1})}
 function escluso(nome){return NO[chiave(nome)]===1}
 /* nome intero, non escluso; usati = oggetto {cognome:1} già presenti in rosa (viene aggiornato) */

@@ -111,3 +111,6 @@ Galatasaray|TUR_1|4-3-3|5 3
 Fenerbahçe|TUR_1|4-3-3|5 4
 Beşiktaş|TUR_1|4-3-3|4 3
 Trabzonspor|TUR_1|4-3-3|3 1
+Club Brugge|BEL_1|4-3-3|3 2
+Union Saint-Gilloise|BEL_1|3-4-3|4 1
+Anderlecht|BEL_1|4-3-3|4 1
