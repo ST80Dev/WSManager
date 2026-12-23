@@ -106,7 +106,8 @@ Valore dello stadio = c x posti. Posti per anello: tribuna e distinti 12, 7 e 9 
 **Aspetto** (chiesto dall'utente: 3D curato anche ai livelli bassi, rustico, caratteristico, non banale): assonometria ruotata, disegnata a pezzi con i colori del club; si tocca un lato per vederlo e ampliarlo.
 - Sotto 3.500 posti: paese con campanile, casali, cipressi, vigna e grano; gradinate di legno e mattoni, tetto di lamiera color ruggine, campo spelacchiato, chiosco del bar, tabellone di legno.
 - Poi: muri intonacati ad archi, palazzi, strada, parcheggio, torri faro.
-- Con il secondo e il terzo anello: arena di cemento e vetro.
+- Con il secondo e il terzo anello: arena color crema con finestre.
+- Tabellone in diagonale nell'angolo, luci rivolte al centro del campo (quelle davanti si vedono da dietro), palazzi ai due lati della strada, muro dello stadio color crema per staccarlo dall'asfalto (23 dicembre 2026).
 - Il pubblico disegnato segue il riempimento vero del settore; durante i lavori c'è la gru.
 
 Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `/* disegno` e `const T0` e non dipendono dal resto della pagina, tranne lo stato `S`.
