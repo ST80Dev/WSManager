@@ -202,7 +202,7 @@ function chiudi(W,LEGHE){
   var x=v.eu?{h:v.eu.h,a:v.eu.a,gh:v.st.gh,ga:v.st.ga,s:v.sup?[v.sup.gh,v.sup.ga]:null,d:v.rig?[somma(v.rig.h),somma(v.rig.a)]:null}:{id:v.id,k:v.k,gh:v.st.gh,ga:v.st.ga},k=v.eu?v.eu.slot||2*v.eu.sett:World.quando(W.leghe[v.id],v.g);
   W.live=null;
   if(v.eu&&!v.eu.slot)Campo.coppa(W,v.eu.sett,x,v);else if(k%2===0)Campo.mezza(W,LEGHE,x,v); /* la settimana finisce con il fine settimana */
-  else{Campo.settimana(W,LEGHE,x,v);Finanze.aggiorna(W,LEGHE);Affari.settimana(W);verifica(W,LEGHE);giudizio(W,LEGHE)}
+  else{Campo.settimana(W,LEGHE,x,v);Finanze.aggiorna(W,LEGHE);Affari.settimana(W,LEGHE);verifica(W,LEGHE);giudizio(W,LEGHE)}
   return true;
 }
 /* una settimana senza fermarsi: se c'è la partita dell'utente la gioca con le regole automatiche */
@@ -213,7 +213,7 @@ function settimana(W,LEGHE){
   var s0=W.sett;for(;;){var P=W.live||prossimaPartita(W);
     if(!W.live&&!(P&&P.sett===W.sett+1))break;
     if(!W.live)inizia(W,LEGHE);finoAllaFine(W);chiudi(W,LEGHE);if(W.sett>s0)return true}
-  var x=Campo.settimana(W,LEGHE);Finanze.aggiorna(W,LEGHE);Affari.settimana(W);verifica(W,LEGHE);giudizio(W,LEGHE);return x;
+  var x=Campo.settimana(W,LEGHE);Finanze.aggiorna(W,LEGHE);Affari.settimana(W,LEGHE);verifica(W,LEGHE);giudizio(W,LEGHE);return x;
 }
 
 /* ---- a stagione in corso: verifica ogni 4 settimane, esonero, cambio di club ---- */

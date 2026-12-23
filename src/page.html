@@ -993,7 +993,7 @@ function merOfferte(b,rifai){
 function merTras(b,rifai){
   var S=Affari.stato(W);
   function riga(x){return '<button class="mr" data-ag="'+esc(x.id)+'"><i class="rl r'+x.r+'">'+Formazione.SIGLA[x.r]+'</i><span><b>'+esc(x.n)+(Affari.fissato(W,x.id)?' <u class="sta1">★</u>':'')+'</b><small>'+esc(x.da)+' → '+esc(x.a)+' · '+x.eta+' anni'+(x.f?' · venduto dalla società':'')+'</small></span><em>'+x.v+'</em><strong>'+Finanze.scrivi(x.e)+'</strong></button>'}
-  b.innerHTML='<h2>I tuoi</h2>'+(S.tra.length?'<div class="mrl">'+S.tra.map(riga).join("")+'</div>':'<p>Nessun acquisto e nessuna cessione, per ora.</p>')+'<h2>L\'estate delle altre</h2>'+(S.est.length?'<div class="mrl">'+S.est.map(riga).join("")+'</div><p class="mno">I più cari al mondo, quelli del tuo campionato e quelli dei giocatori che hai fissato. Il prezzo è il valore di mercato.</p>':'<p>I trasferimenti delle altre squadre compaiono dalla seconda stagione.</p>');
+  b.innerHTML='<h2>I tuoi</h2>'+(S.tra.length?'<div class="mrl">'+S.tra.map(riga).join("")+'</div>':'<p>Nessun acquisto e nessuna cessione, per ora.</p>')+'<h2>'+(S.pe?"Il mercato di metà anno delle altre":"L'estate delle altre")+'</h2>'+(S.est.length?'<div class="mrl">'+S.est.map(riga).join("")+'</div><p class="mno">I più cari al mondo, quelli del tuo campionato e quelli dei giocatori che hai fissato. Il prezzo è il valore di mercato.</p>':'<p>I trasferimenti delle altre squadre compaiono alla settimana 27 e ogni estate.</p>');
   legaG(b,rifai);
 }
 /* che cosa manca all'affiatamento pieno */

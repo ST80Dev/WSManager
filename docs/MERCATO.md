@@ -92,6 +92,7 @@ Nel gioco (due mondi, `src/mercato.js`): settimana 24, metà dei giocatori tra -
 La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 - **Risultati** (`RISULTATI` in `world.js`, `E.sorpresa`): metà della deviazione della scossa annua viene da come è andata la stagione rispetto alla forza, il resto è caso. La scossa totale resta quella misurata sui dati. Conta la sorpresa, non la vittoria: la favorita che vince non si rafforza.
 - **Trasferimenti veri** (`Mercato.scambi`): ogni club lascia andare 2-5 giocatori e li sostituisce, ruolo per ruolo, con quelli lasciati dagli altri, di preferenza nello stesso paese. Nessuno viene inventato: i nuovi arrivano solo dal vivaio, al posto dei ritirati. Circa 1.150 passaggi l'anno. Poi `riallinea` fa solo piccoli ritocchi.
+- **Metà anno** (chiesto dall'utente il 23 dicembre 2026, `Campo.inverno`): alla fine della settimana 26, da 0 a 2 cambi per club, uno in più per chi va molto meglio o molto peggio del previsto; gli infortunati restano. Conta l'andamento di questa stagione. Chi si rinforza sale davvero e chi vende scende, al massimo 3 punti (deviazione 0,8). L'elenco si vede in Trasferimenti.
 - **Tetto**: un club prende al massimo chi sta 1,1 ampiezze sopra il suo undici (circa 6-7 punti), 1,9 dopo una stagione molto sopra le attese, 0,3 dopo un fallimento. La squadra B e quella dell'utente restano fuori.
 - **Anziani**: da 31 anni ognuno perde 4 punti l'anno agli occhi di chi compra, quindi scende di livello.
 
@@ -114,4 +115,3 @@ La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 - Lecce retrocesso due volte: la cassa resta tra -5 e +35 milioni, senza spirale.
 
 ## Aperto
-- Le squadre del computer a metà anno (settimane 25-28): per ora si muovono solo in estate.

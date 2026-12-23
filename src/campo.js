@@ -644,6 +644,17 @@ function passa(W,id,da,a,vivaio){
 }
 /* l'utente ha cambiato club a stagione in corso: chi ora è lontano perde acciacchi e squalifiche, come in annata */
 function cambiata(W){if(!W.rose)return;var V=vicine(W);for(var n in W.rose)if(!V[n])W.rose[n].g.forEach(sana);forze(W)}
+/* mercato di metà anno tra le squadre del computer (chiesto dall'utente). Conta come sta andando il campionato: chi delude compra meno in alto. Chi si rinforza diventa davvero più forte e chi vende più debole, al massimo di 3 punti: conta la differenza tra la rosa nuova e la vecchia.
+   Le rose cambiate sono oggetti nuovi, come in passa. Restituisce i passaggi */
+function inverno(W,LEGHE){
+  if(!W.rose)return[];var C=[],T={},io=W.mio&&W.mio.n,tocca={},mosse;
+  for(var id in W.leghe){var l=W.leghe[id],P=[];World.classifica(W,LEGHE,id).forEach(function(x){P[x.i]=x.pt});var z=E.sorpresa(l.teams.map(E.forza),P);
+    l.teams.forEach(function(t,i){var x=rosaDi(W,t.n),R={},k;t.sor=Math.round(100*z[i])/100;T[t.n]={t:t,id:id};if(!x||t.n===io||x.b===1)return;for(k in x)R[k]=x[k];R.g=x.g.slice();C.push({n:t.n,t:t,R:R,id:id})})}
+  mosse=Mercato.scambi(C,World.gen(W,"inverno"),true);mosse.forEach(function(m){tocca[m.da]=tocca[m.a]=1});
+  C.forEach(function(c){if(!tocca[c.n])return;c.R.g.sort(function(x,y){return "PDCA".indexOf(x.r)-"PDCA".indexOf(y.r)});var o=Rosa.forzaPiena(rosaDi(W,c.n)),n=Rosa.forzaPiena(c.R),t=c.t;W.rose[c.n]=c.R;
+    ["attAbs","difAbs","qualAbs"].forEach(function(k){t[k]+=lim(n[k]-o[k],-3,3)});t.qr=t.qualAbs-(t.attAbs+t.difAbs)/2;giorno(c.R,c.t,diCoppa(W,c.id,W.pr))});
+  return mosse;
+}
 /* annata nuova, dopo World.prossima: un anno in più, ritiri, giovani e pochi cambi. Chi entra nelle serie riceve una rosa, chi esce la perde */
 var QUOTA_GIOV=.5; /* quanta parte della crescita imprevista dei titolari giovani resta alla squadra: il resto lo pagano i compagni */
 function annata(W,LEGHE){
@@ -693,7 +704,7 @@ function controlla(W){
   if(!carta(8,"u")(v.rossi)||!carta(44)(v.gialli)||!carta(22,"s")(v.inf)||!v.inf.every(function(x){return int(x.s,1,34)}))return "cartellini non validi";
   return null;
 }
-return {mezza:mezza,passa:passa,noto:noto,precisione:precisione,vista:vista,misura:misura,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
+return {mezza:mezza,inverno:inverno,passa:passa,noto:noto,precisione:precisione,vista:vista,misura:misura,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
   vicine:vicine,cambiata:cambiata,proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./reali.js"):Reali);
 if(typeof module!=="undefined")module.exports=Campo;
