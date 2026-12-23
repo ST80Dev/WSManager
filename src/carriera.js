@@ -221,7 +221,7 @@ function giudizio(W,LEGHE){
   var via=scende&&W.leghe[q.id].teams.length&&!sotto(q.id),es=fid<FID_MIN;
   M.storia.push({anno:W.anno,n:M.n,id:q.id,pos:p+1,pt:tab[p].pt,ob:M.ob.testo,ok:ok,es:es,eu:breve(eu),cn:breve(cn)});
   M.fine={pos:p+1,pt:tab[p].pt,ok:ok,sale:sale,scende:scende,camp:vince,delta:fid-M.fid,eu:breve(eu),cn:breve(cn),es:es,via:!!via,off:[],scelta:null};M.fid=fid;
-  Finanze.chiudi(W,LEGHE,M.fine,peggio);
+  Finanze.chiudi(W,LEGHE,M.fine,peggio);Affari.bilancioVoglia(W,M.fine,sotto(q.id));
   M.fine.off=offerte(W,q.id,es||via?"giu":ok&&peggio>.8?"su":"");
 }
 function sotto(id){for(var p in World.PIRAMIDI){var s=World.PIRAMIDI[p].serie,i=s.indexOf(id);if(i>=0)return s[i+1]||""}}
