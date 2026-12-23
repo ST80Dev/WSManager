@@ -73,6 +73,7 @@ node src/build.js
 - **Livelli** ClubElo del 21 dicembre 2026. Stimati: Austria Lustenau (1400) e Rudeš (1350), assenti dal sito.
 - **Fattore campo**: football-data.co.uk (Grecia, Scozia, Danimarca, Austria, Argentina, Stati Uniti) e tabelloni di Wikipedia (Rep. Ceca, Serbia); Croazia **stimato** 1,25. Colori a memoria, `SOTTO`, forma e scossa stimati.
 - **Storico**: stagione regolare. Mancano Argentina 2005-06, 2010-2014 e 2020, MLS 2020, Grecia 2014, Croazia 2011, Serbia 2005. MLS 2025 e 2026 ricostruite dal CSV di football-data.co.uk (prime 510 gare: la stagione regolare). Argentina: tabella annuale.
+- **Freno** in Argentina e MLS (`leagues.js`): partono molto equilibrate (dispersione delle forze 3,5 e 5,2) e in 12 anni salivano a 7,8 e 10,1. Con il freno restano ferme e la dispersione dei punti è quella vera. Le altre sette non crescono in modo importante (Austria da 7,1 a 9,1, lasciata così). I giocatori da 80 in su in Argentina passano comunque da 15 a circa 26 in nove anni (senza freno 37): tante squadre stanno appena sotto quella soglia.
 - **Bandiere** di Croazia e Serbia ridisegnate semplici: le originali pesavano 41 e 184 KB.
 
 ## Turchia, Belgio, Polonia, Norvegia, Arabia Saudita: scelte, stime, semplificazioni
