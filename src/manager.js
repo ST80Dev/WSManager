@@ -112,7 +112,30 @@ function dettagli(W,LEGHE,n){
   var q=Agenda.trova(W,n),t=W.leghe[q.id].teams[q.i],F=Finanze.stima(W,LEGHE,n),p=progetto(W,LEGHE,n),x=Agenda.posto(W,LEGHE,n),
     fz=W.leghe[q.id].teams.filter(function(y){return E.forza(y)>E.forza(t)}).length+1;
   function tondo(v){var k=Math.pow(10,Math.max(3,Math.floor(Math.log10(Math.max(1,v)))-1))*5;return v<k?Math.round(v/1e3)*1e3:Math.round(v/k)*k}
-  return {n:n,id:q.id,pos:x.p,pt:x.r.pt,pg:x.r.pg,su:W.leghe[q.id].teams.length,forza:Math.round(E.forza(t)),rango:fz,prog:p,conti:parola(p.c),cassa:tondo(F.cassa),posti:Finanze.posti(F),stadio:(Finanze.vero(n)||[""])[0]};
+  return {n:n,id:q.id,pos:x.p,pt:x.r.pt,pg:x.r.pg,su:W.leghe[q.id].teams.length,t:t,rango:fz,prog:p,conti:parola(p.c),cassa:tondo(F.cassa),posti:Finanze.posti(F),stadio:(Finanze.vero(n)||[""])[0]};
+}
+
+/* ---- mercato delle panchine, a stagione finita. D = mondo della stagione nuova (Carriera.domani) ---- */
+/* il club è contento del suo allenatore? 1 cerca un cambio, 0 ci pensa, -1 se lo tiene stretto */
+function panchina(W,LEGHE,n){var q=Agenda.trova(W,n);if(!q)return 0;var z=zeta(rendimento(W,LEGHE,q.id,0,W.sett)[q.i]);return z<-.7?1:z>.8?-1:0}
+/* probabilità che il club dica sì: fama del manager contro prestigio del club, e quanto è libera la panchina */
+function possibile(W,LEGHE,D,n){
+  var t=squadra(D,n);if(!t)return 0;var g=W.mio.man.fama-.85*presti(t),b=panchina(W,LEGHE,n);return 1/(1+Math.exp(-(g+(b>0?4:b<0?-8:-1))/5));
+}
+function speranza(p){return p>.6?"buone":p>.3?"discrete":p>.1?"scarse":"quasi nulle"}
+function libero(W,D,n){var f=W.mio.fine;return n!==W.mio.n&&!World.RISERVE[n]&&!!Agenda.trova(W,n)&&!!Agenda.trova(D,n)&&f.off.indexOf(n)<0&&!(f.cand||[]).some(function(x){return x.n===n})}
+/* il manager si propone a un club: al massimo tre volte per estate, risposta subito. null se non può */
+var CAND=3,ANNUNCIO=5;
+function candida(W,LEGHE,D,n){
+  var f=W.mio.fine;f.cand=f.cand||[];if(f.cand.length>=CAND||!libero(W,D,n))return null;
+  var x={n:n,si:World.gen(W,"candidatura",n)()<possibile(W,LEGHE,D,n)};f.cand.push(x);if(x.si)f.off.push(n);return x;
+}
+/* il manager annuncia di essere sul mercato: si fanno avanti fino a tre club, secondo la fama. Se ha ancora un club, la fiducia scende */
+function annuncia(W,LEGHE,D){
+  var M=W.mio,f=M.fine;if(f.mer)return null;f.mer=1;if(!f.es&&!f.via)M.fid=Math.max(0,M.fid-ANNUNCIO);
+  var r=World.gen(W,"annuncio"),A=M.man,mio=f.es||f.via?0:presti(squadra(W,M.n)),q=Agenda.trova(W,M.n),o=[];
+  scelti(tutti(D,M.n).filter(function(c){return c.p>=mio-6&&c.p<=A.fama/.85+12&&c.p>=A.fama-20&&libero(W,D,c.n)}),q.id,101,r,8).forEach(function(n){if(o.length<3&&r()<.6*possibile(W,LEGHE,D,n))o.push(n)});
+  f.off=f.off.concat(o);return o;
 }
 
 /* ---- storia ---- */
@@ -129,10 +152,10 @@ function club(M,anno){
 function controlla(W){
   var M=W.mio,A=M.man;function num(x){return typeof x==="number"&&isFinite(x)}function c(n){return typeof n==="string"&&!!Agenda.trova(W,n)}
   if(!A)return null; /* carriere cominciate prima del manager */
-  if(typeof A.nome!=="string"||!A.nome||A.nome.length>40||!/^[A-Z]{3}$/.test(A.naz)||!num(A.fama)||A.fama<0||A.fama>100||![A.da,A.v,A.ult].every(num)||!Array.isArray(A.off)||!A.off.every(c)||!Array.isArray(A.no)||!Array.isArray(A.gia)||!Array.isArray(A.ver)||!A.ver.every(function(x){return [x.s,x.d,x.f,x.pt].every(num)}))return "manager non valido";
+  if(typeof A.nome!=="string"||!A.nome||A.nome.length>40||!/^[A-Z]{3}$/.test(A.naz)||M.fine&&(M.fine.cand&&!(Array.isArray(M.fine.cand)&&M.fine.cand.every(function(x){return x&&c(x.n)}))||M.fine.ob&&!Object.keys(M.fine.ob).every(function(n){var o=M.fine.ob[n];return o&&num(o.pos)&&(o.cassa===undefined||num(o.cassa))&&typeof o.testo==="string"&&o.testo.length<120&&o.prog&&!!PROG[o.prog.k]}))||!num(A.fama)||A.fama<0||A.fama>100||![A.da,A.v,A.ult].every(num)||!Array.isArray(A.off)||!A.off.every(c)||!Array.isArray(A.no)||!Array.isArray(A.gia)||!Array.isArray(A.ver)||!A.ver.every(function(x){return [x.s,x.d,x.f,x.pt].every(num)}))return "manager non valido";
   if(M.eso&&!(M.eso.n===M.n&&num(M.eso.pos)&&Array.isArray(M.eso.off)&&M.eso.off.length&&M.eso.off.every(c)&&!W.live&&!W.fine))return "esonero non valido";
   return null;
 }
-return {PROG:PROG,OGNI:OGNI,auto:{si:false},salute:salute,progetto:progetto,parola:parola,frase:frase,rendimento:rendimento,zeta:zeta,variazione:variazione,decide:decide,nuovo:nuovoMan,settimana:settimana,fama:fama,ripieghi:ripieghi,estate:estate,bilancio:bilancio,dettagli:dettagli,albo:albo,club:club,controlla:controlla,presti:presti,incrisi:incrisi};
+return {PROG:PROG,CAND:CAND,ANNUNCIO:ANNUNCIO,conti:conti,panchina:panchina,possibile:possibile,speranza:speranza,libero:libero,candida:candida,annuncia:annuncia,OGNI:OGNI,auto:{si:false},salute:salute,progetto:progetto,parola:parola,frase:frase,rendimento:rendimento,zeta:zeta,variazione:variazione,decide:decide,nuovo:nuovoMan,settimana:settimana,fama:fama,ripieghi:ripieghi,estate:estate,bilancio:bilancio,dettagli:dettagli,albo:albo,club:club,controlla:controlla,presti:presti,incrisi:incrisi};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./agenda.js"):Agenda,typeof module!=="undefined"?require("./finanze.js"):Finanze);
 if(typeof module!=="undefined")module.exports=Manager;
