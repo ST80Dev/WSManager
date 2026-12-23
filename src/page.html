@@ -44,9 +44,13 @@ h1{font-family:var(--font-display);font-weight:700;font-size:clamp(21px,5.5vw,28
 .views[hidden],.views button[hidden]{display:none}
 .views button+button{border-left:1px solid var(--line)}
 .views button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
-.nations{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.nations button{display:flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;font-weight:600}
-.nations button[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;margin-top:10px;max-width:460px}.cb{display:flex;align-items:center;gap:8px}.cb select{flex:1;min-width:0;font-size:16px;font-weight:600;text-transform:none;letter-spacing:0;min-height:42px}
+.mappa{display:block;width:100%;max-width:680px;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--mare);cursor:pointer;--mare:#DCE8EC;--terra:#C3CCBF;--gioca:#8DBBA2;touch-action:manipulation}
+.mappa .re{fill:var(--terra)}.mappa .re,.mappa .pa>path{stroke:var(--mare);stroke-width:.5;stroke-linejoin:round}.mappa .pa>path{fill:var(--gioca)}.mappa .pa>.si{fill:var(--accent)}.mappa .zo{fill:var(--mare)}.mappa .bo{fill:none;stroke:var(--fg);stroke-width:1;opacity:.55}
+.mappa [data-mp]>rect{fill:#fff;stroke:rgba(0,0,0,.35);stroke-width:.4}.mappa [data-mp][aria-pressed="true"]>rect{fill:var(--gold);stroke:var(--gold);stroke-width:2}.mappa [data-mp]:focus{outline:none}.mappa [data-mp]:focus-visible>rect{stroke:var(--fg);stroke-width:2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mappa{--mare:#17252B;--terra:#364039;--gioca:#3F6E58}}:root[data-theme="dark"] .mappa{--mare:#17252B;--terra:#364039;--gioca:#3F6E58}
+@media(min-width:860px){.sceln{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 28px;align-items:center}.sceln .ctl{grid-area:1/2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;justify-content:flex-end}.sceln .due{flex:0 1 400px;margin:0}.sceln .leagues{margin:0;align-items:center;min-height:42px}.sceln .mappa{grid-column:1/-1;margin:0;max-width:none}}
+.cnaz{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}.cnaz .due{flex:1 1 280px;margin:0}
 .flag{width:24px;height:18px;border-radius:2px;flex:none;box-shadow:0 0 0 1px var(--line);display:block}
 .gru th{text-align:left;padding:9px 8px 5px;font-size:12px;letter-spacing:.05em}
 .ros .gru th{text-align:left;padding:9px 8px 5px;font-size:12px;letter-spacing:.05em}
@@ -231,7 +235,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 .porta b{font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;line-height:1.15}
 .porta span{font-size:14px;color:var(--muted)}.porta.primary span{color:var(--on-accent);opacity:.9}
 .porta em{font-style:normal;font-weight:600;margin-top:4px}
-.sceg{margin-top:16px}.sceg .nations{margin-top:12px}
+.sceg{margin-top:16px}
 .scegcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
 .sqlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
 .sqlist button{display:flex;justify-content:space-between;gap:8px;align-items:baseline;text-align:left;padding:9px 11px}
@@ -255,7 +259,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
       <button role="tab" id="vEur" aria-selected="false" hidden>Coppe</button>
     </div>
   </div>
-  <div class="nations" role="tablist" aria-label="Nazione" id="nations"></div>
+  <div id="nations"></div>
   <div class="leagues" role="tablist" aria-label="Serie" id="leagues"></div>
   <div class="controls" id="controls">
     <button id="b1" class="primary">Giornata</button>
@@ -536,6 +540,40 @@ function zoneOf(L,pos){
 /* ---------- render ---------- */
 /* bandiere reali da flag-icons (MIT, github.com/lipis/flag-icons), incorporate nella pagina */
 var FLAGS=/*FLAGS*/;
+/*MAPPA*/
+/* ---- scelta della nazione: due elenchi collegati, continente e nazione. Di partenza quelli del paese in cui si allena ---- */
+var CONTINENTI={"Argentina":"Sud America","Brasile":"Sud America","Stati Uniti":"Nord America","Arabia Saudita":"Asia"};
+function continente(p){return CONTINENTI[p]||"Europa"}
+function paeseMio(){var q=W&&W.mio&&Carriera.trova(W,W.mio.n);return q?LEAGUES[q.id].country:null}
+function primaLega(p){return ORDER.filter(function(id){return LEAGUES[id].country===p})[0]}
+function dueElenchi(k,paese,lista){
+  var c=continente(paese),cc=[];lista.forEach(function(p){if(cc.indexOf(continente(p))<0)cc.push(continente(p))});
+  function sel(id,t,l,v,b){return '<label class="fld"><span>'+t+'</span><span class="cb">'+b+'<select id="'+id+'">'+l.map(function(x){return '<option'+(x===v?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select></span></label>'}
+  return '<div class="due">'+sel(k+"Con","Continente",cc,c,"")+sel(k+"Naz","Nazione",lista.filter(function(p){return continente(p)===c}).sort(function(a,b){return a.localeCompare(b,"it")}),paese,FLAGS[paese]||"")+'</div>'}
+function legaElenchi(k,lista,f){
+  function va(id,p){f(p);var e=$(id);if(e)e.focus({preventScroll:true})}
+  $(k+"Con").onchange=function(){var c=this.value,m=paeseMio(),l=lista.filter(function(p){return continente(p)===c});va(k+"Con",l.indexOf(m)>=0?m:l[0])};
+  $(k+"Naz").onchange=function(){va(k+"Naz",this.value)};
+}
+/* planisfero con lo zoom sull'Europa: si tocca una bandiera o il suo paese. Largo sul computer, ritagliato e più alto sul telefono: k = scala del mondo, x e y = spostamento, zx e zy = angolo dello zoom, f = larghezza delle bandiere fuori dallo zoom */
+var LARGO=window.matchMedia?matchMedia("(min-width:860px)"):{matches:false};
+function forma(){return LARGO.matches?{W:640,H:345,k:1,x:0,y:47,zx:262,zy:4,f:28}:{W:360,H:312,k:.7232,x:-57.9,y:85,zx:140,zy:4,f:24}}
+function postoB(p,F){var q=Mappa.paesi[p];return q.e?[q.b[0]+F.zx,q.b[1]+F.zy]:[q.b[0]*F.k+F.x,q.b[1]*F.k+F.y]}
+function planisfero(paese){
+  var M=Mappa,F=forma(),t="",e="",bt="",be="";
+  Object.keys(M.paesi).forEach(function(p){if(!primaLega(p))return;var q=M.paesi[p],si=p===paese,w=q.e?15:F.f,h=w*.75,c=postoB(p,F),x=(c[0]-w/2).toFixed(1),y=(c[1]-h/2).toFixed(1),a='<path d="'+q.d+'"'+(si?' class="si"':'')+'/>',
+    b='<g role="button" tabindex="0" data-mp="'+esc(p)+'" aria-label="'+esc(p)+'" aria-pressed="'+si+'"><title>'+esc(p)+'</title><rect x="'+(x-1.2)+'" y="'+(y-1.2)+'" width="'+(w+2.4)+'" height="'+(h+2.4)+'" rx="2.2"/>'
+      +(FLAGS[p]||"").replace("<svg ",'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ').replace('class="flag" ',"")+'</g>';
+    if(q.e){e+=a;be+=b}else{t+=a;bt+=b}});
+  function riq(c){return '<rect class="'+c+'" width="'+M.Z.w+'" height="'+M.Z.h+'" rx="8"/>'}
+  return '<svg class="mappa" id="mappa" viewBox="0 0 '+F.W+' '+F.H+'" role="group" aria-label="Mappa del mondo: scegli la nazione"><defs><clipPath id="mpz">'+riq("")+'</clipPath></defs>'
+    +'<g transform="translate('+F.x+' '+F.y+') scale('+F.k+')"><path class="re" d="'+M.terre+'"/><g class="pa">'+t+'</g></g>'+bt+'<g transform="translate('+F.zx+' '+F.zy+')">'+riq("zo")+'<g clip-path="url(#mpz)"><path class="re" d="'+M.est+'"/><g class="pa">'+e+'</g></g>'+riq("bo")+'</g>'+be+'</svg>'}
+function legaPlanisfero(f){
+  var s=$("mappa"),F=forma(),Z=Mappa.Z;function va(p,fuoco){f(p);if(fuoco){var e=document.querySelector('[data-mp="'+p+'"]');if(e)e.focus({preventScroll:true})}}
+  s.onclick=function(ev){var b=s.getBoundingClientRect(),x=(ev.clientX-b.left)*F.W/b.width,y=(ev.clientY-b.top)*F.H/b.height,z=x>F.zx&&x<F.zx+Z.w&&y>F.zy&&y<F.zy+Z.h,g=ev.target.closest&&ev.target.closest("[data-mp]"),m=g?g.getAttribute("data-mp"):null,d=z?20:45;
+    if(!m)Object.keys(Mappa.paesi).forEach(function(p){var c=postoB(p,F),k=Math.hypot(c[0]-x,c[1]-y);if(!!Mappa.paesi[p].e===z&&primaLega(p)&&k<d){d=k;m=p}});if(m)va(m)};
+  s.onkeydown=function(ev){var p=ev.target.getAttribute("data-mp");if(p&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();va(p,true)}};
+}
 function nations(){var out=[];ORDER.forEach(function(id){var c=LEAGUES[id].country;if(out.indexOf(c)<0)out.push(c)});return out}
 function selectLeague(id){
   cur=id;try{localStorage.setItem("simcamp_lega",cur)}catch(e){}
@@ -543,11 +581,8 @@ function selectLeague(id){
 }
 function renderTabs(){
   var country=LEAGUES[cur].country;
-  $("nations").innerHTML=nations().map(function(c){
-    return '<button role="tab" aria-selected="'+(c===country)+'" data-c="'+esc(c)+'">'+(FLAGS[c]||"")+'<span>'+esc(c)+'</span></button>'}).join("");
-  Array.prototype.forEach.call($("nations").children,function(b){b.onclick=function(){
-    var c=b.getAttribute("data-c");if(c===LEAGUES[cur].country)return;
-    var first=ORDER.filter(function(id){return LEAGUES[id].country===c})[0];selectLeague(first)}});
+  $("nations").innerHTML=dueElenchi("ca",country,nations());
+  legaElenchi("ca",nations(),function(c){selectLeague(primaLega(c))});
   $("leagues").innerHTML=ORDER.filter(function(id){return LEAGUES[id].country===country}).map(function(id){var L=LEAGUES[id];
     return '<button role="tab" id="tab_'+id+'" aria-selected="'+(id===cur)+'" data-id="'+id+'">'+esc(L.name)+'<small>'+esc(anno(id))+'</small></button>'}).join("");
   Array.prototype.forEach.call($("leagues").children,function(b){b.onclick=function(){selectLeague(b.getAttribute("data-id"))}});
@@ -570,7 +605,8 @@ function apriCampi(){
   posto=i;Prova=null;eurT=null;nuovaStoria();rinfresca();va();
 }
 function setView(v){
-  if(v!==view)avviso("");view=v;schede();
+  if(v!==view){avviso("");if(v==="camp"&&W.mio){var q=Carriera.trova(W,W.mio.n);if(q&&q.id!==cur){cur=q.id;renderTabs();render();renderForze()}}} /* aprendo i Campionati si parte dal proprio */
+  view=v;schede();
   $("vHome").setAttribute("aria-selected",v==="home");$("viewHome").hidden=v!=="home";if(v==="home")renderHome();$("vCar").setAttribute("aria-selected",v==="car");$("vCamp").setAttribute("aria-selected",v==="camp");
   $("viewCar").hidden=v!=="car";$("vEur").setAttribute("aria-selected",v==="eur");$("viewEur").hidden=v!=="eur";if(v==="eur")renderEur();$("nations").hidden=$("leagues").hidden=v==="car"||v==="home"||v==="eur";if(v==="car")renderCar();$("viewCamp").hidden=v!=="camp";
 }
@@ -1126,13 +1162,13 @@ function renderScelta(box){
       +'<p style="margin-bottom:6px"><b>Giocatori</b></p><div class="moduli" role="group" aria-label="Giocatori">'+[[1,"Reali"],[0,"Inventati"]].map(function(y){return '<button data-re="'+y[0]+'" aria-pressed="'+(!!y[0]===conReali)+'">'+y[1]+'</button>'}).join("")+'</div><p><small>'+(conReali?(Reali.DATI[t.n]?"Questa squadra ha la sua rosa vera. ":"Questa squadra ha giocatori inventati: la sua rosa vera non c'è ancora. ")+"Rose vere in "+Object.keys(Reali.DATI).length+" squadre, inventate nelle altre.":"Tutti i giocatori sono inventati.")+' Dopo l\'inizio non si può cambiare.</small></p>'
       +'<button id="cVia" class="primary">Comincia con '+esc(t.n)+'</button>'}
   else sch='<h2>Nessuna squadra scelta</h2><p>Tocca una squadra per vedere quanto è forte e che cosa ti chiederà la società.</p>';
-  box.innerHTML='<div class="sceg"><h2 class="grande">Scegli la tua squadra</h2><div class="nations" role="group" aria-label="Nazione">'
-    +nations().map(function(c){return '<button data-naz="'+esc(c)+'" aria-selected="'+(c===paese)+'" aria-pressed="'+(c===paese)+'">'+(FLAGS[c]||"")+esc(c)+'</button>'}).join("")+'</div>'
-    +'<div class="leagues" role="group" aria-label="Serie">'+ORDER.filter(function(id){return LEAGUES[id].country===paese}).map(function(id){return '<button data-lg="'+id+'" aria-selected="'+(id===sceltaLega)+'" aria-pressed="'+(id===sceltaLega)+'">'+esc(LEAGUES[id].name)+'</button>'}).join("")+'</div>'
+  box.innerHTML='<div class="sceg"><div class="sceln"><h2 class="grande">Scegli la tua squadra</h2>'+planisfero(paese)+'<div class="ctl">'+dueElenchi("sc",paese,nations())
+    +'<div class="leagues" role="group" aria-label="Serie">'+ORDER.filter(function(id){return LEAGUES[id].country===paese}).map(function(id){return '<button data-lg="'+id+'" aria-selected="'+(id===sceltaLega)+'" aria-pressed="'+(id===sceltaLega)+'">'+esc(LEAGUES[id].name)+'</button>'}).join("")+'</div></div></div>'
     +'<div class="scegcols"><div class="sqlist">'+T.map(function(x){return '<button data-sq="'+esc(x.n)+'" aria-pressed="'+(x===t)+'"><span>'+Stemmi.di(x.n,"p")+esc(x.n)+'</span><i>'+n0(ovr(x))+'</i></button>'}).join("")+'</div>'
     +'<section class="card scheda" aria-live="polite">'+sch+'</section></div></div>';
   function ogni(a,f){Array.prototype.forEach.call(box.querySelectorAll("["+a+"]"),function(b){b.onclick=function(){f(b.getAttribute(a))}})}
-  ogni("data-naz",function(c){sceltaLega=ORDER.filter(function(id){return LEAGUES[id].country===c})[0];sceltaSq=null;renderCar()});
+  function vai(c){sceltaLega=primaLega(c);sceltaSq=null;renderCar()}
+  legaPlanisfero(vai);legaElenchi("sc",nations(),vai);
   ogni("data-lg",function(id){sceltaLega=id;sceltaSq=null;renderCar()});
   ogni("data-re",function(v){conReali=v==="1";renderCar()});
   ogni("data-sq",function(n){sceltaSq=n;renderCar();if(innerWidth<=720)box.querySelector(".scheda").scrollIntoView({block:"center"})});
@@ -1212,10 +1248,13 @@ function renderEur(){
   su("ePre",function(){eurT--;renderEur()});su("eSuc",function(){eurT++;renderEur()});
   su("eAva",function(){var s=eu.sett+1;while(s<48&&!Coppe.partite(W,s).some(function(m){return !Coppe.nazionali[m.c]&&!Coppe.continentali[m.c]}))s++;while(eu.sett<s&&!W.fine&&Carriera.settimana(W,LEAGUES));eurT=null;dopo();renderEur()});
 }
+function coppaDi(p){for(var c in Coppe.nazionali)if(Coppe.nazionali[c].p===p)return c;return null}
+function paesiCoppa(){return nations().filter(coppaDi)}
+/* la nazione mostrata: quella della coppa aperta, altrimenti quella in cui si allena */
+function paeseCoppa(){var p=Coppe.nazionali[eurC]?Coppe.nazionali[eurC].p:paeseMio()||LEAGUES[cur].country;return coppaDi(p)?p:"Italia"}
 function scegliCoppa(){
   function b(c,t){return '<button data-coppa="'+c+'" aria-selected="'+(c===eurC)+'" aria-pressed="'+(c===eurC)+'">'+t+'</button>'}
-  return '<div class="leagues" role="group" aria-label="Coppe europee">'+Coppe.COPPE.map(function(c){return b(c,Coppe.NOMI[c])}).join("")+'</div><div class="leagues naz" role="group" aria-label="Coppe degli altri continenti">'+Object.keys(Coppe.continentali).map(function(c){return b(c,esc(Coppe.NOMI[c]))}).join("")+'</div><div class="leagues naz" role="group" aria-label="Coppe nazionali">'
-    +nations().map(function(p){for(var c in Coppe.nazionali)if(Coppe.nazionali[c].p===p)return b(c,(FLAGS[p]||"")+esc(Coppe.NOMI[c]))}).join("")+'</div>';
+  return '<div class="leagues" role="group" aria-label="Coppe europee">'+Coppe.COPPE.map(function(c){return b(c,Coppe.NOMI[c])}).join("")+'</div><div class="leagues naz" role="group" aria-label="Coppe degli altri continenti">'+Object.keys(Coppe.continentali).map(function(c){return b(c,esc(Coppe.NOMI[c]))}).join("")+'</div><div class="cnaz">'+dueElenchi("eu",paeseCoppa(),paesiCoppa())+'<div class="leagues" role="group" aria-label="Coppa nazionale">'+b(coppaDi(paeseCoppa()),esc(Coppe.NOMI[coppaDi(paeseCoppa())]))+'</div></div>';
 }
 var REGOLE_CONT={
   LIB:"32 squadre: sette brasiliane, sei argentine e 19 degli altri paesi sudamericani. Otto gironi da quattro: passano le prime due, le terze scendono nella Sudamericana. Poi andata e ritorno, con rigori subito in caso di parità, e finale unica.",
@@ -1245,7 +1284,7 @@ function renderCont(){
   su("ePre",function(){eurT--;renderEur()});su("eSuc",function(){eurT++;renderEur()});
   su("eAva",function(){while(eu.sett<s&&!W.fine&&Carriera.settimana(W,LEAGUES));eurT=null;dopo();renderEur()});
 }
-function ogniCoppa(box){Array.prototype.forEach.call(box.querySelectorAll("[data-coppa]"),function(b){b.onclick=function(){eurC=b.getAttribute("data-coppa");eurT=null;renderEur()}})}
+function ogniCoppa(box){legaElenchi("eu",paesiCoppa(),function(p){eurC=coppaDi(p);eurT=null;renderEur()});Array.prototype.forEach.call(box.querySelectorAll("[data-coppa]"),function(b){b.onclick=function(){eurC=b.getAttribute("data-coppa");eurT=null;renderEur()}})}
 /* che cosa cambia da una coppa all'altra, in una frase */
 var REGOLE_NAZ={
   ITA:"44 squadre: Serie A, Serie B e quattro di Serie C. Le otto teste di serie entrano agli ottavi. Fino ai quarti chi pareggia va subito ai rigori; semifinali in due gare.",
@@ -1334,6 +1373,7 @@ $("bric").onclick=function(){$("ricConf").hidden=false};$("bricNo").onclick=func
 $("bricSi").onclick=function(){$("ricConf").hidden=true;archivia(posto);campi=true;nuovaStoria();rinfresca();avviso("Nuova storia cominciata.")};
 $("rprev").onclick=function(){vista[cur]--;renderRound()};
 $("rnext").onclick=function(){vista[cur]++;renderRound()};
+if(LARGO.addEventListener)LARGO.addEventListener("change",function(){if($("mappa")&&view==="car")renderCar()});
 $("vHome").onclick=function(){setView("home")};$("vCar").onclick=function(){nuovaCar=false;setView("car")};$("vCamp").onclick=function(){setView("camp")};$("vEur").onclick=function(){eurT=null;setView("eur")};
 
 try{var saved=localStorage.getItem("simcamp_lega");if(saved&&LEAGUES[saved])cur=saved}catch(e){}
@@ -1348,6 +1388,6 @@ var attesa=0;function fraPoco(){if(!attesa)attesa=requestAnimationFrame(function
 if(window.MutationObserver)new MutationObserver(fraPoco).observe(document.querySelector(".wrap"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});
 addEventListener("resize",fraPoco);
 function rinfresca(){if(view==="car")renderCar();if(view==="home")renderHome();if(view==="eur")renderEur();renderTabs();render();renderForze()}
-apriDB(function(){carica(function(w){if(w){W=w;collega();ORDER.forEach(function(id){vista[id]=Math.max(1,W.leghe[id].played)});infoSalva()}else nuovaStoria();rinfresca();setView("home")})});
+apriDB(function(){carica(function(w){if(w){W=w;collega();if(W.mio)cur=Carriera.trova(W,W.mio.n).id;ORDER.forEach(function(id){vista[id]=Math.max(1,W.leghe[id].played)});infoSalva()}else nuovaStoria();rinfresca();setView("home")})});
 })();
 </script>
