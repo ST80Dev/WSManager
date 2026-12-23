@@ -6,7 +6,7 @@ var Nazionali=(function(E){
 "use strict";
 var X=null; /* funzioni di World: gen, PIRAMIDI, RISERVE, classifica */
 /* t = turni con le loro settimane (due = andata e ritorno); dir = turni senza supplementari, subito rigori ("*" = tutti); neutro = oltre alla finale;
-   mu e campo = gol e fattore campo della prima serie (leagues.js) */
+   gen = tabellone semplice da 32 squadre; mu e campo = gol e fattore campo della prima serie (leagues.js) */
 var F={
   ITA:{p:"Italia",nome:"Coppa Italia",t:{PR:[9],T1:[10],T2:[12],OT:[22],QF:[32],SF:[35,42],FI:[46]},dir:["PR","T1","T2","OT","QF"],mu:1.25,campo:1.18},
   ENG:{p:"Inghilterra",nome:"FA Cup",t:{T1:[18],T2:[22],T3:[28],T4:[32],T5:[35],QF:[38],SF:[42],FI:[46]},neutro:["SF"],mu:1.29,campo:1.20},
@@ -15,6 +15,11 @@ var F={
   FRA:{p:"Francia",nome:"Coupe de France",t:{TR:[25],SE:[28],OT:[32],QF:[35],SF:[42],FI:[46]},dir:"*",mu:1.33,campo:1.20},
   POR:{p:"Portogallo",nome:"Taça de Portugal",t:{T3:[16],T4:[21],OT:[24],QF:[30],SF:[35,42],FI:[47]},mu:1.24,campo:1.21},
   NED:{p:"Olanda",nome:"KNVB Beker",t:{T1:[18],T2:[22],OT:[28],QF:[32],SF:[35],FI:[42]},mu:1.49,campo:1.23},
+  TUR:{p:"Turchia",nome:"Türkiye Kupası",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.30,campo:1.26},
+  BEL:{p:"Belgio",nome:"Coppa del Belgio",gen:1,t:{SE:[16],OT:[22],QF:[30],SF:[35,38],FI:[46]},mu:1.27,campo:1.23},
+  POL:{p:"Polonia",nome:"Puchar Polski",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.35,campo:1.29},
+  NOR:{p:"Norvegia",nome:"Coppa di Norvegia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.47,campo:1.31},
+  KSA:{p:"Arabia Saudita",nome:"King's Cup",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.35,campo:1.15},
   BRA:{p:"Brasile",nome:"Copa do Brasil",t:{T4:[9],T5:[13,16],OT:[28,30],QF:[32,35],SF:[45,46],FI:[49]},dir:"*",mu:1.24,campo:1.45},
   SMR:{p:"San Marino",nome:"Coppa Titano",t:{T1:[10,18],QF:[21,24],SF:[35,38],FI:[46]},mu:1.05,campo:1.05}};
 var TURNI={PR:"Turno preliminare",T1:"Primo turno",T2:"Secondo turno",T3:"Terzo turno",T4:"Quarto turno",T5:"Quinto turno",TR:"Trentaduesimi",SE:"Sedicesimi"};
@@ -26,7 +31,8 @@ var MINORI={
   ENG:["Altrincham","Eastleigh","Solihull Moors","Woking","Gateshead","Boreham Wood","Wealdstone","Braintree Town","Tamworth","Brackley Town","Hampton & Richmond","Maidstone United","Dorking Wanderers","Chelmsford City","Curzon Ashton","Weston-super-Mare","Slough Town","Hemel Hempstead Town","Spennymoor Town","Ebbsfleet United","AFC Fylde","Buxton","Chester","Marine"],
   FRA:["Le Puy","Cannes","Fleury 91","Versailles 78","Les Herbiers","Bourges","Bergerac","Granville","Saint-Malo","Avranches","Aubagne","Fréjus Saint-Raphaël","Épinal","Andrézieux"],
   POR:["Lusitano de Évora","Caldas","Amora","Sanjoanense","Leça","Vianense","1º de Dezembro","Louletano","Pevidém","São João de Ver","Paredes","Sintrense","Salgueiros","Lusitânia dos Açores"],
-  NED:["Quick Boys","Katwijk","Rijnsburgse Boys","Spakenburg","Koninklijke HFC","AFC Amsterdam","De Treffers","GVVV","HHC Hardenberg","ACV Assen","Excelsior Maassluis","Barendrecht","Noordwijk","Kozakken Boys","IJsselmeervogels","Hoek","RKAV Volendam","Gemert","Sparta Nijkerk","Harkemase Boys","Genemuiden","Kloetinge","Excelsior '31","ROHDA Raalte","VVSB","EVV Echt","Eemdijk","TEC Tiel","Staphorst","ADO '20"]};
+  NED:["Quick Boys","Katwijk","Rijnsburgse Boys","Spakenburg","Koninklijke HFC","AFC Amsterdam","De Treffers","GVVV","HHC Hardenberg","ACV Assen","Excelsior Maassluis","Barendrecht","Noordwijk","Kozakken Boys","IJsselmeervogels","Hoek","RKAV Volendam","Gemert","Sparta Nijkerk","Harkemase Boys","Genemuiden","Kloetinge","Excelsior '31","ROHDA Raalte","VVSB","EVV Echt","Eemdijk","TEC Tiel","Staphorst","ADO '20"],
+  TUR:["Bandırmaspor","Boluspor"],BEL:["Patro Eisden","RFC Liège","Francs Borains","Lokeren-Temse","Knokke","Virton","Olympic Charleroi","Houtvenne","Ninove","Tienen","Hoogstraten"],NOR:["Egersund","Moss","Åsane","Raufoss","Lysekloster"],KSA:["Al-Jabalain","Jeddah"]};
 var ESCLUSE={"San Marino Academy U22":1}; /* non ammessa alla coppa vera */
 
 function mesc(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -115,6 +121,9 @@ function sorteggia(W,c,t){
     else if(t==="T5"){q=v.concat(serie(W,c,0)).sort(forza);g=urne(q.slice(0,16),q.slice(16),r).map(function(x){return mesc(x,r)})}
     else g=t==="OT"||t==="QF"?coppie(mesc(v,r)):coppie(v);
     g=casa(I,g);
+  }else if(F[c].gen){ /* tabellone semplice: 32 squadre, la prima serie e le più forti fuori; chi è di serie inferiore gioca in casa */
+    q=v;if(!prima){q=tutte(W,c);q=q.concat(esterne(W,c,32-q.length,e,r))}
+    g=casa(I,coppie(mesc(q,r)),t==="FI"?0:1);
   }else{ /* SMR */
     q=t==="T1"?senza(tutte(W,c),e):t==="QF"?v.concat(e):v;g=casa(I,coppie(mesc(q,r)));
   }

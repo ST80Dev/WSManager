@@ -2,7 +2,7 @@
 // Uso: node dominio.js Olanda [storie=150] [scossa] [forma]      (gli ultimi due per provare valori diversi da quelli di leagues.js)
 "use strict";
 const S="../../src/",C=require(S+"coppe.js");C.nuovo=()=>{};const W=require(S+"world.js"),L=require(S+"leagues.js")(),F=require(S+"blasone.json").fuori,H=require("../blasone/storia.json"),E=require(S+"engine.js");
-const [,,p,N=150,sc,fo]=process.argv;for(const x in W.PIRAMIDI)if(x!==p)delete W.PIRAMIDI[x];
+const [,,p,N=150,sc,fo]=process.argv;const NF=require(S+"nazionali.js").F;for(const x in W.PIRAMIDI)if(x!==p){delete NF[W.PIRAMIDI[x].c];delete W.PIRAMIDI[x]}
 const id=W.PIRAMIDI[p].serie[0],m=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const u=m(a);return Math.sqrt(a.reduce((s,x)=>s+(x-u)**2,0)/(a.length-1))};
 if(sc)W.PIRAMIDI[p].serie.forEach(k=>L[k].scossa=+sc);if(fo)L[id].sigma=+fo;
 const rango=(a,b)=>{const k=Object.keys(a).filter(n=>n in b),r=x=>{const q={};k.slice().sort((i,j)=>x[j]-x[i]).forEach((n,i)=>q[n]=i);return q},u=r(a),v=r(b);return 1-6*k.reduce((s,n)=>s+(u[n]-v[n])**2,0)/(k.length*(k.length**2-1))};

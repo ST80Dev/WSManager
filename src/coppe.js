@@ -11,11 +11,11 @@ var SETT={Q1:[1,2],Q2:[3,4],Q3:[5,6],PO:[7,8],SP:[33,34],OT:[36,37],QF:[39,40],S
 /* gol e fattore campo tarati sulle 324 partite vere della fase campionato 2026-27 (coppe_test.js) */
 var MU=1.45,CAMPO=1.25;
 /* le nostre forze, ricavate dai campionati, schiacciano o allargano le grandi rispetto a ClubElo: correzione della distanza dalla media della lega, solo in Europa (si calcola con studi/europa/allungo.js 4) */
-var ALLUNGO={ENG:0.91,ITA:0.95,ESP:1.14,GER:1.05,FRA:1.19,POR:1.11,NED:1.12};
-var SIM={ENG:"Inghilterra",ITA:"Italia",ESP:"Spagna",GER:"Germania",FRA:"Francia",POR:"Portogallo",NED:"Olanda",SMR:"San Marino"};
+var ALLUNGO={ENG:0.91,ITA:0.95,ESP:1.14,GER:1.05,FRA:1.19,POR:1.11,NED:1.12,TUR:0.96,BEL:1.22,POL:1.68,NOR:1.28};
+var SIM={ENG:"Inghilterra",ITA:"Italia",ESP:"Spagna",GER:"Germania",FRA:"Francia",POR:"Portogallo",NED:"Olanda",TUR:"Turchia",BEL:"Belgio",POL:"Polonia",NOR:"Norvegia",SMR:"San Marino"};
 /* squadre iscritte davvero nel 2026-27, dove non coincidono con i posti usati dalla stagione dopo */
 var VERE={NED:6,POR:5};
-var RANGO={},NAZ={};D.naz.forEach(function(x,i){RANGO[x[0]]=i+1;NAZ[x[0]]=x[1]});NAZ.BRA="Brasile";
+var RANGO={},NAZ={};D.naz.forEach(function(x,i){RANGO[x[0]]=i+1;NAZ[x[0]]=x[1]});NAZ.BRA="Brasile";NAZ.KSA="Arabia Saudita";
 /* coppe nazionali (nazionali.js): stessi nomi, stesse funzioni, il codice della coppa è quello del paese */
 var NF=Naz.F;for(var cn_ in NF)NOMI[cn_]=NF[cn_].nome;for(var tn_ in Naz.TURNI)TURNI[tn_]=Naz.TURNI[tn_];
 /* spareggi di campionato (spareggi.js): codice "S" + lega, il turno è il suo nome */
@@ -30,7 +30,7 @@ function coef(eu,n,c){return Math.max(somma(eu.club[n]||[0]),0.2*somma(eu.naz[c]
 /* ---- squadre ---- */
 function indice(W){
   var o=Naz.indice(W,{});
-  for(var c in W.eu.est)W.eu.est[c].forEach(function(t){o[t.n]={t:t,c:c,rif:0}});
+  if(W.eu)for(var c in W.eu.est)W.eu.est[c].forEach(function(t){o[t.n]={t:t,c:c,rif:0}});
   return o;
 }
 function inEuropa(q){var f=X.inForma(q.t),k=ALLUNGO[q.c];if(k){var d=Math.max(0,E.forza(q.t)-q.rif)*(k-1);f.attAbs+=d;f.difAbs+=d}return f}

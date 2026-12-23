@@ -21,6 +21,11 @@ var PIRAMIDI={
   "Francia":{c:"FRA",serie:["FRA_1","FRA_2"]},
   "Portogallo":{c:"POR",serie:["POR_1","POR_2"]},
   "Olanda":{c:"NED",serie:["NED_1","NED_2"]},
+  "Turchia":{c:"TUR",serie:["TUR_1"]},
+  "Belgio":{c:"BEL",serie:["BEL_1"]},
+  "Polonia":{c:"POL",serie:["POL_1"]},
+  "Norvegia":{c:"NOR",serie:["NOR_1"]},
+  "Arabia Saudita":{c:"KSA",serie:["KSA_1"]},
   "Brasile":{c:"BRA",serie:["BRA_A","BRA_B"]},
   "San Marino":{c:"SMR",serie:["SMR"]}};
 var REGOLE={
@@ -31,6 +36,7 @@ var REGOLE={
   FRA_1:{giu:2,spar:"alta"}, FRA_2:{su:2,sfida:"FRA",giu:2,spar:"alta"},
   POR_1:{giu:2,spar:"bassa"}, POR_2:{su:2,sfida:"terza",giu:2,spar:"bassa",riserve:true},
   NED_1:{giu:2,spar:"alta",eu:true}, NED_2:{su:2,sfida:"NED",giu:0,riserve:true,entranoB:true},
+  TUR_1:{giu:3}, BEL_1:{giu:2}, POL_1:{giu:3}, NOR_1:{giu:2,spar:"alta"}, KSA_1:{giu:3},
   BRA_A:{giu:4}, BRA_B:{su:2,po:"BRA",giu:4}, SMR:{}};
 /* squadre B e loro prima squadra: non possono stare nella stessa serie, e non salgono nelle serie simulate */
 var RISERVE={"Real Sociedad B":"Real Sociedad","Celta Fortuna":"Celta Vigo","Barcelona B":"Barcelona","Real Madrid Castilla":"Real Madrid","Bilbao Athletic":"Athletic Bilbao","Sevilla Atlético":"Sevilla","Villarreal B":"Villarreal","Málaga B":"Málaga",
@@ -40,7 +46,8 @@ var RISERVE={"Real Sociedad B":"Real Sociedad","Celta Fortuna":"Celta Vigo","Bar
 /* club dello storico che non esistono più con quella società o quel nome: non risalgono */
 var SCOMPARSE=["Chievo","Pordenone","Portogruaro","Gallipoli","Virtus Lanciano","Feralpisalò","Bury","Rushden & Diamonds","Hereford United","Chester City","Grêmio Barueri","Guaratinguetá",
   "Ciudad de Murcia","Granada 74","Alicante","Lorca Deportiva","Lorca FC","Poli Ejido","Salamanca","Reus","Extremadura","Lleida","Xerez","Vecindario","Evian","Libourne-Saint-Seurin","Gazélec Ajaccio","CA Bastia","Arles-Avignon",
-  "Boavista","B-SAD","Naval 1º de Maio","Desportivo das Aves","União da Madeira","Maia","Marco","Vilafranquense","Cova da Piedade","Haarlem","Veendam"];
+  "Boavista","B-SAD","Naval 1º de Maio","Desportivo das Aves","União da Madeira","Maia","Marco","Vilafranquense","Cova da Piedade","Haarlem","Veendam",
+  "Gaziantepspor","Karabükspor","Bucaspor","Hacettepe","Kayseri Erciyesspor","Mersin İdman Yurdu","Orduspor","Manisaspor","Diyarbakırspor","Lokeren","Oostende","Mouscron","Roeselare","Brussels","Mons","Lierse","Amica Wronki","Dyskobolia"];
 
 function seme(){var s=Array.prototype.join.call(arguments,"|"),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1540483477);return (h^h>>>15)>>>0}
 function gen(W){return E.mulberry32(seme.apply(null,[W.seed,W.anno].concat(Array.prototype.slice.call(arguments,1))))}

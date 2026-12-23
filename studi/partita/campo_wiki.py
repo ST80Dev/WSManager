@@ -6,10 +6,10 @@ from scarica_storia import VOCI,testi,stagione,modelli_tab
 C=sys.argv[1].rstrip("/")+"/";P=[x for x in sys.argv[2:] if x.isalpha()];da=next((int(x) for x in sys.argv[2:] if x.isdigit()),2021)
 for lg in [k for k in VOCI if k[:3] in P]:
     X=json.load(open(C+lg+".json"));f=C+lg+"_ora.json"
-    if not os.path.exists(f):json.dump(modelli_tab(testi([f"{stagione(y)} {v}" for y in(2025,2026) for v in VOCI[lg]])),open(f,"w"))
+    if not os.path.exists(f):json.dump(modelli_tab(testi([f"{stagione(y,lg)} {v}" for y in(2025,2026) for v in VOCI[lg]])),open(f,"w"))
     X.update(json.load(open(f)));T=[0]*6
     for y in range(da,2027):
-        t=next((X[k] for k in(f"{stagione(y)} {v}" for v in VOCI[lg]) if k in X),"")
+        t=next((X[k] for k in(f"{stagione(y,lg)} {v}" for v in VOCI[lg]) if k in X),"")
         t=re.sub(r"<!--.*?-->","",t,flags=re.S);R={}
         for m in re.finditer(r"\|\s*match_(\w+?)_(\w+?)\s*=([^|\n]*(?:\[\[[^\]\n]*\]\][^|\n]*)?)",t):
             z=re.search(r"(\d+)\s*[–-]\s*(\d+)",re.sub(r"\[\[[^|\]]*\|","",m[3]))

@@ -3,14 +3,19 @@
 import json,os
 Q=os.path.dirname(os.path.abspath(__file__))+'/'
 S=json.load(open(Q+'storia_eu.json',encoding='utf8'));S.update(json.load(open(Q+'classifiche.json',encoding='utf8')))
-PAESI=("ESP","GER","FRA","POR","NED") # POR e NED: scaricati con scarica_storia.py
+PAESI=("ESP","GER","FRA","POR","NED","TUR","BEL","POL","NOR","KSA") # da POR in poi: scaricati con scarica_storia.py
 ALIAS={"Betis":"Real Betis","Celta":"Celta Vigo","Celta de Vigo":"Celta Vigo","Deportivo A Coruña":"Deportivo La Coruña","RC Deportivo":"Deportivo La Coruña","Gimnàstic de Tarragona":"Gimnàstic","Racing":"Racing Santander","Recreativo Huelva":"Recreativo",
  "Bayern Munich":"Bayern München","Bayern Munich II":"Bayern München II","1860 Munich":"1860 München","1899 Hoffenheim":"TSG Hoffenheim","FSV Mainz 05":"Mainz 05","LR Ahlen":"Rot Weiss Ahlen","SC Paderborn 07":"SC Paderborn","SV Darmstadt 98":"Darmstadt 98","SV Wehen Wiesbaden":"Wehen Wiesbaden","SpVgg Greuther Fürth":"Greuther Fürth",
  "Clermont Foot":"Clermont","SC Bastia":"Bastia","Stade Reims":"Reims","FC Gueugnon":"Gueugnon","Évian":"Evian","Bourg-Péronnas":"Bourg-en-Bresse"}
 # nomi diversi della stessa squadra negli anni, per paese (lo stesso nome può valere altrove). Il nome tenuto è quello già usato nelle coppe
 ALIAS_P={"POR":{"AFS":"AVS","Estoril Praia":"Estoril","Vitória de Guimarães":"Vitória Guimarães","Vitória de Guimarães B":"Vitória Guimarães B","Vitória de Setúbal":"Vitória Setúbal","Belenenses SAD":"B-SAD","Aves":"Desportivo das Aves","Sp. Covilhã":"Sporting da Covilhã","Real":"Real SC"},
  "NED":{"ADO":"ADO Den Haag","AGOVV Apeldoorn":"AGOVV","Almere City FC":"Almere City","FC Omniworld":"Almere City","Omniworld":"Almere City","BV Veendam":"Veendam","Cambuur Leeuwarden":"Cambuur","SC Cambuur":"Cambuur","Excelsior Rotterdam":"Excelsior","HFC Haarlem":"Haarlem","Heracles":"Heracles Almelo","Jong Utrecht":"Jong FC Utrecht","MVV":"MVV Maastricht","N.E.C.":"NEC","NEC Nijmegen":"NEC","NAC":"NAC Breda","Oss":"TOP Oss","PSV":"PSV Eindhoven","RBC":"RBC Roosendaal","RKC":"RKC Waalwijk","Roda JC":"Roda JC Kerkrade","Sparta":"Sparta Rotterdam","Stormvogels Telstar":"Telstar","Vitesse Arnhem":"Vitesse","Zwolle":"PEC Zwolle","FC Zwolle":"PEC Zwolle",
-  **{"FC "+x:x for x in("Den Bosch","Dordrecht","Eindhoven","Emmen","Groningen","Twente","Utrecht","Volendam")}}}
+  **{"FC "+x:x for x in("Den Bosch","Dordrecht","Eindhoven","Emmen","Groningen","Twente","Utrecht","Volendam")}},
+ "TUR":{"Akhisar Belediyespor":"Akhisarspor","BB Erzurumspor":"Erzurumspor","Hacettepe Spor":"Hacettepe","Kardemir Karabükspor":"Karabükspor","MKE Ankaragücü":"Ankaragücü","Mersin İdmanyurdu":"Mersin İdman Yurdu","Osmanlıspor":"Ankaraspor","Çaykur Rizespor":"Rizespor","İstanbul B.B.":"Başakşehir","İstanbul Başakşehir":"Başakşehir"},
+ "BEL":{"Union SG":"Union Saint-Gilloise","Waasland-Beveren":"Beveren","Germinal Beerschot":"Beerschot","Dender EH":"Dender","Excel Mouscron":"Mouscron","Mouscron-Péruwelz":"Mouscron","Molenbeek Brussels Strombeek":"Brussels"},
+ "POL":{"KS Cracovia":"Cracovia","Legia Warsaw":"Legia","Polonia Warsaw":"Polonia Warszawa","Dyskobolia Grodzisk":"Dyskobolia","Bruk-Bet Termalica Nieciecza":"Bruk-Bet Termalica","Nieciecza":"Bruk-Bet Termalica"},
+ "NOR":{"Ham-Kam":"HamKam","KFUM Oslo":"KFUM","Sarpsborg 08":"Sarpsborg","Odd Grenland":"Odd"},
+ "KSA":{"Al-Qadisiyah":"Al-Qadsiah"}}
 T={}
 for k,v in S.items():
     if k[:3] not in PAESI or not v:continue
