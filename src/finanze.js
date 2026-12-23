@@ -53,7 +53,13 @@ function stipendio(g,L,sce){var v=mercato().base(g.v)/1e6,x=.9e6*Math.pow(v,v>=1
 function LEV(L){return ROSA().LIV(L.level)}
 function MAN(){return typeof module!=="undefined"?require("./manager.js"):Manager}
 function ROSA(){return typeof module!=="undefined"?require("./rosa.js"):Rosa}
-function stipendi(W,LEGHE){var R=W.rose&&W.rose[W.mio.n],q=squadra(W);return R?R.g.reduce(function(a,g){return a+stipendio(g,LEGHE[q.id],W.mio.fin&&W.mio.fin.sce)},0):0}
+/* gli stipendi seguono la gerarchia (deciso dall'utente): i primi tre della rosa prendono di più, dal dodicesimo si scende in fretta, dal ventunesimo pochissimo. Il totale di una rosa normale resta quello di prima.
+   Con lo stesso metro per tutti, vendere le ultime cinque riserve faceva risparmiare il 10% degli stipendi, e la rosa corta conveniva sempre */
+var GERARCHIA=[[3,1.45],[11,1.2],[16,.75],[20,.4],[99,.2]];
+function stipendi(W,LEGHE){
+  var R=W.rose&&W.rose[W.mio.n],q=squadra(W);if(!R)return 0;
+  return R.g.map(function(g){return stipendio(g,LEGHE[q.id],W.mio.fin&&W.mio.fin.sce)}).sort(function(a,b){return b-a}).reduce(function(s,x,i){var k=0;while(i>=GERARCHIA[k][0])k++;return s+x*GERARCHIA[k][1]},0);
+}
 function gestione(W,LEGHE){return log(LEGHE[squadra(W).id].level,LIV,GEST)*(inEuropa(W)?1.25:1)}
 
 /* ---- stadio ---- */
