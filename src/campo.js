@@ -588,13 +588,13 @@ function misura(W,n){
   var t=null,id;for(id in W.leghe)W.leghe[id].teams.forEach(function(x){if(x.n===n)t=x});var R=rosaDi(W,n);if(!t||!R)return;
   var x=Rosa.forzaPiena(R),d=R.d||[0,0];t.attAbs=x.attAbs+d[0];t.difAbs=x.difAbs+d[1];t.qr=x.qr;t.qualAbs=(t.attAbs+t.difAbs)/2+x.qr;
 }
-/* il giocatore id passa dalla squadra da alla squadra a. Le squadre del computer restano con lo stesso numero di uomini: chi vende promuove un giovane, chi compra lascia andare il più debole del ruolo.
+/* il giocatore id passa dalla squadra da alla squadra a. Le squadre del computer restano con lo stesso numero di uomini: chi vende promuove un giovane (la squadra dell'utente solo con vivaio), chi compra lascia andare il più debole del ruolo.
    Le rose sono oggetti nuovi, perché i calcoli del giorno sono legati al vecchio. La squadra dell'utente cambia forza subito; le altre rendono di più o di meno fino all'estate */
-function passa(W,id,da,a){
+function passa(W,id,da,a,vivaio){
   var D=rosaDi(W,da),A=rosaDi(W,a),T={},l,io=W.mio&&W.mio.n,g=D&&D.g.filter(function(x){return x.id===id})[0];if(!g||!A||da===a)return false;
   for(l in W.leghe)W.leghe[l].teams.forEach(function(t){if(t.n===da||t.n===a)T[t.n]={t:t,id:l}});
   function nuova_(R,n,f){var o={};for(var k in R)o[k]=R[k];o.g=f(R.g.slice());if(o.f)o.f={m:o.f.m,t:o.f.t.map(function(x){return x&&o.g.some(function(y){return y.id===x})?x:""})};o.g.sort(function(x,y){return "PDCA".indexOf(x.r)-"PDCA".indexOf(y.r)});W.rose[n]=o;return o}
-  nuova_(D,da,function(G){G=G.filter(function(x){return x!==g});if(da!==io){var b=Mercato.livello(T[da].t,D),s=Rosa.AMPV(b),r=World.gen(W,"promosso",id);G.push(Rosa.arrivo({g:G,paese:D.paese},g.r,Math.max(9,b-2*s+.6*s*Rosa.gauss(r)),true,r,g.l&&g.l[0]))}return G});
+  nuova_(D,da,function(G){G=G.filter(function(x){return x!==g});if(da!==io||vivaio){var b=Mercato.livello(T[da].t,D),s=Rosa.AMPV(b),r=World.gen(W,"promosso",id);G.push(Rosa.arrivo({g:G,paese:D.paese},g.r,Math.max(9,b-2*s+.6*s*Rosa.gauss(r)),true,r,g.l&&g.l[0]))}return G});
   nuova_(A,a,function(G){if(a!==io){var w=G.filter(function(x){return x.r===g.r}).sort(function(x,y){return x.v-y.v})[0];if(w)G=G.filter(function(x){return x!==w})}G.push(g);return G});
   if(io===da||io===a)misura(W,io);[da,a].forEach(function(n){giorno(W.rose[n],T[n].t,diCoppa(W,T[n].id,W.pr))});return true;
 }
