@@ -111,12 +111,12 @@ function campo(ru,q){const br=q<2;let c=poly([P(-PX-6,-PY-6),P(PX+6,-PY-6),P(PX+
 /* piano verticale girato: g = angolo rispetto al lato lungo; dentro si disegna in metri, x lungo il piano e y in giù */
 const piano=(x,y,z,g,c)=>{const[a,b]=P(x,y,z).split(','),p=Math.cos(g),t=Math.sin(g);return`<g transform="matrix(${(p*CT-t*ST).toFixed(3)} ${((p*ST+t*CT)*KY).toFixed(3)} 0 ${KZ} ${a} ${b})">${c}</g>`};
 /* luci: 1 lampioni di legno, 2 fari su palo, 3 torri, 4 torri da TV con l'alone. Guardano il centro del campo: quelle davanti si vedono da dietro */
-function luce(x,y,h,q){const[a,b]=P(x,y,h).split(',').map(Number),dietro=y>0,g=x*y>0?-.75:.4,R=q>3?3:2,C=q<2?2:q>3?4:3,n=q<3?1:R,w=C*3.6+.8,A=n*3.6+.8;let c='';
+function luce(x,y,h,q,z0){const[a,b]=P(x,y,h).split(',').map(Number),dietro=y>0,g=x*y>0?-.75:.4,R=q>3?3:2,C=q<2?2:q>3?4:3,n=q<3?1:R,w=C*3.6+.8,A=n*3.6+.8;let c='';
  P(x,y,h+A+2);
  if(dietro){c=`<rect x="${-w/2}" y="${-A}" width="${w}" height="${A}" rx=".5" fill="${q<2?'#5b3f26':'#3f484d'}"/><path d="M${-w/2} ${-A}h${w}" stroke="#fff3b8" stroke-width=".9"/>`;for(let i=0;i<C;i++)for(let k=0;k<n;k++)c+=`<rect x="${-w/2+.9+i*3.6}" y="${-A+1.1+k*3.6}" width="2.6" height="2.4" rx=".4" fill="${q<2?'#7a5636':'#69757b'}"/>`;c+=`<path d="M0 0V${-A}" stroke="#8d979b" stroke-width="1"/>`}
  else{c=`<rect x="${-w/2}" y="${-A}" width="${w}" height="${A}" rx=".5" fill="${q<2?'#6b4a2c':'#59636a'}"/>`;for(let i=0;i<C;i++)for(let k=0;k<n;k++)c+=`<circle cx="${-w/2+2.2+i*3.6}" cy="${-A+2.2+k*3.6}" r="1.4" fill="#fff3b8"/>`}
  const al=q>3?`<ellipse cx="${a+(dietro?(x<0?4:-4):0)}" cy="${b-A*KZ/2-(dietro?3:0)}" rx="${w*.8}" ry="${A*.85}" fill="#fff8cf" opacity=".4"/>`:'';
- return`<g data-e="luc"><rect x="${a-9}" y="${b-10}" width="18" height="${Math.max(20,h*KZ+12)}" fill="#fff" fill-opacity="0"/>${al}${line([P(x,y),P(x,y,h)],q<2?'#6b4a2c':'#7d868a',q<2?1:q>3?2:1.4)}${piano(x,y,h,g,c)}</g>`}
+ return`<g data-e="luc"><rect x="${a-9}" y="${b-10}" width="18" height="${Math.max(20,(h-z0)*KZ+12)}" fill="#fff" fill-opacity="0"/>${al}${line([P(x,y,z0),P(x,y,h)],q<2?'#6b4a2c':'#7d868a',q<2?1:q>3?2:1.4)}${piano(x,y,h,g,c)}</g>`}
 /* tabellone nell'angolo, in diagonale, rivolto al centro del campo */
 function tab(x,y,z,ru){const h=6+S.x.tab*2,b=h*2,g=x<0?-.75:.5,p=Math.cos(g)*b/3,t=Math.sin(g)*b/3,c=ru?'#6b4a2c':'#59636a';P(x,y,z+h+3);
  return line([P(x-p,y-t,0),P(x-p,y-t,z)],c,1.3)+line([P(x+p,y+t,0),P(x+p,y+t,z)],c,1.3)+piano(x,y-1,z,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#a87343':'#3b4148'}"/>`)+piano(x,y,z,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#2f4a3a':'#0b120e'}" stroke="${ru?'#a87343':'#59636a'}" stroke-width=".9"/><text y="${-h*.2}" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="${h*.8}" fill="${ru?'#f7f7ee':'#FFD23F'}">2-1</text>`)}
@@ -139,10 +139,13 @@ function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const
  davanti+=bar(-PX-2,yS+7,S.x.bar);
  if(S.x.neg){let z='';const x0=8;for(let i=0;i<S.x.neg;i++)z+=banco(x0+(i-(S.x.neg-1)/2)*11,yS+8,S.c[0],'');davanti+=tocca('neg',z,x0+4,yS+12,S.x.neg*12+8,20)}else davanti+=vuoto('neg',12,yS+12,'NEGOZI');
  davanti+=spogliatoi(PX-9,yS+5,S.x.spg);
- let o='';const q=S.x.luc,lh=(ru?[0,15,19,24,28]:[0,22,24,27,31])[q]+(ru?0:Math.max(0,m.t.top-10)),lx=PX+(alto?m.t.out:14),la1=luce(Math.max(xO-2,-lx-(alto?0:6)),yN-3,lh,q)+luce(lx+(alto?0:4),yN-6,lh,q),la2=alto?'':luce(-lx,yS,lh,q)+luce(lx,yS,lh,q);
+ let o='';const q=S.x.luc,lh=(ru?[0,15,19,24,28]:[0,22,24,27,31])[q]+(ru?0:Math.max(0,m.t.top-10)),/* sul bordo dell'ultima fila se gli angoli ci sono, altrimenti a terra nell'angolo, accanto alle tribune */
+ bordo=(sx,sy,a)=>{const A=m[sy<0?'t':'d'],C=m[sx<0?'o':'e'],t=a/(Math.PI/2),d=A.out*(1-t)+C.out*t;return[sx*(PX+d*Math.sin(a)),sy*(PY+d*Math.cos(a)),A.top*(1-t)+C.top*t]},
+ faro=(sx,sy)=>{if(!S.l.a.p)return sy<0?luce(sx<0?-PX-3:PX+9,-PY-13,lh,q,0):luce(sx*(PX+9),PY+9,lh,q,0);const[x,y,z]=bordo(sx,sy,sy<0?.4:.8);return luce(x,y,z+[0,10,11,13,15][q],q,z-1)},
+ la1=faro(-1,-1)+faro(1,-1),la2=faro(-1,1)+faro(1,1);
  o+=campo(ru,S.x.cam)+la1+'<!--tab-->'+angolo(AN[1])+lato('t');
  /* con gli angoli costruiti sta dietro l'ultima fila, altrimenti a terra nell'angolo */
- const ta=(k,i)=>{const g=S.l.a.p,d=g?Math.min(m.t.out,m[k].out)*.74+1:11,x=(k==='o'?-1:1)*(PX+d),y=-PY-d,z=g?Math.min(m.t.top,m[k].top)+3:6;return i?tocca('tab',tab(x,y,z,ru),x,y,24,26+z*KZ):vuoto('tab',x,y,'TABELLONE')};
+ const ta=(k,i)=>{const n=k==='o'?-1:1,[x,y,z]=S.l.a.p?bordo(n,-1,1.05).map((v,i)=>i<2?v*1.01:v+2):[n*(PX+12),-PY-11,6];return i?tocca('tab',tab(x,y,z,ru),x,y,24,26+z*KZ):vuoto('tab',x,y,'TABELLONE')};
  const tb=ta('o',S.x.tab)+(S.x.tab>2?ta('e',1):'');if(S.l.a.p)o=o.replace('<!--tab-->',tb);else o+=tb;
  o+=lato('o')+angolo(AN[0])+angolo(AN[3])+lato('e')+lato('d')+angolo(AN[2])+la2;
  if(S.lav.some(x=>x.k==='x'))davanti+=gru(P(xE-14,yS+18,0));
