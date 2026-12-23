@@ -34,7 +34,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
   - Stipendi: 0,9 x (valore per sola bravura, in milioni)^0,65 per giocatore, esponente 0,75 sotto il milione. Media di Serie A circa 93 milioni, B 21 (veri: 100 e 20).
   - Retrocessa: ogni stipendio scende verso 1,5 volte quello tipico della serie, mai sotto il 60%.
   - Costi di gestione: fissi dal livello della lega (A 14 milioni, B 3,5), +25% con le coppe europee.
-  - Cassa iniziale: 22% degli stipendi di un anno.
+  - Cassa iniziale: 22% degli stipendi di un anno, da 7% a 37% secondo la salute dei conti del club (nascosta, cambia ogni tre anni), +8% se il progetto è puntare in alto; la salute sposta anche lo sponsor (±5% degli stipendi). Deciso dall'utente il 23 dicembre 2026, `src/manager.js`.
 - **Anno tipo** (ricavi, costi, utile in milioni): Inter 224, 221, 3; Bologna 140, 133, 7; Lecce 53, 49, 3; Modena 52, 49, 3. Senza coppe europee.
   - Osservatori: spesa scelta dall'utente nella scheda Società, da 0 a 50 milioni l'anno, uguale per tutti i club (`osservatori`, effetto in `docs/MERCATO.md`).
 - **Biglietti** (`vendi`): 2 x tifosi persone con disponibilità diverse confrontano qualità e prezzo di ogni fascia e scelgono, o restano a casa. Prezzo giusto = prezzo della lega (A 20 euro) x qualità: suite 7, poltronissime 2,2, distinti e angoli 1,25, curve 0,8, 2° anello 0,75, 3° 0,55; nel primo anello x 0,5 sui gradoni scoperti, +0,2 con i sedili, +0,3 con la copertura.

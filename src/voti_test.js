@@ -1,5 +1,5 @@
 // Prove dei voti in partita. Uso: node voti_test.js [partite=40]
-"use strict";
+"use strict";require("./manager.js").auto.si=true;
 const World=require("./world.js"),C=require("./carriera.js"),Rosa=require("./rosa.js"),L=require("./leagues.js")(),F=require("./blasone.json").fuori,Stat=require("./partita_stat.js");
 const N=+(process.argv[2]||40),cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,c)=>{console.log((c?"ok  ":"KO  ")+n);if(!c)ko++},m=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>Math.sqrt(m(a.map(x=>(x-m(a))**2)));
 const bl={};let err="",sub=[],tit=[],sc={},rp=[],mosse=0,tot=0,sv=0,vint=[],pers=[],marc=[],inp=[],salti=0;

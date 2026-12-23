@@ -1,6 +1,6 @@
 // Una carriera salvata con una versione precedente si apre, riceve ciò che manca e va avanti.
 // Il salvataggio vecchio si ricava da uno nuovo: rose da 20 senza lati né secondo reparto, partita in corso senza lati, niente Portogallo e Olanda.
-"use strict";
+"use strict";require("./manager.js").auto.si=true;
 const World=require("./world.js"),C=require("./carriera.js"),L=require("./leagues.js")(),F=require("./blasone.json").fuori;
 let ko=0;const cl=x=>JSON.parse(JSON.stringify(x)),dice=(ok,t)=>{if(!ok)ko++;console.log((ok?"ok  ":"NO  ")+t)};
 for(const [sq,sett,live] of [["Lecce",0,0],["Inter",6,1],["Bahia",10,0]]){

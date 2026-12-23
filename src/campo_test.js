@@ -1,5 +1,5 @@
 // Prove di chi è in campo: cambi, cartellini, infortuni, ripresa da salvataggio. Uso: node campo_test.js
-"use strict";
+"use strict";require("./manager.js").auto.si=true;
 const S="./", World=require(S+"world.js"),C=require(S+"carriera.js"),L=require(S+"leagues.js")(),F=require(S+"blasone.json").fuori;
 const cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,c)=>{console.log((c?"ok  ":"KO  ")+n);if(!c)ko++};
 const a=World.nuovo(L,F,21);C.scegli(a,L,"Inter");let b=cl(a),err="",gare=0,eu=0,ce={},prop=0,som=0;
