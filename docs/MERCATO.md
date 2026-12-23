@@ -108,6 +108,7 @@ La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 - `Campo.passa` sposta un giocatore: la forza dell'utente cambia subito; chi vende promuove un giovane e resta più debole fino all'estate; chi compra lascia andare il più debole del ruolo.
 - **Vendita forzata**: cassa sotto zero alla fine di due finestre di fila, la società vende a 0,8 il giocatore più economico che copre il debito.
 - **Quanto si può spendere**: il Mercato mostra `Finanze.margine`, non la cassa, perché TV e sponsor entrano a inizio stagione ma servono per gli stipendi. È una riserva da spendere una volta sola, non un utile annuo. Scheda e filtro «Alla mia portata» contano anche lo stipendio del nuovo fino a fine stagione (`Affari.ingaggio`, con la stima, per non rivelare il valore vero). È un avviso: si può spendere di più se poi si vende.
+- **Costo del primo anno** (chiesto dall'utente): in lista, sotto il prezzo, lo stipendio in più fino a fine stagione; nella scheda la somma.
 - **Trasferimenti**: i passaggi dell'utente e, dalla seconda stagione, quelli estivi più importanti delle altre squadre.
 
 ### Prova con il bilancio nuovo (tre stagioni, giocatori reali)

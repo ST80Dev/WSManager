@@ -116,7 +116,8 @@ function concorrenza(W){
 function resta(W,g){if(stato(W).tra.some(function(x){return x.id===g.id&&x.k===quale(W)&&x.a===W.mio.n}))return "Appena acquistato: si può vendere dalla prossima finestra";return "";}
 /* chi comprerebbe g: club per cui sarebbe un titolare o quasi, i più vicini al suo livello. Restituisce i nomi dal più adatto */
 function interessati(W,C,g,r){
-  var o=[];for(var n in C){var c=C[n];if(n===W.mio.n||c.R.b===1)continue;var d=(pretesa(g,c.amp)-c.b)/c.amp;if(d>1.45||d<-1.3)continue;
+  var o=[];if(g.z)return o; /* nessuno compra chi sta per ritirarsi */
+  for(var n in C){var c=C[n];if(n===W.mio.n||c.R.b===1)continue;var d=(pretesa(g,c.amp)-c.b)/c.amp;if(d>1.45||d<-1.3)continue;
     o.push({n:n,s:Math.abs(d)+(c.id.slice(0,3)===C[W.mio.n].id.slice(0,3)?0:.5)+.9*r()})}
   return o.sort(function(a,b){return a.s-b.s}).map(function(x){return x.n});
 }

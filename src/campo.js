@@ -117,7 +117,7 @@ function noto(W,g){return .6*precisione(W)}
 function scosta(W,g){return Mercato.stima(g,noto(W,g)).v-g.v}
 /* un giocatore come lo mostra la pagina, con la stima al posto del valore vero */
 function vista(W,g,eu,lega,pg){var k=noto(W,g),q=Mercato.stima(g,k);return {id:g.id,n:g.n,naz:g.naz,eta:g.eta,r:g.r,r2:g.r2||"",l:g.l||"",v:q.v,lo:q.lo,hi:q.hi,euro:Mercato.valore(g),spinta:Mercato.spinta(g),a:Mercato.carte(g,q,k),oggi:Math.round(Rosa.oggi(g,g.r))+q.v-g.v,cond:Rosa.condizione(g),morale:g.m,umore:Rosa.parolaMorale(g.m),
-      media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,mom:g.s&&g.s[4]||0,ass:g.s&&g.s[3]||0,porta:g.r==="P"?(g.p||[0,0,0,0]).slice():null,gialli:g.y||0,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g,eu)}}
+      media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,mom:g.s&&g.s[4]||0,ass:g.s&&g.s[3]||0,porta:g.r==="P"?(g.p||[0,0,0,0]).slice():null,gialli:g.y||0,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g,eu),z:g.z||0}}
 
 /* ---- una squadra in campo ---- */
 /* formazione e forza del giorno, calcolate alla vigilia e usate una volta sola quando si gioca */
@@ -618,12 +618,14 @@ function mezza(W,LEGHE,esito,v){
   var s=W.sett+1;if(s>World.SETT)return;coppa(W,s);if(!World.inData(W,2*s).length&&!Spareggi.inCorso(W,2*s))return;
   inData(W,LEGHE,2*s,esito,v,function(){World.mezza(W,LEGHE,esito)});
 }
+var RITIRI=20; /* settimana in cui si annunciano i ritiri di fine stagione */
 /* una settimana del mondo con le rose: prende il posto di World.settimana. esito e v: partita dell'utente nel fine settimana */
 function settimana(W,LEGHE,esito,v){
   if(!W.rose)return World.settimana(W,LEGHE,esito);
   if(W.sett>=World.SETT)return false;
   var s=W.sett+1;mezza(W,LEGHE);prepara(W,2*s+1);
   inData(W,LEGHE,2*s+1,esito,v,function(){World.settimana(W,LEGHE,esito)});
+  if(W.sett===RITIRI)for(var n in W.rose)Rosa.annuncia(W.rose[n],World.gen(W,"ritiri",n));
   if(W.sett%Mercato.OGNI===0)Mercato.rivaluta(W);
   return true;
 }
