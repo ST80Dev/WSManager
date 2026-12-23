@@ -1,6 +1,6 @@
 # Finanze
 
-Disegno chiuso con l'utente il 22 dicembre 2026. Cassa e stadio sono scritti nel gioco (23 dicembre 2026, vedi «Nel gioco»); acquisti, cessioni, rifiuti e vendita forzata no. Le regole valgono, le cifre sono di partenza e vanno tarate.
+Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026: cassa e stadio (vedi «Nel gioco»), acquisti, cessioni, rifiuti e vendita forzata (`src/affari.js`, dettagli in `docs/MERCATO.md`). Le regole valgono, le cifre sono di partenza e vanno tarate.
 
 ## Decisioni dell'utente
 - È un manageriale, non un gioco finanziario: le finanze servono solo ad avere un **budget per gli acquisti** e a gestire **stadio e merchandising**, che pesano molto più del vero, al posto di altre entrate reali.
