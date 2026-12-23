@@ -144,17 +144,16 @@ function tab(n,x,y,z,appeso,ru,i){const h=6+Math.max(1,i)*2,b=h*2,g=n<0?-.6:.35,
  if(!i)return`<g data-e="tab">${area}<circle cx="${a}" cy="${w}" r="3.6" fill="#fff" opacity=".85"/><path d="M${a-1.9} ${w}h3.8M${a} ${w-1.9}v3.8" stroke="#2f5a34" stroke-width="1"/><text x="${a}" y="${w+7.5}" text-anchor="middle" font-family="Oswald,sans-serif" font-size="3.6" fill="#2b3328">TABELLONE</text></g>`;
  const e=appeso?[v+h,z]:[z,v],pali=[-1,1].map(s=>line([P(x+s*p,y+s*t,e[0]),P(x+s*p,y+s*t,e[1])],c,appeso?.8:1.3)).join('');
  return`<g data-e="tab">${area}${pali}${piano(x,y-1,v,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#a87343':'#3b4148'}"/>`)}${piano(x,y,v,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#2f4a3a':'#0b120e'}" stroke="${ru?'#a87343':'#59636a'}" stroke-width=".9"/><text y="${-h*.2}" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="${h*.8}" fill="${ru?'#f7f7ee':'#FFD23F'}">2-1</text>`)}</g>`}
-/* etichetta col costo su ciò che si può migliorare: segni = {elemento o lato: {s: "si" subito, "cassa" mancano i soldi, "no" manca un requisito, "lav" lavori in corso, t: costo o settimane}}; niente etichetta = già al massimo */
-function segno(k,p){const v=S.segni[k];if(!v)return'';let[a,b]=p.split(',').map(Number);const[f,c,e]={si:['#0B7A4B','#fff','#fff'],cassa:['#fff','#B3261E','#B3261E'],no:['#6f7671','#fff','#fff'],lav:['#C77700','#fff','#fff']}[v.s],w=v.t.length*2.05+9.6,x=a-w/2,q=x+4;
- B[0]=Math.min(B[0],x);B[2]=Math.max(B[2],x+w);
- return`<g data-${L[k]?'l':'e'}="${k}"><rect x="${x-2}" y="${b-7}" width="${w+4}" height="14" fill="#fff" fill-opacity="0"/><rect x="${x}" y="${b-3.6}" width="${w}" height="7.2" rx="3.6" fill="${f}" stroke="${e}" stroke-width=".8"/><path d="${v.s==='lav'?`M${q-1.2} ${b-1.6}h2.4l-2.4 3.2h2.4z`:`M${q} ${b+1.8}v-3.5M${q-1.5} ${b-.2}l1.5 -1.6l1.5 1.6`}" fill="none" stroke="${c}" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/><text x="${q+2.6}" y="${b+1.7}" font-family="Oswald,sans-serif" font-weight="600" font-size="4.8" fill="${c}">${v.t}</text></g>`}
-function segnalini(m,yS,q,bordo,tb){const o=[],w=[0,8,12,16,19][S.x.bar],n=S.x.neg,giu=p=>{const[a,b]=p.split(',').map(Number);return a+','+(b+9.5)};
- for(const k of['t','d','o','e']){const g=m[k].a[0];if(S.l[k].p)o.push(segno(k,pt(k,m[k].h*(k==='t'?.5:k==='d'?-.35:.3),g.d+g.D*.5,(g.z0+g.z1)/2)));else{const[a,b]=pt(k,0,D0+3.5,0).split(',').map(Number);o.push(segno(k,a+','+(b+9)))}}
+/* segnalino su ciò che si può migliorare: segni = {elemento o lato: "si" si può migliorare, anche se oggi mancano soldi o requisiti, "lav" lavori in corso}; niente segno = già al massimo */
+function segno(k,p){const v=S.segni[k];if(!v)return'';const[a,b]=p.split(',').map(Number),f={si:'#0B7A4B',lav:'#E08A00'}[v],R=4.3;
+ return`<g data-${L[k]?'l':'e'}="${k}"><circle cx="${a}" cy="${b}" r="8" fill="#fff" fill-opacity="0"/><circle cx="${a}" cy="${b}" r="${R}" fill="${f}" stroke="#fff" stroke-width="1.1"/><path d="${v==='lav'?`M${a-1.7} ${b-2}h3.4l-3.4 4h3.4z`:`M${a} ${b+2.3}v-4.4M${a-2} ${b-.2}l2 -2.1l2 2.1`}" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+function segnalini(m,yS,q,bordo,tb){const o=[],w=[0,8,12,16,19][S.x.bar],n=S.x.neg;
+ for(const k of['t','d','o','e']){const g=m[k].a[0];if(S.l[k].p)o.push(segno(k,pt(k,m[k].h*(k==='t'?.5:k==='d'?-.35:.3),g.d+g.D*.5,(g.z0+g.z1)/2)))}
  o.push(segno('a',S.l.a.p?pa(AN[0],.8,m.t.a[0].d+m.t.a[0].D*.5,(m.t.a[0].z0+m.t.a[0].z1)/2):P(PX+3,-PY-6,0)));
  o.push(segno('cam',P(0,0,0)),segno('bar',P(-PX-2+w/2,yS+7,S.x.bar>3?15:10)),segno('spg',P(PX-9+[8,10,13,15][S.x.spg]/2,yS+5,S.x.spg>2?13:10)));
- o.push(segno('neg',n?P(12,yS+8,10):giu(P(12,yS+12,0))));
+ if(n)o.push(segno('neg',P(12,yS+8,10)));
  const cop=S.x.tet||S.l.t.p&&S.l.t.c;if(cop){const[d,z]=gronda('t',m);o.push(segno('luc',pt('t',-m.t.h*.35,d,z+1)))}else o.push(segno('luc',P(...q)));
- const x=/data-e="tab"><rect x="([-\d.]+)" y="([-\d.]+)"/.exec(tb);if(x)o.push(segno('tab',S.x.tab?(+x[1]+11)+','+(+x[2]+1):(+x[1]+(S.l.a.p?11:10))+','+(+x[2]+(S.l.a.p?23:25.5))));
+ if(S.x.tab||S.l.a.p){const x=/data-e="tab"><rect x="([-\d.]+)" y="([-\d.]+)"/.exec(tb);if(x&&S.x.tab)o.push(segno('tab',(+x[1]+19)+','+(+x[2]+2)))}
  return o.join('')}
 function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const N=posti(),ru=N<3500,gr=N>=20000,alto=['t','d','o','e'].some(k=>S.l[k].r>1),oo=k=>S.l[k].p?m[k].out:14;
  KY=alto?.8:.66;KZ=alto?.6:.75;B=[1e9,1e9,-1e9,-1e9];
