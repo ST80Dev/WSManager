@@ -78,8 +78,8 @@ F("CRO_1","quattro","HNL","Croazia","ITA",1.3,1.25,Z(0,1,2,4),10,9); // fattore 
 F("SUI_1","tregiri","Super League","Svizzera","ENG",1.5,1.24,Z(0,1,2,4),12,11);
 F("SWE_1","poule","Allsvenskan","Svezia","ENG",1.4,1.23,Z(0,1,2,4),15,14);
 F("EST_1","quattro","Meistriliiga","Estonia","ITA",1.55,1.16,[{to:1,cls:"z1",label:"Champions League (preliminari)"},{to:4,cls:"z3",label:"Conference League (preliminari)"}],10,9); // dieci squadre, 36 giornate: formula vera
-F("LTU_1","quattro","A Lyga","Lituania","ITA",1.3,1.15,[{to:1,cls:"z1",label:"Champions League (preliminari)"},{to:4,cls:"z3",label:"Conference League (preliminari)"}],10,9);
-F("LVA_1","quattro","Virsliga","Lettonia","ITA",1.45,1.15,[{to:1,cls:"z1",label:"Champions League (preliminari)"},{to:4,cls:"z3",label:"Conference League (preliminari)"}],10,9);
+F("LTU_1","quattro","A Lyga","Lituania","ITA",1.3,1.20,[{to:1,cls:"z1",label:"Champions League (preliminari)"},{to:4,cls:"z3",label:"Conference League (preliminari)"}],10,9);
+F("LVA_1","quattro","Virsliga","Lettonia","ITA",1.45,1.17,[{to:1,cls:"z1",label:"Champions League (preliminari)"},{to:4,cls:"z3",label:"Conference League (preliminari)"}],10,9);
 F("AND_1","quattro","Primera Divisió","Andorra","ITA",1.35,1.05,[{to:1,cls:"z1",label:"Champions League (preliminari)"},{to:3,cls:"z3",label:"Conference League (preliminari)"}],10,9); // fattore campo stimato: si gioca su pochi campi comuni
 F("GIB_1","tregiri","Football League","Gibilterra","ITA",1.75,1.02,[{to:1,cls:"z1",label:"Champions League (preliminari)"},{to:3,cls:"z3",label:"Conference League (preliminari)"}],99); // fattore campo stimato: uno stadio per tutti. Nessuna retrocessione
 F("SRB_1","seiotto","SuperLiga","Serbia","ITA",1.3,1.20,Z(0,1,2,4),13);

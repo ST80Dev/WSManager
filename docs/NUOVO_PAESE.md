@@ -69,6 +69,11 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Lituania e Lettonia: scelte, stime, semplificazioni
+- Formula vera: dieci squadre, 36 giornate. Livello con `ELO_CIMA`, cinque club ciascuna: Lituania 25, Lettonia 23. Fattore campo dai tabelloni di Wikipedia (180 e 146 partite). Freno non necessario. Colori, forma e scossa stimati.
+- **Lituania**: il Riteriai si è ritirato prima del 2026; resta con i numeri del 2025 per avere dieci squadre.
+- `scarica_storia.py`: per i campionati piccoli accetta anche classifiche da otto squadre.
+
 ## Estonia, Andorra, Gibilterra: scelte, stime, semplificazioni
 - **Livello** (`ELO_CIMA` in `ratings.js`): ClubElo copre solo le prime, quindi il livello della lega è quello che dà a quelle squadre la loro media. Estonia quattro club, Andorra due (il sito scrive "Santa Coloma": intesa la FC). Gibilterra **stimata** (1180 per le prime tre). Medie: Estonia 13, Andorra 15, Gibilterra -16, San Marino -26. Andorra davanti all'Estonia è coerente con il coefficiente UEFA.
 - **Andorra**: classifica 2025-26, la nuova non è ancora su Wikipedia. Il Pas de la Casa, espulso quell'anno, resta con i numeri del 2024-25 per avere dieci squadre.
