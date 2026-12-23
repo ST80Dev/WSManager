@@ -118,3 +118,6 @@ Al-Hilal|KSA_1|4-3-3|13 4
 Al-Nassr|KSA_1|4-3-3|12 3
 Al-Qadsiah|KSA_1|4-3-3|16 10
 Al-Ahli|KSA_1|4-3-3|14 9
+Bodø/Glimt|NOR_1|4-3-3|9 2
+Viking|NOR_1|4-3-3|4 3
+Lech Poznań|POL_1|4-3-3|8 5

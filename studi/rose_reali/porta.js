@@ -1,7 +1,7 @@
 /* Prima bozza di un campionato: porta ogni profilo al valore voluto e poi sposta la rosa intera (stelle per il 60%) fino alla forza della squadra, inclinando i profili verso difesa o attacco. Poi si passa a lega.js.
    Entrata: USCITA/righe.txt, "## nome_file" e righe a 10 campi più il valore voluto; USCITA/norma.json = ultima riga di SQ=- node tara.js. Uso: USCITA=cartella node studi/rose_reali/porta.js ENG_1 */
 const fs=require("fs"),D=__dirname+"/",S=(process.env.USCITA||require("os").tmpdir())+"/",R=require(D+"scala.js")(true),L=require("../../src/leagues.js")()[process.argv[2]];
-const NORMA=JSON.parse(fs.readFileSync(S+"norma.json")),EL={};fs.readFileSync(D+"moduli.txt","utf8").trim().split("\n").forEach(l=>{const e=l.split("|");EL[e[0].toLowerCase().replace(/ /g,"_")]=e});
+const NORMA=JSON.parse(fs.readFileSync(S+"norma.json")),EL={};fs.readFileSync(D+"moduli.txt","utf8").trim().split("\n").forEach(l=>{const e=l.split("|");EL[e[0].toLowerCase().replace(/ /g,"_").replace("/","-")]=e});
 // in Arabia restano ferme tutte le stelle (S): lo scarto va sui locali (L), al massimo 4 punti in meno
 const FERMI=/(Haaland|Lamine Yamal|Mbappé|Raphinha|Michael Olise|Harry Kane|Niclas Füllkrug|Luis Díaz|Ousmane Dembélé|Vitinha|Kvaratskhelia|Marquinhos|Willian Pacho|Matvey Safonov|Désiré Doué|João Neves|Victor Osimhen|Rafael Leão|Mohamed Salah|Romelu Lukaku|Leroy Sané)$/;
 const passo=sq=>{const v=R.LIV((sq.attAbs+sq.difAbs)/2);return R.AMPV(v)/R.PEN(v)},seconda=q=>R._m(q,null,R._m(q).t.filter(y=>y.g.r!=="P").map(y=>y.g.id));

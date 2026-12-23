@@ -1,0 +1,25 @@
+Nikita Haikin|NOR|1995-07-11|P|||15 16* 12 1 1 1 15 15|28|Goalkeeper|S
+Julian Faye Lund|NOR|1999-05-20|P|||12 15 9 1 1 1 12 10|2|Goalkeeper|
+Aksel Nordvik|NOR|2007-04-01|P|||11 9 7 1 1 1 11 9||inventato|R
+Odin Bjørtuft|NOR|1998-12-19|D||C|1 16 14 11 5 13 15 13|30|Centre-back|
+Jostein Gundersen|NOR|1996-04-02|D||C|1 15 13 10 5 13 14 13|12+2|Defender|
+Villads Nielsen|DEN|2005-01-29|D||C|1 14 11 9 4 13 14 10|5+2|Centre-back|
+Haitam Aleesami|NOR|1991-07-31|D||SC|1 15 13 11 5 11 13 14|13+7 g1|Left-back, Centre-back|
+Fredrik André Bjørkan|NOR|1998-08-21|D|C|S|1 15 15 12 8 15 12 13|18+10 g3|Left-back|
+Fredrik Sjøvold|NOR|2003-08-17|D|C|D|1 15 15 13 9 16* 13 12|30 g4|Right back|
+Isak Dybvik Määttä|NOR|2001-09-19|D|C|SD|1 14 14 12 8 16 11 12|12+18 g1|Left back, midfielder|
+Patrick Berg|NOR|1997-11-24|C||C|1 17 18* 15 12 12 12 17*|27+1 g3|Defensive midfielder|S
+Sondre Brunstad Fet|NOR|1997-01-17|C|A|C|1 12 17 15 13 14 14 12|24+5 g4|Midfielder|
+Håkon Evjen|NOR|2000-02-14|C|A|DC|1 11 17 16* 14 17 11 13|9+4 g5|Midfielder|
+Sondre Auklend|NOR|2003-06-10|C||C|1 14 16 15 10 13 12 12|20+8 g1|Midfielder|
+Ulrik Saltnes|NOR|1992-11-10|C|A|C|1 14 14 12 12 11 15 16*|6+13|Midfielder|
+Emil Kornvig|DEN|2000-04-28|C|A|C|1 12 15 14 13 13 15 11||Attacking midfielder|
+Joshua Kitolano|NOR|2001-08-03|C|A|SC|1 12 15 15 11 15 11 11|2+9 g2|Midfielder|
+Magnus Riisnæs|NOR|2004-11-04|C|A|C|1 11 14 14 10 13 11 10|0+4|Midfielder|
+Jens Petter Hauge|NOR|1999-10-12|A|C|S|1 7 15 18* 14 15 11 12|22+5 g8|Left winger|S
+Ole Didrik Blomberg|NOR|2000-06-12|A|C|D|1 11 15 14 14 16* 11 14|29+1 g12|Right Winger|
+Andreas Helmersen|NOR|1998-03-15|A||C|1 8 10 13 15* 15 17* 12|11+16 g15|Forward|
+Ola Brynhildsen|NOR|1999-04-27|A||CS|1 7 12 13 15 14 12 11|14+10 g5|Forward|
+August Mikkelsen|NOR|2000-10-24|A|C|S|1 9 13 14 11 14 10 11|0+1|Attacking midfielder, forward|
+Joel Mvuka|NOR|2002-11-12|A||DS|1 8 11 14 10 18* 10 10|1+7 g1|Forward|
+Sander Myhre|NOR|2008-05-01|A||C|1 6 9 11 11 14 11 9||inventato|
