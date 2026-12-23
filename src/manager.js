@@ -61,7 +61,7 @@ function settimana(W,LEGHE){
   var q=Agenda.trova(W,M.n),rec=rendimento(W,LEGHE,q.id,A.v,s)[q.i],tot=rendimento(W,LEGHE,q.id,A.da,s)[q.i],a=PROG[M.ob.prog?M.ob.prog.k:"cresce"].a,v0=A.v;A.v=s;A.off=[];
   if(tot.g){
     var co=Agenda.partite(W,M.n).filter(function(x){return x.eu&&x.passa&&x.sett>v0&&x.sett<=s}).length,d=lim((rec.g?variazione(rec,tot,a):0)+Math.min(2,co),-8,8),f=lim(M.fid+d,0,100); /* i turni superati possono solo aiutare */
-    d=f-M.fid;M.fid=f;A.ver.push({s:s,d:d,f:f,pt:+tot.d.toFixed(1)});fama(A,.12*d);
+    d=f-M.fid;M.fid=f;A.ver.push({s:s,d:d,f:f,pt:+tot.d.toFixed(1)});fama(A,.06*d);
     var x=decide(f,d,A.ult,s,A.da);if(x==="ult")A.ult=s;else if(x==="ok")A.ult=0;else if(x==="via")return x;
   }
   A.off=interessi(W,LEGHE,q,zeta(tot,0));return"";
