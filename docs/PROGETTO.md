@@ -215,6 +215,10 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Rosa e Formazione (dicembre 2026)**: due schede nuove nella Carriera. *Rosa*: giocatori ordinabili, otto caratteristiche, condizione, morale, media voto, gol, diffide, squalifiche, infortuni. *Formazione*: modulo e undici scelti a mano oppure lasciati allo staff; chi manca è sostituito da solo e poi riprende il posto. La scheda Settimana mostra indisponibili, diffidati, stanchi, marcatori e voti. Una sola logica, in `campo.js` (`Carriera.rosa`, `Carriera.schiera`, `W.mio.nov`): la pagina mostra soltanto. Si usa il **valore medio dell'undici**, sulla scala dei giocatori, non l'Overall di squadra, che è su un'altra scala. **Assist e portieri** (chiesti dall'utente): circa il 70% dei gol ha un assist, secondo ruolo, Passaggio e Tecnica; per i portieri porte inviolate, gol subiti, parate e papere; tutto visibile in cronaca, pagelle, scheda Settimana e scheda Rosa (`docs/ROSE.md` §6). Limite noto: chi è squalificato in campionato resta fuori anche in coppa.
 - **Punto di partenza (dicembre 2026)**: la pagina si apre sulla Home (Allena una squadra / Continua / Campionati). La scelta va per nazione, serie e squadra, con forza e obiettivo della società prima di confermare. Se una storia è già cominciata la carriera parte da una nuova, e la vecchia si perde solo alla conferma.
 
+### Finanze e stadio — PRIMA PARTE FATTA (23 dicembre 2026, `src/finanze.js`, `src/stadio_vista.js`, dettagli in `docs/FINANZE.md`)
+- **Deciso dall'utente**: una cassa sola, stadio e negozi come leva principale, niente stipendi da gestire. Schede Stadio (lavori, biglietti, disegno) e Finanze (cassa, prestito) nella Carriera.
+- Manca il mercato: per ora la cassa serve solo allo stadio.
+
 ### Regole di fondo
 - **Chi non fa niente peggiora**: lasciare andare le cose fa perdere forza alla squadra.
 - **La crescita non è una linea retta**: le scelte non hanno sempre effetto positivo; niente palla di neve che porta automaticamente al vertice. Scalata possibile ma lunga (molte stagioni), come Como o Atalanta.

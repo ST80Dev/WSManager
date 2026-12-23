@@ -1,6 +1,6 @@
 # Finanze
 
-Disegno chiuso con l'utente il 22 dicembre 2026. Non ancora nel gioco. Le regole valgono, le cifre sono di partenza e vanno tarate.
+Disegno chiuso con l'utente il 22 dicembre 2026. Cassa e stadio sono scritti nel gioco (23 dicembre 2026, vedi «Nel gioco»); acquisti, cessioni, rifiuti e vendita forzata no. Le regole valgono, le cifre sono di partenza e vanno tarate.
 
 ## Decisioni dell'utente
 - È un manageriale, non un gioco finanziario: le finanze servono solo ad avere un **budget per gli acquisti** e a gestire **stadio e merchandising**, che pesano molto più del vero, al posto di altre entrate reali.
@@ -73,7 +73,18 @@ Valore dello stadio = c x posti. Posti per anello: tribuna e distinti 12, 7 e 9 
 
 Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `/* disegno` e `const T0` e non dipendono dal resto della pagina, tranne lo stato `S`.
 
-## Da risolvere prima del codice
+## Nel gioco
+- `src/finanze.js`: tutto il calcolo, stato in `W.mio.fin`. `Carriera` lo chiama dopo ogni settimana (`aggiorna`), a fine stagione (`chiudi`) e all'annata nuova (`annata`). Non cambia i risultati delle partite.
+- `src/stadio_vista.js`: il disegno. Schede Stadio e Finanze in `src/page.html`.
+- Quota della società: dipende dal livello della lega e dal blasone; 60% alla settimana 1 e 40% alla 25, prima delle finestre di mercato. Neopromossa: 60%, 80%, 100% in tre anni.
+- Per ogni lega quota e prezzo dei biglietti si ricavano dal livello: una lega nuova non richiede dati.
+- Premi di campionato: primo = 31% della quota tipica della lega (Serie A 5 milioni, Serie B 0,8), 2° 70%, 3° 50%, 4° 40%, prima metà 20%, promossa almeno 80%. Coppa nazionale: vinta 30%, finale 12%, semifinale 5%.
+- Tifosi: +0,3% a vittoria, -0,25% a sconfitta; a fine stagione secondo le attese, promozione, titoli ed Europa, al massimo +20%.
+- Capienza di partenza: stimata dal blasone, tra 0,8 e 1,1 volte i tifosi, massimo 70 mila.
+- Se l'utente cambia squadra, cassa e stadio ripartono da quelli del club nuovo.
+- Budget annuo misurato (una stagione): Bologna 22 milioni, Lecce 12, Inter 53, Modena 3,4, Crewe 1,2, Tre Fiori 130 mila. Arsenal con titolo e Champions ha chiuso con 160 milioni in più: da tarare con il mercato.
+
+## Da risolvere
 - Oggi `invecchia` (`src/rosa.js`) fa crescere i giovani solo per età e caso: minuti e rendimento non contano.
 - Oggi `riallinea` (`src/rosa.js`) riporta ogni anno la rosa alla forza della squadra con cambi automatici. Per la squadra dell'utente va invertito: la forza deve venire dalla rosa, altrimenti gli acquisti si annullano. Da concordare con la sessione principale.
 - I 100 mila posti con i prezzi di prova rendono oltre 120 milioni l'anno, contro circa 14 di un club tipico di Serie A: abbassare i prezzi giusti dei top club o alzarne i costi di gestione.
