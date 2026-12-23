@@ -34,7 +34,7 @@ const E=carica("countries-50m.json",eur,.7),q=r=>riq(r,Z.x-2,Z.y-2,Z.x+Z.w+2,Z.y
 const s1=eur([-3.1,55]),s2=eur([-2,55.8]),lato=z=>(s2[0]-s1[0])*(z[1]-s1[1])-(s2[1]-s1[1])*(z[0]-s1[0]);
 for(const f of E){const c=NOMI[f.n];
   if(f.n==="United Kingdom"){const gb=f.p.filter(g=>!g[0].every(z=>z[0]<eur([-5.4,0])[0]&&z[1]>eur([0,55.4])[1])),ni=f.p.filter(g=>!gb.includes(g));
-    out.paesi.Inghilterra={d:via(gb,.8,r=>taglia(q(r),lato))};out.paesi.Scozia={d:via(gb,.8,r=>taglia(q(r),z=>-lato(z)))};out.est+=via(ni,.8,q);continue}
+    out.paesi.Inghilterra={d:via(gb,.8,r=>taglia(q(r),lato))};out.paesi.Scozia={d:via(gb,.8,r=>taglia(q(r),z=>-lato(z)))};out.paesi["Irlanda del Nord"]={d:via(ni,.8,q)};continue}
   const d=via(f.p,["San Marino","Andorra"].includes(c)?0:.8,q);if(!d)continue;if(c)out.paesi[c]={d};else out.est+=d}
 for(const c in B){if(!out.paesi[c])out.paesi[c]={d:""};const e=!["Argentina","Stati Uniti","Brasile"].includes(c);out.paesi[c].e=e?1:0;out.paesi[c].b=(e?eur:mondo)(B[c]).map(x=>+x.toFixed(1))}
 fs.writeFileSync(__dirname+"/../../src/mappa.js",'/* GENERATO da studi/mappa/genera.js, non modificare a mano. Contorni da Natural Earth (pubblico dominio).\n   Mappa.paesi[nome] = {d: contorno, e: 1 nello zoom su Europa e Arabia, b: centro della bandiera}; terre = resto del mondo, est = resto d\'Europa, Z = misure dello zoom */\nvar Mappa='+JSON.stringify(out)+';\n');
