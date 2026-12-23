@@ -2,10 +2,10 @@
    Dati: Natural Earth (pubblico dominio) tramite il pacchetto npm world-atlas 2; serve solo qui, non nel gioco.
    Uso: node studi/mappa/genera.js <cartella con countries-110m.json, countries-50m.json> <cartella di topojson-client> */
 const fs=require("fs"),D=process.argv[2],T=require(process.argv[3]);
-/* riquadri in unità del disegno: il mondo occupa 360 x 312, lo zoom sull'Europa sta in alto a destra, sopra l'Europa vera */
-const W=360,H=312,Z={x:140,y:4,w:216,h:172},K=360/280*180/Math.PI;
+/* il mondo intero è largo 640 (longitudine da -170 a 190, y = 0 a 72 gradi nord); lo zoom sull'Europa è un disegno a parte, 216 x 172. La pagina li compone: larghi sul computer, stretti sul telefono */
+const W=640,Z={x:0,y:0,w:216,h:172},K=640/360*180/Math.PI;
 const merc=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360));
-const mondo=([l,a])=>[(l+125)*360/280,85+(merc(72)-merc(Math.max(-60,Math.min(84,a))))*K];
+const mondo=([l,a])=>[(l+170)*640/360,(merc(72)-merc(Math.max(-60,Math.min(84,a))))*K];
 const L0=-10.8,A0=64.2,SX=216/54,SY=SX/0.63,eur=([l,a])=>[Z.x+(l-L0)*SX,Z.y+(A0-a)*SY];
 const NOMI={Italy:"Italia",Spain:"Spagna",Germany:"Germania",France:"Francia",Portugal:"Portogallo",Netherlands:"Olanda",Turkey:"Turchia",Belgium:"Belgio",Poland:"Polonia",Norway:"Norvegia",Czechia:"Rep. Ceca",Greece:"Grecia",Austria:"Austria",Switzerland:"Svizzera",Denmark:"Danimarca",Sweden:"Svezia",Croatia:"Croazia",Serbia:"Serbia","San Marino":"San Marino","Saudi Arabia":"Arabia Saudita",Argentina:"Argentina","United States of America":"Stati Uniti",Brazil:"Brasile"};
 /* dove sta la bandiera: longitudine e latitudine, spostate dal centro quando i vicini sono stretti */
@@ -22,11 +22,11 @@ function taglia(p,f){const o=[];p.forEach((b,i)=>{const a=p[(i+p.length-1)%p.len
 const area=p=>Math.abs(p.reduce((s,b,i)=>{const a=p[(i+p.length-1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0)/2);
 const riq=(p,x0,y0,x1,y1)=>[q=>q[0]-x0,q=>x1-q[0],q=>q[1]-y0,q=>y1-q[1]].reduce(taglia,p);
 /* contorni che passano il 180° meridiano: si prosegue oltre il bordo invece di attraversare la mappa */
-const GIRO=360*360/280;
+const GIRO=640;
 function svolgi(r){let o=0;return r.map((z,i)=>{if(i){const d=z[0]-r[i-1][0];if(d>GIRO/2)o-=GIRO;else if(d<-GIRO/2)o+=GIRO}return [z[0]+o,z[1]]})}
 function via(P,min,q){return P.map(g=>g.map(r=>q(r)).filter(r=>r.length>2&&area(r)>=min).map(r=>"M"+r.map(z=>z.map(c=>+c.toFixed(1)).join(" ")).join("L")+"z").join("")).join("")}
-const out={W,H,Z,terre:"",paesi:{},est:""};
-for(const f of carica("countries-110m.json",mondo,1)){if(f.n==="Antarctica")continue;const c=NOMI[f.n],d=via(f.p,2,r=>riq(svolgi(r),-3,-3,W+3,H+3));
+const out={Z:{w:Z.w,h:Z.h},terre:"",paesi:{},est:""};
+for(const f of carica("countries-110m.json",mondo,1.3)){if(f.n==="Antarctica")continue;const c=NOMI[f.n],d=via(f.p,4,r=>riq(svolgi(r),-3,-120,W+3,310));
   if(["Arabia Saudita","Argentina","Stati Uniti","Brasile"].includes(c))out.paesi[c]={d};else out.terre+=d}
 const E=carica("countries-50m.json",eur,.7),q=r=>riq(r,Z.x-2,Z.y-2,Z.x+Z.w+2,Z.y+Z.h+2);
 /* Inghilterra (con il Galles) e Scozia: il Regno Unito diviso dal Solway a Berwick */
@@ -36,5 +36,5 @@ for(const f of E){const c=NOMI[f.n];
     out.paesi.Inghilterra={d:via(gb,.8,r=>taglia(q(r),lato))};out.paesi.Scozia={d:via(gb,.8,r=>taglia(q(r),z=>-lato(z)))};out.est+=via(ni,.8,q);continue}
   const d=via(f.p,c==="San Marino"?0:.8,q);if(!d)continue;if(c&&c!=="Arabia Saudita")out.paesi[c]={d};else out.est+=d}
 for(const c in B){if(!out.paesi[c])out.paesi[c]={d:""};const e=!["Arabia Saudita","Argentina","Stati Uniti","Brasile"].includes(c);out.paesi[c].e=e?1:0;out.paesi[c].b=(e?eur:mondo)(B[c]).map(x=>+x.toFixed(1))}
-fs.writeFileSync(__dirname+"/../../src/mappa.js",'/* GENERATO da studi/mappa/genera.js, non modificare a mano. Contorni da Natural Earth (pubblico dominio).\n   Mappa.paesi[nome] = {d: contorno, e: 1 nello zoom sull\'Europa, b: centro della bandiera}; terre = resto del mondo, est = resto d\'Europa, Z = riquadro dello zoom */\nvar Mappa='+JSON.stringify(out)+';\n');
+fs.writeFileSync(__dirname+"/../../src/mappa.js",'/* GENERATO da studi/mappa/genera.js, non modificare a mano. Contorni da Natural Earth (pubblico dominio).\n   Mappa.paesi[nome] = {d: contorno, e: 1 nello zoom sull\'Europa, b: centro della bandiera}; terre = resto del mondo, est = resto d\'Europa, Z = misure dello zoom */\nvar Mappa='+JSON.stringify(out)+';\n');
 console.log(fs.statSync(__dirname+"/../../src/mappa.js").size,Object.keys(out.paesi).length,Object.keys(out.paesi).filter(c=>!out.paesi[c].d));
