@@ -26,10 +26,14 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - **Stipendi**: una riga automatica, niente contratti. Dopo una retrocessione scendono verso il livello della serie, con un minimo.
 - **Costi di gestione fissi** per serie, non in percentuale: se i ricavi calano deve intervenire l'utente.
 - **Sei fasce di prezzo**: suite, poltronissime, distinti, curve, 2° anello, 3° anello. Contano i prezzi del primo anello, gli altri fanno volume. Un settore a poco prezzo si riempie e può togliere clienti agli altri. Posti di qualità costano più manutenzione: 20 mila di qualità quasi come 50 mila semplici.
+- **Elementi toccabili** (23 dicembre 2026): bar, luci, campo, spogliatoi, tabellone e negozi si toccano nel disegno, anche nello stadio più piccolo, e si migliorano a livelli con costi proporzionati.
+- **Requisiti per giocare in casa**: insieme di posti, copertura ed elementi sopra un certo livello. Chi non è in regola **non è escluso**: gioca in uno stadio in affitto, senza incasso e con meno vantaggio del campo. Una stagione di deroga dopo una promozione, nessuna nelle coppe internazionali. Le squadre del computer sono fuori da queste regole.
+- **Tifosi e riempimento non esatti**: una forbice e giudizi a parole; i numeri veri si vedono dopo la partita in casa.
+- **Soldi cadenzati come nella realtà**: a inizio stagione si vede già quanto c'è per il mercato; costi ogni settimana, premi quando si conquistano. La pagina del bilancio con «a fine anno» resta.
 
 ## Regole
-- **Bilancio** (`src/finanze.js`): tutto addebitato a settimane, così in cassa c'è solo quello che si può spendere.
-  - Diritti TV: media di lega dal livello (Serie A 52 milioni, B 9, Premier 105), metà uguale per tutti e metà secondo la classifica del momento.
+- **Bilancio** (`src/finanze.js`): diritti TV e 70% degli sponsor a inizio stagione, 30% degli sponsor alla settimana 25; stipendi, gestione e manutenzione ogni settimana; biglietti a ogni gara in casa; premi delle coppe al turno raggiunto, di campionato a fine stagione. La cassa iniziale contiene quindi anche i soldi degli stipendi: la pagina dice quanto si può spendere senza andare sotto zero prima di fine stagione (`margine`). La salute dei conti vista dalla società usa la cassa senza gli anticipi (`netta`).
+  - Diritti TV: media di lega dal livello (Serie A 52 milioni, B 9, Premier 105), metà uguale per tutti e metà secondo il piazzamento dell'anno prima (promossa = ultima, retrocessa = prima; il primo anno, posto previsto).
   - Sponsor e proprietà: calcolati all'inizio perché un anno normale chiuda con un utile pari a circa il 6% degli stipendi; poi al massimo +10% o -12% l'anno secondo i risultati, -25% dopo una retrocessione. Il tabellone vale +3% per livello.
   - Stipendi: 0,9 x (valore per sola bravura, in milioni)^0,65 per giocatore, esponente 0,75 sotto il milione. Media di Serie A circa 93 milioni, B 21 (veri: 100 e 20).
   - **Gerarchia** (deciso dall'utente il 23 dicembre 2026): in ordine di stipendio, i primi 3 x 1,45, fino all'11° x 1,2, fino al 16° x 0,75, fino al 20° x 0,4, dal 21° x 0,2. Il totale di una rosa resta in media quello di prima (Serie A -4%, B +8%). Le ultime cinque riserve pesano il 2-4% invece del 10%: la rosa corta fa risparmiare poco e resta una scelta, non la più conveniente per tutti. Se parte un titolare, chi ne prende il posto guadagna di più.
@@ -73,7 +77,29 @@ Quattro lati (tribuna, distinti, due curve) e quattro angoli. Ogni lato ha posti
 | Terzo anello | 1,2 c | 16, lato chiuso | secondo anello |
 | Tabellone (3 livelli) | 5% del valore dello stadio | 2 | |
 | Negozi (5 livelli) | 10% | 4 | |
+| Bar (chiosco, bar, tavola calda, ristorante) | 5% | 3 | |
+| Luci (lampioni, fari, torri, da TV) | 7% | 4 | |
+| Campo (spelacchiato, curato, professionale) | 8% | 4 | |
+| Spogliatoi (prefabbricato, semplici, moderni, da professionisti) | 5% | 5 | |
 | Suite (10 per volta) | 10% | 6 | tribuna coperta, 10 mila posti |
+| Copertura totale | 18% | 12 | tutti i settori coperti, angoli compresi |
+
+Bar, luci, campo e spogliatoi: +60% per ogni livello oltre il primo salto, almeno 1.500 euro. Elementi diversi si possono fare insieme.
+
+**Copertura totale** (chiesta dall'utente il 23 dicembre 2026): un anello unico sopra tutte le tribune, campo aperto. Ogni posto vale il 12% in più, suite escluse, e la manutenzione cresce uguale. Rientro misurato a stadio pieno: 3,5-5,5 anni.
+
+**Requisiti** (`REQ`, `grado`):
+
+| Livello | Posti | Altro |
+|---|---|---|
+| Dilettanti | – | – |
+| Serie C e simili | 1.500 | fari, campo curato, spogliatoi semplici |
+| Serie B e simili | 4.500 | tribuna coperta, torri faro, spogliatoi moderni |
+| Serie A e simili | 8.000 | tribuna coperta, luci da TV, campo professionale, spogliatoi da professionisti, bar, tabellone |
+
+In affitto (`affitto`): incasso zero e vantaggio del campo ridotto a un terzo. All'inizio tutti i club sono in regola con gli elementi; sette non lo sono per i posti (Carrarese, Pau, Eyüpspor, KFUM, Kristiansund, Kalamata, Deportivo Riestra) e hanno la prima stagione di deroga.
+
+**Forbice dei tifosi** (`forbice`): larga all'inizio, si stringe a ogni gara in casa.
 
 Valore dello stadio = c x posti. Posti per anello: tribuna e distinti 12, 7 e 9 mila; curve 9, 5 e 6 mila; angoli 4 mila in tutto. Totali: 46 mila, 70 mila, 100 mila.
 
@@ -84,7 +110,9 @@ Valore dello stadio = c x posti. Posti per anello: tribuna e distinti 12, 7 e 9 
 **Aspetto** (chiesto dall'utente: 3D curato anche ai livelli bassi, rustico, caratteristico, non banale): assonometria ruotata, disegnata a pezzi con i colori del club; si tocca un lato per vederlo e ampliarlo.
 - Sotto 3.500 posti: paese con campanile, casali, cipressi, vigna e grano; gradinate di legno e mattoni, tetto di lamiera color ruggine, campo spelacchiato, chiosco del bar, tabellone di legno.
 - Poi: muri intonacati ad archi, palazzi, strada, parcheggio, torri faro.
-- Con il secondo e il terzo anello: arena di cemento e vetro.
+- Con il secondo e il terzo anello: arena color crema con finestre, più alta a ogni anello (14, 33 e 55 metri); con tre anelli su tutti i lati anche le torri cilindriche, stile San Siro.
+- Coperture sospese, senza pilastri in mezzo alle tribune.
+- Tabellone in diagonale nell'angolo (provato a metà curva: di lato non si leggeva): appeso al tetto se l'angolo è coperto, sul bordo dell'ultima fila se è scoperto, a terra senza angoli; al terzo livello anche nell'angolo destro. Spalti a tinta unita del club con l'ultima fila del secondo colore, pubblico tenue nelle arene. Luci lungo il bordo del tetto dove c'è la copertura, pali solo dove manca, a ridosso della struttura e rivolti al campo; palazzi ai due lati della strada, muro dello stadio color crema per staccarlo dall'asfalto (23 dicembre 2026).
 - Il pubblico disegnato segue il riempimento vero del settore; durante i lavori c'è la gru.
 
 Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `/* disegno` e `const T0` e non dipendono dal resto della pagina, tranne lo stato `S`.
@@ -92,7 +120,7 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
 ## Nel gioco
 - `src/finanze.js`: tutto il calcolo, stato in `W.mio.fin`. `Carriera` lo chiama dopo ogni settimana (`aggiorna`), a fine stagione (`chiudi`) e all'annata nuova (`annata`). Non cambia i risultati delle partite.
 - `src/stadio_vista.js`: il disegno. Schede Stadio e Finanze in `src/page.html`.
-- Premi di campionato: primo = 31% della quota tipica della lega (Serie A 5 milioni, Serie B 0,8), 2° 70%, 3° 50%, 4° 40%, prima metà 20%, promossa almeno 80%. Coppa nazionale: vinta 30%, finale 12%, semifinale 5%.
+- Premi di campionato: primo = 31% della quota tipica della lega (Serie A 5 milioni, Serie B 0,8), 2° 70%, 3° 50%, 4° 40%, prima metà 20%, promossa almeno 80%. Coppa nazionale: vinta 30%, finale 12%, semifinale 5%, pagati al turno.
 - Tifosi: +0,3% a vittoria, -0,25% a sconfitta; a fine stagione secondo le attese, promozione, titoli ed Europa, al massimo +20%.
 - **Stadi veri** (chiesti dall'utente il 23 dicembre 2026): nome e capienza in `src/stadi.js`, 638 squadre, comprese quelle dei nove paesi in arrivo. Presi in blocco dai riquadri di Wikipedia in inglese (`studi/stadio/capienze.py`, poi `genera.js`); una ventina corretti o aggiunti a memoria, elencati in `genera.js`. Massimo iniziale 70 mila. Forma, sedili e copertura restano stimati dalla grandezza.
 - Senza dato (qualche club di San Marino, squadre B, neopromosse dalle serie non giocate): stima dal blasone, tra 0,8 e 1,1 volte i tifosi.

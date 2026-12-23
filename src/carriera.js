@@ -73,21 +73,24 @@ function rosa(W,prova){var q=trova(W,W.mio.n),P=prossimaPartita(W),o=q&&Campo.sq
 /* gli stessi undici nei posti di un altro modulo, ognuno dove rende di più */
 function riordina(W,m,ids){return Campo.riordina(W,W.mio.n,m,ids)}
 function schiera(W,m,ids){return Campo.imposta(W,W.mio.n,m,ids)}
+/* in affitto (requisiti dello stadio, finanze.js) il vantaggio del campo si riduce a un terzo. Solo per le gare in casa dell'utente */
+function fuoriCasa(W,LEGHE,P){return P.casa&&!(P.eu&&P.eu.neutro)&&!!Finanze.affitto(W,LEGHE,P.eu?{eu:P.eu}:{})}
+function attesiEu(W,m,af){var I=Coppe.indice(W),e=Coppe.attesi(I,m.h,m.a,m.neutro,m.c);if(!af)return e;var z=Coppe.attesi(I,m.h,m.a,true,m.c);return [(e[0]+2*z[0])/3,(e[1]+2*z[1])/3]}
 /* porta il mondo alla vigilia della partita e la fa cominciare */
 function inizia(W,LEGHE){
   var P=prossimaPartita(W);if(!P||W.live||W.mio.eso)return false;
   Campo.assicura(W,LEGHE);while(W.sett<P.sett-1)Campo.settimana(W,LEGHE);
-  if(P.eu&&!P.eu.slot){Campo.prepara(W,P.slot);return iniziaEuropa(W,P)}
+  if(P.eu&&!P.eu.slot){Campo.prepara(W,P.slot);return iniziaEuropa(W,P,LEGHE)}
   Campo.coppa(W,P.sett);if(P.slot%2)Campo.mezza(W,LEGHE);Campo.prepara(W,P.slot); /* le gare di metà settimana vengono prima: stancano chi gioca */
-  if(P.eu)return iniziaEuropa(W,P);
-  var l=W.leghe[P.id],H=l.teams[P.m.h],A=l.teams[P.m.a],L=LEGHE[P.id],e=E.expected(World.inForma(H),World.inForma(A),{mu:L.mu,homeRatio:L.homeRatio});
-  W.live={id:P.id,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,P.id,"mia"+P.g),E.edge(H,A)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,
+  if(P.eu)return iniziaEuropa(W,P,LEGHE);
+  var l=W.leghe[P.id],H=l.teams[P.m.h],A=l.teams[P.m.a],L=LEGHE[P.id],af=fuoriCasa(W,LEGHE,P),e=E.expected(World.inForma(H),World.inForma(A),{mu:L.mu,homeRatio:af?1+(L.homeRatio-1)/3:L.homeRatio});
+  W.live={id:P.id,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,P.id,"mia"+P.g),E.edge(H,A)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,af:af?1:0,
     altre:World.turno(W,LEGHE,P.id).map(function(x,k){return minutiAltre(World.gen(W,P.id,"altre"+P.g,k),x)})};
   Campo.entra(W,W.live,H.n,A.n,P.id,genCampo(W));return true;
 }
-function iniziaEuropa(W,P){
-  var m=P.eu,I=Coppe.indice(W),e=Coppe.attesi(I,m.h,m.a,m.neutro,m.c),c="eu"+m.c;
-  W.live={id:P.id,eu:m,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,c,"mia"+P.g),E.edge(I[m.h].t,I[m.a].t)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,
+function iniziaEuropa(W,P,LEGHE){
+  var m=P.eu,I=Coppe.indice(W),af=fuoriCasa(W,LEGHE,P),e=attesiEu(W,m,af),c="eu"+m.c;
+  W.live={id:P.id,eu:m,g:P.g,k:P.k,casa:P.casa,st:E.liveInizio(e[0],e[1],World.gen(W,c,"mia"+P.g),E.edge(I[m.h].t,I[m.a].t)),att:W.mio.att,cpu:"e",passi:0,ev:[],tiri:[0,0],press:50,af:af?1:0,
     altre:Coppe.stessoTurno(W,m,m.sett).map(function(x,k){return minutiAltre(World.gen(W,c,"altre"+P.g,k),Coppe.risultato(W,I,x,m.sett))})};
   Campo.entra(W,W.live,m.h,m.a,"eu",genCampo(W));return true;
 }
@@ -172,7 +175,7 @@ function somma(a){return a.reduce(function(x,y){return x+y},0)}
 function oltre(W,att,solo){
   var v=W.live,e=v.eu;if(manca(W)!=="rig")prendi(W,att,solo);
   if(manca(W)==="rig"){v.rig=rigori(World.gen(W,chiave(v),"rigori"+v.g));v.passi++;return true}
-  if(!v.sup){var x=Coppe.attesi(Coppe.indice(W),e.h,e.a,e.neutro,e.c);v.sup=E.liveInizio(x[0]/3,x[1]/3,World.gen(W,chiave(v),"sup"+v.g));Campo.supplementari(W,v,genCampo(W))}
+  if(!v.sup){var x=attesiEu(W,e,v.af);v.sup=E.liveInizio(x[0]/3,x[1]/3,World.gen(W,chiave(v),"sup"+v.g));Campo.supplementari(W,v,genCampo(W))}
   var s=v.sup,ng=v.ev.length,np=v.passi++,r=World.gen(W,chiave(v),"mia"+v.g,"p"+np),t0=s.t,d0=s.gh-s.ga,d=v.casa?d0:-d0;
   var c=t0<.5-1e-9?"e":d>0?"o":d===-1?"d":"e";mossaCpu(W,c);
   var mio=ATT[v.att][0]*ATT[c][1],suo=ATT[v.att][1]*ATT[c][0],m=function(t){return Stat.DUR+30*t};
@@ -271,14 +274,14 @@ function domani(W,LEGHE){
 }
 /* obiettivo che il club n chiederà nella prossima stagione e, se è un club nuovo, la cassa: quello mostrato è quello che poi vale */
 function promessa(W,LEGHE,n){
-  var f=W.mio.fine,P=f.ob=f.ob||{},o;if(!P[n]){o=obiettivo(domani(W,LEGHE),LEGHE,n,n===W.mio.n?Manager.conti(W,LEGHE,n):undefined);P[n]={pos:o.pos,testo:o.testo,prog:o.prog};if(n!==W.mio.n)P[n].cassa=Finanze.stima(domani(W,LEGHE),LEGHE,n).cassa}return P[n];
+  var f=W.mio.fine,P=f.ob=f.ob||{},o;if(!P[n]){o=obiettivo(domani(W,LEGHE),LEGHE,n,n===W.mio.n?Manager.conti(W,LEGHE,n):undefined);P[n]={pos:o.pos,testo:o.testo,prog:o.prog};if(n!==W.mio.n)P[n].cassa=Finanze.stima(domani(W,LEGHE),LEGHE,n).ap}return P[n];
 }
 /* passa all'annata successiva, con la nuova squadra se l'utente ha accettato un'offerta */
 function prossima(W,LEGHE){
   if(!W.fine||deveScegliere(W))return false;
   var M=W.mio,pro=M&&M.fine?promessa(W,LEGHE,M.fine.scelta||M.n):null;if(!World.prossima(W,LEGHE))return false;
   var mosse=Campo.annata(W,LEGHE);
-  if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;var A=M.man;A.da=A.v=A.ult=0;A.ver=[];A.off=[];A.no=[];A.gia=[];M.ob=obiettivo(W,LEGHE,M.n);M.ob.pos=pro.pos;M.ob.testo=pro.testo;M.ob.prog=pro.prog;Finanze.annata(W,LEGHE);if(pro.cassa!==undefined)M.fin.cassa=M.fin.ap=pro.cassa;Affari.annata(W,mosse)}
+  if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;var A=M.man;A.da=A.v=A.ult=0;A.ver=[];A.off=[];A.no=[];A.gia=[];M.ob=obiettivo(W,LEGHE,M.n);M.ob.pos=pro.pos;M.ob.testo=pro.testo;M.ob.prog=pro.prog;Finanze.annata(W,LEGHE);if(pro.cassa!==undefined){M.fin.cassa+=pro.cassa-M.fin.ap;M.fin.ap=pro.cassa}Affari.annata(W,mosse)}
   return true;
 }
 
