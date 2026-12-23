@@ -159,14 +159,15 @@ function schedule(n,rng){
 /* ---- formule del campionato (leagues.js, formula) ----
    niente    andata e ritorno
    "quattro" tutti contro tutti quattro volte (10 squadre, 36 giornate)
+   "cinque"  tutti contro tutti cinque volte (8 squadre, 35 giornate)
    "tregiri" tre giri, poi prime sei e ultime sei con una gara sola tra loro (12 squadre, 33 + 5)
    "poule"   andata e ritorno, poi quattro gironi da 4 secondo la classifica, andata e ritorno (16 squadre, 30 + 6)
    "seiotto" andata e ritorno, poi le prime sei andata e ritorno e le ultime otto una gara sola (14 squadre, 26 + 10; le otto finiscono dopo 33)
    "gironi"  due gironi da 15: 28 gare nel girone e 6 contro l'altro (30 squadre, 34), poi i playoff per il titolo con le prime otto di ognuno (world.js)
    I punti della prima fase restano interi. gr = girone di ogni squadra: dall'inizio per "gironi", dalla fase finale per le altre */
-var FORME={quattro:{fine:0},tregiri:{gr:[6,6],giri:1,fine:5},poule:{gr:[4,4,4,4],giri:2,fine:6},seiotto:{gr:[6,8],giri:2,ultimo:1,fine:10},gironi:{fine:0}};
+var FORME={quattro:{fine:0},cinque:{fine:0},tregiri:{gr:[6,6],giri:1,fine:5},poule:{gr:[4,4,4,4],giri:2,fine:6},seiotto:{gr:[6,8],giri:2,ultimo:1,fine:10},gironi:{fine:0}};
 /* giornate della prima fase, in tutto, e gare giocate in media da una squadra */
-function prima(n,f){return f==="quattro"?4*(n-1):f==="tregiri"?3*(n-1):f==="gironi"?34:2*(n-1)}
+function prima(n,f){return f==="quattro"?4*(n-1):f==="cinque"?5*(n-1):f==="tregiri"?3*(n-1):f==="gironi"?34:2*(n-1)}
 function giornate(n,f){return prima(n,f)+(f?FORME[f].fine:0)}
 function gareMedie(n,f){return f==="seiotto"?prima(n,f)+(6*10+8*7)/14:giornate(n,f)}
 function andata(ids,rng){var c=schedule(ids.length,rng);return c.slice(0,ids.length-1).map(function(g){return g.map(function(m){return {h:ids[m.h],a:ids[m.a]}})})}
@@ -175,7 +176,7 @@ function rovescia(c){return c.map(function(g){return g.map(function(m){return {h
 function calendario(n,f,rng,gr){
   var c,i;
   if(f==="gironi")c=dueGironi(gr,rng);
-  else{c=schedule(n,rng);if(f==="quattro")c=c.concat(schedule(n,rng));if(f==="tregiri")c=c.concat(schedule(n,rng).slice(0,n-1))}
+  else{c=schedule(n,rng);if(f==="quattro"||f==="cinque")c=c.concat(schedule(n,rng));if(f==="cinque")c=c.concat(schedule(n,rng).slice(0,n-1));if(f==="tregiri")c=c.concat(schedule(n,rng).slice(0,n-1))}
   for(i=c.length;i<giornate(n,f);i++)c.push([]);return c;
 }
 /* gironi di numero dispari: a ogni giornata riposa una squadra per girone, e le due giocano tra loro. In più quattro giornate tutte contro l'altro girone */

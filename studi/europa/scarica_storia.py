@@ -59,6 +59,12 @@ def modulo(b):
     b=re.sub(r"<!--.*?-->","",b,flags=re.S);v={}
     for m in re.finditer(r"\|\s*(win|draw|loss|gf|ga)_([^=|\s]+)\s*=\s*(\d+)",b):v.setdefault(m[2],{})[m[1]]=int(m[3])
     nomi={m[1]:pulisci(m[2]) for m in re.finditer(r"\|\s*name_([^=|\s]+)\s*=\s*((?:\[\[.*?\]\]|\{\{.*?\}\}|<ref.*?</ref>|[^|\[{\n])*)",b,flags=re.S)};r=[]
+    if not v: # classifica calcolata dal modulo: si rifà dai risultati match_A_B
+        for m in re.finditer(r"\|\s*match_(\w+?)_(\w+?)\s*=([^|\n]*(?:\[\[[^\]\n]*\]\][^|\n]*)?)",b):
+            z=re.search(r"(\d+)\s*[–-]\s*(\d+)",re.sub(r"\[\[[^|\]]*\|","",m[3]))
+            if z and m[1]!=m[2]:
+                for t,f,s in((m[1],int(z[1]),int(z[2])),(m[2],int(z[2]),int(z[1]))):
+                    x=v.setdefault(t,dict(win=0,draw=0,loss=0,gf=0,ga=0));x["win" if f>s else "draw" if f==s else "loss"]+=1;x["gf"]+=f;x["ga"]+=s
     for k,x in v.items():
         if len(x)==5:p=x["win"]+x["draw"]+x["loss"];r.append([nomi.get(k,k),p,x["win"],x["draw"],x["loss"],x["gf"],x["ga"]])
     return r
@@ -85,8 +91,8 @@ def tabelle(t):
 def quadra(r,y,minimo=10):
     if len(r)<minimo:return None
     mx=max(x[1] for x in r);r=[x for x in r if x[1]>=.7*mx];s=lambda i:sum(x[i] for x in r) # fuori le squadre ritirate
-    pari=len({x[1] for x in r})==1 or y==2019 and min(x[1] for x in r)>=mx-3
-    if len(r)>=minimo and abs(s(5)-s(6))<=(1 if y>=2022 else 9) and s(2)==s(4) and len({x[0] for x in r})==len(r) and pari and mx>=20:
+    pari=max(x[1] for x in r)-min(x[1] for x in r)<=1 or y==2019 and min(x[1] for x in r)>=mx-3
+    if len(r)>=minimo and abs(s(5)-s(6))<=(1 if y>=2022 else 9) and s(2)==s(4) and len({x[0] for x in r})==len(r) and pari and mx>=(20 if minimo>8 else 14):
         if s(5)!=s(6):print("  attenzione: gol fatti e subiti diversi di",abs(s(5)-s(6)),y)
         return r
 def modelli_tab(X):

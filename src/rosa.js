@@ -180,6 +180,7 @@ var QUOTE={
  Lettonia:{loc:"LVA",min:.60,max:.88,altri:{SEN:7,NGA:6,UKR:5,BRA:5,SRB:3,CRO:3,GHA:3,CIV:2,FRA:2,GEO:2,LTU:2,COL:1,JPN:1}},
  "Malta":{loc:"MLT",min:.50,max:.72,altri:{BRA:14,ITA:6,ARG:4,SRB:4,NGA:5,COL:4,ALB:2,ENG:2,GHA:2,CRO:2,MNE:1,CIV:2}},
  "Fær Øer":{loc:"FRO",min:.72,max:.90,altri:{DEN:20,NOR:6,SWE:3,ISL:4,SRB:3,NGA:3,SEN:3,POL:2,FIN:1}},
+ "Moldavia":{loc:"MDA",min:.52,max:.85,altri:{ROU:6,UKR:6,NGA:5,GHA:3,SEN:3,BRA:6,BFA:2,CIV:2,MLI:2,COL:2,SRB:1,RUS:2,GEO:2}},
  Andorra:{loc:"AND",min:.40,max:.55,altri:{ESP:50,POR:9,FRA:8,ARG:7,BRA:4,COL:3,URU:2,MAR:3,SEN:1,CHI:1}},
  Gibilterra:{loc:"GIB",min:.40,max:.60,altri:{ESP:45,ENG:14,MAR:4,POR:4,ARG:4,ITA:1,BRA:2,SCO:1,IRL:1,NGA:2}},
  "San Marino":{loc:"SMR",min:.60,max:.60,altri:{ITA:50,ALB:3,ARG:2,SEN:1,MAR:1,ROU:1,UKR:1}}

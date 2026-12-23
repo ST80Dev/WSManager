@@ -2282,6 +2282,182 @@ B68 Toftir,27,4,11,12,29,48
 ÍF Fuglafjørður,27,6,2,19,23,67
 AB Argir,27,5,3,19,27,63
 TB Tvøroyri,27,4,4,19,15,61`,
+MNE_1_27:`Otrant-Olympic,19,9,6,4,34,24
+Budućnost,19,8,7,4,22,17
+Dečić,19,8,6,5,24,13
+Mornar,19,6,10,3,26,20
+Petrovac,19,5,10,4,19,15
+Sutjeska,19,6,7,6,19,15
+Jezero,19,4,10,5,20,25
+Bokelj,19,5,6,8,12,19
+Mladost DG,19,5,5,9,22,27
+Arsenal Tivat,19,2,7,10,13,36`,
+MNE_1_26:`Sutjeska,36,22,6,8,61,36
+Mornar,36,20,9,7,51,29
+Petrovac,36,13,12,11,44,36
+Dečić,36,14,9,13,43,45
+Budućnost,36,13,9,14,36,35
+Mladost DG,36,14,4,18,49,54
+Arsenal Tivat,36,12,10,14,36,46
+Jezero,36,10,11,15,38,48
+Bokelj,36,8,12,16,38,48
+Jedinstvo,36,9,8,19,30,49`,
+MNE_1_25:`Budućnost,35,26,6,3,90,29
+Petrovac,36,17,9,10,50,37
+Sutjeska,36,14,9,13,40,38
+Dečić,35,10,17,8,34,31
+Mornar,36,12,8,16,40,53
+Bokelj,36,13,5,18,31,50
+Jedinstvo,36,11,10,15,45,58
+Arsenal Tivat,36,10,12,14,32,47
+Jezero,36,9,12,15,35,44
+Otrant-Olympic,36,9,8,19,43,53`,
+MNE_1_24:`Dečić,36,20,10,6,55,27
+Mornar,36,17,13,6,45,32
+Budućnost,36,17,10,9,66,43
+Sutjeska,36,13,14,9,46,36
+Jezero,36,14,9,13,41,38
+Petrovac,36,11,15,10,42,40
+Arsenal Tivat,36,9,15,12,43,58
+Jedinstvo,36,8,11,17,43,56
+Mladost DG,36,9,7,20,37,59
+Rudar,36,7,6,23,25,54`,
+LUX_1_27:`Differdange 03,15,13,1,1,44,15
+UNA Strassen,15,13,1,1,28,7
+Mondorf-les-Bains,15,11,1,3,33,22
+Atert Bissen,15,10,1,4,41,21
+Käerjeng 97,15,9,1,5,45,25
+Racing Union,15,8,4,3,41,21
+Progrès Niederkorn,15,8,2,5,29,14
+F91 Dudelange,15,6,3,6,26,23
+Résidence Walferdange,15,6,3,6,28,30
+Jeunesse Esch,15,5,2,8,27,31
+Victoria Rosport,15,4,2,9,26,40
+Hostert,15,3,3,9,23,34
+Rumelange,15,3,3,9,24,43
+Etzella Ettelbruck,15,3,2,10,12,30
+Wiltz 71,15,2,3,10,22,42
+Swift Hesperange,15,0,0,15,3,54`,
+LUX_1_26:`Atert Bissen,30,20,5,5,70,27
+Differdange 03,30,19,8,3,63,22
+Mondorf-les-Bains,30,19,3,8,51,24
+UNA Strassen,30,17,7,6,57,26
+F91 Dudelange,30,17,7,6,59,38
+Jeunesse Esch,30,10,10,10,35,34
+Racing Union,30,11,7,12,48,50
+Käerjeng 97,30,11,5,14,43,48
+Hostert,30,10,6,14,35,56
+Victoria Rosport,30,10,5,15,33,50
+Progrès Niederkorn,30,9,7,14,44,47
+Swift Hesperange,30,9,5,16,31,46
+Jeunesse Canach,30,9,4,17,29,44
+Mamer 32,30,8,5,17,33,59
+Union Titus Pétange,30,6,7,17,26,49
+Rodange 91,30,6,7,17,28,65`,
+LUX_1_25:`Differdange 03,30,25,3,2,69,7
+UNA Strassen,30,18,6,6,62,23
+F91 Dudelange,30,17,6,7,67,34
+Racing Union,30,17,6,7,50,22
+Progrès Niederkorn,30,16,7,7,54,30
+Swift Hesperange,30,16,6,8,56,34
+Mondorf-les-Bains,30,16,5,9,53,39
+Jeunesse Esch,30,11,9,10,41,48
+Union Titus Pétange,30,11,8,11,41,32
+Hostert,30,11,5,14,50,69
+Victoria Rosport,30,8,10,12,29,45
+Rodange 91,30,7,8,15,40,62
+Wiltz 71,30,8,5,17,37,61
+Bettembourg,30,7,2,21,29,59
+Fola Esch,30,4,1,25,18,78
+Mondercange,30,3,3,24,21,74`,
+LUX_1_24:`Differdange 03,30,19,9,2,70,23
+Swift Hesperange,30,18,7,5,66,35
+F91 Dudelange,30,19,4,7,59,36
+Progrès Niederkorn,30,16,7,7,54,35
+Jeunesse Esch,30,13,6,11,51,41
+UNA Strassen,30,11,11,8,40,38
+Victoria Rosport,30,12,8,10,45,44
+Union Titus Pétange,30,11,6,13,48,47
+Mondorf-les-Bains,30,10,8,12,55,53
+Racing Union,30,11,5,14,46,58
+Wiltz 71,30,7,12,11,43,52
+Mondercange,30,8,8,14,33,57
+Käerjeng 97,30,7,7,16,31,49
+Fola Esch,30,8,4,18,33,61
+Marisca Mersch,30,7,5,18,40,62
+Schifflange 95,30,6,7,17,36,59`,
+MDA_1_27:`Sheriff Tiraspol,21,14,6,1,51,16
+Zimbru Chișinău,21,11,6,4,42,19
+Petrocub Hîncești,21,11,6,4,38,18
+Milsami Orhei,21,8,7,6,32,25
+Dacia Buiucani,21,9,4,8,30,30
+Politehnica UTM,21,6,4,11,28,35
+Real Sireți,21,3,7,11,19,34
+FC Bălți,21,1,2,18,15,78`,
+MDA_1_26:`Petrocub Hîncești,21,14,6,1,44,14
+Zimbru Chișinău,21,13,5,3,52,21
+Sheriff Tiraspol,21,13,2,6,43,17
+Milsami Orhei,21,11,4,6,42,25
+FC Bălți,21,8,5,8,27,29
+Dacia Buiucani,21,4,3,14,24,39
+Politehnica UTM,21,4,1,16,24,61
+Spartanii Sportul,21,3,2,16,13,63`,
+MDA_1_25:`Sheriff Tiraspol,14,11,3,0,33,6
+Zimbru Chișinău,14,8,1,5,32,16
+Petrocub Hîncești,14,6,5,3,20,9
+FC Bălți,14,6,5,3,18,9
+Milsami Orhei,14,6,3,5,30,18
+Spartanii Sportul,14,3,5,6,12,17
+Dacia Buiucani,14,2,5,7,8,19
+Florești,14,0,1,13,0,59`,
+MDA_1_24:`Sheriff Tiraspol,14,11,1,2,35,7
+Petrocub Hîncești,14,8,4,2,29,7
+Milsami Orhei,14,9,1,4,20,14
+Zimbru Chișinău,14,8,1,5,17,11
+FC Bălți,14,7,1,6,26,22
+Dacia Buiucani,14,3,3,8,14,32
+Florești,14,3,1,10,18,33
+Spartanii Sportul,14,0,2,12,9,42`,
+GEO_1_27:`Dinamo Batumi,36,20,9,7,62,41
+Dinamo Tbilisi,36,18,11,7,57,38
+Rustavi,36,19,8,9,48,32
+Iberia 1999,36,19,7,10,49,38
+Torpedo Kutaisi,36,12,12,12,59,51
+Dila Gori,36,14,5,17,48,47
+Samgurali,36,11,6,19,44,63
+Spaeri,36,6,15,15,48,60
+Gagra,36,6,14,16,36,57
+Meshakhte,36,6,11,19,34,58`,
+GEO_1_26:`Iberia 1999,36,24,8,4,60,24
+Dila Gori,36,25,3,8,63,35
+Torpedo Kutaisi,36,18,9,9,63,41
+Dinamo Tbilisi,36,15,12,9,51,34
+Gagra,36,12,7,17,44,55
+Dinamo Batumi,36,11,10,15,40,59
+Samgurali,36,12,6,18,54,53
+Telavi,36,9,9,18,36,59
+Gareji,36,7,13,16,41,54
+Kolkheti-1913,36,5,7,24,33,71`,
+GEO_1_25:`Iberia 1999,36,23,6,7,74,46
+Torpedo Kutaisi,36,21,7,8,58,40
+Dila Gori,36,19,11,6,58,30
+Dinamo Batumi,36,15,10,11,42,41
+Samgurali,36,11,11,14,51,49
+Kolkheti-1913,36,9,14,13,48,58
+Dinamo Tbilisi,36,9,12,15,33,44
+Gagra,36,11,5,20,36,53
+Telavi,36,8,10,18,32,43
+Samtredia,36,5,12,19,33,61`,
+GEO_1_24:`Dinamo Batumi,36,21,11,4,83,41
+Dinamo Tbilisi,36,21,8,7,93,49
+Torpedo Kutaisi,36,16,12,8,55,37
+Dila Gori,36,17,9,10,56,39
+Samgurali,36,16,9,11,53,51
+Iberia 1999,36,14,9,13,58,49
+Gagra,36,10,8,18,47,65
+Telavi,36,10,7,19,34,62
+Samtredia,36,9,6,21,50,62
+Shukura Kobuleti,36,4,5,27,38,112`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};
