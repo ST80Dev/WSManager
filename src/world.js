@@ -39,6 +39,10 @@ var PIRAMIDI={
   "Estonia":{c:"EST",serie:["EST_1"]},
   "Lituania":{c:"LTU",serie:["LTU_1"]},
   "Lettonia":{c:"LVA",serie:["LVA_1"]},
+  "Galles":{c:"WAL",serie:["WAL_1"]},
+  "Malta":{c:"MLT",serie:["MLT_1"]},
+  "Irlanda del Nord":{c:"NIR",serie:["NIR_1"]},
+  "Fær Øer":{c:"FRO",serie:["FRO_1"]},
   "Andorra":{c:"AND",serie:["AND_1"]},
   "Gibilterra":{c:"GIB",serie:["GIB_1"]},
   "Argentina":{c:"ARG",serie:["ARG_1"]},
@@ -54,7 +58,7 @@ var REGOLE={
   POR_1:{giu:2,spar:"bassa"}, POR_2:{su:2,sfida:"terza",giu:2,spar:"bassa",riserve:true},
   NED_1:{giu:2,spar:"alta",eu:true}, NED_2:{su:2,sfida:"NED",giu:0,riserve:true,entranoB:true},
   TUR_1:{giu:3}, BEL_1:{giu:2}, POL_1:{giu:3}, NOR_1:{giu:2,spar:"alta"}, KSA_1:{giu:3},
-  CZE_1:{giu:1,spar:"alta"}, GRE_1:{giu:2}, AUT_1:{giu:1}, SCO_1:{giu:1,spar:"alta"}, DEN_1:{giu:2}, CRO_1:{giu:1,spar:"alta"}, SRB_1:{giu:2}, SUI_1:{giu:1,spar:"alta"}, SWE_1:{giu:2,spar:"alta"}, EST_1:{giu:1,spar:"alta"}, LTU_1:{giu:1,spar:"alta"}, LVA_1:{giu:1,spar:"alta"}, AND_1:{giu:1,spar:"alta"}, GIB_1:{giu:0}, ARG_1:{giu:2,titolo:"incrocio"}, USA_1:{giu:0,titolo:"gironi"},
+  CZE_1:{giu:1,spar:"alta"}, GRE_1:{giu:2}, AUT_1:{giu:1}, SCO_1:{giu:1,spar:"alta"}, DEN_1:{giu:2}, CRO_1:{giu:1,spar:"alta"}, SRB_1:{giu:2}, SUI_1:{giu:1,spar:"alta"}, SWE_1:{giu:2,spar:"alta"}, EST_1:{giu:1,spar:"alta"}, LTU_1:{giu:1,spar:"alta"}, LVA_1:{giu:1,spar:"alta"}, WAL_1:{giu:2}, MLT_1:{giu:2}, NIR_1:{giu:1,spar:"alta"}, FRO_1:{giu:2}, AND_1:{giu:1,spar:"alta"}, GIB_1:{giu:0}, ARG_1:{giu:2,titolo:"incrocio"}, USA_1:{giu:0,titolo:"gironi"},
   BRA_A:{giu:4}, BRA_B:{su:2,po:"BRA",giu:4}, SMR:{}};
 /* squadre B e loro prima squadra: non possono stare nella stessa serie, e non salgono nelle serie simulate */
 var RISERVE={"Real Sociedad B":"Real Sociedad","Celta Fortuna":"Celta Vigo","Barcelona B":"Barcelona","Real Madrid Castilla":"Real Madrid","Bilbao Athletic":"Athletic Bilbao","Sevilla Atlético":"Sevilla","Villarreal B":"Villarreal","Málaga B":"Málaga",
@@ -67,7 +71,7 @@ var SCOMPARSE=["Chievo","Pordenone","Portogruaro","Gallipoli","Virtus Lanciano",
   "Boavista","B-SAD","Naval 1º de Maio","Desportivo das Aves","União da Madeira","Maia","Marco","Vilafranquense","Cova da Piedade","Haarlem","Veendam",
   "Gaziantepspor","Karabükspor","Bucaspor","Hacettepe","Kayseri Erciyesspor","Mersin İdman Yurdu","Orduspor","Manisaspor","Diyarbakırspor","Lokeren","Oostende","Mouscron","Roeselare","Brussels","Mons","Lierse","Amica Wronki","Dyskobolia",
   "Blšany","Most","Bohemians Střížkov","Akratitos","AEL Kalloni","Panthrakikos","Thrasyvoulos","Gretna","Austria Kärnten","Pasching","Mattersburg","Kamen Ingrad","RNK Split","Međimurje","Croatia Sesvete","Hajduk Kula","Banat Zrenjanin","Proleter Novi Sad","Chivas USA","Assyriska","Infonet Tallinn","TVMK Tallinn","Maag","Warrior","Merkuur","Dünamo Tallinn","Lootus","Sillamäe Kalev",
-  "Ekranas","FBK Kaunas","Atletas","Interas-AE","Vėtra","FK Vilnius","REO","Kruoja","Stumbras","LKKA ir Teledema","Utenis","Skonto","Ventspils","Liepājas Metalurgs","Daugava Daugavpils","Daugava Rīga","Dinaburg","Ditton","Dižvanagi","FK Rīga","Olimps Rīga","Jaunība Rīga","Blāzma Rēzekne","Tranzīts Ventspils","Valmiera","Venta","Spartaks Jūrmala","Jūrmala-VV","Noah Jurmala"];
+  "Ekranas","FBK Kaunas","Atletas","Interas-AE","Vėtra","FK Vilnius","REO","Kruoja","Stumbras","LKKA ir Teledema","Utenis","Skonto","Ventspils","Liepājas Metalurgs","Daugava Daugavpils","Daugava Rīga","Dinaburg","Ditton","Dižvanagi","FK Rīga","Olimps Rīga","Jaunība Rīga","Blāzma Rēzekne","Tranzīts Ventspils","Valmiera","Venta","Spartaks Jūrmala","Jūrmala-VV","Noah Jurmala","Neath","Cardiff Grange Quins","Rhyl","Donegal Celtic","Lisburn Distillery","GÍ Gøta","VB Vágur"];
 
 function seme(){var s=Array.prototype.join.call(arguments,"|"),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1540483477);return (h^h>>>15)>>>0}
 function gen(W){return E.mulberry32(seme.apply(null,[W.seed,W.anno].concat(Array.prototype.slice.call(arguments,1))))}

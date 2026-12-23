@@ -2092,6 +2092,196 @@ Europa FC,20,6,2,12,25,34
 Glacis United,20,5,1,14,21,47
 Lions Gibraltar,20,3,4,13,16,50
 College 1975,20,3,2,15,21,65`,
+WAL_1_27:`The New Saints,20,18,2,0,69,8
+Penybont,20,15,3,2,45,19
+Connah's Quay Nomads,20,15,2,3,42,13
+Colwyn Bay,20,12,3,5,36,26
+Barry Town United,20,10,5,5,41,33
+Caernarfon Town,20,10,4,6,46,25
+Cardiff Met,20,10,4,6,39,28
+Airbus UK Broughton,20,11,1,8,40,32
+Cambrian United,20,8,4,8,34,47
+Briton Ferry Llansawel,20,6,4,10,22,32
+Flint Town United,20,6,2,12,23,34
+Haverfordwest County,20,6,2,12,16,27
+Llandudno,20,5,3,12,26,37
+Ammanford,20,3,3,14,15,53
+Trefelin BGC,20,1,3,16,11,47
+Holywell Town,20,0,3,17,20,64`,
+WAL_1_26:`The New Saints,22,17,2,3,59,19
+Connah's Quay Nomads,22,14,5,3,48,25
+Penybont,22,11,5,6,36,31
+Caernarfon Town,22,9,7,6,44,32
+Barry Town United,22,7,9,6,33,25
+Colwyn Bay,22,8,6,8,29,25
+Cardiff Met,22,6,10,6,33,36
+Briton Ferry Llansawel,22,6,7,9,32,40
+Haverfordwest County,22,6,6,10,30,39
+Bala Town,22,6,5,11,19,30
+Flint Town United,22,5,6,11,34,48
+Llanelli Town,22,2,2,18,12,59`,
+WAL_1_25:`The New Saints,22,17,0,5,61,26
+Penybont,22,15,5,2,42,16
+Haverfordwest County,22,11,7,4,29,11
+Caernarfon Town,22,10,4,8,35,35
+Bala Town,22,7,11,4,28,21
+Cardiff Met,22,9,5,8,32,29
+Barry Town United,22,8,6,8,32,38
+Connah's Quay Nomads,22,7,5,10,32,26
+Briton Ferry Llansawel,22,6,3,13,33,45
+Flint Town United,22,6,2,14,27,47
+Newtown,22,5,4,13,24,46
+Aberystwyth Town,22,4,2,16,18,53`,
+WAL_1_24:`The New Saints,32,30,2,0,117,18
+Connah's Quay Nomads,32,18,5,9,70,43
+Bala Town,32,13,12,7,38,31
+Penybont,32,14,7,11,46,37
+Newtown,32,13,5,14,49,46
+Haverfordwest County,32,11,10,11,39,40
+Caernarfon Town,32,11,8,13,52,70
+Cardiff Met,32,10,9,13,35,63
+Barry Town United,32,7,11,14,36,54
+Pontypridd United,32,8,7,17,23,41
+Aberystwyth Town,32,7,6,19,27,57
+Colwyn Bay,32,7,4,21,34,66`,
+MLT_1_27:`Valletta,16,10,2,4,30,14
+Marsaxlokk,16,8,4,4,26,19
+Żabbar St. Patrick,16,8,3,5,27,19
+Birkirkara,16,6,6,4,20,15
+Ħamrun Spartans,16,5,9,2,23,18
+Floriana,16,6,5,5,30,22
+Sliema Wanderers,16,6,5,5,19,20
+Hibernians,16,5,6,5,19,23
+Mosta,16,4,7,5,21,30
+Balzan,16,4,5,7,19,20
+Birżebbuġa St. Peter's,16,2,4,10,14,27
+Gżira United,16,1,6,9,13,34`,
+MLT_1_26:`Floriana,32,21,7,4,51,27
+Ħamrun Spartans,32,18,8,6,52,21
+Marsaxlokk,32,16,8,8,42,36
+Valletta,32,14,11,7,41,24
+Sliema Wanderers,32,12,12,8,37,36
+Gżira United,32,12,7,13,38,43
+Hibernians,32,10,9,13,45,49
+Birkirkara,32,8,11,13,29,36
+Naxxar Lions,32,9,8,15,41,51
+Żabbar St. Patrick,32,6,13,13,41,44
+Mosta,32,6,8,18,34,58
+Tarxien Rainbows,32,4,10,18,32,58`,
+MLT_1_25:`Floriana,32,17,11,4,48,23
+Sliema Wanderers,32,17,7,8,50,27
+Birkirkara,32,16,8,8,45,28
+Ħamrun Spartans,32,15,7,10,48,28
+Hibernians,32,14,7,11,43,40
+Marsaxlokk,32,13,8,11,47,39
+Gżira United,32,11,9,12,34,42
+Mosta,32,12,2,18,35,53
+Żabbar St. Patrick,32,10,6,16,45,50
+Naxxar Lions,32,8,8,16,30,55
+Balzan,32,6,11,15,34,50
+Melita,32,7,8,17,38,62`,
+MLT_1_24:`Ħamrun Spartans,26,19,5,2,61,16
+Floriana,26,18,3,5,53,19
+Sliema Wanderers,26,14,8,4,34,12
+Marsaxlokk,26,12,7,7,40,23
+Birkirkara,26,9,9,8,28,27
+Hibernians,26,9,8,9,29,28
+Naxxar Lions,26,9,8,9,32,35
+Balzan,26,8,10,8,26,28
+Gżira United,26,9,6,11,38,33
+Mosta,26,7,10,9,19,32
+Santa Lucia,26,8,6,12,25,41
+Valletta,26,6,9,11,26,31
+Sirens,26,3,7,16,17,50
+Gudja United,26,0,6,20,14,67`,
+NIR_1_27:`Linfield,21,16,4,1,41,13
+Coleraine,21,16,2,3,49,19
+Larne,20,12,4,4,37,18
+Glentoran,20,8,6,6,27,19
+Dungannon Swifts,21,8,6,7,25,28
+Cliftonville,21,9,0,12,35,31
+Carrick Rangers,21,6,6,9,31,40
+Ballymena United,19,6,5,8,25,29
+Crusaders,21,7,2,12,25,41
+Limavady United,21,6,3,12,22,39
+Bangor,21,4,4,13,18,36
+Portadown,21,3,4,14,16,38`,
+NIR_1_26:`Larne,33,22,7,4,60,22
+Glentoran,33,21,6,6,63,30
+Coleraine,33,20,5,8,62,31
+Linfield,33,18,8,7,56,24
+Cliftonville,33,13,8,12,49,48
+Dungannon Swifts,33,15,1,17,40,58
+Carrick Rangers,33,12,7,14,49,51
+Bangor,33,10,6,17,38,57
+Portadown,33,11,3,19,36,57
+Ballymena United,33,9,7,17,39,50
+Crusaders,33,7,5,21,38,72
+Glenavon,33,8,1,24,33,63`,
+NIR_1_25:`Linfield,33,24,4,5,61,23
+Larne,33,15,9,9,39,28
+Glentoran,33,15,9,9,40,31
+Dungannon Swifts,33,15,5,13,44,40
+Crusaders,33,15,5,13,41,43
+Coleraine,33,13,10,10,49,41
+Cliftonville,33,13,7,13,44,37
+Portadown,33,13,7,13,39,38
+Ballymena United,33,13,4,16,40,42
+Glenavon,33,10,9,14,35,43
+Carrick Rangers,33,6,9,18,24,48
+Loughgall,33,4,6,23,29,71`,
+NIR_1_24:`Larne,38,27,9,2,85,21
+Linfield,38,26,7,5,82,40
+Cliftonville,38,23,6,9,80,43
+Crusaders,38,19,7,12,61,43
+Glentoran,38,17,9,12,74,43
+Carrick Rangers,38,15,5,18,54,72
+Dungannon Swifts,38,13,8,17,64,69
+Coleraine,38,12,10,16,47,69
+Loughgall,38,13,6,19,60,68
+Glenavon,38,11,4,23,45,70
+Ballymena United,38,8,4,26,29,70
+Newry City,38,4,5,29,26,99`,
+FRO_1_27:`NSÍ Runavík,27,17,7,3,54,28
+KÍ Klaksvík,27,14,10,3,51,22
+HB Tórshavn,27,13,6,8,47,35
+Víkingur,27,10,13,4,38,28
+B36 Tórshavn,27,11,9,7,41,36
+Skála ÍF,27,6,10,11,32,43
+AB Argir,27,8,4,15,34,47
+EB/Streymur,27,7,6,14,30,44
+07 Vestur,27,7,4,16,26,44
+B68 Toftir,27,5,5,17,27,53`,
+FRO_1_26:`KÍ Klaksvík,27,23,4,0,92,18
+HB Tórshavn,27,20,4,3,70,35
+NSÍ Runavík,27,19,3,5,92,37
+Víkingur,27,12,8,7,42,29
+B36 Tórshavn,27,12,6,9,45,39
+B68 Toftir,27,6,8,13,35,61
+EB/Streymur,27,6,8,13,30,58
+07 Vestur,27,4,3,20,34,54
+FC Suðuroy,27,4,3,20,25,71
+TB Tvøroyri,27,2,7,18,25,88`,
+FRO_1_25:`Víkingur,27,24,1,2,79,14
+KÍ Klaksvík,27,22,1,4,58,24
+HB Tórshavn,27,19,2,6,55,23
+NSÍ Runavík,27,13,3,11,54,43
+B36 Tórshavn,27,11,8,8,56,42
+07 Vestur,27,9,3,15,34,60
+EB/Streymur,27,9,1,17,35,49
+B68 Toftir,27,5,6,16,23,48
+Skála ÍF,27,5,5,17,27,57
+ÍF Fuglafjørður,27,1,4,22,24,85`,
+FRO_1_24:`KÍ Klaksvík,27,21,4,2,66,19
+Víkingur,27,19,3,5,76,23
+HB Tórshavn,27,18,4,5,68,23
+B36 Tórshavn,27,18,3,6,54,27
+07 Vestur,27,12,4,11,42,41
+EB/Streymur,27,7,4,16,25,53
+B68 Toftir,27,4,11,12,29,48
+ÍF Fuglafjørður,27,6,2,19,23,67
+AB Argir,27,5,3,19,27,63
+TB Tvøroyri,27,4,4,19,15,61`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};

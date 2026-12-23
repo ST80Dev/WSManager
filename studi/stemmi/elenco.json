@@ -5084,40 +5084,12 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/21/FC_Yelimay_logo.png/120px-FC_Yelimay_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/2/21/FC_Yelimay_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Klaksvik": {
-"chiesta": "KÍ Klaksvík",
-"voce": "Klaksvíkar Ítróttarfelag",
-"file": "KÍ_Klaksvík_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/82/K%C3%8D_Klaksv%C3%ADk_logo.svg/250px-K%C3%8D_Klaksv%C3%ADk_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/8/82/K%C3%8D_Klaksv%C3%ADk_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Runavik": {
-"chiesta": "NSÍ Runavík",
-"voce": "NSÍ Runavík",
-"file": "NSÍ_Runavík_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/NS%C3%8D_Runav%C3%ADk_logo.svg/250px-NS%C3%8D_Runav%C3%ADk_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/7/76/NS%C3%8D_Runav%C3%ADk_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"HB Torshavn": {
-"chiesta": "Havnar Bóltfelag",
-"voce": "Havnar Bóltfelag",
-"file": "Havnar_Bóltfelag_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ef/Havnar_B%C3%B3ltfelag_logo.svg/250px-Havnar_B%C3%B3ltfelag_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/e/ef/Havnar_B%C3%B3ltfelag_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Víkingur": {
 "chiesta": "Víkingur Gøta",
 "voce": "Víkingur Gøta",
 "file": "Víkingur_Gøta_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/99/V%C3%ADkingur_G%C3%B8ta_logo.svg/250px-V%C3%ADkingur_G%C3%B8ta_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/9/99/V%C3%ADkingur_G%C3%B8ta_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Hamrun": {
-"chiesta": "Ħamrun Spartans F.C.",
-"voce": "Hamrun Spartans F.C.",
-"file": "Hamrun_Spartans_FC_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/Hamrun_Spartans_FC_logo.svg/250px-Hamrun_Spartans_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/a/a7/Hamrun_Spartans_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Floriana": {
 "chiesta": "Floriana F.C.",
@@ -5146,13 +5118,6 @@
 "file": "Valletta_F.C._logo.png",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c9/Valletta_F.C._logo.png/120px-Valletta_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/c/c9/Valletta_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Hibernians Paola": {
-"chiesta": "Hibernians F.C.",
-"voce": "Hibernians F.C.",
-"file": "Hibernians_F.C..png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ec/Hibernians_F.C..png/250px-Hibernians_F.C..png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/e/ec/Hibernians_F.C..png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Linfield": {
 "chiesta": "Linfield F.C.",
@@ -5188,13 +5153,6 @@
 "file": "Cliftonville_F.C._logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9b/Cliftonville_F.C._logo.svg/250px-Cliftonville_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/9/9b/Cliftonville_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Dungannon": {
-"chiesta": "Dungannon Swifts F.C.",
-"voce": "Dungannon Swifts F.C.",
-"file": "Dungannon_Swifts_F.C._logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/Dungannon_Swifts_F.C._logo.svg/250px-Dungannon_Swifts_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/8/85/Dungannon_Swifts_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Banga Gargždai": {
 "chiesta": "FK Banga Gargždai",
@@ -5336,33 +5294,12 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/The_New_Saints_FC_logo.svg/250px-The_New_Saints_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/8/85/The_New_Saints_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Connahs Quay": {
-"chiesta": "Connah's Quay Nomads F.C.",
-"voce": "Connah's Quay Nomads F.C.",
-"file": "Connahs_Quay_Nomads_FC_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/67/Connahs_Quay_Nomads_FC_logo.svg/250px-Connahs_Quay_Nomads_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/6/67/Connahs_Quay_Nomads_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Penybont FC": {
-"chiesta": "Penybont F.C.",
-"voce": "Penybont F.C.",
-"file": "Penybont_F.C._logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/72/Penybont_F.C._logo.svg/250px-Penybont_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/7/72/Penybont_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Caernarfon Town": {
 "chiesta": "Caernarfon Town F.C.",
 "voce": "Caernarfon Town F.C.",
 "file": "Caernarfon_Town_F.C._logoo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fb/Caernarfon_Town_F.C._logoo.svg/250px-Caernarfon_Town_F.C._logoo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/f/fb/Caernarfon_Town_F.C._logoo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Haverfordwest": {
-"chiesta": "Haverfordwest County A.F.C.",
-"voce": "Haverfordwest County A.F.C.",
-"file": "Haverfordwest_County_A.F.C._logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/70/Haverfordwest_County_A.F.C._logo.svg/250px-Haverfordwest_County_A.F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/7/70/Haverfordwest_County_A.F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Dinamo Tbilisi": {
 "chiesta": "FC Dinamo Tbilisi",
@@ -10935,5 +10872,635 @@
 "file": null,
 "url": null,
 "orig": null
+},
+"Penybont": {
+"chiesta": "Penybont F.C.",
+"voce": "Penybont F.C.",
+"file": "Penybont_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/72/Penybont_F.C._logo.svg/250px-Penybont_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/72/Penybont_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Connah's Quay Nomads": {
+"chiesta": "Connah's Quay Nomads F.C.",
+"voce": "Connah's Quay Nomads F.C.",
+"file": "Connahs_Quay_Nomads_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/67/Connahs_Quay_Nomads_FC_logo.svg/250px-Connahs_Quay_Nomads_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/67/Connahs_Quay_Nomads_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Colwyn Bay": {
+"chiesta": "Colwyn Bay F.C.",
+"voce": "Colwyn Bay F.C.",
+"file": "Colwyn_Bay_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e7/Colwyn_Bay_F.C._logo.svg/250px-Colwyn_Bay_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e7/Colwyn_Bay_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Barry Town United": {
+"chiesta": "Barry Town United F.C.",
+"voce": "Barry Town United F.C.",
+"file": "Barry_Town_United_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fa/Barry_Town_United_F.C._logo.svg/250px-Barry_Town_United_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fa/Barry_Town_United_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cardiff Met": {
+"chiesta": "Cardiff Metropolitan University F.C.",
+"voce": "Cardiff Met F.C.",
+"file": "Cardiff_Met_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/Cardiff_Met_F.C._logo.svg/250px-Cardiff_Met_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/50/Cardiff_Met_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Airbus UK Broughton": {
+"chiesta": "Airbus UK Broughton F.C.",
+"voce": "Airbus UK Broughton F.C.",
+"file": "Airbus_UK_Broughton_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/af/Airbus_UK_Broughton_F.C._logo.svg/250px-Airbus_UK_Broughton_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/af/Airbus_UK_Broughton_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cambrian United": {
+"chiesta": "Cambrian United F.C.",
+"voce": "Cambrian United F.C.",
+"file": "Cambrian_United_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f0/Cambrian_United_F.C._logo.svg/250px-Cambrian_United_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f0/Cambrian_United_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Briton Ferry Llansawel": {
+"chiesta": "Briton Ferry Llansawel A.F.C.",
+"voce": "Briton Ferry Llansawel A.F.C.",
+"file": "Briton_Ferry_Llansawel_A.F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/26/Briton_Ferry_Llansawel_A.F.C._logo.svg/250px-Briton_Ferry_Llansawel_A.F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/26/Briton_Ferry_Llansawel_A.F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Flint Town United": {
+"chiesta": "Flint Town United F.C.",
+"voce": "Flint Town United F.C.",
+"file": "Flint_Town_United_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Flint_Town_United_F.C._logo.svg/250px-Flint_Town_United_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/49/Flint_Town_United_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Haverfordwest County": {
+"chiesta": "Haverfordwest County A.F.C.",
+"voce": "Haverfordwest County A.F.C.",
+"file": "Haverfordwest_County_A.F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/70/Haverfordwest_County_A.F.C._logo.svg/250px-Haverfordwest_County_A.F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/70/Haverfordwest_County_A.F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Llandudno": {
+"chiesta": "Llandudno F.C.",
+"voce": "Llandudno F.C.",
+"file": "Llandudno_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7b/Llandudno_F.C._logo.svg/250px-Llandudno_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7b/Llandudno_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ammanford": {
+"chiesta": "Ammanford A.F.C.",
+"voce": "Ammanford A.F.C.",
+"file": "Ammanford_A.F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/48/Ammanford_A.F.C._logo.svg/250px-Ammanford_A.F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/48/Ammanford_A.F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Trefelin BGC": {
+"chiesta": "Trefelin B.G.C.",
+"voce": "Trefelin B.G.C.",
+"file": "Trefelin_B.G.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a6/Trefelin_B.G.C._logo.svg/250px-Trefelin_B.G.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a6/Trefelin_B.G.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Holywell Town": {
+"chiesta": "Holywell Town F.C.",
+"voce": "Holywell Town F.C.",
+"file": "Holywell_Town_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b7/Holywell_Town_F.C._logo.svg/250px-Holywell_Town_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b7/Holywell_Town_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Żabbar St. Patrick": {
+"chiesta": "Żabbar St. Patrick F.C.",
+"voce": "Żabbar St. Patrick F.C.",
+"file": "Żabbar_St._Patrick_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ad/%C5%BBabbar_St._Patrick_F.C._logo.png/250px-%C5%BBabbar_St._Patrick_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/ad/%C5%BBabbar_St._Patrick_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ħamrun Spartans": {
+"chiesta": "Ħamrun Spartans F.C.",
+"voce": "Hamrun Spartans F.C.",
+"file": "Hamrun_Spartans_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/Hamrun_Spartans_FC_logo.svg/250px-Hamrun_Spartans_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a7/Hamrun_Spartans_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sliema Wanderers": {
+"chiesta": "Sliema Wanderers F.C.",
+"voce": "Sliema Wanderers F.C.",
+"file": "Sliema_Wanderers_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/48/Sliema_Wanderers_F.C._logo.png/250px-Sliema_Wanderers_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/48/Sliema_Wanderers_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Hibernians": {
+"chiesta": "Hibernians F.C.",
+"voce": "Hibernians F.C.",
+"file": "Hibernians_F.C..png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ec/Hibernians_F.C..png/250px-Hibernians_F.C..png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/ec/Hibernians_F.C..png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Mosta": {
+"chiesta": "Mosta F.C.",
+"voce": "Mosta F.C.",
+"file": "FC_Mosta.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/FC_Mosta.png/120px-FC_Mosta.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/e/ed/FC_Mosta.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Balzan": {
+"chiesta": "Balzan F.C.",
+"voce": "Balzan F.C.",
+"file": "Balzan_Football_Club_Badge.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Balzan_Football_Club_Badge.jpg/250px-Balzan_Football_Club_Badge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/5/54/Balzan_Football_Club_Badge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Birżebbuġa St. Peter's": {
+"chiesta": "Birżebbuġa St. Peter's F.C.",
+"voce": "Birżebbuġa St. Peter's F.C.",
+"file": "Birżebbuġa_St._Peter's_F.C._badge.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bir%C5%BCebbu%C4%A1a_St._Peter%27s_F.C._badge.png/120px-Bir%C5%BCebbu%C4%A1a_St._Peter%27s_F.C._badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/4/41/Bir%C5%BCebbu%C4%A1a_St._Peter%27s_F.C._badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gżira United": {
+"chiesta": "Gżira United F.C.",
+"voce": "Gżira United F.C.",
+"file": "Gziraunitedlogo.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Gziraunitedlogo.jpg/250px-Gziraunitedlogo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Gziraunitedlogo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dungannon Swifts": {
+"chiesta": "Dungannon Swifts F.C.",
+"voce": "Dungannon Swifts F.C.",
+"file": "Dungannon_Swifts_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/Dungannon_Swifts_F.C._logo.svg/250px-Dungannon_Swifts_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/85/Dungannon_Swifts_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Carrick Rangers": {
+"chiesta": "Carrick Rangers F.C.",
+"voce": "Carrick Rangers F.C.",
+"file": "Carrick_Rangers_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f0/Carrick_Rangers_F.C._logo.svg/250px-Carrick_Rangers_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f0/Carrick_Rangers_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ballymena United": {
+"chiesta": "Ballymena United F.C.",
+"voce": "Ballymena United F.C.",
+"file": "Ballymena_United_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4e/Ballymena_United_F.C._logo.svg/250px-Ballymena_United_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4e/Ballymena_United_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Crusaders": {
+"chiesta": "Crusaders F.C.",
+"voce": "Crusaders F.C.",
+"file": "Crusaders_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e2/Crusaders_F.C._logo.svg/250px-Crusaders_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e2/Crusaders_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Limavady United": {
+"chiesta": "Limavady United F.C.",
+"voce": "Limavady United F.C.",
+"file": "Limavady_United_F.C_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/63/Limavady_United_F.C_logo.svg/250px-Limavady_United_F.C_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/63/Limavady_United_F.C_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bangor": {
+"chiesta": "Bangor F.C.",
+"voce": "Bangor F.C.",
+"file": "Bangor_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/de/Bangor_FC_logo.svg/250px-Bangor_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/de/Bangor_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Portadown": {
+"chiesta": "Portadown F.C.",
+"voce": "Portadown F.C.",
+"file": "Portadown_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e2/Portadown_F.C._logo.svg/250px-Portadown_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e2/Portadown_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"NSÍ Runavík": {
+"chiesta": "NSÍ Runavík",
+"voce": "NSÍ Runavík",
+"file": "NSÍ_Runavík_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/NS%C3%8D_Runav%C3%ADk_logo.svg/250px-NS%C3%8D_Runav%C3%ADk_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/76/NS%C3%8D_Runav%C3%ADk_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"KÍ Klaksvík": {
+"chiesta": "KÍ Klaksvík",
+"voce": "Klaksvíkar Ítróttarfelag",
+"file": "KÍ_Klaksvík_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/82/K%C3%8D_Klaksv%C3%ADk_logo.svg/250px-K%C3%8D_Klaksv%C3%ADk_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/82/K%C3%8D_Klaksv%C3%ADk_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"HB Tórshavn": {
+"chiesta": "Havnar Bóltfelag",
+"voce": "Havnar Bóltfelag",
+"file": "Havnar_Bóltfelag_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ef/Havnar_B%C3%B3ltfelag_logo.svg/250px-Havnar_B%C3%B3ltfelag_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/ef/Havnar_B%C3%B3ltfelag_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"B36 Tórshavn": {
+"chiesta": "B36 Tórshavn",
+"voce": "B36 Tórshavn",
+"file": "B36_Tórshavn_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/B36_T%C3%B3rshavn_logo.svg/250px-B36_T%C3%B3rshavn_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/76/B36_T%C3%B3rshavn_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Skála ÍF": {
+"chiesta": "Skála ÍF",
+"voce": "Skála ÍF",
+"file": "Skala_IF_Crest_2024.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8e/Skala_IF_Crest_2024.png/250px-Skala_IF_Crest_2024.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8e/Skala_IF_Crest_2024.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"AB Argir": {
+"chiesta": "Argja Bóltfelag",
+"voce": "Argja Bóltfelag",
+"file": "Argja_Bóltfelag.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a1/Argja_B%C3%B3ltfelag.svg/250px-Argja_B%C3%B3ltfelag.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a1/Argja_B%C3%B3ltfelag.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"EB/Streymur": {
+"chiesta": "EB/Streymur",
+"voce": "EB/Streymur",
+"file": "EBStreymur_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fd/EBStreymur_logo.png/120px-EBStreymur_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fd/EBStreymur_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"07 Vestur": {
+"chiesta": "07 Vestur",
+"voce": "07 Vestur",
+"file": "07-Vestur-Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/07-Vestur-Logo.svg/250px-07-Vestur-Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/0/0f/07-Vestur-Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"B68 Toftir": {
+"chiesta": "B68 Toftir",
+"voce": "B68 Toftir",
+"file": "B68_Toftir_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/30/B68_Toftir_logo.svg/250px-B68_Toftir_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/30/B68_Toftir_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Llanelli Town": {
+"chiesta": "Llanelli Town A.F.C.",
+"voce": "Llanelli Town A.F.C.",
+"file": "Llanelli_Town_A.F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e2/Llanelli_Town_A.F.C._logo.svg/250px-Llanelli_Town_A.F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e2/Llanelli_Town_A.F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rhyl": {
+"chiesta": "Rhyl F.C.",
+"voce": "Rhyl F.C.",
+"file": "Rhyl_FC_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/69/Rhyl_FC_Logo.png/250px-Rhyl_FC_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/69/Rhyl_FC_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Carmarthen Town": {
+"chiesta": "Carmarthen Town A.F.C.",
+"voce": "Carmarthen Town A.F.C.",
+"file": "Carmarthen_Town_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/79/Carmarthen_Town_FC.png/250px-Carmarthen_Town_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/79/Carmarthen_Town_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Port Talbot Town": {
+"chiesta": "Port Talbot Town F.C.",
+"voce": "Port Talbot Town F.C.",
+"file": "Port_Talbot_Town_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Port_Talbot_Town_FC_logo.png/250px-Port_Talbot_Town_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/16/Port_Talbot_Town_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Welshpool Town": {
+"chiesta": "Welshpool Town F.C.",
+"voce": "Welshpool Town F.C.",
+"file": "Welshpool_Town_FC_new_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/12/Welshpool_Town_FC_new_logo.png/250px-Welshpool_Town_FC_new_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/12/Welshpool_Town_FC_new_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Aberystwyth Town": {
+"chiesta": "Aberystwyth Town F.C.",
+"voce": "Aberystwyth Town F.C.",
+"file": "Aberystwyth_Town_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/29/Aberystwyth_Town_FC_logo.png/250px-Aberystwyth_Town_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/29/Aberystwyth_Town_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bangor City": {
+"chiesta": "Bangor City F.C.",
+"voce": "Bangor City F.C.",
+"file": "Bangor_City_FC_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/48/Bangor_City_FC_Logo.png/250px-Bangor_City_FC_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/48/Bangor_City_FC_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Caersws": {
+"chiesta": "Caersws F.C.",
+"voce": "Caersws F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Porthmadog": {
+"chiesta": "Porthmadog F.C.",
+"voce": "Porthmadog F.C.",
+"file": "PorthmadogFC_badge.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e7/PorthmadogFC_badge.png/120px-PorthmadogFC_badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e7/PorthmadogFC_badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Newtown": {
+"chiesta": "Newtown A.F.C.",
+"voce": "Newtown A.F.C.",
+"file": "Newtown_FC.PNG",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/70/Newtown_FC.PNG/120px-Newtown_FC.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/70/Newtown_FC.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cefn Druids": {
+"chiesta": "Cefn Druids F.C.",
+"voce": "Cefn Druids A.F.C.",
+"file": "Cefn_Druids_AFC_Crest.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Cefn_Druids_AFC_Crest.png/250px-Cefn_Druids_AFC_Crest.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/56/Cefn_Druids_AFC_Crest.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cwmbran Town": {
+"chiesta": "Cwmbran Town F.C.",
+"voce": "Cwmbrân Town A.F.C.",
+"file": "Cwmbran_Town_A.F.C._(logo).jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/54/Cwmbran_Town_A.F.C._%28logo%29.jpg/120px-Cwmbran_Town_A.F.C._%28logo%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/54/Cwmbran_Town_A.F.C._%28logo%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cardiff Grange Quins": {
+"chiesta": "Cardiff Grange Quins F.C.",
+"voce": "Cardiff Grange Quins F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Neath": {
+"chiesta": "Neath F.C.",
+"voce": "Neath F.C.",
+"file": "Neath_AFC_Crest.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/57/Neath_AFC_Crest.jpg/60px-Neath_AFC_Crest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/57/Neath_AFC_Crest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Llangefni Town": {
+"chiesta": "Llangefni Town F.C.",
+"voce": "Llangefni Town F.C.",
+"file": "Llangefni_Town_F.C.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0f/Llangefni_Town_F.C.png/250px-Llangefni_Town_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0f/Llangefni_Town_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Prestatyn Town": {
+"chiesta": "Prestatyn Town F.C.",
+"voce": "Prestatyn Town F.C.",
+"file": "Prestatyn_Town_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/88/Prestatyn_Town_FC_logo.svg/250px-Prestatyn_Town_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/88/Prestatyn_Town_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bala Town": {
+"chiesta": "Bala Town F.C.",
+"voce": "Bala Town F.C.",
+"file": "Bala_Town_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4e/Bala_Town_F.C._logo.svg/250px-Bala_Town_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4e/Bala_Town_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Afan Lido": {
+"chiesta": "Afan Lido F.C.",
+"voce": "Afan Lido F.C.",
+"file": "Afan_Lido_FC.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/Afan_Lido_FC.svg/250px-Afan_Lido_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/00/Afan_Lido_FC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pontypridd United": {
+"chiesta": "Pontypridd United A.F.C.",
+"voce": "Pontypridd United F.C.",
+"file": "Pontypridd_United_A.F.C._badge.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ab/Pontypridd_United_A.F.C._badge.jpg/250px-Pontypridd_United_A.F.C._badge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/ab/Pontypridd_United_A.F.C._badge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Qormi": {
+"chiesta": "Qormi F.C.",
+"voce": "Qormi F.C.",
+"file": "QormiFC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3d/QormiFC.png/120px-QormiFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3d/QormiFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Mqabba": {
+"chiesta": "Mqabba F.C.",
+"voce": "Mqabba F.C.",
+"file": "MqabbaFC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/MqabbaFC.png/120px-MqabbaFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/45/MqabbaFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tarxien Rainbows": {
+"chiesta": "Tarxien Rainbows F.C.",
+"voce": "Tarxien Rainbows F.C.",
+"file": "TRFC_VECTOR_LOGO.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/TRFC_VECTOR_LOGO.png/250px-TRFC_VECTOR_LOGO.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/1/15/TRFC_VECTOR_LOGO.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Melita": {
+"chiesta": "Melita F.C.",
+"voce": "Melita F.C.",
+"file": "MelitaFC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d3/MelitaFC.png/120px-MelitaFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d3/MelitaFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rabat Ajax": {
+"chiesta": "Rabat Ajax F.C.",
+"voce": "Rabat Ajax F.C.",
+"file": "Rabat_Ajax_Crest.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3b/Rabat_Ajax_Crest.jpg/60px-Rabat_Ajax_Crest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3b/Rabat_Ajax_Crest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Naxxar Lions": {
+"chiesta": "Naxxar Lions F.C.",
+"voce": "Naxxar Lions F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Vittoriosa Stars": {
+"chiesta": "Vittoriosa Stars F.C.",
+"voce": "Vittoriosa Stars F.C.",
+"file": "VittoriosaStarsFC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/93/VittoriosaStarsFC.png/120px-VittoriosaStarsFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/93/VittoriosaStarsFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pietà Hotspurs": {
+"chiesta": "Pietà Hotspurs F.C.",
+"voce": "Pietà Hotspurs F.C.",
+"file": "Pietà_Hotspurs.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8a/Piet%C3%A0_Hotspurs.png/120px-Piet%C3%A0_Hotspurs.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8a/Piet%C3%A0_Hotspurs.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Żebbuġ Rangers": {
+"chiesta": "Żebbuġ Rangers F.C.",
+"voce": "Żebbuġ Rangers F.C.",
+"file": "Żebbuġ_Rangers_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d5/%C5%BBebbu%C4%A1_Rangers_F.C._logo.png/120px-%C5%BBebbu%C4%A1_Rangers_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d5/%C5%BBebbu%C4%A1_Rangers_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pembroke Athleta": {
+"chiesta": "Pembroke Athleta F.C.",
+"voce": "Pembroke Athleta F.C.",
+"file": "Pembroke_Athleta_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/82/Pembroke_Athleta_F.C._logo.png/250px-Pembroke_Athleta_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/82/Pembroke_Athleta_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"St. Andrews": {
+"chiesta": "St. Andrews F.C.",
+"voce": "Saint Andrews F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Senglea Athletic": {
+"chiesta": "Senglea Athletic F.C.",
+"voce": "Senglea Athletic F.C.",
+"file": "Senglea_Athletics_Football_Club_Badge.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b3/Senglea_Athletics_Football_Club_Badge.png/120px-Senglea_Athletics_Football_Club_Badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b3/Senglea_Athletics_Football_Club_Badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lija Athletic": {
+"chiesta": "Lija Athletic F.C.",
+"voce": "Lija Athletic F.C.",
+"file": "Lija_Athletic_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c5/Lija_Athletic_F.C._logo.png/120px-Lija_Athletic_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c5/Lija_Athletic_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sirens": {
+"chiesta": "Sirens F.C.",
+"voce": "Sirens F.C.",
+"file": "SirensFCLogo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/05/SirensFCLogo.png/120px-SirensFCLogo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/05/SirensFCLogo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gudja United": {
+"chiesta": "Gudja United F.C.",
+"voce": "Gudja United F.C.",
+"file": "GudjaUnitedFC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e8/GudjaUnitedFC.png/250px-GudjaUnitedFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e8/GudjaUnitedFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Santa Lucia": {
+"chiesta": "Santa Lucia F.C.",
+"voce": "Santa Lucia F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Żejtun Corinthians": {
+"chiesta": "Żejtun Corinthians F.C.",
+"voce": "Żejtun Corinthians F.C.",
+"file": "ZejtunCorinthiansFC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bd/ZejtunCorinthiansFC.png/250px-ZejtunCorinthiansFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/bd/ZejtunCorinthiansFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Newry City": {
+"chiesta": "Newry City A.F.C.",
+"voce": "Newry City A.F.C.",
+"file": "Newry_City_A.F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b6/Newry_City_A.F.C._logo.svg/250px-Newry_City_A.F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b6/Newry_City_A.F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lisburn Distillery": {
+"chiesta": "Lisburn Distillery F.C.",
+"voce": "Lisburn Distillery F.C.",
+"file": "Distillery.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/Distillery.png/250px-Distillery.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4a/Distillery.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Loughgall": {
+"chiesta": "Loughgall F.C.",
+"voce": "Loughgall F.C.",
+"file": "Loughgall_Football_Club_badge.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c9/Loughgall_Football_Club_badge.png/250px-Loughgall_Football_Club_badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c9/Loughgall_Football_Club_badge.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Glenavon": {
+"chiesta": "Glenavon F.C.",
+"voce": "Glenavon F.C.",
+"file": "Glenavon_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7e/Glenavon_F.C._logo.svg/250px-Glenavon_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7e/Glenavon_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Armagh City": {
+"chiesta": "Armagh City F.C.",
+"voce": "Armagh City F.C.",
+"file": "Armagh_city_fc.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Armagh_city_fc.png/120px-Armagh_city_fc.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/41/Armagh_city_fc.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Institute": {
+"chiesta": "Institute F.C.",
+"voce": "Institute F.C.",
+"file": "Institute_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/93/Institute_F.C._logo.svg/250px-Institute_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/93/Institute_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ards": {
+"chiesta": "Ards F.C.",
+"voce": "Ards F.C.",
+"file": "Ards_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/Ards_F.C._logo.svg/250px-Ards_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/00/Ards_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Donegal Celtic": {
+"chiesta": "Donegal Celtic F.C.",
+"voce": "Donegal Celtic F.C.",
+"file": "Donegal_Celtic_F.C..png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/59/Donegal_Celtic_F.C..png/250px-Donegal_Celtic_F.C..png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/59/Donegal_Celtic_F.C..png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ballinamallard United": {
+"chiesta": "Ballinamallard United F.C.",
+"voce": "Ballinamallard United F.C.",
+"file": "Ballinamallard_United.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/af/Ballinamallard_United.png/250px-Ballinamallard_United.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/af/Ballinamallard_United.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Warrenpoint Town": {
+"chiesta": "Warrenpoint Town F.C.",
+"voce": "Warrenpoint Town F.C.",
+"file": "Warrenpoint_Town_F.C._logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/35/Warrenpoint_Town_F.C._logo.svg/250px-Warrenpoint_Town_F.C._logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/35/Warrenpoint_Town_F.C._logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"ÍF Fuglafjørður": {
+"chiesta": "ÍF Fuglafjørður",
+"voce": "Ítróttarfelag Fuglafjarðar",
+"file": "ÍF_Fuglafjørður_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c8/%C3%8DF_Fuglafj%C3%B8r%C3%B0ur_logo.svg/250px-%C3%8DF_Fuglafj%C3%B8r%C3%B0ur_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c8/%C3%8DF_Fuglafj%C3%B8r%C3%B0ur_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"VB Vágur": {
+"chiesta": "VB Vágur F.C.",
+"voce": "VB Vágur F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"GÍ Gøta": {
+"chiesta": "GÍ Gøta F.C.",
+"voce": "GÍ Gøta F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"TB Tvøroyri": {
+"chiesta": "TB Tvøroyri",
+"voce": "Tvøroyrar Bóltfelag",
+"file": "TB_Tvoroyri_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a6/TB_Tvoroyri_Logo.png/120px-TB_Tvoroyri_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a6/TB_Tvoroyri_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"B71 Sandoy": {
+"chiesta": "B71 Sandoy",
+"voce": "B71 Sandoy",
+"file": "B71_Sandur.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/B71_Sandur.png/60px-B71_Sandur.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dc/B71_Sandur.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FC Suðuroy": {
+"chiesta": "FC Suðuroy",
+"voce": "FC Suðuroy",
+"file": "Fcsuduroy_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Fcsuduroy_logo.png/250px-Fcsuduroy_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/16/Fcsuduroy_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 }
 }

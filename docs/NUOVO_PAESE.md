@@ -69,6 +69,11 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Galles, Malta, Irlanda del Nord, Fær Øer: scelte, stime, semplificazioni
+- Livello con `ELO_CIMA` (4-6 club ciascuno): Malta 18, Irlanda del Nord 15, Fær Øer 11, Galles 3. Fattore campo dai tabelloni di Wikipedia; Malta 1,00 perché si gioca in pochi stadi comuni. Freno non necessario.
+- Il Galles ha 16 squadre dal 2026-27: gli storici sono a 12. Malta: due mini campionati veri, qui uno solo con la tabella annuale. Retrocesse: 2, 2, 1 più spareggio, 2 (in parte scelte di gioco).
+- Coppa del Galles da 32 squadre, le altre da 16. Bandiere di Malta e Irlanda del Nord ridisegnate semplici. Sulla mappa il Galles ha solo la bandiera: il contorno è unito all'Inghilterra.
+
 ## Lituania e Lettonia: scelte, stime, semplificazioni
 - Formula vera: dieci squadre, 36 giornate. Livello con `ELO_CIMA`, cinque club ciascuna: Lituania 25, Lettonia 23. Fattore campo dai tabelloni di Wikipedia (180 e 146 partite). Freno non necessario. Colori, forma e scossa stimati.
 - **Lituania**: il Riteriai si è ritirato prima del 2026; resta con i numeri del 2025 per avere dieci squadre.
