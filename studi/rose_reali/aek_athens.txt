@@ -1,0 +1,28 @@
+Thomas Strakosha|ALB|1995-03-19|P|||16 15 11 1 1 1 15 13|8|Goalkeeper|
+Alberto Brignoli|ITA|1991-08-19|P|||16 13 11 1 1 1 14 14|6|Goalkeeper|
+Marios Balamotis|GRE|2005-05-06|P|||12 9 9 1 1 1 13 9|0||R
+Harold Moukoudi|CMR|1997-11-27|D||C|1 18 11 10 9 13 18* 14|14 g2|Centre-back|
+Filipe Relvas|POR|1999-09-20|D||C|1 17 13 12 8 14 15 13|14 g1|Defender|
+Domagoj Vida|CRO|1989-04-29|D||C|1 17 12 10 8 9 15 17*|0|Centre-back|
+Christos Alexiou|GRE|2005-06-30|D||C|1 16 12 9 7 13 14 11|0|Centre-back|
+Martin Georgiev|BUL|2005-09-24|D||C|1 16 11 10 7 13 14 11|2|Defender|
+Stavros Pilios|ALB|2000-12-10|D|C|S|1 15 15 13 10 16 14 13|14 g1|Left-back, Wing-back|
+Lazaros Rota|GRE|1997-08-23|D|C|D|1 16 13 12 9 17* 14 13|12|Right-back|
+Charalampos Lykogiannis|GRE|1993-10-22|D|C|S|1 16 16 12 12 10 15 12|2|Left-back|
+Spyros Christakopoulos|GRE|2006-09-21|D||C|1 13 8 8 5 13 13 9|1||
+Stavros Psyropoulos|GRE|2007-03-21|D||C|1 12 9 8 5 13 13 9|||
+Răzvan Marin|ROU|1996-05-23|C||C|1 16 18 16 15* 12 14 15|13 g1|Midfielder|
+Lovro Majer|CRO|1998-01-17|C|A|C|1 12 20* 19* 17 14 11 12|13 g1|Midfielder|S
+Petros Mantalos|GRE|1991-08-31|C|A|C|1 12 18 18 16 9 11 16*|13|Midfielder|
+Mijat Gaćinović|SRB|1995-02-08|C|A|CDS|1 15 16 17 12 16 12 14|11 g2|Midfielder, Winger|
+Milán Vitális|HUN|2002-01-28|C||C|1 15 16 16 14 14 12 13|11 g2|Midfielder|
+Kaan Kairinen|FIN|1998-12-22|C||C|1 16 16* 17 12 12 12 12|8|Central midfielder|
+Kervin Arriaga|HON|1998-01-05|C|D|C|1 17 14 13 12 15 17* 12|5|Defensive midfielder|
+João Mário|POR|1993-01-19|C|A|C|1 15 17* 18 12 12 12 14|5|Midfielder|
+Dimitris Kaloskamis|GRE|2005-03-01|C|A|C|1 10 16 15 11 15 10 10|1|Attacking midfielder|
+Aboubakary Koïta|MTN|1998-09-20|A|C|SD|1 7 15 16 15 18* 13 12|12 g4|Winger, Forward|
+Dereck Kutesa|SUI|1997-12-06|A|C|SD|1 7 14 16 15 17* 11 11|8|Winger|
+Oleksandr Zubkov|UKR|1996-08-03|A|C|DS|1 9 15 16 15 15 13 13|6 g1|Winger, attacking midfielder|
+Luka Jović|SRB|1997-12-23|A||C|1 5 15 17 18* 12 16 13|14 g7|Striker|S
+Barnabás Varga|HUN|1994-10-25|A||C|1 7 12 13 18 12 17* 16*|10 g6|Striker|
+Zini|ANG|2002-07-03|A||CS|1 7 11 14 16 17* 14 13|12 g5|Forward|
