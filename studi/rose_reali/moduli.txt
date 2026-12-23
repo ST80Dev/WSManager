@@ -19,12 +19,12 @@ Udinese|ITA_A|3-5-2
 Venezia|ITA_A|3-5-2
 Parma|ITA_A|3-5-2
 Manchester City|ENG_1|4-3-3
-Brighton & Hove Albion|ENG_1|4-3-3
-Liverpool|ENG_1|4-3-3
-Leeds United|ENG_1|3-5-2
+Brighton & Hove Albion|ENG_1|4-3-3|-0.5 -2
+Liverpool|ENG_1|4-3-3|1 0
+Leeds United|ENG_1|3-5-2|0 -0.5
 Brentford|ENG_1|4-3-3
-Aston Villa|ENG_1|4-3-3
-Newcastle United|ENG_1|4-3-3
+Aston Villa|ENG_1|4-3-3|-2 0
+Newcastle United|ENG_1|4-3-3|-0.5 0
 Chelsea|ENG_1|4-3-3
 Bournemouth|ENG_1|4-3-3
 Tottenham Hotspur|ENG_1|4-3-3
@@ -38,9 +38,9 @@ Sunderland|ENG_1|4-3-3
 Crystal Palace|ENG_1|3-4-3
 Coventry City|ENG_1|4-3-3
 Ipswich Town|ENG_1|4-3-3
-Real Madrid|ESP_1|4-4-2
-Barcelona|ESP_1|4-3-3
-Atlético Madrid|ESP_1|4-4-2
+Real Madrid|ESP_1|4-4-2|2.5 1
+Barcelona|ESP_1|4-3-3|1.5 0.5
+Atlético Madrid|ESP_1|4-4-2|1 0
 Villarreal|ESP_1|4-4-2
 Athletic Bilbao|ESP_1|4-3-3
 Real Betis|ESP_1|4-3-3
@@ -61,7 +61,7 @@ Málaga|ESP_1|4-4-2
 Bayer Leverkusen|GER_1|3-4-3
 SC Freiburg|GER_1|4-4-2
 Borussia Dortmund|GER_1|3-5-2
-Bayern München|GER_1|4-3-3
+Bayern München|GER_1|4-3-3|0.5 0
 RB Leipzig|GER_1|4-3-3
 FC Augsburg|GER_1|3-4-3
 SV Elversberg|GER_1|4-4-2

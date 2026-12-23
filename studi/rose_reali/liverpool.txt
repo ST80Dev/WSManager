@@ -18,7 +18,7 @@ Ryan Gravenberch|NED|2002-05-16|C||C|1 18 17 19* 12 15 18 13|4+3||S
 Trey Nyoni|ENG|2007-06-30|C||C|1 16 16 15 12 14 13 15|4+10||
 Wataru Endo|JPN|1993-02-09|C|D|C|1 19* 14 11 10 12 16 20*|0+0||
 James McConnell|ENG|2004-09-13|C||C|1 16 15 12 8 12 14 14|0+2||R
-Alexander Isak|SWE|1999-09-21|A||SC|1 6 13 18* 18* 18* 14 13|15+0 g7||S
+Alexander Isak|SWE|1999-09-21|A||SC|1 6 13 18* 19* 18* 14 13|15+0 g7||S
 Hugo Ekitike|FRA|2002-06-20|A||SC|1 7 15 18* 16 18* 15 13|0+0||S
 Bradley Barcola|FRA|2002-09-02|A||S|1 8 15 18* 16 19* 11 13|11+2 g1||S
 Cody Gakpo|NED|1999-05-07|A||SC|1 9 15 16 17* 15 17 13|9+1 g3||S

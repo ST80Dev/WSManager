@@ -9,8 +9,8 @@ João Cancelo|POR|1994-05-27|D|C|DS|1 15 17* 17* 13 16 13 12|g2|Full-back|
 Andreas Christensen|DEN|1996-04-10|D||C|1 17 15 12 6 11 15 12||Centre-back|
 Gerard Martín|ESP|2002-02-26|D||SC|1 15 14 11 8 13 17 14|g1|Defender|
 Xavi Espart|ESP|2007-05-21|D|C|D|1 15 13 13 8 15 12 14|g1|Full-back, defensive midfielder|
-Pedri|ESP|2002-11-25|C||C|1 17 20* 20* 13 14 13 17*|g1|Midfielder|S
-Rodri|ESP|1996-06-22|C||C|1 19* 19* 17 14 8 18 17*|g1|Defensive midfielder|S
+Pedri|ESP|2002-11-25|C||C|1 17* 20* 20* 14 15 14 18*|g1|Midfielder|S
+Rodri|ESP|1996-06-22|C||C|1 19* 20* 18* 15 8 18* 18*|g1|Defensive midfielder|S
 Frenkie de Jong|NED|1997-05-12|C||C|1 16 19* 19* 9 15 14 14||Central-midfielder, Centre-back|S
 Fermín López|ESP|2003-05-11|C|A|CS|1 15 17 18 18* 17 16 17*|g10|Attacking midfielder, winger|S
 Dani Olmo|ESP|1998-05-07|C|A|C|1 13 18 19* 18* 16 13 13|g2|Attacking midfielder, winger|S

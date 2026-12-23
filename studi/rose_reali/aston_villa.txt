@@ -18,8 +18,8 @@ Leon Goretzka|GER|1995-02-06|C||C|1 16 16 15 16 12 18 16|4+5 g1||
 Ross Barkley|ENG|1993-12-05|C||C|1 11 18 18 15 10 16 15|4+10||
 Lamare Bogarde|NED|2004-01-05|C|D|C|1 17 15 12 8 15 16 16|0+1||
 George Hemmings|ENG|2007-03-04|C||C|1 12 16 15 14 14 14 16|4+2||
-Nicolas Jackson|SEN|2001-06-20|A||C|1 7 12 17 18* 18* 18* 16|15 g9||S
-Alysson|BRA|2006-05-05|A||DS|1 6 15 18* 18* 19* 13 14|8+7 g8||S
+Nicolas Jackson|SEN|2001-06-20|A||C|1 7 12 16 17* 18* 17* 16|15 g9||S
+Alysson|BRA|2006-05-05|A||DS|1 6 14 17* 16 19* 13 13|8+7 g8||S
 Emiliano Buendía|ARG|1996-12-25|A|C|DC|1 10 18 18* 16 12 9 17|9+5 g1||
 Ibrahim Mbaye|SEN|2008-01-24|A||DS|1 6 12 16 15 18* 13 14|1+12 g1||
 Alejandro Garnacho|ARG|2004-07-01|A||S|1 6 12 17 15 18* 11 13|0+4||
