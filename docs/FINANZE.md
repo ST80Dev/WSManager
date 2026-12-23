@@ -47,7 +47,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - Con 100 mila posti la manutenzione è 28,7 milioni: l'Inter va in pari al 44% di riempimento, il Bologna al 51%, il Modena al 90%, San Marino mai. Bologna con 30 mila tifosi perderebbe 11 milioni l'anno.
 - Rientro misurato a stadio pieno: 250 posti alla Carrarese 1,2 anni; copertura dei distinti a Lecce 1,8; secondo anello a Bologna 3,5; terzo anello all'Inter 3,7.
 - Rifiuto della società: circa un titolare su quattro non è in vendita (rivale diretta, nessun sostituto nel ruolo, uomo simbolo). Si vede prima di offrire e resta uguale per tutta la finestra di mercato.
-- Contro la valanga: offerte del computer per i giocatori dell'utente tra 0,7 e 1,1 volte il valore, e più basse per chi non gioca; i migliori chiedono di andare in club più grandi.
+- Contro la valanga: comprare e vendere allo stesso metro (`docs/MERCATO.md`), giovani mai sotto 1,05 volte il valore; i migliori chiedono di andare in club più grandi.
 - Giovani fino a 23 anni: riuscita nascosta (circa uno su quattro non sboccia, uno su quattro sboccia molto) x minuti giocati x rendimento. Media generale di crescita uguale a oggi, per non spostare i livelli delle leghe.
 - Premi (milioni): scudetto 5. Champions 25 in tutto: ingresso 3, vittoria nella fase campionato 0,5 (8 gare), ottavi 2, quarti 3, semifinale 4, finale 4, coppa 5. Europa League 10 (1; 0,2; 0,8; 1,2; 1,6; 1,6; 2,2). Conference 4 (0,4; 0,1 per 6 gare; 0,3; 0,5; 0,6; 0,7; 0,9). Turno preliminare superato 20 mila euro.
 - Contro la caduta: tifosi che calano piano, costi che scendono con la serie.
@@ -102,7 +102,5 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
 - Oggi `riallinea` (`src/rosa.js`) riporta ogni anno la rosa alla forza della squadra con cambi automatici. Per la squadra dell'utente va invertito: la forza deve venire dalla rosa, altrimenti gli acquisti si annullano. Da concordare con la sessione principale.
 - Entrate della Serie C e delle altre leghe: misurate solo Premier, Serie A, Serie B, League Two e San Marino.
 
-## Prossimi passi (idee dell'utente, 23 dicembre 2026)
-1. **Scelta prudente o ambiziosa** a inizio stagione: più soldi dalla proprietà in cambio di un obiettivo più alto (proposta, da confermare).
-2. **Mercato in 8 passi** nelle 4 settimane della finestra, per valutare gli acquisti in base a chi si riesce a vendere; offerte ripetibili più di una volta.
-3. **Voglia di restare**: aggiornata ogni 4 settimane, scende con poche presenze, retrocessione e obiettivo fallito; sotto una soglia il giocatore chiede la cessione. Dopo una retrocessione possono andarsene 5-7 giocatori di livello superiore. Effetto sulle prestazioni solo limitato, tramite il morale che c'è già.
+## Prossimo passo
+**Scelta prudente o ambiziosa** a inizio stagione: più soldi dalla proprietà in cambio di un obiettivo più alto (proposta, da confermare). Mercato in 8 passi e voglia di restare sono fatti: `docs/MERCATO.md`.
