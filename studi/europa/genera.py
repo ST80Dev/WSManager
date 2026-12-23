@@ -3,7 +3,7 @@
 import json,os
 Q=os.path.dirname(os.path.abspath(__file__))+'/'
 S=json.load(open(Q+'storia_eu.json',encoding='utf8'));S.update(json.load(open(Q+'classifiche.json',encoding='utf8')))
-PAESI=("ESP","GER","FRA","POR","NED","TUR","BEL","POL","NOR","KSA","CZE","GRE","AUT","SCO","DEN","CRO","SRB","ARG","USA","SUI","SWE","EST","LTU","LVA","AND","GIB","WAL","MLT","NIR","FRO","MNE","LUX","MDA","GEO") # da POR in poi: scaricati con scarica_storia.py
+PAESI=("ESP","GER","FRA","POR","NED","TUR","BEL","POL","NOR","KSA","CZE","GRE","AUT","SCO","DEN","CRO","SRB","ARG","USA","SUI","SWE","EST","LTU","LVA","AND","GIB","WAL","MLT","NIR","FRO","MNE","LUX","MDA") # da POR in poi: scaricati con scarica_storia.py
 ALIAS={"Betis":"Real Betis","Celta":"Celta Vigo","Celta de Vigo":"Celta Vigo","Deportivo A Coruña":"Deportivo La Coruña","RC Deportivo":"Deportivo La Coruña","Gimnàstic de Tarragona":"Gimnàstic","Racing":"Racing Santander","Recreativo Huelva":"Recreativo",
  "Bayern Munich":"Bayern München","Bayern Munich II":"Bayern München II","1860 Munich":"1860 München","1899 Hoffenheim":"TSG Hoffenheim","FSV Mainz 05":"Mainz 05","LR Ahlen":"Rot Weiss Ahlen","SC Paderborn 07":"SC Paderborn","SV Darmstadt 98":"Darmstadt 98","SV Wehen Wiesbaden":"Wehen Wiesbaden","SpVgg Greuther Fürth":"Greuther Fürth",
  "Clermont Foot":"Clermont","SC Bastia":"Bastia","Stade Reims":"Reims","FC Gueugnon":"Gueugnon","Évian":"Evian","Bourg-Péronnas":"Bourg-en-Bresse"}

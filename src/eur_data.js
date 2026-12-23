@@ -2418,46 +2418,6 @@ FC Bălți,14,7,1,6,26,22
 Dacia Buiucani,14,3,3,8,14,32
 Florești,14,3,1,10,18,33
 Spartanii Sportul,14,0,2,12,9,42`,
-GEO_1_27:`Dinamo Batumi,36,20,9,7,62,41
-Dinamo Tbilisi,36,18,11,7,57,38
-Rustavi,36,19,8,9,48,32
-Iberia 1999,36,19,7,10,49,38
-Torpedo Kutaisi,36,12,12,12,59,51
-Dila Gori,36,14,5,17,48,47
-Samgurali,36,11,6,19,44,63
-Spaeri,36,6,15,15,48,60
-Gagra,36,6,14,16,36,57
-Meshakhte,36,6,11,19,34,58`,
-GEO_1_26:`Iberia 1999,36,24,8,4,60,24
-Dila Gori,36,25,3,8,63,35
-Torpedo Kutaisi,36,18,9,9,63,41
-Dinamo Tbilisi,36,15,12,9,51,34
-Gagra,36,12,7,17,44,55
-Dinamo Batumi,36,11,10,15,40,59
-Samgurali,36,12,6,18,54,53
-Telavi,36,9,9,18,36,59
-Gareji,36,7,13,16,41,54
-Kolkheti-1913,36,5,7,24,33,71`,
-GEO_1_25:`Iberia 1999,36,23,6,7,74,46
-Torpedo Kutaisi,36,21,7,8,58,40
-Dila Gori,36,19,11,6,58,30
-Dinamo Batumi,36,15,10,11,42,41
-Samgurali,36,11,11,14,51,49
-Kolkheti-1913,36,9,14,13,48,58
-Dinamo Tbilisi,36,9,12,15,33,44
-Gagra,36,11,5,20,36,53
-Telavi,36,8,10,18,32,43
-Samtredia,36,5,12,19,33,61`,
-GEO_1_24:`Dinamo Batumi,36,21,11,4,83,41
-Dinamo Tbilisi,36,21,8,7,93,49
-Torpedo Kutaisi,36,16,12,8,55,37
-Dila Gori,36,17,9,10,56,39
-Samgurali,36,16,9,11,53,51
-Iberia 1999,36,14,9,13,58,49
-Gagra,36,10,8,18,47,65
-Telavi,36,10,7,19,34,62
-Samtredia,36,9,6,21,50,62
-Shukura Kobuleti,36,4,5,27,38,112`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};

@@ -39,7 +39,6 @@ var F={
   MNE:{p:"Montenegro",nome:"Coppa di Montenegro",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.12,campo:1.2},
   LUX:{p:"Lussemburgo",nome:"Coppa di Lussemburgo",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.46,campo:1.14},
   MDA:{p:"Moldavia",nome:"Coppa di Moldavia",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.36,campo:1.21},
-  GEO:{p:"Georgia",nome:"Coppa di Georgia",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.36,campo:1.25},
   AND:{p:"Andorra",nome:"Copa Constitució",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.3,campo:1.05},
   GIB:{p:"Gibilterra",nome:"Rock Cup",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.7,campo:1.02},
   ARG:{p:"Argentina",nome:"Copa Argentina",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.06,campo:1.31},
@@ -64,7 +63,6 @@ var MINORI={
   WAL:["Guilsfield","Mold Alexandra","Denbigh Town"],
   FRO:["Hoyvík","Fram Tórshavn","Royn Hvalba"],
   LUX:["Junglinster","Mertert-Wasserbillig","Alisontia Steinsel","Mühlenbach","Berdenia Berbourg"],
-  GEO:["Metalurgi Rustavi","Bolnisi","Aragvi Dusheti"],
   LVA:["Alberts","Mārupe","Rēzekne","Smiltene"],EST:["Elva","Viimsi","Tabasalu","Welco","Pärnu JK"],AND:["Sporting Club d'Escaldes"],GIB:[],
   ARG:["Almirante Brown","Ferro Carril Oeste","All Boys","Deportivo Morón"],USA:["Louisville City","Sacramento Republic","Charleston Battery","Tampa Bay Rowdies","Pittsburgh Riverhounds","Phoenix Rising"]};
 var ESCLUSE={"San Marino Academy U22":1}; /* non ammessa alla coppa vera */

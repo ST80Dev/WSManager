@@ -69,11 +69,11 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
-## Montenegro, Lussemburgo, Moldavia, Georgia: scelte, stime, semplificazioni
-- Livello con `ELO_CIMA`: Montenegro 18, Lussemburgo 16, Moldavia 20, Georgia 26. Fattore campo dai tabelloni di Wikipedia, tranne il Montenegro (**stimato** 1,20).
+## Montenegro, Lussemburgo, Moldavia: scelte, stime, semplificazioni
+- Livello con `ELO_CIMA`: Montenegro 18, Lussemburgo 16, Moldavia 20. Fattore campo dai tabelloni di Wikipedia, tranne il Montenegro (**stimato** 1,20).
 - **Moldavia**: otto squadre, formula nuova `cinque` (tutte contro tutte cinque volte, 35 giornate). Nella realtà 21 giornate e poi una seconda fase: gli storici usano la prima.
 - **Lussemburgo**: Swift Hesperange conta i punti fatti sul campo, senza la penalizzazione di 12.
-- Georgia: storici dal 2017. L'Iberia 1999 è il vecchio Saburtalo. Bandiere di Montenegro e Moldavia ridisegnate semplici.
+- Bandiere di Montenegro e Moldavia ridisegnate semplici.
 - `scarica_storia.py` ora legge anche le classifiche che Wikipedia calcola dai risultati, le stagioni con una gara in meno e, per i campionati piccoli, quelle da 14 giornate.
 
 ## Galles, Malta, Irlanda del Nord, Fær Øer: scelte, stime, semplificazioni
