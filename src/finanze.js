@@ -1,58 +1,90 @@
 /* Finanze e stadio della squadra dell'utente. Regole e decisioni in docs/FINANZE.md. Nessun accesso alla pagina.
-   Stato in W.mio.fin: {n: squadra, s: settimane già contate, cassa, T: tifosi, er: posti di troppo ereditati, pz: [spettatori, posti] delle gare in casa della stagione, f: andamento da -1 a 1, l: {lato: {p: posti, s: sedili, c: copertura, r: anelli}},
-   x: {tab, neg, sui}, pr: {stelle: prezzo}, lav: [{k: lato o "x", v: che cosa, q: quanto, r: settimane che mancano}], pre: {r: rata, n: settimane che mancano, c: capitale, t: durata} o null,
-   sal: anni nella serie dopo una promozione, mov: {voce: totale della stagione}, prec: mov dell'anno prima, ult: ultima gara in casa, ap: cassa a inizio stagione}.
+   Stato in W.mio.fin: {ver: 2, n: squadra, s: settimane già contate, cassa, T: tifosi, f: andamento da -1 a 1, l: {lato: {p: posti, s: sedili, c: copertura, r: anelli}},
+   x: {tab, neg, sui}, pr: {fascia: prezzo}, lav: [{k: lato o "x", v: che cosa, q: quanto, r: settimane che mancano}], pre: {r: rata, n: settimane che mancano, c: capitale, t: durata} o null,
+   spb: sponsor annui senza tabellone, sce: 1 dopo una retrocessione, er: posti di troppo ereditati, pz: [spettatori, posti] delle gare in casa della stagione,
+   mov: {voce: totale della stagione}, prec: mov dell'anno prima, ult: ultima gara in casa, ap: cassa a inizio stagione}.
    Non tocca i risultati: usa numeri casuali con chiavi proprie */
 var Finanze=(function(E,World,Agenda,Stadi){
 "use strict";
 /* m = posti per anello, k = costo rispetto alla curva, q = stelle di partenza, w = settimane di lavori */
 var LATI={t:{n:"Tribuna",m:[12000,7000,9000],k:2.2,q:3,w:8},d:{n:"Distinti",m:[12000,7000,9000],k:1.5,q:2,w:6},o:{n:"Curva ovest",m:[9000,5000,6000],k:1,q:1,w:4},e:{n:"Curva est",m:[9000,5000,6000],k:1,q:1,w:4},a:{n:"Angoli",m:[4000],k:1.5,q:2,w:4}};
-var ORD=["t","d","o","e","a"],QUATTRO=["t","d","o","e"],STELLE=[0,.5,.75,1,1.5,2.2]; /* prezzo giusto rispetto alle 3 stelle */
+var ORD=["t","d","o","e","a"],QUATTRO=["t","d","o","e"],M=null;
+function mercato(){return M||(M=(typeof module!=="undefined"?require("./mercato.js"):Mercato))} /* caricato dopo questo file */
+/* fasce di prezzo: q = qualità (prezzo giusto = q x prezzo della lega), man = manutenzione annua di un posto finito in uno stadio da 36 mila posti, in euro. Nel primo anello sedili e copertura alzano tutte e due */
+var FASCE={s:{n:"Suite",q:7,man:1000},t:{n:"Poltronissime",q:2.2,man:300},d:{n:"Distinti e angoli",q:1.25,man:150},c:{n:"Curve",q:.8,man:90},r2:{n:"2° anello",q:.75,man:55},r3:{n:"3° anello",q:.55,man:40}},ORF=["s","t","d","c","r2","r3"],DI={t:"t",d:"d",a:"d",o:"c",e:"c"},SUITE=120;
+var FIN=[.5,.2,.3]; /* quota di qualità: gradoni, sedili, copertura */
 var EXTRA={tab:{n:"Tabellone",max:3,c:.05,w:2},neg:{n:"Negozi",max:5,c:.1,w:4},sui:{n:"Suite",max:4,c:.1,w:6}};
-/* dal livello della lega: quota annua della società, premio dello scudetto e prezzo giusto di un posto a 3 stelle. San Marino, League Two, Serie B, Serie A, Premier */
-var LIV=[-26,39.7,55.1,74.8,84.7],QUOTA=[48e3,.9e6,3.9e6,30e6,66e6],SCUD=[8e3,.14e6,.81e6,5e6,11.9e6],P3=[4,6,10,20,26];
-/* manutenzione: ogni anno una parte del valore dello stadio, pieno o vuoto, più una piccola parte degli incassi. Uno stadio enorme rende solo se si riempie con continuità */
-var MX=[3e3,1e4,2e4,4e4],MY=[.15,.2,.27,.36],MVAR=.12;
+/* dal livello della lega: diritti TV medi, costi di gestione fissi, premio dello scudetto e prezzo di riferimento di un biglietto. San Marino, League Two, Serie B, Serie A, Premier */
+var LIV=[-26,39.7,55.1,74.8,84.7],TV=[6e4,1.5e6,9e6,52e6,105e6],GEST=[5e4,.8e6,3.5e6,14e6,24e6],SCUD=[8e3,.14e6,.81e6,5e6,11.9e6],P3=[4,6,10,20,26];
+var MVAR=.12; /* manutenzione legata agli incassi, oltre a quella fissa per posto */
 /* PREST = settimane: [interesse, quanto al massimo rispetto al budget annuo] */
 /* tifosi di partenza dal blasone */
 var BX=[-60,-26,0,20,40,47,60,71,80,90,100],BY=[500,800,1500,2200,4500,7500,14000,25000,40000,68000,88000];
-var NEOP=[.6,.8,1],PREST={10:[.02,.2],25:[.04,.4],50:[.08,.8]},TETTO=70000;
+var PREST={10:[.02,.2],25:[.04,.4],50:[.08,.8]},TETTO=70000;
 var EU={CL:{FC:3e6,vit:.5e6,OT:2e6,QF:3e6,SF:4e6,FI:4e6,v:5e6},EL:{FC:1e6,vit:.2e6,OT:.8e6,QF:1.2e6,SF:1.6e6,FI:1.6e6,v:2.2e6},CO:{FC:.4e6,vit:.1e6,OT:.3e6,QF:.5e6,SF:.6e6,FI:.7e6,v:.9e6}};
 /* coppe degli altri continenti: premi in proporzione a quelli europei (stima) */
 [["LIB","EL",1.2],["SUD","CO",1.3],["ACL","EL",1.2],["AC2","CO",1],["CNC","CO",1.3]].forEach(function(x){var o=EU[x[0]]={};for(var k in EU[x[1]])o[k]=Math.round(EU[x[1]][k]*x[2])});
 var PREL=2e4,TPREL=["Q1","Q2","Q3","PO"];
-var VOCI=[["quota","Quota della società"],["big","Biglietti"],["neg","Negozi"],["spo","Sponsor e suite"],["pre","Premi"],["ces","Cessioni"],["pst","Prestito"],["ges","Costi di gestione"],["man","Manutenzione dello stadio"],["acq","Acquisti"],["lav","Lavori allo stadio"],["rat","Rate e rimborsi"]];
+var VOCI=[["tv","Diritti TV"],["spo","Sponsor e proprietà"],["big","Biglietti e suite"],["neg","Negozi"],["pre","Premi"],["sti","Stipendi"],["ges","Costi di gestione"],["man","Manutenzione dello stadio"],["ces","Cessioni"],["acq","Acquisti"],["lav","Lavori allo stadio"],["pst","Prestito ricevuto"],["rat","Rate e rimborsi"]];
 function lim(x,a,b){return x<a?a:x>b?b:x}
 function log(x,X,Y){var n=X.length-1,i=0;if(x<=X[0])return Y[0];if(x>=X[n])return Y[n];while(x>X[i+1])i++;return Y[i]*Math.pow(Y[i+1]/Y[i],(x-X[i])/(X[i+1]-X[i]))}
 function squadra(W){var q=World&&Agenda.trova(W,W.mio.n);return q&&{id:q.id,t:W.leghe[q.id].teams[q.i]}}
 function blas(t){return t.blas===undefined?E.forza(t):t.blas}
 function p3(L){return log(L.level,LIV,P3)}
-function quotaLega(L){return log(L.level,LIV,QUOTA)}
-function quota(W,LEGHE){var q=squadra(W),L=LEGHE[q.id];return quotaLega(L)*lim(Math.exp((blas(q.t)-L.level)/20),.45,2.5)*NEOP[lim(W.mio.fin.sal,0,2)]}
+function inEuropa(W){return !!(W.eu&&W.eu.ed&&W.eu.ed.naz&&W.eu.ed.naz[W.mio.n])}
+/* posto in classifica: quello di oggi, o quello previsto dalle forze prima che si giochi */
+function posto(W,LEGHE){var q=squadra(W),l=W.leghe[q.id],n=l.teams.length,p;if(l.played>2)p=Agenda.posto(W,LEGHE,W.mio.n).p;else{p=1;l.teams.forEach(function(t){if(E.forza(t)>E.forza(q.t))p++})}return {p:p,n:n}}
+/* diritti TV di un anno: metà uguale per tutti, metà secondo il posto in classifica */
+function tv(L,x){return log(L.level,LIV,TV)*(.5+.5*(1.7-1.4*(x.p-1)/Math.max(1,x.n-1)))}
+function sponsor(F){return F.spb*(1+.03*F.x.tab)}
+/* stipendio annuo di un giocatore: dipende dalla bravura, non dal prezzo. Dopo una retrocessione scende verso il livello della serie, ma mai sotto il 60% */
+function stipendio(g,L,sce){var v=mercato().base(g.v)/1e6,x=.9e6*Math.pow(v,v>=1?.65:.75);if(!sce)return x;v=mercato().base(LEV(L))/1e6;return Math.max(.6*x,Math.min(x,1.35e6*Math.pow(v,v>=1?.65:.75)))}
+function LEV(L){return ROSA().LIV(L.level)}
+function ROSA(){return typeof module!=="undefined"?require("./rosa.js"):Rosa}
+function stipendi(W,LEGHE){var R=W.rose&&W.rose[W.mio.n],q=squadra(W);return R?R.g.reduce(function(a,g){return a+stipendio(g,LEGHE[q.id],W.mio.fin&&W.mio.fin.sce)},0):0}
+function gestione(W,LEGHE){return log(LEGHE[squadra(W).id].level,LIV,GEST)*(inEuropa(W)?1.25:1)}
 
 /* ---- stadio ---- */
 function posti(F){return ORD.reduce(function(a,k){return a+F.l[k].p},0)}
 function base(F){return Math.max(60,40*Math.pow(posti(F)/1000,.65))} /* costo di un posto in curva: cresce con lo stadio */
 function vale(F){return base(F)*posti(F)}
-/* parte dello stadio che si usa davvero: uno troppo grande per i tifosi non costa e non attira sponsor per intero */
-function usato(F){return base(F)*Math.min(posti(F),1.2*F.T)}
-/* costo fisso annuo. er = posti in più dei tifosi già ereditati all'inizio: finché restano di troppo non si pagano; quelli costruiti dopo si pagano sempre */
-function manutenzione(F){var n=posti(F),x=n-lim(n-1.2*F.T,0,F.er||0);return base(F)*x*log(n,MX,MY)}
+/* posti di ogni fascia; chiusi = conta anche i lati chiusi per lavori. qual = qualità media della fascia, da 0,5 (gradoni scoperti) a 1 */
+function fasce(F,chiusi){
+  var o={},q={};ORF.forEach(function(b){o[b]=0;q[b]=0});
+  ORD.forEach(function(k){if(!chiusi&&chiuso(F,k))return;var l=F.l[k],m=LATI[k].m,b=DI[k],x=Math.min(l.p,m[0]),y=Math.max(0,Math.min(l.p-m[0],m[1]||0)),z=Math.max(0,l.p-m[0]-(m[1]||0));
+    o[b]+=x;q[b]+=x*(FIN[0]+(l.s?FIN[1]:0)+(l.c?FIN[2]:0));o.r2+=y;o.r3+=z});
+  o.s=!chiusi&&chiuso(F,"t")?0:F.x.sui*SUITE;ORF.forEach(function(b){q[b]=b==="s"||b[0]==="r"||!o[b]?1:q[b]/o[b]});return {p:o,q:q};
+}
+/* costo fisso annuo, pieno o vuoto: dipende da quanti posti e di che qualità, e dalla grandezza del primo anello. er = posti di troppo ereditati all'inizio: finché restano di troppo non si pagano; quelli costruiti dopo sì */
+function manutenzione(F){var A=fasce(F,1),n=posti(F),u=0,uno=A.p.t+A.p.d+A.p.c;ORF.forEach(function(b){u+=A.p[b]*FASCE[b].man*A.q[b]});return n?u*Math.max(.146,Math.pow(uno/36e3,.65))*(1-lim(n-1.2*F.T,0,F.er||0)/n):0}
 /* quanto deve essere pieno lo stadio, in media, per pagarsi la manutenzione in g gare in casa; più di 1 = in perdita anche se pieno */
-function pari(F,L,g){var T=F.T,z;F.T=1e9;z=gara(F,L,1).tot*(1-MVAR)*g;F.T=T;return z>0?manutenzione(F)/z:9}
+function pari(F,L,g){var A=fasce(F),z=0;ORF.forEach(function(b){z+=A.p[b]*F.pr[b]});z=(z+posti(F)*F.x.neg*.05*p3(L))*(1-MVAR)*g;return z>0?manutenzione(F)/z:9}
 /* [nome, capienza] veri, se si conoscono (stadi.js) */
 function vero(n){return Object.prototype.hasOwnProperty.call(Stadi,n)?Stadi[n]:null}
-function stelle(F,k){return LATI[k].q+F.l[k].s+F.l[k].c}
 function incorso(F,k){return F.lav.some(function(x){return x.k===k})}
 function chiuso(F,k){return F.lav.some(function(x){return x.k===k&&(x.v==="s"||x.v==="r")})} /* sedili e anelli chiudono il lato */
-function giusto(L,s){return p3(L)*STELLE[s]}
-/* quota di posti occupati nel lato k; m = richiamo della partita */
-function pieno(F,L,k,m){if(chiuso(F,k)||!F.l[k].p)return 0;var s=stelle(F,k),n=0;ORD.forEach(function(j){if(!chiuso(F,j))n+=F.l[j].p});return lim(F.T*(m||1)/n*(1.8-.8*F.pr[s]/giusto(L,s)),0,1)}
-/* una gara in casa: spettatori, biglietti, negozi, sponsor e suite */
-function gara(F,L,m){
-  var o={sp:0,big:0};ORD.forEach(function(k){var n=Math.round(F.l[k].p*pieno(F,L,k,m));o.sp+=n;o.big+=n*F.pr[stelle(F,k)]});
-  o.neg=Math.round(o.sp*F.x.neg*.05*p3(L));o.spo=Math.round(usato(F)/19*(F.x.tab*.035+F.x.sui*.065));o.tot=o.big+o.neg+o.spo;return o;
+function giusto(F,L,b,A){return p3(L)*FASCE[b].q*(A||fasce(F,1)).q[b]}
+/* chi va allo stadio: 2 x T persone con disponibilità diverse (PORTA) guardano prezzo e qualità di ogni fascia e scelgono quella che conviene di più, o restano a casa; se è piena passano alla seconda scelta.
+   Una fascia a poco prezzo si riempie, ma toglie clienti alle altre */
+var PORTA=[];(function(){for(var i=0;i<16;i++){var u=(i+.5)/16;PORTA.push(Math.pow(u/(1-u),.275))}})();
+function vendi(F,L,m){
+  var A=fasce(F),P=p3(L),n=PORTA.length,o={},re={},c=[],d=[],i,g,b,k,B=ORF.filter(function(b){o[b]=0;re[b]=A.p[b];return A.p[b]>0});
+  for(i=0;i<n;i++){d.push(2*F.T*(m||1)/n);c.push(B.map(function(b){return Math.exp(3*(FASCE[b].q*A.q[b]*PORTA[i]-F.pr[b]/P)-(b==="s"?.3:0))}))}
+  for(g=0;g<9;g++){var w=[],tot=B.map(function(){return 0}),su=0;
+    for(i=0;i<n;i++){k=4.5;B.forEach(function(b,j){if(re[b]>=1)k+=c[i][j]});w.push(B.map(function(b,j){var x=re[b]>=1?d[i]*c[i][j]/k:0;tot[j]+=x;return x}))}
+    for(i=0;i<n;i++)d[i]=0;
+    B.forEach(function(b,j){if(!tot[j])return;var f=Math.min(1,re[b]/tot[j]);o[b]+=tot[j]*f;re[b]-=tot[j]*f;if(f<1){su=1;for(i=0;i<n;i++)d[i]+=w[i][j]*(1-f)}});if(!su)break}
+  B.forEach(function(b){o[b]=Math.min(A.p[b],Math.round(o[b]))});return {v:o,p:A.p};
 }
+/* quota di posti occupati nel lato k, anello i (0 = primo) */
+function pieno(F,L,k,i){if(chiuso(F,k)||!F.l[k].p)return 0;var x=vendi(F,L,1),b=i?"r"+(i+1):DI[k];return x.p[b]?x.v[b]/x.p[b]:0}
+/* una gara in casa: spettatori, biglietti, negozi */
+function gara(F,L,m){
+  var x=vendi(F,L,m),o={sp:0,big:0,v:x.v,p:x.p};ORF.forEach(function(b){o.sp+=x.v[b];o.big+=x.v[b]*F.pr[b]});o.big=Math.round(o.big);
+  o.neg=Math.round(o.sp*F.x.neg*.05*p3(L));o.tot=o.big+o.neg;return o;
+}
+/* quanto i prezzi si allontanano da quelli giusti, in media sui posti: 1 = giusti */
+function caro(F,L){var A=fasce(F,1),n=0,s=0;ORF.forEach(function(b){if(b!=="s"){n+=A.p[b];s+=A.p[b]*F.pr[b]/giusto(F,L,b,A)}});return n?s/n:1}
 function dieci(x){return x<2000?Math.round(x/50)*50:Math.round(x/250)*250}
 /* stadio di partenza per N posti (al massimo TETTO): oltre i 46 mila c'è il secondo anello, il terzo mai */
 function impianto(N){
@@ -69,27 +101,38 @@ function passo(p){return p<500?100:p<2000?250:p<5000?1000:2000}
 /* lavori possibili in un lato, o tra gli extra con k = "x": {v, q, t: titolo, e: effetto, c: costo, w: settimane, no: perché non si può} */
 function lavori(W,k){
   var F=W.mio.fin,c=base(F),o=[],l=F.l[k],d=LATI[k];
-  if(k==="x")for(var j in EXTRA){var X=EXTRA[j],n=F.x[j];o.push({v:j,q:1,t:j==="sui"?"10 suite":X.n+(j==="neg"?", livello ":" ")+(n+1),e:j==="tab"?"Più sponsor":j==="neg"?"Più incasso per ogni spettatore":"Incasso fisso a ogni gara",c:X.c*vale(F),w:X.w,
+  if(k==="x")for(var j in EXTRA){var X=EXTRA[j],n=F.x[j];o.push({v:j,q:1,t:j==="sui"?"10 suite":X.n+(j==="neg"?", livello ":" ")+(n+1),e:j==="tab"?"Sponsor +3%":j==="neg"?"Più incasso per ogni spettatore":SUITE+" posti di lusso",c:X.c*vale(F),w:X.w,
     no:n>=X.max?"Già al massimo":j==="sui"&&posti(F)<1e4?"Servono almeno 10 mila posti":j==="sui"&&!F.l.t.c?"Serve la tribuna coperta":""})}
   else{
     var pieni=0;for(var i=0;i<l.r;i++)pieni+=d.m[i];var r=pieni-l.p,q=Math.min(r,k==="a"?r:passo(l.p));
-    if(r>0)o.push({v:"p",q:q,t:"posti",e:l.p?"Stessa qualità del settore":"Settore nuovo",c:q*c*((l.r>1?1.6:d.k)+l.s*.5+l.c*.8),w:d.w,no:k==="a"&&!QUATTRO.every(function(j){return F.l[j].p>=.4*LATI[j].m[0]})?"Servono i quattro lati almeno al 40%":""});
-    if(l.p&&!l.s)o.push({v:"s",q:1,t:"Sedili",e:"Una stella in più. Settore chiuso",c:l.p*c*.5,w:2,no:""});
-    if(l.p&&!l.c)o.push({v:"c",q:1,t:"Copertura",e:"Una stella in più",c:l.p*c*.8,w:6,no:l.s?"":"Prima servono i sedili"});
-    if(l.p&&k!=="a"&&l.r<3)o.push({v:"r",q:d.m[l.r],t:(l.r+1)+"° anello",e:"Settore chiuso durante i lavori",c:d.m[l.r]*c*1.6,w:l.r===1?12:16,no:l.p<pieni?"Prima il settore va portato al massimo":l.s?"":"Prima servono i sedili"});
+    if(r>0)o.push({v:"p",q:q,t:"posti",e:l.p?"Stessa qualità del settore":"Settore nuovo",c:q*c*((l.r>1?1.2:d.k)+l.s*.5+l.c*.8),w:d.w,no:k==="a"&&!QUATTRO.every(function(j){return F.l[j].p>=.4*LATI[j].m[0]})?"Servono i quattro lati almeno al 40%":""});
+    if(l.p&&!l.s)o.push({v:"s",q:1,t:"Sedili",e:"Il posto vale di più. Settore chiuso",c:l.p*c*.5,w:2,no:""});
+    if(l.p&&!l.c)o.push({v:"c",q:1,t:"Copertura",e:"Il posto vale di più",c:l.p*c*.8,w:6,no:l.s?"":"Prima servono i sedili"});
+    if(l.p&&k!=="a"&&l.r<3)o.push({v:"r",q:d.m[l.r],t:(l.r+1)+"° anello",e:"Settore chiuso durante i lavori",c:d.m[l.r]*c*1.2,w:l.r===1?12:16,no:l.p<pieni?"Prima il settore va portato al massimo":l.s?"":"Prima servono i sedili"});
   }
-  o.forEach(function(x){x.c=Math.round(x.c);if(x.v==="p"||x.v==="r"){var m=manutenzione(F);l.p+=x.q;x.m=Math.max(0,manutenzione(F)-m);l.p-=x.q} /* manutenzione in più all'anno */
+  o.forEach(function(x){x.c=Math.round(x.c);if(x.v!=="tab"&&x.v!=="neg"){var m=manutenzione(F),z=k==="x"?F.x:l,h=x.v==="r"?"p":x.v;z[h]+=x.q;x.m=Math.max(0,manutenzione(F)-m);z[h]-=x.q} /* manutenzione in più all'anno */
     if(!x.no)x.no=incorso(F,k)?"Un lavoro per volta qui":F.cassa<x.c?"Cassa insufficiente":""});return o;
 }
 function costruisci(W,k,v){var F=W.mio.fin,x=lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no)return false;muovi(F,"lav",-x.c);F.lav.push({k:k,v:v,q:x.q,r:x.w});return true}
 function finito(F,x){if(x.k==="x"){F.x[x.v]+=x.q;return}var l=F.l[x.k];if(x.v==="p")l.p+=x.q;else if(x.v==="r"){l.p+=x.q;l.r++}else l[x.v]=1}
-function prezzo(W,s,p){if(!(s>=1&&s<=5))return;W.mio.fin.pr[s]=lim(Math.round(p),1,500)}
+function prezzo(W,b,p){if(FASCE[b])W.mio.fin.pr[b]=lim(Math.round(p),1,2000)}
 
 /* ---- cassa ---- */
 function muovi(F,v,x){x=Math.round(x);if(!x)return;F.cassa+=x;F.mov[v]=(F.mov[v]||0)+x}
-function gestione(W,LEGHE){var F=W.mio.fin,eu=W.eu&&W.eu.ed&&W.eu.ed.naz&&W.eu.ed.naz[W.mio.n];return .2*quota(W,LEGHE)*lim(1+.15*F.f+(eu?.15:0),.7,1.3)}
-/* quanto resta in un anno normale, senza premi e cessioni: misura anche il prestito massimo */
-function budget(W,LEGHE){var q=squadra(W),F=W.mio.fin,g=gara(F,LEGHE[q.id]),n=W.leghe[q.id].cal.length/2;return Math.max(0,quota(W,LEGHE)+(1-MVAR)*n*g.tot-manutenzione(F)-gestione(W,LEGHE))}
+/* conto di un anno normale con i giocatori e i prezzi di oggi, voce per voce, senza coppe */
+function annoTipo(W,LEGHE){
+  var q=squadra(W),L=LEGHE[q.id],F=W.mio.fin,g=gara(F,L,1),n=W.leghe[q.id].cal.length/2,x=posto(W,LEGHE);
+  return {tv:tv(L,x),spo:sponsor(F),big:n*g.big,neg:n*g.neg,pre:quotaPremio(x.p,x.n)*log(L.level,LIV,SCUD),sti:-stipendi(W,LEGHE),ges:-gestione(W,LEGHE),man:-manutenzione(F)-MVAR*n*g.tot};
+}
+/* come si chiuderà la stagione: quello che è già successo più il resto a questo ritmo */
+function previsione(W,LEGHE){
+  var F=W.mio.fin,A=annoTipo(W,LEGHE),r=(World.SETT-F.s)/World.SETT,n=0,t=W.leghe[squadra(W).id].cal.length/2,o={};
+  Agenda.partite(W,W.mio.n).forEach(function(x){if(!x.fatta&&x.casa&&!x.neutro)n++});
+  VOCI.forEach(function(v){o[v[0]]=F.mov[v[0]]||0});["tv","spo","sti","ges"].forEach(function(k){o[k]+=A[k]*r});["big","neg"].forEach(function(k){o[k]+=A[k]*n/t});
+  o.man-=manutenzione(F)*r+MVAR*(A.big+A.neg)*n/t;if(!W.fine)o.pre+=A.pre;if(F.pre)o.rat-=F.pre.r*Math.min(F.pre.n,World.SETT-F.s);return o;
+}
+/* misura della società per i prestiti: un quinto dei ricavi di un anno */
+function budget(W,LEGHE){var a=annoTipo(W,LEGHE);return .2*(a.tv+a.spo+a.big+a.neg)}
 function massimo(W,LEGHE,n){return !PREST[n]||W.mio.fin.pre||W.mio.fin.cassa<0?0:Math.round(budget(W,LEGHE)*PREST[n][1]/1000)*1000}
 /* pre = {r: rata, n: settimane che mancano, c: somma ricevuta, t: durata} */
 function prestito(W,LEGHE,x,n){var F=W.mio.fin;x=Math.round(x);if(!PREST[n]||!(x>0)||x>massimo(W,LEGHE,n))return false;F.pre={r:Math.ceil(x*(1+PREST[n][0])/n),n:n,c:x,t:n};muovi(F,"pst",x);return true}
@@ -98,11 +141,17 @@ function residuo(F){var p=F.pre;return !p?0:p.c?Math.ceil(p.c*p.n/p.t):p.r*p.n}
 function estingui(W){var F=W.mio.fin,x=residuo(F);if(!x||F.cassa<x)return false;muovi(F,"rat",-x);F.pre=null;return true}
 
 function nuovo(W,LEGHE){
-  var q=squadra(W),L=LEGHE[q.id],r=World.gen(W,"stadio",W.mio.n),V=vero(W.mio.n),T=log(blas(q.t),BX,BY),I;T=Math.round(V?Math.pow(T,.75)*Math.pow(V[1],.25):T);I=impianto(V?V[1]:T*(.8+.3*r()));var F=W.mio.fin={n:W.mio.n,s:W.sett,cassa:0,T:T,f:0,l:I.l,x:I.x,pr:{},lav:[],pre:null,sal:2,mov:{},prec:null,ult:null,ap:0};
-  F.er=Math.round(Math.max(0,posti(F)-1.2*T));for(var s=1;s<=5;s++)F.pr[s]=Math.max(1,Math.round(giusto(L,s)));
-  F.cassa=Math.round(.55*budget(W,LEGHE)+(W.sett?.4*quota(W,LEGHE):0));F.ap=F.cassa;return F;
+  var q=squadra(W),L=LEGHE[q.id],r=World.gen(W,"stadio",W.mio.n),V=vero(W.mio.n),T=log(blas(q.t),BX,BY),I;T=Math.round(V?Math.pow(T,.75)*Math.pow(V[1],.25):T);I=impianto(V?V[1]:T*(.8+.3*r()));
+  var F=W.mio.fin={ver:2,n:W.mio.n,s:W.sett,cassa:0,T:T,f:0,l:I.l,x:I.x,pr:{},lav:[],pre:null,spb:0,sce:0,mov:{},prec:null,ult:null,ap:0};
+  F.er=Math.round(Math.max(0,posti(F)-1.2*T));var A=fasce(F,1);ORF.forEach(function(b){F.pr[b]=Math.max(1,Math.round(giusto(F,L,b,A)))});
+  /* sponsor: quanto serve perché, coi giocatori di partenza, un anno normale chiuda con un utile piccolo; poi seguono i risultati */
+  var a=annoTipo(W,LEGHE),x=posto(W,LEGHE),w=-a.sti,eu=!inEuropa(W)?0:L.level>70&&x.p<=4?8e6:L.level>55?4e6:0;
+  F.spb=Math.round(Math.max(.12*w,1.06*w-a.ges-a.man-a.tv-a.big-a.neg-a.pre-eu)/(1+.03*F.x.tab));F.cassa=Math.round(.22*w);F.ap=F.cassa;return F;
 }
-function assicura(W,LEGHE){if(W.mio&&(!W.mio.fin||W.mio.fin.n!==W.mio.n)&&squadra(W))nuovo(W,LEGHE)}
+function assicura(W,LEGHE){
+  if(!W.mio||!squadra(W))return;var V=W.mio.fin;if(V&&V.ver===2&&V.n===W.mio.n)return;nuovo(W,LEGHE);
+  if(V&&V.ver!==2&&V.n===W.mio.n){var F=W.mio.fin;["cassa","T","l","x","lav","er","ap"].forEach(function(k){if(V[k]!==undefined)F[k]=V[k]})} /* prima versione: restano cassa, stadio e tifosi */
+}
 /* richiamo della partita x: avversaria forte o coppa europea portano più gente, un momento buono anche */
 function richiamo(W,x,F,mia){var m=1+.12*F.f,q=Agenda.trova(W,x.casa?x.a:x.h);if(x.eu&&EU[x.eu.c])m+=.15;else if(q)m+=lim((E.forza(W.leghe[q.id].teams[q.i])-mia)/120,-.15,.2);return m}
 /* conta le settimane passate dall'ultima volta: quota, gestione, rata, lavori, gare in casa e premi di coppa */
@@ -110,13 +159,12 @@ function aggiorna(W,LEGHE){
   if(!W.mio||!squadra(W))return;assicura(W,LEGHE);var F=W.mio.fin;if(F.s>=W.sett)return;
   var q=squadra(W),L=LEGHE[q.id],mia=E.forza(q.t),P=Agenda.partite(W,W.mio.n).filter(function(x){return x.fatta});
   while(F.s<W.sett){var s=++F.s;
-    if(s===1||s===25)muovi(F,"quota",quota(W,LEGHE)*(s===1?.6:.4)); /* i soldi arrivano prima delle due finestre di mercato */
-    muovi(F,"ges",-gestione(W,LEGHE)/World.SETT);
-    muovi(F,"man",-manutenzione(F)/World.SETT);
+    muovi(F,"tv",tv(L,posto(W,LEGHE))/World.SETT);muovi(F,"spo",sponsor(F)/World.SETT);muovi(F,"sti",-stipendi(W,LEGHE)/World.SETT); /* tutto a settimane: in cassa c'è solo quello che si può spendere */
+    muovi(F,"ges",-gestione(W,LEGHE)/World.SETT);muovi(F,"man",-manutenzione(F)/World.SETT);
     if(F.pre){muovi(F,"rat",-F.pre.r);if(--F.pre.n<=0)F.pre=null}
     P.filter(function(x){return x.sett===s}).forEach(function(x){
       if(x.casa&&!x.neutro){var g=gara(F,L,richiamo(W,x,F,mia)*(.96+.08*World.gen(W,"pubblico",x.slot)()));
-        muovi(F,"big",g.big);muovi(F,"neg",g.neg);muovi(F,"spo",g.spo);muovi(F,"man",-MVAR*g.tot);F.pz=[(F.pz?F.pz[0]:0)+g.sp,(F.pz?F.pz[1]:0)+posti(F)];F.ult={sp:g.sp,big:g.big,neg:g.neg,spo:g.spo,s:s,av:x.a}}
+        muovi(F,"big",g.big);muovi(F,"neg",g.neg);muovi(F,"man",-MVAR*g.tot);F.pz=[(F.pz?F.pz[0]:0)+g.sp,(F.pz?F.pz[1]:0)+posti(F)];F.ult={sp:g.sp,big:g.big,neg:g.neg,s:s,av:x.a};F.T=Math.max(200,Math.round(F.T*(1+lim(.012*(1-caro(F,L)),-.012,.004*(g.sp>.8*posti(F)?1:0)))))}
       F.f=Math.round(1000*(.85*F.f+.15*(x.e==="v"?1:x.e==="p"?-1:0)))/1000;F.T=Math.max(200,Math.round(F.T*(x.e==="v"?1.003:x.e==="p"?.9975:1)));
       coppa(F,x,P)});
     F.lav.forEach(function(x){if(--x.r<=0)finito(F,x)});F.lav=F.lav.filter(function(x){return x.r>0});
@@ -130,33 +178,34 @@ function coppa(F,x,P){
   if(TPREL.indexOf(m.t)>=0){if(x.passa)muovi(F,"pre",PREL);return}
   if(p[m.t])muovi(F,"pre",p[m.t]);if(m.t==="FI"&&x.passa)muovi(F,"pre",p.v);
 }
+function quotaPremio(p,n){return p===1?1:p===2?.7:p===3?.5:p===4?.4:p<=n/2?.2:0}
 /* fine stagione: premi di classifica e di coppa nazionale, tifosi. fine = W.mio.fine, meglio = quota di stagioni in cui sarebbe andata peggio */
 function chiudi(W,LEGHE,fine,meglio){
   aggiorna(W,LEGHE);var F=W.mio.fin,q=squadra(W);if(!F||!q)return;
-  var Z=log(LEGHE[q.id].level,LIV,SCUD),n=W.leghe[q.id].teams.length,p=fine.pos,c=fine.cn,v=c&&c.v&&c.t==="FI";
-  var x=p===1||fine.camp?1:p===2?.7:p===3?.5:p===4?.4:p<=n/2?.2:0;if(fine.sale)x=Math.max(x,.8);
+  var L=LEGHE[q.id],Z=log(L.level,LIV,SCUD),n=W.leghe[q.id].teams.length,p=fine.pos,c=fine.cn,v=c&&c.v&&c.t==="FI";
+  var x=fine.camp?1:quotaPremio(p,n);if(fine.sale)x=Math.max(x,.8);
   if(c)x+=v?.3:{FI:.12,SF:.05}[c.t]||0;muovi(F,"pre",x*Z);
   var t=.2*(meglio-.5)+(fine.sale?.2:0)-(fine.scende?.12:0)+(p===1?.06:0)+(v?.03:0),e=fine.eu;if(e)t+=e.v&&e.t==="FI"?.12:{FI:.08,SF:.06,QF:.04,OT:.03,FC:.02,GI:.02}[e.t]||0;
-  F.T=Math.max(200,Math.round(F.T*(1+Math.min(.2,t))));F.sal=fine.sale?-1:fine.scende?2:F.sal;
+  F.T=Math.max(200,Math.round(F.T*(1+Math.min(fine.sale?.2:.12,t))));F.spb=Math.round(F.spb*(1+lim(.5*t,-.12,.1))*(fine.scende?.75:1));if(fine.sale||fine.scende)F.sce=fine.scende?1:0;
 }
 /* annata nuova, dopo World.prossima */
 function annata(W,LEGHE){
   if(!W.mio)return;var F=W.mio.fin;if(!F||F.n!==W.mio.n){W.mio.fin=null;assicura(W,LEGHE);return}
-  F.sal=Math.min(2,F.sal+1);F.s=0;F.prec=F.mov;F.mov={};F.ap=F.cassa;F.ult=null;delete F.pz;
+  F.s=0;F.prec=F.mov;F.mov={};F.ap=F.cassa;F.ult=null;delete F.pz;
 }
 /* controllo dei dati letti da file: null se va bene */
 function controlla(W){
   var F=W.mio&&W.mio.fin;if(!F)return null;
   function int(x,a,b){return typeof x==="number"&&x===Math.floor(x)&&x>=a&&x<=b}function soldi(x){return int(x,-1e13,1e13)}
   function voci(m){return !!m&&typeof m==="object"&&Object.keys(m).every(function(k){return VOCI.some(function(v){return v[0]===k})&&soldi(m[k])})}
-  try{var ok=F.n===W.mio.n&&int(F.s,0,World.SETT)&&soldi(F.cassa)&&soldi(F.ap)&&int(F.T,0,1e8)&&(F.pz===undefined||F.pz.length===2&&F.pz.every(function(x){return int(x,0,1e9)}))&&(F.er===undefined||int(F.er,0,1e5))&&typeof F.f==="number"&&Math.abs(F.f)<=1&&int(F.sal,-1,2)&&voci(F.mov)&&(F.prec===null||voci(F.prec))
+  try{var ok=F.ver===2&&F.n===W.mio.n&&soldi(F.spb)&&F.spb>=0&&int(F.sce,0,1)&&int(F.s,0,World.SETT)&&soldi(F.cassa)&&soldi(F.ap)&&int(F.T,0,1e8)&&(F.pz===undefined||F.pz.length===2&&F.pz.every(function(x){return int(x,0,1e9)}))&&(F.er===undefined||int(F.er,0,1e5))&&typeof F.f==="number"&&Math.abs(F.f)<=1&&voci(F.mov)&&(F.prec===null||voci(F.prec))
     &&ORD.every(function(k){var l=F.l[k],m=0;for(var i=0;i<l.r;i++)m+=LATI[k].m[i];return int(l.r,1,LATI[k].m.length)&&int(l.p,0,m)&&int(l.s,0,1)&&int(l.c,0,1)})&&Object.keys(EXTRA).every(function(k){return int(F.x[k],0,EXTRA[k].max)})
-    &&[1,2,3,4,5].every(function(s){return int(F.pr[s],1,500)})&&F.lav.length<=6&&F.lav.every(function(x){return int(x.r,1,16)&&int(x.q,1,9000)&&(x.k==="x"?!!EXTRA[x.v]:!!LATI[x.k]&&/^[pscr]$/.test(x.v))})
-    &&(F.pre===null||int(F.pre.r,1,1e12)&&int(F.pre.n,1,100)&&(F.pre.c===undefined||int(F.pre.c,1,1e12)&&int(F.pre.t,F.pre.n,100)))&&(F.ult===null||["sp","big","neg","spo","s"].every(function(k){return int(F.ult[k],0,1e10)})&&typeof F.ult.av==="string"&&F.ult.av.length<60);
+    &&ORF.every(function(b){return int(F.pr[b],1,2000)})&&F.lav.length<=6&&F.lav.every(function(x){return int(x.r,1,16)&&int(x.q,1,9000)&&(x.k==="x"?!!EXTRA[x.v]:!!LATI[x.k]&&/^[pscr]$/.test(x.v))})
+    &&(F.pre===null||int(F.pre.r,1,1e12)&&int(F.pre.n,1,100)&&(F.pre.c===undefined||int(F.pre.c,1,1e12)&&int(F.pre.t,F.pre.n,100)))&&(F.ult===null||["sp","big","neg","s"].every(function(k){return int(F.ult[k],0,1e10)})&&typeof F.ult.av==="string"&&F.ult.av.length<60);
     return ok?null:"finanze non valide"}catch(e){return "finanze non valide"}
 }
 /* 1,2 mln €; 850 mila €; 2.500 € */
 function scrivi(x){var a=Math.abs(x),s=x<0?"−":"";return s+(a>=999500?(a/1e6).toFixed(a<1e8?1:0).replace(".",",").replace(",0","")+" mln €":a>=1e4?Math.round(a/1e3)+" mila €":String(Math.round(a)).replace(/(\d)(\d{3})$/,"$1.$2")+" €")}
-return {vero:vero,muovi:muovi,LATI:LATI,ORD:ORD,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,stelle:stelle,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,lavori:lavori,costruisci:costruisci,prezzo:prezzo,quota:quota,gestione:gestione,manutenzione:manutenzione,pari:pari,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
+return {vero:vero,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,previsione:previsione,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./agenda.js"):Agenda,typeof module!=="undefined"?require("./stadi.js"):Stadi);
 if(typeof module!=="undefined")module.exports=Finanze;
