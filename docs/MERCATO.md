@@ -67,8 +67,18 @@ Nel gioco (due mondi, `src/mercato.js`): settimana 24, metà dei giocatori tra -
 - Giovani fino a 23 anni (`Mercato.sboccio`): crescita x riuscita nascosta (un quarto 0,15, metà 1, un quarto 1,8) x minuti (da 0,35 senza giocare a 1,3 con 25 presenze) x rendimento (0,6-1,5). La riuscita viene dall'id del giocatore e non cambia mai.
 - Chi si ritira è sostituito da un giovane di 17-20 anni, in media 14 punti sotto l'undici tipico del club (blasone): il vivaio dipende dalla storia, non dalla rosa di oggi.
 - Senza interventi la rosa migliorava da sola di circa un punto interno l'anno (Serie A +10 in 12 anni). Con vivaio a -14 e `LOGORIO` 1 una rosa lasciata a sé resta quasi ferma o cala piano.
-- Le squadre del computer restano come prima: forza del club, rosa che si adatta.
+
+## Squadre del computer (approvato dall'utente il 23 dicembre 2026)
+La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
+- **Risultati** (`RISULTATI` in `world.js`, `E.sorpresa`): metà della deviazione della scossa annua viene da come è andata la stagione rispetto alla forza, il resto è caso. La scossa totale resta quella misurata sui dati. Conta la sorpresa, non la vittoria: la favorita che vince non si rafforza.
+- **Trasferimenti veri** (`Mercato.scambi`): ogni club lascia andare 2-5 giocatori e li sostituisce, ruolo per ruolo, con quelli lasciati dagli altri, di preferenza nello stesso paese. Nessuno viene inventato: i nuovi arrivano solo dal vivaio, al posto dei ritirati. Circa 1.150 passaggi l'anno. Poi `riallinea` fa solo piccoli ritocchi.
+- **Tetto**: un club prende al massimo chi sta 1,1 ampiezze sopra il suo undici (circa 6-7 punti), 1,9 dopo una stagione molto sopra le attese, 0,3 dopo un fallimento. La squadra B e quella dell'utente restano fuori.
+- **Anziani**: da 31 anni ognuno perde 4 punti l'anno agli occhi di chi compra, quindi scende di livello.
+
+**Equilibrio misurato** (12 anni, grandi cinque leghe, giocatori da 74 in su, all'anno): entrano 37 dalle altre leghe e 92 crescono dentro; escono 7 anziani e 4 più giovani verso le altre leghe, 14 si ritirano e 114 calano. Totale 129 contro 139. Il 62% di chi si trasferisce dopo i 32 anni va in un club più debole, contro il 16% degli altri.
+**Valanga**: in 20 anni e tre mondi i giocatori da 80 in su restano 435-485, i divari tra le squadre sono uguali o minori di prima e il club più vincente di Serie A, Premier e Liga prende 8-16 titoli su 20, contro 10-11 prima (un solo mondo di confronto).
 
 ## Aperto
-- **Mercato tra le squadre del computer** (chiesto dall'utente il 23 dicembre 2026): ricambio a caso ma coerente con l'andamento. Una grande che fallisce la stagione non può prendere uno dei migliori al mondo; una piccola che sale molto prende qualche buon giocatore.
-  Proposta, non ancora approvata: la forza del club resta il bersaglio della taratura, ma si sposta anche con i risultati della stagione; la rosa la raggiunge con trasferimenti veri tra club, al posto dei giocatori inventati di `riallinea`. I club ricchi comprano i fuori categoria delle serie basse.
+- Mercato dell'utente: acquisti, cessioni, rifiuti e offerte ricevute (cassa in `src/finanze.js`, ramo `claude/finanze`).
+- Le squadre del computer a metà anno (settimane 25-28): per ora si muovono solo in estate.
+- Elenco dei trasferimenti da mostrare in pagina: `Campo.annata` li restituisce già.

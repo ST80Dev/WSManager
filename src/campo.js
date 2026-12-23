@@ -567,12 +567,18 @@ function misura(W,n){
 }
 /* annata nuova, dopo World.prossima: un anno in più, ritiri, giovani e pochi cambi. Chi entra nelle serie riceve una rosa, chi esce la perde */
 function annata(W,LEGHE){
-  if(!W.rose)return;var R={};
-  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var r=World.gen(W,"rosa",t.n),x=rosaDi(W,t.n);
-    var mia=!!x&&!!W.mio&&W.mio.n===t.n&&!(W.mio.fine&&W.mio.fine.scelta&&W.mio.fine.scelta!==t.n); /* resta all'utente: nessun ritocco verso la forza prevista */
-    R[t.n]=mia?Rosa.invecchia(x,r,Mercato.sboccio,t.blas===undefined?(t.attAbs+t.difAbs)/2:t.blas).rosa:x?Rosa.riallinea(Rosa.invecchia(x,r).rosa,t,r).rosa:nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG;
-    if(mia&&x.f){var I=indice(R[t.n]);R[t.n].f={m:x.f.m,t:x.f.t.map(function(id){return I[id]?id:""})};if(x.k)R[t.n].k=x.k}}); /* chi resta in panchina ritrova le sue scelte */
-  if(W.mio)delete W.mio.nov;W.rose=R;W.pr=1;if(W.mio)Object.keys(R).forEach(function(n){if(n===W.mio.n&&!(W.mio.fine&&W.mio.fine.scelta&&W.mio.fine.scelta!==n))misura(W,n)});forze(W);
+  if(!W.rose)return[];var R={},C=[],M=W.mio,mio=M&&!(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n)?M.n:"",mosse; /* mio = squadra che resta all'utente: nessun ritocco verso la forza prevista */
+  function ogni(f){for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){f(t,id)})}
+  function gen(t){return World.gen(W,"rosa",t.n)}
+  ogni(function(t,id){var x=rosaDi(W,t.n),r=gen(t);
+    if(!x)R[t.n]=nuova(W,LEGHE,id,t);
+    else if(t.n===mio)R[t.n]=Rosa.invecchia(x,r,Mercato.sboccio,t.blas===undefined?(t.attAbs+t.difAbs)/2:t.blas).rosa;
+    else{R[t.n]=Rosa.invecchia(x,r).rosa;if(x.b===1)R[t.n]=Rosa.riallinea(R[t.n],t,r).rosa;else C.push({n:t.n,t:t,R:R[t.n],id:id})}
+    t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
+  mosse=Mercato.scambi(C,World.gen(W,"mercato"));
+  C.forEach(function(c){R[c.n]=Rosa.riallinea(c.R,c.t,World.gen(W,"ritocchi",c.n),0).rosa});
+  var x=mio&&rosaDi(W,mio);if(x&&x.f&&R[mio]){var I=indice(R[mio]);R[mio].f={m:x.f.m,t:x.f.t.map(function(id){return I[id]?id:""})};if(x.k)R[mio].k=x.k} /* chi resta in panchina ritrova le sue scelte */
+  if(M)delete M.nov;W.rose=R;W.pr=1;if(mio)misura(W,mio);forze(W);return mosse;
 }
 
 function novOk(l){

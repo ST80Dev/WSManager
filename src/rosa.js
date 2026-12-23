@@ -367,10 +367,13 @@ function invecchia(rosa,rng,sboccio,vivaio){livella(forzaDa(migliore(neutra(rosa
 }
 /* porta la rosa alla nuova forza della squadra: da 1 a 4 cambi, poi piccoli ritocchi a tutti.
    Restituisce {rosa,partiti,arrivati,errore}; la rosa ricevuta non viene modificata. */
-function riallinea(rosa,sq,rng){
+/* di che cosa ha bisogno la rosa per arrivare alla forza sq: livello dell'undici, ampiezza, distacco delle riserve e punti da guadagnare in ogni ruolo */
+function bisogno(rosa,sq){var base=livella(sq),e=errori(migliore(neutra(rosa)),sq),q={};RUOLI.forEach(function(r){q[r]=quota(r,e[0],e[1])});return {base:base,amp:SD_TIT,ris:RIS,s1:S1,q:q,e:(e[0]+e[1])/2}}
+/* cambi = numero di sostituzioni con giocatori inventati; se manca si decide qui. Con il mercato vero (mercato.js) è 0: restano solo i ritocchi */
+function riallinea(rosa,sq,rng,cambi){
   var R={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:rosa.g.map(copia)},partiti=[],arrivati=[];if(rosa.b===1)R.b=1;
   var base=livella(sq);
-  var e=errori(migliore(neutra(R)),sq),k=Math.min(4,1+Math.floor((Math.abs(e[0])+Math.abs(e[1]))/2/6+rng()));
+  var e=errori(migliore(neutra(R)),sq),k=Math.min(4,1+Math.floor((Math.abs(e[0])+Math.abs(e[1]))/2/6+rng()));if(cambi!==undefined)k=cambi;
   for(var i=0;i<k;i++){
     e=errori(migliore(neutra(R)),sq);
     var ids=migliore(R).t.map(function(x){return x.g.id}),ea=e[0],ed=e[1],tot=ea+ed;
@@ -704,7 +707,7 @@ function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j]
 function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
 
 return {pescaModulo:pescaModulo,POSTI:POSTI,INDOLE:INDOLE,NORMA:NORMA,assegna:assegna,fuoriLato:fuoriLato,PAESI:Object.keys(QUOTE),NAZIONI:function(p){var q=quote(p);return [q.loc].concat(Object.keys(q.altri))},CAR:CAR,TIPO:TIPO,MODULI:MODULI,seme:seme,genera:genera,stanchezza:stanchezza,LIV:LIV,INV:INV,PEN:PEN,AMPV:AMPV,migliorFormazione:migliorFormazione,forzaDa:forzaDa,forzaPiena:forzaPiena,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
+  invecchia:invecchia,riallinea:riallinea,bisogno:bisogno,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
   config:function(o){if("VIVAIO" in o)VIVAIO=o.VIVAIO;if("LOGORIO" in o)LOGORIO=o.LOGORIO;if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;

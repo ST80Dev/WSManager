@@ -49,8 +49,40 @@ function passato(rosa,t,rng){
    La riuscita viene dall'id, quindi non cambia mai e non occupa posto nel salvataggio */
 function riuscita(id){var h=2166136261,i;for(i=0;i<id.length;i++){h^=id.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;var u=(h>>>0)/4294967296;return u<.25?.15:u<.75?1:1.8}
 function sboccio(g){var s=g.s||[0,0,0,0,0],q=Math.min(1,s[0]/25);return riuscita(g.id)*(.35+.95*q)*lim(1+.25*resa(g.r,s[0],s[1],s[4]||0,8),.6,1.5)}
+/* ---- mercato tra le squadre del computer, a inizio stagione ----
+   C = [{n, t: squadra con la forza nuova, R: rosa già invecchiata, id: lega}], senza la squadra dell'utente e le squadre B. Cambia le rose e restituisce i passaggi [{g, da, a}].
+   Ogni club lascia andare da 2 a 5 giocatori e per ognuno cerca un sostituto nello stesso ruolo tra quelli lasciati dagli altri: nessuno viene inventato e nessuno sparisce.
+   Il livello cercato segue la forza nuova, che dipende anche dall'ultima stagione: chi ha fallito cerca meno in alto. t.sor = quanto l'ultima stagione è andata oltre le attese (da -2,2 a 2,2): alza o abbassa il tetto, cioè il giocatore più forte che accetta quel club. Si sistemano prima i giocatori più forti;
+   chi ha passato i 31 anni conta meno del suo valore e scende di categoria, chi è troppo forte per la sua squadra sale */
+var VECCHIO=4; /* punti di valore in meno, per ogni anno oltre i 30, agli occhi di chi compra */
+function paese(id){return id.slice(0,3)}
+function scambi(C,rng){
+  var posti={P:[],D:[],C:[],A:[]},libero={P:[],D:[],C:[],A:[]},mosse=[];
+  C.forEach(function(c){
+    var b=Rosa.bisogno(c.R,c.t),ti={},k=Math.min(5,2+Math.floor(2*rng())+Math.round(Math.abs(b.e)/5));Rosa.migliorFormazione(c.R).t.forEach(function(x){ti[x.g.id]=1});
+    var l=c.R.g.map(function(g){
+      var x=(g.v-b.base)/b.amp,e=g.r==="P"?g.eta-3:g.eta,s=4*rng();
+      if(ti[g.id])s-=lim(b.q[g.r]/b.amp*2,-2,2)*x;else s+=1.5+(e>31?2:0);          /* deve crescere: via i titolari deboli; deve scendere: via i forti */
+      if(e>31&&x>-.5)s+=2.5;                                                      /* si vende finché vale qualcosa */
+      if(x>1.8&&e<=31&&b.base<82)s+=2+2*(x-1.8);                                   /* troppo forte per questa squadra */
+      if(g.eta<=20&&x<1.8)s-=4;
+      return {g:g,s:s,x:x}}).sort(function(a,z){return z.s-a.s}).slice(0,k);
+    l.forEach(function(y){var g=y.g,tit=ti[g.id];c.R.g.splice(c.R.g.indexOf(g),1);
+      libero[g.r].push({g:g,da:c,v:g.v-VECCHIO*Math.max(0,(g.r==="P"?g.eta-3:g.eta)-30)*b.amp/6});
+      posti[g.r].push({c:c,l:g.l||"",amp:b.amp,per:y.x>.9?g:null,tetto:b.base+b.amp*(1.1+.35*(c.t.sor||0)),v:tit?b.base+.35*(c.t.sor||0)*b.amp+lim(3*b.q[g.r],-1.4*b.amp,1.4*b.amp)+b.amp*lim(Rosa.gauss(rng),-1.8,1.8):b.base-b.ris+b.s1*(-2+4*Rosa.gauss(rng))})})});
+  "PDCA".split("").forEach(function(r){
+    var P=posti[r].sort(function(a,b){return b.v-a.v}),L=libero[r].sort(function(a,b){return b.v-a.v});
+    /* dal giocatore più forte in giù: sceglie tra i posti più vicini al suo livello, di preferenza nello stesso paese, mai in un club di livello troppo basso per lui */
+    L.forEach(function(y){
+      var m=-1,k=1e9,suo=-1,i,n=0;
+      for(i=0;i<P.length&&n<40;i++){var p=P[i];if(p.c===y.da&&(suo<0||p.per===y.g))suo=i;if(p.tetto<y.v||p.c===y.da||p.per)continue;n++; /* per = il posto resta tenuto per il suo campione finché non è sistemato */
+        var s=1.5*Math.abs(y.v-p.v)/p.amp-(p.v>y.v+p.amp?2:0)+(paese(y.da.id)===paese(p.c.id)?0:1.2)+(p.l&&y.g.l&&p.l.indexOf(y.g.l[0])<0?.6:0)+rng();if(s<k){k=s;m=i}}
+      if(m<0||k>7&&suo>=0){m=suo;for(i=0;m<0&&i<P.length;i++)m=i;for(i=0;suo<0&&i<P.length;i++)if(P[i].tetto>P[m].tetto)m=i} /* nessuno alla sua altezza: resta dov'è */
+      var z=P.splice(m,1)[0];P.forEach(function(p){if(p.per===y.g)p.per=null});z.c.R.g.push(y.g);if(z.c!==y.da)mosse.push({g:y.g,da:y.da.n,a:z.c.n})})});
+  return mosse;
+}
 /* 1,2 mln; 850 mila; 2.500 */
 function scrivi(x){return x>=1e6?(x/1e6).toFixed(x<1e7&&x%1e6?1:0).replace(".",",")+" mln":x>=1e4?Math.round(x/1e3)+" mila":String(Math.round(x)).replace(/(\d)(\d{3})$/,"$1.$2")}
-return {MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,scrivi:scrivi};
+return {MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./rosa.js"):Rosa);
 if(typeof module!=="undefined")module.exports=Mercato;

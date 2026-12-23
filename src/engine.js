@@ -125,6 +125,14 @@ function evolve(t,rng,o){
   c.attAbs=g+st;c.difAbs=g-st;c.qr=qr;c.qualAbs=g+qr;c.blas=b+bl*(s-b);
   return c;
 }
+/* quanto ogni squadra ha fatto meglio (+) o peggio (-) di quanto diceva la sua forza, a parità di campionato: punti a partita al netto della forza, media 0 e deviazione 1.
+   Essere forti non basta per salire: conta solo la sorpresa, così chi vince da favorito non si rafforza ancora */
+function sorpresa(forze,punti){
+  var n=forze.length,i,mf=0,mp=0,a=0,b=0,o=[],s=0;for(i=0;i<n;i++){mf+=forze[i]/n;mp+=punti[i]/n}
+  for(i=0;i<n;i++){a+=(forze[i]-mf)*(punti[i]-mp);b+=(forze[i]-mf)*(forze[i]-mf)}
+  for(i=0;i<n;i++){o.push(punti[i]-mp-(b?a/b:0)*(forze[i]-mf));s+=o[i]*o[i]/n}s=Math.sqrt(s)||1;
+  return o.map(function(x){return Math.max(-2.2,Math.min(2.2,x/s))});
+}
 /* sposta di d la forza di una squadra e il suo blasone: tiene fermo il livello medio di un paese, che altrimenti deriva negli anni */
 function sposta(t,d){t.attAbs+=d;t.difAbs+=d;t.qualAbs+=d;if(t.blas!==undefined)t.blas+=d;return t}
 /* probabilità di una partita: 40.000 simulazioni con seme fisso, così il risultato mostrato è stabile */
@@ -213,6 +221,6 @@ function montecarlo(league,N,seed,sigma){
     last:last.reduce(function(a,b){return a+b},0)/N};
 }
 
-return {config:function(o){if('RHO' in o)RHO=o.RHO;if('NOISE' in o)NOISE=o.NOISE;if('NCORR' in o)NCORR=o.NCORR;if('TRAIL' in o)TRAIL=o.TRAIL;if('WAITK' in o)WAITK=o.WAITK;if('SIGMA' in o)SIGMA=o.SIGMA;},SC:SC,SIGMA:SIGMA,NOISE:NOISE,SAT:SAT,EASE:EASE,W_Q:W_Q,edge:edge,sampleScore:sampleScore,liveInizio:liveInizio,liveAvanti:liveAvanti,liveRecupero:liveRecupero,ritmi:ritmi,seasonForm:seasonForm,evolve:evolve,sposta:sposta,forza:forza,mulberry32:mulberry32,expected:expected,outcome:outcome,schedule:schedule,standings:standings,montecarlo:montecarlo};
+return {sorpresa:sorpresa,config:function(o){if('RHO' in o)RHO=o.RHO;if('NOISE' in o)NOISE=o.NOISE;if('NCORR' in o)NCORR=o.NCORR;if('TRAIL' in o)TRAIL=o.TRAIL;if('WAITK' in o)WAITK=o.WAITK;if('SIGMA' in o)SIGMA=o.SIGMA;},SC:SC,SIGMA:SIGMA,NOISE:NOISE,SAT:SAT,EASE:EASE,W_Q:W_Q,edge:edge,sampleScore:sampleScore,liveInizio:liveInizio,liveAvanti:liveAvanti,liveRecupero:liveRecupero,ritmi:ritmi,seasonForm:seasonForm,evolve:evolve,sposta:sposta,forza:forza,mulberry32:mulberry32,expected:expected,outcome:outcome,schedule:schedule,standings:standings,montecarlo:montecarlo};
 })();
 if(typeof module!=="undefined")module.exports=Engine;

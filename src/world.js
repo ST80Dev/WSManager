@@ -6,6 +6,7 @@ var World=(function(E,Coppe,Sp){
 /* Ogni settimana ha un turno infrasettimanale (coppe, coppe.js e nazionali.js) e poi un fine settimana (campionati).
    Settimane 1-4: pausa estiva, con i primi preliminari europei. Dalla PRIMA alla ULTIMA: campionati. Dopo: playoff, playout e spareggi (spareggi.js).
    SOSTE: fine settimana senza campionato, in ordine di precedenza: chi ha 38 giornate usa le prime quattro, chi ne ha 34 tutte. */
+var RISULTATI=.5; /* parte della variazione annua della forza che viene dai risultati (chiesto dall'utente il 23 dicembre 2026); il resto è caso. La variazione totale resta quella misurata sui dati */
 var VERSIONE=1, SETT=50, PRIMA=5, ULTIMA=46, SOSTE=[10,14,19,38,25,26,30,41];
 /* piramidi: serie dall'alto in basso e regole di scambio. giu = retrocesse dirette, po = spareggi promozione, pout = playout,
    spar = spareggio in due gare tra la prima squadra sopra le retrocesse dirette e la sfidante della serie sotto ("alta": ritorno in casa
@@ -236,13 +237,14 @@ function nome(t){return t.n}
 function prossima(W,LEGHE){
   if(!W.fine)return false;
   var F=W.fine,A=Coppe.fine(W,LEGHE);
+  var sor={};Object.keys(W.leghe).forEach(function(id){var T=W.leghe[id].teams,P=[],z;classifica(W,LEGHE,id).forEach(function(x){P[x.i]=x.pt});z=E.sorpresa(T.map(E.forza),P);T.forEach(function(t,i){sor[t.n]=z[i]})});
   Object.keys(PIRAMIDI).forEach(function(p){
     var s=PIRAMIDI[p].serie,tutte={},r=gen(W,p,"evoluzione"),dove={};
     s.forEach(function(id){W.leghe[id].teams.forEach(function(t){tutte[t.n]=t;dove[t.n]=id})});
     W.fuori[p].forEach(function(t){tutte[t.n]=t;dove[t.n]=""});
     s.forEach(function(id,i){if(i)F.leghe[id].su.forEach(function(n){dove[n]=s[i-1]});F.leghe[id].giu.forEach(function(n){dove[n]=s[i+1]||""})});
     F.entrate[p].forEach(function(n){dove[n]=s[s.length-1]});
-    var nuove={};Object.keys(tutte).sort().forEach(function(n){nuove[n]=E.evolve(tutte[n],r,{SHOCK:LEGHE[s[0]].scossa})});
+    var nuove={};Object.keys(tutte).sort().forEach(function(n){var x=sor[n],k=LEGHE[s[0]].scossa;nuove[n]=E.evolve(tutte[n],r,{SHOCK:x===undefined?k:k*Math.sqrt(1-RISULTATI*RISULTATI)});if(x!==undefined){var b=nuove[n].blas;E.sposta(nuove[n],k*RISULTATI*x);nuove[n].blas=b;nuove[n].sor=Math.round(100*x)/100}else delete nuove[n].sor});
     function in_(id){return Object.keys(nuove).filter(function(n){return dove[n]===id}).map(function(n){return nuove[n]})}
     s.forEach(function(id){W.leghe[id].teams=in_(id)});W.fuori[p]=in_("");
     var d=W.rif[p]-media(W.leghe[s[0]].teams.map(E.forza));
