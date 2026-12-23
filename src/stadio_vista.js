@@ -3,7 +3,7 @@
 var StadioVista=(function(Finanze){
 "use strict";
 let S=null,LG=null;
-const L=Finanze.LATI,lim=(x,a,b)=>Math.max(a,Math.min(b,x)),posti=()=>Finanze.posti(S),pieno=k=>Finanze.pieno(S,LG,k,1),incorso=k=>Finanze.incorso(S,k),base=k=>Math.min(S.l[k].p,L[k].m[0]);
+const L=Finanze.LATI,lim=(x,a,b)=>Math.max(a,Math.min(b,x)),posti=()=>Finanze.posti(S),pieno=(k,i)=>Finanze.pieno(S,LG,k,i),incorso=k=>Finanze.incorso(S,k),base=k=>Math.min(S.l[k].p,L[k].m[0]);
 /* disegno: assonometria ruotata di 20 gradi. x lungo il campo, y verso chi guarda, z altezza, in metri */
 const CT=Math.cos(.35),ST=Math.sin(.35),PX=52.5,PY=34,D0=8;let KY=.66,KZ=.75,B=null;
 const P=(x,y,z)=>{const a=x*CT-y*ST,b=(x*ST+y*CT)*KY-(z||0)*KZ;if(B){B[0]=Math.min(B[0],a);B[1]=Math.min(B[1],b);B[2]=Math.max(B[2],a);B[3]=Math.max(B[3],b)}return a.toFixed(1)+','+b.toFixed(1)};
@@ -44,8 +44,8 @@ function bandiere(k,m){let o='';const n=Math.max(2,Math.round(m.h/9));for(let i=
 function lato(k){const l=S.l[k],sel=S.sel===k,m=misura(k),mt=mat(k),cv=(d,z)=>[pt(k,-m.h,d,z),pt(k,m.h,d,z)],ha=k==='t'||k==='d'?PX:PY;let o='';
  if(!l.p){const[a,b]=pt(k,0,D0+3.5,0).split(',').map(Number);return`<g data-l="${k}">${poly([pt(k,-ha*.6,D0,0),pt(k,ha*.6,D0,0),pt(k,ha*.6,D0+7,0),pt(k,-ha*.6,D0+7,0)],'#ffffff2e',`stroke="${sel?'#FFD23F':'#fff'}" stroke-width=".8" stroke-dasharray="2.5 2"`)}<circle cx="${a}" cy="${b}" r="4.4" fill="#fff"/><path d="M${a-2.3} ${b}h4.6M${a} ${b-2.3}v4.6" stroke="#2f5a34" stroke-width="1.2"/></g>`}
  o+=poly([pt(k,-m.h,D0,0),pt(k,m.h,D0,0),pt(k,m.h,m.out,0),pt(k,-m.h,m.out,0)].map((p,i)=>{const[a,b]=p.split(',').map(Number);return(a+m.top*.7)+','+(b+m.top*.12)}),'#1d2b16','opacity=".3"');
- const f=pieno(k);
- m.a.forEach((g,i)=>{o+=gradoni(cv,g,l.s,f,i+k.charCodeAt(0),mt);
+ 
+ m.a.forEach((g,i)=>{o+=gradoni(cv,g,l.s,pieno(k,i),i+k.charCodeAt(0),mt);
   for(let x=-m.h+11;x<m.h-4;x+=13)o+=line([pt(k,x,g.d,g.z0),pt(k,x,g.d+g.D,g.z1)],mt?'#e0e3dd':'#dcb98a',.9);
   if(k==='t'&&i===0&&S.x.sui){const w=m.h*S.x.sui/4,q=g.d+g.D;o+=poly([pt(k,-w,q,g.z1+.4),pt(k,w,q,g.z1+.4),pt(k,w,q,g.z1+4),pt(k,-w,q,g.z1+4)],'#FFE39A','stroke="#3b4148" stroke-width=".6"');for(let x=-w;x<w;x+=5)o+=line([pt(k,x,q,g.z1+.4),pt(k,x,q,g.z1+4)],'#3b4148',.5)}
   /* fianco */
@@ -67,7 +67,7 @@ function tetto(cv,m,mt,k,co){const q=m.out-(m.out-D0)*.7,a=cv(m.out+1.5,m.top+6)
 function gru(p){const[x,y]=p.split(',').map(Number);return`<g stroke="#F2A900" stroke-width="1.3" fill="none"><path d="M${x} ${y}v-46M${x-12} ${y-40}h40M${x} ${y-46}l-12 6M${x} ${y-46}l28 6"/><path d="M${x+22} ${y-40}v17" stroke-width=".6"/></g><rect x="${x-14}" y="${y-42}" width="5" height="5" fill="#5b615c"/><rect x="${x+19}" y="${y-23}" width="6" height="3" fill="#B2442E"/>`}
 function angolo(q){const l=S.l.a;if(!l.p)return'';const A=misura(q[2]),C=misura(q[3]),n=Math.min(A.a.length,C.a.length),v=[];let o='';for(let i=0;i<=8;i++)v.push(i/8*Math.PI/2);
  const seg=i=>(d01,z01)=>v.map((a,j)=>{const t=j/8,g=A.a[i],h=C.a[i];return pa(q,a,(g.d+g.D*d01)*(1-t)+(h.d+h.D*d01)*t,(g.z0+(g.z1-g.z0)*z01)*(1-t)+(h.z0+(h.z1-h.z0)*z01)*t)});
- for(let i=0;i<n;i++){const g=A.a[i],s=seg(i);o+=gradoni((d,z)=>s((d-g.d)/g.D,(z-g.z0)/(g.z1-g.z0)),g,l.s,pieno('a'),i+2,1)}
+ for(let i=0;i<n;i++){const g=A.a[i],s=seg(i);o+=gradoni((d,z)=>s((d-g.d)/g.D,(z-g.z0)/(g.z1-g.z0)),g,l.s,pieno('a',i),i+2,1)}
  const g=A.a[n-1],m={out:g.d+g.D,top:g.z1};
  if(q[0]>0||q[1]>0)v.slice(0,-1).forEach((a,j)=>{const b=v[j+1],w=(a+b)/2,nx=q[0]*Math.sin(w),ny=q[1]*Math.cos(w);if(nx*ST+ny*CT>0)o+=poly([pa(q,a,m.out,m.top),pa(q,b,m.out,m.top),pa(q,b,m.out,0),pa(q,a,m.out,0)],nx*CT-ny*ST>.5?'#a3a9a1':'#bcc1b9')+line([pa(q,a,m.out,m.top-1),pa(q,b,m.out,m.top-1)],S.c[0],2)});
  if(l.c)o+=tetto((d,z)=>v.map(a=>pa(q,a,d,z)),m,1,'a',()=>'');

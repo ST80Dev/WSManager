@@ -27,6 +27,8 @@ var F={
   DEN:{p:"Danimarca",nome:"Coppa di Danimarca",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.4,campo:1.14},
   CRO:{p:"Croazia",nome:"Coppa di Croazia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.27,campo:1.25},
   SRB:{p:"Serbia",nome:"Coppa di Serbia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.28,campo:1.2},
+  SUI:{p:"Svizzera",nome:"Coppa Svizzera",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.47,campo:1.24},
+  SWE:{p:"Svezia",nome:"Coppa di Svezia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.37,campo:1.23},
   ARG:{p:"Argentina",nome:"Copa Argentina",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.06,campo:1.31},
   USA:{p:"Stati Uniti",nome:"US Open Cup",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.45,campo:1.36},
   BRA:{p:"Brasile",nome:"Copa do Brasil",t:{T4:[9],T5:[13,16],OT:[28,30],QF:[32,35],SF:[45,46],FI:[49]},dir:"*",mu:1.24,campo:1.45},
@@ -45,6 +47,7 @@ var MINORI={
   CZE:["Táborsko","Vlašim","Chrudim","Prostějov","Varnsdorf","Líšeň","Třinec","Vyškov"],GRE:["Niki Volos","Chania","Ilioupoli","Makedonikos"],AUT:["Austria Salzburg","Leoben","Horn","Lafnitz","Amstetten","Floridsdorfer AC","First Vienna","Liefering","Dornbirn","Stripfing","Bregenz","Voitsberg","Wiener Sport-Club"],
   SCO:["Arbroath","Ayr United","Raith Rovers","Queen's Park","Airdrieonians","Greenock Morton","Queen of the South","Cove Rangers","Montrose","Alloa Athletic","Stirling Albion","Peterhead","Kelty Hearts","Forfar Athletic","Elgin City","East Fife"],
   DEN:["Hillerød","Kolding","Roskilde","Middelfart","Aarhus Fremad","Næstved","B.93","Fremad Amager","Brabrand","Thisted","Skive","Nykøbing"],CRO:["Dugopolje","Jarun","Sesvete","Solin","Orijent","Bijelo Brdo","Croatia Zmijavci","Dubrava","Marsonia","Opatija","Radnik Križevci","Mosor","Grobničan","Zrinski Jurjevac","Zagorec Krapina","Segesta"],SRB:["Grafičar","Loznica","Dubočica"],
+  SUI:["Wil","Stade Nyonnais","Étoile Carouge","Rapperswil-Jona","Kriens","Biel-Bienne","Chiasso","Baden","Cham","Brühl","Breitenrain","Bulle","Delémont","Wohlen","Le Mont"],SWE:["Sandviken","Utsikten","Oddevold","Umeå FC","Nordic United"],
   ARG:["Almirante Brown","Ferro Carril Oeste","All Boys","Deportivo Morón"],USA:["Louisville City","Sacramento Republic","Charleston Battery","Tampa Bay Rowdies","Pittsburgh Riverhounds","Phoenix Rising"]};
 var ESCLUSE={"San Marino Academy U22":1}; /* non ammessa alla coppa vera */
 

@@ -365,7 +365,7 @@ function invecchia(rosa,rng,sboccio,vivaio,dote){var extra=0;livella(forzaDa(mig
     }
     if(g.i>2*PAUSA)g.i-=2*PAUSA;else delete g.i; /* gli infortuni lunghi proseguono */
     if(g.s||g.h){var s=g.s||[],h=(g.h||[0,0,0,0,0]).map(function(x,j){return Math.round((x+(s[j]||0))/2)});if(h[0])g.h=h;else delete g.h}
-    delete g.c;delete g.k;delete g.s;delete g.p;delete g.y;delete g.e;delete g.o; /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
+    delete g.c;delete g.k;delete g.s;delete g.p;delete g.y;delete g.e;if(g.o){g.o=Math.round(70*g.o)/100;if(!g.o)delete g.o} /* la forma resta, attenuata, per il mercato estivo: poi si spegne da sé */ /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
     out.g.push(aggiorna(g));
   });
   via.forEach(function(g){var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng)),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});

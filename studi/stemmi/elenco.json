@@ -4363,13 +4363,6 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0a/Hammarby_IF_logo.svg/250px-Hammarby_IF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/0/0a/Hammarby_IF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Djurgarden": {
-"chiesta": "Djurgårdens IF Fotboll",
-"voce": "Djurgårdens IF Fotboll",
-"file": "Djurgardens_IF_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Djurgardens_IF_logo.svg/250px-Djurgardens_IF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Djurgardens_IF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Sirius": {
 "chiesta": "IK Sirius Fotboll",
 "voce": "IK Sirius Fotboll",
@@ -9955,5 +9948,264 @@
 "file": "Escudo_Oficial_del_Club_2_de_Mayo_de_Paraguay.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Escudo_Oficial_del_Club_2_de_Mayo_de_Paraguay.svg/250px-Escudo_Oficial_del_Club_2_de_Mayo_de_Paraguay.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Escudo_Oficial_del_Club_2_de_Mayo_de_Paraguay.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Zürich": {
+"chiesta": "FC Zürich",
+"voce": "FC Zürich",
+"file": "FC_Zurich_Logo_2022.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/FC_Zurich_Logo_2022.svg/250px-FC_Zurich_Logo_2022.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/6/68/FC_Zurich_Logo_2022.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Grasshoppers": {
+"chiesta": "Grasshopper Club Zurich",
+"voce": "Grasshopper Club Zurich",
+"file": "GC_Zürich_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/GC_Z%C3%BCrich_Logo.svg/250px-GC_Z%C3%BCrich_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/f/ff/GC_Z%C3%BCrich_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lausanne": {
+"chiesta": "FC Lausanne-Sport",
+"voce": "FC Lausanne-Sport",
+"file": "FC_Lausanne-Sport_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/FC_Lausanne-Sport_logo.svg/250px-FC_Lausanne-Sport_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/0/0d/FC_Lausanne-Sport_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Djurgården": {
+"chiesta": "Djurgårdens IF Fotboll",
+"voce": "Djurgårdens IF Fotboll",
+"file": "Djurgardens_IF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Djurgardens_IF_logo.svg/250px-Djurgardens_IF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Djurgardens_IF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Västerås": {
+"chiesta": "Västerås SK Fotboll",
+"voce": "Västerås SK Fotboll",
+"file": "Vasteras_SK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a0/Vasteras_SK_logo.svg/250px-Vasteras_SK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a0/Vasteras_SK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Göteborg": {
+"chiesta": "IFK Göteborg",
+"voce": "IFK Göteborg",
+"file": "IFK_Goteborg_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a6/IFK_Goteborg_logo.svg/250px-IFK_Goteborg_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a6/IFK_Goteborg_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Brommapojkarna": {
+"chiesta": "IF Brommapojkarna",
+"voce": "IF Brommapojkarna",
+"file": "IF_Brommapojkarna_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/20/IF_Brommapojkarna_logo.svg/250px-IF_Brommapojkarna_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/20/IF_Brommapojkarna_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kalmar": {
+"chiesta": "Kalmar FF",
+"voce": "Kalmar FF",
+"file": "Kalmar_FF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/af/Kalmar_FF_logo.svg/250px-Kalmar_FF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/af/Kalmar_FF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Örgryte": {
+"chiesta": "Örgryte IS",
+"voce": "Örgryte IS",
+"file": "Orgryte_IS_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/Orgryte_IS_logo.svg/250px-Orgryte_IS_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9a/Orgryte_IS_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Halmstad": {
+"chiesta": "Halmstads BK",
+"voce": "Halmstads BK",
+"file": "Halmstad_BK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/66/Halmstad_BK_logo.svg/250px-Halmstad_BK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/66/Halmstad_BK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Degerfors": {
+"chiesta": "Degerfors IF",
+"voce": "Degerfors IF",
+"file": "Degerfors_IF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/90/Degerfors_IF_logo.svg/250px-Degerfors_IF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/90/Degerfors_IF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Aarau": {
+"chiesta": "FC Aarau",
+"voce": "FC Aarau",
+"file": "Wappen_FCAg.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3b/Wappen_FCAg.svg/250px-Wappen_FCAg.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3b/Wappen_FCAg.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Schaffhausen": {
+"chiesta": "FC Schaffhausen",
+"voce": "FC Schaffhausen",
+"file": "Fc_Schaffhausen.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Fc_Schaffhausen.svg/250px-Fc_Schaffhausen.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/3/31/Fc_Schaffhausen.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Xamax": {
+"chiesta": "Neuchâtel Xamax FCS",
+"voce": "Neuchâtel Xamax FCS",
+"file": "Neuchâtel_Xamax_FCS,_Logo_1.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Neuch%C3%A2tel_Xamax_FCS%2C_Logo_1.svg/250px-Neuch%C3%A2tel_Xamax_FCS%2C_Logo_1.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/d/db/Neuch%C3%A2tel_Xamax_FCS%2C_Logo_1.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Yverdon": {
+"chiesta": "Yverdon-Sport FC",
+"voce": "Yverdon-Sport FC",
+"file": "Logo_Yverdon_Sport_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Logo_Yverdon_Sport_FC.png/250px-Logo_Yverdon_Sport_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/8/83/Logo_Yverdon_Sport_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bellinzona": {
+"chiesta": "AC Bellinzona",
+"voce": "AC Bellinzona",
+"file": "AC_Bellinzona.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f5/AC_Bellinzona.png/250px-AC_Bellinzona.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f5/AC_Bellinzona.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Winterthur": {
+"chiesta": "FC Winterthur",
+"voce": "FC Winterthur",
+"file": "FC_Winterthur_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a9/FC_Winterthur_logo.svg/250px-FC_Winterthur_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a9/FC_Winterthur_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lausanne Ouchy": {
+"chiesta": "FC Stade Lausanne Ouchy",
+"voce": "FC Stade Lausanne Ouchy",
+"file": "FC_Stade_Lausanne_Ouchy_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0e/FC_Stade_Lausanne_Ouchy_logo.svg/250px-FC_Stade_Lausanne_Ouchy_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0e/FC_Stade_Lausanne_Ouchy_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Helsingborg": {
+"chiesta": "Helsingborgs IF",
+"voce": "Helsingborgs IF",
+"file": "Helsingborgs_IF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/75/Helsingborgs_IF_logo.svg/250px-Helsingborgs_IF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/75/Helsingborgs_IF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gefle": {
+"chiesta": "Gefle IF",
+"voce": "Gefle IF",
+"file": "Gefle_IF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/Gefle_IF_logo.svg/250px-Gefle_IF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9d/Gefle_IF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Landskrona": {
+"chiesta": "Landskrona BoIS",
+"voce": "Landskrona BoIS",
+"file": "Landskrona_BoIS.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Landskrona_BoIS.svg/250px-Landskrona_BoIS.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/3/36/Landskrona_BoIS.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sundsvall": {
+"chiesta": "GIF Sundsvall",
+"voce": "GIF Sundsvall",
+"file": "GIF_Sundsvall_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/99/GIF_Sundsvall_logo.svg/250px-GIF_Sundsvall_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/99/GIF_Sundsvall_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Assyriska": {
+"chiesta": "Assyriska FF",
+"voce": "Assyriska FF",
+"file": "Assyriska_FF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/59/Assyriska_FF_logo.svg/250px-Assyriska_FF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/59/Assyriska_FF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Öster": {
+"chiesta": "Östers IF",
+"voce": "Östers IF",
+"file": "Östers_IF_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/%C3%96sters_IF_Logo.png/250px-%C3%96sters_IF_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/2/25/%C3%96sters_IF_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Örebro": {
+"chiesta": "Örebro SK Fotboll",
+"voce": "Örebro SK",
+"file": "Orebro_SK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/Orebro_SK_logo.svg/250px-Orebro_SK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4a/Orebro_SK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Trelleborg": {
+"chiesta": "Trelleborgs FF",
+"voce": "Trelleborgs FF",
+"file": "Trelleborgs_FF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Trelleborgs_FF_logo.svg/250px-Trelleborgs_FF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/87/Trelleborgs_FF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ljungskile": {
+"chiesta": "Ljungskile SK",
+"voce": "Ljungskile SK",
+"file": "Ljungskile_SK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Ljungskile_SK_logo.svg/250px-Ljungskile_SK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/eb/Ljungskile_SK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Norrköping": {
+"chiesta": "IFK Norrköping",
+"voce": "IFK Norrköping",
+"file": "IFK_Norrkoping_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/IFK_Norrkoping_logo.svg/250px-IFK_Norrkoping_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/0/0f/IFK_Norrkoping_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Åtvidaberg": {
+"chiesta": "Åtvidabergs FF",
+"voce": "Åtvidabergs FF",
+"file": "Atvidabergs_FF.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Atvidabergs_FF.svg/250px-Atvidabergs_FF.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Atvidabergs_FF.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Syrianska": {
+"chiesta": "Syrianska FC",
+"voce": "Syrianska FC",
+"file": "Syrianska.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/40/Syrianska.svg/250px-Syrianska.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/40/Syrianska.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Falkenberg": {
+"chiesta": "Falkenbergs FF",
+"voce": "Falkenbergs FF",
+"file": "Falkenbergs_FF_new_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a9/Falkenbergs_FF_new_logo.svg/250px-Falkenbergs_FF_new_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a9/Falkenbergs_FF_new_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Östersund": {
+"chiesta": "Östersunds FK",
+"voce": "Östersunds FK",
+"file": "Ostersunds_FK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b5/Ostersunds_FK_logo.svg/250px-Ostersunds_FK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b5/Ostersunds_FK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Jönköping": {
+"chiesta": "Jönköpings Södra IF",
+"voce": "Jönköpings Södra IF",
+"file": "Jonkopings_Sodra_IF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/Jonkopings_Sodra_IF_logo.svg/250px-Jonkopings_Sodra_IF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a7/Jonkopings_Sodra_IF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"AFC Eskilstuna": {
+"chiesta": "AFC Eskilstuna",
+"voce": "AFC Eskilstuna",
+"file": "AFC_Eskilstuna_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/88/AFC_Eskilstuna_logo.svg/250px-AFC_Eskilstuna_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/88/AFC_Eskilstuna_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dalkurd": {
+"chiesta": "Dalkurd FF",
+"voce": "Dalkurd FF",
+"file": "Dalkurd_FF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Dalkurd_FF_logo.svg/250px-Dalkurd_FF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/cb/Dalkurd_FF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Varberg": {
+"chiesta": "Varbergs BoIS",
+"voce": "Varbergs BoIS",
+"file": "Varbergs_BoIS_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/da/Varbergs_BoIS_logo.svg/250px-Varbergs_BoIS_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/da/Varbergs_BoIS_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Värnamo": {
+"chiesta": "IFK Värnamo",
+"voce": "IFK Värnamo",
+"file": "IFK_Varnamo_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/12/IFK_Varnamo_logo.svg/250px-IFK_Varnamo_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/12/IFK_Varnamo_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 }
 }

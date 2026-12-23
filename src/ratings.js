@@ -124,6 +124,8 @@ const LEAGUES = {
   KSA_1: { cur: "KSA_1_27", prev: ["KSA_1_26"], older: [["KSA_1_25",0.25],["KSA_1_24",0.125]] },
   ARG_1: { cur: "ARG_1_27", prev: ["ARG_1_26"], older: [["ARG_1_25",0.25],["ARG_1_24",0.125]] },
   USA_1: { cur: "USA_1_27", prev: ["USA_1_26"], older: [["USA_1_25",0.25],["USA_1_24",0.125]] },
+  SUI_1: { cur: "SUI_1_27", prev: ["SUI_1_26"], older: [["SUI_1_25",0.25],["SUI_1_24",0.125]] },
+  SWE_1: { cur: "SWE_1_27", prev: ["SWE_1_26"], older: [["SWE_1_25",0.25],["SWE_1_24",0.125]] },
   DEN_1: { cur: "DEN_1_27", prev: ["DEN_1_26"], older: [["DEN_1_25",0.25],["DEN_1_24",0.125]] },
   GRE_1: { cur: "GRE_1_27", prev: ["GRE_1_26"], older: [["GRE_1_25",0.25],["GRE_1_24",0.125]] },
   CZE_1: { cur: "CZE_1_27", prev: ["CZE_1_26"], older: [["CZE_1_25",0.25],["CZE_1_24",0.125]] },
@@ -232,7 +234,9 @@ const ELO = { ITA_A:1739, ITA_B:1542, ENG_1:1838, ENG_2:1606, ENG_3:1493, ENG_4:
   // stessa pagina e stessa data. Turchia: media rifatta con il Çorum, che il sito elencava ancora nella serie sotto
   TUR_1:1616, BEL_1:1606, POL_1:1540, NOR_1:1521, KSA_1:1474,
   // stessa pagina e stessa data. Mancavano sul sito, stimate: Artis Brno (1357, trovato nella serie sotto), Austria Lustenau (1400), Rudeš (1350)
-  CZE_1:1525, GRE_1:1511, AUT_1:1521, SCO_1:1462, DEN_1:1564, CRO_1:1473, SRB_1:1353, ARG_1:1666, USA_1:1579 };
+  CZE_1:1525, GRE_1:1511, AUT_1:1521, SCO_1:1462, DEN_1:1564, CRO_1:1473, SRB_1:1353, ARG_1:1666, USA_1:1579,
+  // Svizzera: media delle dodici della prima serie (il sito dà 1532 contandone 14)
+  SUI_1:1536, SWE_1:1504 };
 const ELO_SMR_TOP3 = { names:["Virtus","La Fiorita","Tre Fiori"], mean:(1136+1102+966)/3 }; // solo 3 club coperti, dati 2025
 const ELO_TO_LOG = 0.25/100;
 for (const lg of Object.keys(ELO)) if (lg!=="ITA_A") LEVEL[lg] = LEVEL.ITA_A + (ELO[lg]-ELO.ITA_A)*ELO_TO_LOG;

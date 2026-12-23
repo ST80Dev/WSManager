@@ -11,8 +11,9 @@ VOCI={ # serie -> nomi possibili della voce, senza la stagione davanti
  "TUR1":["Süper Lig"],"BEL1":["Belgian Pro League","Belgian First Division A","Belgian First Division"],"POL1":["Ekstraklasa"],
  "NOR1":["Eliteserien","Tippeligaen","Norwegian Premier League"],"KSA1":["Saudi Pro League","Saudi Professional League","Saudi Premier League"],
  "ARG1":["Argentine Primera División"],"USA1":["Major League Soccer season"],"DEN1":["Danish Superliga"],"GRE1":["Super League Greece","Alpha Ethniki"],"CZE1":["Czech First League"],
- "SCO1":["Scottish Premiership","Scottish Premier League"],"AUT1":["Austrian Football Bundesliga"],"CRO1":["Croatian Football League","Croatian First Football League","Prva HNL"],"SRB1":["Serbian SuperLiga"]}
-SOLARE=("NOR","USA") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
+ "SCO1":["Scottish Premiership","Scottish Premier League"],"AUT1":["Austrian Football Bundesliga"],"CRO1":["Croatian Football League","Croatian First Football League","Prva HNL"],"SRB1":["Serbian SuperLiga"],
+ "SUI1":["Swiss Super League"],"SWE1":["Allsvenskan"]}
+SOLARE=("NOR","USA","SWE") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
 def api(p):
     u="https://en.wikipedia.org/w/api.php?"+urllib.parse.urlencode(p)
     for i in range(40):

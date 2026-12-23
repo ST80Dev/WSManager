@@ -69,6 +69,11 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Svizzera e Svezia: scelte, stime, semplificazioni
+- Svizzera: 12ª retrocessa, 11ª allo spareggio. Svezia: due retrocesse, 14ª allo spareggio. Livelli ClubElo; fattore campo da football-data.co.uk; `SOTTO`, colori, forma e scossa stimati. Manca la Svizzera 2011-12.
+- **Freno parziale in Svizzera** (`freno:1.4`): senza, la dispersione delle forze quasi raddoppiava (4,3 -> 8,2); pieno, i titoli erano troppo divisi rispetto alla storia vera. In Svezia non serve.
+- **Vaduz** gioca nel campionato svizzero: nelle coppe europee il Liechtenstein è rappresentato dal Balzers, con forza stimata. Semplificazione.
+
 ## Rep. Ceca, Grecia, Austria, Scozia, Danimarca, Croazia, Serbia, Argentina, Stati Uniti: scelte, stime, semplificazioni
 - **Livelli** ClubElo del 21 dicembre 2026. Stimati: Austria Lustenau (1400) e Rudeš (1350), assenti dal sito.
 - **Fattore campo**: football-data.co.uk (Grecia, Scozia, Danimarca, Austria, Argentina, Stati Uniti) e tabelloni di Wikipedia (Rep. Ceca, Serbia); Croazia **stimato** 1,25. Colori a memoria, `SOTTO`, forma e scossa stimati.

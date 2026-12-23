@@ -7,7 +7,7 @@ Disegno deciso con l'utente il 22 dicembre 2026. I valori sono nel gioco (`src/m
 - Kane ha 33 anni: 60-75 milioni.
 - In cima la curva resta piatta: anche i migliori del mondo devono restare raggiungibili.
 - La fama è già assegnata all'inizio ai giocatori reali famosi.
-- Prezzo chiesto tra 0,8 e 1,6 volte il valore.
+- Prezzo chiesto tra 0,8 e 1,6 volte il valore (superato il 23 dicembre 2026: vedi «Valore e prezzo chiesto»).
 - Mercato: settimane 1-4 e, a metà anno, 25-28 (la rivalutazione della settimana 24 arriva appena prima).
 - Rivalutazione ogni 4 settimane, anche per il mercato di metà anno. Chi fa una stagione sorprendente deve avere un aumento riconoscibile, basato sull'andamento medio recente.
 
@@ -16,14 +16,15 @@ Disegno deciso con l'utente il 22 dicembre 2026. I valori sono nel gioco (`src/m
 
 I tre numeri qui sotto sono punti aggiunti a `v`: dove la tabella è piatta (in cima) spostano poco, nelle fasce medie molto. Come moltiplicatori portavano i campioni a 189 milioni.
 
-- **Tabella** (interpolata sul logaritmo): 9 = 2.500; 18 = 4 mila; 30 = 25 mila; 42 = 150 mila; 58 = 1,2 mln; 66 = 4; 74 = 13; 82 = 42; 88 = 85; 92 = 106; 96 = 124; 100 = 140; 104 = 155 (oltre resta 155).
+- **Tabella** (interpolata sul logaritmo): 9 = 2.500; 18 = 4 mila; 30 = 25 mila; 42 = 150 mila; 58 = 1,2 mln; 66 = 4; 74 = 13; 82 = 42; 88 = 85; 92 = 112; 96 = 134; 100 = 150; 104 = 160 (oltre resta 160).
 - **a** = ampiezza della fascia / 6 (`AMPV` di `scala.js`): 1 da 72 in su, 0,67 a quota 40, circa 0,4 a San Marino.
 - **Gioventù**: 17 anni +6; 19 +4,5; 21 +3; 23 +1,5; 25 +0,5; da 26 zero.
-- **Età** (moltiplica): fino a 28 anni 1; 29 0,97; 30 0,93; 31 0,85; 32 0,75; 33 0,65; 34 0,5; 35 0,35; 37 0,18; 39 0,1. Portieri: tre anni più tardi.
+- **Età** (moltiplica): fino a 28 anni 1; 29 0,97; 30 0,93; 31 0,87; 32 0,8; 33 0,74; 34 0,55; 35 0,37; 37 0,18; 39 0,1. Portieri: tre anni più tardi.
 - **Ruolo** (moltiplica): portiere 0,65; difensore 0,88; centrocampista e attaccante 1.
 - **Fama**, da -1,5 a +4: stagioni passate (`g.h`). Cambia solo a fine stagione.
 - **Forma**, da -2,5 a +5: ultimi mesi della stagione in corso. Cambia ogni 4 settimane.
-- Fama e forma insieme: da -3 a +6.
+- Fama e forma insieme: da -3 a +6 punti, ma il loro effetto sul prezzo è ridotto (`MODA` 0,45) e mai oltre il 25% (deciso dall'utente): prima potevano raddoppiarlo, e bastava comprare chi era fuori moda e rivenderlo in vetrina (De Cuyper da 32 a 72 milioni restando 82).
+- `v` è la **stima pubblica**, non il valore vero (vedi sotto).
 
 ### Fama
 `1,5 x resa` (stessa formula della forma, punto 2) sulle stagioni passate `g.h`. Una formula sola per le due voci, e un MoM isolato di un difensore non basta a spostare il prezzo. All'inizio chi ha almeno 20 anni riceve stagioni passate finte, tipiche per quanto si stacca dai compagni più un po' di caso (`Mercato.passato`): si consumano da sole. I giocatori reali da 85 in su partono già famosi (+1,3 a 85, +4 da 93).
@@ -38,15 +39,33 @@ Medie misurate (MoM per presenza; voto; deviazione): P 0,031; 6,26; 0,35. D 0,01
 
 A fine stagione la forma si azzera: quello che ha fatto passa nella fama.
 
-## Valore e prezzo chiesto
-Il giocatore mostra il valore; il club chiede da 0,8 (riserva, club che deve vendere) a 1,6 volte (titolare chiave, club che non ha bisogno). I pesi si fissano con i bilanci.
+## Valore stimato e osservatori (chiesto dall'utente il 23 dicembre 2026)
+- **Nessuno conosce il valore esatto**, nemmeno dei propri giocatori. `Mercato.stima(g, k)` dà il numero mostrato e un intervallo che contiene sempre il valore vero. Il numero non è il centro dell'intervallo.
+- **Ampiezza**: circa 10 punti fino a 20 anni, 6 a 25-30, un po' di più dopo i 33; meno per chi ha giocato molto ed è famoso; in proporzione all'ampiezza della fascia. L'errore è quasi tutto fisso per giocatore, quindi con gli anni la stima si avvicina al vero senza salti.
+- **Prezzi, richieste e offerte nascono dalla stima pubblica** (k = 1), uguale per tutti: dal prezzo non si ricava il valore vero.
+- **Osservatori** (scheda Società): sette livelli a prezzo fisso, uguale per tutti i club (deciso dall'utente): 0, 10 mila, 100 mila, 700 mila, 4, 15 e 50 milioni a stagione. Il dubbio resta 1 / 0,85 / 0,7 / 0,55 / 0,4 / 0,2 / 0: all'ultimo si vede il valore esatto. Per i propri giocatori ancora x 0,6. Si paga subito l'intera stagione e la precisione arriva all'istante; salendo durante l'anno si paga la differenza, scendendo si cambia dalla stagione dopo. In estate si rinnova da solo, al livello più alto che la cassa permette. Così non basta pagare durante il mercato. Giocare o fissare un giocatore non cambia la stima.
+- L'intervallo si vede solo nella scheda del giocatore e nel Mercato. In Rosa, Formazione e partita c'è un numero solo, spostato della stessa quantità in tutti i posti (`Campo.scosta`). Anche le caratteristiche mostrate sono stimate (`Mercato.carte`).
+- Lo staff, quando sceglie l'undici da solo, usa i valori veri.
+
+## Trattative: un motore solo (approvato dall'utente il 23 dicembre 2026, `src/affari.js`)
+Sostituisce le percentuali separate per titolari, riserve, rivali, giovani, troppe cessioni e chi vuole andare via. Ogni trattativa ha due cifre segrete, in volte il valore, uguali quando l'utente compra e quando vende:
+- **Minimo di chi vende** = 1 + 0,13 x perdita + 0,08 x momento + caso (±0,05). La perdita dice quanto il giocatore è meglio di chi lo sostituirebbe; sale per l'uomo simbolo e per chi ha fino a 21 anni, scende dopo i 31, per chi vuole andare via e per chi è troppo forte per la squadra. Fino a 21 anni il minimo non va mai sotto 1,05 volte il valore.
+- **Massimo di chi compra** = 1 + 0,13 x bisogno + 0,1 x perdita di chi vende + 0,1 x momento + caso (±0,05). Il bisogno dice quanto migliora il titolare più debole nel ruolo.
+- **Momento**, da -0,6 a 1: la forma. A fine stagione resta al 70% e si spegne dopo il mercato estivo; prima si azzerava e in estate una grande annata non si vedeva.
+
+**Quando l'utente vende**: la prima offerta è l'88% del massimo, fino al 97% per chi viene da una grande stagione (spesso già sopra il valore). Si accetta, si chiede di più (sale di circa metà della distanza dal massimo) o si aspetta. Chiedendo troppo il club si ritira.
+**Quando l'utente compra**: il club chiede il 4-14% più del suo minimo. Si offre l'80%, il 90% o tutto: accetta, fa una controproposta o non risponde. Dopo tre mosse chiude, e può riaprire due passi dopo. Un altro club può arrivare prima.
+**Tempi** (chiesti dall'utente): un club resta interessato 1-3 passi, poi cambia obiettivo; può tornare più avanti con un'altra cifra. Una mossa per passo. Nessuno è obbligato a usare tutti gli 8 passi.
+**Non trattano**: circa un titolare su cinque, tra quelli difficili da sostituire. Il giocatore rifiuta sempre un club troppo debole.
+**Tra le squadre del computer** i rilanci non si simulano: il prezzo mostrato è il valore, spostato da momento e caso (±8%).
+
+Misure: titolare comprato al minimo 1,01 volte il valore (mediana), venduto al meglio 1,01; riserva 0,92 comprando. Prima offerta ricevuta 0,85, in forma 1,0-1,06. Tre stagioni con l'Inter (da 87), forma e fama limitate e valori stimati: gestione tranquilla 88, programma spietato (oltre 20 operazioni l'anno, sempre il migliore al mondo) 94 (era 103).
 
 ### Collegamenti con le finanze
 Regole complete in `docs/FINANZE.md` (ramo `claude/finanze`); formula e prezzo chiesto non cambiano.
 - Il giocatore può rifiutare un club di livello troppo più basso, la società può rifiutare qualunque offerta.
 - I giovani non migliorano per forza: contano caso, minuti e rendimento. Il +24% l'anno a 17-19 anni resta la media, molto più dispersa. Il premio gioventù resta uguale per tutti: la riuscita è nascosta e non deve leggersi dal prezzo.
 - Cassa ancora sotto zero alla finestra successiva: vendita forzata a 0,8 volte il valore.
-- Offerte del computer per i giocatori dell'utente: 0,7-1,1 volte il valore (cifre proposte, da tarare).
 
 ## Numeri misurati
 - Rose inventate, totale di lega: Premier 10,7 mld; Serie A 6,7; Serie B 625 mln; Serie C 118; League Two 69; San Marino 1,6. Serie A con le rose reali: 5,7 mld (Inter 609 mln, Lecce 63).
@@ -82,14 +101,17 @@ La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 ## Mercato dell'utente (approvato il 23 dicembre 2026, `src/affari.js`, scheda Mercato)
 - **Cerca, tutto l'anno** (chiesto dall'utente): nome o squadra, ruolo, età, valore minimo, prezzo massimo, campionato, solo disponibili. Si compra e si vende solo nelle settimane 1-4 e 25-28.
 - **Fissati** (chiesto dall'utente): da qualsiasi scheda di giocatore si tocca Fissa; fino a 60. L'elenco mostra squadra, prezzo di oggi e quanto è cambiato il valore da allora. Le schede si aprono da Rosa, ricerca, trasferimenti e classifiche dei giocatori.
-- **Prezzo chiesto**: titolare circa 1,1-1,35 volte il valore, riserva 0,8-1,05; di più per l'uomo simbolo e tra squadre dello stesso campionato; meno dopo i 31 anni. Niente rilanci.
-- **Rifiuti**, visibili prima di offrire: il giocatore non viene se sta più di 1,6 ampiezze sopra l'undici dell'utente (circa 10 punti in Serie A), un po' di più o di meno secondo l'ultima stagione; circa un titolare su quattro non è in vendita (uomo simbolo, rivale, nessun sostituto).
-- **Offerte**: chi è in vendita ne riceve da 0 a 3, tra 0,7 e 1,05 volte il valore; ogni tanto ne arriva una non richiesta. Meno per chi gioca poco.
-- **Limiti**: rosa da 20 a 30, almeno 2 portieri, 5 difensori, 5 centrocampisti e 3 attaccanti; niente acquisti senza cassa; chi è appena arrivato non si rivende nella stessa finestra, altrimenti si guadagnava comprando riserve e rivendendole subito.
-- Prezzi, rifiuti e offerte sono casuali ma fissi per tutta la finestra (`World.gen` con annata, finestra e giocatore): non si salvano e non cambiano ricaricando.
+- **8 passi per finestra**, due a settimana (chiesto dall'utente il 23 dicembre 2026, `passo` e `avanza` in `affari.js`): a ogni passo arrivano offerte nuove, così si compra in base a quello che si riesce a vendere. Chi va avanti di settimana salta il secondo passo.
+- **Voglia di restare** (0-100, parte da 70; `umori` e `bilancioVoglia`): ogni 4 settimane contano le presenze rispetto al ruolo in squadra, il livello della squadra e il morale; a fine stagione obiettivo, promozione e retrocessione. Sotto 30 il giocatore chiede la cessione, finché non risale sopra 42: il morale resta basso e le offerte arrivano da sole, ma decide sempre l'utente. Dopo una retrocessione la chiedono i più forti, 5-7 in tutto.
+- **Limiti**: massimo 30 in rosa; vendendo sotto i 20, o sotto 2 portieri, 5 difensori, 5 centrocampisti e 3 attaccanti, arriva un giovane del vivaio (prima la vendita era vietata, e un club in debito restava bloccato); niente acquisti senza cassa; chi è appena arrivato non si rivende nella stessa finestra, altrimenti si guadagnava comprando riserve e rivendendole subito.
 - `Campo.passa` sposta un giocatore: la forza dell'utente cambia subito; chi vende promuove un giovane e resta più debole fino all'estate; chi compra lascia andare il più debole del ruolo.
 - **Vendita forzata**: cassa sotto zero alla fine di due finestre di fila, la società vende a 0,8 il giocatore più economico che copre il debito.
 - **Trasferimenti**: i passaggi dell'utente e, dalla seconda stagione, quelli estivi più importanti delle altre squadre.
+
+### Prova con il bilancio nuovo (tre stagioni, giocatori reali)
+- Gestione tranquilla, 3-4 acquisti l'anno: Inter da 87 a 90-92 di forza, Bologna da 77 a 81, Lecce da 60 a 62. Conti in pari.
+- Gestione spietata, 10-15 cessioni l'anno e sempre l'acquisto migliore al mondo: Inter da 87 a 98, Bologna da 77 a 93. È il limite alto.
+- Lecce retrocesso due volte: la cassa resta tra -5 e +35 milioni, senza spirale.
 
 ## Aperto
 - Le squadre del computer a metà anno (settimane 25-28): per ora si muovono solo in estate.
