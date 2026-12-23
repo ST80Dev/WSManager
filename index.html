@@ -2836,9 +2836,9 @@ function annoTipo(W,LEGHE){
   return {tv:tv(L,x),spo:sponsor(F),big:n*g.big,neg:n*g.neg,pre:quotaPremio(x.p,x.n)*log(L.level,LIV,SCUD),sti:-stipendi(W,LEGHE),ges:-gestione(W,LEGHE),man:-manutenzione(F)-MVAR*n*g.tot};
 }
 /* come si chiuderà la stagione: quello che è già successo più il resto a questo ritmo */
-/* spesa annua per gli osservatori, in parte degli stipendi: livello scelto in W.mio.mer.os.l, da 0 (gratis) a 4. L'effetto sulle stime è in campo.js (precisione) */
-var OSS=[0,.01,.025,.045,.07];
-function osservatori(W,LEGHE,l){var o=W.mio.mer&&W.mio.mer.os;return OSS[l===undefined?o?o.l:0:l]*stipendi(W,LEGHE)}
+/* spesa annua per gli osservatori in euro, uguale per tutti i club (deciso dall'utente): ognuno sceglie il livello che può permettersi, in W.mio.mer.os.l, da 0 (gratis) a 6 (valore esatto). L'effetto sulle stime è in campo.js (precisione) */
+var OSS=[0,1e4,1e5,7e5,4e6,15e6,5e7];
+function osservatori(W,LEGHE,l){var o=W.mio.mer&&W.mio.mer.os;return OSS[l===undefined?o?o.l:0:l]}
 function previsione(W,LEGHE){
   var F=W.mio.fin,A=annoTipo(W,LEGHE),r=(World.SETT-F.s)/World.SETT,n=0,t=W.leghe[squadra(W).id].cal.length/2,o={};
   Agenda.partite(W,W.mio.n).forEach(function(x){if(!x.fatta&&x.casa&&!x.neutro)n++});
@@ -4349,12 +4349,12 @@ function sorte(t){var h=2166136261,i;for(i=0;i<t.length;i++){h^=t.charCodeAt(i);
    k = quanto ne resta (1 per tutti, meno per chi l'utente segue da tempo). Restituisce {v: numero mostrato, lo, hi: estremi che contengono sempre il valore vero, x: stima non arrotondata} */
 var DUBBIO=[[18,20,22,24,27,31,34],[4.4,3.9,3.4,3,2.6,2.6,3.2]];
 function stima(g,k){
-  var a=linea(g.eta,DUBBIO[0],DUBBIO[1])*(1.2-.4*Math.min(1,(g.h?g.h[0]:0)/30))*(1-.12*Math.max(0,fama(g)))*Rosa.AMPV(g.v)/6*(k||1);
+  var a=linea(g.eta,DUBBIO[0],DUBBIO[1])*(1.2-.4*Math.min(1,(g.h?g.h[0]:0)/30))*(1-.12*Math.max(0,fama(g)))*Rosa.AMPV(g.v)/6*(k===undefined?1:k);
   var x=g.v+a*.95*(1.75*(sorte(g.id)-.5)+.25*(sorte(g.id+"/"+g.eta)-.5)),d=.8*a*(sorte(g.id+"+")-.5),v=Math.round(x);
   return {v:v,x:x,lo:Math.max(1,Math.min(v,Math.floor(g.v-a-d))),hi:Math.min(99,Math.max(v,Math.ceil(g.v+a-d)))};
 }
 /* le caratteristiche come si vedono: spostate insieme alla stima q, più un piccolo errore ciascuna, così non rivelano il valore vero */
-function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-g.v)/5+(x>3?1.6*(k||1)*(sorte(g.id+"a"+j+g.eta)-.5):0),1,20))})}
+function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-g.v)/5+(x>3?1.6*(k===undefined?1:k)*(sorte(g.id+"a"+j+g.eta)-.5):0),1,20))})}
 /* il prezzo nasce dalla stima pubblica: se nascesse dal valore vero basterebbe leggerlo per scoprire la bravura. Fama e forma lo spostano al massimo del 25% (deciso dall'utente):
    prima lo raddoppiavano, e bastava comprare chi era fuori moda e rivenderlo in vetrina */
 var MODA=.45,LIMITE=Math.log(1.25);
@@ -4541,10 +4541,10 @@ function squadra(W,n,k,lega,pg,prova,eu){
     undici:f.t.map(function(x){return {id:x.g.id,p:x.p,l:x.l,v:Math.round(Rosa.oggi(x.g,x.p,x.l))+scosta(W,x.g),lato:x.p!=="P"&&Rosa.fuoriLato(x.g,x.l)>0,meno:Math.max(0,Math.round(Rosa.oggi(x.g,x.g.r))-Math.round(Rosa.oggi(x.g,x.p,x.l)))}}),
     g:r.g.map(function(g){return vista(W,g,eu,lega,pg)})};
 }
-/* quanto dubbio resta sul valore di un giocatore rispetto alla stima pubblica (deciso dall'utente): dipende solo da quanto si spende in osservatori. W.mio.mer.os = {l: livello pagato 0-4, q: livello raggiunto, che sale o scende piano}.
-   Dei propri si sa di più, ma mai il numero esatto: nemmeno chi li allena lo conosce */
-var PRECISI=[1,.8,.6,.45,.3];
-function precisione(W){var o=W&&W.mio&&W.mio.mer&&W.mio.mer.os,q=o?o.q:0,i=Math.min(3,Math.floor(q));return PRECISI[i]+(PRECISI[i+1]-PRECISI[i])*(q-i)}
+/* quanto dubbio resta sul valore di un giocatore rispetto alla stima pubblica (deciso dall'utente): dipende solo da quanto si spende in osservatori. W.mio.mer.os = {l: livello pagato 0-6, q: livello raggiunto, che sale o scende piano}.
+   Dei propri si sa di più, ma non il numero esatto: nemmeno chi li allena lo conosce */
+var PRECISI=[1,.85,.7,.55,.4,.2,0]; /* all'ultimo livello si vede il valore esatto */
+function precisione(W){var o=W&&W.mio&&W.mio.mer&&W.mio.mer.os,q=o?o.q:0,i=Math.min(PRECISI.length-2,Math.floor(q));return PRECISI[i]+(PRECISI[i+1]-PRECISI[i])*(q-i)}
 function noto(W,g){return .6*precisione(W)}
 /* di quanto il valore mostrato si scosta da quello vero: sposta insieme tutti i numeri di quel giocatore, così i confronti tra i posti restano giusti */
 function scosta(W,g){return Mercato.stima(g,noto(W,g)).v-g.v}
@@ -5162,8 +5162,8 @@ function di(W,id){var x=trova(W,id);if(!x)return null;x.id=id;var q=null;for(var
 
 /* come l'utente vede un giocatore: la stima pubblica ristretta dagli osservatori, di più per i suoi. k = dubbio rimasto */
 function occhio(W,g){var k=W.rose[W.mio.n].g.indexOf(g)>=0?Campo.noto(W,g):Campo.precisione(W),y=Mercato.stima(g,k);y.k=k;return y}
-/* osservatori: si sceglie il livello, da 0 a 4; quello vero lo insegue di un decimo a settimana, così non basta pagare solo durante il mercato */
-function osserva(W,l){var S=stato(W);if(!(l>=0&&l<=4&&l===Math.floor(l)))return;if(!S.os)S.os={l:0,q:0};S.os.l=l}
+/* osservatori: si sceglie il livello, da 0 a 6; quello vero lo insegue, un livello ogni 7 settimane circa, così non basta pagare solo durante il mercato */
+function osserva(W,l){var S=stato(W);if(!(l>=0&&l<=6&&l===Math.floor(l)))return;if(!S.os)S.os={l:0,q:0};S.os.l=l}
 /* ---- giocatori fissati ---- */
 function fissato(W,id){return stato(W).des.some(function(x){return x.id===id})}
 function fissa(W,id){
@@ -5259,7 +5259,7 @@ function bilancioVoglia(W,fine,sotto){
 /* dopo ogni settimana: a fine finestra, se la cassa è sotto zero come alla fine di quella prima, la società vende un giocatore a 0,8 volte il valore */
 function settimana(W){
   if(W.mio&&W.rose&&W.sett%4===0&&!W.fine)umori(W);if(W.mio&&W.rose)concorrenza(W);
-  var o=W.mio&&stato(W).os;if(o)o.q=Math.round(10*(o.q+lim(o.l-o.q,-.1,.1)))/10;
+  var o=W.mio&&stato(W).os;if(o)o.q=Math.round(100*(o.q+lim(o.l-o.q,-.15,.15)))/100;
   if(!W.mio||!W.mio.fin||W.sett!==APERTO[0][1]&&W.sett!==APERTO[1][1])return;var S=stato(W),F=W.mio.fin;
   if(F.cassa>=0){delete S.ros;return}if(!S.ros){S.ros=1;return}
   var C=mondo(W),r=caso(W,"forzata",""),l=W.rose[W.mio.n].g.filter(function(g){return !resta(W,g)}).map(function(g){return {g:g,e:Mercato.tondo(.8*Mercato.valore(g))}}).sort(function(a,b){return a.e-b.e});
@@ -5276,7 +5276,7 @@ function controlla(W){
   var S=W.mio&&W.mio.mer;if(!S)return null;
   function id(x){return typeof x==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(x)}function num(x){return typeof x==="number"&&isFinite(x)&&x>=0&&x<1e12}function str(x){return typeof x==="string"&&x.length<=60&&!/[<>"`]/.test(x)}
   function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
-  return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=4&&S.os.l===Math.floor(S.os.l)&&num(S.os.q)&&S.os.q<=4)&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
+  return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.q)&&S.os.q<=6)&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
 return {passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
 })(World,Rosa,Mercato,Campo,Finanze);
@@ -6268,11 +6268,11 @@ function carFinanze(c){
   su("cEst",function(){if(!x3){confSt="est";return carFinanze(c)}confSt=null;if(Finanze.estingui(W))salva();carFinanze(c)});
 }
 /* osservatori: livello, costo e quanto sono precise le stime. L'esempio è un ragazzo di 20 anni */
-var OSSN=["Nessuno","Pochi","Buoni","Ottimi","Mondiali"];
+var OSSN=["Nessuno","Un osservatore","Piccola rete","Rete nazionale","Rete europea","Rete mondiale","Centro analisi, valore esatto"];
 function schedaOss(){
-  var o=Affari.stato(W).os||{l:0,q:0},k=Campo.precisione(W),t=Math.abs(o.l-o.q)<.05?"":" Il livello "+OSSN[o.l].toLowerCase()+" si raggiunge in circa "+settim(Math.ceil(10*Math.abs(o.l-o.q)))+".";
-  function am(k){return Math.max(1,Math.round(2*4*k))}
-  return '<section class="card"><h2>Osservatori</h2><p>Nessuno conosce il valore esatto di un giocatore: vedi una stima. Più spendi qui, più è vicina al vero, per gli altri e per i tuoi.</p><div class="lavl">'
+  var o=Affari.stato(W).os||{l:0,q:0},k=Campo.precisione(W),t=Math.abs(o.l-o.q)<.05?"":" Il livello scelto si raggiunge in circa "+settim(Math.ceil(Math.abs(o.l-o.q)/.15))+".";
+  function am(k){return Math.round(10*k)}
+  return '<section class="card"><h2>Osservatori</h2><p>Nessuno conosce il valore esatto di un giocatore: vedi una stima. Più spendi qui, più è vicina al vero, per gli altri e per i tuoi. I prezzi sono uguali per tutti i club.</p><div class="lavl">'
     +OSSN.map(function(n,l){return '<button data-oss="'+l+'" aria-pressed="'+(l===o.l)+'"'+(l===o.l?' class="primary"':'')+'><span>'+n+'</span><i'+(l===o.l?' style="color:inherit"':'')+'>'+(l?Finanze.scrivi(Finanze.osservatori(W,LEAGUES,l))+" l'anno":"gratis")+'</i></button>'}).join("")
     +'</div><p style="margin-top:10px">Adesso un ventenne di un\'altra squadra ha un margine di circa <b>'+am(k)+'</b> punti, uno dei tuoi di circa <b>'+am(.6*k)+'</b>.'+t+'</p></section>';
 }

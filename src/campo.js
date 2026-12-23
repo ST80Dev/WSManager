@@ -108,10 +108,10 @@ function squadra(W,n,k,lega,pg,prova,eu){
     undici:f.t.map(function(x){return {id:x.g.id,p:x.p,l:x.l,v:Math.round(Rosa.oggi(x.g,x.p,x.l))+scosta(W,x.g),lato:x.p!=="P"&&Rosa.fuoriLato(x.g,x.l)>0,meno:Math.max(0,Math.round(Rosa.oggi(x.g,x.g.r))-Math.round(Rosa.oggi(x.g,x.p,x.l)))}}),
     g:r.g.map(function(g){return vista(W,g,eu,lega,pg)})};
 }
-/* quanto dubbio resta sul valore di un giocatore rispetto alla stima pubblica (deciso dall'utente): dipende solo da quanto si spende in osservatori. W.mio.mer.os = {l: livello pagato 0-4, q: livello raggiunto, che sale o scende piano}.
-   Dei propri si sa di più, ma mai il numero esatto: nemmeno chi li allena lo conosce */
-var PRECISI=[1,.8,.6,.45,.3];
-function precisione(W){var o=W&&W.mio&&W.mio.mer&&W.mio.mer.os,q=o?o.q:0,i=Math.min(3,Math.floor(q));return PRECISI[i]+(PRECISI[i+1]-PRECISI[i])*(q-i)}
+/* quanto dubbio resta sul valore di un giocatore rispetto alla stima pubblica (deciso dall'utente): dipende solo da quanto si spende in osservatori. W.mio.mer.os = {l: livello pagato 0-6, q: livello raggiunto, che sale o scende piano}.
+   Dei propri si sa di più, ma non il numero esatto: nemmeno chi li allena lo conosce */
+var PRECISI=[1,.85,.7,.55,.4,.2,0]; /* all'ultimo livello si vede il valore esatto */
+function precisione(W){var o=W&&W.mio&&W.mio.mer&&W.mio.mer.os,q=o?o.q:0,i=Math.min(PRECISI.length-2,Math.floor(q));return PRECISI[i]+(PRECISI[i+1]-PRECISI[i])*(q-i)}
 function noto(W,g){return .6*precisione(W)}
 /* di quanto il valore mostrato si scosta da quello vero: sposta insieme tutti i numeri di quel giocatore, così i confronti tra i posti restano giusti */
 function scosta(W,g){return Mercato.stima(g,noto(W,g)).v-g.v}

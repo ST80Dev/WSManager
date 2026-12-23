@@ -71,8 +71,8 @@ function di(W,id){var x=trova(W,id);if(!x)return null;x.id=id;var q=null;for(var
 
 /* come l'utente vede un giocatore: la stima pubblica ristretta dagli osservatori, di più per i suoi. k = dubbio rimasto */
 function occhio(W,g){var k=W.rose[W.mio.n].g.indexOf(g)>=0?Campo.noto(W,g):Campo.precisione(W),y=Mercato.stima(g,k);y.k=k;return y}
-/* osservatori: si sceglie il livello, da 0 a 4; quello vero lo insegue di un decimo a settimana, così non basta pagare solo durante il mercato */
-function osserva(W,l){var S=stato(W);if(!(l>=0&&l<=4&&l===Math.floor(l)))return;if(!S.os)S.os={l:0,q:0};S.os.l=l}
+/* osservatori: si sceglie il livello, da 0 a 6; quello vero lo insegue, un livello ogni 7 settimane circa, così non basta pagare solo durante il mercato */
+function osserva(W,l){var S=stato(W);if(!(l>=0&&l<=6&&l===Math.floor(l)))return;if(!S.os)S.os={l:0,q:0};S.os.l=l}
 /* ---- giocatori fissati ---- */
 function fissato(W,id){return stato(W).des.some(function(x){return x.id===id})}
 function fissa(W,id){
@@ -168,7 +168,7 @@ function bilancioVoglia(W,fine,sotto){
 /* dopo ogni settimana: a fine finestra, se la cassa è sotto zero come alla fine di quella prima, la società vende un giocatore a 0,8 volte il valore */
 function settimana(W){
   if(W.mio&&W.rose&&W.sett%4===0&&!W.fine)umori(W);if(W.mio&&W.rose)concorrenza(W);
-  var o=W.mio&&stato(W).os;if(o)o.q=Math.round(10*(o.q+lim(o.l-o.q,-.1,.1)))/10;
+  var o=W.mio&&stato(W).os;if(o)o.q=Math.round(100*(o.q+lim(o.l-o.q,-.15,.15)))/100;
   if(!W.mio||!W.mio.fin||W.sett!==APERTO[0][1]&&W.sett!==APERTO[1][1])return;var S=stato(W),F=W.mio.fin;
   if(F.cassa>=0){delete S.ros;return}if(!S.ros){S.ros=1;return}
   var C=mondo(W),r=caso(W,"forzata",""),l=W.rose[W.mio.n].g.filter(function(g){return !resta(W,g)}).map(function(g){return {g:g,e:Mercato.tondo(.8*Mercato.valore(g))}}).sort(function(a,b){return a.e-b.e});
@@ -185,7 +185,7 @@ function controlla(W){
   var S=W.mio&&W.mio.mer;if(!S)return null;
   function id(x){return typeof x==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(x)}function num(x){return typeof x==="number"&&isFinite(x)&&x>=0&&x<1e12}function str(x){return typeof x==="string"&&x.length<=60&&!/[<>"`]/.test(x)}
   function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
-  return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=4&&S.os.l===Math.floor(S.os.l)&&num(S.os.q)&&S.os.q<=4)&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
+  return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.q)&&S.os.q<=6)&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
 return {passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
 })(typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./finanze.js"):Finanze);

@@ -1009,11 +1009,11 @@ function carFinanze(c){
   su("cEst",function(){if(!x3){confSt="est";return carFinanze(c)}confSt=null;if(Finanze.estingui(W))salva();carFinanze(c)});
 }
 /* osservatori: livello, costo e quanto sono precise le stime. L'esempio è un ragazzo di 20 anni */
-var OSSN=["Nessuno","Pochi","Buoni","Ottimi","Mondiali"];
+var OSSN=["Nessuno","Un osservatore","Piccola rete","Rete nazionale","Rete europea","Rete mondiale","Centro analisi, valore esatto"];
 function schedaOss(){
-  var o=Affari.stato(W).os||{l:0,q:0},k=Campo.precisione(W),t=Math.abs(o.l-o.q)<.05?"":" Il livello "+OSSN[o.l].toLowerCase()+" si raggiunge in circa "+settim(Math.ceil(10*Math.abs(o.l-o.q)))+".";
-  function am(k){return Math.max(1,Math.round(2*4*k))}
-  return '<section class="card"><h2>Osservatori</h2><p>Nessuno conosce il valore esatto di un giocatore: vedi una stima. Più spendi qui, più è vicina al vero, per gli altri e per i tuoi.</p><div class="lavl">'
+  var o=Affari.stato(W).os||{l:0,q:0},k=Campo.precisione(W),t=Math.abs(o.l-o.q)<.05?"":" Il livello scelto si raggiunge in circa "+settim(Math.ceil(Math.abs(o.l-o.q)/.15))+".";
+  function am(k){return Math.round(10*k)}
+  return '<section class="card"><h2>Osservatori</h2><p>Nessuno conosce il valore esatto di un giocatore: vedi una stima. Più spendi qui, più è vicina al vero, per gli altri e per i tuoi. I prezzi sono uguali per tutti i club.</p><div class="lavl">'
     +OSSN.map(function(n,l){return '<button data-oss="'+l+'" aria-pressed="'+(l===o.l)+'"'+(l===o.l?' class="primary"':'')+'><span>'+n+'</span><i'+(l===o.l?' style="color:inherit"':'')+'>'+(l?Finanze.scrivi(Finanze.osservatori(W,LEAGUES,l))+" l'anno":"gratis")+'</i></button>'}).join("")
     +'</div><p style="margin-top:10px">Adesso un ventenne di un\'altra squadra ha un margine di circa <b>'+am(k)+'</b> punti, uno dei tuoi di circa <b>'+am(.6*k)+'</b>.'+t+'</p></section>';
 }

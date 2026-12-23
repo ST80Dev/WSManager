@@ -25,12 +25,12 @@ function sorte(t){var h=2166136261,i;for(i=0;i<t.length;i++){h^=t.charCodeAt(i);
    k = quanto ne resta (1 per tutti, meno per chi l'utente segue da tempo). Restituisce {v: numero mostrato, lo, hi: estremi che contengono sempre il valore vero, x: stima non arrotondata} */
 var DUBBIO=[[18,20,22,24,27,31,34],[4.4,3.9,3.4,3,2.6,2.6,3.2]];
 function stima(g,k){
-  var a=linea(g.eta,DUBBIO[0],DUBBIO[1])*(1.2-.4*Math.min(1,(g.h?g.h[0]:0)/30))*(1-.12*Math.max(0,fama(g)))*Rosa.AMPV(g.v)/6*(k||1);
+  var a=linea(g.eta,DUBBIO[0],DUBBIO[1])*(1.2-.4*Math.min(1,(g.h?g.h[0]:0)/30))*(1-.12*Math.max(0,fama(g)))*Rosa.AMPV(g.v)/6*(k===undefined?1:k);
   var x=g.v+a*.95*(1.75*(sorte(g.id)-.5)+.25*(sorte(g.id+"/"+g.eta)-.5)),d=.8*a*(sorte(g.id+"+")-.5),v=Math.round(x);
   return {v:v,x:x,lo:Math.max(1,Math.min(v,Math.floor(g.v-a-d))),hi:Math.min(99,Math.max(v,Math.ceil(g.v+a-d)))};
 }
 /* le caratteristiche come si vedono: spostate insieme alla stima q, più un piccolo errore ciascuna, così non rivelano il valore vero */
-function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-g.v)/5+(x>3?1.6*(k||1)*(sorte(g.id+"a"+j+g.eta)-.5):0),1,20))})}
+function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-g.v)/5+(x>3?1.6*(k===undefined?1:k)*(sorte(g.id+"a"+j+g.eta)-.5):0),1,20))})}
 /* il prezzo nasce dalla stima pubblica: se nascesse dal valore vero basterebbe leggerlo per scoprire la bravura. Fama e forma lo spostano al massimo del 25% (deciso dall'utente):
    prima lo raddoppiavano, e bastava comprare chi era fuori moda e rivenderlo in vetrina */
 var MODA=.45,LIMITE=Math.log(1.25);

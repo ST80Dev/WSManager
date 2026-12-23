@@ -125,9 +125,9 @@ function annoTipo(W,LEGHE){
   return {tv:tv(L,x),spo:sponsor(F),big:n*g.big,neg:n*g.neg,pre:quotaPremio(x.p,x.n)*log(L.level,LIV,SCUD),sti:-stipendi(W,LEGHE),ges:-gestione(W,LEGHE),man:-manutenzione(F)-MVAR*n*g.tot};
 }
 /* come si chiuderà la stagione: quello che è già successo più il resto a questo ritmo */
-/* spesa annua per gli osservatori, in parte degli stipendi: livello scelto in W.mio.mer.os.l, da 0 (gratis) a 4. L'effetto sulle stime è in campo.js (precisione) */
-var OSS=[0,.01,.025,.045,.07];
-function osservatori(W,LEGHE,l){var o=W.mio.mer&&W.mio.mer.os;return OSS[l===undefined?o?o.l:0:l]*stipendi(W,LEGHE)}
+/* spesa annua per gli osservatori in euro, uguale per tutti i club (deciso dall'utente): ognuno sceglie il livello che può permettersi, in W.mio.mer.os.l, da 0 (gratis) a 6 (valore esatto). L'effetto sulle stime è in campo.js (precisione) */
+var OSS=[0,1e4,1e5,7e5,4e6,15e6,5e7];
+function osservatori(W,LEGHE,l){var o=W.mio.mer&&W.mio.mer.os;return OSS[l===undefined?o?o.l:0:l]}
 function previsione(W,LEGHE){
   var F=W.mio.fin,A=annoTipo(W,LEGHE),r=(World.SETT-F.s)/World.SETT,n=0,t=W.leghe[squadra(W).id].cal.length/2,o={};
   Agenda.partite(W,W.mio.n).forEach(function(x){if(!x.fatta&&x.casa&&!x.neutro)n++});
