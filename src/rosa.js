@@ -316,7 +316,7 @@ function lar(r,modulo,Q,rng){
 }
 
 /* ---- generazione della rosa ---- */
-/* o = {giovani:true} per le squadre B; tetto = valore massimo di un giocatore alla nascita della rosa (carriere con i giocatori reali) */
+/* o = {giovani:true} per le squadre B; tetto = valore massimo di un giocatore alla nascita della rosa (carriere con i giocatori reali); limite = vedi in fondo */
 function genera(sq,paese,rng,o){
   var B=!!(o&&o.giovani),TT=o&&o.tetto||99;
   var modulo=pescaModulo(rng);
@@ -339,6 +339,10 @@ function genera(sq,paese,rng,o){
   g.forEach(function(x){chiudi(x,rng);
     for(var n=0;TT<99&&n<60&&valEsatto(x)>=TT+.5;n++){var j=n%7;if(TIPO[x.r][j]!=="e"&&x.a[j]>1)x.a[j]--}aggiorna(x)});
   ritocca(rosa,sq,rng,false,TT<99?TT:0);
+  /* limite(naz, di casa) = valore massimo di un inventato di quella nazionalità (campo.js): chi lo supera prende un'altra nazionalità, non un altro valore, così la forza della squadra resta */
+  if(o&&o.limite)g.forEach(function(x){if(x.v<=o.limite(x.naz,x.naz===quote(paese).loc))return;
+    var q=quote(paese),p={},k,n=0;for(k in q.altri)if(x.v<=o.limite(k,false)){p[k]=q.altri[k];n++}
+    if(x.v<=o.limite(q.loc,true)){p={};p[q.loc]=1;n=1}if(n){x.naz=pesca(p,rng);x.n=N.crea(x.naz,rng,usati)}});
   return rosa;
 }
 

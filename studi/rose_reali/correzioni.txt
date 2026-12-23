@@ -17,3 +17,13 @@ Palmeiras|Thiago Monteiro|1 4 9 12 15 16 17 9
 Real Betis|Gonzalo Vega|1 13 13 12 4 17 13 11
 SC Freiburg|Moritz Krämer|1 4 13 16 12 17 12 9
 Sevilla|Víctor Durán|1 13 17 15 7 15 13 12
+Tottenham Hotspur|Sandro Tonali|1 18 18 16 14 17 17 18
+Chelsea|Marco Palestra|1 14 17 15 10 18 16 13
+Al-Qadsiah|Mateo Retegui|1 6 13 14 18 14 16 14
+Como|Moise Kean|1 5 11 15 17 17 16 11
+Inter|Ivan Provedel|16 15 13 1 1 1 16 14
+Juventus|Manuel Locatelli|1 18 19 17 12 11 14 14
+Napoli|Matteo Politano|1 12 16 17 12 16 9 14
+Olympiacos|Lorenzo Pirola|1 16 14 11 9 12 17 13
+Paris FC|Diego Coppola|1 16 9 9 9 11 18 13
+Nottingham Forest|Nicolò Savona|1 16 11 11 10 14 15 12
