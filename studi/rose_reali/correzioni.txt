@@ -17,3 +17,6 @@ Palmeiras|Thiago Monteiro|1 4 9 12 15 16 17 9
 Real Betis|Gonzalo Vega|1 13 13 12 4 17 13 11
 SC Freiburg|Moritz Krämer|1 4 13 16 12 17 12 9
 Sevilla|Víctor Durán|1 13 17 15 7 15 13 12
+Tottenham Hotspur|Sandro Tonali|1 18 18 16 14 17 17 18
+Chelsea|Marco Palestra|1 14 17 15 10 18 16 13
+Al-Qadsiah|Mateo Retegui|1 6 13 14 18 14 16 14

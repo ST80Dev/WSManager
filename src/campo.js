@@ -563,9 +563,10 @@ function reale(W,LEGHE,id,t){
 function scarto(R,d,k){if(!d)return;d=d.map(function(x){return Math.round(100*k*x)/100});if(Math.abs(d[0])+Math.abs(d[1])>.4)R.d=d;else delete R.d}
 /* la squadra t come la vede la sua rosa, cioè senza lo scarto d */
 function meno(t,d){if(!d)return t;var c={},k;for(k in t)c[k]=t[k];c.attAbs-=d[0];c.difAbs-=d[1];c.qualAbs-=(d[0]+d[1])/2;return c}
-/* con i giocatori reali nessun inventato parte sopra TETTO: chi vale di più giocherebbe in uno dei club con la rosa vera (deciso dall'utente). Negli anni si può crescere oltre */
-var TETTO=77;
-function nuova(W,LEGHE,id,t){var x=reale(W,LEGHE,id,t);return x?Mercato.passato(x,meno(t,x.d),World.gen(W,"fama",t.n),true):Mercato.passato(Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),{giovani:!!World.RISERVE[t.n],tetto:W.reali?TETTO:0}),t,World.gen(W,"fama",t.n))}
+/* con i giocatori reali nessun inventato parte più di 5 punti sopra il livello della sua squadra, né sopra 75 (deciso dall'utente: chi vale di più giocherebbe in uno dei club con la rosa vera).
+   Fino a 70 può sempre arrivare, così restano i fuori categoria delle squadre deboli. Negli anni si può crescere oltre */
+function tetto(t){return Math.max(70,Math.min(75,Rosa.LIV((t.attAbs+t.difAbs)/2)+5))}
+function nuova(W,LEGHE,id,t){var x=reale(W,LEGHE,id,t);return x?Mercato.passato(x,meno(t,x.d),World.gen(W,"fama",t.n),true):Mercato.passato(Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),{giovani:!!World.RISERVE[t.n],tetto:W.reali?tetto(t):0}),t,World.gen(W,"fama",t.n))}
 /* scarto del giorno in due parti: le assenze (undici di oggi contro undici pieno, tutti riposati e col morale neutro) pesano di più, perché con la curva dei valori le riserve sono vicine ai titolari;
    stanchezza, morale e affiatamento restano come sono. Sul livello medio il peso segue ampiezza e pendenza della curva, sulla differenza attacco-difesa è fisso */
 var ASSENZE=2.1;
