@@ -18,8 +18,7 @@ function linea(x,X,Y){var n=X.length-1,i=0;if(x<=X[0])return Y[0];if(x>=X[n])ret
 function resa(r,n,v,m,k){var a=ATT[r];return n?(m-n*a[0])/Math.sqrt(n*a[0]+1)+(v/n-a[1])/a[2]*n/(n+k):0}
 function fama(g){var h=g.h;return h?lim(1.5*resa(g.r,h[0],h[1],h[4]||0,8),FAMA[0],FAMA[1]):0}
 function punti(g,forma){return lim(fama(g)+forma,INSIEME[0],INSIEME[1])}
-/* numero tra 0 e 1 sempre uguale per lo stesso testo */
-function sorte(t){var h=2166136261,i;for(i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return (h>>>0)/4294967296}
+var sorte=Rosa.sorte;
 /* ---- stima pubblica (chiesta dall'utente) ---- nessuno conosce la bravura esatta di un giocatore altrui. DUBBIO = metà dell'intervallo in punti di valore: largo per i ragazzi, stretto a 27-31 anni, di nuovo più largo dopo;
    si restringe con le stagioni giocate e con la fama. L'errore è quasi tutto fisso per ogni giocatore, così la stima si avvicina al vero invece di saltare ogni anno.
    k = quanto ne resta (1 per tutti, meno per chi l'utente segue da tempo). Restituisce {v: numero mostrato, lo, hi: estremi che contengono sempre il valore vero, x: stima non arrotondata} */
@@ -36,7 +35,7 @@ function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-
 var MODA=.45,LIMITE=Math.log(1.25);
 function euro(g,forma){
   var a=Rosa.AMPV(g.v)/6,e=g.r==="P"&&g.eta>28?Math.max(28,g.eta-3):g.eta,v=stima(g).x+a*linea(g.eta,GIOV[0],GIOV[1]),b=linea(v,VX,VY),m=linea(v+a*punti(g,forma),VX,VY)-b;
-  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*linea(e,CALO[0],CALO[1])*RUOLO[g.r]);
+  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*linea(e,CALO[0],CALO[1])*RUOLO[g.r]*(g.z?.35:1)); /* g.z: ha annunciato il ritiro */
 }
 /* due cifre significative, tre da 100 in su: 5,8 milioni, 120 mila */
 function tondo(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10+1e-9)-1);return Math.round(x/p)*p}
@@ -69,18 +68,18 @@ function passato(rosa,t,rng,reale){
 function riuscita(id){var u=sorte(id);return u<.25?.15:u<.75?1:1.8}
 function dote(g){return riuscita(g.id)/.9875} /* solo il talento, media 1: per le squadre del computer */
 function sboccio(g){var s=g.s||[0,0,0,0,0],q=Math.min(1,s[0]/25);return riuscita(g.id)*(.35+.95*q)*lim(1+.25*resa(g.r,s[0],s[1],s[4]||0,8),.6,1.5)}
-/* ---- mercato tra le squadre del computer, a inizio stagione ----
+/* ---- mercato tra le squadre del computer, a inizio stagione e a metà anno (inverno: da 0 a 2 cambi per club, 3 per chi va molto peggio o molto meglio del previsto; gli infortunati restano) ----
    C = [{n, t: squadra con la forza nuova, R: rosa già invecchiata, id: lega}], senza la squadra dell'utente e le squadre B. Cambia le rose e restituisce i passaggi [{g, da, a}].
    Ogni club lascia andare da 2 a 5 giocatori e per ognuno cerca un sostituto nello stesso ruolo tra quelli lasciati dagli altri: nessuno viene inventato e nessuno sparisce.
    Il livello cercato segue la forza nuova, che dipende anche dall'ultima stagione: chi ha fallito cerca meno in alto. t.sor = quanto l'ultima stagione è andata oltre le attese (da -2,2 a 2,2): alza o abbassa il tetto, cioè il giocatore più forte che accetta quel club. Si sistemano prima i giocatori più forti;
    chi ha passato i 31 anni conta meno del suo valore e scende di categoria, chi è troppo forte per la sua squadra sale */
 var VECCHIO=4; /* punti di valore in meno, per ogni anno oltre i 30, agli occhi di chi compra */
 function paese(id){return id.slice(0,3)}
-function scambi(C,rng){
+function scambi(C,rng,inverno){
   var posti={P:[],D:[],C:[],A:[]},libero={P:[],D:[],C:[],A:[]},mosse=[];
   C.forEach(function(c){
-    var b=Rosa.bisogno(c.R,c.t),ti={},k=Math.min(5,2+Math.floor(2*rng())+Math.round(Math.abs(b.e)/5));Rosa.migliorFormazione(c.R).t.forEach(function(x){ti[x.g.id]=1});
-    var l=c.R.g.map(function(g){
+    var b=Rosa.bisogno(c.R,c.t),ti={},k=inverno?Math.floor(2.6*rng())+(Math.abs(c.t.sor||0)>1.3?1:0):Math.min(5,2+Math.floor(2*rng())+Math.round(Math.abs(b.e)/5));Rosa.migliorFormazione(c.R).t.forEach(function(x){ti[x.g.id]=1});
+    var l=c.R.g.filter(function(g){return !g.z&&(!inverno||!g.i)}).map(function(g){
       var x=(g.v-b.base)/b.amp,e=g.r==="P"?g.eta-3:g.eta,s=4*rng();
       if(ti[g.id])s-=lim(b.q[g.r]/b.amp*2,-2,2)*x;else s+=1.5+(e>31?2:0);          /* deve crescere: via i titolari deboli; deve scendere: via i forti */
       if(e>31&&x>-.5)s+=2.5;                                                      /* si vende finché vale qualcosa */

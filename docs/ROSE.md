@@ -331,3 +331,12 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 - Passaggi tra squadre, ritiri e vivaio sono quelli di tutte le squadre (`Mercato.scambi`, `docs/MERCATO.md`). Dopo 3 stagioni sono ancora in gioco circa 2.550 dei 2.845 giocatori.
 - **Fama** iniziale: chi vale almeno 85 parte già famoso (+1,3 a 85, +4 da 93), gli altri come gli inventati.
 - I giocatori veri possono coprire le due fasce senza il centro (`DS`, `SD`) e avere come secondo reparto anche uno lontano (difensore e attaccante).
+
+## Età e ritiri (23 dicembre 2026, chiesto dall'utente)
+- **Ognuno invecchia a modo suo** (`tempra`, `logorio` in `rosa.js`): dai 29 anni l'età che conta per calo, recupero e ritiro si sposta fino a 3 anni prima o dopo quella vera. Viene dall'id, non si vede e non cambia. I portieri tre anni più tardi.
+- **Calo annuo**: -4,5 dai 34 anni, -5,5 dai 36, -6,5 dai 38, sull'età che conta.
+- **Recupero** più lento dai 33: chi gioca sempre cala. Un trentasettenne da 75 rende 69 giocando ogni settimana, 75 riposando una gara su due.
+- **Ritiro mai certo** (`ritiro`): dal 7% a 33 anni a non più dell'88%, fino alla metà per chi è ancora forte. Prima dai 38 anni era sicuro.
+- **Annuncio** alla settimana 20 (`annuncia`, `g.z`), prima del mercato di gennaio, per tutte le squadre. Chi ha annunciato vale il 35% e nessuno lo compra.
+- Misure, giocatori reali: dei 114 da 75 in su con almeno 34 anni ne restano in campo 79 dopo il primo anno (erano 60). Età media invariata il primo anno. Gli over 36 dopo sei anni sono circa 640 su 16 mila (erano 300).
+- `LOGORIO` della squadra dell'utente da 1 a 0,8: una rosa lasciata a sé cala di circa 2 punti in 5 anni in Serie A.

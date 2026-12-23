@@ -92,6 +92,7 @@ Nel gioco (due mondi, `src/mercato.js`): settimana 24, metà dei giocatori tra -
 La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 - **Risultati** (`RISULTATI` in `world.js`, `E.sorpresa`): metà della deviazione della scossa annua viene da come è andata la stagione rispetto alla forza, il resto è caso. La scossa totale resta quella misurata sui dati. Conta la sorpresa, non la vittoria: la favorita che vince non si rafforza.
 - **Trasferimenti veri** (`Mercato.scambi`): ogni club lascia andare 2-5 giocatori e li sostituisce, ruolo per ruolo, con quelli lasciati dagli altri, di preferenza nello stesso paese. Nessuno viene inventato: i nuovi arrivano solo dal vivaio, al posto dei ritirati. Circa 1.150 passaggi l'anno. Poi `riallinea` fa solo piccoli ritocchi.
+- **Metà anno** (chiesto dall'utente il 23 dicembre 2026, `Campo.inverno`): alla fine della settimana 26, da 0 a 2 cambi per club, uno in più per chi va molto meglio o molto peggio del previsto; gli infortunati restano. Conta l'andamento di questa stagione. Chi si rinforza sale davvero e chi vende scende, al massimo 3 punti (deviazione 0,8). L'elenco si vede in Trasferimenti.
 - **Tetto**: un club prende al massimo chi sta 1,1 ampiezze sopra il suo undici (circa 6-7 punti), 1,9 dopo una stagione molto sopra le attese, 0,3 dopo un fallimento. La squadra B e quella dell'utente restano fuori.
 - **Anziani**: da 31 anni ognuno perde 4 punti l'anno agli occhi di chi compra, quindi scende di livello.
 
@@ -106,6 +107,8 @@ La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 - **Limiti**: massimo 30 in rosa; vendendo sotto i 20, o sotto 2 portieri, 5 difensori, 5 centrocampisti e 3 attaccanti, arriva un giovane del vivaio (prima la vendita era vietata, e un club in debito restava bloccato); niente acquisti senza cassa; chi è appena arrivato non si rivende nella stessa finestra, altrimenti si guadagnava comprando riserve e rivendendole subito.
 - `Campo.passa` sposta un giocatore: la forza dell'utente cambia subito; chi vende promuove un giovane e resta più debole fino all'estate; chi compra lascia andare il più debole del ruolo.
 - **Vendita forzata**: cassa sotto zero alla fine di due finestre di fila, la società vende a 0,8 il giocatore più economico che copre il debito.
+- **Quanto si può spendere**: il Mercato mostra `Finanze.margine`, non la cassa, perché TV e sponsor entrano a inizio stagione ma servono per gli stipendi. È una riserva da spendere una volta sola, non un utile annuo. Scheda e filtro «Alla mia portata» contano anche lo stipendio del nuovo fino a fine stagione (`Affari.ingaggio`, con la stima, per non rivelare il valore vero). È un avviso: si può spendere di più se poi si vende.
+- **Costo del primo anno** (chiesto dall'utente): in lista, sotto il prezzo, lo stipendio in più fino a fine stagione; nella scheda la somma.
 - **Trasferimenti**: i passaggi dell'utente e, dalla seconda stagione, quelli estivi più importanti delle altre squadre.
 
 ### Prova con il bilancio nuovo (tre stagioni, giocatori reali)
@@ -114,4 +117,3 @@ La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 - Lecce retrocesso due volte: la cassa resta tra -5 e +35 milioni, senza spirale.
 
 ## Aperto
-- Le squadre del computer a metà anno (settimane 25-28): per ora si muovono solo in estate.
