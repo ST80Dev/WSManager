@@ -1,6 +1,5 @@
 # Correzioni chieste dall'utente guardando l'elenco dei giocatori: squadra|nome|8 caratteristiche (PAR DIF PAS TEC TIR VEL FIS CAR) oppure «via». Le applica gioco.js dopo la taratura, senza spostare i compagni.
 Al-Nassr|Cristiano Ronaldo|1 3 13 16 18 11 16 19
-Rosario Central|Ángel Di María|1 6 17 19 16 10 9 16
 Inter Miami|Luis Suárez|1 5 16 17 18 5 15 19
 Fluminense|Fábio|17 13 13 1 1 1 8 19
 Fluminense|Thiago Silva|1 19 19 12 8 4 14 19
@@ -92,3 +91,94 @@ Juventus|Nico González|1 12 13 17 14 16 16 15
 Lyon|Nicolás Tagliafico|1 18 14 11 10 13 14 19
 Roma|Nahuel Molina|1 15 18 17 14 17 14 13
 Real Betis|Giovanni Lo Celso|1 14 18 18 18 12 13 14
+Brighton & Hove Albion|Olivier Boscagli|1 17 18 15 9 14 15 12
+Al-Nassr|Mohamed Simakan|1 16 13 11 10 16 16 13
+Bayer Leverkusen|Loïc Badé|1 16 12 10 7 15 17 13
+Lens|Florian Thauvin|1 8 18 16 16 12 11 16
+Lens|Jean-Clair Todibo|1 17 13 12 7 15 16 13
+Bournemouth|Marcus Tavernier|1 15 17 16 18 16 14 15
+Brentford|Keane Lewis-Potter|1 15 15 17 17 18 15 16
+Leeds United|James Justin|1 16 13 13 12 17 16 12
+Everton|James Tarkowski|1 19 13 9 10 8 17 17
+Fenerbahçe|Mason Greenwood|1 6 16 17 17 17 13 12
+Bayer Leverkusen|Aleix García|1 16 20 17 18 9 11 17
+Bayer Leverkusen|Miguel Gutiérrez|1 15 19 16 11 17 13 15
+Milan|Mario Gila|1 16 15 13 7 18 14 14
+Getafe|David Soria|17 13 12 1 1 1 15 15
+Brighton & Hove Albion|Chema Andrés|1 19 17 15 10 12 19 10
+Lazio|Alfonso Pedraza|1 14 11 14 12 19 15 16
+Villarreal|Carlos Romero|1 13 16 14 15 17 15 15
+Villarreal|Alberto Moleiro|1 12 17 20 18 17 12 14
+Athletic Bilbao|Mikel Jauregizar|1 16 16 17 13 15 14 15
+Athletic Bilbao|Oihan Sancet|1 12 17 18 18 15 16 12
+Fiorentina|David de Gea|17 14 11 1 1 1 13 16
+SC Freiburg|Matthias Ginter|1 16 18 13 11 10 16 18
+SC Freiburg|Maximilian Eggestein|1 17 16 14 13 13 14 18
+SC Freiburg|Mio Backhaus|17 13 13 1 1 1 14 14
+VfB Stuttgart|Jeff Chabot|1 16 13 11 9 11 19 15
+Bayer Leverkusen|Afonso Moreira|1 9 15 16 15 18 12 14
+Benfica|Rafa Silva|1 10 17 18 18 17 11 15
+Olympiacos|Jota Silva|1 10 15 15 15 16 15 16
+Sporting CP|Eduardo Quaresma|1 15 12 13 7 17 15 13
+Brighton & Hove Albion|Pascal Struijk|1 17 14 11 10 12 17 12
+Lazio|Danilho Doekhi|1 16 12 11 10 14 17 14
+Chelsea|Emmanuel Emegha|1 5 11 13 17 18 18 12
+Napoli|Sam Beukema|1 14 15 13 7 15 17 13
+Newcastle United|Sven Botman|1 16 16 12 9 11 17 14
+Marseille|Jeffrey de Lange|16 14 16 1 1 1 13 14
+Lazio|Romano Floriani Mussolini|1 14 15 13 10 17 13 15
+Frosinone|Antonio Raimondo|1 6 12 14 16 15 16 13
+Lazio|Mattia Zaccagni|1 10 16 18 14 15 12 16
+Sassuolo|Domenico Berardi|1 8 18 17 17 10 11 13
+Flamengo|Jorginho|1 16 20 17 13 6 11 19
+Liverpool|Giovanni Leoni|1 15 12 10 7 14 18 15
+SC Freiburg|Vincenzo Grifo|1 11 20 17 18 11 11 15
+Genk|Daan Heymans|1 10 16 17 16 15 13 16
+Genk|Bryan Heynen|1 15 16 15 15 11 14 18
+Al-Qadsiah|Koen Casteels|16 15 15 1 1 1 15 14
+Gent|Matisse Samoise|1 14 15 13 10 16 14 15
+Red Bull Salzburg|Yorbe Vertessen|1 7 14 16 15 17 11 12
+Genk|Matte Smets|1 15 15 11 8 14 14 15
+Gent|Siebe Van der Heyden|1 15 15 11 8 12 16 14
+Gent|Mathias Delorge|1 15 15 16 11 14 15 14
+RB Leipzig|Johan Bakayoko|1 7 15 16 14 16 12 10
+Union Saint-Gilloise|Louis Patris|1 15 14 12 9 15 14 14
+Union Saint-Gilloise|Kamiel Van de Perre|1 18 14 14 9 15 17 14
+Dinamo Zagreb|Luka Ivanušec|1 9 16 17 13 14 10 14
+Hajduk Split|Michele Šego|1 7 14 15 15 14 14 14
+Başakşehir|Ivan Brnić|1 7 14 15 15 16 12 11
+Dinamo Zagreb|Lukas Kačavenda|1 10 16 16 17 17 12 12
+Dinamo Zagreb|Mislav Oršić|1 7 16 15 15 11 12 15
+Dinamo Zagreb|Mateo Lisica|1 8 13 16 14 15 12 14
+Dinamo Zagreb|Fran Topić|1 6 11 15 15 16 12 13
+Sparta Praha|Jonatan Braut Brunes|1 6 11 15 16 16 17 15
+København|Mohamed Elyounoussi|1 10 15 16 15 13 15 17
+Rapid Wien|Petter Nosa Dahl|1 7 13 16 15 17 11 13
+Sparta Praha|Sivert Mannsverk|1 15 15 15 10 15 17 15
+Bodø/Glimt|Nikita Haikin|14 16 12 1 1 1 15 15
+AGF|Kristian Arnstad|1 11 15 18 16 15 11 12
+AGF|Colin Rösler|1 14 14 11 8 14 15 13
+AGF|Magnus Knudsen|1 11 14 15 15 15 18 13
+Bodø/Glimt|Håkon Evjen|1 10 16 16 14 17 11 13
+København|Birger Meling|1 14 16 13 11 15 12 15
+Malmö|Stian Gregersen|1 14 12 9 9 13 17 12
+Toulouse|Aron Dønnum|1 12 15 16 11 14 12 14
+Viking|Simen Kvia-Egeskog|1 10 15 15 16 16 14 14
+Viking|Zlatko Tripić|1 7 17 15 13 10 12 16
+Palmeiras|Murilo Cerqueira|1 17 14 11 11 14 16 13
+Palmeiras|Carlos Miguel|17 13 11 1 1 1 18 12
+Santos|Gabriel Barbosa|1 6 14 15 19 12 12 16
+Aston Villa|Alysson|1 6 14 16 15 19 13 13
+Bournemouth|Evanilson|1 8 14 16 17 15 16 15
+Nottingham Forest|Murillo|1 15 18 15 12 14 17 13
+Como|Yan Couto|1 15 17 15 8 18 14 12
+Marseille|Igor Paixão|1 9 16 16 16 18 11 14
+São Paulo|Jonathan Calleri|1 9 13 14 17 12 18 17
+Alavés|Lucas Boyé|1 8 14 15 16 11 18 14
+Palmeiras|Alexander Barboza|1 17 13 8 7 10 17 13
+Flamengo|Agustín Rossi|18 12 15 1 1 1 14 15
+Roma|Paulo Dybala|1 5 17 20 16 10 7 14
+River Plate|Ángel Correa|1 7 16 17 15 14 12 14
+Rosario Central|Ángel Di María|1 6 17 19 15 9 9 16
+Fluminense|Luciano Acosta|1 10 20 20 17 13 8 12
+Racing Club|Adrián Martínez|1 7 11 14 16 15 17 17
