@@ -576,7 +576,7 @@ function legaElenchi(k,lista,f){
 }
 /* planisfero con lo zoom sull'Europa: si tocca una bandiera o il suo paese. Largo sul computer, ritagliato e più alto sul telefono: k = scala del mondo, x e y = spostamento, zx e zy = angolo dello zoom e zk = sua scala, f e fe = larghezza delle bandiere fuori e dentro lo zoom */
 var LARGO=window.matchMedia?matchMedia("(min-width:860px)"):{matches:false};
-function forma(){return LARGO.matches?{W:640,H:256,k:1,x:0,y:-20,zx:238,zy:4,zk:1,f:24,fe:10}:{W:360,H:326,k:.7232,x:-57.9,y:116,zx:124,zy:4,zk:.9,f:22,fe:9.5}}
+function forma(){return LARGO.matches?{W:640,H:256,k:1,x:0,y:-20,zx:238,zy:4,zk:1,f:24,fe:10}:{W:360,H:334,k:.7232,x:-57.9,y:124,zx:124,zy:4,zk:.9,f:22,fe:9.5}}
 function postoB(p,F){var q=Mappa.paesi[p];return q.e?[q.b[0]*F.zk+F.zx,q.b[1]*F.zk+F.zy]:[q.b[0]*F.k+F.x,q.b[1]*F.k+F.y]}
 function planisfero(paese){
   var M=Mappa,F=forma(),t="",e="",bt="",be="";

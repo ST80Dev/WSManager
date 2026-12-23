@@ -2,17 +2,19 @@
    Dati: Natural Earth (pubblico dominio) tramite il pacchetto npm world-atlas 2; serve solo qui, non nel gioco.
    Uso: node studi/mappa/genera.js <cartella con countries-110m.json, countries-50m.json> <cartella di topojson-client> */
 const fs=require("fs"),D=process.argv[2],T=require(process.argv[3]);
-/* il mondo intero è largo 640 (longitudine da -170 a 190, y = 0 a 72 gradi nord); lo zoom su Europa e Arabia è un disegno a parte, 257 x 207. La pagina li compone: larghi sul computer, stretti sul telefono */
-const W=640,Z={x:0,y:0,w:257,h:207},K=640/360*180/Math.PI;
+/* il mondo intero è largo 640 (longitudine da -170 a 190, y = 0 a 72 gradi nord); lo zoom su Europa e Arabia è un disegno a parte, 257 x 215. La pagina li compone: larghi sul computer, stretti sul telefono */
+const W=640,Z={x:0,y:0,w:257,h:215},K=640/360*180/Math.PI;
 const merc=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360));
 const mondo=([l,a])=>[(l+170)*640/360,(merc(72)-merc(Math.max(-60,Math.min(84,a))))*K];
+/* Islanda e Fær Øer sono disegnate più a sud-est del vero, accanto a Scozia e Norvegia, per lasciare spazio agli altri (chiesto dall'utente) */
+const SPOSTA={"Iceland":[13,-2.4],"Faeroe Is.":[9.2,-.3]};
 /* dall'Islanda al Caucaso; dell'Arabia solo uno spicchio con la bandiera (chiesto dall'utente il 23 dicembre 2026) */
 /* sotto i 36 gradi nord un grado di latitudine occupa meno: lo spazio serve all'Europa, dove le bandiere sono fitte */
-const L0=-25.2,A0=67.2,SX=3.5,SY=SX/0.63,SUD=3.6,eur=([l,a])=>[Z.x+(l-L0)*SX,Z.y+(A0-Math.max(36,a))*SY+Math.max(0,36-a)*SUD];
+const L0=-12.6,A0=65.4,SX=4.2,SY=SX/0.66,SUD=3.6,eur=([l,a])=>[Z.x+(l-L0)*SX,Z.y+(A0-Math.max(36,a))*SY+Math.max(0,36-a)*SUD];
 const NOMI={Italy:"Italia",Spain:"Spagna",Germany:"Germania",France:"Francia",Portugal:"Portogallo",Netherlands:"Olanda",Turkey:"Turchia",Belgium:"Belgio",Poland:"Polonia",Norway:"Norvegia",Czechia:"Rep. Ceca",Greece:"Grecia",Austria:"Austria",Switzerland:"Svizzera",Denmark:"Danimarca",Sweden:"Svezia",Croatia:"Croazia",Serbia:"Serbia","San Marino":"San Marino",Estonia:"Estonia",Lithuania:"Lituania",Latvia:"Lettonia","Montenegro":"Montenegro","Luxembourg":"Lussemburgo","Moldova":"Moldavia","Malta":"Malta","Faeroe Is.":"Fær Øer",Andorra:"Andorra","Saudi Arabia":"Arabia Saudita",Argentina:"Argentina","United States of America":"Stati Uniti",Brazil:"Brasile"};
 /* dove sta la bandiera: longitudine e latitudine, spostate dal centro quando i vicini sono stretti */
-const B={"Italia":[14.9,41.2],"San Marino":[11.6,43.9],"Estonia":[25,59.7],"Lettonia":[27.6,57.2],"Lituania":[22.8,55.3],"Galles":[-4.4,51.8],"Malta":[14.4,35.6],"Irlanda del Nord":[-7.9,54.5],"Fær Øer":[-6.9,61.9],"Montenegro":[18.6,42.1],"Lussemburgo":[6.8,48.9],"Moldavia":[28.6,47.1],"Andorra":[1.6,42.9],"Gibilterra":[-5.4,36.6],"Spagna":[-3.2,40],"Portogallo":[-8.2,39.6],"Francia":[2.2,46.7],"Germania":[10.2,51],"Olanda":[5.9,52.9],"Belgio":[3.6,50.9],"Inghilterra":[0,52.5],"Scozia":[-4.2,56.8],"Norvegia":[8.8,60.8],"Svezia":[15.3,60],"Danimarca":[9.6,56],"Polonia":[19.4,52.2],"Rep. Ceca":[15.6,49.7],"Austria":[14.2,47.4],"Svizzera":[8.1,46.7],"Croazia":[16.4,45.1],"Serbia":[21.3,44.4],"Grecia":[22.2,39.4],"Turchia":[33.5,39.1],
-  "Arabia Saudita":[41.3,28.9],"Argentina":[-65,-35],"Stati Uniti":[-98,39],"Brasile":[-51,-10]};
+const B={"Italia":[14.9,41.2],"San Marino":[11.6,43.9],"Estonia":[25,59.7],"Lettonia":[27.6,57.2],"Lituania":[22.8,55.3],"Galles":[-4.4,51.8],"Malta":[14.4,35.6],"Irlanda del Nord":[-7.9,54.5],"Fær Øer":[2.4,61.6],"Montenegro":[18.6,42.1],"Lussemburgo":[6.8,48.9],"Moldavia":[28.6,47.1],"Andorra":[1.6,42.9],"Gibilterra":[-5.4,36.6],"Spagna":[-3.2,40],"Portogallo":[-8.2,39.6],"Francia":[2.2,46.7],"Germania":[10.2,51],"Olanda":[5.9,52.9],"Belgio":[3.6,50.9],"Inghilterra":[0,52.5],"Scozia":[-4.2,56.8],"Norvegia":[8.8,60.8],"Svezia":[15.3,60],"Danimarca":[9.6,56],"Polonia":[19.4,52.2],"Rep. Ceca":[15.6,49.7],"Austria":[14.2,47.4],"Svizzera":[8.1,46.7],"Croazia":[16.4,45.1],"Serbia":[21.3,44.4],"Grecia":[22.2,39.4],"Turchia":[33.5,39.1],
+  "Arabia Saudita":[41.2,30.9],"Argentina":[-65,-35],"Stati Uniti":[-98,39],"Brasile":[-51,-10]};
 function rdp(p,e){if(p.length<3)return p;const a=p[0],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy);let m=0,k=0;
   for(let i=1;i<p.length-1;i++){const d=n<1e-9?Math.hypot(p[i][0]-a[0],p[i][1]-a[1]):Math.abs(dy*(p[i][0]-a[0])-dx*(p[i][1]-a[1]))/n;if(d>m){m=d;k=i}}
   return m<=e?[a,b]:rdp(p.slice(0,k+1),e).slice(0,-1).concat(rdp(p.slice(k),e))}
@@ -30,7 +32,7 @@ function via(P,min,q){return P.map(g=>g.map(r=>q(r)).filter(r=>r.length>2&&area(
 const out={Z:{w:Z.w,h:Z.h},terre:"",paesi:{},est:""};
 for(const f of carica("countries-110m.json",mondo,1.3)){if(f.n==="Antarctica")continue;const c=NOMI[f.n],d=via(f.p,4,r=>riq(svolgi(r),-3,-120,W+3,310));
   if(["Argentina","Stati Uniti","Brasile"].includes(c))out.paesi[c]={d};else out.terre+=d}
-const E=carica("countries-50m.json",eur,.7),q=r=>riq(svolgi(r,360*SX),Z.x-2,Z.y-2,Z.x+Z.w+2,Z.y+Z.h+2);
+const E=carica("countries-50m.json",eur,.7).map(f=>{const m=SPOSTA[f.n];return m?{n:f.n,p:f.p.map(g=>g.map(r=>r.map(z=>[z[0]+m[0]*SX,z[1]-m[1]*SY])))}:f}),q=r=>riq(svolgi(r,360*SX),Z.x-2,Z.y-2,Z.x+Z.w+2,Z.y+Z.h+2);
 /* Inghilterra (con il Galles) e Scozia: il Regno Unito diviso dal Solway a Berwick */
 const s1=eur([-3.1,55]),s2=eur([-2,55.8]),lato=z=>(s2[0]-s1[0])*(z[1]-s1[1])-(s2[1]-s1[1])*(z[0]-s1[0]);
 for(const f of E){const c=NOMI[f.n];
