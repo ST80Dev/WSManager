@@ -276,6 +276,10 @@ function deriva(W){
   c.forEach(function(k){var u=Math.max(-DER.MAX,Math.min(DER.MAX,D[k][0]+o[k]-m));o[k]=u-D[k][0];D[k]=[Math.round(1000*u)/1000,Math.round(1000*D[k][1])/1000]});
   return o;
 }
+/* tetto: 110 punti interni sono 100 di Overall. Da TETTO[0] in su la forza si comprime ogni anno e non arriva mai a TETTO[1]: niente dominio totale. Vale anche per il blasone, non per la squadra dell'utente, la cui forza viene dalla rosa */
+var TETTO=[96,110];
+function sotto(x){var a=TETTO[0],l=TETTO[1]-a;return x>a?a+l*Math.tanh((x-a)/l):x}
+function tetto(t){var f=E.forza(t),b=t.blas;if(f>TETTO[0])E.sposta(t,sotto(f)-f);if(b!==undefined)t.blas=sotto(b)}
 /* passa all'annata successiva: scambi tra le serie, evoluzione delle forze, livello dei paesi che si sposta piano */
 function prossima(W,LEGHE){
   if(!W.fine)return false;
@@ -296,7 +300,9 @@ function prossima(W,LEGHE){
     /* freno (solo dove la lega ha un divario massimo): neopromosse deboli e media tenuta ferma gonfiano le grandi anno dopo anno.
        Se le forze della prima serie sono più sparse del divario di partenza, ogni squadra si riavvicina alla media in proporzione. Il blasone non si tocca */
     var mx=LEGHE[s[0]].divario,T=W.leghe[s[0]].teams.filter(function(t){return !W.mio||t.n!==W.mio.n}); /* la squadra dell'utente ha la forza della sua rosa e non deve frenare le altre */
-    if(mx){var v=Math.sqrt(media(T.map(function(t){return Math.pow(E.forza(t)-W.rif[p],2)})));if(v>mx)T.forEach(function(t){var b=t.blas;E.sposta(t,(mx/v-1)*(E.forza(t)-W.rif[p]));t.blas=b})}});
+    if(mx){var v=Math.sqrt(media(T.map(function(t){return Math.pow(E.forza(t)-W.rif[p],2)})));if(v>mx)T.forEach(function(t){var b=t.blas;E.sposta(t,(mx/v-1)*(E.forza(t)-W.rif[p]));t.blas=b})}
+    Object.keys(nuove).forEach(function(n){tetto(nuove[n])})});
+  if(W.eu)Object.keys(W.eu.est).forEach(function(c){W.eu.est[c].forEach(tetto)});
   W.anno++;avvia(W,LEGHE);Coppe.poi(W,A);return true;
 }
 /* controlla un salvataggio letto da file: restituisce null se va bene, altrimenti il motivo */
