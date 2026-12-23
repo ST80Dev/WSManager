@@ -52,3 +52,6 @@ Tabellone semplice (`gen` in `F`): si parte dai sedicesimi con 32 squadre, la pr
 
 ## Nuovo paese
 Aggiungere una voce in `F` (turni, settimane libere, `mu` e `campo` della prima serie), il sorteggio in `avvia`/`sorteggia`, se serve `VERI` e `MINORI`, e in `src/page.html` la frase in `REGOLE_NAZ`. `nazionali_test.js` segnala un paese senza coppa.
+
+## Paesi del 23 dicembre 2026
+Rep. Ceca, Grecia, Austria, Scozia, Danimarca, Croazia, Serbia, Argentina (Copa Argentina) e Stati Uniti (US Open Cup): stesso tabellone semplice da 32 della Turchia, non confrontato con i formati veri.

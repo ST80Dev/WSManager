@@ -20,6 +20,15 @@ var F={
   POL:{p:"Polonia",nome:"Puchar Polski",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.35,campo:1.29},
   NOR:{p:"Norvegia",nome:"Coppa di Norvegia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.47,campo:1.31},
   KSA:{p:"Arabia Saudita",nome:"King's Cup",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.35,campo:1.15},
+  CZE:{p:"Rep. Ceca",nome:"MOL Cup",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.37,campo:1.28},
+  GRE:{p:"Grecia",nome:"Coppa di Grecia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.22,campo:1.21},
+  AUT:{p:"Austria",nome:"ÖFB-Cup",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.37,campo:1.16},
+  SCO:{p:"Scozia",nome:"Scottish Cup",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.36,campo:1.32},
+  DEN:{p:"Danimarca",nome:"Coppa di Danimarca",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.4,campo:1.14},
+  CRO:{p:"Croazia",nome:"Coppa di Croazia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.27,campo:1.25},
+  SRB:{p:"Serbia",nome:"Coppa di Serbia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.28,campo:1.2},
+  ARG:{p:"Argentina",nome:"Copa Argentina",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.06,campo:1.31},
+  USA:{p:"Stati Uniti",nome:"US Open Cup",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.45,campo:1.36},
   BRA:{p:"Brasile",nome:"Copa do Brasil",t:{T4:[9],T5:[13,16],OT:[28,30],QF:[32,35],SF:[45,46],FI:[49]},dir:"*",mu:1.24,campo:1.45},
   SMR:{p:"San Marino",nome:"Coppa Titano",t:{T1:[10,18],QF:[21,24],SF:[35,38],FI:[46]},mu:1.05,campo:1.05}};
 var TURNI={PR:"Turno preliminare",T1:"Primo turno",T2:"Secondo turno",T3:"Terzo turno",T4:"Quarto turno",T5:"Quinto turno",TR:"Trentaduesimi",SE:"Sedicesimi"};
@@ -32,7 +41,11 @@ var MINORI={
   FRA:["Le Puy","Cannes","Fleury 91","Versailles 78","Les Herbiers","Bourges","Bergerac","Granville","Saint-Malo","Avranches","Aubagne","Fréjus Saint-Raphaël","Épinal","Andrézieux"],
   POR:["Lusitano de Évora","Caldas","Amora","Sanjoanense","Leça","Vianense","1º de Dezembro","Louletano","Pevidém","São João de Ver","Paredes","Sintrense","Salgueiros","Lusitânia dos Açores"],
   NED:["Quick Boys","Katwijk","Rijnsburgse Boys","Spakenburg","Koninklijke HFC","AFC Amsterdam","De Treffers","GVVV","HHC Hardenberg","ACV Assen","Excelsior Maassluis","Barendrecht","Noordwijk","Kozakken Boys","IJsselmeervogels","Hoek","RKAV Volendam","Gemert","Sparta Nijkerk","Harkemase Boys","Genemuiden","Kloetinge","Excelsior '31","ROHDA Raalte","VVSB","EVV Echt","Eemdijk","TEC Tiel","Staphorst","ADO '20"],
-  TUR:["Bandırmaspor","Boluspor"],BEL:["Patro Eisden","RFC Liège","Francs Borains","Lokeren-Temse","Knokke","Virton","Olympic Charleroi","Houtvenne","Ninove","Tienen","Hoogstraten"],NOR:["Egersund","Moss","Åsane","Raufoss","Lysekloster"],KSA:["Al-Jabalain","Jeddah"]};
+  TUR:["Bandırmaspor","Boluspor"],BEL:["Patro Eisden","RFC Liège","Francs Borains","Lokeren-Temse","Knokke","Virton","Olympic Charleroi","Houtvenne","Ninove","Tienen","Hoogstraten"],NOR:["Egersund","Moss","Åsane","Raufoss","Lysekloster"],KSA:["Al-Jabalain","Jeddah"],
+  CZE:["Táborsko","Vlašim","Chrudim","Prostějov","Varnsdorf","Líšeň","Třinec","Vyškov"],GRE:["Niki Volos","Chania","Ilioupoli","Makedonikos"],AUT:["Austria Salzburg","Leoben","Horn","Lafnitz","Amstetten","Floridsdorfer AC","First Vienna","Liefering","Dornbirn","Stripfing","Bregenz","Voitsberg","Wiener Sport-Club"],
+  SCO:["Arbroath","Ayr United","Raith Rovers","Queen's Park","Airdrieonians","Greenock Morton","Queen of the South","Cove Rangers","Montrose","Alloa Athletic","Stirling Albion","Peterhead","Kelty Hearts","Forfar Athletic","Elgin City","East Fife"],
+  DEN:["Hillerød","Kolding","Roskilde","Middelfart","Aarhus Fremad","Næstved","B.93","Fremad Amager","Brabrand","Thisted","Skive","Nykøbing"],CRO:["Dugopolje","Jarun","Sesvete","Solin","Orijent","Bijelo Brdo","Croatia Zmijavci","Dubrava","Marsonia","Opatija","Radnik Križevci","Mosor","Grobničan","Zrinski Jurjevac","Zagorec Krapina","Segesta"],SRB:["Grafičar","Loznica","Dubočica"],
+  ARG:["Almirante Brown","Ferro Carril Oeste","All Boys","Deportivo Morón"],USA:["Louisville City","Sacramento Republic","Charleston Battery","Tampa Bay Rowdies","Pittsburgh Riverhounds","Phoenix Rising"]};
 var ESCLUSE={"San Marino Academy U22":1}; /* non ammessa alla coppa vera */
 
 function mesc(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}

@@ -16,13 +16,12 @@ function trova(W,n){for(var id in W.leghe)for(var i=0;i<W.leghe[id].teams.length
 /* probabilità di ogni piazzamento, giocando la stagione 200 volte senza interventi */
 function piazzamenti(W,LEGHE,id,i){
   var L=LEGHE[id],T=W.leghe[id].teams,n=T.length,r=World.gen(W,id,"obiettivo"),d=[],N=200,k;for(k=0;k<n;k++)d.push(0);
-  for(k=0;k<N;k++){var f=E.seasonForm(T,r,L.sigma),ms=[];
-    E.schedule(n,r).forEach(function(g){g.forEach(function(m){var e=E.expected(f[m.h],f[m.a],{mu:L.mu,homeRatio:L.homeRatio}),x=E.sampleScore(e[0],e[1],r,undefined,undefined,E.edge(f[m.h],f[m.a]));ms.push({h:m.h,a:m.a,gh:x[0],ga:x[1]})})});
-    E.standings(n,ms,L.rule).forEach(function(x,p){if(x.i===i)d[p]+=1/N});}
+  for(k=0;k<N;k++){var f=E.seasonForm(T,r,L.sigma);
+    E.stagione({teams:T,formula:L.formula,est:L.est,rule:L.rule},r,function(h,a){var e=E.expected(f[h],f[a],{mu:L.mu,homeRatio:L.homeRatio});return E.sampleScore(e[0],e[1],r,undefined,undefined,E.edge(f[h],f[a]))}).forEach(function(x,p){if(x.i===i)d[p]+=1/N});}
   return d.map(function(x){return +x.toFixed(3)});
 }
 function traguardi(L,R,n){
-  var o=[{p:1,t:"Vincere il campionato"}];
+  var o=[{p:1,t:R.titolo?"Chiudere in testa alla classifica":"Vincere il campionato"}];
   if(R.su){o.push({p:R.su,t:"Promozione diretta"});o.push({p:L.zones[1].to,t:R.sfida==="terza"?"Arrivare almeno allo spareggio promozione":"Arrivare ai playoff"})}
   else L.zones.forEach(function(z){if(z.to>1)o.push({p:z.to,t:"Qualificarsi per: "+z.label})});
   if(!R.su&&!R.giu)o.push({p:4,t:"Finire tra le prime quattro"});
@@ -55,7 +54,8 @@ function prossimaPartita(W){
 }
 function diLega(W){
   var q=trova(W,W.mio.n);if(!q)return null;var l=W.leghe[q.id];if(l.played>=l.cal.length)return null;
-  var g=l.cal[l.played];for(var k=0;k<g.length;k++)if(g[k].h===q.i||g[k].a===q.i)return {id:q.id,g:l.played,k:k,m:g[k],casa:g[k].h===q.i,sett:l.sett[l.played],slot:World.quando(l,l.played)};
+  for(var r=l.played;r<l.cal.length;r++){var g=l.cal[r];for(var k=0;k<g.length;k++)if(g[k].h===q.i||g[k].a===q.i)return {id:q.id,g:r,k:k,m:g[k],casa:g[k].h===q.i,sett:l.sett[r],slot:World.quando(l,r)}}
+  return null;
 }
 /* rosa, formazione prevista e disponibilità della squadra dell'utente per la prossima partita (Campo.squadra) e l'avversaria.
    prova = {m, t} facoltativo: come sarebbe con quella scelta. Non modifica nulla */
@@ -150,7 +150,7 @@ function passo(W,att,solo){
 /* ---- dopo il 90' nelle gare a eliminazione ----
    v.sup = stato del motore per i 30 minuti (gol attesi / 3, come nel calcolo automatico di coppe.js; t da 0 a 1),
    v.rig = {p: chi comincia, h: [1,0,…], a: […]}. I 90 minuti restano in v.st. */
-function pari(v){var e=v.eu,s=v.sup;return !!e&&e.t!=="FC"&&e.leg!==1&&!(e.pz&&(s?s.fine:e.dir&&v.st.fine))&&v.st.gh+(e.and?e.and[0]:0)+(s?s.gh:0)===v.st.ga+(e.and?e.and[1]:0)+(s?s.ga:0)}
+function pari(v){var e=v.eu,s=v.sup;return !!e&&!/^(FC|G\d)$/.test(e.t)&&e.leg!==1&&!(e.pz&&(s?s.fine:e.dir&&v.st.fine))&&v.st.gh+(e.and?e.and[0]:0)+(s?s.gh:0)===v.st.ga+(e.and?e.and[1]:0)+(s?s.ga:0)}
 /* v.eu.dir: niente supplementari, subito rigori (Coppa Italia fino ai quarti, coppe di Francia e Brasile) */
 /* che cosa manca: "" = finita, "90" = tempi regolamentari, "sup" = supplementari, "rig" = rigori */
 function manca(W){var v=W.live;return !v.st.fine?"90":v.sup&&!v.sup.fine?"sup":!pari(v)||v.rig?"":v.sup||v.eu.dir?"rig":"sup"}
@@ -160,7 +160,7 @@ function adesso(W){var v=W.live;return v.sup?Stat.DUR+30*v.sup.t:Stat.orologio(v
 function pausa(W){var v=W.live,k=manca(W),i=0;if(k==="90"){while(i<5&&v.st.t>=FINE[i]-1e-9)i++;return Stat.orologio(FINE[i],FINE)}return Stat.DUR+(k==="sup"&&(!v.sup||v.sup.t<.5-1e-9)?15:30)}
 function totale(v){return [v.st.gh+(v.sup?v.sup.gh:0),v.st.ga+(v.sup?v.sup.ga:0)]}
 /* chi passa il turno, "h" o "a"; "" se la gara non lo decide o non è finita */
-function passa(W){var v=W.live,e=v.eu;if(!e||e.t==="FC"||e.leg===1||!finita(W))return"";var s=totale(v),d=s[0]-s[1]+(e.and?e.and[0]-e.and[1]:0);if(!d)d=v.rig?somma(v.rig.h)-somma(v.rig.a):1; /* negli spareggi con la regola del piazzamento passa chi gioca in casa */return d>0?"h":"a"}
+function passa(W){var v=W.live,e=v.eu;if(!e||/^(FC|G\d)$/.test(e.t)||e.leg===1||!finita(W))return"";var s=totale(v),d=s[0]-s[1]+(e.and?e.and[0]-e.and[1]:0);if(!d)d=v.rig?somma(v.rig.h)-somma(v.rig.a):1; /* negli spareggi con la regola del piazzamento passa chi gioca in casa */return d>0?"h":"a"}
 function somma(a){return a.reduce(function(x,y){return x+y},0)}
 function oltre(W,att,solo){
   var v=W.live,e=v.eu;if(manca(W)!=="rig")prendi(W,att,solo);
@@ -212,15 +212,15 @@ function settimana(W,LEGHE){
 function giudizio(W,LEGHE){
   var M=W.mio;if(!M||!W.fine||M.fine)return;
   var q=trova(W,M.n),tab=World.classifica(W,LEGHE,q.id),p=0,F=W.fine.leghe[q.id];while(tab[p].i!==q.i)p++;
-  var sale=F.su.indexOf(M.n)>=0,scende=F.giu.indexOf(M.n)>=0,ok=p+1<=M.ob.pos||sale,peggio=M.ob.dist[p]/2;
+  var sale=F.su.indexOf(M.n)>=0,vince=F.camp===M.n,scende=F.giu.indexOf(M.n)>=0,ok=p+1<=M.ob.pos||sale||vince,peggio=M.ob.dist[p]/2;
   if(scende&&/^Salvarsi/.test(M.ob.testo))ok=false;
-  for(var k=p+1;k<M.ob.dist.length;k++)peggio+=M.ob.dist[k]; /* quota di stagioni in cui sarebbe andata peggio */
+  for(var k=p+1;k<M.ob.dist.length;k++)peggio+=M.ob.dist[k];if(vince)peggio=1; /* quota di stagioni in cui sarebbe andata peggio */
   var eu=Coppe.cammino(W,M.n),cn=Coppe.camminoNaz(W,M.n),premio=(eu?(eu.v&&eu.t==="FI"?15:{FI:10,SF:6,QF:3}[eu.t]||0):0)+(cn?(cn.v&&cn.t==="FI"?10:{FI:5,SF:2}[cn.t]||0):0); /* le coppe possono solo aiutare */
   function breve(x){return x?{c:x.c,t:x.t,v:!!x.v}:null}
-  var delta=Math.round(50*(peggio-.5)+(ok?12:-15)+(sale?10:0)+premio),fid=Math.max(0,Math.min(100,M.fid+delta));
+  var delta=Math.round(50*(peggio-.5)+(ok?12:-15)+(sale||vince?10:0)+premio),fid=Math.max(0,Math.min(100,M.fid+delta));
   var via=scende&&W.leghe[q.id].teams.length&&!sotto(q.id),es=fid<FID_MIN;
   M.storia.push({anno:W.anno,n:M.n,id:q.id,pos:p+1,pt:tab[p].pt,ob:M.ob.testo,ok:ok,es:es,eu:breve(eu),cn:breve(cn)});
-  M.fine={pos:p+1,pt:tab[p].pt,ok:ok,sale:sale,scende:scende,delta:fid-M.fid,eu:breve(eu),cn:breve(cn),es:es,via:!!via,off:[],scelta:null};M.fid=fid;
+  M.fine={pos:p+1,pt:tab[p].pt,ok:ok,sale:sale,scende:scende,camp:vince,delta:fid-M.fid,eu:breve(eu),cn:breve(cn),es:es,via:!!via,off:[],scelta:null};M.fid=fid;
   M.fine.off=offerte(W,q.id,es||via?"giu":ok&&peggio>.8?"su":"");
 }
 function sotto(id){for(var p in World.PIRAMIDI){var s=World.PIRAMIDI[p].serie,i=s.indexOf(id);if(i>=0)return s[i+1]||""}}

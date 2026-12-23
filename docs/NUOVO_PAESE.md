@@ -23,7 +23,7 @@ Codice del paese = tre lettere, lo stesso della lista UEFA in `studi/europa/copp
 Promosse, retrocesse, spareggi (chi gioca il ritorno in casa), criteri a pari punti, squadre B, posti europei. Fonte: voce Wikipedia della stagione, sezione della tabella (`result1=…`, `class_rules`) e degli spareggi della stagione precedente.
 - Pari punti: scontri diretti prima della differenza reti = regola `"ITA"`; differenza reti = `"ENG"`.
 - In `src/world.js`: `PIRAMIDI`, `REGOLE` (campi spiegati nel commento), `RISERVE`, `SCOMPARSE`.
-- I formati che non ci sono ancora (gironi di titolo e salvezza, punti dimezzati: Belgio, Austria, Svizzera, Scozia, Danimarca, Grecia…) richiedono una modifica al motore del calendario: **parlarne prima con l'utente**.
+- I formati che non ci sono ancora (gironi di titolo e salvezza, punti dimezzati: Belgio, Austria, Svizzera, Scozia, Danimarca, Grecia…) si scelgono con `formula` in `leagues.js` (`docs/PROGETTO.md` §4). `calibrate.js` tara quelle con fase finale divisa su andata e ritorno.
 
 ## 3. File da toccare
 - `src/ratings.js`: `LEAGUES`, `TRANSITIONS`, `ELO`.
@@ -68,6 +68,12 @@ node src/build.js
 - **Salvataggi con le rose**: le squadre del paese nuovo devono ricevere la rosa all'apertura (`Carriera.aggiorna`, usata dalla pagina, non `World.aggiorna`). Provare sempre salvataggi fatti con la versione **pubblicata**, con una carriera e una partita a metà: `salvataggi_vecchi.js scrivi` li crea. La prima volta la prova usava salvataggi senza rose e non vedeva che il gioco si bloccava.
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
+
+## Rep. Ceca, Grecia, Austria, Scozia, Danimarca, Croazia, Serbia, Argentina, Stati Uniti: scelte, stime, semplificazioni
+- **Livelli** ClubElo del 21 dicembre 2026. Stimati: Austria Lustenau (1400) e Rudeš (1350), assenti dal sito.
+- **Fattore campo**: football-data.co.uk (Grecia, Scozia, Danimarca, Austria, Argentina, Stati Uniti) e tabelloni di Wikipedia (Rep. Ceca, Serbia); Croazia **stimato** 1,25. Colori a memoria, `SOTTO`, forma e scossa stimati.
+- **Storico**: stagione regolare. Mancano Argentina 2005-06, 2010-2014 e 2020, MLS 2020, Grecia 2014, Croazia 2011, Serbia 2005. MLS 2025 e 2026 ricostruite dal CSV di football-data.co.uk (prime 510 gare: la stagione regolare). Argentina: tabella annuale.
+- **Bandiere** di Croazia e Serbia ridisegnate semplici: le originali pesavano 41 e 184 KB.
 
 ## Turchia, Belgio, Polonia, Norvegia, Arabia Saudita: scelte, stime, semplificazioni
 - **Una sola serie**: ClubElo copre poche squadre delle seconde serie.

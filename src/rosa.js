@@ -183,13 +183,14 @@ var ZONE={
  golfo:[["KSA","IRQ","IRN"],{EGY:4,MAR:4,ALG:3,TUN:3,BRA:8,ARG:3,POR:4,FRA:4,ESP:3,SEN:3,CIV:2,CMR:1,COL:1,SRB:1,CRO:1,NED:1}],
  africa:[["NGA","SEN","CIV","GHA","MAR","MLI","CMR","ALG","TUN","EGY","COD","GUI","BFA","CPV"],{FRA:2,BRA:2}],
  oriente:[["JPN","KOR","AUS","NZL"],{BRA:8,ESP:1,ENG:3,SCO:1,SRB:2,CRO:2,NED:1,SWE:1,ARG:1,COL:1,POL:1,DEN:1}]};
-var LOCALI={ARG:[.88,.96],URU:[.90,.97],COL:[.90,.97],CHI:[.86,.95],PAR:[.88,.96],PER:[.85,.95],ECU:[.86,.95],BOL:[.85,.95],VEN:[.90,.97],USA:[.65,.85],CAN:[.65,.85],JPN:[.85,.96],KOR:[.86,.96],AUS:[.80,.92],KSA:[.72,.93],LUX:[.60,.85],CYP:[.60,.85]};
+var LOCALI={ARG:[.88,.96],URU:[.90,.97],COL:[.90,.97],CHI:[.86,.95],PAR:[.88,.96],PER:[.85,.95],ECU:[.86,.95],BOL:[.85,.95],VEN:[.90,.97],USA:[.65,.85],CHN:[.85,.94],MAS:[.70,.90],QAT:[.65,.85],UAE:[.65,.85],UZB:[.88,.96],CAN:[.65,.85],JPN:[.85,.96],KOR:[.86,.96],AUS:[.80,.92],KSA:[.72,.93],LUX:[.60,.85],CYP:[.60,.85]};
 var FATTE={};
 function quote(paese){
   if(QUOTE[paese])return QUOTE[paese];if(FATTE[paese])return FATTE[paese];
-  var c=N.nazioni().filter(function(k){return N.etichetta(k)===paese})[0];if(!c)return QUOTE.Italia;
+  var c=N.nazioni().filter(function(k){return k===paese||N.etichetta(k)===paese})[0];if(!c)return QUOTE.Italia; /* anche il codice, per i club esteri incontrati nelle coppe */
+  var zona={QAT:"KSA",UAE:"KSA",UZB:"KSA",CHN:"JPN",MAS:"JPN"}[c]||c;
   var q={loc:c,min:(LOCALI[c]||[.68])[0],max:(LOCALI[c]||[0,.92])[1],altri:{}},z,k;
-  for(z in ZONE)if(ZONE[z][0].indexOf(c)>=0){ZONE[z][0].forEach(function(v){if(v!==c)q.altri[v]=6});for(k in ZONE[z][1])if(k!==c&&!q.altri[k])q.altri[k]=ZONE[z][1][k]}
+  for(z in ZONE)if(ZONE[z][0].indexOf(zona)>=0){ZONE[z][0].forEach(function(v){if(v!==c)q.altri[v]=6});for(k in ZONE[z][1])if(k!==c&&!q.altri[k])q.altri[k]=ZONE[z][1][k]}
   return FATTE[paese]=q;
 }
 function nazionalita(paese,F,rng){

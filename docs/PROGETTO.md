@@ -18,7 +18,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (26, 504 squadre)
+### Leghe (35, 654 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|
@@ -116,6 +116,11 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Scambi**: Serie A 3 retrocesse; Serie B 2 + playoff 3ª-8ª, 3 retrocesse + playout; Serie C 3 + playoff 4ª-7ª, 2 retrocesse + playout; Premier 3; Championship 2 + playoff 3ª-8ª (formato nuovo dal 2026-27); League One 2 + playoff, 4 retrocesse; League Two 3 + playoff, 2 retrocesse; Brasile 4 su e 4 giù (2 dirette + due spareggi 3ª-6ª e 4ª-5ª).
 - **Spagna**: 3 retrocesse; Segunda 2 + playoff 3ª-6ª, 4 retrocesse. **Germania**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto (vale anche tra 2. Bundesliga e 3. Liga), 4 retrocesse dalla 3. Liga. **Francia**: 2 retrocesse + spareggio della 16ª contro chi vince i playoff 3ª-5ª di Ligue 2; la 16ª di Ligue 2 sfida un club delle serie non simulate.
 - **Portogallo**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto, in entrambe le serie. **Olanda**: 2 retrocesse + la 16ª contro chi vince la nacompetitie (3ª-8ª di Eerste Divisie); Eerste Divisie senza retrocessioni; playoff per il posto in Conference League. Stime e semplificazioni in `docs/NUOVO_PAESE.md`.
+- **Formule del campionato** (`formula` in `leagues.js`, codice in `engine.js`, richieste dall'utente il 23 dicembre 2026 per avere 34-38 giornate): i punti della prima fase restano interi e dopo la divisione nessuno esce dal suo gruppo.
+  - `gironi` (Argentina, Stati Uniti, 30 squadre): 28 gare nel girone, 6 contro l'altro, poi playoff per il titolo a gara secca con le prime otto di ognuno (`titolo` in `REGOLE`). In classifica vengono prima le 16 qualificate. Gironi: Conference vere in MLS, sorteggio ogni anno in Argentina.
+  - `poule` (Rep. Ceca, Norvegia, 16): 30 giornate, poi quattro gironi da quattro (6). `quattro` (Croazia, 10): 36. `tregiri` (Danimarca, Scozia, Austria, 12): 33 + 5. `seiotto` (Grecia, Serbia, 14): 26, poi le prime sei altre 10 e le ultime otto 7.
+  - Le giornate della fase finale sono vuote in `l.cal` finché non si conoscono i gruppi; `l.gr` = gruppo di ogni squadra.
+- **Paesi del 23 dicembre 2026**: retrocesse Rep. Ceca, Scozia e Croazia 1 più lo spareggio, Austria 1, Grecia, Danimarca, Serbia e Argentina 2, MLS nessuna. Le formule e il numero di retrocesse sono in parte scelte di gioco, non i regolamenti veri.
 - **Turchia, Belgio, Polonia, Norvegia, Arabia Saudita**: solo la prima serie. Retrocesse 3, 2, 3, 2 e 3, sostituite dai club più forti fuori dalle serie; in Norvegia la 14ª gioca anche lo spareggio. L'Arabia è fuori dalle coppe europee. Dettagli in `docs/NUOVO_PAESE.md`.
 - **Squadre B** (`RISERVE`): non salgono nelle serie simulate; se la prima squadra arriva nella loro serie, retrocedono.
 - **Salvataggi vecchi** (`aggiorna`): i paesi aggiunti dopo entrano nell'anno in corso e recuperano le giornate fino alla settimana del salvataggio.
@@ -184,6 +189,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
    - Spagna (2), Germania (3), Francia (2): **FATTE** (dicembre 2026, dati in `studi/europa/`)
    - Portogallo (2), Olanda (2): **FATTE** (dicembre 2026)
    - Turchia, Belgio, Polonia, Norvegia, Arabia Saudita (1 ciascuna): **FATTE** (23 dicembre 2026)
+   - Rep. Ceca, Grecia, Austria, Scozia, Danimarca, Croazia, Serbia, Argentina, Stati Uniti (1 ciascuna): **FATTE** (23 dicembre 2026)
    - Poi, dopo una modifica al calendario da confermare con l'utente (sola andata, più di due gare tra le stesse squadre, gironi finali): Argentina, Stati Uniti, Danimarca, Grecia, Rep. Ceca, Scozia, Austria, Croazia, Serbia
    - 1 livello: Belgio, Turchia, Scozia, Austria, Svizzera, Grecia, Danimarca, Norvegia, Svezia, Croazia, Serbia, Repubblica Ceca, Polonia
    - Brasile e San Marino restano (Brasile fuori dalle coppe europee).
@@ -208,6 +214,11 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Deciso dall'utente**: una sola per paese, quella nazionale, con i turni veri a partire da quello per cui bastano le squadre del gioco, più qualche nome per completare il tabellone.
 - La vincitrice prende il primo posto europeo dopo quelli di Champions. Nella Carriera si giocano come le altre partite e il cammino può solo aiutare la fiducia della società.
 - Prove: `node src/nazionali_test.js [anni] [storie]`.
+
+### Coppe degli altri continenti — FATTE (23 dicembre 2026, `src/continenti.js`)
+- Libertadores, Sudamericana, Champions asiatica e asiatica 2 (32 squadre, otto gironi), Champions Cup nordamericana (16 squadre: otto MLS e otto messicane, quattro gironi). Andata e ritorno dagli ottavi, finale unica alla settimana 44. Est e ovest dell'Asia si incontrano solo dai quarti; le terze di Libertadores passano alla Sudamericana.
+- Formula uguale e posti fissi per paese: semplificazioni volute. Stimati, perché assenti da ClubElo: dieci club di Iran, Emirati, Uzbekistan e Malesia (commento in `EST`).
+- I club esteri stanno in `W.eu.est`. Le loro rose si creano quando affrontano l'utente (`rosaGara` in `campo.js`), uguali per tutta l'annata e mai salvate: vale anche per le coppe europee e per i club di serie inferiore.
 
 ### Prima versione manageriale — FATTA (dicembre 2026, `src/carriera.js`)
 - **Partita a tratti** (`liveInizio`, `liveAvanti`, `liveRecupero` in `engine.js`): a ogni pausa si simula il resto della partita e se ne tiene solo il tratto giocato, quindi senza interventi i risultati sono distribuiti come nel motore tarato.

@@ -4,7 +4,7 @@ let BL={squadre:{}};try{BL=require("./blasone.json")}catch(e){}
 let CAL={};try{CAL=require("./calib.json")}catch(e){}
 const META={
   BRA_A:{name:"Série A",country:"Brasile",season:"2026",rule:"BRA",mu:1.30,homeRatio:1.45,
-    zones:[{to:5,cls:"z1",label:"Libertadores"},{to:11,cls:"z2",label:"Sudamericana"}],relFrom:17,playout:null,
+    zones:[{to:7,cls:"z1",label:"Libertadores"},{to:13,cls:"z2",label:"Sudamericana"}],relFrom:17,playout:null,
     real:{season:"2026",gpm:2.66,champ:82,last:25},
     tags:{"Flamengo":"RJ","Palmeiras":"SP","Athletico Paranaense":"PR","Bahia":"BA","Fluminense":"RJ","Cruzeiro":"MG","Atlético Mineiro":"MG","Santos":"SP","Coritiba":"PR","Red Bull Bragantino":"SP","Botafogo":"RJ","São Paulo":"SP","Vitória":"BA","Corinthians":"SP","Mirassol":"SP","Grêmio":"RS","Vasco da Gama":"RJ","Internacional":"RS","Remo":"PA","Chapecoense":"SC"}},
   BRA_B:{name:"Série B",country:"Brasile",season:"2026",rule:"BRA",mu:1.13,homeRatio:1.45,
@@ -58,16 +58,30 @@ META.TUR_1=EUR("Süper Lig","Turchia","ITA",1.4,1.26,[{to:1,cls:"z1",label:"Cham
 META.BEL_1=EUR("Pro League","Belgio","BRA",1.4,1.23,[{to:1,cls:"z1",label:"Champions League"},{to:2,cls:"z4",label:"Champions League (preliminari)"},{to:4,cls:"z2",label:"Europa League"},{to:5,cls:"z3",label:"Conference League"}],17);
 META.POL_1=EUR("Ekstraklasa","Polonia","ITA",1.35,1.29,[{to:2,cls:"z4",label:"Champions League (preliminari)"},{to:3,cls:"z2",label:"Europa League"},{to:5,cls:"z3",label:"Conference League"}],16);
 META.NOR_1=Object.assign(EUR("Eliteserien","Norvegia","ENG",1.5,1.31,[{to:2,cls:"z4",label:"Champions League (preliminari)"},{to:4,cls:"z2",label:"Europa League"},{to:5,cls:"z3",label:"Conference League"}],15,14),{season:"2026"});
-META.KSA_1=EUR("Saudi Pro League","Arabia Saudita","ITA",1.45,1.15,[{to:3,cls:"z1",label:"Champions League asiatica"},{to:5,cls:"z4",label:"Champions League asiatica (preliminari)"},{to:6,cls:"z2",label:"Champions League Two asiatica"}],16);
+META.KSA_1=EUR("Saudi Pro League","Arabia Saudita","ITA",1.45,1.15,[{to:5,cls:"z1",label:"Champions League asiatica"},{to:7,cls:"z2",label:"Champions League Two asiatica"}],16);
+{ // formule con gironi o fase finale: engine.js, FORME
+const Z=(cl,p,el,co)=>[cl&&{to:cl,cls:"z1",label:"Champions League"},{to:p,cls:"z4",label:"Champions League (preliminari)"},{to:el,cls:"z2",label:"Europa League"},{to:co,cls:"z3",label:"Conference League"}].filter(Boolean),F=(k,f,...a)=>{META[k]=Object.assign(EUR(...a),{formula:f})};
+F("CZE_1","poule","Chance Liga","Rep. Ceca","ITA",1.4,1.28,Z(1,2,4,5),16,15);
+F("GRE_1","seiotto","Super League","Grecia","ITA",1.25,1.21,Z(0,2,4,5),13);
+F("AUT_1","tregiri","Bundesliga","Austria","ITA",1.4,1.16,Z(0,2,3,5),12);
+F("SCO_1","tregiri","Premiership","Scozia","ENG",1.4,1.32,Z(0,2,3,5),12,11);
+F("DEN_1","tregiri","Superliga","Danimarca","ENG",1.45,1.14,Z(0,1,2,4),11);
+F("CRO_1","quattro","HNL","Croazia","ITA",1.3,1.25,Z(0,1,2,4),10,9); // fattore campo stimato
+F("SRB_1","seiotto","SuperLiga","Serbia","ITA",1.3,1.20,Z(0,1,2,4),13);
+F("ARG_1","gironi","Liga Profesional","Argentina","ENG",1.1,1.31,[{to:6,cls:"z1",label:"Libertadores e playoff scudetto"},{to:12,cls:"z2",label:"Sudamericana e playoff scudetto"},{to:16,cls:"z3",label:"Playoff scudetto"}],29);
+F("USA_1","gironi","MLS","Stati Uniti","BRA",1.5,1.36,[{to:8,cls:"z1",label:"Champions Cup e playoff scudetto"},{to:16,cls:"z3",label:"Playoff scudetto"}],99); // nessuna retrocessione
+META.NOR_1.formula="poule";META.ARG_1.season=META.USA_1.season="2026";
+META.USA_1.gironi=["Eastern Conference","Western Conference"];META.USA_1.est=["Atlanta United","Charlotte","Chicago Fire","FC Cincinnati","Columbus Crew","D.C. United","Inter Miami","Montréal","Nashville SC","New England Revolution","New York City","New York Red Bulls","Orlando City","Philadelphia Union","Toronto FC"];
+}
 // freno: i divari di forza non superano quelli di partenza (world.js, prossima); senza, la prima squadra si gonfiava anno dopo anno
 for(const k of ["ESP_1","GER_1","POR_1","NED_1"])META[k].freno=true;
 META.NED_2=EUR("Eerste Divisie","Olanda","ENG",1.5,1.25,ENGZ.promo(2,8),99); // nessuna retrocessione
 {const X=require("./eur_data.js");for(const id of Object.keys(META))if(X[id+"_26"]){const r=X[id+"_26"].rows,p=r.map(t=>t[4]);
-  META[id].real={season:id==="NOR_1"?"2025":"2025-26",gpm:+(2*r.reduce((s,t)=>s+t[2],0)/r.reduce((s,t)=>s+t[1],0)).toFixed(2),champ:Math.max(...p),last:Math.min(...p)};}}
+  META[id].real={season:/^(NOR|ARG|USA)/.test(id)?"2025":"2025-26",gpm:+(2*r.reduce((s,t)=>s+t[2],0)/r.reduce((s,t)=>s+t[1],0)).toFixed(2),champ:Math.max(...p),last:Math.min(...p)};}}
 // forma stagionale per lega: in Serie B le rose cambiano molto e l'incertezza è più alta
-const SIG=Object.assign({BRA_A:4,BRA_B:4,ITA_A:4,ITA_B:6,ITA_C:5,SMR:4,ENG_1:5,ENG_2:4,ENG_3:5,ENG_4:4,ESP_1:4,ESP_2:5,GER_1:4,GER_2:5,GER_3:5,FRA_1:4,FRA_2:5,POR_1:4,POR_2:5,NED_1:4,NED_2:5,TUR_1:4,BEL_1:4,POL_1:4,NOR_1:4,KSA_1:4},process.env.SIGB?{ITA_B:+process.env.SIGB}:{},process.env.SIGE?JSON.parse(process.env.SIGE):{});
+const SIG=Object.assign({BRA_A:4,BRA_B:4,ITA_A:4,ITA_B:6,ITA_C:5,SMR:4,ENG_1:5,ENG_2:4,ENG_3:5,ENG_4:4,ESP_1:4,ESP_2:5,GER_1:4,GER_2:5,GER_3:5,FRA_1:4,FRA_2:5,POR_1:4,POR_2:5,NED_1:4,NED_2:5,TUR_1:4,BEL_1:4,POL_1:4,NOR_1:4,KSA_1:4,CZE_1:4,GRE_1:4,AUT_1:4,SCO_1:4,DEN_1:4,CRO_1:4,SRB_1:4,ARG_1:4,USA_1:4},process.env.SIGB?{ITA_B:+process.env.SIGB}:{},process.env.SIGE?JSON.parse(process.env.SIGE):{});
 // scossa = variazione casuale della forza tra una stagione e l'altra (vedi evolve in engine.js e decenni.js); Spagna, Portogallo e Olanda 2,4: con il freno, il valore che si avvicina di più alla storia vera (studi/europa/dominio.js)
-const SRCLBL={BRA_A_25:"Série A 2025",BRA_B_25:"Série B 2025",ITA_A_26:"Serie A 25-26",ITA_B_26:"Serie B 25-26",ENG_1_26:"Premier 25-26",ENG_2_26:"Championship 25-26",ENG_3_26:"League One 25-26",ENG_4_26:"League Two 25-26",ESP_1_26:"La Liga 25-26",ESP_2_26:"Segunda 25-26",GER_1_26:"Bundesliga 25-26",GER_2_26:"2. Bundesliga 25-26",GER_3_26:"3. Liga 25-26",FRA_1_26:"Ligue 1 25-26",FRA_2_26:"Ligue 2 25-26",POR_1_26:"Primeira Liga 25-26",POR_2_26:"Liga Portugal 2 25-26",NED_1_26:"Eredivisie 25-26",NED_2_26:"Eerste Divisie 25-26",TUR_1_26:"Süper Lig 25-26",BEL_1_26:"Pro League 25-26",POL_1_26:"Ekstraklasa 25-26",NOR_1_26:"Eliteserien 2025",KSA_1_26:"Saudi Pro League 25-26"};
+const SRCLBL={BRA_A_25:"Série A 2025",BRA_B_25:"Série B 2025",ITA_A_26:"Serie A 25-26",ITA_B_26:"Serie B 25-26",ENG_1_26:"Premier 25-26",ENG_2_26:"Championship 25-26",ENG_3_26:"League One 25-26",ENG_4_26:"League Two 25-26",ESP_1_26:"La Liga 25-26",ESP_2_26:"Segunda 25-26",GER_1_26:"Bundesliga 25-26",GER_2_26:"2. Bundesliga 25-26",GER_3_26:"3. Liga 25-26",FRA_1_26:"Ligue 1 25-26",FRA_2_26:"Ligue 2 25-26",POR_1_26:"Primeira Liga 25-26",POR_2_26:"Liga Portugal 2 25-26",NED_1_26:"Eredivisie 25-26",NED_2_26:"Eerste Divisie 25-26",TUR_1_26:"Süper Lig 25-26",BEL_1_26:"Pro League 25-26",POL_1_26:"Ekstraklasa 25-26",NOR_1_26:"Eliteserien 2025",KSA_1_26:"Saudi Pro League 25-26",CZE_1_26:"Chance Liga 25-26",GRE_1_26:"Super League 25-26",AUT_1_26:"Bundesliga 25-26",SCO_1_26:"Premiership 25-26",DEN_1_26:"Superliga 25-26",CRO_1_26:"HNL 25-26",SRB_1_26:"SuperLiga 25-26",ARG_1_26:"Liga Profesional 2025",USA_1_26:"MLS 2025"};
 function build(){
   const out={};
   for(const k of Object.keys(META)){
