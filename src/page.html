@@ -424,14 +424,22 @@ function scriviIndice(o){o.put({posto:posto,ind:IND,prec:PREC},"indice")}
 function salva(){
   var x=riassunto(W),v=IND[posto];if(x&&v&&v.s===x.s)x.esp=v.esp;IND[posto]=x;
   if(!DB){salvaOk=false;infoSalva();return}
-  try{var t=DB.transaction("partite","readwrite"),o=t.objectStore("partite");o.put(JSON.stringify(W),CH[posto]);scriviIndice(o);
-    t.oncomplete=function(){salvaOk=true;infoSalva()};t.onerror=t.onabort=function(){salvaOk=false;infoSalva()};
+  var k=CH[posto],t=JSON.stringify(W),p={};FRESCO[k]=p;
+  registraS(k,t,function(){if(FRESCO[k]===p&&typeof CompressionStream!=="undefined")comprimi(t).then(function(b){return b.arrayBuffer()}).then(function(b){if(FRESCO[k]===p)registraS(k,b)}).catch(function(){})});
+}
+/* il salvataggio si scrive subito com'è, così non si perde nulla se la pagina si chiude, e un attimo dopo viene sostituito dalla copia compressa (circa un quarto del peso).
+   FRESCO = ultimo salvataggio di ogni posto: se intanto ne è arrivato un altro, o la carriera è stata spostata, la copia compressa si butta */
+var FRESCO={};
+function registraS(k,x,poi){
+  try{var t=DB.transaction("partite","readwrite"),o=t.objectStore("partite");o.put(x,k);scriviIndice(o);
+    t.oncomplete=function(){salvaOk=true;infoSalva();if(poi)poi()};t.onerror=t.onabort=function(){salvaOk=false;infoSalva()};
   }catch(e){salvaOk=false;infoSalva()}
 }
-/* testo salvato sotto una chiave, o null */
+/* quello che c'è sotto una chiave, già decompresso, o null */
 function grezzo(k,fine){
   if(!DB)return fine(null);
-  try{var q=DB.transaction("partite").objectStore("partite").get(k);q.onsuccess=function(){fine(q.result||null)};q.onerror=function(){fine(null)}}catch(e){fine(null)}
+  try{var q=DB.transaction("partite").objectStore("partite").get(k);q.onsuccess=function(){var x=q.result||null;if(!(x instanceof ArrayBuffer))return fine(x);
+      decomprimi(x).then(function(t){fine(t)},function(){fine(null)})};q.onerror=function(){fine(null)}}catch(e){fine(null)}
 }
 /* dal testo al mondo: {w} se va bene, {err} se no */
 function interpreta(tx){
@@ -449,7 +457,7 @@ function riprendi(w,dove,msg){
 function avviso(t){msgS=t||"";$("salMsg").textContent=msgS;var e=$("hMsg");if(e)e.textContent=msgS}
 /* mette da parte la carriera del posto i: si può ripristinare dalla Home. Le scritture vanno in fila, quindi un salva() subito dopo non la tocca */
 function archivia(i,via){
-  if(!DB||!IND[i])return;PREC[i]=IND[i];if(via)IND[i]=null;
+  if(!DB||!IND[i])return;delete FRESCO[CH[i]];PREC[i]=IND[i];if(via)IND[i]=null;
   var o=DB.transaction("partite","readwrite").objectStore("partite"),q=o.get(CH[i]);q.onsuccess=function(){if(q.result)o.put(q.result,"prec"+i);if(via)o.delete(CH[i]);scriviIndice(o)};
 }
 function apriPosto(i,poi){grezzo(CH[i],function(tx){var r=interpreta(tx);if(r.err)return avviso("Carriera non aperta: "+r.err+".");riprendi(r.w,i,IND[i].n?"Ora giochi con "+nomeS(IND[i])+".":"Campionati aperti.");if(poi)poi()})}
@@ -472,12 +480,14 @@ function infoSalva(){$("salInfo").textContent=salvaOk===false?"Questo browser no
 
 /* ---- file: "WSM1:" + gzip in base64. È testo (.txt) perché i telefoni accettano di condividere solo pochi tipi di file ---- */
 function base64(blob){return new Promise(function(si,no){var r=new FileReader();r.onload=function(){si(r.result.slice(r.result.indexOf(",")+1))};r.onerror=no;r.readAsDataURL(blob)})}
-function impacca(tx){return typeof CompressionStream==="undefined"?Promise.resolve(tx):new Response(new Blob([tx]).stream().pipeThrough(new CompressionStream("gzip"))).blob().then(base64).then(function(b){return "WSM1:"+b})}
+function comprimi(tx){return new Response(new Blob([tx]).stream().pipeThrough(new CompressionStream("gzip"))).blob()}
+function decomprimi(b){return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
+function impacca(tx){return typeof CompressionStream==="undefined"?Promise.resolve(tx):comprimi(tx).then(base64).then(function(b){return "WSM1:"+b})}
 function spacca(tx){
   tx=tx.trim();if(tx.slice(0,5)!=="WSM1:")return Promise.resolve(tx);
   if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("questo browser è troppo vecchio per leggerlo"));
   var b=atob(tx.slice(5)),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
-  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  return decomprimi(u);
 }
 function scarica(f){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 /* i = posto da copiare. Sul telefono apre il menu Condividi, sul computer (o se il menu non va) scarica */
