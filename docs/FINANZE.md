@@ -24,6 +24,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 
 - **Bilancio vero, non dettagliatissimo** (23 dicembre 2026): voci principali, compromesso tra realtà e gioco. La vecchia «quota della società» arricchiva tutti ogni anno ed era incomprensibile. In un anno normale l'utile è piccolo: il mercato si finanzia soprattutto con le cessioni.
 - **Stipendi**: una riga automatica, niente contratti. Dopo una retrocessione scendono verso il livello della serie, con un minimo.
+- **Economia dei dilettanti** (23 dicembre 2026): a San Marino si gioca quasi gratis e poche migliaia di euro devono bastare per un giocatore. Sotto i 100 mila euro di valore lo stipendio scende più in fretta (`paga`): a San Marino il giocatore medio vale 3.400 euro e ne prende 1.200 l'anno (prima 13.000). Club medio: stipendi 35 mila, sponsor 23, biglietti 18, TV 8. Tifosi, gestione, manutenzione e lavori ridotti di conseguenza; da Serie C in su cambia poco.
 - **Costi di gestione fissi** per serie, non in percentuale: se i ricavi calano deve intervenire l'utente.
 - **Sei fasce di prezzo**: suite, poltronissime, distinti, curve, 2° anello, 3° anello. Contano i prezzi del primo anello, gli altri fanno volume. Un settore a poco prezzo si riempie e può togliere clienti agli altri. Posti di qualità costano più manutenzione: 20 mila di qualità quasi come 50 mila semplici.
 - **Elementi toccabili** (23 dicembre 2026): bar, luci, campo, spogliatoi, tabellone e negozi si toccano nel disegno, anche nello stadio più piccolo, e si migliorano a livelli con costi proporzionati.
@@ -37,15 +38,15 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
   - Diritti TV: media di lega dal livello (Serie A 52 milioni, B 9, Premier 105), metà uguale per tutti e metà secondo il piazzamento dell'anno prima (promossa = ultima, retrocessa = prima; il primo anno, posto previsto).
   - Sponsor e proprietà (`mercatoSpo`): dal livello del campionato e dal blasone. La proprietà attenua gli estremi: un anno normale parte tra -14% e +14% degli stipendi (rosa cara per il blasone = rosso), la perdita non supera il 60% della cassa iniziale, l'utile resta sotto i tre quarti degli incassi dello stadio. Misurato sui 734 club: metà in rosso; a stadio vuoto in rosso tutti.
   - Poi ogni anno: al massimo +10% o -12% secondo i risultati, +20% dopo una promozione, -25% dopo una retrocessione; in più si avvicina del 15% (in su) o del 5% (in giù) al valore di campionato e blasone. Il tabellone vale +3% per livello.
-  - Stipendi: 0,9 x (valore per sola bravura, in milioni)^0,65 per giocatore, esponente 0,75 sotto il milione. Media di Serie A circa 93 milioni, B 21 (veri: 100 e 20).
+  - Stipendi: 0,9 x (valore per sola bravura, in milioni)^0,65 per giocatore, esponente 0,75 sotto il milione; sotto i 100 mila euro 160 mila x (valore / 100 mila)^1,45. Media di Serie A circa 93 milioni, B 21 (veri: 100 e 20).
   - **Gerarchia** (deciso dall'utente il 23 dicembre 2026): in ordine di stipendio, i primi 3 x 1,45, fino all'11° x 1,2, fino al 16° x 0,75, fino al 20° x 0,4, dal 21° x 0,2. Il totale di una rosa resta in media quello di prima (Serie A -4%, B +8%). Le ultime cinque riserve pesano il 2-4% invece del 10%: la rosa corta fa risparmiare poco e resta una scelta, non la più conveniente per tutti. Se parte un titolare, chi ne prende il posto guadagna di più.
   - Retrocessa: ogni stipendio scende verso 1,5 volte quello tipico della serie, mai sotto il 60%.
   - Costi di gestione: fissi dal livello della lega (A 14 milioni, B 3,5), +25% con le coppe europee.
-  - Cassa iniziale: 28% degli stipendi di un anno, da 13% a 43% secondo la salute dei conti del club (nascosta, cambia ogni tre anni), +8% se il progetto è puntare in alto; la salute sposta anche lo sponsor (±5% degli stipendi). Deciso dall'utente il 23 dicembre 2026, `src/manager.js`.
+  - Cassa iniziale: 20% degli stipendi di un anno più l'85% degli incassi netti dello stadio (`cn`), 15 punti in più o in meno secondo la salute dei conti del club (nascosta, cambia ogni tre anni), +8% se il progetto è puntare in alto; la salute sposta anche lo sponsor (±5% degli stipendi). Deciso dall'utente il 23 dicembre 2026, `src/manager.js`.
   - Osservatori: spesa scelta dall'utente nella scheda Società, da 0 a 50 milioni l'anno, uguale per tutti i club (`osservatori`, effetto in `docs/MERCATO.md`).
 - **Biglietti** (`vendi`): 2 x tifosi persone con disponibilità diverse confrontano qualità e prezzo di ogni fascia e scelgono, o restano a casa. Prezzo giusto = prezzo della lega (A 20 euro) x qualità: suite 7, poltronissime 2,2, distinti e angoli 1,25, curve 0,8, 2° anello 0,75, 3° 0,55; nel primo anello x 0,5 sui gradoni scoperti, +0,2 con i sedili, +0,3 con la copertura.
 - **Prezzi e tifosi**: più cari del giusto, i tifosi calano (fino a -1,2% a gara in casa); popolari e stadio pieno oltre l'80%, crescono (fino a +0,4%).
-- **Manutenzione**: fissa, pieno o vuoto. Euro l'anno per posto finito in uno stadio da 36 mila posti: suite 1.000, poltronissime 300, distinti 150, curve 90, 2° anello 55, 3° 40; meno se il primo anello è piccolo. Più il 12% degli incassi. I posti di troppo ereditati all'inizio (Bari) non si pagano finché restano di troppo.
+- **Manutenzione**: fissa, pieno o vuoto. Euro l'anno per posto finito in uno stadio da 36 mila posti: suite 1.000, poltronissime 300, distinti 150, curve 90, 2° anello 55, 3° 40; meno se il primo anello è piccolo, e ancora meno sotto i 3 mila posti. Più il 12% degli incassi. I posti di troppo ereditati all'inizio (Bari) non si pagano finché restano di troppo.
 - Rientro misurato: 250 posti alla Carrarese 1-2 anni; terzo anello all'Inter 4,5 con 110 mila tifosi, mai con 70 mila; 70 mila posti a Bologna 7 con 60 mila tifosi, in perdita con 28 mila.
 - Limite noto: con pochi posti rispetto ai tifosi conviene alzare i prezzi più che ampliare; il freno è il calo dei tifosi.
 - Prestito: uno alla volta, rata settimanale fissa. 10 settimane (+2%, fino al 20% di un quinto dei ricavi annui), 25 (+4%, 40%), 50 (+8%, 80%). Si può rimborsare tutto in ogni momento pagando solo il capitale che resta, e chiederne subito un altro.
@@ -64,7 +65,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 ## Stadio
 Quattro lati (tribuna, distinti, due curve) e quattro angoli. Ogni lato ha posti, sedili, copertura, secondo anello.
 
-**Costo base a posto** `c = max(60, 40 x (posti totali / 1000)^0,65)` euro: cresce con la grandezza dello stadio, non con la serie. È anche un freno alla valanga.
+**Costo base a posto** `c = max(20, 40 x (posti totali / 1000)^0,65)` euro: cresce con la grandezza dello stadio, non con la serie. È anche un freno alla valanga.
 
 | Pezzo | Costo | Settimane | Condizione |
 |---|---|---|---|
@@ -85,7 +86,7 @@ Quattro lati (tribuna, distinti, due curve) e quattro angoli. Ogni lato ha posti
 | Suite (10 per volta) | 10% | 6 | tribuna coperta, 10 mila posti |
 | Copertura totale | 18% | 12 | tutti i settori coperti, angoli compresi |
 
-Bar, luci, campo e spogliatoi: +60% per ogni livello oltre il primo salto, almeno 1.500 euro. Elementi diversi si possono fare insieme.
+Bar, luci, campo e spogliatoi: +60% per ogni livello oltre il primo salto, almeno 1.000 euro. Elementi diversi si possono fare insieme.
 
 **Copertura totale** (chiesta dall'utente il 23 dicembre 2026): un anello unico sopra tutte le tribune, campo aperto. Ogni posto vale il 12% in più, suite escluse, e la manutenzione cresce uguale. Rientro misurato a stadio pieno: 3,5-5,5 anni.
 
