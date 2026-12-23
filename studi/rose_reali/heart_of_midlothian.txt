@@ -1,0 +1,28 @@
+Beau Reus|NED|2001-10-30|P|||15 14 12 1 1 1 15 13|18+0|Goalkeeper|
+Zander Clark|SCO|1992-06-26|P|||15 12 9 1 1 1 15 13|0+0|Goalkeeper|
+Ryan Fulton|SCO|1996-05-23|P|||12 10 8 1 1 1 13 11|0+0|Goalkeeper|R
+Craig Halkett|SCO|1995-05-29|D||C|1 16 11 9 9 9 17 16|0+0|Defender|
+Stuart Findlay|SCO|1995-09-14|D||CS|1 16 12 9 9 10 16 14|12+1 g1|Centre-back|
+Jamie McCart|SCO|1997-06-20|D||CS|1 16 12 9 8 10 16 14|16+1|Defender|
+Malachi Fagan-Walcott|ENG|2002-03-11|D||C|1 14 11 10 8 14 15 12|7+0 g2|Centre-back|
+Laurent Mendy|FRA|1997-03-26|D|C|CD|1 15 11 10 11 12 17 13|16+1 g3|Centre-back, right-back, defensive midfielder|
+Oisin McEntee|IRL|2001-01-05|D|C|CD|1 15 11 10 10 11 16 14|6+2 g1|Defender|
+Christian Borchgrevink|NOR|1999-05-11|D||D|1 15 11 11 8 15 14 13|5+6|Right back|
+Stephen Kingsley|SCO|1994-07-23|D||SC|1 15 16 11 13 10 14 14|3+2 g1|Left-back, centre-back|
+Harry Milne|SCO|1996-10-29|D|C|S|1 13 11 11 9 16 15 14|3+3|Left back, central midfielder, right midfielder|
+Jordi Altena|NED|2003-12-04|D|C|DS|1 13 16 12 9 16* 15 13|17+0|Defender, midfielder, winger|
+Tómas Bent Magnússon|ISL|2002-08-14|C||C|1 16 14 12 11 15 17 13|5+5|Midfielder|
+Eduardo Ageu|BRA|2002-02-20|C||C|1 16 16 13 8 11 17 12|1+4|Midfielder|
+Tom Renaud|FRA|2000-11-19|C|D|C|1 16 16 13 11 12 15 13|2+2 g2|Defender, midfielder|
+Leart Kabashi|SUI|2007-11-29|C||C|1 11 16 16 9 15 11 11|4+2|Midfielder|
+Blair Spittal|SCO|1995-12-19|C|A|C|1 11 17 16 16 10 11 13|4+3 g1|Midfielder|
+Calvin Miller|SCO|1998-01-09|C|A|SC|1 10 16 16 16 16 11 14|9+2 g5|Full-back/attacking midfielder/Winger|
+Yan Dhanda|ENG|1998-12-14|C|A|C|1 8 17 17 16 11 10 12|2+1|Attacking midfielder, winger|
+Josh McPake|SCO|2001-08-31|A|C|SD|1 7 15 16 15 16* 10 13|16+1 g5|Winger|
+Sabri Guendouz|FRA|2000-02-09|A|C|DS|1 7 15 16 12 14 11 12|4+9 g2|Midfielder, Winger, forward|
+Sabah Kerjota|ALB|2001-08-14|A||SD|1 7 12 17 15 16* 11 12|10+8 g5|Winger|
+Rogers Mato|UGA|2003-10-10|A||SDC|1 6 12 16 13 16* 12 12|3+7|Midfielder,, Forward|
+Cláudio Braga|POR|1999-10-28|A||C|1 7 14 17 16* 14 12 16|18+0 g11|Forward|S
+Pierre Landry Kaboré|BFA|2001-07-05|A||CD|1 6 12 12 16 17* 16 12|7+3 g5|Winger, forward|
+Elton Kabangu|BEL|1998-02-08|A||C|1 5 10 11 16 17 15 13|0+0|Winger|
+James Wilson|SCO|2007-03-06|A||C|1 5 11 14 16 14 12 13|7+8 g3|Forward|

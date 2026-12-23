@@ -1,0 +1,28 @@
+Jesper Hansen|DEN|1985-03-31|P|||15 15 11 1 1 1 12 16*||Goalkeeper|
+Mads Hedenstad Christiansen|NOR|2000-10-21|P|||15 13 10 1 1 1 15 11||Goalkeeper|
+Emil Krogsgaard|DEN|2007-02-01|P|||12 8 7 1 1 1 12 8||inventato|R
+Frederik Tingager|DEN|1993-02-22|D||C|1 16 14 10 10 10 17 15||Centre-back|
+Colin Rösler|NOR|2000-04-22|D||CS|1 15 14 11 8 14 15 13||Centre-back|
+Daníel Leó Grétarsson|ISL|1995-10-02|D||C|1 16 14 11 8 11 16 13||Centre-back|
+Luka Callø|DEN|2006-06-10|D||C|1 14 12 10 7 14 14 11||Centre-back|
+Eric Kahl|SWE|2001-09-27|D|C|S|1 15 16 13 9 16* 12 13||Left-back|
+Rasmus Carstensen|DEN|2000-11-10|D|C|D|1 15 15 13 11 16 14 13||Right-back|
+Tobias Mølgaard|DEN|1996-07-22|D|C|D|1 13 13 12 9 16 15 12||Right-back|
+Jacob Andersen|DEN|2004-01-26|D||D|1 13 13 11 8 16 15 11||Right-back|
+Nicolai Poulsen|DEN|1993-08-15|C||C|1 17 17 12 11 11 16 15*||Midfielder|
+Jens Jønsson|DEN|1993-01-10|C|D|C|1 18 16 13 9 9 16 15*||Midfielder|
+Magnus Knudsen|NOR|2001-06-15|C|A|C|1 12 15 15 15 15 18 13||Midfielder|
+Kristian Arnstad|NOR|2003-09-07|C|A|C|1 12 16* 18 16 15 11 12||Midfielder|
+Markus Solbakken|NOR|2000-07-25|C||C|1 15 16 15 12 12 15 12||Midfielder|
+Kevin Yakob|IRQ|2000-10-10|C|A|C|1 11 17 16 15 15 12 12||Midfielder|
+Oskar Haugstrup|DEN|2007-06-16|C||C|1 13 13 16 10 13 13 10||Midfielder|
+Gift Links|RSA|1998-10-02|A|D|SD|1 10 15 16 14 17* 11 13||Winger, Forward, Wingback|
+Mikael Anderson|ISL|1998-07-01|A|C|DS|1 9 15 16 14 16* 12 12||Winger|
+Tobias Bech|DEN|2002-02-19|A|C|SD|1 7 14 16 16 15 11 11||Winger|
+Sebastian Jørgensen|DEN|2000-06-08|A||DS|1 7 12 15 15 16* 11 11||Right winger|
+Callum McCowatt|NZL|1999-04-30|A|C|SD|1 8 14 15 15 15 11 13||Left winger|
+Frederik Emmery|DEN|2006-12-25|A|C|SD|1 7 14 16 15 16 10 11||Winger|
+Tómas Kristjánsson|ISL|2008-02-27|A|C|S|1 6 12 16 11 15 10 10||Left winger|
+Janni Serra|GER|1998-03-13|A||C|1 6 12 12 18 12 18* 13|g5|Forward|
+Stefen Tchamche|DEN|2006-01-08|A||C|1 5 10 12 15 16 15 11||Forward|
+James Bogere|UGA|2008-02-02|A||C|1 5 10 12 14 17 12 10||Forward|

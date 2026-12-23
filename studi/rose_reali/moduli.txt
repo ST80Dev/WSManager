@@ -140,3 +140,15 @@ København|DEN_1|4-3-3|14 9
 Dinamo Zagreb|CRO_1|4-3-3|18 11
 Stella Rossa|SRB_1|4-3-3|21 11
 Red Bull Salzburg|AUT_1|4-3-3|19 7
+Sparta Praha|CZE_1|4-3-3|8 11
+PAOK|GRE_1|4-3-3|15 12
+Gent|BEL_1|4-3-3|10 5
+Genk|BEL_1|4-3-3|11 12
+Başakşehir|TUR_1|4-3-3|9 9
+AGF|DEN_1|4-3-3|15 6
+Brøndby|DEN_1|4-3-3|18 8
+Rapid Wien|AUT_1|4-3-3|18 8
+Hajduk Split|CRO_1|4-3-3|18 11
+Heart of Midlothian|SCO_1|4-3-3|17 17
+Young Boys|SUI_1|4-3-3|16 15
+Malmö|SWE_1|4-3-3|19 11

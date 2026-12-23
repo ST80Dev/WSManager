@@ -1,0 +1,26 @@
+Robin Olsen|SWE|1990-01-08|P|||15 15 11 1 1 1 16* 13||Goalkeeper|
+Johan Dahlin|SWE|1986-09-08|P|||14 12 10 1 1 1 12 16*||Goalkeeper|
+William Nieroth|SWE|2006-03-13|P|||13 10 10 1 1 1 13 10||Goalkeeper|R
+Pontus Jansson|SWE|1991-02-13|D||C|1 18 12 10 9 7 17* 16*||Centre-back|
+Stian Gregersen|NOR|1995-05-17|D||C|1 15 12 9 9 13 17 12||Central defender|
+Andrej Đurić|MNE|2003-09-21|D||C|1 15 12 10 8 13 16 13||Centre-back|
+Bleon Kurtulus|KOS|2007-06-24|D||C|1 14 11 10 7 14 14 11||Centre-back|
+Malte Frejd|SWE|2006-02-20|D||C|1 14 11 9 7 12 15 10||Centre-back|
+Gabriel Busanello|BRA|1998-10-29|D|C|S|1 14 15 13 10 16 14 13||Left back|
+Noah John|SWE|2003-12-13|D||S|1 13 13 11 8 17 13 11||Left-back|
+Jens Stryger|DEN|1991-02-21|D|C|D|1 15 15 13 10 12 15 15*||Right-back|
+Warren Kamanzi|NOR|2000-11-11|D||D|1 12 12 11 8 17 16 11||Right-back|
+Otto Rosengren|SWE|2003-05-16|C||C|1 16 17 15 10 14 15 13||Midfielder|
+Yanis Karabelyov|BUL|1996-01-23|C||C|1 15 16 15 12 12 15 13||Midfielder|
+Kenan Busuladžić|BIH|2007-02-06|C||C|1 15 15 15 10 14 15 11||Midfielder|
+Anders Christiansen|DEN|1990-06-08|C|A|C|1 11 16* 18 18 11 11 17*||Midfielder|
+Adrian Skogmar|SWE|2005-11-23|C|A|C|1 11 16 17 12 16 12 12||Midfielder|
+Viggo Jeppsson|SWE|2006-03-24|C||C|1 13 14 14 10 13 14 11||Midfielder|
+Theodor Lundbergh|SWE|2008-08-21|C||C|1 13 14 14 9 13 12 9||Central midfielder|
+Sead Hakšabanović|MNE|1999-05-04|A|C|SCD|1 7 16 16* 16 16 10 12||Left winger|S
+Emmanuel Ekong|SWE|2002-06-25|A||SDC|1 6 12 15 15 18* 14 11||Forward|
+Mayckel Lahdo|SWE|2002-12-30|A||SD|1 6 14 16* 15 17* 11 10||Winger|
+Oscar Sjöstrand|SWE|2004-11-08|A|C|DS|1 7 12 16 13 17 12 11||Winger|
+Isaac Assibu|GHA|2008-01-14|A||SD|1 5 11 16 10 16* 9 9||wINGER|
+Diego García|ESP|2000-04-18|A||C|1 6 12 13 17 14 15 11||Forward|
+Daníel Guðjohnsen|ISL|2006-03-01|A||C|1 6 12 15 17 12 15 11||Forward|

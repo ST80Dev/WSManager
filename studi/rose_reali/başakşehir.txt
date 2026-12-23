@@ -1,0 +1,27 @@
+Muhammed Şengezer|TUR|1997-01-05|P|||15 16 12 1 1 1 16 13||Goalkeeper|
+Volkan Babacan|TUR|1988-08-11|P|||14 12 10 1 1 1 13 15||Goalkeeper|
+Deniz Dilmen|TUR|2005-06-05|P|||13 10 9 1 1 1 13 9||Goalkeeper|R
+Jerome Opoku|GHA|1998-10-14|D||C|1 16 13 10 9 13 17* 13||Centre-back|
+Ousseynou Ba|SEN|1995-11-11|D||C|1 16 11 9 8 12 17* 13||Centre-back|
+Emin Bayram|TUR|2003-04-02|D||C|1 16 12 10 7 13 16 12||Centre back|
+Hamza Güreler|TUR|2006-04-10|D||C|1 15 11 10 7 13 15 11||Centre-back|
+Efe Arda Koyuncu|TUR|2005-07-08|D||C|1 14 10 9 6 11 15 10||Centre-back|
+Christopher Opéri|CIV|1997-04-29|D||S|1 14 12 13 10 17* 16 12||Left-back|
+Saba Kharebashvili|GEO|2008-09-03|D||S|1 13 15 14 8 17 12 10||Defender|
+Michał Karbownik|POL|2001-03-13|D|C|SD|1 15 16 14 9 17 11 12||Full-back|
+Ömer Ali Şahiner|TUR|1992-01-02|D|C|DS|1 13 17 13 12 14 14 15*||Right back / Right wing|
+Onur Bulut|TUR|1994-04-16|D|C|D|1 15 14 12 11 15 14 14||Right back|
+Umut Güneş|GER|2000-03-16|C||C|1 17 16 15 10 14 15 13||Midfielder|
+Olivier Kemen|CMR|1996-07-20|C||C|1 16 15 16 11 14 17* 12||Midfielder|
+Jakub Kałuziński|POL|2002-10-31|C||C|1 16 17 16 12 12 12 12||Midfielder|
+Berkay Özcan|TUR|1998-02-15|C|A|C|1 11 18 18 16 11 12 12||Central midfielder|
+Onur Ergün|TUR|1992-11-15|C||C|1 16 14 13 9 12 16 14||Midfielder|
+Abbosbek Fayzullaev|UZB|2003-10-03|A|C|SCD|1 9 16 17* 15 17 10 12||Attacking midfielder, winger|
+Andreas Skov Olsen|DEN|1999-12-29|A|C|D|1 7 15 16 17* 16 11 11||Right winger|
+Ivan Brnić|CRO|2001-08-23|A|C|SD|1 7 14 15 16 16* 12 11||Winger|
+Yusuf Sarı|TUR|1998-11-20|A||DS|1 7 12 16 15 16* 11 11||Winger|
+Edin Višća|BIH|1990-02-17|A|C|DS|1 8 16* 16 16 10 10 15||Winger|
+Eldor Shomurodov|UZB|1995-06-29|A||C|1 8 14 15 17* 15 17 16*|g9|Forward|S
+Davie Selke|GER|1995-01-20|A||C|1 7 13 14 17* 13 18* 14||Striker|
+Bertuğ Yıldırım|TUR|2002-07-12|A||C|1 6 12 12 17 15 17* 12||Forward|
+Umut Bozok|TUR|1996-09-19|A||C|1 5 11 14 17 14 14 12||Striker|

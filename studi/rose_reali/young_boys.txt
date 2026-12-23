@@ -1,0 +1,24 @@
+Marvin Keller|SUI|2002-07-03|P|||16 13 13 1 1 1 15 14||Goalkeeper|
+Dario Marzino|SUI|1996-09-19|P|||14 11 10 1 1 1 12 13||Goalkeeper|
+Joël Mall|CYP|1991-04-05|P|||12 10 10 1 1 1 13 15||Goalkeeper|R
+Gregory Wüthrich|SUI|1994-12-04|D||C|1 16 12 10 10 10 17* 16||Centre-back|
+Moritz Jenz|GER|1999-04-30|D||C|1 15 13 10 8 12 17 13||Centre-back|
+Cédric Zesiger|SUI|1998-06-24|D||C|1 16 12 9 8 11 17* 14||Centre back|
+Loris Benito|SUI|1992-01-07|D||SC|1 15 16 11 9 9 15 16||Left-back, centre-back|
+Isaac Schmidt|SUI|1999-12-07|D|C|SD|1 13 16 13 9 16* 15 14||Left-back|
+Stefan Bukinac|SRB|2005-07-08|D||S|1 12 13 12 7 17 14 13||Left-back|
+Lewin Blum|SUI|2001-07-27|D||D|1 13 13 12 8 17 14 14||Right-back|
+Ryan Andrews|ENG|2004-08-26|D||D|1 13 13 12 9 16* 15 14||Right-back|
+Saidy Janko|GAM|1995-10-22|D||D|1 13 11 11 8 16* 16 13||Right-back|
+Edimilson Fernandes|SUI|1996-04-15|C||C|1 16 16 16 12 12 16 13||Defensive midfielder, defender|
+Sandro Lauper|SUI|1996-10-25|C|D|C|1 18 17 13 12 10 16 16||Midfielder|
+Armin Gigović|BIH|2002-04-06|C||C|1 12 17 16 12 15 17 13||Midfielder|
+Dominik Pech|CZE|2006-09-04|C||C|1 10 17 17 11 15 11 13||Midfielder|
+Alvyn Sanches|SUI|2003-02-12|C|A|C|1 12 18 17* 18 16 14 12||Forward, attacking midfielder|S
+Edin Etoski|SUI|2007-04-02|C||C|1 12 14 14 10 15 14 12|||
+Christian Fassnacht|SUI|1993-11-11|A|C|DC|1 9 15 16 16* 12 16 17*||Right winger|
+Alan Virginius|FRA|2003-01-03|A||SD|1 6 16 16* 13 18* 11 12||Left winger|
+Herba Guirassy|FRA|2006-08-29|A|C|DS|1 6 12 18 12 18 11 12||Winger|
+Facinet Conte|GUI|2005-03-24|A||SD|1 5 12 16 12 16* 15 12||Forward|
+Samuel Essende|COD|1998-01-23|A||C|1 5 10 11 18 16 18* 14||Striker|
+Kaly Sène|SEN|2001-05-28|A||C|1 5 11 12 16 17 16 13||Striker|

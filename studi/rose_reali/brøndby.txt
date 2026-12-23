@@ -1,0 +1,24 @@
+Patrick Pentz|AUT|1997-01-02|P|||16* 15 16 1 1 1 12 13||Goalkeeper|
+Gavin Beavers|USA|2005-04-29|P|||14 11 10 1 1 1 15 10||Goalkeeper|
+William Sonne-Schmidt|DEN|2007-04-12|P|||12 10 10 1 1 1 13 9||Goalkeeper|R
+Luis Binks|SCO|2001-09-02|D||CS|1 16 13 10 7 12 16 13||Centre-back|
+Frederik Alves|DEN|1999-11-08|D||C|1 16 13 10 8 13 15 13||Centre-back|
+Jordi Vanlerberghe|BEL|1996-06-27|D|C|C|1 16 12 10 9 11 17 13||Centre-back, defensive midfielder|
+Raphael Canut|DEN|2009-03-31|D||C|1 11 10 9 6 13 15 10||Centre-back|
+Oliver Villadsen|DEN|2001-11-16|D||D|1 15 13 12 11 15 15 13||Right-back|
+Christopher Olivier|AUT|2006-01-31|D|C|D|1 13 13 12 7 16 14 11||Right-back, central midfielder|
+Marko Divković|CRO|1999-06-11|D|A|SD|1 14 16 13 11 16* 13 13||Wing-back, winger|
+Mats Köhlert|GER|1998-05-02|D|C|S|1 14 17 14 11 16* 13 13||Left-back, left winger|
+Bartosz Slisz|POL|1999-03-29|C||C|1 16* 15 14 12 15 17 15||Midfielder|
+Daniel Wass|DEN|1989-05-31|C|D|CD|1 16 16* 16 17 7 12 17*||Midfielder, full-back|
+Casper Winther|DEN|2003-02-11|C||C|1 16 15 15 9 14 16 12||Central midfielder|
+Mads Frøkjær-Jensen|DEN|1999-07-29|C|A|C|1 12 18 16* 17 16 12 13|g5|Attacking midfielder|
+Max Ejdum|DEN|2004-10-15|C|A|C|1 10 16 16 16 15 15 12||Midfielder|
+Emmanuel Dennis|NGA|1997-11-15|A||SCD|1 6 13 16 16 17* 13 10||Forward, winger|
+Filip Bundgaard|DEN|2004-07-03|A|C|DS|1 6 14 16 15 16* 10 12||Winger|
+Marcus Younis|AUS|2005-07-03|A||SD|1 7 14 16 14 17* 10 12||Winger|
+Olti Hyseni|KOS|2007-07-17|A||S|1 6 12 16 12 17 10 10||Left winger|
+Shō Fukuda|JPN|2001-03-23|A||C|1 7 11 14 16 16 13 13||Forward|
+Patrick Mortensen|DEN|1989-07-13|A||C|1 7 16 14 16* 8 18 17*||Striker|
+Jacob Ambæk|DEN|2008-03-28|A||C|1 5 10 12 15 14 14 10||Striker|
+Oskar Fenger|DEN|2008-03-07|A||C|1 5 10 12 13 15 13 9||Striker|

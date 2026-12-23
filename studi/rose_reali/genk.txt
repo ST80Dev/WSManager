@@ -1,0 +1,25 @@
+Tobias Lawal|AUT|2000-06-07|P|||16* 13 12 1 1 1 16 13||Goalkeeper|
+Tobe Leysen|BEL|2002-03-09|P|||14 12 11 1 1 1 15 12||Goalkeeper|
+Lucca Brughmans|BEL|2008-06-27|P|||12 11 11 1 1 1 13 11||Goalkeeper|R
+Matte Smets|BEL|2004-01-04|D||C|1 16 15 11 8 14 14 16||Centre-back,,  Defensive midfielder|
+Christiaan Ravych|BEL|2002-07-30|D||C|1 15 14 11 8 13 16 15||Defensive midfielder|
+Adrián Palacios|VEN|2004-06-07|D||C|1 15 12 10 7 14 16 13||Centre-back|
+Josue Kongolo|BEL|2006-04-13|D||C|1 14 12 11 7 14 15 12||Defender|
+Joris Kayembe|COD|1994-08-08|D|C|S|1 14 16 13 11 14 15 15||Left-back / Wing-back|
+Yaimar Medina|ECU|2004-11-05|D|C|S|1 14 16 14 11 17* 13 13||Midfielder|
+Ken Nkuba|BEL|2002-01-21|D||SD|1 13 14 13 9 16* 14 13||Forward|
+Kevin Amaro|URU|2004-03-03|D||D|1 16 11 13 9 16* 12 14||Right-back, right winger|
+Milan Roganović|MNE|2005-10-28|D||D|1 12 16 12 8 17 15 13||Right-back|
+Bryan Heynen|BEL|1997-02-06|C||C|1 16 17 16 15 11 14 18*||Defensive midfielder|S
+Ibrahima Sory Bangoura|GUI|2004-01-05|C||C|1 17 16 15 10 16 16 14||Midfielder|
+Nikolas Sattlberger|AUT|2004-01-18|C||C|1 17 16 15 9 14 15 15||Midfielder|
+Benjamin Tahirović|BIH|2003-03-03|C||C|1 16 17 15 10 10 17 14||Defensive midfielder|
+August De Wannemacker|BEL|2008-12-25|C||C|1 12 16 16 9 12 12 12||Midfielder|
+Daan Heymans|BEL|1999-06-15|C|A|C|1 11 17 18 16* 15 13 16||Attacking midfielder|
+Jeppe Erenbjerg|DEN|2000-04-29|A|C|SC|1 9 15 16 16 15 11 14||Midfielder, winger, forward|
+Junya Itō|JPN|1993-03-09|A|C|DS|1 9 16* 16 16 17* 10 15||Winger, forward|S
+Noah Adedeji-Sternberg|BEL|2005-06-19|A||SD|1 6 13 18 12 17* 11 12||Winger|
+Ayumu Yokoyama|JPN|2003-03-04|A||SD|1 7 12 15 16 17* 11 13||Forward, winger|
+Rafiu Durosinmi|NGA|2003-01-01|A||C|1 6 11 15 17* 15 18* 14|g9|Forward|
+Aaron Bibout|CMR|2004-09-03|A||C|1 5 10 12 16 17 16 13||Forward|
+Jerry Afriyie|GHA|2006-12-10|A||C|1 5 10 12 15 17 14 12||Striker|

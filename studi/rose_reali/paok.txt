@@ -1,0 +1,29 @@
+Jiří Pavlenka|CZE|1992-04-14|P|||15 15 11 1 1 1 16* 14|5|Goalkeeper|
+Antonis Tsiftsis|GRE|1999-07-21|P|||14 13 10 1 1 1 15 12|2 g1|Goalkeeper|
+Dimitrios Monastirlis|GRE|2004-03-22|P|||13 11 10 1 1 1 16 11|2 g1|Goalkeeper|R
+Diego Costa|BRA|1999-07-21|D||C|1 16 14 11 8 13 15 14|5|Centre-back|
+Giannis Michailidis|GRE|2000-02-18|D||C|1 16 14 11 8 13 16 14|7 g1|Centre-back|
+Pantelis Chatzidiakos|GRE|1997-01-18|D||C|1 16 14 11 8 13 15 14|2 g1|Centre-back|
+Aritz Elustondo|ESP|1994-03-28|D||CD|1 16 14 11 9 12 16 17*|4 g3|Defender|
+Jonjoe Kenny|ENG|1997-03-15|D|C|D|1 15 14 12 9 14 15 15|9|Right-back|
+Dimitris Giannoulis|GRE|1995-10-17|D|C|S|1 16 17 14 11 16* 11 14|3|Left back, left wing-back|
+Greg Taylor|SCO|1997-11-05|D|C|S|1 15 16 13 9 15 12 16*|2 g2|Left-back, Defensive midfielder|
+Abdul Rahman Baba|GHA|1994-07-02|D||S|1 15 15 13 9 15 14 12|6 g1|Left-back|
+Kristijan Jakić|CRO|1997-05-14|C|D|C|1 16* 15 14 13 16 17 16|4 g2|Defensive midfielder|
+Mady Camara|GUI|1997-02-28|C||C|1 15 15 16 12 16 16 13|0 g4|Central midfielder|
+Baptiste Santamaria|FRA|1995-03-09|C||C|1 18 17 15 10 12 16 15|2 g4|Central midfielder|
+Soualiho Meïté|FRA|1994-03-17|C||C|1 16 17 16 9 11 16* 12||Midfielder|
+Christos Zafeiris|GRE|2003-02-23|C||C|1 16 17 16 12 15 14 14|8|Central midfielder|
+Tom Louchet|FRA|2003-05-04|C|D|CD|1 15 15 15 11 16 14 13|1 g1|Central Midfielder|
+Ognjen Ugrešić|SRB|2006-07-15|C|A|C|1 11 16 17 12 16 12 12|3 g3|Midfielder|
+Dimitrios Pelkas|GRE|1993-10-26|C|A|CS|1 12 17* 18 18 14 12 14|6|Attacking midfielder / Winger|
+Andrija Živković|SRB|1996-07-11|A|C|DS|1 9 16* 17* 18 16 10 14|8+1 g9|Winger|S
+Kiril Despodov|BUL|1996-11-11|A|C|DS|1 8 15 16 16* 16 12 13|0|Winger|
+Taison|BRA|1988-01-13|A|C|SC|1 8 17 16* 15 11 11 15|4 g2|Left winger ,  Wide midfielder ,  Attacking midfielder|
+Taha Ali|SWE|1998-07-01|A|C|SD|1 6 16 17* 13 17* 10 11|3 g1|Winger|
+Shola Shoretire|ENG|2004-02-02|A|C|SD|1 7 14 16 16 16 10 12|2 g2|Attacking midfielder, winger|
+Dimitris Chatsidis|GRE|2006-06-14|A||SD|1 6 12 17 12 18 12 11|1 g4|Winger|
+Cherif Ndiaye|SEN|1996-01-23|A||C|1 6 13 14 18 12 18* 14|9 g6|Forward|
+Simon Banza|COD|1996-08-13|A||C|1 6 11 16 16* 16 17* 13|1 g3|Forward|
+Fyodor Chalov|RUS|1998-04-10|A||C|1 6 12 15 17 14 14 13||Striker|
+Anestis Mythou|GRE|2007-05-22|A||C|1 6 11 14 16 15 15 12|0 g4|Forward|

@@ -1,0 +1,26 @@
+Davy Roef|BEL|1994-02-06|P|||16 13 13 1 1 1 14 14||Goalkeeper|
+Tom Vandenberghe|BEL|1992-08-17|P|||14 12 9 1 1 1 15 13||Goalkeeper|
+Kjell Peersman|BEL|2004-05-21|P|||13 11 10 1 1 1 15 11||Goalkeeper|R
+Siebe Van der Heyden|BEL|1998-05-30|D||CS|1 16 15 11 8 12 16 14||Centre back|
+Maksim Paskotši|EST|2003-01-19|D||C|1 16 12 10 7 15 16 14||Centre-back|
+Christian Burgess|ENG|1991-10-07|D||C|1 17 15 10 8 8 17* 18*||Centre-back|
+Tiago Araújo|POR|2001-03-27|D|C|S|1 15 16 14 9 16* 13 13||Left back|
+Abdoul Ayinde|BFA|2005-07-17|D||S|1 15 11 12 6 16 14 12||Left-back|
+Matisse Samoise|BEL|2001-11-21|D|C|D|1 15 15 13 10 16 14 15||Midfielder|
+El Bachir Ngom|SEN|2000-05-12|D||D|1 14 11 11 6 16 14 12||Full-back|
+Pieter Gerkens|BEL|1995-08-13|C|D|C|1 16 14 13 11 11 16 16*||Defensive midfielder|
+Leonardo Lopes|POR|1998-11-30|C||C|1 16 16 15 10 12 15 13||Midfielder|
+Aimé Omgba|NED|2002-10-22|C||C|1 17 15 15 9 14 16 13||Midfielder|
+Mathias Delorge|BEL|2004-07-31|C||C|1 16 16 16 11 14 15 14||Midfielder|
+Abdelkahar Kadri|ALG|2000-06-24|C|A|C|1 12 17 17 12 16 12 13||Midfielder|
+László Bénes|SVK|1997-09-09|C|A|C|1 12 18 18 15* 12 14 13||Midfielder|
+Tibe De Vlieger|BEL|2005-11-05|C|A|C|1 11 17 16 11 15 14 13||Attacking midfielder|
+Mohammed El Âdfaoui|BEL|2008-02-28|C||C|1 15 14 13 8 13 14 11||Defensive midfielder|
+Momodou Sonko|SWE|2005-01-31|A|C|SD|1 8 13 17 14 18* 10 12||Forward|
+Michel-Ange Balikwisha|COD|2001-05-10|A|C|SD|1 7 14 16* 14 16 11 12||Forward|
+Kyrell Wilson|ENG|2004-12-01|A||DS|1 7 13 17 11 16* 11 12||Winger|
+Max Dean|ENG|2004-02-21|A||C|1 7 11 14 16 15 14 15||Striker|
+Hyllarion Goore|CIV|2005-10-24|A||C|1 6 11 14 14 17 15 12||ST|
+Josué Vergara|PAN|2007-07-25|A||C|1 6 10 13 13 16 13 12||Striker|
+Abubakar Abdullahi|NGA|2006-01-27|A||C|1 6 11 13 13 17 13 12||Forward|
+Ibrahima Cissé|SEN|2007-09-24|A||C|1 6 10 12 13 17 13 10||Forward|
