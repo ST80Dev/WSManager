@@ -30,6 +30,8 @@ var F={
   SUI:{p:"Svizzera",nome:"Coppa Svizzera",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.47,campo:1.24},
   SWE:{p:"Svezia",nome:"Coppa di Svezia",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.37,campo:1.23},
   EST:{p:"Estonia",nome:"Coppa d'Estonia",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.5,campo:1.15},
+  LTU:{p:"Lituania",nome:"Coppa di Lituania",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.3,campo:1.15},
+  LVA:{p:"Lettonia",nome:"Coppa di Lettonia",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.4,campo:1.15},
   AND:{p:"Andorra",nome:"Copa Constitució",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.3,campo:1.05},
   GIB:{p:"Gibilterra",nome:"Rock Cup",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.7,campo:1.02},
   ARG:{p:"Argentina",nome:"Copa Argentina",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.06,campo:1.31},

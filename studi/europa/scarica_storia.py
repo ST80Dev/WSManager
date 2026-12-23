@@ -13,8 +13,9 @@ VOCI={ # serie -> nomi possibili della voce, senza la stagione davanti
  "ARG1":["Argentine Primera División"],"USA1":["Major League Soccer season"],"DEN1":["Danish Superliga"],"GRE1":["Super League Greece","Alpha Ethniki"],"CZE1":["Czech First League"],
  "SCO1":["Scottish Premiership","Scottish Premier League"],"AUT1":["Austrian Football Bundesliga"],"CRO1":["Croatian Football League","Croatian First Football League","Prva HNL"],"SRB1":["Serbian SuperLiga"],
  "SUI1":["Swiss Super League"],"SWE1":["Allsvenskan"],
- "AND1":["Primera Divisió"],"GIB1":["Gibraltar Football League","Gibraltar National League","Gibraltar Premier Division"],"EST1":["Meistriliiga"]}
-SOLARE=("NOR","USA","SWE","EST") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
+ "AND1":["Primera Divisió"],"GIB1":["Gibraltar Football League","Gibraltar National League","Gibraltar Premier Division"],"EST1":["Meistriliiga"],
+ "LTU1":["A Lyga"],"LVA1":["Latvian Higher League"]}
+SOLARE=("NOR","USA","SWE","EST","LTU","LVA") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
 def api(p):
     u="https://en.wikipedia.org/w/api.php?"+urllib.parse.urlencode(p)
     for i in range(40):
