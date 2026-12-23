@@ -252,7 +252,10 @@ function errori(f,sq){var x=forzaDa(f);return [sq.attAbs-x.attAbs,sq.difAbs-x.di
 /* le stesse formazioni con morale neutro: la forza tarata è quella a morale 50 */
 function neutra(rosa){return {modulo:rosa.modulo,g:rosa.g.map(function(g){if(g.m===50&&g.c===undefined)return g;var c={};for(var k in g)c[k]=g[k];c.m=50;delete c.c;return c})}}
 /* ritocchi di +/-1 sui titolari finché la formazione migliore dà la forza voluta. a[] è condiviso con i giocatori veri. */
-function ritocca(rosa,sq,rng){livella(sq);
+/* giovani = vero: chi non ha più di GIOV anni non viene toccato, la sua crescita è sua. Se la squadra deve salire o scendere cambiano gli altri */
+var GIOV=24, SAZIO=94; /* da SAZIO-20 in su un giovane del computer cresce sempre meno: i ritocchi non lo frenano più */
+function ritocca(rosa,sq,rng,giovani){livella(sq);
+  function fermo(g){return giovani&&g.eta<=GIOV}
   var R=neutra(rosa),f=migliore(R),e=errori(f,sq),toccati={},blocco={},giro,fughe=0,top=1e9,cop;
   function norma(e){return e[0]*e[0]+e[1]*e[1]+e[2]*e[2]}
   function segna(){var n=norma(e);if(n<top){top=n;cop=R.g.map(function(x){return x.a.slice()})}} /* la mossa a caso può peggiorare: alla fine si torna al punto migliore */
@@ -260,7 +263,7 @@ function ritocca(rosa,sq,rng){livella(sq);
   for(giro=0;giro<900;giro++){
     var n0=norma(e);if(n0<0.02)break;
     var wa=0,wd=0,mosse=[];f.t.forEach(function(x){wa+=PA[x.p];wd+=PD[x.p]});
-    f.t.forEach(function(x){for(var j=0;j<8;j++){
+    f.t.forEach(function(x){if(fermo(x.g))return;for(var j=0;j<8;j++){
       if(TIPO[x.p][j]==="e"||TIPO[x.g.r][j]==="e")continue;
       for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=x.g.id+j+s;if(v<1||v>20||blocco[k])continue;
         var ea=e[0],ed=e[1],eq=e[2];
@@ -270,7 +273,7 @@ function ritocca(rosa,sq,rng){livella(sq);
       }}});
     if(!mosse.length){ /* bloccati perché ogni ritocco cambia gli undici: una mossa a caso dal punto migliore e si riprova */
       segna();if(n0<.06||fughe++>=(top>.25?40:8))break;torna();var y=f.t[Math.floor(rng()*f.t.length)].g,h=Math.floor(7*rng());
-      if(TIPO[y.r][h]!=="e")y.a[h]=lim(y.a[h]+(rng()<.5?1:-1),1,20);blocco={};f=migliore(R);e=errori(f,sq);continue}
+      if(TIPO[y.r][h]!=="e"&&!fermo(y))y.a[h]=lim(y.a[h]+(rng()<.5?1:-1),1,20);blocco={};f=migliore(R);e=errori(f,sq);continue}
     /* lontano dal bersaglio: mossa a caso tra le utili, per non caricare sempre le stesse caratteristiche; vicino: la migliore */
     var m;
     if(n0>1.5){var mn=Math.min.apply(null,mosse.map(function(q){return q.c}));var l=mosse.filter(function(q){return q.c===mn});m=l[Math.floor(rng()*l.length)]}
@@ -341,7 +344,9 @@ function mediaDi(l){return l.reduce(function(s,g){return s+valEsatto(g)},0)/Math
 /* sboccio (facoltativo) = funzione che dice quanto cresce un giovane, 1 = come gli altri: solo per la squadra dell'utente, la cui forza viene dalla rosa.
    In quel caso niente correzioni che tengono la rosa al suo livello, e i giovani arrivano dal vivaio, legato al livello storico del club (vivaio, in punti interni) */
 var VIVAIO=14, LOGORIO=1; /* il vivaio sta VIVAIO punti sotto l'undici tipico del club; LOGORIO = quanto perde ognuno in un anno: senza, una rosa lasciata a sé migliorerebbe da sola */
-function invecchia(rosa,rng,sboccio,vivaio){livella(forzaDa(migliore(neutra(rosa))));
+/* dote (facoltativa) = riuscita nascosta del giovane, per le squadre del computer. extra = quanto la squadra guadagna o perde, in punti interni, perché i suoi titolari giovani
+   sono cresciuti più o meno del previsto: in media zero, quindi i livelli delle leghe non si spostano */
+function invecchia(rosa,rng,sboccio,vivaio,dote){var extra=0;livella(forzaDa(migliore(neutra(rosa))));
   var out={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:[]},B=rosa.b===1,via=[],nuovi=[],rm=mediaDi(rosa.g);if(B)out.b=1;
   /* senza correzione ricambi e ritocchi appiattiscono la rosa negli anni: se i titolari si somigliano troppo, i forti crescono un po' di più e i deboli un po' meno */
   var ti={},tt=migliore(rosa).t.map(function(x){ti[x.g.id]=1;return valEsatto(x.g)}),tm=tt.reduce(function(a,b){return a+b},0)/tt.length;
@@ -350,7 +355,8 @@ function invecchia(rosa,rng,sboccio,vivaio){livella(forzaDa(migliore(neutra(rosa
     var g=copia(g0);g.eta++;g.m=Math.round(50+(g.m-50)*0.5);
     var e=g.r==="P"?g.eta-3:g.eta;
     if(rng()<(B?(g.eta>=25?1:g.eta>=23?.6:0):ritiro(e))){via.push(g0);return} /* nelle squadre B chi cresce va altrove */
-    var v0=valEsatto(g0),d=SC(v0)*(curva(e)*(sboccio&&g.eta<=24?sboccio(g0):1)-(sboccio?LOGORIO:0)+2.2*gauss(rng))+(sboccio?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-10.5*S1-v0,-10,10)); /* le riserve restano a distanza costante */
+    var v0=valEsatto(g0),caso=2.2*gauss(rng),suo=dote&&g.eta<=GIOV,k=g.eta>GIOV?1:sboccio?sboccio(g0):dote?dote(g0)*lim((SAZIO-v0)/20,.1,1):1,d=SC(v0)*(curva(e)*k-(sboccio?LOGORIO:0)+caso)+(sboccio||suo?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-10.5*S1-v0,-10,10)); /* le riserve restano a distanza costante */
+    if(suo&&ti[g0.id])extra+=SC(v0)*(curva(e)*(k-1)+caso)/11/COMP;
     for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"){var x=d/5*(d<0?USURA[j]:1);g.a[j]=lim(Math.floor(g.a[j]+x+rng()),1,20)}
     if(rng()<0.15)g.a[CRT]=lim(g.a[CRT]+(g.eta<30||rng()<.5?1:-1),1,20); /* il Carattere matura piano */
     if(v0>=74&&g.eta<=28&&!completo(g)&&rng()<0.10){ /* qualche campione giovane diventa completo */
@@ -364,14 +370,14 @@ function invecchia(rosa,rng,sboccio,vivaio){livella(forzaDa(migliore(neutra(rosa
   });
   via.forEach(function(g){var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng)),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
   out.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)});
-  return {rosa:out,ritirati:via,giovani:nuovi};
+  return {rosa:out,ritirati:via,giovani:nuovi,extra:extra};
 }
 /* porta la rosa alla nuova forza della squadra: da 1 a 4 cambi, poi piccoli ritocchi a tutti.
    Restituisce {rosa,partiti,arrivati,errore}; la rosa ricevuta non viene modificata. */
 /* di che cosa ha bisogno la rosa per arrivare alla forza sq: livello dell'undici, ampiezza, distacco delle riserve e punti da guadagnare in ogni ruolo */
 function bisogno(rosa,sq){var base=livella(sq),e=errori(migliore(neutra(rosa)),sq),q={};RUOLI.forEach(function(r){q[r]=quota(r,e[0],e[1])});return {base:base,amp:SD_TIT,ris:RIS,s1:S1,q:q,e:(e[0]+e[1])/2}}
 /* cambi = numero di sostituzioni con giocatori inventati; se manca si decide qui. Con il mercato vero (mercato.js) è 0: restano solo i ritocchi */
-function riallinea(rosa,sq,rng,cambi){
+function riallinea(rosa,sq,rng,cambi,giovani){
   var R={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:rosa.g.map(copia)},partiti=[],arrivati=[];if(rosa.b===1)R.b=1;
   var base=livella(sq);
   var e=errori(migliore(neutra(R)),sq),k=Math.min(4,1+Math.floor((Math.abs(e[0])+Math.abs(e[1]))/2/6+rng()));if(cambi!==undefined)k=cambi;
@@ -391,10 +397,10 @@ function riallinea(rosa,sq,rng,cambi){
   /* il resto della distanza, un po' a tutti: +/-1 su alcune caratteristiche a caso */
   for(i=0;i<3;i++){
     e=errori(migliore(neutra(R)),sq);if(Math.abs(e[0])+Math.abs(e[1])<3)break;
-    R.g.forEach(function(g){var q=quota(g.r,e[0],e[1])/5;for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"&&rng()<Math.abs(q)%1)g.a[j]=lim(g.a[j]+(q>0?1:-1)*Math.ceil(Math.abs(q)),1,20)});
+    R.g.forEach(function(g){if(giovani&&g.eta<=GIOV)return;var q=quota(g.r,e[0],e[1])/5;for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"&&rng()<Math.abs(q)%1)g.a[j]=lim(g.a[j]+(q>0?1:-1)*Math.ceil(Math.abs(q)),1,20)});
   }
   R.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)}); /* prima dei ritocchi: a pari valore gli undici dipendono dall'ordine */
-  var err=ritocca(R,sq,rng);
+  var err=ritocca(R,sq,rng,giovani);
   return {rosa:R,partiti:partiti,arrivati:arrivati,errore:err};
 }
 /* rose salvate prima di lati e secondo reparto, con 20 giocatori: ricevono ciò che manca e si ritarano sulla forza della squadra.

@@ -89,8 +89,6 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
 - Budget annuo previsto, con gli stadi veri e le quote alzate: Real 100 milioni, Inter 79, Juventus 66, Bologna 30, Lecce 17, Bari 4,5, Modena 4,2, Crewe 1,3, Tre Fiori 108 mila. In cassa all'inizio il 55%.
 
 ## Da risolvere
-- Oggi `invecchia` (`src/rosa.js`) fa crescere i giovani solo per età e caso: minuti e rendimento non contano.
-- Oggi `riallinea` (`src/rosa.js`) riporta ogni anno la rosa alla forza della squadra con cambi automatici. Per la squadra dell'utente va invertito: la forza deve venire dalla rosa, altrimenti gli acquisti si annullano. Da concordare con la sessione principale.
 - I 100 mila posti con i prezzi di prova rendono oltre 120 milioni l'anno, contro circa 14 di un club tipico di Serie A: abbassare i prezzi giusti dei top club o alzarne i costi di gestione.
 - Entrate della Serie C e delle altre leghe: misurate solo Premier, Serie A, Serie B, League Two e San Marino.
 
