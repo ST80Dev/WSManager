@@ -14,7 +14,10 @@ var LIV=[-26,39.7,55.1,74.8,84.7],QUOTA=[26e3,.45e6,2.6e6,16e6,38e6],P3=[4,7,11,
 /* tifosi di partenza dal blasone */
 var BX=[-60,-26,0,20,40,47,60,71,80,90,100],BY=[500,800,1500,2200,4500,7500,14000,25000,40000,68000,88000];
 var NEOP=[.6,.8,1],INT={1:.05,2:.10},TETTO=70000;
-var EU={CL:{FC:3e6,vit:.5e6,OT:2e6,QF:3e6,SF:4e6,FI:4e6,v:5e6},EL:{FC:1e6,vit:.2e6,OT:.8e6,QF:1.2e6,SF:1.6e6,FI:1.6e6,v:2.2e6},CO:{FC:.4e6,vit:.1e6,OT:.3e6,QF:.5e6,SF:.6e6,FI:.7e6,v:.9e6}},PREL=2e4,TPREL=["Q1","Q2","Q3","PO"];
+var EU={CL:{FC:3e6,vit:.5e6,OT:2e6,QF:3e6,SF:4e6,FI:4e6,v:5e6},EL:{FC:1e6,vit:.2e6,OT:.8e6,QF:1.2e6,SF:1.6e6,FI:1.6e6,v:2.2e6},CO:{FC:.4e6,vit:.1e6,OT:.3e6,QF:.5e6,SF:.6e6,FI:.7e6,v:.9e6}};
+/* coppe degli altri continenti: premi in proporzione a quelli europei (stima) */
+[["LIB","EL",1.2],["SUD","CO",1.3],["ACL","EL",1.2],["AC2","CO",1],["CNC","CO",1.3]].forEach(function(x){var o=EU[x[0]]={};for(var k in EU[x[1]])o[k]=Math.round(EU[x[1]][k]*x[2])});
+var PREL=2e4,TPREL=["Q1","Q2","Q3","PO"];
 var VOCI=[["quota","Quota della società"],["big","Biglietti"],["neg","Negozi"],["spo","Sponsor e suite"],["pre","Premi"],["ces","Cessioni"],["pst","Prestito"],["ges","Costi di gestione"],["acq","Acquisti"],["lav","Lavori allo stadio"],["rat","Rate del prestito"]];
 function lim(x,a,b){return x<a?a:x>b?b:x}
 function log(x,X,Y){var n=X.length-1,i=0;if(x<=X[0])return Y[0];if(x>=X[n])return Y[n];while(x>X[i+1])i++;return Y[i]*Math.pow(Y[i+1]/Y[i],(x-X[i])/(X[i+1]-X[i]))}
@@ -102,6 +105,7 @@ function aggiorna(W,LEGHE){
 function coppa(F,x,P){
   var m=x.eu,p=m&&EU[m.c];if(!p)return;
   if(m.t==="FC"){if(x.e==="v")muovi(F,"pre",p.vit);if(!P.some(function(y){return y.eu&&y.eu.c===m.c&&y.eu.t==="FC"&&y.slot<x.slot}))muovi(F,"pre",p.FC);return}
+  if(/^G\d$/.test(m.t)){if(x.e==="v")muovi(F,"pre",p.vit);if(m.t==="G1")muovi(F,"pre",p.FC);return}
   if(m.leg===2){if(x.passa&&TPREL.indexOf(m.t)>=0)muovi(F,"pre",PREL);return}
   if(TPREL.indexOf(m.t)>=0){if(x.passa)muovi(F,"pre",PREL);return}
   if(p[m.t])muovi(F,"pre",p[m.t]);if(m.t==="FI"&&x.passa)muovi(F,"pre",p.v);
@@ -110,9 +114,9 @@ function coppa(F,x,P){
 function chiudi(W,LEGHE,fine,meglio){
   aggiorna(W,LEGHE);var F=W.mio.fin,q=squadra(W);if(!F||!q)return;
   var Z=.3125*quotaLega(LEGHE[q.id]),n=W.leghe[q.id].teams.length,p=fine.pos,c=fine.cn,v=c&&c.v&&c.t==="FI";
-  var x=p===1?1:p===2?.7:p===3?.5:p===4?.4:p<=n/2?.2:0;if(fine.sale)x=Math.max(x,.8);
+  var x=p===1||fine.camp?1:p===2?.7:p===3?.5:p===4?.4:p<=n/2?.2:0;if(fine.sale)x=Math.max(x,.8);
   if(c)x+=v?.3:{FI:.12,SF:.05}[c.t]||0;muovi(F,"pre",x*Z);
-  var t=.2*(meglio-.5)+(fine.sale?.2:0)-(fine.scende?.12:0)+(p===1?.06:0)+(v?.03:0),e=fine.eu;if(e)t+=e.v&&e.t==="FI"?.12:{FI:.08,SF:.06,QF:.04,OT:.03,FC:.02}[e.t]||0;
+  var t=.2*(meglio-.5)+(fine.sale?.2:0)-(fine.scende?.12:0)+(p===1?.06:0)+(v?.03:0),e=fine.eu;if(e)t+=e.v&&e.t==="FI"?.12:{FI:.08,SF:.06,QF:.04,OT:.03,FC:.02,GI:.02}[e.t]||0;
   F.T=Math.max(200,Math.round(F.T*(1+Math.min(.2,t))));F.sal=fine.sale?-1:fine.scende?2:F.sal;
 }
 /* annata nuova, dopo World.prossima */

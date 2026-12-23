@@ -1184,6 +1184,606 @@ Al-Okhdood,34,9,6,19,33,52
 Abha,34,9,5,20,38,87
 Al-Tai,34,8,7,19,34,64
 Al-Hazem,34,4,12,18,34,76`,
+CZE_1_27:`Slavia Praha,18,13,4,1,43,12
+Slovan Liberec,18,11,4,3,26,13
+Mladá Boleslav,18,9,6,3,29,20
+Sparta Praha,18,8,4,6,33,22
+Teplice,18,8,4,6,31,29
+Viktoria Plzeň,17,7,6,4,34,25
+Sigma Olomouc,18,8,3,7,28,27
+Jablonec,17,8,3,6,20,22
+Bohemians 1905,17,7,5,5,22,19
+Zbrojovka Brno,18,7,5,6,20,24
+Hradec Králové,18,6,3,9,22,26
+Pardubice,18,5,4,9,21,24
+Baník Ostrava,18,5,2,11,18,33
+Artis Brno,18,4,4,10,23,37
+Slovácko,18,4,4,10,21,35
+Zlín,17,0,3,14,12,35`,
+CZE_1_26:`Slavia Praha,30,21,8,1,63,23
+Sparta Praha,30,19,6,5,60,33
+Viktoria Plzeň,30,15,8,7,50,34
+Jablonec,30,15,6,9,41,33
+Hradec Králové,30,14,7,9,43,34
+Slovan Liberec,30,12,10,8,43,30
+Sigma Olomouc,30,12,7,11,34,34
+Pardubice,30,11,8,11,39,46
+Karviná,30,12,3,15,43,51
+Bohemians 1905,30,10,6,14,26,35
+Mladá Boleslav,30,8,11,11,44,52
+Zlín,30,9,7,14,37,48
+Teplice,30,6,11,13,29,38
+Dukla Prague,30,4,11,15,20,42
+Slovácko,30,5,8,17,26,45
+Baník Ostrava,30,5,7,18,25,45`,
+CZE_1_25:`Slavia Praha,30,25,3,2,61,11
+Viktoria Plzeň,30,20,5,5,59,28
+Baník Ostrava,30,20,4,6,52,26
+Sparta Praha,30,19,5,6,56,33
+Jablonec,30,15,6,9,47,25
+Sigma Olomouc,30,12,7,11,46,41
+Slovan Liberec,30,11,9,10,45,31
+Karviná,30,11,8,11,40,52
+Hradec Králové,30,11,7,12,33,31
+Mladá Boleslav,30,9,7,14,40,40
+Bohemians 1905,30,8,10,12,32,42
+Teplice,30,9,7,14,32,42
+Slovácko,30,7,9,14,25,51
+Dukla Prague,30,5,9,16,23,47
+Pardubice,30,4,7,19,22,49
+Dynamo České Budějovice,30,0,5,25,14,78`,
+CZE_1_24:`Sparta Praha,30,24,4,2,70,26
+Slavia Praha,30,22,6,2,62,23
+Viktoria Plzeň,30,19,5,6,67,33
+Baník Ostrava,30,13,6,11,48,39
+Mladá Boleslav,30,12,8,10,50,46
+Slovácko,30,11,8,11,39,40
+Slovan Liberec,30,10,10,10,46,46
+Sigma Olomouc,30,10,7,13,40,45
+Hradec Králové,30,9,10,11,32,38
+Teplice,30,9,9,12,31,40
+Bohemians 1905,30,8,11,11,29,40
+Jablonec,30,6,12,12,35,45
+Pardubice,30,7,7,16,29,42
+Karviná,30,6,7,17,30,52
+Zlín,30,5,10,15,36,61
+Dynamo České Budějovice,30,6,6,18,34,62`,
+GRE_1_27:`Panathinaikos,15,14,0,1,35,7
+Olympiacos,14,11,2,1,30,8
+AEK Athens,14,10,3,1,34,8
+PAOK,15,9,1,5,30,19
+OFI,15,8,3,4,20,16
+Aris,15,8,2,5,19,22
+Kifisia,15,6,4,5,25,25
+Kalamata,15,5,4,6,22,25
+Panetolikos,15,5,0,10,12,30
+Iraklis,15,3,4,8,18,27
+Levadiakos,15,1,6,8,9,21
+Asteras Tripolis,15,1,6,8,12,26
+Atromitos,15,1,4,10,13,26
+Volos,15,0,5,10,9,28`,
+GRE_1_26:`AEK Athens,26,18,6,2,49,17
+Olympiacos,26,17,7,2,45,11
+PAOK,26,17,6,3,52,17
+Panathinaikos,26,14,7,5,44,26
+Levadiakos,26,12,6,8,51,37
+OFI,26,10,2,14,34,45
+Volos,26,9,4,13,26,38
+Aris,26,6,12,8,20,27
+Atromitos,26,7,8,11,26,30
+Kifisia,26,6,9,11,32,42
+Panetolikos,26,7,5,14,24,38
+AEL,26,4,11,11,22,39
+Panserraikos,26,4,5,17,16,55
+Asteras Tripolis,26,3,8,15,22,41`,
+GRE_1_25:`Olympiacos,26,18,6,2,45,16
+AEK Athens,26,16,5,5,44,16
+Panathinaikos,26,14,8,4,31,22
+PAOK,26,14,4,8,51,26
+Aris,26,12,6,8,31,28
+OFI,26,10,6,10,37,38
+Atromitos,26,10,5,11,32,32
+Asteras Tripolis,26,10,5,11,27,29
+Panetolikos,26,9,6,11,20,22
+Levadiakos,26,6,10,10,30,34
+Panserraikos,26,8,4,14,30,47
+Volos,26,6,4,16,20,42
+Kallithea,26,4,9,13,24,40
+Lamia,26,3,6,17,14,44`,
+GRE_1_24:`PAOK,26,19,3,4,66,21
+AEK Athens,26,17,8,1,60,25
+Olympiacos,26,18,3,5,58,24
+Panathinaikos,26,17,5,4,62,21
+Aris,26,12,6,8,39,29
+Lamia,26,9,7,10,35,44
+Asteras Tripolis,26,9,4,13,36,46
+Atromitos,26,6,10,10,29,44
+Panserraikos,26,6,9,11,28,45
+OFI,26,5,10,11,26,44
+Kifisia,26,4,9,13,31,56
+Panetolikos,26,4,8,14,26,46
+Volos,26,4,7,15,24,52
+PAS Giannina,26,3,9,14,25,48`,
+AUT_1_27:`Rapid Wien,16,14,0,2,49,12
+Red Bull Salzburg,16,10,5,1,42,14
+LASK,16,11,2,3,38,18
+Sturm Graz,16,7,4,5,27,21
+Hartberg,16,7,3,6,30,23
+Ried,16,6,5,5,27,29
+Altach,16,6,1,9,19,28
+WSG Tirol,16,4,4,8,19,27
+Austria Wien,16,4,2,10,17,29
+Austria Lustenau,16,4,2,10,19,43
+Grazer AK,16,3,4,9,14,39
+Wolfsberger AC,16,2,4,10,17,35`,
+AUT_1_26:`Sturm Graz,22,12,2,8,33,26
+Red Bull Salzburg,22,10,7,5,42,26
+LASK,22,11,4,7,32,30
+Austria Wien,22,11,3,8,34,30
+Rapid Wien,22,9,6,7,26,25
+Hartberg,22,8,9,5,29,24
+WSG Tirol,22,8,7,7,31,30
+Altach,22,7,8,7,22,23
+Ried,22,8,4,10,26,30
+Wolfsberger AC,22,7,5,10,31,32
+Grazer AK,22,4,8,10,22,36
+Blau-Weiß Linz,22,4,3,15,20,36`,
+AUT_1_25:`Sturm Graz,22,14,4,4,51,28
+Austria Wien,22,14,4,4,36,19
+Red Bull Salzburg,22,10,8,4,33,22
+Wolfsberger AC,22,11,3,8,44,30
+Rapid Wien,22,9,7,6,32,24
+Blau-Weiß Linz,22,10,3,9,30,29
+LASK,22,9,4,9,32,33
+Hartberg,22,6,8,8,24,31
+Austria Klagenfurt,22,5,6,11,22,44
+WSG Tirol,22,4,7,11,20,31
+Altach,22,3,7,12,20,35
+Grazer AK,22,3,7,12,27,45`,
+AUT_1_24:`Red Bull Salzburg,22,15,5,2,45,12
+Sturm Graz,22,13,7,2,37,15
+LASK,22,9,8,5,26,18
+Hartberg,22,9,7,6,33,28
+Austria Klagenfurt,22,8,10,4,29,27
+Rapid Wien,22,8,9,5,38,21
+Austria Wien,22,9,6,7,25,22
+Wolfsberger AC,22,8,6,8,29,32
+Altach,22,4,7,11,17,30
+Blau-Weiß Linz,22,4,7,11,22,38
+WSG Tirol,22,4,2,16,20,42
+Austria Lustenau,22,2,4,16,13,49`,
+SCO_1_27:`Rangers,18,14,3,1,37,15
+Celtic,18,14,1,3,44,16
+Heart of Midlothian,18,11,2,5,50,28
+Falkirk,19,7,6,6,26,21
+Dundee United,18,7,5,6,26,30
+St Johnstone,18,5,6,7,29,35
+St Mirren,19,6,3,10,22,38
+Motherwell,19,5,5,9,22,28
+Dundee,19,6,2,11,22,35
+Hibernian,18,5,3,10,22,30
+Aberdeen,19,5,3,11,22,32
+Kilmarnock,19,5,3,11,24,38`,
+SCO_1_26:`Celtic,38,26,4,8,73,41
+Heart of Midlothian,38,24,8,6,67,34
+Rangers,38,20,12,6,76,43
+Motherwell,38,16,13,9,59,36
+Hibernian,38,15,12,11,58,44
+Falkirk,38,14,7,17,50,62
+Dundee United,38,10,15,13,49,60
+Dundee,38,11,9,18,42,61
+Aberdeen,38,11,7,20,40,55
+Kilmarnock,38,10,10,18,50,68
+St Mirren,38,8,10,20,30,55
+Livingston,38,2,15,21,40,75`,
+SCO_1_25:`Celtic,38,29,5,4,112,26
+Rangers,38,22,9,7,80,41
+Hibernian,38,15,13,10,62,50
+Dundee United,38,15,8,15,45,54
+Aberdeen,38,15,8,15,48,61
+Heart of Midlothian,38,15,7,16,52,47
+St Mirren,38,14,8,16,53,59
+Motherwell,38,14,7,17,46,63
+Kilmarnock,38,12,8,18,45,64
+Dundee,38,11,8,19,57,77
+Ross County,38,9,10,19,37,65
+St Johnstone,38,9,5,24,38,68`,
+SCO_1_24:`Celtic,38,29,6,3,95,30
+Rangers,38,27,4,7,87,32
+Heart of Midlothian,38,20,8,10,54,42
+Kilmarnock,38,14,14,10,46,44
+Aberdeen,38,12,12,14,48,52
+St Mirren,38,13,8,17,46,52
+Hibernian,38,11,13,14,52,59
+Motherwell,38,10,13,15,56,59
+Dundee,38,10,12,16,49,68
+St Johnstone,38,8,11,19,29,54
+Ross County,38,8,11,19,38,67
+Livingston,38,5,10,23,29,70`,
+DEN_1_27:`Midtjylland,17,11,6,0,34,18
+København,17,10,4,3,31,19
+Viborg,17,10,3,4,28,15
+Nordsjælland,17,7,6,4,32,20
+Brøndby,17,7,3,7,26,26
+OB,17,6,6,5,22,23
+AGF,17,5,7,5,26,24
+Horsens,17,5,5,7,28,27
+Randers,17,4,4,9,17,29
+Silkeborg,17,3,6,8,20,33
+Lyngby,17,2,6,9,22,35
+Sønderjyske,17,2,4,11,21,38`,
+DEN_1_26:`AGF,22,15,5,2,46,23
+Midtjylland,22,13,7,2,58,23
+Sønderjyske,22,10,6,6,34,28
+Brøndby,22,10,4,8,31,22
+Viborg,22,10,3,9,37,35
+Nordsjælland,22,10,1,11,37,39
+København,22,8,5,9,35,34
+OB,22,7,6,9,36,46
+Randers,22,7,5,10,22,27
+Fredericia,22,7,3,12,30,49
+Silkeborg,22,5,4,13,24,45
+Vejle,22,3,5,14,26,45`,
+DEN_1_25:`Midtjylland,22,14,3,5,42,27
+København,22,11,8,3,38,24
+AGF,22,9,9,4,42,23
+Randers,22,9,8,5,39,28
+Nordsjælland,22,10,5,7,39,36
+Brøndby,22,8,9,5,42,32
+Silkeborg,22,8,9,5,38,29
+Viborg,22,7,7,8,38,39
+AaB,22,5,6,11,23,41
+Lyngby,22,3,9,10,15,26
+Sønderjyske,22,4,5,13,26,51
+Vejle,22,3,4,15,24,50`,
+DEN_1_24:`Midtjylland,22,15,3,4,43,23
+Brøndby,22,14,5,3,44,20
+København,22,14,3,5,45,23
+Nordsjælland,22,10,7,5,35,21
+AGF,22,9,9,4,26,21
+Silkeborg,22,8,3,11,28,32
+OB,22,6,6,10,25,32
+Lyngby,22,6,5,11,27,39
+Viborg,22,6,5,11,24,37
+Randers,22,5,8,9,23,37
+Vejle,22,4,7,11,19,26
+Hvidovre,22,2,5,15,17,45`,
+CRO_1_27:`Dinamo Zagreb,18,14,1,3,49,19
+Hajduk Split,17,11,2,4,34,17
+Osijek,18,9,2,7,28,28
+Rijeka,18,8,4,6,28,24
+Varaždin,18,6,6,6,23,20
+Istra 1961,17,6,4,7,29,28
+Slaven Belupo,17,6,1,10,23,34
+Rudeš,17,6,1,10,20,36
+Lokomotiva,18,4,4,10,21,32
+Gorica,18,3,5,10,14,31`,
+CRO_1_26:`Dinamo Zagreb,36,27,5,4,93,28
+Hajduk Split,36,20,8,8,61,36
+Varaždin,36,15,9,12,47,46
+Rijeka,36,14,11,11,49,36
+Lokomotiva,36,10,14,12,40,52
+Istra 1961,36,12,7,17,39,50
+Gorica,36,11,8,17,40,48
+Slaven Belupo,36,10,11,15,46,61
+Osijek,36,8,11,17,27,49
+Vukovar 1991,36,6,10,20,37,73`,
+CRO_1_25:`Dinamo Zagreb,36,19,8,9,69,41
+Rijeka,36,18,11,7,49,21
+Hajduk Split,36,17,12,7,49,34
+Varaždin,36,11,16,9,28,24
+Istra 1961,36,11,15,10,39,42
+Slaven Belupo,36,13,9,14,42,45
+Osijek,36,11,9,16,46,52
+Lokomotiva,36,10,9,17,45,54
+Gorica,36,9,10,17,29,51
+Šibenik,36,7,9,20,28,60`,
+CRO_1_24:`Dinamo Zagreb,36,25,7,4,67,30
+Rijeka,36,23,5,8,69,30
+Hajduk Split,36,21,5,10,54,26
+Osijek,36,16,9,11,62,43
+Lokomotiva,36,12,15,9,52,45
+Varaždin,36,10,12,14,39,47
+Gorica,36,11,8,17,35,50
+Istra 1961,36,10,11,15,36,54
+Slaven Belupo,36,9,6,21,43,69
+Rudeš,36,1,6,29,22,85`,
+SRB_1_27:`Stella Rossa,18,17,1,0,46,6
+Vojvodina,18,12,2,4,39,18
+Železničar,18,12,2,4,32,15
+IMT,18,8,5,5,22,15
+Čukarički,18,8,4,6,27,26
+Radnički 1923,18,8,2,8,28,26
+Radnik,18,7,5,6,22,22
+Novi Pazar,18,7,4,7,20,21
+Partizan,18,7,2,9,30,29
+Mladost Lučani,18,4,6,8,13,30
+OFK Beograd,18,3,5,10,18,31
+Radnički Niš,18,4,2,12,14,30
+Mačva,18,3,4,11,15,34
+Zemun,18,2,4,12,11,34`,
+SRB_1_26:`Stella Rossa,30,24,3,3,87,23
+Vojvodina,30,19,5,6,55,29
+Partizan,30,19,4,7,62,39
+Železničar,30,15,6,9,42,30
+Novi Pazar,30,13,8,9,38,37
+OFK Beograd,30,10,10,10,39,39
+Čukarički,30,10,10,10,42,43
+Radnik,30,10,9,11,37,35
+IMT,30,10,7,13,35,49
+Radnički 1923,30,8,12,10,32,37
+Javor,30,8,10,12,29,39
+TSC,30,8,10,12,26,35
+Radnički Niš,30,9,6,15,36,42
+Mladost Lučani,30,7,11,12,23,46
+Spartak Subotica,30,4,9,17,34,55
+Napredak,30,2,8,20,26,65`,
+SRB_1_25:`Stella Rossa,30,28,2,0,106,22
+Partizan,30,18,9,3,58,29
+OFK Beograd,30,13,7,10,40,39
+Radnički 1923,30,13,6,11,47,40
+Vojvodina,30,11,9,10,48,40
+Mladost Lučani,30,11,9,10,32,35
+TSC,30,12,5,13,47,44
+Novi Pazar,30,11,7,12,46,54
+Čukarički,30,10,9,11,37,40
+IMT,30,10,7,13,37,46
+Železničar,30,9,8,13,37,37
+Napredak,30,9,8,13,29,40
+Spartak Subotica,30,8,10,12,26,40
+Radnički Niš,30,8,8,14,40,59
+Tekstilac Odžaci,30,9,4,17,25,52
+Jedinstvo Ub,30,4,4,22,22,60`,
+SRB_1_24:`Stella Rossa,30,25,2,3,77,22
+Partizan,30,22,4,4,66,35
+TSC,30,17,9,4,57,29
+Vojvodina,30,14,8,8,49,42
+Radnički 1923,30,16,2,12,46,46
+Čukarički,30,13,9,8,44,33
+Mladost Lučani,30,11,7,12,30,40
+Napredak,30,11,6,13,31,39
+Novi Pazar,30,10,6,14,35,40
+Spartak Subotica,30,10,4,16,29,44
+Radnički Niš,30,9,6,15,33,40
+IMT,30,9,5,16,34,47
+Javor,30,9,4,17,28,45
+Voždovac,30,7,9,14,38,48
+Železničar,30,7,5,18,34,59
+Radnik,30,3,8,19,19,41`,
+ARG_1_27:`Boca Juniors,32,17,12,3,46,23
+Rosario Central,32,18,8,6,46,28
+Argentinos Juniors,32,17,9,6,37,27
+Independiente Rivadavia,32,16,9,7,50,39
+Gimnasia La Plata,32,17,6,9,44,39
+Vélez Sarsfield,32,14,14,4,43,29
+River Plate,32,17,4,11,43,26
+Instituto,32,16,7,9,43,32
+Lanús,32,13,11,8,37,27
+Belgrano,32,13,10,9,34,28
+Estudiantes,32,13,8,11,40,29
+Barracas Central,32,12,11,9,32,28
+Defensa y Justicia,32,12,11,9,39,36
+Independiente,32,12,11,9,39,36
+Huracán,32,11,11,10,31,29
+Unión,32,11,9,12,48,44
+Gimnasia de Mendoza,32,11,8,13,32,39
+San Lorenzo,32,10,11,11,23,30
+Sarmiento,32,12,4,16,36,44
+Tigre,32,9,12,11,34,31
+Talleres,32,10,9,13,34,36
+Newell's Old Boys,32,8,14,10,31,40
+Racing Club,32,9,9,14,33,39
+Platense,32,8,12,12,28,35
+Banfield,32,8,9,15,35,44
+Atlético Tucumán,32,7,11,14,31,37
+Central Córdoba,32,6,9,17,23,47
+Deportivo Riestra,32,3,14,15,16,31
+Aldosivi,32,3,10,19,22,45
+Estudiantes Río Cuarto,32,3,5,24,15,47`,
+ARG_1_26:`Rosario Central,32,18,12,2,40,16
+Boca Juniors,32,18,8,6,52,23
+Argentinos Juniors,32,16,9,7,42,22
+River Plate,32,14,11,7,41,24
+Racing Club,32,16,5,11,42,29
+Deportivo Riestra,32,13,13,6,32,19
+San Lorenzo,32,13,12,7,27,21
+Lanús,32,13,11,8,33,24
+Tigre,32,13,10,9,32,25
+Barracas Central,32,12,13,7,39,35
+Independiente,32,12,11,9,37,25
+Huracán,32,12,11,9,29,27
+Independiente Rivadavia,32,10,13,9,34,34
+Central Córdoba,32,10,12,10,38,33
+Estudiantes,32,11,9,12,35,37
+Vélez Sarsfield,32,11,7,14,26,34
+Unión,32,9,12,11,31,30
+Defensa y Justicia,32,10,8,14,32,41
+Gimnasia La Plata,32,11,5,16,23,34
+Belgrano,32,7,16,9,26,34
+Banfield,32,9,8,15,29,40
+Platense,32,8,11,13,25,36
+Sarmiento,32,7,14,11,24,36
+Talleres,32,7,13,12,20,27
+Atlético Tucumán,32,10,4,18,34,43
+Instituto,32,8,10,14,25,37
+Newell's Old Boys,32,8,9,15,25,38
+Aldosivi,32,9,6,17,31,46
+Godoy Cruz,32,4,17,11,19,37
+San Martín de San Juan,32,6,10,16,18,34`,
+ARG_1_25:`Vélez Sarsfield,41,21,13,7,52,29
+Talleres,41,19,15,7,58,43
+River Plate,41,18,16,7,64,31
+Racing Club,41,21,7,13,66,41
+Boca Juniors,41,18,13,10,50,35
+Godoy Cruz,41,17,13,11,47,34
+Estudiantes,41,16,15,10,55,43
+Independiente,41,15,18,8,39,27
+Huracán,41,16,14,11,40,30
+Unión,41,16,12,13,43,40
+Lanús,41,15,14,12,48,45
+Defensa y Justicia,41,14,16,11,44,46
+Platense,41,14,15,12,30,32
+Argentinos Juniors,41,15,11,15,47,42
+Instituto,41,15,8,18,50,48
+Atlético Tucumán,41,12,14,15,36,50
+Belgrano,41,11,16,14,52,53
+Barracas Central,41,11,16,14,35,48
+Newell's Old Boys,41,13,10,18,35,50
+Gimnasia La Plata,41,13,9,19,39,46
+Deportivo Riestra,41,11,15,15,34,43
+Rosario Central,41,12,11,18,37,48
+Independiente Rivadavia,41,12,10,19,36,50
+San Lorenzo,41,10,15,16,30,40
+Central Córdoba,41,10,12,19,39,56
+Banfield,41,9,14,18,36,51
+Tigre,41,9,12,20,34,55
+Sarmiento,41,7,14,20,27,47`,
+ARG_1_24:`River Plate,41,26,7,8,74,36
+Talleres,41,18,13,10,57,38
+Rosario Central,41,16,17,8,53,42
+San Lorenzo,41,15,19,7,34,24
+Godoy Cruz,41,16,15,10,51,41
+Boca Juniors,41,18,8,15,50,40
+Estudiantes,41,16,14,11,46,37
+Racing Club,41,15,15,11,58,51
+Defensa y Justicia,41,15,13,13,48,39
+Lanús,41,14,15,12,47,41
+Belgrano,41,15,12,14,40,44
+Argentinos Juniors,41,14,12,15,50,45
+Atlético Tucumán,41,13,15,13,34,39
+Platense,41,14,12,15,39,45
+Newell's Old Boys,41,13,14,14,38,34
+Banfield,41,13,14,14,32,38
+Instituto,41,12,16,13,35,42
+Huracán,41,14,9,18,37,40
+Independiente,41,12,15,14,38,43
+Vélez Sarsfield,41,11,16,14,41,41
+Barracas Central,41,11,16,14,35,51
+Central Córdoba,41,12,12,17,31,44
+Tigre,41,12,11,18,35,42
+Sarmiento,41,10,16,15,31,34
+Unión,41,9,19,13,29,38
+Colón,41,10,15,16,39,50
+Gimnasia La Plata,41,11,12,18,37,59
+Arsenal de Sarandí,41,9,8,24,28,49`,
+USA_1_27:`Nashville SC,34,23,8,3,71,25
+Vancouver Whitecaps,34,19,7,8,74,34
+Inter Miami,34,16,12,6,80,59
+FC Dallas,34,16,10,8,62,51
+New England Revolution,34,18,4,12,55,47
+Chicago Fire,34,16,7,11,64,54
+Charlotte,34,15,9,10,66,51
+St. Louis City,34,15,9,10,59,48
+San Jose Earthquakes,34,14,10,10,57,51
+Houston Dynamo,34,14,9,11,43,43
+Philadelphia Union,34,14,8,12,66,52
+LAFC,34,12,11,11,52,40
+Columbus Crew,34,14,5,15,59,52
+Portland Timbers,34,13,7,14,62,61
+Seattle Sounders,34,12,10,12,44,46
+FC Cincinnati,34,12,10,12,67,75
+Orlando City,34,13,7,14,63,78
+Real Salt Lake,34,13,6,15,53,52
+Minnesota United,34,11,11,12,56,58
+LA Galaxy,34,11,11,12,50,57
+Colorado Rapids,34,12,7,15,47,50
+New York City,34,10,12,12,49,45
+New York Red Bulls,34,12,6,16,48,62
+Toronto FC,34,9,12,13,52,67
+San Diego FC,34,9,11,14,57,63
+Austin FC,34,8,10,16,42,65
+Atlanta United,34,9,6,19,43,60
+D.C. United,34,7,12,15,39,61
+Montréal,34,6,8,20,37,69
+Sporting Kansas City,34,7,5,22,40,81`,
+USA_1_26:`Philadelphia Union,34,20,6,8,57,35
+Inter Miami,34,19,8,7,81,55
+FC Cincinnati,34,20,5,9,52,40
+Vancouver Whitecaps,34,18,9,7,66,38
+San Diego FC,34,19,6,9,64,41
+LAFC,34,17,9,8,65,40
+Charlotte,34,19,2,13,55,46
+Minnesota United,34,16,10,8,56,39
+New York City,34,17,5,12,50,44
+Seattle Sounders,34,15,10,9,58,48
+Nashville SC,34,16,6,12,58,45
+Columbus Crew,34,14,12,8,55,51
+Orlando City,34,14,11,9,63,51
+Chicago Fire,34,15,8,11,68,60
+Austin FC,34,13,8,13,37,45
+FC Dallas,34,11,11,12,52,55
+Portland Timbers,34,11,11,12,41,48
+New York Red Bulls,34,12,7,15,48,47
+San Jose Earthquakes,34,11,8,15,60,63
+Real Salt Lake,34,12,5,17,38,49
+Colorado Rapids,34,11,8,15,44,56
+Houston Dynamo,34,9,10,15,43,56
+New England Revolution,34,9,9,16,44,51
+Toronto FC,34,6,14,14,37,44
+St. Louis City,34,8,8,18,44,58
+LA Galaxy,34,7,9,18,46,66
+Sporting Kansas City,34,7,7,20,46,70
+Atlanta United,34,5,13,16,38,63
+Montréal,34,6,10,18,34,60
+D.C. United,34,5,11,18,30,66`,
+USA_1_25:`Inter Miami,34,22,8,4,79,49
+Columbus Crew,34,19,9,6,72,40
+LAFC,34,19,7,8,63,43
+LA Galaxy,34,19,7,8,69,50
+Real Salt Lake,34,16,11,7,65,48
+FC Cincinnati,34,18,5,11,58,48
+Seattle Sounders,34,16,9,9,51,35
+Houston Dynamo,34,15,9,10,47,39
+Orlando City,34,15,7,12,59,50
+Minnesota United,34,15,7,12,58,49
+Charlotte,34,14,9,11,46,37
+New York City,34,14,8,12,54,49
+Colorado Rapids,34,15,5,14,61,60
+Portland Timbers,34,12,11,11,65,56
+New York Red Bulls,34,11,14,9,55,50
+Vancouver Whitecaps,34,13,8,13,52,49
+Montréal,34,11,10,13,48,64
+Austin FC,34,11,9,14,39,48
+FC Dallas,34,11,8,15,54,56
+Atlanta United,34,10,10,14,46,49
+D.C. United,34,10,10,14,52,70
+Philadelphia Union,34,9,10,15,62,55
+St. Louis City,34,8,13,13,50,63
+Toronto FC,34,11,4,19,40,61
+Nashville SC,34,9,9,16,38,54
+Sporting Kansas City,34,8,7,19,51,66
+New England Revolution,34,9,4,21,37,74
+Chicago Fire,34,7,9,18,40,62
+San Jose Earthquakes,34,6,3,25,41,78`,
+USA_1_24:`FC Cincinnati,34,20,9,5,57,39
+Orlando City,34,18,9,7,55,39
+Columbus Crew,34,16,9,9,67,46
+St. Louis City,34,17,5,12,62,45
+Philadelphia Union,34,15,10,9,57,41
+New England Revolution,34,15,10,9,58,46
+Seattle Sounders,34,14,11,9,41,32
+LAFC,34,14,10,10,54,39
+Atlanta United,34,13,12,9,66,53
+Houston Dynamo,34,14,9,11,51,38
+Real Salt Lake,34,14,8,12,48,50
+Nashville SC,34,13,10,11,39,32
+Vancouver Whitecaps,34,12,12,10,55,48
+FC Dallas,34,11,13,10,41,37
+Sporting Kansas City,34,12,8,14,48,51
+San Jose Earthquakes,34,10,14,10,39,43
+New York Red Bulls,34,11,10,13,36,39
+Charlotte,34,10,13,11,45,52
+Portland Timbers,34,11,10,13,46,58
+New York City,34,9,14,11,35,39
+Minnesota United,34,10,11,13,46,51
+Montréal,34,12,5,17,36,52
+D.C. United,34,10,10,14,45,49
+Chicago Fire,34,10,10,14,39,51
+Austin FC,34,10,9,15,49,55
+LA Galaxy,34,8,12,14,51,67
+Inter Miami,34,9,7,18,41,54
+Colorado Rapids,34,5,12,17,26,54
+Toronto FC,34,4,10,20,26,59`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};
