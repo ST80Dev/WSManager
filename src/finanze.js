@@ -128,7 +128,7 @@ function passo(p){return p<500?100:p<2000?250:p<5000?1000:2000}
 /* lavori possibili in un lato, o tra gli extra con k = "x": {v, q, t: titolo, e: effetto, c: costo, w: settimane, no: perché non si può} */
 function lavori(W,k){
   var F=W.mio.fin,c=base(F),o=[],l=F.l[k],d=LATI[k];
-  if(k==="x")for(var j in EXTRA){var X=EXTRA[j],n=F.x[j],su=X.l&&X.l[n+1];o.push({v:j,q:1,t:j==="sui"?"10 suite":X.n+(su?": "+su.toLowerCase():(j==="neg"?", livello ":" ")+(n+1)),e:EFF[j],c:Math.max(1500,X.c*vale(F)*(X.p?1+.6*(n-X.min):1)),w:X.w,
+  if(k==="x")for(var j in EXTRA){var X=EXTRA[j],n=F.x[j],su=X.l&&X.l[n+1];o.push({v:j,q:1,t:j==="sui"?"10 suite":X.n+(n>=X.max?"":su?": "+su.toLowerCase().replace("tv","TV"):(j==="neg"?", livello ":" ")+(n+1)),e:EFF[j],c:Math.max(1500,X.c*vale(F)*(X.p?1+.6*(n-X.min):1)),w:X.w,
     no:n>=X.max?"Già al massimo":j==="sui"&&posti(F)<1e4?"Servono almeno 10 mila posti":j==="sui"&&!F.l.t.c?"Serve la tribuna coperta":""})}
   else{
     var pieni=0;for(var i=0;i<l.r;i++)pieni+=d.m[i];var r=pieni-l.p,q=Math.min(r,k==="a"?r:passo(l.p));

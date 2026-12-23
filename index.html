@@ -2866,7 +2866,7 @@ function passo(p){return p<500?100:p<2000?250:p<5000?1000:2000}
 /* lavori possibili in un lato, o tra gli extra con k = "x": {v, q, t: titolo, e: effetto, c: costo, w: settimane, no: perché non si può} */
 function lavori(W,k){
   var F=W.mio.fin,c=base(F),o=[],l=F.l[k],d=LATI[k];
-  if(k==="x")for(var j in EXTRA){var X=EXTRA[j],n=F.x[j],su=X.l&&X.l[n+1];o.push({v:j,q:1,t:j==="sui"?"10 suite":X.n+(su?": "+su.toLowerCase():(j==="neg"?", livello ":" ")+(n+1)),e:EFF[j],c:Math.max(1500,X.c*vale(F)*(X.p?1+.6*(n-X.min):1)),w:X.w,
+  if(k==="x")for(var j in EXTRA){var X=EXTRA[j],n=F.x[j],su=X.l&&X.l[n+1];o.push({v:j,q:1,t:j==="sui"?"10 suite":X.n+(n>=X.max?"":su?": "+su.toLowerCase().replace("tv","TV"):(j==="neg"?", livello ":" ")+(n+1)),e:EFF[j],c:Math.max(1500,X.c*vale(F)*(X.p?1+.6*(n-X.min):1)),w:X.w,
     no:n>=X.max?"Già al massimo":j==="sui"&&posti(F)<1e4?"Servono almeno 10 mila posti":j==="sui"&&!F.l.t.c?"Serve la tribuna coperta":""})}
   else{
     var pieni=0;for(var i=0;i<l.r;i++)pieni+=d.m[i];var r=pieni-l.p,q=Math.min(r,k==="a"?r:passo(l.p));
@@ -6786,13 +6786,13 @@ function nomeLav(x){return x.k==="x"?Finanze.EXTRA[x.v].n.toLowerCase():Finanze.
 function pienoT(q){return q>.97?"esaurito":q>.85?"quasi pieno":q>.65?"più che mezzo pieno":q>.4?"mezzo vuoto":q>.15?"in gran parte vuoto":"quasi deserto"}
 function livN(j,n){var X=Finanze.EXTRA[j];return X.l?X.l[n]:n?(j==="sui"?10*n+" suite":"livello "+n):"non c'è"}
 /* requisito a parole */
-function reqT(m){return m.k==="posti"?nInt(m.v)+" posti":m.k==="cop"?"tribuna coperta":Finanze.EXTRA[m.k].n.toLowerCase()+": "+livN(m.k,m.v).toLowerCase()}
+function reqT(m){return m.k==="posti"?nInt(m.v)+" posti":m.k==="cop"?"tribuna coperta":Finanze.EXTRA[m.k].n+": "+(m.k==="bar"&&m.v===2?"almeno un bar con i tavolini":livN(m.k,m.v).toLowerCase().replace("tv","TV"))}
 function bottLav(v,k){var si=confSt===k+v.v,c=si?' style="color:inherit"':'';return '<button data-lav="'+v.v+'"'+(v.no?' disabled':'')+(si?' class="primary"':'')+'><span>'+(si?"Tocca ancora per confermare":v.v==="p"?"+"+nInt(v.q)+" posti":v.v==="r"?v.t+", +"+nInt(v.q)+" posti":v.t)+'</span><i'+c+'>'+(v.no==="Già al massimo"?"":Finanze.scrivi(v.c))+'</i><small'+c+'>'+(v.no||v.e+(v.m?'. Manutenzione +'+Finanze.scrivi(v.m)+' l\'anno':''))+'</small><small'+c+'>'+settim(v.w)+'</small></button>'}
 /* finestrella di un elemento toccato nel disegno: livelli, effetto, costo del prossimo */
 function finestraEl(j,poi){
   var D=$("dGio"),F=finDi(),X=Finanze.EXTRA[j],n=F.x[j],v=Finanze.lavori(W,"x").filter(function(y){return y.v===j})[0],l="";
   if(X.l)for(var i=X.min;i<=X.max;i++)l+='<li'+(i===n?' class="ora"':'')+'>'+X.l[i]+(i===n?' <small>adesso</small>':'')+'</li>';
-  D.innerHTML='<h2>'+X.n+'</h2>'+(l?'<ol class="liv">'+l+'</ol>':'<p>Adesso: <b>'+livN(j,n)+'</b>, al massimo '+(j==="sui"?10*X.max+" suite":"livello "+X.max)+'.</p>')+'<p>'+v.e+'.</p><div class="lavl">'+bottLav(v,"x")+'</div><p style="font-size:13px;color:var(--muted)">In cassa '+Finanze.scrivi(F.cassa)+'</p><div class="rowact"><button data-no>Chiudi</button></div>';
+  D.innerHTML='<h2>'+X.n+'</h2>'+(l?'<ol class="liv">'+l+'</ol>':'<p>Adesso: <b>'+livN(j,n)+'</b>, al massimo '+(j==="sui"?10*X.max+" suite":"livello "+X.max)+'.</p>')+'<div class="lavl">'+bottLav(v,"x")+'</div><p style="font-size:13px;color:var(--muted)">In cassa '+Finanze.scrivi(F.cassa)+'</p><div class="rowact"><button data-no>Chiudi</button></div>';
   function via(){confSt=null;D.close()}D.querySelector("[data-no]").onclick=via;D.onclick=function(e){if(e.target===D)via()};
   D.querySelector("[data-lav]").onclick=function(){if(confSt!=="x"+j){confSt="x"+j;return finestraEl(j,poi)}confSt=null;if(Finanze.costruisci(W,"x",j))salva();D.close();poi()};if(!D.open)D.showModal();
 }
@@ -6806,7 +6806,7 @@ function schedaReq(F,L){
 }
 function carStadio(c){
   var F=finDi(),n=W.mio.n,L=LEAGUES[Carriera.trova(W,n).id],g=Finanze.gara(F,L,1),FA=Finanze.fasce(F,1),k=latoSt,x=k==="x",V=Finanze.lavori(W,k),u=F.ult,h,q=Finanze.ORF.filter(function(b){return FA.p[b]>0}),ca=Finanze.caro(F,L),Z=Finanze.vero(n),pg=Finanze.pari(F,L,W.leghe[Carriera.trova(W,n).id].cal.length/2),T=Finanze.forbice(W);
-  if(x)h='<h2>Elementi dello stadio</h2><p>'+Object.keys(Finanze.EXTRA).map(function(j){return Finanze.EXTRA[j].n+': <b>'+livN(j,F.x[j]).toLowerCase()+'</b>'}).join(" · ")+'</p>';
+  if(x)h='<h2>Elementi dello stadio</h2><p>'+Object.keys(Finanze.EXTRA).map(function(j){return Finanze.EXTRA[j].n+': <b>'+livN(j,F.x[j]).toLowerCase().replace("tv","TV")+'</b>'}).join(" · ")+'</p>';
   else{var l=F.l[k];h='<h2>'+Finanze.LATI[k].n+'</h2><p>'+(l.p?nInt(l.p)+' posti '+(l.s?"con sedili":"su gradoni")+', '+(l.c?"coperti":"scoperti")+(l.r>1?', '+l.r+' anelli':'')+'. '+(Finanze.chiuso(F,k)?'<b>Chiuso per lavori.</b>':''):'Non ancora costruito.')+'</p>'}
   h+='<div class="lavl">'+V.map(function(v){return bottLav(v,k)}).join("")+(V.length?'':'<p>Qui è tutto costruito.</p>')+'</div>';
   c.innerHTML='<h2 class="stt2">'+esc(Z?Z[0]:Finanze.posti(F)>3500?"Stadio comunale":"Campo sportivo")+'</h2><div class="stp">'+StadioVista.disegna(F,L,Colori.di(n),x?"":k,Z&&Z[0])+'</div><p style="font-size:13px;color:var(--muted);margin:6px 0 0">Tocca un settore, il campo, le luci, il bar, gli spogliatoi, il tabellone o i negozi per migliorarli.</p>'
