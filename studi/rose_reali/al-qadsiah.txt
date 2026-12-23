@@ -1,0 +1,26 @@
+Koen Casteels|BEL|1992-06-25|P|||16 16 16 1 1 1 16 14||Goalkeeper|S
+Ahmed Al-Kassar|KSA|1991-05-08|P|||11 9 8 1 1 1 11 9||Goalkeeper|L
+Meshari Sunyur|KSA|2001-12-05|P|||9 8 8 1 1 1 11 7||Goalkeeper|L
+Nacho|ESP|1990-01-18|D||C|1 18 16 11 8 7 15 18*||Centre-back, full-back|S
+Gastón Álvarez|URU|2000-03-24|D||CS|1 16 12 10 6 13 17 13||Centre-back, left-back|S
+Jehad Thakri|KSA|2001-07-21|D||C|1 12 9 6 3 12 13 9||Defender|S
+Waleed Al-Ahmed|KSA|1999-05-03|D||C|1 11 5 4 2 9 13 9||Defender|L
+Mohammed Abu Al-Shamat|KSA|2002-08-11|D|C|D|1 11 13 9 5 15 10 9||Right-back|S
+Yasser Al-Shahrani|KSA|1992-05-25|D||S|1 11 11 8 3 10 10 11||Left-back|L
+Mohammed Qassem|KSA|1995-01-19|D||S|1 11 7 6 2 10 10 9||Left-back|L
+Tijjani Reijnders|NED|1998-07-29|C|A|C|1 15 18 18 16 16 15 15||Midfielder|S
+Julian Weigl|GER|1995-09-08|C||C|1 18 17* 16 10 11 14 14||Defensive midfielder|S
+Nahitan Nández|URU|1995-12-28|C|D|CD|1 18 16 12 9 17 16 17*||Midfielder, right-back, winger|S
+Musab Al-Juwayr|KSA|2003-06-20|C|A|C|1 11 14* 14 13 11 9 10||Midfielder|S
+Turki Al-Ammar|KSA|1999-09-24|C|A|C|1 10 12 12 9 11 9 9||Midfielder|L
+Ali Hazazi|KSA|1994-02-18|C||C|1 13 10 9 5 9 12 10||Midfielder|L
+Abdulmalik Al-Jaber|KSA|2004-01-07|C||C|1 11 11 10 6 10 9 7||Midfielder|L
+Mateo Retegui|ITA|1999-04-29|A||C|1 6 14 15 18* 15 18 16||Striker|S
+Julián Quiñones|MEX|1997-03-24|A||CS|1 7 12 15 17* 17 18 13||Forward, winger|S
+Christopher Bonsu Baah|GHA|2004-12-14|A|C|DS|1 8 17 18 12 18* 12 11||Right-winger, attacking midfielder|S
+Mohammed al-Qahtani|KSA|2002-07-23|A|C|SD|1 4 10 11 8 12 8 7||Winger|L
+Haitham Asiri|KSA|2001-03-25|A||D|1 4 9 10 7 13 7 7||Winger|L
+Abdullah Al-Salem|KSA|1992-12-19|A||C|1 4 7 8 10 9 11 10||Second-Striker|L
+Suleman Sani|NGA|2006-09-01|A||SD|1 6 11 14 11 18 12 10||Winger|S
+Mahamadou Sangaré|FRA|2007-03-06|A||C|1 5 9 11 13 17 15 10||Forward|S
+Abdulaziz Al-Aliwa|KSA|2004-02-11|A|C|D|1 4 8 10 7 12 7 7||Winger|L

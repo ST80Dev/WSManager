@@ -4,7 +4,7 @@
    ros: 1 se a fine finestra la cassa era sotto zero}. Un passaggio = {id, n, r, v, eta, da, a, e: prezzo, f: 1 se vendita forzata, k: finestra (chi arriva non si rivende nella stessa)} */
 var Affari=(function(World,Rosa,Mercato,Campo,Finanze){
 "use strict";
-var APERTO=[[1,4],[25,28]],MIN=20,MAX=30,MINR={P:2,D:5,C:5,A:3},FISSI=60;
+var PROMESSA=21,APERTO=[[1,4],[25,28]],MIN=20,MAX=30,MINR={P:2,D:5,C:5,A:3},FISSI=60;
 function lim(x,a,b){return x<a?a:x>b?b:x}
 function stato(W){var M=W.mio;var S=M.mer||(M.mer={des:[],ven:[],tra:[],est:[]});if(!S.vo||S.n!==M.n){S.vo={};S.via=[];S.n=M.n}return S}
 /* 0 = estate, 1 = metà anno, -1 = chiuso */
@@ -30,7 +30,7 @@ function tetto(c){return c.b+c.amp*(1.6+.35*(c.t.sor||0))}
 /* prezzo chiesto e rifiuti per il giocatore g del club c; mio = club dell'utente */
 function richiesta(W,g,c,mio){
   var r=caso(W,"prezzo",g.id),a=r(),b=World.gen(W,"rifiuto",chiave(W),passo(W)>3?1:0,g.id)(),tit=c.tit(g),riv=c.id===mio.id&&Math.abs(c.b-mio.b)<6,k=(tit?1.2:1)+(tit?.25:.2)*(a-.5)+(g.id===c.top?.15:0)+(c.id===mio.id?.05:0)-(g.eta>31?.1:0)+.15*lim((g.v-mio.b)/mio.amp,0,2); /* chi alza il livello della squadra va convinto e pagato di più */
-  k=lim(k,.8,1.6);
+  k=lim(k,g.eta<=PROMESSA?1.05:.8,1.6); /* nessuno svende un ragazzo: comprare riserve giovani a sconto e rivenderle rendeva troppo */
   var no=pretesa(g,mio.amp,1)>tetto(mio)?"Non accetta un club del tuo livello":"";
   if(!no){var q=g.id===c.top?.6:!tit?0:riv?.5:c.R.g.filter(function(x){return x.r===g.r&&x!==g&&x.v>=g.v-2*c.amp}).length?.21:.6;
     if(b<q)no=g.id===c.top?"Il club non lo vende: è il suo uomo simbolo":riv?"Il club non vende a una rivale":"Il club non lo vende";}
