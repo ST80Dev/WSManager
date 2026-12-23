@@ -81,8 +81,11 @@ Quattro lati (tribuna, distinti, due curve) e quattro angoli. Ogni lato ha posti
 | Campo (spelacchiato, curato, professionale) | 8% | 4 | |
 | Spogliatoi (prefabbricato, semplici, moderni, da professionisti) | 5% | 5 | |
 | Suite (10 per volta) | 10% | 6 | tribuna coperta, 10 mila posti |
+| Copertura totale | 18% | 12 | tutti i settori coperti, angoli compresi |
 
 Bar, luci, campo e spogliatoi: +60% per ogni livello oltre il primo salto, almeno 1.500 euro. Elementi diversi si possono fare insieme.
+
+**Copertura totale** (chiesta dall'utente il 23 dicembre 2026): un anello unico sopra tutte le tribune, campo aperto. Ogni posto vale il 12% in più, suite escluse, e la manutenzione cresce uguale. Rientro misurato a stadio pieno: 3,5-5,5 anni.
 
 **Requisiti** (`REQ`, `grado`):
 
@@ -106,7 +109,8 @@ Valore dello stadio = c x posti. Posti per anello: tribuna e distinti 12, 7 e 9 
 **Aspetto** (chiesto dall'utente: 3D curato anche ai livelli bassi, rustico, caratteristico, non banale): assonometria ruotata, disegnata a pezzi con i colori del club; si tocca un lato per vederlo e ampliarlo.
 - Sotto 3.500 posti: paese con campanile, casali, cipressi, vigna e grano; gradinate di legno e mattoni, tetto di lamiera color ruggine, campo spelacchiato, chiosco del bar, tabellone di legno.
 - Poi: muri intonacati ad archi, palazzi, strada, parcheggio, torri faro.
-- Con il secondo e il terzo anello: arena color crema con finestre.
+- Con il secondo e il terzo anello: arena color crema con finestre, molto più alta a ogni anello (14, 42 e 74 metri); con tre anelli su tutti i lati anche le torri cilindriche, stile San Siro.
+- Coperture sospese, senza pilastri in mezzo alle tribune.
 - Tabellone in diagonale nell'angolo, luci a ridosso della struttura (sul bordo dell'ultima fila se ci sono gli angoli) e rivolte al centro del campo (quelle davanti si vedono da dietro), palazzi ai due lati della strada, muro dello stadio color crema per staccarlo dall'asfalto (23 dicembre 2026).
 - Il pubblico disegnato segue il riempimento vero del settore; durante i lavori c'è la gru.
 

@@ -54,7 +54,7 @@ const spogliatoi=(x,y,n)=>{const w=[8,10,13,15][n],d=[3.4,5,6,7][n],h=[2.7,3.4,4
 const mat=k=>S.l[k].r>1?2:base(k)<1500?0:1;
 const MUR=[['url(#stmat)','#8d4a30'],['#e6d9bb','#bba984'],['#ecd9ae','#bf9d68']];
 function misura(k){const l=S.l[k],f=base(k)/L[k].m[0],lf=lim(1.8*Math.sqrt(f),.25,1),h=(k==='t'||k==='d'?PX:PY)*lf,D=Math.max(5.5,26*Math.pow(lim(f/lf,0,1),.7)),a=[{d:D0,D,z0:1.4,z1:1.4+D*.48}];
- if(l.r>1)a.push({d:D0+24,D:18,z0:17,z1:29});if(l.r>2)a.push({d:D0+40,D:19,z0:33,z1:49});return{h,a,out:a[a.length-1].d+a[a.length-1].D,top:a[a.length-1].z1}}
+ if(l.r>1)a.push({d:D0+23,D:19,z0:22,z1:42});if(l.r>2)a.push({d:D0+39,D:20,z0:51,z1:74});return{h,a,out:a[a.length-1].d+a[a.length-1].D,top:a[a.length-1].z1}}
 function gradoni(cv,g,seat,fill,seme,mt){const n=Math.max(3,Math.round(g.D/2.7)),z=i=>g.z0+(g.z1-g.z0)*i/n,d=i=>g.d+g.D*i/n;let o='';
  o+=poly(cv(d(0),g.z0),'none')+poly(cv(d(0),Math.max(0,g.z0-1.5)).concat(cv(d(0),g.z0).reverse()),mt?/^#fff/i.test(S.c[1])?'#e9ece8':S.c[1]:'#7a4a26');
  o+=poly(cv(d(0),g.z0).concat(cv(d(n),g.z1).reverse()),mt?'#858b87':'#6f4524');
@@ -77,14 +77,26 @@ function lato(k){const l=S.l[k],sel=S.sel===k,m=misura(k),mt=mat(k),cv=(d,z)=>[p
   else for(let x=-m.h;x<=m.h+.1;x+=m.h/3)o+=line([pt(k,x,m.out,0),pt(k,x,m.out,m.top)],'#6e3621',1.1);
   o+=poly(cv(m.out,m.top+.6).concat(cv(m.out,m.top-(mt?1.8:.7)).reverse()),mt?S.c[0]:'#dcb98a');
   if(k==='d'&&mt===2){const h=Math.min(7,3.6*m.h/S.nome.length),w=h*S.nome.length*.3+2,z=m.top*.5+3.2;o+=poly([pt(k,-w,m.out,z-1.6),pt(k,w,m.out,z-1.6),pt(k,w,m.out,z+h),pt(k,-w,m.out,z+h)],'#2b3338')+scritta(0,PY+m.out,z,S.nome,h,'#fff')}}
- if(l.c)o+=tetto(cv,m,mt,k,()=>{let s='';for(let x=-m.h;x<=m.h+.1;x+=m.h/(mt?4:8))s+=line([pt(k,x,m.out+1.5,m.top+6),pt(k,x,m.out-(m.out-D0)*.7,m.top+8)],mt?'#fff':'#7b3f22',.7);return s});
- if(mt<2)o+=bandiere(k,m);
+ if(l.c&&!S.x.tet)o+=tetto(cv,m,mt,k,()=>{let s='';for(let x=-m.h;x<=m.h+.1;x+=m.h/(mt?4:8))s+=line([pt(k,x,m.out+1.5,m.top+6),pt(k,x,m.out-(m.out-D0)*.7,m.top+8)],mt?'#fff':'#7b3f22',.7);return s});
+ if(mt<2&&!S.x.tet)o+=bandiere(k,m);
  if(sel)o+=poly([pt(k,-m.h,D0,0),pt(k,m.h,D0,0),pt(k,m.h,m.out,m.top),pt(k,-m.h,m.out,m.top)],'none','stroke="#FFD23F" stroke-width="1.5" stroke-linejoin="round"');
  if(incorso(k))o+=gru(pt(k,m.h*.45,m.out+3,0));
  return`<g data-l="${k}">${o}</g>`}
 function tetto(cv,m,mt,k,co){const q=m.out-(m.out-D0)*.7,a=cv(m.out+1.5,m.top+6),b=cv(q,m.top+8),v=k==='d'||k==='e'||k==='a';let o='';
- if(k!=='a')for(const i of[0,1])o+=line([cv(q+1,m.top*.5)[i],b[i]],mt?'#e9ece8':'#6b4a2c',1);
- return o+poly(a.concat(b.slice().reverse()),mt?'#eef2f0':'#B5623A',`fill-opacity="${mt?.5:v?.6:.86}"`)+co()+line(b,mt?'#fff':'#dba06f',1.3)+line(a,mt?S.c[0]:'#7b3f22',1.3)}
+ if(k!=='a')for(const i of[0,1])o+=line([cv(m.out,m.top)[i],a[i]],mt?'#e9ece8':'#6b4a2c',1); /* sospeso: lo regge solo il bordo esterno */
+ return o+poly(a.concat(b.slice().reverse()),mt?'#eef2f0':'#B5623A',`fill-opacity="${mt?(k==="d"&&S.l.d.r>1?.22:.5):v?.6:.86}"`)+co()+line(b,mt?'#fff':'#dba06f',1.3)+line(a,mt?S.c[0]:'#7b3f22',1.3)}
+/* copertura totale: un anello solo sopra tutte le tribune, aperto sul campo. Davanti è quasi trasparente, per lasciar vedere il gioco */
+function anello(m){const G=[],giro=(q,A,C,inv)=>{for(let i=0;i<=8;i++){const a=(inv?8-i:i)/8*Math.PI/2,t=a/(Math.PI/2),f=q[0]*Math.sin(a)*ST+q[1]*Math.cos(a)*CT;G.push({p:(d,z)=>pa(q,a,d,z),o:m[A].out*(1-t)+m[C].out*t,h:m[A].top*(1-t)+m[C].top*t,f})}},
+  dritto=(k,s,f)=>{const ha=k==='t'||k==='d'?PX:PY;for(let i=1;i<8;i++){const u=s*ha*(i/4-1);G.push({p:(d,z)=>pt(k,u,d,z),o:m[k].out,h:m[k].top,f})}};
+ dritto('t',1,-1);giro(AN[0],'t','e');dritto('e',1,ST);giro(AN[2],'d','e',1);dritto('d',-1,1);giro(AN[3],'d','o');dritto('o',-1,-ST);giro(AN[1],'t','o',1);G.push(G[0]);
+ const E=g=>g.p(g.o+1.5,g.h+6),I=g=>g.p(D0+3,g.h+10);let o='';
+ for(let i=0;i<G.length-1;i++){const a=G[i],b=G[i+1],f=(a.f+b.f)/2;o+=poly([E(a),E(b),I(b),I(a)],'#eef2f0',`fill-opacity="${f>.45?.14:f>-.2?.3:.55}"`)}
+ for(const g of G)o+=line([E(g),I(g)],'#fff',.6,g.f>.45?'opacity=".55"':'')+line([g.p(g.o,g.h),E(g)],'#e9ece8',.8);
+ return`<g pointer-events="none">${o}${line(G.map(I),'#fff',1.5)}${line(G.map(E),S.c[0],2.2)}</g>`}
+/* torre cilindrica a fasce, come a San Siro: solo con il terzo anello su tutti i lati */
+function torre(x,y,h){const R=6.5,[a,b]=P(x,y,0).split(',').map(Number),t=b-h*KZ,e=R*KY;P(x-R,y,h);P(x+R,y,h);let o=`<path d="M${a-R} ${b}V${t}h${2*R}V${b}a${R} ${e} 0 0 1 ${-2*R} 0z" fill="#ecd9ae"/><path d="M${a+R*.3} ${b+e*.95}V${t}H${a+R}V${b}a${R} ${e} 0 0 1 ${-R*.7} ${e*.95}z" fill="#bf9d68"/>`;
+ for(let z=5;z<h-1;z+=5){const v=b-z*KZ;o+=`<path d="M${a-R} ${v}a${R} ${e} 0 0 0 ${2*R} 0" fill="none" stroke="#7d6a48" stroke-width=".9"/>`}
+ return o+`<ellipse cx="${a}" cy="${t}" rx="${R}" ry="${e}" fill="#d8d3c4" stroke="${S.c[0]}" stroke-width="1.2"/>`}
 function gru(p){const[x,y]=p.split(',').map(Number);return`<g stroke="#F2A900" stroke-width="1.3" fill="none"><path d="M${x} ${y}v-46M${x-12} ${y-40}h40M${x} ${y-46}l-12 6M${x} ${y-46}l28 6"/><path d="M${x+22} ${y-40}v17" stroke-width=".6"/></g><rect x="${x-14}" y="${y-42}" width="5" height="5" fill="#5b615c"/><rect x="${x+19}" y="${y-23}" width="6" height="3" fill="#B2442E"/>`}
 /* archi e finestre sul muro curvo dell'angolo, come sui lati */
 function arco(q,a,b,m){const c=t=>a+(b-a)*t,h=Math.min(m.top*.5,6);let o=poly([pa(q,c(.2),m.out,0),pa(q,c(.75),m.out,0),pa(q,c(.75),m.out,h),pa(q,c(.475),m.out,h*1.27),pa(q,c(.2),m.out,h)],'#6d6657');for(let z=11;z<m.top-6;z+=8)o+=poly([pa(q,c(.12),m.out,z),pa(q,c(.83),m.out,z),pa(q,c(.83),m.out,z+3.4),pa(q,c(.12),m.out,z+3.4)],'#4b6472');return o}
@@ -93,7 +105,7 @@ function angolo(q){const l=S.l.a;if(!l.p)return'';const A=misura(q[2]),C=misura(
  for(let i=0;i<n;i++){const g=A.a[i],s=seg(i);o+=gradoni((d,z)=>s((d-g.d)/g.D,(z-g.z0)/(g.z1-g.z0)),g,l.s,pieno('a',i),i+2,1)}
  const g=A.a[n-1],m={out:g.d+g.D,top:g.z1};
  if(q[0]>0||q[1]>0)v.slice(0,-1).forEach((a,j)=>{const b=v[j+1],w=(a+b)/2,nx=q[0]*Math.sin(w),ny=q[1]*Math.cos(w);if(nx*ST+ny*CT>0)o+=poly([pa(q,a,m.out,m.top),pa(q,b,m.out,m.top),pa(q,b,m.out,0),pa(q,a,m.out,0)],MUR[Math.max(1,mat(q[2]))][nx*CT-ny*ST>.5?1:0])+arco(q,a,b,m)+line([pa(q,a,m.out,m.top-1),pa(q,b,m.out,m.top-1)],S.c[0],2)});
- if(l.c)o+=tetto((d,z)=>v.map(a=>pa(q,a,d,z)),m,1,'a',()=>'');
+ if(l.c&&!S.x.tet)o+=tetto((d,z)=>v.map(a=>pa(q,a,d,z)),m,1,'a',()=>'');
  if(S.sel==='a')o+=line(v.map(a=>pa(q,a,m.out,m.top)),'#FFD23F',1.6)+line(v.map(a=>pa(q,a,D0,0)),'#FFD23F',1.6);
  return`<g data-l="a">${o}${incorso('a')?gru(pa(q,.8,m.out+2,0)):''}</g>`}
 function campo(ru,q){const br=q<2;let c=poly([P(-PX-6,-PY-6),P(PX+6,-PY-6),P(PX+6,PY+6),P(-PX-6,PY+6)],br?'#6f9a48':q<3?'#4a8a41':'#2f7437');const v=br?['#7fae50','#76a54a']:q<3?['#5aa84e','#4f9a46']:['#43a04e','#38893f'];
@@ -140,14 +152,14 @@ function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const
  if(S.x.neg){let z='';const x0=8;for(let i=0;i<S.x.neg;i++)z+=banco(x0+(i-(S.x.neg-1)/2)*11,yS+8,S.c[0],'');davanti+=tocca('neg',z,x0+4,yS+12,S.x.neg*12+8,20)}else davanti+=vuoto('neg',12,yS+12,'NEGOZI');
  davanti+=spogliatoi(PX-9,yS+5,S.x.spg);
  let o='';const q=S.x.luc,lh=(ru?[0,15,19,24,28]:[0,22,24,27,31])[q]+(ru?0:Math.max(0,m.t.top-10)),/* sul bordo dell'ultima fila se gli angoli ci sono, altrimenti a terra nell'angolo, accanto alle tribune */
- bordo=(sx,sy,a)=>{const A=m[sy<0?'t':'d'],C=m[sx<0?'o':'e'],t=a/(Math.PI/2),d=A.out*(1-t)+C.out*t;return[sx*(PX+d*Math.sin(a)),sy*(PY+d*Math.cos(a)),A.top*(1-t)+C.top*t]},
- faro=(sx,sy)=>{if(!S.l.a.p)return sy<0?luce(sx<0?-PX-3:PX+9,-PY-13,lh,q,0):luce(sx*(PX+9),PY+9,lh,q,0);const[x,y,z]=bordo(sx,sy,sy<0?.4:.8);return luce(x,y,z+[0,10,11,13,15][q],q,z-1)},
+ tre=S.l.a.p&&['t','d','o','e'].every(k=>S.l[k].r>2),bordo=(sx,sy,a)=>{const A=m[sy<0?'t':'d'],C=m[sx<0?'o':'e'],t=a/(Math.PI/2),d=A.out*(1-t)+C.out*t;return[sx*(PX+d*Math.sin(a)),sy*(PY+d*Math.cos(a)),A.top*(1-t)+C.top*t]},
+ faro=(sx,sy)=>{if(!S.l.a.p)return sy<0?luce(sx<0?-PX-3:PX+9,-PY-13,lh,q,0):luce(sx*(PX+9),PY+9,lh,q,0);const[x,y,z]=bordo(sx,sy,sy<0&&!tre?.4:.8);if(tre)return torre(x,y,z+9)+luce(x,y,z+9+[0,8,9,11,13][q],q,z+9);return luce(x,y,z+[0,10,11,13,15][q],q,z-1)},
  la1=faro(-1,-1)+faro(1,-1),la2=faro(-1,1)+faro(1,1);
  o+=campo(ru,S.x.cam)+la1+'<!--tab-->'+angolo(AN[1])+lato('t');
  /* con gli angoli costruiti sta dietro l'ultima fila, altrimenti a terra nell'angolo */
- const ta=(k,i)=>{const n=k==='o'?-1:1,[x,y,z]=S.l.a.p?bordo(n,-1,1.05).map((v,i)=>i<2?v*1.01:v+2):[n*(PX+12),-PY-11,6];return i?tocca('tab',tab(x,y,z,ru),x,y,24,26+z*KZ):vuoto('tab',x,y,'TABELLONE')};
+ const ta=(k,i)=>{const n=k==='o'?-1:1,[x,y,z]=S.l.a.p?bordo(n,-1,tre?1.3:1.05).map((v,i)=>i<2?v*1.01:v+(S.x.tet?9:2)):[n*(PX+12),-PY-11,6];return i?tocca('tab',tab(x,y,z,ru),x,y,24,26+z*KZ):vuoto('tab',x,y,'TABELLONE')};
  const tb=ta('o',S.x.tab)+(S.x.tab>2?ta('e',1):'');if(S.l.a.p)o=o.replace('<!--tab-->',tb);else o+=tb;
- o+=lato('o')+angolo(AN[0])+angolo(AN[3])+lato('e')+lato('d')+angolo(AN[2])+la2;
+ o+=lato('o')+angolo(AN[0])+angolo(AN[3])+lato('e')+lato('d')+angolo(AN[2])+(S.x.tet?anello(m):'')+la2;
  if(S.lav.some(x=>x.k==='x'))davanti+=gru(P(xE-14,yS+18,0));
  const mg=3,b=B;B=null;const vb=[b[0]-mg,b[1]-mg,b[2]-b[0]+2*mg,b[3]-b[1]+2*mg].map(v=>v.toFixed(1)).join(' ');
  return '<svg class="stv" role="img" aria-label="Lo stadio, '+posti()+' posti" viewBox="'+vb+'"><defs><pattern id="stmat" width="4" height="2.4" patternUnits="userSpaceOnUse"><rect width="4" height="2.4" fill="#d9a27f"/><path d="M.1 .1h3.6v.95H.1zM-1.9 1.3h3.6v.95h-3.6zM2.1 1.3h3.6v.95H2.1z" fill="#B4603F"/></pattern></defs>'+suolo+dietro+o+davanti+'</svg>'}
