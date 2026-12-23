@@ -42,7 +42,7 @@ A fine stagione la forma si azzera: quello che ha fatto passa nella fama.
 **Un solo metro per comprare e vendere, centrato sul valore** (deciso dall'utente il 23 dicembre 2026: niente scompensi tra acquisti e vendite, niente prezzi gonfiati di partenza). Funzione `metro` in `src/affari.js`, uguale nei due sensi: titolare +5%, riserva -5%, uomo simbolo +10%, stesso campionato +3%, più forte dell'undici che lo compra fino a +12%, oltre 31 anni -10%, caso ±10%; tra 0,8 e 1,35.
 - Misurato: titolari in media 1,05-1,07 comprando e 1,05-1,09 vendendo; riserve 0,96-0,98 e 0,99-1,02. Chi aspetta gli 8 passi vende in media a circa 1,10.
 - **Fino a 21 anni almeno 1,05 volte il valore**, anche questo nei due sensi. Dieci ragazzi comprati e tenuti due anni, stipendi tolti: prima il Bologna guadagnava 17 milioni scegliendo riserve scontate, ora va circa in pari.
-- Dalla quarta operazione nella stessa finestra comprare costa il 2,5% in più e vendere rende il 2,5% in meno, ogni volta. Chi vuole andare via vale il 7% in meno.
+- **Fino a 10 cessioni (e 10 acquisti) per finestra nessuna penalità** (deciso dall'utente: retrocessioni, promozioni e crisi possono richiedere di rifare la rosa). Dall'undicesima 2% a sfavore ciascuna, al massimo 10%; chi aveva chiesto la cessione non conta. Chi vuole andare via vale il 7% in meno.
 
 ### Collegamenti con le finanze
 Regole complete in `docs/FINANZE.md` (ramo `claude/finanze`); formula e prezzo chiesto non cambiano.

@@ -5059,7 +5059,7 @@ return {mezza:mezza,passa:passa,vista:vista,misura:misura,imposta:imposta,riordi
 /* Mercato della squadra dell'utente: ricerca, acquisti, cessioni, giocatori fissati, elenco dei trasferimenti. Regole in docs/MERCATO.md. Nessun accesso alla pagina.
    Prezzi chiesti, rifiuti e offerte vengono da numeri casuali con chiave (annata, finestra, giocatore): restano uguali per tutta la finestra e non si salvano.
    Stato in W.mio.mer: {des: [{id, n, sq, e: valore quando è stato fissato}], ven: [id in vendita], tra: [passaggi dell'utente], est: [passaggi dell'estate tra le altre],
-   ros: 1 se a fine finestra la cassa era sotto zero}. Un passaggio = {id, n, r, v, eta, da, a, e: prezzo, f: 1 se vendita forzata, k: finestra (chi arriva non si rivende nella stessa)} */
+   ros: 1 se a fine finestra la cassa era sotto zero}. Un passaggio = {id, n, r, v, eta, da, a, e: prezzo, f: 1 se vendita forzata, c: 1 se aveva chiesto la cessione, k: finestra (chi arriva non si rivende nella stessa)} */
 var Affari=(function(World,Rosa,Mercato,Campo,Finanze){
 "use strict";
 var PROMESSA=21,APERTO=[[1,4],[25,28]],MIN=20,MAX=30,MINR={P:2,D:5,C:5,A:3},FISSI=60;
@@ -5091,8 +5091,9 @@ function metro(g,v,c,u){
   var k=1+(v.tit(g)?.05:-.05)+(g.id===v.top?.1:0)+(v.id===c.id?.03:0)+.06*lim((g.v-c.b)/c.amp,0,2)-(g.eta>31?.1:0)+.2*(u-.5);
   return lim(k,g.eta<=PROMESSA?1.05:.8,1.35);
 }
-/* dalla quarta operazione nella stessa finestra comprare costa un po' di più e vendere rende un po' meno. che = "a" acquisti, "da" cessioni */
-function troppi(W,che){return Math.min(.25,.025*Math.max(0,stato(W).tra.filter(function(x){return x[che]===W.mio.n&&x.k===quale(W)}).length-3))}
+/* fino a 10 acquisti e 10 cessioni nella stessa finestra non cambia nulla: dopo una promozione, una retrocessione o una crisi rifare la rosa è normale (deciso dall'utente). Dall'undicesima operazione, 2% a sfavore ciascuna, al massimo 10%.
+   Non conta chi aveva chiesto la cessione (x.c). che = "a" acquisti, "da" cessioni */
+function troppi(W,che){return Math.min(.1,.02*Math.max(0,stato(W).tra.filter(function(x){return x[che]===W.mio.n&&x.k===quale(W)&&!x.c}).length-10))}
 /* prezzo chiesto e rifiuti per il giocatore g del club c; mio = club dell'utente */
 function richiesta(W,g,c,mio){
   var r=caso(W,"prezzo",g.id),a=r(),b=World.gen(W,"rifiuto",chiave(W),passo(W)>3?1:0,g.id)(),tit=c.tit(g),riv=c.id===mio.id&&Math.abs(c.b-mio.b)<6,k=metro(g,c,mio,a)+troppi(W,"a");
@@ -5156,7 +5157,7 @@ function offerte(W){
 }
 function vendita(W,id){var S=stato(W),i=S.ven.indexOf(id);if(i>=0)S.ven.splice(i,1);else S.ven.push(id)}
 function via(W,g,a,e,forzata){
-  var S=stato(W),v=voce(g,W.mio.n,a,e);v.k=quale(W);if(forzata)v.f=1;S.tra.unshift(v);S.tra.length=Math.min(60,S.tra.length);S.ven=S.ven.filter(function(x){return x!==g.id});S.via=S.via.filter(function(x){return x!==g.id});delete S.vo[g.id];
+  var S=stato(W),v=voce(g,W.mio.n,a,e);v.k=quale(W);if(forzata)v.f=1;if(chiede(W,g.id))v.c=1;S.tra.unshift(v);S.tra.length=Math.min(60,S.tra.length);S.ven=S.ven.filter(function(x){return x!==g.id});S.via=S.via.filter(function(x){return x!==g.id});delete S.vo[g.id];
   var R=W.rose[W.mio.n],corta=R.g.length<=MIN||R.g.filter(function(x){return x.r===g.r}).length<=MINR[g.r];
   Campo.passa(W,g.id,W.mio.n,a,corta);Finanze.muovi(W.mio.fin,"ces",e);
 }
@@ -5205,7 +5206,7 @@ function annata(W,mosse){
 function controlla(W){
   var S=W.mio&&W.mio.mer;if(!S)return null;
   function id(x){return typeof x==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(x)}function num(x){return typeof x==="number"&&isFinite(x)&&x>=0&&x<1e12}function str(x){return typeof x==="string"&&x.length<=60&&!/[<>"`]/.test(x)}
-  function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
+  function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))&&(x.c===undefined||x.c===1)})}
   return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
 return {passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,di:di,fissa:fissa,fissato:fissato,compra:compra,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
