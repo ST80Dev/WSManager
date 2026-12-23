@@ -835,6 +835,355 @@ Telstar,38,9,8,21,47,68
 TOP Oss,38,10,4,24,32,66
 Den Bosch,38,8,9,21,38,68
 Jong FC Utrecht,38,5,11,22,32,74`,
+TUR_1_27:`Galatasaray,16,12,3,1,38,20
+Beşiktaş,16,11,2,3,40,18
+Trabzonspor,15,11,1,3,32,11
+Amedspor,16,10,3,3,38,19
+Fenerbahçe,16,8,4,4,39,15
+Kasımpaşa,16,7,7,2,23,16
+Kocaelispor,15,8,3,4,20,14
+Başakşehir,16,7,4,5,31,25
+Rizespor,16,7,2,7,22,24
+Göztepe,16,6,4,6,27,25
+Gençlerbirliği,16,5,3,8,17,27
+Konyaspor,16,5,2,9,14,22
+Çorum,16,5,1,10,24,35
+Erzurumspor,16,4,4,8,13,25
+Alanyaspor,16,3,5,8,14,26
+Samsunspor,16,4,2,10,20,37
+Gaziantep,16,2,3,11,12,28
+Eyüpspor,16,1,1,14,4,41`,
+TUR_1_26:`Galatasaray,34,24,5,5,77,30
+Fenerbahçe,34,21,11,2,77,37
+Trabzonspor,34,20,9,5,61,39
+Beşiktaş,34,17,9,8,59,40
+Başakşehir,34,16,9,9,58,35
+Göztepe,34,14,13,7,42,32
+Samsunspor,34,13,12,9,46,45
+Rizespor,34,10,11,13,46,52
+Konyaspor,34,10,10,14,43,50
+Alanyaspor,34,7,16,11,41,41
+Kocaelispor,34,9,10,15,26,38
+Gaziantep,34,9,10,15,43,58
+Kasımpaşa,34,8,11,15,33,49
+Gençlerbirliği,34,9,7,18,36,47
+Eyüpspor,34,8,9,17,33,48
+Antalyaspor,34,8,8,18,33,55
+Fatih Karagümrük,34,8,6,20,31,54
+Kayserispor,34,6,12,16,27,62`,
+TUR_1_25:`Galatasaray,36,30,5,1,91,31
+Fenerbahçe,36,26,6,4,90,39
+Samsunspor,36,19,7,10,55,41
+Beşiktaş,36,17,11,8,59,36
+Başakşehir,36,16,6,14,60,56
+Eyüpspor,36,15,8,13,52,47
+Trabzonspor,36,13,12,11,58,45
+Göztepe,36,13,11,12,59,50
+Rizespor,36,15,4,17,52,58
+Kasımpaşa,36,11,14,11,62,63
+Konyaspor,36,13,7,16,45,50
+Gaziantep,36,12,9,15,45,50
+Alanyaspor,36,12,9,15,43,50
+Kayserispor,36,11,12,13,45,57
+Antalyaspor,36,12,8,16,37,62
+Bodrum,36,9,10,17,26,43
+Sivasspor,36,9,8,19,44,60
+Hatayspor,36,6,8,22,47,74
+Adana Demirspor,36,3,5,28,34,92`,
+TUR_1_24:`Galatasaray,38,33,3,2,92,26
+Fenerbahçe,38,31,6,1,99,31
+Trabzonspor,38,21,4,13,69,50
+Başakşehir,38,18,7,13,57,43
+Beşiktaş,38,16,8,14,52,47
+Kasımpaşa,38,16,8,14,62,65
+Sivasspor,38,14,12,12,47,54
+Alanyaspor,38,12,16,10,53,50
+Rizespor,38,14,8,16,48,58
+Antalyaspor,38,12,13,13,44,49
+Kayserispor,38,11,12,15,44,57
+Adana Demirspor,38,10,14,14,54,61
+Gaziantep,38,12,8,18,50,57
+Samsunspor,38,11,10,17,42,52
+Hatayspor,38,9,14,15,45,52
+Konyaspor,38,9,14,15,40,53
+Fatih Karagümrük,38,10,10,18,49,52
+Ankaragücü,38,8,16,14,46,52
+Pendikspor,38,9,10,19,42,73
+İstanbulspor,38,4,7,27,27,80`,
+BEL_1_27:`Union Saint-Gilloise,15,12,3,0,40,10
+Club Brugge,15,11,2,2,37,16
+Anderlecht,15,10,2,3,21,12
+Gent,15,9,2,4,25,15
+Charleroi,15,9,2,4,30,21
+Genk,15,6,4,5,27,22
+Standard Liège,15,6,3,6,25,24
+Zulte Waregem,15,5,4,6,23,27
+Lommel,15,4,6,5,20,20
+Beveren,15,5,3,7,18,24
+Sint-Truiden,15,4,5,6,34,30
+Westerlo,15,5,2,8,30,37
+OH Leuven,15,4,4,7,16,21
+Antwerp,15,4,4,7,23,29
+Cercle Brugge,15,4,4,7,21,29
+Mechelen,15,3,4,8,16,33
+La Louvière,15,3,3,9,20,32
+Kortrijk,15,1,3,11,8,32`,
+BEL_1_26:`Union Saint-Gilloise,30,19,9,2,50,17
+Club Brugge,30,20,3,7,59,36
+Sint-Truiden,30,18,3,9,47,35
+Gent,30,13,6,11,49,43
+Mechelen,30,12,9,9,39,37
+Anderlecht,30,12,8,10,43,39
+Genk,30,11,9,10,46,47
+Standard Liège,30,11,7,12,27,35
+Westerlo,30,10,9,11,36,40
+Antwerp,30,9,8,13,31,32
+Charleroi,30,9,7,14,38,42
+OH Leuven,30,9,7,14,32,43
+Zulte Waregem,30,8,8,14,38,47
+La Louvière,30,6,13,11,30,37
+Cercle Brugge,30,7,10,13,39,47
+Dender,30,3,10,17,24,51`,
+BEL_1_25:`Genk,30,21,5,4,55,33
+Club Brugge,30,17,8,5,65,36
+Union Saint-Gilloise,30,15,10,5,49,25
+Anderlecht,30,15,6,9,50,27
+Antwerp,30,12,10,8,47,32
+Gent,30,11,12,7,41,33
+Standard Liège,30,10,9,11,22,35
+Mechelen,30,10,8,12,45,40
+Westerlo,30,10,7,13,50,49
+Charleroi,30,10,7,13,36,36
+OH Leuven,30,8,13,9,28,33
+Cercle Brugge,30,7,11,12,29,44
+Dender,30,8,8,14,33,51
+Sint-Truiden,30,7,10,13,41,56
+Kortrijk,30,7,5,18,28,55
+Beerschot,30,3,9,18,26,60`,
+BEL_1_24:`Union Saint-Gilloise,30,21,7,2,63,31
+Anderlecht,30,18,9,3,58,30
+Antwerp,30,14,10,6,55,27
+Club Brugge,30,14,9,7,62,29
+Genk,30,12,11,7,51,31
+Gent,30,12,11,7,53,38
+Cercle Brugge,30,14,5,11,44,34
+Mechelen,30,13,6,11,39,34
+Sint-Truiden,30,10,10,10,35,46
+Standard Liège,30,8,10,12,33,41
+Westerlo,30,7,9,14,42,54
+OH Leuven,30,7,8,15,34,47
+Charleroi,30,7,8,15,26,48
+Eupen,30,7,3,20,24,58
+Kortrijk,30,6,6,18,22,57
+RWD Molenbeek,30,5,8,17,31,67`,
+POL_1_27:`Lech Poznań,18,12,4,2,42,20
+Górnik Zabrze,18,11,5,2,29,17
+Legia,18,8,8,2,30,17
+Piast Gliwice,18,9,4,5,31,23
+Jagiellonia Białystok,18,10,0,8,24,24
+Zagłębie Lubin,18,8,5,5,22,22
+GKS Katowice,18,9,1,8,34,25
+Pogoń Szczecin,18,8,4,6,25,21
+Wisła Kraków,18,7,5,6,26,26
+Korona Kielce,18,7,3,8,19,27
+Raków Częstochowa,18,7,0,11,34,35
+Cracovia,18,6,3,9,24,29
+Motor Lublin,18,5,6,7,27,32
+Widzew Łódź,18,4,8,6,27,26
+Wisła Płock,18,5,4,9,19,28
+Radomiak Radom,18,4,3,11,19,38
+Śląsk Wrocław,18,3,5,10,20,31
+Wieczysta Kraków,18,4,2,12,24,35`,
+POL_1_26:`Lech Poznań,34,16,12,6,62,45
+Jagiellonia Białystok,34,15,11,8,56,41
+Górnik Zabrze,34,16,8,10,50,38
+Raków Częstochowa,34,16,7,11,51,40
+GKS Katowice,34,14,8,12,51,45
+Legia,34,12,13,9,42,37
+Zagłębie Lubin,34,13,9,12,45,38
+Wisła Płock,34,12,10,12,34,38
+Pogoń Szczecin,34,13,6,15,47,49
+Radomiak Radom,34,11,11,12,52,53
+Korona Kielce,34,11,10,13,40,40
+Lechia Gdańsk,34,12,7,15,62,65
+Motor Lublin,34,10,13,11,46,53
+Widzew Łódź,34,12,6,16,41,41
+Cracovia,34,9,15,10,39,42
+Piast Gliwice,34,11,8,15,42,46
+Arka Gdynia,34,9,9,16,34,61
+Bruk-Bet Termalica,34,9,7,18,43,65`,
+POL_1_25:`Lech Poznań,34,22,4,8,68,31
+Raków Częstochowa,34,20,9,5,51,23
+Jagiellonia Białystok,34,17,10,7,56,42
+Pogoń Szczecin,34,17,7,10,59,40
+Legia,34,15,9,10,60,45
+Cracovia,34,14,9,11,58,53
+GKS Katowice,34,14,7,13,49,47
+Motor Lublin,34,14,7,13,48,59
+Górnik Zabrze,34,13,8,13,43,39
+Piast Gliwice,34,11,12,11,37,36
+Korona Kielce,34,11,12,11,37,45
+Radomiak Radom,34,11,8,15,48,52
+Widzew Łódź,34,11,7,16,38,49
+Lechia Gdańsk,34,10,7,17,44,59
+Zagłębie Lubin,34,10,6,18,33,51
+Stal Mielec,34,7,10,17,39,56
+Śląsk Wrocław,34,6,12,16,38,53
+Puszcza Niepołomice,34,6,10,18,37,63`,
+POL_1_24:`Jagiellonia Białystok,34,18,9,7,77,45
+Śląsk Wrocław,34,18,9,7,50,31
+Legia,34,16,11,7,51,39
+Pogoń Szczecin,34,16,7,11,59,38
+Lech Poznań,34,14,11,9,47,41
+Górnik Zabrze,34,15,8,11,45,41
+Raków Częstochowa,34,14,10,10,54,39
+Zagłębie Lubin,34,13,8,13,43,50
+Widzew Łódź,34,13,7,14,45,46
+Piast Gliwice,34,9,16,9,38,35
+Stal Mielec,34,11,10,13,42,48
+Puszcza Niepołomice,34,9,13,12,39,49
+Cracovia,34,8,15,11,45,46
+Korona Kielce,34,8,14,12,40,44
+Radomiak Radom,34,10,8,16,41,58
+Warta Poznań,34,9,10,15,33,43
+Ruch Chorzów,34,6,14,14,40,55
+ŁKS Łódź,34,6,6,22,34,75`,
+NOR_1_27:`Bodø/Glimt,30,24,2,4,78,26
+Viking,30,23,2,5,86,35
+Rosenborg,30,16,6,8,65,39
+Lillestrøm,30,16,3,11,43,42
+Tromsø,30,14,8,8,56,44
+Molde,30,13,6,11,72,57
+Brann,30,12,3,15,55,52
+Fredrikstad,30,9,8,13,38,53
+Sandefjord,30,8,10,12,41,46
+Sarpsborg,30,9,7,14,36,49
+KFUM,30,9,7,14,39,62
+Vålerenga,30,9,6,15,49,62
+Kristiansund,30,9,6,15,39,56
+HamKam,30,8,8,14,41,61
+Aalesund,30,6,10,14,53,70
+Start,30,7,4,19,32,69`,
+NOR_1_26:`Viking,30,22,5,3,77,36
+Bodø/Glimt,30,22,4,4,85,28
+Tromsø,30,18,3,9,50,36
+Brann,30,17,5,8,55,46
+Sandefjord,30,15,3,12,55,42
+Vålerenga,30,13,4,13,49,50
+Fredrikstad,30,11,9,10,38,35
+Rosenborg,30,11,9,10,45,42
+Sarpsborg,30,11,8,11,48,50
+Molde,30,12,3,15,46,42
+HamKam,30,10,7,13,42,47
+KFUM,30,8,11,11,42,41
+Kristiansund,30,9,7,14,34,59
+Bryne,30,8,7,15,37,56
+Strømsgodset,30,6,2,22,37,72
+Haugesund,30,2,3,25,22,80`,
+NOR_1_25:`Bodø/Glimt,30,18,8,4,71,31
+Brann,30,17,8,5,55,33
+Viking,30,16,9,5,61,39
+Rosenborg,30,16,5,9,52,39
+Molde,30,15,7,8,64,36
+Fredrikstad,30,14,9,7,39,35
+Strømsgodset,30,10,8,12,32,40
+KFUM,30,9,10,11,35,36
+Sarpsborg,30,10,7,13,43,55
+Sandefjord,30,9,7,14,41,46
+Kristiansund,30,8,10,12,32,45
+HamKam,30,8,9,13,34,39
+Tromsø,30,9,6,15,34,44
+Haugesund,30,9,6,15,29,46
+Lillestrøm,30,7,3,20,33,63
+Odd,30,5,8,17,26,54`,
+NOR_1_24:`Bodø/Glimt,30,22,4,4,78,38
+Brann,30,19,4,7,55,35
+Tromsø,30,19,4,7,48,33
+Viking,30,18,4,8,61,48
+Molde,30,15,6,9,65,39
+Lillestrøm,30,13,4,13,49,49
+Strømsgodset,30,13,3,14,37,35
+Sarpsborg,30,12,5,13,55,52
+Rosenborg,30,11,6,13,46,50
+Odd,30,10,8,12,42,44
+HamKam,30,10,4,16,39,59
+Haugesund,30,9,6,15,34,40
+Sandefjord,30,8,7,15,47,55
+Vålerenga,30,7,8,15,39,50
+Stabæk,30,7,8,15,30,48
+Aalesund,30,5,3,22,23,73`,
+KSA_1_27:`Al-Hilal,16,14,1,1,45,12
+Al-Nassr,16,13,1,2,37,17
+Al-Qadsiah,16,12,1,3,42,15
+Al-Ahli,16,11,1,4,40,24
+Al-Ittihad,16,9,6,1,31,18
+Al-Shabab,16,6,6,4,31,23
+Neom,16,7,2,7,21,18
+Al-Kholood,16,6,5,5,27,32
+Al-Ettifaq,16,6,4,6,22,25
+Al-Diriyah,16,5,5,6,18,20
+Al-Khaleej,16,3,7,6,19,31
+Al-Fayha,16,3,6,7,22,28
+Al-Faisaly,16,3,5,8,19,31
+Al-Hazem,16,3,4,9,22,31
+Al-Riyadh,16,3,4,9,13,38
+Al-Taawoun,16,2,6,8,11,24
+Al-Fateh,16,2,3,11,14,32
+Abha,16,0,5,11,9,24`,
+KSA_1_26:`Al-Nassr,34,28,2,4,91,28
+Al-Hilal,34,25,9,0,85,27
+Al-Ahli,34,25,6,3,71,25
+Al-Qadsiah,34,23,8,3,83,34
+Al-Ittihad,34,16,7,11,55,48
+Al-Taawoun,34,15,8,11,59,46
+Al-Ettifaq,34,14,8,12,51,55
+Neom,34,12,9,13,43,48
+Al-Hazem,34,11,9,14,38,57
+Al-Fayha,34,10,8,16,41,54
+Al-Khaleej,34,10,7,17,54,62
+Al-Fateh,34,9,10,15,41,55
+Al-Shabab,34,8,11,15,44,57
+Al-Kholood,34,9,6,19,39,61
+Al-Riyadh,34,7,9,18,35,63
+Damac,34,6,11,17,32,55
+Al-Okhdood,34,5,5,24,27,70
+Al-Najma,34,3,7,24,32,76`,
+KSA_1_25:`Al-Ittihad,34,26,5,3,79,35
+Al-Hilal,34,23,6,5,95,41
+Al-Nassr,34,21,7,6,80,38
+Al-Qadsiah,34,21,5,8,53,31
+Al-Ahli,34,21,4,9,69,36
+Al-Shabab,34,18,6,10,65,41
+Al-Ettifaq,34,14,8,12,44,45
+Al-Taawoun,34,12,9,13,40,39
+Al-Kholood,34,12,4,18,42,64
+Al-Fateh,34,11,6,17,47,61
+Al-Riyadh,34,10,8,16,37,52
+Al-Khaleej,34,10,7,17,40,57
+Al-Fayha,34,8,12,14,27,49
+Damac,34,9,8,17,37,50
+Al-Okhdood,34,9,7,18,33,56
+Al-Wehda,34,9,6,19,42,67
+Al-Orobah,34,9,3,22,31,74
+Al-Raed,34,6,3,25,41,66`,
+KSA_1_24:`Al-Hilal,34,31,3,0,101,23
+Al-Nassr,34,26,4,4,100,42
+Al-Ahli,34,19,8,7,67,35
+Al-Taawoun,34,16,11,7,51,35
+Al-Ittihad,34,16,6,12,63,54
+Al-Ettifaq,34,12,12,10,43,34
+Al-Fateh,34,12,9,13,57,55
+Al-Shabab,34,12,8,14,45,42
+Al-Fayha,34,11,11,12,44,52
+Damac,34,10,11,13,44,45
+Al-Raed,34,9,10,15,41,49
+Al-Khaleej,34,9,10,15,36,47
+Al-Wehda,34,10,6,18,45,60
+Al-Riyadh,34,8,11,15,33,57
+Al-Okhdood,34,9,6,19,33,52
+Abha,34,9,5,20,38,87
+Al-Tai,34,8,7,19,34,64
+Al-Hazem,34,4,12,18,34,76`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};

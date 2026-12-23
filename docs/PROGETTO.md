@@ -18,7 +18,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (21, 416 squadre)
+### Leghe (26, 504 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|
@@ -35,6 +35,11 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 | Eredivisie | 18 | 1.562 | 73 |
 | Liga Portugal 2 | 18 | 1.423 | 66 |
 | Eerste Divisie | 20 | 1.318 | 61 |
+| Süper Lig | 18 | 1.616 | 76 |
+| Pro League belga | 18 | 1.606 | 75 |
+| Ekstraklasa | 18 | 1.540 | 72 |
+| Eliteserien | 16 | 1.521 | 71 |
+| Saudi Pro League | 18 | 1.474 | 69 |
 | Brasileirão Série A | 20 | 1.718 | 81 |
 | Brasile Série B | 20 | 1.611 | 76 |
 | Championship | 24 | 1.606 | 76 |
@@ -111,6 +116,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Scambi**: Serie A 3 retrocesse; Serie B 2 + playoff 3ª-8ª, 3 retrocesse + playout; Serie C 3 + playoff 4ª-7ª, 2 retrocesse + playout; Premier 3; Championship 2 + playoff 3ª-8ª (formato nuovo dal 2026-27); League One 2 + playoff, 4 retrocesse; League Two 3 + playoff, 2 retrocesse; Brasile 4 su e 4 giù (2 dirette + due spareggi 3ª-6ª e 4ª-5ª).
 - **Spagna**: 3 retrocesse; Segunda 2 + playoff 3ª-6ª, 4 retrocesse. **Germania**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto (vale anche tra 2. Bundesliga e 3. Liga), 4 retrocesse dalla 3. Liga. **Francia**: 2 retrocesse + spareggio della 16ª contro chi vince i playoff 3ª-5ª di Ligue 2; la 16ª di Ligue 2 sfida un club delle serie non simulate.
 - **Portogallo**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto, in entrambe le serie. **Olanda**: 2 retrocesse + la 16ª contro chi vince la nacompetitie (3ª-8ª di Eerste Divisie); Eerste Divisie senza retrocessioni; playoff per il posto in Conference League. Stime e semplificazioni in `docs/NUOVO_PAESE.md`.
+- **Turchia, Belgio, Polonia, Norvegia, Arabia Saudita**: solo la prima serie. Retrocesse 3, 2, 3, 2 e 3, sostituite dai club più forti fuori dalle serie; in Norvegia la 14ª gioca anche lo spareggio. L'Arabia è fuori dalle coppe europee. Dettagli in `docs/NUOVO_PAESE.md`.
 - **Squadre B** (`RISERVE`): non salgono nelle serie simulate; se la prima squadra arriva nella loro serie, retrocedono.
 - **Salvataggi vecchi** (`aggiorna`): i paesi aggiunti dopo entrano nell'anno in corso e recuperano le giornate fino alla settimana del salvataggio.
 - Championship: si assume che la 3ª trovi in semifinale la peggio piazzata rimasta (da verificare sul regolamento).
@@ -177,6 +183,8 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
    - 3-4 livelli: Inghilterra, Italia
    - Spagna (2), Germania (3), Francia (2): **FATTE** (dicembre 2026, dati in `studi/europa/`)
    - Portogallo (2), Olanda (2): **FATTE** (dicembre 2026)
+   - Turchia, Belgio, Polonia, Norvegia, Arabia Saudita (1 ciascuna): **FATTE** (23 dicembre 2026)
+   - Poi, dopo una modifica al calendario da confermare con l'utente (sola andata, più di due gare tra le stesse squadre, gironi finali): Argentina, Stati Uniti, Danimarca, Grecia, Rep. Ceca, Scozia, Austria, Croazia, Serbia
    - 1 livello: Belgio, Turchia, Scozia, Austria, Svizzera, Grecia, Danimarca, Norvegia, Svezia, Croazia, Serbia, Repubblica Ceca, Polonia
    - Brasile e San Marino restano (Brasile fuori dalle coppe europee).
 5. **Procedura "nuovo paese"** — FATTA: `docs/NUOVO_PAESE.md`, con script in `studi/`.
