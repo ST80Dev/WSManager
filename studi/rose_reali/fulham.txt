@@ -1,0 +1,26 @@
+Bernd Leno|GER|1992-03-04|P|||17* 14 14 1 1 1 13 14|15+0||S
+Benjamin Lecomte|FRA|1991-04-26|P|||15 12 14 1 1 1 12 12|0+0||
+Alex Borto|USA|2003-10-01|P|||11 11 11 1 1 1 13 10|0||R
+Calvin Bassey|NGA|1999-12-31|D||SC|1 15 12 13 7 15 18* 14|14+0||S
+Joachim Andersen|DEN|1996-05-31|D||C|1 18 17* 11 8 8 17 14|2+2||
+David Affengruber|AUT|2001-03-19|D||C|1 17 12 10 8 13 16 14|12+0||
+Jorge Cuenca|ESP|1999-11-17|D||SC|1 16 14 10 7 10 15 12|2+0||
+Antonee Robinson|USA|1997-08-08|D||S|1 15 13 13 6 19* 14 15|12+2||S
+Timothy Castagne|BEL|1995-12-05|D||DS|1 16 12 11 10 14 14 14|10+2||
+Kenny Tete|NED|1995-10-09|D||D|1 17 12 11 10 13 14 13|5+5 g1||
+Ryan Sessegnon|ENG|2000-05-18|D|C|S|1 14 13 13 13 18 13 11|5+5 g1||
+Sander Berge|NOR|1998-02-14|C||C|1 18 16 15 9 10 19* 13|13+2||
+Alex Iwobi|NGA|1996-05-03|C|A|CS|1 15 17* 17* 12 14 16 15|14+1 g1||S
+Shea Charles|NIR|2003-11-05|C||C|1 18 18 12 7 12 16 14|13+2||
+Josh King|ENG|2007-01-03|C|A|C|1 12 17 17* 15 16 12 16|13+1 g2||S
+Hugo Larsson|SWE|2004-06-27|C||C|1 15 15 14 13 14 15 12|2+8 g1||
+Harrison Reed|ENG|1995-01-27|C||C|1 17 17 10 8 11 10 16*|0+0||
+Emile Smith Rowe|ENG|2000-07-28|C|A|CS|1 10 17 18 15 12 11 11|0+4||
+César Palacios|ESP|2004-11-11|C|A|C|1 11 16 17 15 15 11 11|5+8 g1||
+Tom Cairney|SCO|1991-01-20|C||C|1 11 16* 18 17 5 9 15|0+8||
+Manuel Ángel|ESP|2004-03-15|C||C|1 15 15 14 8 12 11 12|0+2||R
+Rodrigo Muniz|BRA|2001-05-04|A||C|1 7 10 17 16* 11 18* 13|5+8 g4||S
+Gonzalo García|ESP|2004-03-24|A||C|1 9 12 13 15 13 15 14|11+3 g1||
+Oscar Bobb|NOR|2003-07-12|A|C|D|1 9 13 18* 11 15 9 12|11+0 g1||
+Kevin|BRA|2003-01-04|A||S|1 8 12 16 12 18 10 11|1+6||
+Jonah Kusi-Asare|SWE|2007-07-04|A||C|1 6 9 12 12 14 15 10|0||R

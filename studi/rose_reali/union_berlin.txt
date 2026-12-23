@@ -1,0 +1,28 @@
+Frederik Rønnow|DEN|1992-08-04|P|||16* 10 10 1 1 1 11 15||Goalkeeper|S
+Matheo Raab|GER|1998-12-18|P|||11 10 10 1 1 1 11 13||Goalkeeper|
+Carl Klaus|GER|1994-01-16|P|||10 8 7 1 1 1 10 13||Goalkeeper|R
+Leopold Querfeld|AUT|2003-12-20|D||C|1 14 12 10 11 11 15 14|g1|Centre-back|S
+Felix Uduokhai|GER|1997-09-09|D||SC|1 14 11 10 7 10 15 12||Centre-back|S
+Stanley Nsoki|FRA|1999-04-09|D||SC|1 13 11 10 6 12 14 11||Defender|S
+Zeno Van Den Bosch|BEL|2003-07-06|D||C|1 12 9 9 6 10 15 13||Centre-back|
+Marvin Friedrich|GER|1995-12-13|D||C|1 13 8 8 7 7 13 14||Centre back|
+Andrik Markgraf|GER|2006-01-01|D||C|1 10 8 8 5 10 13 12|||R
+Josip Juranović|CRO|1995-08-16|D|C|D|1 11 13 12 10 12 12 13||Right-back/Right wing-back|
+Christopher Trimmel|AUT|1987-02-24|D|C|D|1 12 16* 10 7 6 11 18*||Right-back, wing-back|
+Tom Rothe|GER|2004-10-29|D|C|S|1 12 12 12 12 15 14 14|g1|Left-back, Center-back|S
+Derrick Köhn|GHA|1999-02-04|D|C|S|1 10 12 11 11 16 12 11||Left-back|
+Rani Khedira|TUN|1994-01-27|C||C|1 17* 14 11 11 7 17 18*|g1|Defensive midfielder|S
+Aljoscha Kemlein|GER|2004-08-02|C||C|1 14 14 13 9 12 14 14||Defensive midfielder|S
+Michel Aebischer|SUI|1997-01-06|C||C|1 14 13 11 9 10 12 14|g1|Defensive midfielder|
+Janik Haberer|GER|1994-04-02|C||C|1 15 13 12 13 11 14 15|g3|Midfielder|S
+András Schäfer|HUN|1999-04-13|C||C|1 14 10 10 11 13 13 15||Centre midfielder|
+Kastriot Imeri|SUI|2000-06-27|C|A|C|1 8 12 13 12 11 10 11||Midfielder|
+Jeong Woo-yeong|KOR|1999-09-20|C|A|SD|1 10 11 12 12 14 10 14||Attacking midfielder, forward|
+Tim Skarke|GER|1996-09-07|C|A|DS|1 9 10 11 12 16 11 12|g2|Midfielder|
+Robert Skov|DEN|1996-05-20|C|A|D|1 9 13 10 12 11 10 12||Winger, wing-back|
+Oliver Burke|SCO|1997-04-07|A||DC|1 7 9 11 12 18* 16 11||Right winger, forward|S
+Andrej Ilić|SRB|2000-04-03|A||C|1 8 12 12 14 8 18* 14||Centre-forward|S
+Emmanuel Latte Lath|CIV|1999-01-01|A||C|1 8 9 11 13 16 14 13|g1|Striker|S
+Livan Burcu|TUR|2004-09-28|A|C|S|1 8 9 12 9 14 10 12|g1|Winger|
+Marin Ljubičić|CRO|2002-02-28|A||C|1 7 8 9 11 11 13 12||Centre forward|
+Mekhi Gray|JAM|2007-02-19|A||C|1 5 8 11 11 14 11 10||Forward|

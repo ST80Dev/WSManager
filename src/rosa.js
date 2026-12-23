@@ -564,11 +564,12 @@ function controlla(rosa){
     if(!okR)er.push(q+"ruolo non valido");
     if(!okA)er.push(q+"caratteristiche non valide");
     if(okR&&okA&&g.v!==valore(g))er.push(q+"valore non coerente con le caratteristiche");
-    if(g.r2!==undefined&&!(okR&&g.r!=="P"&&VICINO[g.r].indexOf(g.r2)>=0))er.push(q+"secondo ruolo non valido");
-    if(g.l!==undefined&&["S","C","D","SC","CS","CD","DC","CSD","SCD","DCS"].indexOf(g.l)<0)er.push(q+"lati non validi");
+    if(g.r2!==undefined&&!(okR&&g.r!=="P"&&/^[DCA]$/.test(g.r2)&&g.r2!==g.r))er.push(q+"secondo ruolo non valido");
+    if(g.l!==undefined&&!(typeof g.l==="string"&&/^(?!.*(.).*\1)[SCD]{1,3}$/.test(g.l)))er.push(q+"lati non validi");
     if(g.r==="P")portieri++;
   }
   if(!portieri)er.push("nessun portiere");
+  if(rosa.d!==undefined&&!(Array.isArray(rosa.d)&&rosa.d.length===2&&rosa.d.every(function(x){return num(x,-30,30)})))er.push("scarto dalla forza del club non valido");
   var F=rosa.f;if(F!==undefined&&!(ogg(F)&&typeof F.m==="string"&&ha(MODULI,F.m)&&Array.isArray(F.t)&&F.t.length===11&&F.t.every(function(x,k){return x===""||typeof x==="string"&&ha(ids,x)&&F.t.indexOf(x)===k})))er.push("formazione scelta non valida");
   if(rosa.o!==undefined&&!ha(MODULI,rosa.o))er.push("modulo di oggi non valido");
   var A=rosa.k;if(A!==undefined&&!(ogg(A)&&Object.keys(A).every(function(m){return ha(MODULI,m)&&num(A[m],0,100)})))er.push("affiatamento non valido");
@@ -708,7 +709,7 @@ function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j]
 function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
 
 return {pescaModulo:pescaModulo,POSTI:POSTI,INDOLE:INDOLE,NORMA:NORMA,assegna:assegna,fuoriLato:fuoriLato,PAESI:Object.keys(QUOTE),NAZIONI:function(p){var q=quote(p);return [q.loc].concat(Object.keys(q.altri))},CAR:CAR,TIPO:TIPO,MODULI:MODULI,seme:seme,genera:genera,stanchezza:stanchezza,LIV:LIV,INV:INV,PEN:PEN,AMPV:AMPV,migliorFormazione:migliorFormazione,forzaDa:forzaDa,forzaPiena:forzaPiena,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,bisogno:bisogno,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
+  invecchia:invecchia,riallinea:riallinea,arrivo:arrivo,bisogno:bisogno,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
   config:function(o){if("VIVAIO" in o)VIVAIO=o.VIVAIO;if("LOGORIO" in o)LOGORIO=o.LOGORIO;if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;

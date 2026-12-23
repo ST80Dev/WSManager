@@ -1,0 +1,28 @@
+Diogo Costa|POR|1999-09-19|P|||19* 13 18* 1 1 1 14 17*||Goalkeeper|S
+Cláudio Ramos|POR|1991-11-16|P|||14 12 15 1 1 1 14 15||Goalkeeper|
+João Costa|POR|1996-02-02|P|||12 11 11 1 1 1 12 12||Goalkeeper|R
+Jan Bednarek|POL|1996-04-12|D||C|1 18* 15 9 9 11 17* 17*||Centre-back|S
+Jakub Kiwior|POL|2000-02-15|D||CS|1 18 15 12 8 14 15 14||Centre-back, left-back|S
+Nehuén Pérez|ARG|2000-06-24|D||C|1 18 10 10 7 13 16 14||Centre-back|
+Dominik Prpić|CRO|2004-05-19|D||C|1 17 11 9 7 13 15 13||Centre-back|
+Chris Smalling|ENG|1989-11-22|D||C|1 18 9 7 6 4 15 16||Centre-back|
+Alberto Costa|POR|2003-09-29|D|C|D|1 15 15 14 11 17* 15 14||Right-back|S
+Martim Fernandes|POR|2006-01-18|D|C|D|1 16 15 12 8 18 11 13||Right-back|
+Francisco Moura|POR|1999-08-16|D|C|S|1 16 17 13 12 16 12 15||Left-back|S
+Zaidu Sanusi|NGA|1997-06-13|D|C|S|1 14 8 10 8 17* 16 13||Left-back|
+Souza|BRA|2006-06-16|D||S|1 14 12 12 7 17 14 11||Left-back|
+Alan Varela|ARG|2001-07-04|C||C|1 18* 18 16 10 11 15 15||Defensive midfielder, central midfielder|S
+Victor Froholdt|DEN|2006-02-25|C||C|1 17 16 15 15 17 17 18*|g5|Midfielder|S
+Gabri Veiga|ESP|2002-05-27|C|A|C|1 12 18 18 17* 16 13 13|g7|Attacking midfielder|S
+Pablo Rosario|DOM|1997-01-07|C|D|C|1 18 14 13 9 14 18 15||Midfielder|
+Seko Fofana|CIV|1995-05-07|C||C|1 16 13 17 12 11 18 12||Central midfielder|
+Hwang In-beom|KOR|1996-09-20|C||C|1 16 16* 17 12 12 11 16||Midfielder|
+Vasco Sousa|POR|2003-04-03|C||C|1 15 12 17 9 15 10 12||Midfielder|
+William Gomes|BRA|2006-03-15|A||DS|1 8 13 17* 16 17* 9 13||Winger|S
+Pepê|BRA|1997-02-24|A|D|DS|1 13 14 15 12 16 12 16||Winger, right-back|
+Borja Sainz|ESP|2001-02-21|A|C|S|1 10 14 16 17 14 11 15|g7|Left winger|S
+Oskar Pietuszewski|POL|2008-05-20|A||S|1 9 13 17* 11 17* 9 13||Winger|
+Gabriel Mec|BRA|2008-04-11|A|C|SC|1 7 13 16 10 14 8 10||Left winger, attacking midfielder|
+Samu Aghehowa|ESP|2004-05-05|A||C|1 7 10 14 18* 16 18* 14||Forward|S
+Santiago Giménez|MEX|2001-04-18|A||C|1 7 11 14 16 12 15 13||Striker|
+André Silva|POR|1995-11-06|A||C|1 8 14 14 15 9 13 13||Striker|

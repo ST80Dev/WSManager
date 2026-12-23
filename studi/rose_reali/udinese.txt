@@ -1,0 +1,27 @@
+Maduka Okoye|NGA|1999-08-28|P|||15 13 13 1 1 1 16* 12||Goalkeeper|S
+Bartosz Mrozek|POL|2000-02-23|P|||14 13 11 1 1 1 15 12||Goalkeeper|
+Daniele Padelli|ITA|1985-10-25|P|||8 8 8 1 1 1 10 13||Goalkeeper|R
+Oumar Solet|CIV|2000-02-07|D||C|1 15 15 14 9 16* 16 13||Centre-back|S
+Christian Kabasele|BEL|1991-02-24|D||C|1 14 10 9 8 11 15 13||Centre-back|
+David Alaba|AUT|1992-06-24|D|C|SC|1 13 16* 14 13 9 10 13||Centre-back, left-back|
+Nicolò Bertola|ITA|2003-03-23|D||CD|1 12 12 11 8 13 14 12||Centre-back|
+Matteo Palma|ITA|2008-03-13|D||C|1 11 11 10 5 13 15 11||Centre-back|
+Enzo Ebosse|CMR|1999-03-11|D||SC|1 11 12 11 5 13 14 12||Centre-back|
+James Abankwah|IRL|2004-01-16|D||C|1 12 10 9 5 13 14 11||Centre-back|R
+Juan David Arizala|COL|2005-10-10|D|C|S|1 11 12 12 8 16 13 12||Left-back|
+Hassane Kamara|CIV|1994-03-05|C|D|S|1 13 12 12 8 17* 13 12||Left wing-back|
+Alessandro Zanoli|ITA|2000-10-03|C|D|D|1 11 13 13 8 16 14 12||Right wing-back|
+Mërgim Vojvoda|KOS|1995-02-01|C|D|SD|1 13 13 13 10 13 13 14||Wing-back|
+Jesper Karlström|SWE|1995-06-21|C||C|1 17 16 13 9 10 14 17*||Defensive midfielder|S
+Jurgen Ekkelenkamp|NED|2000-04-05|C|A|C|1 11 14 13 13 13 14 12||Midfielder|
+Jakub Piotrowski|POL|1997-10-04|C||C|1 14 13 11 12 11 16 12||Midfielder|
+Lennon Miller|SCO|2006-08-25|C||C|1 13 16 14 10 12 12 12||Midfielder|
+Oier Zarraga|ESP|1999-01-04|C||C|1 12 14 12 9 14 10 12||Midfielder|
+Unai Gómez|ESP|2003-05-25|C|A|C|1 11 13 12 11 13 13 12||Midfielder|
+Sandi Lovrić|SVN|1998-03-28|C||C|1 11 13 12 11 10 10 11||Midfielder|R
+Giorgi Chakvetadze|GEO|1999-08-29|C|A|SC|1 10 16 17* 10 14 9 12||Attacking midfielder|
+Nicolò Zaniolo|ITA|1999-07-02|A|C|CD|1 8 13 16 15 15 16* 12||Forward|S
+Keinan Davis|ENG|1998-02-13|A||C|1 6 12 15 14 13 18* 12||Striker|S
+Idrissa Gueye|SEN|2006-09-16|A||C|1 5 9 10 13 12 17* 12||Striker|
+Vakoun Issouf Bayo|CIV|1997-01-10|A||C|1 5 9 10 13 13 15 12||Striker|
+Lazar Jovanović|SRB|2006-11-30|A||CD|1 6 10 12 11 15 10 11||Winger|R

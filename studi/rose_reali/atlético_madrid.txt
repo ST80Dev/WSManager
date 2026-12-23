@@ -1,0 +1,25 @@
+Jan Oblak|SVN|1993-01-07|P|||19* 14 12 1 1 1 16 16|18|Goalkeeper|S
+Juan Musso|ARG|1994-05-06|P|||16 14 12 1 1 1 15 13|0|Goalkeeper|
+Salvi Esquivel|ESP|2005-09-30|P|||13 11 11 1 1 1 14 10|0|Goalkeeper|R
+Cristian Romero|ARG|1998-04-27|D||C|1 18* 15 13 11 13 17 17*|7+1 g1|Centre-back|S
+Dávid Hancko|SVK|1997-12-13|D||SC|1 17 17 13 12 12 17 15|16+2 g1|Centre-back, left-back|S
+Marc Pubill|ESP|2003-06-20|D||CD|1 16 13 14 12 16 17 13|11+3 g2|Defender|
+Robin Le Normand|ESP|1996-11-11|D||C|1 17* 13 10 10 11 18 14|6+6 g1|Centre-back|
+Alejandro Grimaldo|ESP|1995-09-20|D|C|S|1 15 20* 17 19* 16 11 14|g8|Left wing-back, left-back|S
+Marcos Llorente|ESP|1995-01-30|D|C|D|1 14 16 15 15 19* 16 16*|15+3 g1|Midfielder, right-back|S
+Dani Martínez|ESP|2004-05-05|D||C|1 14 11 10 6 13 15 11|3+1|Centre-back|R
+Pablo Barrios|ESP|2003-06-15|C||C|1 16 18 18 14 16 13 15|14+1|Midfielder|S
+Koke|ESP|1992-01-08|C||C|1 16 18* 18 12 7 10 19*|8+6|Midfielder|
+Morten Hjulmand|DEN|1999-06-25|C||C|1 18* 17 14 14 12 18 15|8+5|Defensive midfielder|
+Johnny Cardoso|USA|2001-09-20|C||C|1 18 15 15 12 14 17 12|7+6 g1|Midfielder|
+Álex Baena|ESP|2001-07-20|C|A|SC|1 14 20* 18 19* 16 13 15|12+4 g7|Left winger, right winger, attacking midfielder|S
+Lee Kang-in|KOR|2001-02-19|C|A|DC|1 12 18* 19* 17 16 12 13|15+3 g3|Attacking midfielder, winger|
+Giuliano Simeone|ARG|2002-12-18|C|A|D|1 16 15 16 17 18* 16 19*|15+3 g5|Right winger, striker|S
+Rodrigo Mendoza|ESP|2005-03-15|C||C|1 15 16 16 12 13 13 13||Midfielder|
+Obed Vargas|MEX|2005-08-05|C||C|1 15 15 15 11 14 12 13|0|Central midfielder|
+Julián Alvarez|ARG|2000-01-31|A||C|1 11 17* 17* 19* 16 14 17*|6+6 g2|Forward|S
+Jonathan David|CAN|2000-01-14|A||C|1 8 14 15 18* 16 13 13|6+6 g5|Forward|
+Ademola Lookman|NGA|1997-10-20|A|C|SC|1 7 14 18* 16 18* 12 11|9+2 g1|Winger, second striker|
+Alexander Sørloth|NOR|1995-12-05|A||C|1 5 9 11 18* 15 20* 11|0+5|Striker, right winger|
+Arnau Ortiz|ESP|2001-10-29|A|C|S|1 8 13 15 15 16 11 13|2+7|Winger|
+Eric Carmona|ESP|2009-07-05|D|C|D|1 14 11 12 8 17 13 12||inventato|

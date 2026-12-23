@@ -23,7 +23,8 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Cassa e stadio sono scritti nel
 
 ## Regole
 - Una cassa sola: quota fissa della società (secondo serie e blasone, già al netto degli stipendi e con la TV compresa) + stadio e merchandising + premi + cessioni - costi di gestione - acquisti - lavori - rata.
-- Stadio e merchandising circa metà delle entrate normali (Serie A tipica: quota 16 + stadio 15 - costi 6 = 25 milioni), cessioni e premi esclusi. L'incasso arriva dopo ogni gara in casa.
+- **Budget delle grandi alzati** (chiesto dall'utente il 23 dicembre 2026): con i valori di mercato la prima estate dell'Inter bastava per un titolare. Quota di riferimento 26 milioni in Serie A e 60 in Premier (erano 16 e 38), più distanza tra grandi e piccole, cassa iniziale 55% del budget annuo (era 40%). Serie B e sotto quasi invariate. I premi di campionato non seguono più la quota e restano quelli di prima.
+- Stadio e merchandising erano pensati per circa metà delle entrate normali: resta vero dalla Serie B in giù, per le grandi ora pesa di più la quota. Cessioni e premi esclusi. L'incasso arriva dopo ogni gara in casa.
 - Rientro di un lavoro riuscito: 1-2 stagioni. Il freno alla valanga sono i tifosi, che crescono piano con risultati, serie e blasone: i posti oltre i tifosi restano vuoti.
 - Qualità del posto da 1 a 5 stelle, ricavata dai pezzi; un prezzo per ogni qualità presente.
 - Prestito: uno alla volta, addebito settimanale fisso. In una stagione (interesse 5%) fino a metà del budget annuo, in due (10%) fino a un budget intero.
@@ -85,7 +86,7 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
 - Tifosi di partenza: `blasone^0,75 x capienza^0,25`, dove «blasone» sono i tifosi stimati dal blasone.
 - Uno stadio troppo grande (Bari 58 mila posti) si mantiene e attira sponsor solo fino a 1,2 volte i tifosi, altrimenti rovinerebbe il club.
 - Se l'utente cambia squadra, cassa e stadio ripartono da quelli del club nuovo.
-- Budget annuo previsto: Bologna 24 milioni, Lecce 15, Inter 57, Juventus 43, Modena e Bari 4,3, Crewe 1,3, Tre Fiori 108 mila (con gli stadi veri). Arsenal con titolo e Champions ha chiuso con 160 milioni in più: da tarare con il mercato.
+- Budget annuo previsto, con gli stadi veri e le quote alzate: Real 100 milioni, Inter 79, Juventus 66, Bologna 30, Lecce 17, Bari 4,5, Modena 4,2, Crewe 1,3, Tre Fiori 108 mila. In cassa all'inizio il 55%.
 
 ## Da risolvere
 - Oggi `invecchia` (`src/rosa.js`) fa crescere i giovani solo per età e caso: minuti e rendimento non contano.

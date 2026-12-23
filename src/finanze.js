@@ -9,8 +9,8 @@ var Finanze=(function(E,World,Agenda,Stadi){
 var LATI={t:{n:"Tribuna",m:[12000,7000,9000],k:2.2,q:3,w:8},d:{n:"Distinti",m:[12000,7000,9000],k:1.5,q:2,w:6},o:{n:"Curva ovest",m:[9000,5000,6000],k:1,q:1,w:4},e:{n:"Curva est",m:[9000,5000,6000],k:1,q:1,w:4},a:{n:"Angoli",m:[4000],k:1.5,q:2,w:4}};
 var ORD=["t","d","o","e","a"],QUATTRO=["t","d","o","e"],STELLE=[0,.5,.75,1,1.5,2.2]; /* prezzo giusto rispetto alle 3 stelle */
 var EXTRA={tab:{n:"Tabellone",max:3,c:.05,w:2},neg:{n:"Negozi",max:5,c:.1,w:4},sui:{n:"Suite",max:4,c:.1,w:6}};
-/* dal livello della lega: quota annua della società e prezzo giusto di un posto a 3 stelle. San Marino, League Two, Serie B, Serie A, Premier */
-var LIV=[-26,39.7,55.1,74.8,84.7],QUOTA=[26e3,.45e6,2.6e6,16e6,38e6],P3=[4,7,11,20,26];
+/* dal livello della lega: quota annua della società, premio dello scudetto e prezzo giusto di un posto a 3 stelle. San Marino, League Two, Serie B, Serie A, Premier */
+var LIV=[-26,39.7,55.1,74.8,84.7],QUOTA=[26e3,.45e6,2.6e6,26e6,60e6],SCUD=[8e3,.14e6,.81e6,5e6,11.9e6],P3=[4,7,11,20,26];
 /* tifosi di partenza dal blasone */
 var BX=[-60,-26,0,20,40,47,60,71,80,90,100],BY=[500,800,1500,2200,4500,7500,14000,25000,40000,68000,88000];
 var NEOP=[.6,.8,1],INT={1:.05,2:.10},TETTO=70000;
@@ -25,7 +25,7 @@ function squadra(W){var q=World&&Agenda.trova(W,W.mio.n);return q&&{id:q.id,t:W.
 function blas(t){return t.blas===undefined?E.forza(t):t.blas}
 function p3(L){return log(L.level,LIV,P3)}
 function quotaLega(L){return log(L.level,LIV,QUOTA)}
-function quota(W,LEGHE){var q=squadra(W),L=LEGHE[q.id];return quotaLega(L)*lim(Math.exp((blas(q.t)-L.level)/28),.6,2.5)*NEOP[lim(W.mio.fin.sal,0,2)]}
+function quota(W,LEGHE){var q=squadra(W),L=LEGHE[q.id];return quotaLega(L)*lim(Math.exp((blas(q.t)-L.level)/20),.45,2.5)*NEOP[lim(W.mio.fin.sal,0,2)]}
 
 /* ---- stadio ---- */
 function posti(F){return ORD.reduce(function(a,k){return a+F.l[k].p},0)}
@@ -88,7 +88,7 @@ function prestito(W,LEGHE,x,anni){var F=W.mio.fin;x=Math.round(x);if(!INT[anni]|
 function nuovo(W,LEGHE){
   var q=squadra(W),L=LEGHE[q.id],r=World.gen(W,"stadio",W.mio.n),V=vero(W.mio.n),T=log(blas(q.t),BX,BY),I;T=Math.round(V?Math.pow(T,.75)*Math.pow(V[1],.25):T);I=impianto(V?V[1]:T*(.8+.3*r()));var F=W.mio.fin={n:W.mio.n,s:W.sett,cassa:0,T:T,f:0,l:I.l,x:I.x,pr:{},lav:[],pre:null,sal:2,mov:{},prec:null,ult:null,ap:0};
   for(var s=1;s<=5;s++)F.pr[s]=Math.max(1,Math.round(giusto(L,s)));
-  F.cassa=Math.round(.4*budget(W,LEGHE)+(W.sett?.4*quota(W,LEGHE):0));F.ap=F.cassa;return F;
+  F.cassa=Math.round(.55*budget(W,LEGHE)+(W.sett?.4*quota(W,LEGHE):0));F.ap=F.cassa;return F;
 }
 function assicura(W,LEGHE){if(W.mio&&(!W.mio.fin||W.mio.fin.n!==W.mio.n)&&squadra(W))nuovo(W,LEGHE)}
 /* richiamo della partita x: avversaria forte o coppa europea portano più gente, un momento buono anche */
@@ -120,7 +120,7 @@ function coppa(F,x,P){
 /* fine stagione: premi di classifica e di coppa nazionale, tifosi. fine = W.mio.fine, meglio = quota di stagioni in cui sarebbe andata peggio */
 function chiudi(W,LEGHE,fine,meglio){
   aggiorna(W,LEGHE);var F=W.mio.fin,q=squadra(W);if(!F||!q)return;
-  var Z=.3125*quotaLega(LEGHE[q.id]),n=W.leghe[q.id].teams.length,p=fine.pos,c=fine.cn,v=c&&c.v&&c.t==="FI";
+  var Z=log(LEGHE[q.id].level,LIV,SCUD),n=W.leghe[q.id].teams.length,p=fine.pos,c=fine.cn,v=c&&c.v&&c.t==="FI";
   var x=p===1||fine.camp?1:p===2?.7:p===3?.5:p===4?.4:p<=n/2?.2:0;if(fine.sale)x=Math.max(x,.8);
   if(c)x+=v?.3:{FI:.12,SF:.05}[c.t]||0;muovi(F,"pre",x*Z);
   var t=.2*(meglio-.5)+(fine.sale?.2:0)-(fine.scende?.12:0)+(p===1?.06:0)+(v?.03:0),e=fine.eu;if(e)t+=e.v&&e.t==="FI"?.12:{FI:.08,SF:.06,QF:.04,OT:.03,FC:.02,GI:.02}[e.t]||0;

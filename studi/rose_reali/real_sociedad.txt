@@ -1,0 +1,25 @@
+Álex Remiro|ESP|1995-03-24|P|||17* 13 14 1 1 1 13 14||Goalkeeper|S
+Unai Marrero|ESP|2001-10-09|P|||14 12 11 1 1 1 12 11||Goalkeeper|
+Jon Martín|ESP|2006-04-23|D||C|1 16 13 12 8 14 15 15|g1|Centre-back|S
+Igor Zubeldia|ESP|1997-03-30|D|C|C|1 16 14 12 8 11 13 16||Defensive midfielder, centre-back|
+Mamadou Sarr|SEN|2005-08-29|D||C|1 15 11 11 6 13 15 12||Centre-back|
+Jon Pacheco|ESP|2001-01-08|D||SC|1 14 15 11 7 13 13 12||Centre-back|
+Jon Aramburu|VEN|2002-07-23|D||D|1 15 11 12 8 15 12 16*||Right-back|
+Héctor Fort|ESP|2006-08-02|D||DS|1 13 13 14 10 15 14 11||Right-back|
+Álvaro Odriozola|ESP|1995-12-14|D||D|1 12 12 12 8 18 10 11||Right-back|R
+Sergio Gómez|ESP|2000-09-04|D|C|S|1 14 19* 16 12 17 11 14||Left wing-back, attacking midfielder|S
+Aihen Muñoz|ESP|1997-08-16|D||S|1 15 13 12 6 13 12 12||Left-back, left winger|
+Luka Sučić|CRO|2002-09-08|C|A|C|1 12 18 18 18* 13 13 13|g6|Midfielder|S
+Carlos Soler|ESP|1997-01-02|C||C|1 15 17 16 14 12 12 15|g2|Midfielder|S
+Jon Gorrotxategi|ESP|2002-09-02|C||C|1 17 16 14 8 11 15 13||Midfielder|
+Beñat Turrientes|ESP|2002-01-31|C||C|1 16 16 14 9 12 11 14|g1|Midfielder|
+Yangel Herrera|VEN|1998-01-07|C||C|1 17 13 12 13 12 17* 13|g1|Midfielder|
+Pablo Marín|ESP|2003-07-03|C||C|1 12 15 16 12 13 10 13||Midfielder|
+Arsen Zakharyan|RUS|2003-05-26|C|A|C|1 10 16 17 12 13 11 11|g1|Attacking midfielder|
+Mikel Oyarzabal|ESP|1997-04-21|A|C|CS|1 9 15 14 19* 13 13 18*|g4|Forward|S
+Takefusa Kubo|JPN|2001-06-04|A|C|D|1 8 16 19* 13 16 9 14|g1|Right winger|S
+Ander Barrenetxea|ESP|2001-12-27|A|C|S|1 10 13 16 13 17 11 13|g2|ForwardLeft winger|
+Gonçalo Guedes|POR|1996-11-29|A||SD|1 8 14 14 15 16 12 11|g3|Winger, forward|
+Orri Óskarsson|ISL|2004-08-29|A||C|1 7 10 13 17* 13 13 13|g4|Forward|
+Job Ochieng|KEN|2003-01-17|A||SD|1 7 11 14 11 16 12 11|g1|Forward|
+Gabriel Franco|ESP|2009-10-28|A||C|1 3 8 13 13 15 12 13||inventato|

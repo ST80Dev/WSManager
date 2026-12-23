@@ -1,0 +1,27 @@
+Mio Backhaus|GER|2004-04-16|P|||17* 14 13 1 1 1 15 14||Goalkeeper|S
+Florian Müller|GER|1997-11-13|P|||15 13 11 1 1 1 14 13||Goalkeeper|
+Jannik Huth|GER|1994-04-15|P|||12 11 12 1 1 1 13 13||Goalkeeper|R
+Matthias Ginter|GER|1994-01-19|D||CD|1 17* 18 13 11 10 17 18*||Centre-back|S
+Philipp Lienhart|AUT|1996-07-11|D||C|1 17 14 12 9 13 16 16||Centre-back|S
+Max Rosenfelder|GER|2003-02-10|D||CD|1 16 11 11 6 15 15 13||Centre-back|
+Bruno Ogbus|SUI|2005-12-17|D||CD|1 15 11 10 5 15 15 12||Right-back|
+Anthony Jung|GER|1991-11-03|D||SC|1 15 16 11 7 9 15 15||Left-back, centre-back|
+Philipp Treu|GER|2000-12-03|D|C|DS|1 16 15 14 10 17 12 16||Right-back|S
+Lukas Kübler|GER|1992-08-30|D||D|1 17 12 11 11 13 14 17||Full-back|
+Christian Günter|GER|1993-02-28|D|C|S|1 16 17 13 11 14 12 18*||Left-back|
+Jordy Makengo|COD|2001-08-03|D||S|1 15 11 12 7 16 15 12||Left-back, centre-back|
+Berkay Yılmaz|TUR|2005-02-25|D||S|1 15 12 12 7 16 12 12||Left-back|
+Maximilian Eggestein|GER|1996-12-08|C||C|1 18 17 15 13 13 14 18*|g4|Defensive midfielder|S
+Yannik Engelhardt|GER|2001-02-07|C||C|1 18 17 12 10 12 19* 15|g2|Midfielder|
+Patrick Osterhage|GER|2000-02-01|C||C|1 16 16 15 11 14 15 14||Midfielder|
+Rihito Yamamoto|JPN|2001-12-12|C||C|1 17 15 14 8 14 14 15||Defensive midfielder|
+Yuito Suzuki|JPN|2001-10-25|C|A|SC|1 15 17 17* 17 15 11 16|g7|Attacking midfielder, winger|S
+Jan-Niklas Beste|GER|1999-01-04|C|A|DS|1 12 18* 16 14 16 12 14|g1|Left-back, winger|
+Vincenzo Grifo|ITA|1993-04-07|C|A|S|1 12 20* 18 18 11 11 15|g1|Left winger, attacking midfielder|S
+Florent Muslija|KOS|1998-07-06|C|A|C|1 10 17 17 11 12 10 12||Midfielder|R
+Derry Scherhant|GER|2002-11-10|A|C|S|1 9 12 15 15 17 12 13|g1|forward, winger|
+Cyriaque Irié|BFA|2005-06-20|A|C|D|1 9 12 16 12 18 12 13|g1|Forward|
+Igor Matanović|CRO|2003-03-31|A||C|1 8 12 16 18* 11 18* 15|g8|Striker|S
+Lucas Höler|GER|1994-07-10|A||C|1 12 12 14 14 12 15 18*||Forward, attacking midfielder|
+Keisuke Gotō|JPN|2005-06-03|A||C|1 7 10 12 16 11 17 13|g1|Forward|
+Moritz Krämer|GER|2008-09-09|A|C|DS|1 4 13 17 11 17 11 9||inventato|

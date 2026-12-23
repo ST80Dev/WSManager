@@ -1,6 +1,13 @@
 // Costruisce la configurazione delle leghe da ratings.json (usato dal test e dal build)
 const R=require("./ratings.json");
 let BL={squadre:{}};try{BL=require("./blasone.json")}catch(e){}
+/* prime serie: chi è lontano dal suo blasone oltre LONTANO punti (una stagione di grazia o una disastrosa) vi si riavvicina di QUOTA della parte in più, al massimo MASSIMO punti. Le altre squadre non si toccano */
+const LONTANO=4,QUOTA=.4,MASSIMO=6;
+function verso(l){const f=t=>.4*(t.attAbs+t.difAbs)/2+.6*t.qualAbs,
+  s=x=>Math.sign(x)*Math.min(MASSIMO,Math.max(0,QUOTA*(Math.abs(x)-LONTANO)));
+  l.teams.forEach(t=>{if(t.blas===undefined)return;const d=s(t.blas-f(t));["att","dif","qual","attAbs","difAbs","qualAbs"].forEach(k=>t[k]+=d)})}
+/* correzioni volute dall'utente, in punti di attacco e difesa: il blasone resta quello storico, così il vantaggio può calare negli anni. PSG (23 dicembre 2026): la misura, fatta solo sul campionato, lo dava 13° club; ClubElo, che conta anche le coppe, 5°. Ora vale quanto la sua rosa vera. Con questa aggiunta ALLUNGO.FRA in coppe.js è più basso */
+const AGGIUNTE={"Paris Saint-Germain":[10,4]};
 let CAL={};try{CAL=require("./calib.json")}catch(e){}
 const META={
   BRA_A:{name:"Série A",country:"Brasile",season:"2026",rule:"BRA",mu:1.30,homeRatio:1.45,
@@ -74,7 +81,7 @@ META.NOR_1.formula="poule";META.ARG_1.season=META.USA_1.season="2026";
 META.USA_1.gironi=["Eastern Conference","Western Conference"];META.USA_1.est=["Atlanta United","Charlotte","Chicago Fire","FC Cincinnati","Columbus Crew","D.C. United","Inter Miami","Montréal","Nashville SC","New England Revolution","New York City","New York Red Bulls","Orlando City","Philadelphia Union","Toronto FC"];
 }
 // freno: i divari di forza non superano quelli di partenza (world.js, prossima); senza, la prima squadra si gonfiava anno dopo anno
-for(const k of ["ESP_1","GER_1","POR_1","NED_1"])META[k].freno=true;
+for(const k of ["ESP_1","GER_1","FRA_1","POR_1","NED_1","ARG_1","USA_1"])META[k].freno=true;
 META.NED_2=EUR("Eerste Divisie","Olanda","ENG",1.5,1.25,ENGZ.promo(2,8),99); // nessuna retrocessione
 {const X=require("./eur_data.js");for(const id of Object.keys(META))if(X[id+"_26"]){const r=X[id+"_26"].rows,p=r.map(t=>t[4]);
   META[id].real={season:/^(NOR|ARG|USA)/.test(id)?"2025":"2025-26",gpm:+(2*r.reduce((s,t)=>s+t[2],0)/r.reduce((s,t)=>s+t[1],0)).toFixed(2),champ:Math.max(...p),last:Math.min(...p)};}}
@@ -89,6 +96,8 @@ function build(){
     out[k]=Object.assign({},m,{id:k,sigma:SIG[k],scossa:k.startsWith("BRA")?2.8:/^(ESP|POR|NED)/.test(k)?2.4:3.4,level:r.level,k:r.k,gap:r.gap,mu:(CAL[k]&&CAL[k].mu)||m.mu,teams:r.teams.map(t=>({
       n:t.n,tag:m.tags[t.n]||"",att:t.att,dif:t.dif,attAbs:r.level+t.att,difAbs:r.level+t.dif,
       qual:t.qual,qr:t.qr,blas:(BL.squadre[k]||{})[t.n],qualAbs:r.level+t.qual,gcur:t.gcur,gprev:t.gprev,older:t.older||0,prev:t.prev?SRCLBL[t.prev]:null,curLbl:k==="SMR"?"2025-26":null,lg:k}))});
+    if(/_(1|A)$/.test(k))verso(out[k]);
+    for(const t of out[k].teams)if(AGGIUNTE[t.n]){const [a,d]=AGGIUNTE[t.n],q=(a+d)/2;t.att+=a;t.attAbs+=a;t.dif+=d;t.difAbs+=d;t.qual+=q;t.qualAbs+=q}
     if(m.freno){const v=out[k].teams.map(t=>.4*(t.attAbs+t.difAbs)/2+.6*t.qualAbs),u=v.reduce((a,b)=>a+b,0)/v.length;out[k].divario=+Math.sqrt(v.reduce((a,x)=>a+(x-u)**2,0)/v.length).toFixed(2)}
     delete out[k].tags;
   }

@@ -1,0 +1,25 @@
+Matz Sels|BEL|1992-02-26|P|||18* 14 12 1 1 1 13 14|15||S
+John Victor|BRA|1996-02-13|P|||14 15 15 1 1 1 15 11|0||
+Steven Benda|GER|1998-10-01|P|||12 11 11 1 1 1 14 9|0||R
+Murillo|BRA|2002-07-04|D||SC|1 16 18 15 12 14 17 13|14||S
+Nikola Milenković|SRB|1997-10-12|D||C|1 18* 13 10 10 11 19* 15|8||S
+Ousmane Diomande|CIV|2003-12-04|D||C|1 16 13 11 7 15 18 11|8+1||
+Jair Cunha|BRA|2005-03-07|D||C|1 17 12 12 9 12 18 11|13 g1||
+Neco Williams|WAL|2001-04-13|D|C|DS|1 17 14 13 13 16 13 14|15 g1||
+Daniel Muñoz|COL|1996-05-26|D|C|D|1 15 12 12 14 17 16 15*|11+2||
+Ola Aina|NGA|1996-10-08|D||DS|1 16 12 14 8 15 15 12|6+1||
+Nicolò Savona|ITA|2003-03-19|D||D|1 16 11 11 10 14 15 12|0||
+Luca Netz|GER|2003-05-15|D|C|S|1 12 16 13 10 18 15 10|0+7||
+Xaver Schlager|AUT|1997-09-28|C||C|1 18 16 14 10 14 15 14|13+2||
+Morgan Gibbs-White|ENG|2000-01-27|C|A|C|1 12 18 18 18 16 15 16*|14 g3||S
+James McAtee|ENG|2002-10-18|C|A|C|1 12 17 17 15 15 11 12|12||
+Ryan Yates|ENG|1997-11-21|C||C|1 17 13 12 12 13 17 16*|5+2 g1||
+Ibrahim Sangaré|CIV|1997-12-02|C||C|1 18 17 12 10 10 19* 11|1+9||
+Nicolás Domínguez|ARG|1998-06-28|C||C|1 18 16 12 10 12 14 15|1+1||
+Dan Ndoye|SUI|2000-10-25|A|C|DS|1 11 12 15 14 18* 14 12|12+2 g3||
+Liam Delap|ENG|2003-02-08|A||C|1 7 10 13 15 16 19* 12|12+1 g4||
+Igor Jesus|BRA|2001-02-25|A||C|1 9 13 15 14 13 17 12|5+5 g2||
+Callum Hudson-Odoi|ENG|2000-11-07|A||S|1 8 14 16 13 14 10 10|0+6||
+Chris Wood|NZL|1991-12-07|A||C|1 7 11 12 17* 6 18* 15|0+13||
+Arnaud Kalimuendo|FRA|2002-01-20|A||C|1 7 11 14 14 15 13 11|0+5||
+Cameron Barnett|ENG|2007-02-24|C||C|1 15 17 13 10 12 14 13||inventato|

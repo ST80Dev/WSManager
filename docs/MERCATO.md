@@ -26,7 +26,7 @@ I tre numeri qui sotto sono punti aggiunti a `v`: dove la tabella è piatta (in 
 - Fama e forma insieme: da -3 a +6.
 
 ### Fama
-`1,5 x resa` (stessa formula della forma, punto 2) sulle stagioni passate `g.h`. Una formula sola per le due voci, e un MoM isolato di un difensore non basta a spostare il prezzo. All'inizio chi ha almeno 20 anni riceve stagioni passate finte, tipiche per quanto si stacca dai compagni più un po' di caso (`Mercato.passato`): si consumano da sole. Per i reali famosi si scriveranno a mano in `g.h` quando le rose reali entrano nel gioco (Yamal +3, Kane +4).
+`1,5 x resa` (stessa formula della forma, punto 2) sulle stagioni passate `g.h`. Una formula sola per le due voci, e un MoM isolato di un difensore non basta a spostare il prezzo. All'inizio chi ha almeno 20 anni riceve stagioni passate finte, tipiche per quanto si stacca dai compagni più un po' di caso (`Mercato.passato`): si consumano da sole. I giocatori reali da 85 in su partono già famosi (+1,3 a 85, +4 da 93).
 
 ### Forma (ogni 4 settimane)
 1. Presenze, voti e MoM recenti: `recente = 0,75 x recente + ultime 4 settimane`. Pesano soprattutto gli ultimi 3-4 mesi.
@@ -78,7 +78,17 @@ La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 **Equilibrio misurato** (12 anni, grandi cinque leghe, giocatori da 74 in su, all'anno): entrano 37 dalle altre leghe e 92 crescono dentro; escono 7 anziani e 4 più giovani verso le altre leghe, 14 si ritirano e 114 calano. Totale 129 contro 139. Il 62% di chi si trasferisce dopo i 32 anni va in un club più debole, contro il 16% degli altri.
 **Valanga**: in 20 anni e tre mondi i giocatori da 80 in su restano 435-485, i divari tra le squadre sono uguali o minori di prima e il club più vincente di Serie A, Premier e Liga prende 8-16 titoli su 20, contro 10-11 prima (un solo mondo di confronto).
 
+## Mercato dell'utente (approvato il 23 dicembre 2026, `src/affari.js`, scheda Mercato)
+- **Cerca, tutto l'anno** (chiesto dall'utente): nome o squadra, ruolo, età, valore minimo, prezzo massimo, campionato, solo disponibili. Si compra e si vende solo nelle settimane 1-4 e 25-28.
+- **Fissati** (chiesto dall'utente): da qualsiasi scheda di giocatore si tocca Fissa; fino a 60. L'elenco mostra squadra, prezzo di oggi e quanto è cambiato il valore da allora. Le schede si aprono da Rosa, ricerca, trasferimenti e classifiche dei giocatori.
+- **Prezzo chiesto**: titolare circa 1,1-1,35 volte il valore, riserva 0,8-1,05; di più per l'uomo simbolo e tra squadre dello stesso campionato; meno dopo i 31 anni. Niente rilanci.
+- **Rifiuti**, visibili prima di offrire: il giocatore non viene se sta più di 1,6 ampiezze sopra l'undici dell'utente (circa 10 punti in Serie A), un po' di più o di meno secondo l'ultima stagione; circa un titolare su quattro non è in vendita (uomo simbolo, rivale, nessun sostituto).
+- **Offerte**: chi è in vendita ne riceve da 0 a 3, tra 0,7 e 1,05 volte il valore; ogni tanto ne arriva una non richiesta. Meno per chi gioca poco.
+- **Limiti**: rosa da 20 a 30, almeno 2 portieri, 5 difensori, 5 centrocampisti e 3 attaccanti; niente acquisti senza cassa; chi è appena arrivato non si rivende nella stessa finestra, altrimenti si guadagnava comprando riserve e rivendendole subito.
+- Prezzi, rifiuti e offerte sono casuali ma fissi per tutta la finestra (`World.gen` con annata, finestra e giocatore): non si salvano e non cambiano ricaricando.
+- `Campo.passa` sposta un giocatore: la forza dell'utente cambia subito; chi vende promuove un giovane e resta più debole fino all'estate; chi compra lascia andare il più debole del ruolo.
+- **Vendita forzata**: cassa sotto zero alla fine di due finestre di fila, la società vende a 0,8 il giocatore più economico che copre il debito.
+- **Trasferimenti**: i passaggi dell'utente e, dalla seconda stagione, quelli estivi più importanti delle altre squadre.
+
 ## Aperto
-- Mercato dell'utente: acquisti, cessioni, rifiuti e offerte ricevute (cassa in `src/finanze.js`, ramo `claude/finanze`).
 - Le squadre del computer a metà anno (settimane 25-28): per ora si muovono solo in estate.
-- Elenco dei trasferimenti da mostrare in pagina: `Campo.annata` li restituisce già.
