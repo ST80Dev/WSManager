@@ -3184,7 +3184,7 @@ function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const
   const D=Math.hypot(Math.abs(x)-PX,Math.abs(y)-PY),d=S.x.tet?D0+3:D-(D-D0)*.7;return tab(n,n*(PX+d*Math.sin(.8)),-PY-d*Math.cos(.8),z+(S.x.tet?10:8),1,ru,i)},tb=ta(-1,S.x.tab)+(due?ta(1,S.x.tab):'');if(!su)o+=tb;
  o+=lato('o')+angolo(AN[0])+angolo(AN[3])+lato('e')+lato('d')+angolo(AN[2])+(S.x.tet?anello(m):'')+la2;
  for(const k of['t','o','e','d'])if(S.l[k].p&&(S.l[k].c||S.x.tet))o+=filaLuci(k,m,q);if(su)o+=tb;
- if(S.lav.some(x=>x.k==='x'))davanti+=gru(P(xE-14,yS+18,0));
+ if(S.lav.some(x=>x.k==='x'&&(x.v==='sui'||x.v==='tet')))davanti+=gru(P(xE-14,yS+18,0));
  const fq=S.l.a.p?bordo(1,-1,tre?.8:.4):[PX+9,-PY-13,0],fz=S.l.a.p?fq[2]+(tre?9:0)+[0,10,11,13,15][q]:lh;davanti+=S.segni?segnalini(m,yS,[fq[0],fq[1],fz+9],bordo,tb):'';
  const mg=3,b=B;B=null;const vb=[b[0]-mg,b[1]-mg,b[2]-b[0]+2*mg,b[3]-b[1]+2*mg].map(v=>v.toFixed(1)).join(' ');
  return '<svg class="stv" role="img" aria-label="Lo stadio, '+posti()+' posti" viewBox="'+vb+'"><defs><pattern id="stmat" width="4" height="2.4" patternUnits="userSpaceOnUse"><rect width="4" height="2.4" fill="#d9a27f"/><path d="M.1 .1h3.6v.95H.1zM-1.9 1.3h3.6v.95h-3.6zM2.1 1.3h3.6v.95H2.1z" fill="#B4603F"/></pattern></defs>'+suolo+dietro+o+davanti+'</svg>'}
