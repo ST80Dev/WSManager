@@ -377,7 +377,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 "use strict";
 var LEAGUES=/*DATA*/;
 var FUORI=/*FUORI*/;
-var ORDER=["ITA_A","ITA_B","ITA_C","ENG_1","ENG_2","ENG_3","ENG_4","ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2","POR_1","POR_2","NED_1","NED_2","TUR_1","BEL_1","POL_1","NOR_1","CZE_1","GRE_1","AUT_1","SUI_1","SCO_1","DEN_1","SWE_1","CRO_1","SRB_1","EST_1","LTU_1","LVA_1","MNE_1","LUX_1","MDA_1","WAL_1","MLT_1","NIR_1","FRO_1","AND_1","GIB_1","ARG_1","USA_1","KSA_1","BRA_A","BRA_B","SMR"];
+var ORDER=["ITA_A","ITA_B","ITA_C","ENG_1","ENG_2","ENG_3","ENG_4","ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2","POR_1","POR_2","NED_1","NED_2","TUR_1","BEL_1","POL_1","NOR_1","CZE_1","GRE_1","AUT_1","SUI_1","SCO_1","DEN_1","SWE_1","CRO_1","SRB_1","EST_1","LTU_1","LVA_1","KOS_1","MKD_1","IRL_1","ALB_1","MNE_1","LUX_1","MDA_1","WAL_1","MLT_1","NIR_1","FRO_1","AND_1","GIB_1","ARG_1","USA_1","KSA_1","BRA_A","BRA_B","SMR"];
 /* indice 0-100: 0 = livello teorico sotto qualunque campionato reale (l'ultima di San Marino vale circa 15), 100 = migliore squadra al mondo (stima). Lineare sulla scala interna */
 var IDX_LO=-88.2, IDX_HI=110, IDX_K=(IDX_HI-IDX_LO)/100;
 function idx(R){return Math.max(0,Math.min(100,(R-IDX_LO)/IDX_K))}
@@ -1460,6 +1460,10 @@ var REGOLE_NAZ={
   EST:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   LTU:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   LVA:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
+  KOS:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
+  MKD:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
+  IRL:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
+  ALB:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   MNE:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   LUX:"Dai sedicesimi, con 32 squadre: la prima serie e le più forti delle altre. Gara unica.",
   MDA:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",

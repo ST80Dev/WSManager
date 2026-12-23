@@ -18,7 +18,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (49, 818 squadre)
+### Leghe (53, 858 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Classifiche aggiornate al **21 dicembre 2026** (Wikipedia in inglese): 16 giorna
 - **Rosa** (22 dicembre 2026, chiesto dall'utente): una sola tabella larga quanto la pagina, con dati di base e statistiche della stagione; ogni colonna si ordina, un tocco sul giocatore apre la scheda. La condizione si vede solo in Formazione.
 - **Formazione** (rifatta il 22 dicembre 2026, chiesto dall'utente): campo stretto e alto a sinistra, con le tessere dello stesso reparto sfalsate, a destra tutti i giocatori, prima i titolari e poi le riserve, con condizione, valore, presenze, voto medio, gol e assist. Si cambia toccando due giocatori, sul campo o nell'elenco, in qualunque ordine. Le tabelle con più di 12 righe tengono ferma l'intestazione (`intestazioni` in `page.html`).
 - Vista **Campionati** (in carriera senza comandi): classifica, risultati per giornata (con la settimana), comandi (giornata, +5, fino alla fine, stagione successiva), spareggi e promozioni a fine anno, sezioni chiuse "Albo d'oro e movimenti", "Partita salvata" e "Overall delle squadre".
-- **Scelta della nazione** (chiesta dall'utente il 23 dicembre 2026): in Campionati e nelle coppe nazionali due elenchi collegati, continente e nazione (`dueElenchi`), di partenza sul paese in cui si allena. Per scegliere la squadra c'è un planisfero con al centro lo zoom su Europa e Arabia Saudita (sul telefono in alto a destra) e le bandiere da toccare (`planisfero`, contorni in `src/mappa.js`, generato da `studi/mappa/genera.js` con dati Natural Earth), più gli stessi due elenchi. Un paese nuovo va aggiunto lì (nome e posto della bandiera) e, se non è europeo, in `CONTINENTI`.
+- **Scelta della nazione** (chiesta dall'utente il 23 dicembre 2026): in Campionati e nelle coppe nazionali due elenchi collegati, continente e nazione (`dueElenchi`), di partenza sul paese in cui si allena. Per scegliere la squadra c'è un planisfero con al centro lo zoom su Europa e Arabia Saudita (sul telefono in alto a destra) e le bandiere da toccare (`planisfero`, contorni in `src/mappa.js`, generato da `studi/mappa/genera.js` con dati Natural Earth), più gli stessi due elenchi. Un paese nuovo va aggiunto lì (nome e posto della bandiera) e, se non è europeo, in `CONTINENTI`. Sui Balcani la carta è ingrandita da una "lente" (`LK`, `LR` in `studi/mappa/genera.js`), perché ogni paese abbia posto per la sua bandiera: i vicini risultano un po' spostati, ed è voluto.
 - **Squadre vicine e lontane** (23 dicembre 2026, chiesto dall'utente): il dettaglio uomo per uomo (undici, cambi, stanchezza, cartellini, infortuni, morale) si calcola solo per il campionato dell'utente e per le avversarie delle sue coppe. Per tutte le altre il risultato resta quello del motore e le statistiche si ricavano con un conto rapido. Nessun giocatore viene eliminato. Dettagli in `docs/ROSE.md`, § 6 quinquies.
 - **Carriera e Campionati sono due modi alternativi** (22 dicembre 2026, chiesto dall'utente): si sceglie dalla Home. In Carriera le schede sono Home, Carriera, Campionati e Coppe, ma Campionati è in sola lettura: classifiche, risultati e albo di tutte le leghe, senza comandi per simulare. Senza squadra le schede sono Home, Campionati e Coppe. I Campionati sono una storia a sé, che occupa uno dei tre posti di salvataggio (`apriCampi`); la carriera aperta resta salvata nel suo. La vista «Test e metodo» (banco di prova, partita tra leghe, spiegazione) è stata tolta perché superata.
 - **Curva dei valori dei giocatori** (22 dicembre 2026, voluta dall'utente): nel gioco con giocatori inventati i valori vanno da circa 8 (San Marino) a 97 (stelle), con rari fuori categoria nelle serie minori. Forze, gol e classifiche invariati. È la base per i valori di mercato (`docs/MERCATO.md`, ramo `claude/valori-mercato`). Dettagli in `docs/ROSE.md` §3.
@@ -121,7 +121,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Portogallo**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto, in entrambe le serie. **Olanda**: 2 retrocesse + la 16ª contro chi vince la nacompetitie (3ª-8ª di Eerste Divisie); Eerste Divisie senza retrocessioni; playoff per il posto in Conference League. Stime e semplificazioni in `docs/NUOVO_PAESE.md`.
 - **Formule del campionato** (`formula` in `leagues.js`, codice in `engine.js`, richieste dall'utente il 23 dicembre 2026 per avere 34-38 giornate): i punti della prima fase restano interi e dopo la divisione nessuno esce dal suo gruppo.
   - `gironi` (Argentina, Stati Uniti, 30 squadre): 28 gare nel girone, 6 contro l'altro, poi playoff per il titolo a gara secca con le prime otto di ognuno (`titolo` in `REGOLE`). In classifica vengono prima le 16 qualificate. Gironi: Conference vere in MLS, sorteggio ogni anno in Argentina.
-  - `poule` (Rep. Ceca, Norvegia, Svezia, Galles, Lussemburgo, 16): 30 giornate, poi quattro gironi da quattro (6). `quattro` (Croazia, Estonia, Lituania, Lettonia, Andorra, Fær Øer, Montenegro, 10): 36. `cinque` (Moldavia, 8): 35. `tregiri` (Danimarca, Scozia, Austria, Svizzera, Gibilterra, Malta, Irlanda del Nord, 12): 33 + 5. `seiotto` (Grecia, Serbia, 14): 26, poi le prime sei altre 10 e le ultime otto 7.
+  - `poule` (Rep. Ceca, Norvegia, Svezia, Galles, Lussemburgo, 16): 30 giornate, poi quattro gironi da quattro (6). `quattro` (Croazia, Estonia, Lituania, Lettonia, Andorra, Fær Øer, Montenegro, Kosovo, Macedonia del Nord, Irlanda, Albania, 10): 36. `cinque` (Moldavia, 8): 35. `tregiri` (Danimarca, Scozia, Austria, Svizzera, Gibilterra, Malta, Irlanda del Nord, 12): 33 + 5. `seiotto` (Grecia, Serbia, 14): 26, poi le prime sei altre 10 e le ultime otto 7.
   - Le giornate della fase finale sono vuote in `l.cal` finché non si conoscono i gruppi; `l.gr` = gruppo di ogni squadra.
 - **Paesi del 23 dicembre 2026**: retrocesse Rep. Ceca, Scozia e Croazia 1 più lo spareggio, Austria 1, Grecia, Danimarca, Serbia e Argentina 2, MLS nessuna. Le formule e il numero di retrocesse sono in parte scelte di gioco, non i regolamenti veri.
 - **Turchia, Belgio, Polonia, Norvegia, Arabia Saudita**: solo la prima serie. Retrocesse 3, 2, 3, 2 e 3, sostituite dai club più forti fuori dalle serie; in Norvegia la 14ª gioca anche lo spareggio. L'Arabia è fuori dalle coppe europee. Dettagli in `docs/NUOVO_PAESE.md`.
@@ -200,11 +200,11 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
    - **Tutte le prime serie europee mancanti, a gruppi di quattro, dal basso** (deciso dall'utente il 23 dicembre 2026; niente serie inferiori per ora, extra Europa a parte). Ogni gruppo si pubblica dopo il suo sì; giocatori inventati in entrambe le modalità.
      1. Galles, Malta, Irlanda del Nord, Fær Øer: **FATTE**
      2. Montenegro, Lussemburgo, Moldavia: **FATTE**
-     3. Kosovo, Macedonia del Nord, Irlanda, Albania
-     4. Bosnia, Islanda, Bielorussia, Finlandia
-     5. Slovenia, Slovacchia, Bulgaria, Romania
-     6. Israele, Ungheria, Cipro, Ucraina
-     - Senza campionato, solo club per le coppe europee (deciso dall'utente il 23 dicembre 2026): Georgia (era stata aggiunta, poi ritirata), Armenia, Azerbaigian, Kazakistan. Esclusi anche Russia (fuori dalle coppe) e Liechtenstein (non ha un campionato).
+     3. Kosovo, Macedonia del Nord, Irlanda, Albania: **FATTE**
+     4. Bosnia, Islanda, Finlandia, Slovenia
+     5. Slovacchia, Bulgaria, Romania, Ungheria
+     6. Cipro, Ucraina
+     - Senza campionato, solo club per le coppe europee (deciso dall'utente il 23 dicembre 2026): Georgia (era stata aggiunta, poi ritirata), Armenia, Azerbaigian, Kazakistan, Israele, Bielorussia. Esclusi anche Russia (fuori dalle coppe) e Liechtenstein (non ha un campionato).
    - Brasile e San Marino restano (Brasile fuori dalle coppe europee).
 5. **Procedura "nuovo paese"** — FATTA: `docs/NUOVO_PAESE.md`, con script in `studi/`.
 6. **Coppe europee — FATTE** (Champions, Europa, Conference League; vedi sotto): qualificate dalle classifiche simulate, fase a girone unico poi eliminazione diretta, incastrate nel calendario. Ai preliminari anche club di federazioni non simulate per intero, con il solo rating ClubElo.

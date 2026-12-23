@@ -4755,13 +4755,6 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7d/Shelbourne_F.C._crest.svg/250px-Shelbourne_F.C._crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/7/7d/Shelbourne_F.C._crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Bohemian": {
-"chiesta": "Bohemian F.C.",
-"voce": "Bohemian F.C.",
-"file": "Bohemian_F.C._crest.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/Bohemian_F.C._crest.svg/250px-Bohemian_F.C._crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/5/50/Bohemian_F.C._crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "St Patrick's Athletic": {
 "chiesta": "St Patrick's Athletic F.C.",
 "voce": "St Patrick's Athletic F.C.",
@@ -4880,34 +4873,6 @@
 "file": "FC_Drita_Official_Logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/FC_Drita_Official_Logo.svg/250px-FC_Drita_Official_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/commons/6/63/FC_Drita_Official_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"KF Ballkani": {
-"chiesta": "FC Ballkani",
-"voce": "FC Ballkani",
-"file": "FC_Ballkani.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/FC_Ballkani.svg/250px-FC_Ballkani.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/0/00/FC_Ballkani.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"KF Prishtina": {
-"chiesta": "FC Prishtina",
-"voce": "FC Prishtina",
-"file": "FC_Prishtina.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/FC_Prishtina.svg/250px-FC_Prishtina.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/1/16/FC_Prishtina.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"KF Malisheva": {
-"chiesta": "FC Malisheva",
-"voce": "FC Malisheva",
-"file": null,
-"url": null,
-"orig": null
-},
-"KF Dukagjini": {
-"chiesta": "KF Dukagjini",
-"voce": "KF Dukagjini",
-"file": "FC_Dukagjini.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/03/FC_Dukagjini.svg/250px-FC_Dukagjini.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/0/03/FC_Dukagjini.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Inter Turku": {
 "chiesta": "FC Inter Turku",
@@ -5070,33 +5035,12 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ee/FC_Flora_logo.svg/250px-FC_Flora_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/e/ee/FC_Flora_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Dinamo Tiranë": {
-"chiesta": "FK Dinamo Tirana",
-"voce": "FC Dinamo City",
-"file": "Dinamo_Tirana_Club_Logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a3/Dinamo_Tirana_Club_Logo.svg/250px-Dinamo_Tirana_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/a/a3/Dinamo_Tirana_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"AF Elbasani": {
-"chiesta": "AF Elbasani",
-"voce": "AF Elbasani",
-"file": "Elbasani_AF_Logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0f/Elbasani_AF_Logo.svg/250px-Elbasani_AF_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/0/0f/Elbasani_AF_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Vllaznia": {
 "chiesta": "FK Vllaznia",
 "voce": "KF Vllaznia",
 "file": "Vllaznia_Shkodër_Club_Logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/20/Vllaznia_Shkod%C3%ABr_Club_Logo.svg/250px-Vllaznia_Shkod%C3%ABr_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/2/20/Vllaznia_Shkod%C3%ABr_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Partizani Tirana": {
-"chiesta": "FK Partizani",
-"voce": "FK Partizani Tirana",
-"file": "Partizani_Tirana_Club_Logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/36/Partizani_Tirana_Club_Logo.svg/250px-Partizani_Tirana_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/3/36/Partizani_Tirana_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Sutjeska": {
 "chiesta": "FK Sutjeska Nikšić",
@@ -5167,13 +5111,6 @@
 "file": "FC_Spaeri_logo.svg",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/06/FC_Spaeri_logo.svg/250px-FC_Spaeri_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/0/06/FC_Spaeri_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Shkendija": {
-"chiesta": "FK Shkëndija",
-"voce": "KF Shkëndija",
-"file": "KF_Shkëndija_Logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/KF_Shk%C3%ABndija_Logo.svg/250px-KF_Shk%C3%ABndija_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/commons/2/29/KF_Shk%C3%ABndija_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Vardar": {
 "chiesta": "FK Vardar",
@@ -11538,41 +11475,6 @@
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f5/FC_B%C4%83l%C8%9Bi_logo.svg/250px-FC_B%C4%83l%C8%9Bi_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/f/f5/FC_B%C4%83l%C8%9Bi_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Dinamo Batumi": {
-"chiesta": "FC Dinamo Batumi",
-"voce": "FC Dinamo Batumi",
-"file": "FC_Dinamo_Batumi_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/FC_Dinamo_Batumi_logo.svg/250px-FC_Dinamo_Batumi_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/4/41/FC_Dinamo_Batumi_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Rustavi": {
-"chiesta": "FC Rustavi",
-"voce": "FC Rustavi",
-"file": "FC_Rustavi_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ee/FC_Rustavi_logo.svg/250px-FC_Rustavi_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/e/ee/FC_Rustavi_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Samgurali": {
-"chiesta": "FC Samgurali Tsqaltubo",
-"voce": "FC Samgurali Tskaltubo",
-"file": "FC_Samgurali_Tskaltubo_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/95/FC_Samgurali_Tskaltubo_logo.svg/250px-FC_Samgurali_Tskaltubo_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/9/95/FC_Samgurali_Tskaltubo_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Gagra": {
-"chiesta": "FC Gagra",
-"voce": "FC Gagra",
-"file": "FC_Gagra_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/94/FC_Gagra_logo.svg/250px-FC_Gagra_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/9/94/FC_Gagra_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Meshakhte": {
-"chiesta": "FC Meshakhte Tkibuli",
-"voce": "FC Meshakhte Tkibuli",
-"file": "FC_Meshakhte_Tkibuli_logo.svg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/93/FC_Meshakhte_Tkibuli_logo.svg/250px-FC_Meshakhte_Tkibuli_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/9/93/FC_Meshakhte_Tkibuli_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
 "Rudar": {
 "chiesta": "FK Rudar Pljevlja",
 "voce": "FK Rudar Pljevlja",
@@ -11944,74 +11846,732 @@
 "url": null,
 "orig": null
 },
-"Samtredia": {
-"chiesta": "FC Samtredia",
-"voce": "FC Samtredia",
-"file": "FC_Samtredia_logo.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/FC_Samtredia_logo.png/250px-FC_Samtredia_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/1/16/FC_Samtredia_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+"Prishtina": {
+"chiesta": "FC Prishtina",
+"voce": "FC Prishtina",
+"file": "FC_Prishtina.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/FC_Prishtina.svg/250px-FC_Prishtina.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/16/FC_Prishtina.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
-"Chikhura Sachkhere": {
-"chiesta": "FC Chikhura Sachkhere",
-"voce": "FC Chikhura Sachkhere",
-"file": "FC_Chikhura_Sachkhere.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/57/FC_Chikhura_Sachkhere.png/120px-FC_Chikhura_Sachkhere.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/5/57/FC_Chikhura_Sachkhere.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Locomotive Tbilisi": {
-"chiesta": "FC Locomotive Tbilisi",
-"voce": "FC Locomotive Tbilisi",
-"file": "Locomotive_logo.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/Locomotive_logo.png/250px-Locomotive_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/9/9a/Locomotive_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Kolkheti-1913": {
-"chiesta": "FC Kolkheti-1913 Poti",
-"voce": "FC Kolkheti-1913 Poti",
-"file": "FC_Kolkheti_Poti_Logo.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7e/FC_Kolkheti_Poti_Logo.png/120px-FC_Kolkheti_Poti_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/7/7e/FC_Kolkheti_Poti_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Shukura Kobuleti": {
-"chiesta": "FC Shukura Kobuleti",
-"voce": "FC Shukura Kobuleti",
-"file": "Shukura_Kobuleti_Logo.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/18/Shukura_Kobuleti_Logo.png/120px-Shukura_Kobuleti_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/1/18/Shukura_Kobuleti_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Sioni Bolnisi": {
-"chiesta": "FC Sioni Bolnisi",
-"voce": "FC Sioni Bolnisi",
-"file": "FC_Sioni_Bolnisi.jpg",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/FC_Sioni_Bolnisi.jpg/250px-FC_Sioni_Bolnisi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/2/2e/FC_Sioni_Bolnisi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"WIT Georgia": {
-"chiesta": "FC WIT Georgia",
-"voce": "FC WIT Georgia",
-"file": "Georgia-Tbilisi.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/94/Georgia-Tbilisi.png/250px-Georgia-Tbilisi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/9/94/Georgia-Tbilisi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Telavi": {
-"chiesta": "FC Telavi",
-"voce": "FC Telavi",
-"file": "FC_Telavi_Logo.png",
-"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fd/FC_Telavi_Logo.png/120px-FC_Telavi_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"orig": "https://upload.wikimedia.org/wikipedia/en/f/fd/FC_Telavi_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
-},
-"Merani Tbilisi": {
-"chiesta": "FC Merani Tbilisi",
-"voce": "FC Merani Tbilisi",
+"Malisheva": {
+"chiesta": "FC Malisheva",
+"voce": "FC Malisheva",
 "file": null,
 "url": null,
 "orig": null
 },
-"Gareji": {
-"chiesta": "FC Gareji",
-"voce": "FC Gareji",
+"Gjilani": {
+"chiesta": "SC Gjilani",
+"voce": "SC Gjilani",
+"file": "SCGjilani.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e1/SCGjilani.svg/250px-SCGjilani.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e1/SCGjilani.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ballkani": {
+"chiesta": "FC Ballkani",
+"voce": "FC Ballkani",
+"file": "FC_Ballkani.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/FC_Ballkani.svg/250px-FC_Ballkani.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/00/FC_Ballkani.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dukagjini": {
+"chiesta": "KF Dukagjini",
+"voce": "KF Dukagjini",
+"file": "FC_Dukagjini.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/03/FC_Dukagjini.svg/250px-FC_Dukagjini.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/03/FC_Dukagjini.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Feronikeli": {
+"chiesta": "KF Feronikeli",
+"voce": "FC Feronikeli 74",
+"file": "FC_Feronikeli.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/24/FC_Feronikeli.svg/250px-FC_Feronikeli.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/24/FC_Feronikeli.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Drenica": {
+"chiesta": "KF Drenica",
+"voce": "KF Drenica",
+"file": "FC_Drenica.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/42/FC_Drenica.svg/250px-FC_Drenica.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/42/FC_Drenica.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Llapi": {
+"chiesta": "KF Llapi",
+"voce": "KF Llapi",
+"file": "FC_Llapi.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/57/FC_Llapi.svg/250px-FC_Llapi.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/57/FC_Llapi.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vushtrria": {
+"chiesta": "KF Vushtrria",
+"voce": "FC Vushtrria",
+"file": "FC_Vushtrria.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b3/FC_Vushtrria.svg/250px-FC_Vushtrria.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b3/FC_Vushtrria.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Struga": {
+"chiesta": "FC Struga",
+"voce": "FC Struga",
+"file": "FC_Struga_Trim_&_Lum.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3a/FC_Struga_Trim_%26_Lum.png/250px-FC_Struga_Trim_%26_Lum.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3a/FC_Struga_Trim_%26_Lum.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Shkëndija": {
+"chiesta": "KF Shkëndija",
+"voce": "KF Shkëndija",
+"file": "KF_Shkëndija_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/KF_Shk%C3%ABndija_Logo.svg/250px-KF_Shk%C3%ABndija_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/2/29/KF_Shk%C3%ABndija_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tikvesh": {
+"chiesta": "GFK Tikvesh",
+"voce": "GFK Tikvesh",
+"file": "GFK_Tikvesh.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/13/GFK_Tikvesh.png/250px-GFK_Tikvesh.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/13/GFK_Tikvesh.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Shkëndija 77": {
+"chiesta": "KF Shkëndija Haraçinë",
+"voce": "KF Shkëndija Haraçinë",
+"file": "KF_Shkëndija_Haraçinë_77.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/KF_Shk%C3%ABndija_Hara%C3%A7in%C3%AB_77.png/250px-KF_Shk%C3%ABndija_Hara%C3%A7in%C3%AB_77.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2e/KF_Shk%C3%ABndija_Hara%C3%A7in%C3%AB_77.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bregalnica Štip": {
+"chiesta": "FK Bregalnica Štip",
+"voce": "FK Bregalnica Štip",
+"file": "BregalnicaStip.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e6/BregalnicaStip.png/250px-BregalnicaStip.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e6/BregalnicaStip.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bashkimi": {
+"chiesta": "FK Bashkimi",
+"voce": "KF Bashkimi",
 "file": null,
 "url": null,
 "orig": null
+},
+"Skopje": {
+"chiesta": "FK Skopje",
+"voce": "FK Skopje",
+"file": "FB_IMG_1784745584523.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/03/FB_IMG_1784745584523.jpg/250px-FB_IMG_1784745584523.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/03/FB_IMG_1784745584523.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Arsimi": {
+"chiesta": "KF Arsimi",
+"voce": "KF Arsimi",
+"file": "KF_Arsimi_Çegran.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/KF_Arsimi_%C3%87egran.svg/250px-KF_Arsimi_%C3%87egran.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/f/ff/KF_Arsimi_%C3%87egran.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bohemians": {
+"chiesta": "Bohemian F.C.",
+"voce": "Bohemian F.C.",
+"file": "Bohemian_F.C._crest.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/Bohemian_F.C._crest.svg/250px-Bohemian_F.C._crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/50/Bohemian_F.C._crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dundalk": {
+"chiesta": "Dundalk F.C.",
+"voce": "Dundalk F.C.",
+"file": "Dundalk_F.C._crest.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/27/Dundalk_F.C._crest.svg/250px-Dundalk_F.C._crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/27/Dundalk_F.C._crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Waterford": {
+"chiesta": "Waterford F.C.",
+"voce": "Waterford F.C.",
+"file": "Waterford_F.C._2026_crest.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/da/Waterford_F.C._2026_crest.svg/250px-Waterford_F.C._2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/da/Waterford_F.C._2026_crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Galway United": {
+"chiesta": "Galway United F.C.",
+"voce": "Galway United F.C.",
+"file": "Galway_United_F.C._crest.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/Galway_United_F.C._crest.svg/250px-Galway_United_F.C._crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/37/Galway_United_F.C._crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Drogheda United": {
+"chiesta": "Drogheda United F.C.",
+"voce": "Drogheda United F.C.",
+"file": "Drogheda_United_FC.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/13/Drogheda_United_FC.svg/250px-Drogheda_United_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/13/Drogheda_United_FC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sligo Rovers": {
+"chiesta": "Sligo Rovers F.C.",
+"voce": "Sligo Rovers F.C.",
+"file": "Sligo_Rovers_F.C._crest.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d7/Sligo_Rovers_F.C._crest.svg/250px-Sligo_Rovers_F.C._crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d7/Sligo_Rovers_F.C._crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Teuta": {
+"chiesta": "KF Teuta",
+"voce": "KF Teuta",
+"file": "Teuta_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/40/Teuta_Club_Logo.svg/250px-Teuta_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/40/Teuta_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tirana": {
+"chiesta": "KF Tirana",
+"voce": "KF Tirana",
+"file": "Tirana_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0e/Tirana_Club_Logo.svg/250px-Tirana_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0e/Tirana_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Skënderbeu": {
+"chiesta": "KF Skënderbeu",
+"voce": "KF Skënderbeu",
+"file": "Skënderbeu_Korçë_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6a/Sk%C3%ABnderbeu_Kor%C3%A7%C3%AB_Logo.svg/250px-Sk%C3%ABnderbeu_Kor%C3%A7%C3%AB_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6a/Sk%C3%ABnderbeu_Kor%C3%A7%C3%AB_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Partizani": {
+"chiesta": "FK Partizani",
+"voce": "FK Partizani Tirana",
+"file": "Partizani_Tirana_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/36/Partizani_Tirana_Club_Logo.svg/250px-Partizani_Tirana_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/36/Partizani_Tirana_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dinamo City": {
+"chiesta": "FK Dinamo Tirana",
+"voce": "FC Dinamo City",
+"file": "Dinamo_Tirana_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a3/Dinamo_Tirana_Club_Logo.svg/250px-Dinamo_Tirana_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a3/Dinamo_Tirana_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Elbasani": {
+"chiesta": "AF Elbasani",
+"voce": "AF Elbasani",
+"file": "Elbasani_AF_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0f/Elbasani_AF_Logo.svg/250px-Elbasani_AF_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0f/Elbasani_AF_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vora": {
+"chiesta": "KF Vora",
+"voce": "Vora FK",
+"file": "Vora_Football_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/Vora_Football_Club_Logo.svg/250px-Vora_Football_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/85/Vora_Football_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Laçi": {
+"chiesta": "KF Laçi",
+"voce": "KF Laçi",
+"file": "Laçi_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/78/La%C3%A7i_Club_Logo.svg/250px-La%C3%A7i_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/78/La%C3%A7i_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vëllaznimi": {
+"chiesta": "Vëllaznimi F.C.",
+"voce": "Vëllaznimi F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Besa Pejë": {
+"chiesta": "KF Besa",
+"voce": "FC Besa Peja",
+"file": "FC_Besa_Pejë.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e0/FC_Besa_Pej%C3%AB.svg/250px-FC_Besa_Pej%C3%AB.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e0/FC_Besa_Pej%C3%AB.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Hysi": {
+"chiesta": "Hysi F.C.",
+"voce": "Hysi F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Flamurtari Prishtina": {
+"chiesta": "Flamurtari Prishtina F.C.",
+"voce": "Flamurtari Prishtina F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"2 Korriku": {
+"chiesta": "2 Korriku F.C.",
+"voce": "2 Korriku F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Trepça": {
+"chiesta": "KF Trepça",
+"voce": "KF Trepça",
+"file": "FC_Trepça.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/FC_Trep%C3%A7a.svg/250px-FC_Trep%C3%A7a.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9e/FC_Trep%C3%A7a.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Trepça '89": {
+"chiesta": "KF Trepça '89",
+"voce": "KF Trepça '89",
+"file": "FC_Trepça_‘89.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a3/FC_Trep%C3%A7a_%E2%80%9889.svg/250px-FC_Trep%C3%A7a_%E2%80%9889.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a3/FC_Trep%C3%A7a_%E2%80%9889.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Fushë Kosova": {
+"chiesta": "Fushë Kosova F.C.",
+"voce": "Fushë Kosova F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Besiana": {
+"chiesta": "Besiana F.C.",
+"voce": "Besiana F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Shqiponja": {
+"chiesta": "Shqiponja F.C.",
+"voce": "Shqiponja F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"KEK": {
+"chiesta": "KEK F.C.",
+"voce": "KEK F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Ferizaj": {
+"chiesta": "KF Ferizaj",
+"voce": "FC Ferizaj",
+"file": "FC_Ferizaj.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/FC_Ferizaj.svg/250px-FC_Ferizaj.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/eb/FC_Ferizaj.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ulpiana": {
+"chiesta": "Ulpiana F.C.",
+"voce": "Ulpiana F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Istogu": {
+"chiesta": "Istogu F.C.",
+"voce": "Istogu F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Liria Prizren": {
+"chiesta": "Liria Prizren F.C.",
+"voce": "Liria Prizren F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Lepenci": {
+"chiesta": "Lepenci F.C.",
+"voce": "Lepenci F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Hajvalia": {
+"chiesta": "Hajvalia F.C.",
+"voce": "Hajvalia F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Vllaznia Pozheran": {
+"chiesta": "Vllaznia Pozheran F.C.",
+"voce": "Vllaznia Pozheran F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Arbëria": {
+"chiesta": "Arbëria F.C.",
+"voce": "Arbëria F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Suhareka": {
+"chiesta": "KF Suhareka",
+"voce": "KF Suhareka",
+"file": null,
+"url": null,
+"orig": null
+},
+"Prishtina e Re": {
+"chiesta": "KF Prishtina e Re",
+"voce": "KF Prishtina e Re",
+"file": "KF_Prishtina_e_Re_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/KF_Prishtina_e_Re_Logo.svg/250px-KF_Prishtina_e_Re_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/00/KF_Prishtina_e_Re_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rabotnički": {
+"chiesta": "FK Rabotnički",
+"voce": "FK Rabotnicki",
+"file": "FK_Rabotnički_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/42/FK_Rabotni%C4%8Dki_logo.svg/250px-FK_Rabotni%C4%8Dki_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/42/FK_Rabotni%C4%8Dki_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Makedonija G.P.": {
+"chiesta": "FK Makedonija Gjorče Petrov",
+"voce": "FK Makedonija G.P.",
+"file": "FK_Makedonija_Gorce_Petrov.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6b/FK_Makedonija_Gorce_Petrov.svg/250px-FK_Makedonija_Gorce_Petrov.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6b/FK_Makedonija_Gorce_Petrov.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pobeda": {
+"chiesta": "Pobeda F.C.",
+"voce": "Pobeda F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Renova": {
+"chiesta": "KF Renova",
+"voce": "KF Renova",
+"file": "FK_Renova_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ed/FK_Renova_Logo.svg/250px-FK_Renova_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/ed/FK_Renova_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vëllazërimi Kërçovë": {
+"chiesta": "Vëllazërimi Kërçovë F.C.",
+"voce": "Vëllazërimi Kërçovë F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Bregalnica Kratovo": {
+"chiesta": "Bregalnica Kratovo F.C.",
+"voce": "Bregalnica Kratovo F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Cementarnica 55": {
+"chiesta": "Cementarnica 55 F.C.",
+"voce": "Cementarnica 55 F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Belasica": {
+"chiesta": "FK Belasica",
+"voce": "FK Belasica",
+"file": "FK_Belasica_New_Logo.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/42/FK_Belasica_New_Logo.jpg/250px-FK_Belasica_New_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/42/FK_Belasica_New_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pelister": {
+"chiesta": "FK Pelister",
+"voce": "FK Pelister",
+"file": "FK_Pelister_Bitola.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e8/FK_Pelister_Bitola.png/250px-FK_Pelister_Bitola.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e8/FK_Pelister_Bitola.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Napredok": {
+"chiesta": "Napredok F.C.",
+"voce": "Napredok F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Milano": {
+"chiesta": "Milano F.C.",
+"voce": "Milano F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Akademija Pandev": {
+"chiesta": "Akademija Pandev",
+"voce": "FC AP Brera Strumica",
+"file": "Brera_Strumica_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/Brera_Strumica_logo.png/250px-Brera_Strumica_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/50/Brera_Strumica_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Metalurg": {
+"chiesta": "Metalurg F.C.",
+"voce": "Metalurg F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Teteks": {
+"chiesta": "Teteks F.C.",
+"voce": "Teteks F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Ohrid": {
+"chiesta": "Ohrid F.C.",
+"voce": "Ohrid F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"11 Oktomvri": {
+"chiesta": "11 Oktomvri F.C.",
+"voce": "11 Oktomvri F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Drita Bogovinje": {
+"chiesta": "Drita Bogovinje F.C.",
+"voce": "Drita Bogovinje F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Euromilk Gorno Lisiche": {
+"chiesta": "Euromilk Gorno Lisiche F.C.",
+"voce": "Euromilk Gorno Lisiche F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Gostivar": {
+"chiesta": "KF Gostivari",
+"voce": "KF Gostivari",
+"file": null,
+"url": null,
+"orig": null
+},
+"Shkupi": {
+"chiesta": "FK Shkupi",
+"voce": "KF Shkupi",
+"file": "KF_Shkupi_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8d/KF_Shkupi_logo.svg/250px-KF_Shkupi_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8d/KF_Shkupi_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Mladost Carev Dvor": {
+"chiesta": "Mladost Carev Dvor F.C.",
+"voce": "Mladost Carev Dvor F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Borec": {
+"chiesta": "FK Borec",
+"voce": "FK Borec",
+"file": "FK_Borec_2025.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/33/FK_Borec_2025.png/250px-FK_Borec_2025.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/33/FK_Borec_2025.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Brera Strumica": {
+"chiesta": "Brera Strumica FC",
+"voce": "Brera Strumica FC",
+"file": null,
+"url": null,
+"orig": null
+},
+"Voska Sport": {
+"chiesta": "FK Voska Sport",
+"voce": "FK Voska Sport",
+"file": "KF_Voska_Sport.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e2/KF_Voska_Sport.svg/250px-KF_Voska_Sport.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e2/KF_Voska_Sport.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Besa Dobërdoll": {
+"chiesta": "Besa Dobërdoll F.C.",
+"voce": "Besa Dobërdoll F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Cork City": {
+"chiesta": "Cork City F.C.",
+"voce": "Cork City F.C.",
+"file": "Cork_City_F.C._crest.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/95/Cork_City_F.C._crest.svg/250px-Cork_City_F.C._crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/95/Cork_City_F.C._crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Longford Town": {
+"chiesta": "Longford Town F.C.",
+"voce": "Longford Town F.C.",
+"file": "Longford_Town_F.C._crest.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b7/Longford_Town_F.C._crest.svg/250px-Longford_Town_F.C._crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b7/Longford_Town_F.C._crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bray Wanderers": {
+"chiesta": "Bray Wanderers F.C.",
+"voce": "Bray Wanderers F.C.",
+"file": "Bray_Wanderers_F.C._Crest.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/59/Bray_Wanderers_F.C._Crest.svg/250px-Bray_Wanderers_F.C._Crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/59/Bray_Wanderers_F.C._Crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"UCD": {
+"chiesta": "University College Dublin A.F.C.",
+"voce": "University College Dublin A.F.C.",
+"file": "University_College_Dublin_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6e/University_College_Dublin_logo.svg/250px-University_College_Dublin_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6e/University_College_Dublin_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Finn Harps": {
+"chiesta": "Finn Harps F.C.",
+"voce": "Finn Harps F.C.",
+"file": "Finn_Harps_Crest_2027.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Finn_Harps_Crest_2027.png/120px-Finn_Harps_Crest_2027.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/47/Finn_Harps_Crest_2027.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cobh Ramblers": {
+"chiesta": "Cobh Ramblers F.C.",
+"voce": "Cobh Ramblers F.C.",
+"file": "Cobh_Ramblers_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9b/Cobh_Ramblers_FC_logo.svg/250px-Cobh_Ramblers_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9b/Cobh_Ramblers_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sporting Fingal": {
+"chiesta": "Sporting Fingal F.C.",
+"voce": "Sporting Fingal F.C.",
+"file": "Sporting_Fingal_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1c/Sporting_Fingal_FC_logo.svg/250px-Sporting_Fingal_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1c/Sporting_Fingal_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Limerick": {
+"chiesta": "Limerick F.C.",
+"voce": "Limerick F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Athlone Town": {
+"chiesta": "Athlone Town A.F.C.",
+"voce": "Athlone Town A.F.C.",
+"file": "Athlone_Town_A.F.C._crest.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fb/Athlone_Town_A.F.C._crest.svg/250px-Athlone_Town_A.F.C._crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fb/Athlone_Town_A.F.C._crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Wexford Youths": {
+"chiesta": "Wexford F.C. (Ireland)",
+"voce": "Wexford F.C. (Ireland)",
+"file": null,
+"url": null,
+"orig": null
+},
+"Besa Kavajë": {
+"chiesta": "KF Besa Kavajë",
+"voce": "KF Besa Kavajë",
+"file": "Besa_Kavajë_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3b/Besa_Kavaj%C3%AB_Club_Logo.svg/250px-Besa_Kavaj%C3%AB_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3b/Besa_Kavaj%C3%AB_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Shkumbini": {
+"chiesta": "Shkumbini F.C.",
+"voce": "Shkumbini F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Lushnja": {
+"chiesta": "Lushnja F.C.",
+"voce": "Lushnja F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Kastrioti": {
+"chiesta": "KS Kastrioti",
+"voce": "KS Kastrioti",
+"file": "Kastrioti_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e2/Kastrioti_Club_Logo.svg/250px-Kastrioti_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e2/Kastrioti_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Flamurtari": {
+"chiesta": "Flamurtari FC",
+"voce": "Flamurtari FC",
+"file": "Flamurtari_Vlorë_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c6/Flamurtari_Vlor%C3%AB_Club_Logo.svg/250px-Flamurtari_Vlor%C3%AB_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c6/Flamurtari_Vlor%C3%AB_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Luftëtari": {
+"chiesta": "Luftëtari FC",
+"voce": "Luftëtari FC",
+"file": "Luftëtari_Gjirokastër_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/Luft%C3%ABtari_Gjirokast%C3%ABr_Club_Logo.svg/250px-Luft%C3%ABtari_Gjirokast%C3%ABr_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/85/Luft%C3%ABtari_Gjirokast%C3%ABr_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Apolonia": {
+"chiesta": "KF Apolonia",
+"voce": "FK Apolonia",
+"file": "Apolonia_Fier_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b7/Apolonia_Fier_Club_Logo.svg/250px-Apolonia_Fier_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b7/Apolonia_Fier_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Besëlidhja": {
+"chiesta": "Besëlidhja F.C.",
+"voce": "Besëlidhja F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Bylis": {
+"chiesta": "KF Bylis",
+"voce": "KF Bylis",
+"file": "Bylis_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0c/Bylis_Club_Logo.svg/250px-Bylis_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0c/Bylis_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gramozi": {
+"chiesta": "Gramozi F.C.",
+"voce": "Gramozi F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Tomori": {
+"chiesta": "Tomori F.C.",
+"voce": "Tomori F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Kamza": {
+"chiesta": "Kamza F.C.",
+"voce": "Kamza F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Pogradeci": {
+"chiesta": "Pogradeci F.C.",
+"voce": "Pogradeci F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Kukësi": {
+"chiesta": "FK Kukësi",
+"voce": "FK Kukësi",
+"file": "Kukësi_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2c/Kuk%C3%ABsi_Club_Logo.svg/250px-Kuk%C3%ABsi_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2c/Kuk%C3%ABsi_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tërbuni": {
+"chiesta": "Tërbuni F.C.",
+"voce": "Tërbuni F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Korabi": {
+"chiesta": "Korabi F.C.",
+"voce": "Korabi F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Erzeni": {
+"chiesta": "KF Erzeni",
+"voce": "KF Erzeni",
+"file": "Erzeni_Club_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c5/Erzeni_Club_Logo.svg/250px-Erzeni_Club_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c5/Erzeni_Club_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 }
 }

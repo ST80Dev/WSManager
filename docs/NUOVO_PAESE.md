@@ -69,6 +69,10 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Kosovo, Macedonia del Nord, Irlanda, Albania: scelte, stime, semplificazioni
+- Tutte a dieci squadre e 36 giornate, come nella realtà (la Macedonia dal 2026-27; prima dodici). Livello con `ELO_CIMA` (3-5 club ciascuna). Fattore campo dai tabelloni di Wikipedia, con pochi dati in Irlanda (90 partite) e Albania (100), ritoccati verso la media; Macedonia **stimato** 1,25.
+- Retrocesse 2 (Irlanda 1 e lo spareggio): in parte scelta di gioco. In Albania manca la fase finale a quattro, e c'è un freno parziale (`freno:1.8`): parte molto equilibrata (2,6) e in 12 anni saliva a 7,4.
+
 ## Montenegro, Lussemburgo, Moldavia: scelte, stime, semplificazioni
 - Livello con `ELO_CIMA`: Montenegro 18, Lussemburgo 16, Moldavia 20. Fattore campo dai tabelloni di Wikipedia, tranne il Montenegro (**stimato** 1,20).
 - **Moldavia**: otto squadre, formula nuova `cinque` (tutte contro tutte cinque volte, 35 giornate). Nella realtà 21 giornate e poi una seconda fase: gli storici usano la prima.

@@ -6,7 +6,7 @@ const ALIAS={"AC Milan":"Milan","Internazionale":"Inter","Inter Milan":"Inter","
   "Atlético Paranaense":"Athletico Paranaense","Atlético-PR":"Athletico Paranaense","Bragantino":"Red Bull Bragantino","Sport Recife":"Sport","Vasco":"Vasco da Gama",
   "AFC Bournemouth":"Bournemouth","Barueri":"Grêmio Barueri","Grêmio Prudente":"Grêmio Barueri","Americana":"Guaratinguetá"};
 const PPG=0.042;                          // punti a partita per ogni punto interno di forza (misurato sul motore, 0,039-0,045)
-const SOTTO={ITA:11,ENG:9,BRA:9,ESP:11,GER:9,FRA:8,POR:9,NED:9,TUR:10,BEL:12,POL:10,NOR:12,KSA:12,CZE:11,GRE:11,AUT:11,SCO:11,DEN:11,CRO:11,SRB:10,ARG:10,USA:14,SUI:10,SWE:10,EST:12,LTU:12,LVA:12,MNE:12,LUX:12,MDA:12,WAL:12,MLT:12,NIR:12,FRO:12,AND:14,GIB:14};         // stagioni fuori dalle serie coperte: tanti punti sotto il livello dell'ultima serie
+const SOTTO={ITA:11,ENG:9,BRA:9,ESP:11,GER:9,FRA:8,POR:9,NED:9,TUR:10,BEL:12,POL:10,NOR:12,KSA:12,CZE:11,GRE:11,AUT:11,SCO:11,DEN:11,CRO:11,SRB:10,ARG:10,USA:14,SUI:10,SWE:10,EST:12,LTU:12,LVA:12,KOS:12,MKD:12,IRL:12,ALB:12,MNE:12,LUX:12,MDA:12,WAL:12,MLT:12,NIR:12,FRO:12,AND:14,GIB:14};         // stagioni fuori dalle serie coperte: tanti punti sotto il livello dell'ultima serie
 const DIMEZZA=10;
 const out={squadre:{},fuori:{}};
 // squadre che possono entrare ma non sono nello storico: partono dal livello "fuori dalle serie" (stima)

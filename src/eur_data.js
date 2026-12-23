@@ -2418,6 +2418,172 @@ FC Bălți,14,7,1,6,26,22
 Dacia Buiucani,14,3,3,8,14,32
 Florești,14,3,1,10,18,33
 Spartanii Sportul,14,0,2,12,9,42`,
+KOS_1_27:`Prishtina,18,11,6,1,31,13
+Malisheva,18,10,5,3,33,16
+Gjilani,18,8,6,4,28,17
+Ballkani,18,9,2,7,26,16
+Drita,18,8,4,6,24,18
+Dukagjini,18,6,8,4,19,16
+Feronikeli,18,6,5,7,24,23
+Drenica,18,3,7,8,18,32
+Llapi,18,4,4,10,19,34
+Vushtrria,18,1,1,16,11,48`,
+KOS_1_26:`Drita,36,20,6,10,50,35
+Malisheva,36,18,5,13,58,50
+Ballkani,36,17,7,12,61,41
+Dukagjini,36,13,12,11,42,36
+Gjilani,36,14,9,13,47,48
+Drenica,36,15,5,16,46,55
+Prishtina,36,13,10,13,52,51
+Llapi,36,13,10,13,46,50
+Ferizaj,36,9,9,18,40,55
+Prishtina e Re,36,8,7,21,39,60`,
+KOS_1_25:`Drita,36,22,8,6,59,26
+Ballkani,36,17,11,8,61,39
+Malisheva,36,14,11,11,44,39
+Gjilani,36,13,12,11,48,47
+Ferizaj,36,14,8,14,42,47
+Prishtina,36,11,15,10,42,36
+Dukagjini,36,13,9,14,35,45
+Llapi,36,12,11,13,42,41
+Suhareka,36,12,7,17,49,62
+Feronikeli,36,3,6,27,24,64`,
+KOS_1_24:`Ballkani,36,23,9,4,62,26
+Llapi,36,21,8,7,56,27
+Drita,36,19,10,7,49,27
+Malisheva,36,17,6,13,58,45
+Prishtina,36,11,16,9,41,32
+Gjilani,36,11,12,13,43,38
+Dukagjini,36,10,15,11,38,48
+Feronikeli,36,12,8,16,39,47
+Fushë Kosova,36,4,8,24,20,64
+Liria Prizren,36,2,8,26,26,78`,
+MKD_1_27:`Struga,18,13,2,3,38,11
+Vardar,18,11,3,4,27,14
+Shkëndija,18,10,5,3,33,15
+Tikvesh,18,7,6,5,29,16
+Sileks,18,7,6,5,24,16
+Shkëndija 77,18,5,5,8,12,23
+Bregalnica Štip,18,5,3,10,20,31
+Bashkimi,18,5,2,11,18,42
+Skopje,18,3,5,10,15,30
+Arsimi,18,3,5,10,17,35`,
+MKD_1_26:`Vardar,33,26,5,2,80,21
+Shkëndija,33,23,5,5,67,30
+Struga,33,19,5,9,68,28
+Sileks,33,16,5,12,59,36
+Tikvesh,33,14,6,13,59,47
+Arsimi,33,13,7,13,50,53
+Bashkimi,33,11,9,13,40,54
+Pelister,33,10,10,13,40,42
+Brera Strumica,33,10,10,13,46,56
+Makedonija G.P.,33,9,7,17,42,57
+Rabotnički,33,9,6,18,45,58
+Shkupi,33,0,1,32,15,130`,
+MKD_1_25:`Shkëndija,33,20,10,3,59,30
+Sileks,33,19,10,4,57,19
+Rabotnički,33,15,11,7,38,21
+Struga,33,13,12,8,41,37
+Gostivar,33,12,12,9,36,34
+Vardar,33,12,9,12,39,37
+Pelister,33,10,9,14,26,38
+Shkupi,33,10,8,15,47,47
+Tikvesh,33,7,13,13,25,33
+Brera Strumica,33,9,7,17,41,56
+Besa Dobërdoll,33,9,6,18,34,53
+Voska Sport,33,5,7,21,25,63`,
+MKD_1_24:`Shkëndija,33,18,10,5,55,27
+Struga,33,20,4,9,56,33
+Shkupi,33,17,11,5,42,23
+Tikvesh,33,12,8,13,41,40
+Sileks,33,10,13,10,36,40
+Brera Strumica,33,11,9,13,34,33
+Voska Sport,33,10,12,11,37,41
+Rabotnički,33,12,6,15,29,34
+Gostivar,33,9,15,9,32,38
+Vardar,33,10,7,16,28,43
+Makedonija G.P.,33,8,5,20,29,44
+Bregalnica Štip,33,6,10,17,27,50`,
+IRL_1_27:`Shamrock Rovers,36,20,8,8,59,38
+Bohemians,36,19,8,9,63,44
+St Patrick's Athletic,36,17,9,10,55,31
+Shelbourne,36,12,13,11,52,50
+Derry City,36,11,15,10,50,47
+Dundalk,36,11,12,13,55,59
+Waterford,36,10,13,13,54,61
+Galway United,36,10,12,14,46,53
+Drogheda United,36,10,10,16,44,57
+Sligo Rovers,36,5,10,21,28,66`,
+IRL_1_26:`Shamrock Rovers,36,19,9,8,56,33
+Derry City,36,18,9,9,52,39
+Shelbourne,36,15,14,7,48,37
+Bohemians,36,16,6,14,48,39
+St Patrick's Athletic,36,13,13,10,42,32
+Drogheda United,36,12,15,9,38,38
+Sligo Rovers,36,11,8,17,42,54
+Galway United,36,9,12,15,37,44
+Waterford,36,11,6,19,41,60
+Cork City,36,4,12,20,33,61`,
+IRL_1_25:`Shelbourne,36,17,12,7,40,27
+Shamrock Rovers,36,17,10,9,50,35
+St Patrick's Athletic,36,17,8,11,51,37
+Derry City,36,14,13,9,48,31
+Galway United,36,13,13,10,33,29
+Sligo Rovers,36,13,10,13,40,51
+Waterford,36,13,6,17,43,47
+Bohemians,36,10,12,14,39,43
+Drogheda United,36,7,13,16,41,58
+Dundalk,36,5,11,20,23,50`,
+IRL_1_24:`Shamrock Rovers,36,20,12,4,67,27
+Derry City,36,18,11,7,57,24
+St Patrick's Athletic,36,19,5,12,59,42
+Shelbourne,36,15,15,6,44,27
+Dundalk,36,17,7,12,59,44
+Bohemians,36,16,10,10,53,40
+Drogheda United,36,10,11,15,40,54
+Sligo Rovers,36,10,7,19,36,51
+Cork City,36,8,7,21,35,64
+UCD,36,2,5,29,19,96`,
+ALB_1_27:`Egnatia,17,11,3,3,33,15
+Teuta,17,11,3,3,24,9
+Tirana,17,6,6,5,21,21
+Skënderbeu,18,5,8,5,20,19
+Partizani,18,7,2,9,26,30
+Dinamo City,17,6,4,7,21,22
+Elbasani,18,5,6,7,20,22
+Vllaznia,17,4,6,7,16,24
+Vora,17,4,5,8,18,30
+Laçi,18,3,7,8,13,20`,
+ALB_1_26:`Vllaznia,36,18,9,9,42,27
+Elbasani,36,17,11,8,48,37
+Egnatia,36,16,9,11,42,34
+Dinamo City,36,12,13,11,43,33
+Partizani,36,13,9,14,38,48
+Tirana,36,11,11,14,36,46
+Vora,36,10,12,14,39,40
+Teuta,36,9,15,12,32,37
+Bylis,36,10,11,15,38,50
+Flamurtari,36,8,12,16,39,45`,
+ALB_1_25:`Egnatia,36,16,11,9,47,30
+Vllaznia,36,15,12,9,54,39
+Dinamo City,36,14,13,9,49,41
+Partizani,36,13,14,9,38,33
+Elbasani,36,11,17,8,40,38
+Teuta,36,10,14,12,29,42
+Bylis,36,11,9,16,33,50
+Tirana,36,7,18,11,43,44
+Skënderbeu,36,9,11,16,35,45
+Laçi,36,8,13,15,31,37`,
+ALB_1_24:`Partizani,36,17,12,7,51,29
+Egnatia,36,18,9,9,51,38
+Vllaznia,36,16,11,9,41,34
+Skënderbeu,36,15,6,15,37,39
+Tirana,36,13,11,12,56,49
+Teuta,36,13,11,12,36,35
+Dinamo City,36,13,8,15,42,43
+Laçi,36,10,16,10,37,31
+Erzeni,36,7,11,18,29,57
+Kukësi,36,6,9,21,31,56`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};
