@@ -1,6 +1,6 @@
 // Prove delle statistiche di partita. Uso: node partita_test.js [partite=6000] [tutte|risultati|numeri]
 // 1) i risultati non cambiano; 2) numeri coerenti e credibili; 3) salvataggi vecchi e file manomessi
-"use strict";
+"use strict";require("./manager.js").auto.si=true;
 const E=require("./engine.js"),World=require("./world.js"),Stat=require("./partita_stat.js"),C=require("./carriera.js"),L=require("./leagues.js")(),F=require("./blasone.json").fuori;
 const N=+(process.argv[2]||6000),COSA=process.argv[3]||"tutte",cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,c)=>{console.log((c?"ok  ":"KO  ")+n);if(!c)ko++};
 if(COSA!=="numeri"){

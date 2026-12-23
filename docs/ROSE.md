@@ -222,7 +222,7 @@ Prima ogni settimana si calcolavano formazione, cambi e stanchezza di tutte le 6
 - **Vicine** (`Campo.vicine`): il campionato dell'utente e le avversarie delle sue coppe in questa stagione. Tutto come nei paragrafi precedenti.
 - **Lontane**: il risultato viene dal motore; `leggera` sceglie undici e subentrati per valore con un po' di rotazione, assegna gol e assist, dà i voti con la stessa formula e il MoM. I gol dei giocatori sommano quelli della squadra. Niente cartellini, infortuni, Condizione, morale: ogni quattro settimane il 9% dei giocatori è semplicemente fuori.
 - **Forza del giorno** delle lontane (`aCaso`): scarto casuale con media, ampiezza e durata misurate sul calcolo completo.
-- **Cambio di campionato**: le statistiche ci sono già; chi diventa lontano perde acciacchi e squalifiche.
+- **Cambio di campionato**: le statistiche ci sono già; chi diventa lontano perde acciacchi e squalifiche, anche se l'utente cambia club a stagione in corso (`Campo.cambiata`).
 - **Confronto prima / dopo**: gol a partita 2,75-2,79 / 2,77-2,79; dispersione dei punti 0,40 / 0,40; voto medio dei centrocampisti lontani 6,39 / 6,42; dopo 4 stagioni livelli delle leghe uguali, 85+ 153 / 171, 90+ 35 / 31, valore totale 72,6 / 72,3 miliardi.
 - **Differenza rimasta**: nelle lontane le presenze sono un po' più distribuite (un centrocampista fisso ne fa 41 invece di 43, una riserva 13 invece di 6).
 - **Tempi** (computer): settimana da circa 300 a 80 ms, creazione da 5,5 a 2,5 s, cambio di stagione da 3,8 a 1,7 s. Creazione e cambio sono più rapidi perché `ritocca` rifà i conti solo del giocatore toccato: le rose sono identiche a prima.

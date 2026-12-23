@@ -1,5 +1,5 @@
 // Prove delle coppe nazionali: formato, sorteggi, posto in Europa, salvataggi, partite dell'utente. Uso: node nazionali_test.js [anni=5] [storie=3]
-"use strict";
+"use strict";require("./manager.js").auto.si=true;
 const L=require("./leagues.js")(),FU=require("./blasone.json").fuori,W_=require("./world.js"),C=require("./coppe.js"),N=require("./nazionali.js"),K=require("./carriera.js"),D=require("./coppe_dati.js");
 const Y=+process.argv[2]||5,H=+process.argv[3]||3,cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,v,x)=>{if(!v)ko++;console.log((v?"ok  ":"NO  ")+n+(x===undefined?"":" "+x))};
 const PAESE=Object.fromEntries(Object.entries(W_.PIRAMIDI).map(([p,x])=>[x.c,x.serie]));

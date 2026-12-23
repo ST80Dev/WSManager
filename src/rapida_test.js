@@ -1,7 +1,7 @@
 // L'unica prova da fare di norma: una stagione intera di due carriere, coppe comprese, più il passaggio d'anno. Uso: node src/rapida_test.js
 "use strict";
 const L=require("./leagues.js")(),F=require("./blasone.json").fuori,World=require("./world.js"),C=require("./carriera.js"),fs=require("fs");
-let ko=0;const ok=(n,v)=>{console.log((v?"ok  ":"KO  ")+n);if(!v)ko++},cl=x=>JSON.parse(JSON.stringify(x));
+let ko=0;require("./manager.js").auto.si=true;const ok=(n,v)=>{console.log((v?"ok  ":"KO  ")+n);if(!v)ko++},cl=x=>JSON.parse(JSON.stringify(x));
 for(const [sq,seme] of [["Lecce",3],["Porto",4]]){let e="",gare=0,gol=0,n=0;
   try{const W=World.nuovo(L,F,seme);C.scegli(W,L,sq);
     while(!W.fine){if(C.prossimaPartita(W)&&W.sett%4===0&&C.inizia(W,L)){C.passo(W,"o",true);C.finoAllaFine(W);C.pagelle(W);gare++;C.chiudi(W,L)}else C.settimana(W,L);if(W.sett%10===0)e=e||C.controlla(cl(W),L)||""}
