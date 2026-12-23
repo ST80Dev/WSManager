@@ -235,6 +235,21 @@ KOR:{l:"Corea del Sud",
 AUS:{l:"Australia",
  n:L("Aaron,Adam,Aiden,Alex,Angus,Bailey,Ben,Blake,Bradley,Brandon,Callum,Cameron,Connor,Cooper,Daniel,Declan,Dylan,Ethan,Harrison,Harry,Hayden,Isaac,Jack,Jackson,Jacob,Jake,James,Jarrod,Jason,Joel,Jordan,Josh,Kye,Lachlan,Liam,Logan,Lucas,Luke,Marcus,Mitchell,Nathan,Nicholas,Noah,Oliver,Patrick,Riley,Ryan,Sam,Scott,Thomas,Tyler,William,Zac"),
  c:L("Anderson,Antonis,Baker,Bennett,Brown,Burns,Campbell,Clark,Collins,Cook,Cooper,Davies,Davis,Edwards,Evans,Fraser,Gordon,Graham,Gray,Green,Hall,Hamilton,Harris,Henderson,Hill,Hughes,Jackson,Johnson,Jones,Jovanovic,Kelly,King,Kruse,Lee,Lewis,Marshall,Martin,McDonald,McKenzie,Mitchell,Moore,Morgan,Morris,Murphy,Murray,Nguyen,Nikolic,O'Brien,O'Connor,Papadopoulos,Parker,Petrovic,Phillips,Price,Reid,Richardson,Roberts,Robinson,Rogers,Russo,Ryan,Scott,Simpson,Smith,Stewart,Taylor,Thompson,Turner,Walker,Ward,Watson,White,Williams,Wilson,Wright,Young")},
+CHN:{l:"Cina",
+ n:L("Bin,Bo,Chao,Chen,Dong,Fei,Gang,Hao,Haoran,Jian,Jie,Jun,Junjie,Kai,Lei,Liang,Long,Ming,Peng,Qiang,Rui,Tao,Wei,Xiang,Xin,Yang,Yi,Yong,Yu,Zihao,Ziyang"),
+ c:L("Cai,Cao,Chen,Cheng,Deng,Ding,Du,Fan,Feng,Gao,Guo,Han,He,Huang,Jiang,Jin,Li,Liang,Lin,Liu,Lu,Luo,Ma,Pan,Peng,Qian,Shen,Song,Sun,Tang,Wang,Wei,Wu,Xie,Xu,Yan,Yang,Yao,Ye,Yu,Yuan,Zhang,Zhao,Zheng,Zhou,Zhu")},
+MAS:{l:"Malesia",
+ n:L("Adam,Afiq,Ahmad,Aiman,Akmal,Amir,Azlan,Azri,Danial,Faiz,Farhan,Hafiz,Haziq,Irfan,Izzat,Khairul,Luqman,Muhammad,Nazmi,Rahman,Ridzuan,Safwan,Syafiq,Syahmi,Zulhilmi"),
+ c:L("Abdullah,Ahmad,Aziz,Bakar,Fadzil,Ghani,Hakim,Halim,Hamid,Hassan,Hussin,Ibrahim,Ismail,Jamal,Kamal,Latif,Mahmud,Mansor,Nasir,Omar,Osman,Rahim,Ramli,Razak,Saad,Salleh,Yusof,Zain,Zakaria")},
+QAT:{l:"Qatar",
+ n:L("Abdulaziz,Abdullah,Ahmed,Ali,Fahad,Hamad,Hassan,Ibrahim,Jassim,Khalid,Mohammed,Nasser,Omar,Saad,Salem,Sultan,Tamim,Tariq,Yousef"),
+ c:L("Abdulla,Al-Ali,Al-Ansari,Al-Attiyah,Al-Baker,Al-Dosari,Al-Hajri,Al-Hammadi,Al-Kaabi,Al-Khater,Al-Kuwari,Al-Mannai,Al-Marri,Al-Mohannadi,Al-Naimi,Al-Obaidli,Al-Sulaiti,Al-Yafei,Al-Yazidi,Ismail,Mohamed,Salem")},
+UAE:{l:"Emirati Arabi",
+ n:L("Abdulla,Abdulrahman,Ahmed,Ali,Bader,Hamad,Hamdan,Hassan,Ismail,Khalfan,Khalid,Majid,Mansoor,Mohammed,Rashid,Saeed,Salem,Sultan,Yahya,Zayed"),
+ c:L("Al-Ali,Al-Ameri,Al-Balushi,Al-Blooshi,Al-Dhaheri,Al-Hammadi,Al-Hosani,Al-Jaberi,Al-Kaabi,Al-Ketbi,Al-Mansoori,Al-Marzooqi,Al-Mazrouei,Al-Menhali,Al-Naqbi,Al-Nuaimi,Al-Qubaisi,Al-Shamsi,Al-Suwaidi,Al-Zaabi,Ibrahim,Juma,Saleh")},
+UZB:{l:"Uzbekistan",
+ n:L("Abbos,Akmal,Aziz,Azizbek,Bobur,Davron,Diyor,Doston,Farrukh,Islom,Jamshid,Javohir,Jasur,Khusan,Mirzo,Odil,Oybek,Otabek,Rustam,Sanjar,Sardor,Sherzod,Shohruh,Temur,Ulugbek,Umar,Zafar"),
+ c:L("Abdullaev,Ahmedov,Alimov,Aliev,Ergashev,Fayzullaev,Hakimov,Hamroev,Ibragimov,Ismoilov,Karimov,Kholmatov,Mirzaev,Nazarov,Norov,Qodirov,Rahimov,Rahmonov,Rashidov,Sattorov,Sharipov,Tursunov,Umarov,Usmonov,Yuldashev,Yusupov,Zokirov")},
 NZL:{l:"Nuova Zelanda",
  n:L("Alex,Andrew,Ben,Blair,Bradley,Callum,Cameron,Chris,Daniel,Elijah,Finn,George,Hamish,Harry,Isaac,Jack,James,Jamie,Jayden,Jesse,Joe,Kosta,Lachlan,Liam,Logan,Louis,Luke,Matt,Michael,Max,Nathan,Nick,Nikau,Oliver,Oskar,Ryan,Sam,Stefan,Storm,Tane,Tim,Tom,Tyler,Wiremu,Zac"),
  c:L("Anderson,Barclay,Bell,Brown,Campbell,Clark,Cooper,Davies,Edwards,Fraser,Graham,Green,Hall,Harris,Henare,Hughes,Johnson,Jones,Kelly,King,Lewis,Marshall,Martin,McDonald,McGregor,McKenzie,Mitchell,Morrison,Ngata,Parata,Patterson,Reid,Robertson,Robinson,Ross,Scott,Simpson,Singh,Smith,Stewart,Taylor,Thompson,Turner,Walker,Watson,White,Williams,Wilson,Wright,Young")},
@@ -294,7 +309,7 @@ var ESCLUSI=L("Tyler Adams,Brian White,Matt Turner,Sean Johnson,Austin Long,Jord
 function chiave(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 var NO={};ESCLUSI.forEach(function(s){NO[chiave(s)]=1});
 /* nazionalità presenti solo tra i giocatori veri */
-var ALTRE={IDN:"Indonesia",DOM:"Repubblica Dominicana",CGO:"Congo",HAI:"Haiti",MTN:"Mauritania",GAB:"Gabon",CTA:"Repubblica Centrafricana",GNB:"Guinea-Bissau",GLP:"Guadalupa",CHN:"Cina",NIG:"Niger",MTQ:"Martinica",GAM:"Gambia",ANG:"Angola",TOG:"Togo",SLE:"Sierra Leone",BEN:"Benin",COM:"Comore",SUR:"Suriname",ZAM:"Zambia",ARM:"Armenia",TAN:"Tanzania",UZB:"Uzbekistan",BDI:"Burundi",CUW:"Curaçao",KEN:"Kenya",JOR:"Giordania",PHI:"Filippine",THA:"Thailandia",MOZ:"Mozambico",EQG:"Guinea Equatoriale",LTU:"Lituania",EST:"Estonia"};
+var ALTRE={IDN:"Indonesia",DOM:"Repubblica Dominicana",CGO:"Congo",HAI:"Haiti",MTN:"Mauritania",GAB:"Gabon",CTA:"Repubblica Centrafricana",GNB:"Guinea-Bissau",GLP:"Guadalupa",NIG:"Niger",MTQ:"Martinica",GAM:"Gambia",ANG:"Angola",TOG:"Togo",SLE:"Sierra Leone",BEN:"Benin",COM:"Comore",SUR:"Suriname",ZAM:"Zambia",ARM:"Armenia",TAN:"Tanzania",BDI:"Burundi",CUW:"Curaçao",KEN:"Kenya",JOR:"Giordania",PHI:"Filippine",THA:"Thailandia",MOZ:"Mozambico",EQG:"Guinea Equatoriale",LTU:"Lituania",EST:"Estonia"};
 function escludi(l){l.forEach(function(s){NO[chiave(s)]=1})}
 function escluso(nome){return NO[chiave(nome)]===1}
 /* nome intero, non escluso; usati = oggetto {cognome:1} già presenti in rosa (viene aggiornato) */

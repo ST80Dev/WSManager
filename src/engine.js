@@ -156,6 +156,66 @@ function schedule(n,rng){
   return and.concat(and.map(function(g){return g.map(function(m){return{h:m.a,a:m.h}})}));
 }
 
+/* ---- formule del campionato (leagues.js, formula) ----
+   niente    andata e ritorno
+   "quattro" tutti contro tutti quattro volte (10 squadre, 36 giornate)
+   "tregiri" tre giri, poi prime sei e ultime sei con una gara sola tra loro (12 squadre, 33 + 5)
+   "poule"   andata e ritorno, poi quattro gironi da 4 secondo la classifica, andata e ritorno (16 squadre, 30 + 6)
+   "seiotto" andata e ritorno, poi le prime sei andata e ritorno e le ultime otto una gara sola (14 squadre, 26 + 10; le otto finiscono dopo 33)
+   "gironi"  due gironi da 15: 28 gare nel girone e 6 contro l'altro (30 squadre, 34), poi i playoff per il titolo con le prime otto di ognuno (world.js)
+   I punti della prima fase restano interi. gr = girone di ogni squadra: dall'inizio per "gironi", dalla fase finale per le altre */
+var FORME={quattro:{fine:0},tregiri:{gr:[6,6],giri:1,fine:5},poule:{gr:[4,4,4,4],giri:2,fine:6},seiotto:{gr:[6,8],giri:2,ultimo:1,fine:10},gironi:{fine:0}};
+/* giornate della prima fase, in tutto, e gare giocate in media da una squadra */
+function prima(n,f){return f==="quattro"?4*(n-1):f==="tregiri"?3*(n-1):f==="gironi"?34:2*(n-1)}
+function giornate(n,f){return prima(n,f)+(f?FORME[f].fine:0)}
+function gareMedie(n,f){return f==="seiotto"?prima(n,f)+(6*10+8*7)/14:giornate(n,f)}
+function andata(ids,rng){var c=schedule(ids.length,rng);return c.slice(0,ids.length-1).map(function(g){return g.map(function(m){return {h:ids[m.h],a:ids[m.a]}})})}
+function rovescia(c){return c.map(function(g){return g.map(function(m){return {h:m.a,a:m.h}})})}
+/* calendario: le giornate della fase finale restano vuote finché non si conoscono le squadre (fineFase) */
+function calendario(n,f,rng,gr){
+  var c,i;
+  if(f==="gironi")c=dueGironi(gr,rng);
+  else{c=schedule(n,rng);if(f==="quattro")c=c.concat(schedule(n,rng));if(f==="tregiri")c=c.concat(schedule(n,rng).slice(0,n-1))}
+  for(i=c.length;i<giornate(n,f);i++)c.push([]);return c;
+}
+/* gironi di numero dispari: a ogni giornata riposa una squadra per girone, e le due giocano tra loro. In più quattro giornate tutte contro l'altro girone */
+function dueGironi(gr,rng){
+  var G=[0,1].map(function(k){var ids=[];gr.forEach(function(x,i){if(x===k)ids.push(i)});var rip=[],m=ids.length;
+    var c=andata(ids.concat(-1),rng).map(function(g){return g.filter(function(x){if(x.h>=0&&x.a>=0)return true;rip.push(x.h<0?x.a:x.h);return false})});return {c:c,r:rip,m:m}}),
+    A=G[0],B=G[1],m=A.m,o=[],r;
+  function tra(i,s){var a=A.r[i],b=B.r[(i+s)%m];return s%2?{h:b,a:a}:{h:a,a:b}}
+  for(r=0;r<m;r++)o.push(A.c[r].concat(B.c[r],tra(r,0)));
+  for(var s=2;s<6;s++){var g=[];for(r=0;r<m;r++)g.push(tra(r,s));o.push(g)}
+  var a2=rovescia(A.c),b2=rovescia(B.c);for(r=0;r<m;r++)o.push(a2[r].concat(b2[(r+1)%m],tra(r,1)));
+  return o;
+}
+/* fase finale: ord = squadre nell'ordine della prima fase. Restituisce {gr, cal} */
+function fineFase(n,f,ord,rng){
+  var F=FORME[f],gr=[],cal=[],da=0,i;for(i=0;i<F.fine;i++)cal.push([]);
+  F.gr.forEach(function(k,j){var ids=ord.slice(da,da+k),c;da+=k;ids.forEach(function(t){gr[t]=j});
+    c=andata(ids,rng);if((j===F.gr.length-1&&F.ultimo||F.giri)===2)c=c.concat(rovescia(c));c.forEach(function(g,q){cal[q]=cal[q].concat(g)})});
+  return {gr:gr,cal:cal};
+}
+/* classifica con i gironi: dopo la divisione nessuno esce dal suo gruppo; con i due gironi vengono prima le otto qualificate di ognuno */
+function ordina(t,f,gr){
+  if(!f||!gr)return t;var c=[0,0],z={};
+  t.forEach(function(x,p){z[x.i]=(f==="gironi"?c[gr[x.i]]++<8?0:1:gr[x.i])*1e3+p});
+  return t.slice().sort(function(a,b){return z[a.i]-z[b.i]});
+}
+/* gironi: est = nomi del primo (Stati Uniti); senza, sorteggio */
+function sorteggiaGironi(nomi,est,rng){
+  if(est)return nomi.map(function(n){return est.indexOf(n)>=0?0:1});
+  var z=nomi.map(function(n,i){return {i:i,z:rng()}}).sort(function(a,b){return a.z-b.z}),gr=[];z.forEach(function(x,p){gr[x.i]=p%2});return gr;
+}
+/* una stagione intera di prova: gioca(h,a) = [gol, gol]. Restituisce la classifica finale */
+function stagione(L,rng,gioca){
+  var n=L.teams.length,f=L.formula,ms=[],k=0,gr=f==="gironi"?sorteggiaGironi(L.teams.map(function(t){return t.n}),L.est,rng):null,cal=calendario(n,f,rng,gr),p=prima(n,f);
+  function via(g){g.forEach(function(m){var s=gioca(m.h,m.a);ms.push({h:m.h,a:m.a,gh:s[0],ga:s[1]})})}
+  for(;k<p;k++)via(cal[k]);
+  if(cal.length>p){var x=fineFase(n,f,standings(n,ms,L.rule).map(function(o){return o.i}),rng);gr=x.gr;x.cal.forEach(via)}
+  return ordina(standings(n,ms,L.rule),f,gr);
+}
+
 /* classifica. rule "BRA": punti, vittorie, DR, GF. rule "ITA": punti, classifica avulsa (punti e DR negli scontri diretti), DR, GF */
 function standings(n,matches,rule,names){
   var t=[],i;
@@ -201,13 +261,11 @@ function montecarlo(league,N,seed,sigma){
   var zTop=league.zones[0].to, relFrom=league.relFrom, opt={mu:league.mu,homeRatio:league.homeRatio};
   var g=0,hw=0,dr=0,aw=0,nm=0,champ=[],last=[],sdAcc=0,maxScore=[0,0];
   for(s=0;s<N;s++){
-    var tm=seasonForm(league.teams,rng,sigma!==undefined?sigma:league.sigma),cal=schedule(n,rng),ms=[];
-    for(var r=0;r<cal.length;r++)for(var k=0;k<cal[r].length;k++){
-      var m=cal[r][k],e=expected(tm[m.h],tm[m.a],opt),sc=sampleScore(e[0],e[1],rng,undefined,undefined,edge(tm[m.h],tm[m.a]));
-      ms.push({h:m.h,a:m.a,gh:sc[0],ga:sc[1]});
-      g+=sc[0]+sc[1];nm++;if(Math.abs(sc[0]-sc[1])>Math.abs(maxScore[0]-maxScore[1]))maxScore=sc;if(sc[0]>sc[1])hw++;else if(sc[0]===sc[1])dr++;else aw++;
-    }
-    var st=standings(n,ms,league.rule),mp=0,sq=0;
+    var tm=seasonForm(league.teams,rng,sigma!==undefined?sigma:league.sigma);
+    var st=stagione(league,rng,function(h,a){
+      var e=expected(tm[h],tm[a],opt),sc=sampleScore(e[0],e[1],rng,undefined,undefined,edge(tm[h],tm[a]));
+      g+=sc[0]+sc[1];nm++;if(Math.abs(sc[0]-sc[1])>Math.abs(maxScore[0]-maxScore[1]))maxScore=sc;if(sc[0]>sc[1])hw++;else if(sc[0]===sc[1])dr++;else aw++;return sc;
+    }),mp=0,sq=0;
     for(var p=0;p<n;p++){var o=st[p];pts[o.i]+=o.pt;pos[o.i]+=p+1;if(p===0)top[o.i]++;if(p<zTop)zone[o.i]++;if(p+1>=relFrom)rel[o.i]++;mp+=o.pt;}
     mp/=n;for(p=0;p<n;p++)sq+=(st[p].pt-mp)*(st[p].pt-mp);sdAcc+=Math.sqrt(sq/(n-1));
     champ.push(st[0].pt);last.push(st[n-1].pt);
@@ -221,6 +279,6 @@ function montecarlo(league,N,seed,sigma){
     last:last.reduce(function(a,b){return a+b},0)/N};
 }
 
-return {gauss:gauss,sorpresa:sorpresa,config:function(o){if('RHO' in o)RHO=o.RHO;if('NOISE' in o)NOISE=o.NOISE;if('NCORR' in o)NCORR=o.NCORR;if('TRAIL' in o)TRAIL=o.TRAIL;if('WAITK' in o)WAITK=o.WAITK;if('SIGMA' in o)SIGMA=o.SIGMA;},SC:SC,SIGMA:SIGMA,NOISE:NOISE,SAT:SAT,EASE:EASE,W_Q:W_Q,edge:edge,sampleScore:sampleScore,liveInizio:liveInizio,liveAvanti:liveAvanti,liveRecupero:liveRecupero,ritmi:ritmi,seasonForm:seasonForm,evolve:evolve,sposta:sposta,forza:forza,mulberry32:mulberry32,expected:expected,outcome:outcome,schedule:schedule,standings:standings,montecarlo:montecarlo};
+return {gauss:gauss,sorpresa:sorpresa,prima:prima,giornate:giornate,gareMedie:gareMedie,calendario:calendario,fineFase:fineFase,ordina:ordina,sorteggiaGironi:sorteggiaGironi,stagione:stagione,config:function(o){if('RHO' in o)RHO=o.RHO;if('NOISE' in o)NOISE=o.NOISE;if('NCORR' in o)NCORR=o.NCORR;if('TRAIL' in o)TRAIL=o.TRAIL;if('WAITK' in o)WAITK=o.WAITK;if('SIGMA' in o)SIGMA=o.SIGMA;},SC:SC,SIGMA:SIGMA,NOISE:NOISE,SAT:SAT,EASE:EASE,W_Q:W_Q,edge:edge,sampleScore:sampleScore,liveInizio:liveInizio,liveAvanti:liveAvanti,liveRecupero:liveRecupero,ritmi:ritmi,seasonForm:seasonForm,evolve:evolve,sposta:sposta,forza:forza,mulberry32:mulberry32,expected:expected,outcome:outcome,schedule:schedule,standings:standings,montecarlo:montecarlo};
 })();
 if(typeof module!=="undefined")module.exports=Engine;

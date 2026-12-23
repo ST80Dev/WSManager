@@ -12,7 +12,6 @@ function stella(x,y,q,f){var p="",i;for(i=0;i<10;i++){var a=Math.PI*(i/5-.5),z=i
 var UK=d("#fff","M0 0h2l4 3 4-3h2v1.500L8.500 4.500 12 7.500V9h-2L6 6 2 9H0V7.500l3.500-3L0 1.500z")+r(4.500,0,3,9,"#fff")+r(0,3,12,3,"#fff")+r(5.200,0,1.600,9,"#c8102e")+r(0,3.700,12,1.600,"#c8102e");
 var B={
 CUW:"<path fill='#002b7f' d='M0 0h24v18H0z'/><path fill='#f9e814' d='M0 11.2h24v2.300H0z'/><circle cx='4' cy='3.500' r='1.200' fill='#fff'/><circle cx='7' cy='6.500' r='1.600' fill='#fff'/>",
-UZB:"<path fill='#0099b5' d='M0 0h24v6H0z'/><path fill='#fff' d='M0 6h24v6H0z'/><path fill='#1eb53a' d='M0 12h24v6H0z'/>",
 MOZ:"<path fill='#009639' d='M0 0h24v6H0z'/><path fill='#000' d='M0 6h24v6H0z'/><path fill='#ffd100' d='M0 12h24v6H0z'/>",
 HAI:"<path fill='#00209f' d='M0 0h24v9H0z'/><path fill='#d21034' d='M0 9h24v9H0z'/>",
 DOM:"<path fill='#002d62' d='M0 0h24v6H0z'/><path fill='#fff' d='M0 6h24v6H0z'/><path fill='#ce1126' d='M0 12h24v6H0z'/>",
@@ -23,7 +22,6 @@ MTQ:"<path fill='#00843d' d='M0 0h24v9H0z'/><path fill='#111' d='M0 9h24v9H0z'/>
 JOR:"<path fill='#111' d='M0 0h24v6H0z'/><path fill='#fff' d='M0 6h24v6H0z'/><path fill='#007a3d' d='M0 12h24v6H0z'/><path fill='#ce1126' d='M0 0l12 9-12 9z'/>",
 BDI:"<path fill='#1eb53a' d='M0 0h24v18H0z'/><path fill='#ce1126' d='M0 0h24L12 9zM0 18h24L12 9z'/><path stroke='#fff' stroke-width='3' d='M0 0l24 18M24 0L0 18'/><circle cx='12' cy='9' r='4.5' fill='#fff'/><circle cx='12' cy='9' r='2' fill='#ce1126'/>",
 CGO:"<path fill='#009543' d='M0 0h17L0 18z'/><path fill='#dc241f' d='M24 0v18H7z'/><path fill='#fbde4a' d='M17 0h7L7 18H0z'/>",
-CHN:"<path fill='#ee1c25' d='M0 0h24v18H0z'/><path fill='#ff0' d='M5 2.5l1 3h3L6.600 7.300l.9 3L5 8.500l-2.500 1.800.9-3L1 5.500h3z'/>",
 TAN:"<path fill='#1eb53a' d='M0 0h24L0 18z'/><path fill='#00a3dd' d='M24 0v18H0z'/><path stroke='#fcd116' stroke-width='7' d='M0 18L24 0'/><path stroke='#111' stroke-width='4.500' d='M0 18L24 0'/>",
 SLE:"<path fill='#1eb53a' d='M0 0h24v6H0z'/><path fill='#fff' d='M0 6h24v6H0z'/><path fill='#0072c6' d='M0 12h24v6H0z'/>",
 EST:"<path fill='#0072ce' d='M0 0h24v6H0z'/><path fill='#000' d='M0 6h24v6H0z'/><path fill='#fff' d='M0 12h24v6H0z'/>",
@@ -79,7 +77,7 @@ KSA:r(0,0,24,18,"#006c35")+d("#fff","M5 5h2v2h1V4.500h1.500V7h1.500V5h1v2h1.500V
 KOR:r(0,0,24,18,"#fff")+c(12,9,4,"#cd2e3a")+d("#0047a0","M8 9a4 4 0 0 0 8 0 2 2 0 0 0-4 0 2 2 0 0 1-4 0z")+d("#000","M3 4.500L5.500 2l.8.8-2.500 2.500zM4.500 6L7 3.500l.8.8L5.300 6.800zM18.500 2L21 4.500l-.8.8-2.500-2.500zM17 3.500L19.500 6l-.8.8-2.500-2.500zM3 13.500L5.500 16l.8-.8-2.500-2.500zM4.500 12L7 14.500l.8-.8-2.500-2.500zM18.500 16L21 13.500l-.8-.8-2.500 2.500zM17 14.500L19.500 12l-.8-.8-2.500 2.500z"),
 AUS:r(0,0,24,18,"#00247d")+UK+stella(6,13.800,2.600,"#fff")+stella(18,3.500,1.400,"#fff")+stella(15,7.500,1.400,"#fff")+stella(21,7,1.400,"#fff")+stella(18,14.500,1.400,"#fff"),
 NZL:r(0,0,24,18,"#00247d")+UK+stella(18,3.500,1.800,"#cc142b")+stella(15,8,1.800,"#cc142b")+stella(21,7.500,1.800,"#cc142b")+stella(18,14,2,"#cc142b"),
-IRN:o("#239f40","#fff","#da0000")+d("#da0000","M11.500 6.500h1v5h-1zM10 7q-2.200 2.500.8 4.500Q9.500 9 10 7zM14 7q2.200 2.500-.8 4.500Q14.500 9 14 7z"),IRQ:o("#ce1126","#fff","#000")+d("#007a3d","M6 8h1v1.500h1.500V7.500h1v3H6zM11 7.500h1v3h-1zM13.500 8h1v1.500H16V7.500h1v3h-3.500z")};
+CHN:r(0,0,24,18,"#de2910")+stella(6,6,3.6,"#ffde00")+stella(11.500,2.800,1.200,"#ffde00")+stella(13,5.500,1.200,"#ffde00")+stella(12.500,8.500,1.200,"#ffde00"),MAS:o("#cc0001","#fff","#cc0001","#fff","#cc0001","#fff","#cc0001","#fff")+r(0,0,12,9,"#010066")+c(5,4.500,3,"#ffcc00")+c(6,4.500,2.500,"#010066")+stella(8,4.500,2,"#ffcc00"),QAT:r(0,0,24,18,"#8a1538")+d("#fff","M0 0h7l3 1.500-3 1.500 3 1.500-3 1.500 3 1.500-3 1.500 3 1.500-3 1.500 3 1.500-3 1.500 3 1.500-3 1.500H0z"),UAE:o("#00732f","#fff","#000")+r(0,0,6,18,"#ff0000"),UZB:o("#0099b5","#fff","#1eb53a")+r(0,5.500,24,.8,"#ce1126")+r(0,11.700,24,.8,"#ce1126")+c(4.500,3,1.800,"#fff")+c(5.300,3,1.600,"#0099b5"),IRN:o("#239f40","#fff","#da0000")+d("#da0000","M11.500 6.500h1v5h-1zM10 7q-2.200 2.500.8 4.500Q9.500 9 10 7zM14 7q2.200 2.500-.8 4.500Q14.500 9 14 7z"),IRQ:o("#ce1126","#fff","#000")+d("#007a3d","M6 8h1v1.500h1.500V7.500h1v3H6zM11 7.500h1v3h-1zM13.500 8h1v1.500H16V7.500h1v3h-3.500z")};
 function svg(n){return Object.prototype.hasOwnProperty.call(B,n)?'<svg class="naz" viewBox="0 0 24 18" width="16" height="12" role="img">'+B[n]+'</svg>':""}
 return {svg:svg,CODICI:Object.keys(B)};
 })();
