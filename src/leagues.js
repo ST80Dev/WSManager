@@ -74,21 +74,24 @@ F("AUT_1","tregiri","Bundesliga","Austria","ITA",1.4,1.16,Z(0,2,3,5),12);
 F("SCO_1","tregiri","Premiership","Scozia","ENG",1.4,1.32,Z(0,2,3,5),12,11);
 F("DEN_1","tregiri","Superliga","Danimarca","ENG",1.45,1.14,Z(0,1,2,4),11);
 F("CRO_1","quattro","HNL","Croazia","ITA",1.3,1.25,Z(0,1,2,4),10,9); // fattore campo stimato
+F("SUI_1","tregiri","Super League","Svizzera","ENG",1.5,1.24,Z(0,1,2,4),12,11);
+F("SWE_1","poule","Allsvenskan","Svezia","ENG",1.4,1.23,Z(0,1,2,4),15,14);
 F("SRB_1","seiotto","SuperLiga","Serbia","ITA",1.3,1.20,Z(0,1,2,4),13);
 F("ARG_1","gironi","Liga Profesional","Argentina","ENG",1.1,1.31,[{to:6,cls:"z1",label:"Libertadores e playoff scudetto"},{to:12,cls:"z2",label:"Sudamericana e playoff scudetto"},{to:16,cls:"z3",label:"Playoff scudetto"}],29);
 F("USA_1","gironi","MLS","Stati Uniti","BRA",1.5,1.36,[{to:8,cls:"z1",label:"Champions Cup e playoff scudetto"},{to:16,cls:"z3",label:"Playoff scudetto"}],99); // nessuna retrocessione
-META.NOR_1.formula="poule";META.ARG_1.season=META.USA_1.season="2026";
+META.NOR_1.formula="poule";META.ARG_1.season=META.USA_1.season=META.SWE_1.season="2026";
 META.USA_1.gironi=["Eastern Conference","Western Conference"];META.USA_1.est=["Atlanta United","Charlotte","Chicago Fire","FC Cincinnati","Columbus Crew","D.C. United","Inter Miami","Montréal","Nashville SC","New England Revolution","New York City","New York Red Bulls","Orlando City","Philadelphia Union","Toronto FC"];
 }
 // freno: i divari di forza non superano quelli di partenza (world.js, prossima); senza, la prima squadra si gonfiava anno dopo anno
-for(const k of ["ESP_1","GER_1","FRA_1","POR_1","NED_1","ARG_1","USA_1"])META[k].freno=true;
+for(const k of ["ESP_1","GER_1","FRA_1","POR_1","NED_1","ARG_1","USA_1"])META[k].freno=1;
+META.SUI_1.freno=1.4; // un po' di spazio: la storia vera è dominata da una o due squadre
 META.NED_2=EUR("Eerste Divisie","Olanda","ENG",1.5,1.25,ENGZ.promo(2,8),99); // nessuna retrocessione
 {const X=require("./eur_data.js");for(const id of Object.keys(META))if(X[id+"_26"]){const r=X[id+"_26"].rows,p=r.map(t=>t[4]);
-  META[id].real={season:/^(NOR|ARG|USA)/.test(id)?"2025":"2025-26",gpm:+(2*r.reduce((s,t)=>s+t[2],0)/r.reduce((s,t)=>s+t[1],0)).toFixed(2),champ:Math.max(...p),last:Math.min(...p)};}}
+  META[id].real={season:/^(NOR|ARG|USA|SWE)/.test(id)?"2025":"2025-26",gpm:+(2*r.reduce((s,t)=>s+t[2],0)/r.reduce((s,t)=>s+t[1],0)).toFixed(2),champ:Math.max(...p),last:Math.min(...p)};}}
 // forma stagionale per lega: in Serie B le rose cambiano molto e l'incertezza è più alta
-const SIG=Object.assign({BRA_A:4,BRA_B:4,ITA_A:4,ITA_B:6,ITA_C:5,SMR:4,ENG_1:5,ENG_2:4,ENG_3:5,ENG_4:4,ESP_1:4,ESP_2:5,GER_1:4,GER_2:5,GER_3:5,FRA_1:4,FRA_2:5,POR_1:4,POR_2:5,NED_1:4,NED_2:5,TUR_1:4,BEL_1:4,POL_1:4,NOR_1:4,KSA_1:4,CZE_1:4,GRE_1:4,AUT_1:4,SCO_1:4,DEN_1:4,CRO_1:4,SRB_1:4,ARG_1:4,USA_1:4},process.env.SIGB?{ITA_B:+process.env.SIGB}:{},process.env.SIGE?JSON.parse(process.env.SIGE):{});
+const SIG=Object.assign({BRA_A:4,BRA_B:4,ITA_A:4,ITA_B:6,ITA_C:5,SMR:4,ENG_1:5,ENG_2:4,ENG_3:5,ENG_4:4,ESP_1:4,ESP_2:5,GER_1:4,GER_2:5,GER_3:5,FRA_1:4,FRA_2:5,POR_1:4,POR_2:5,NED_1:4,NED_2:5,TUR_1:4,BEL_1:4,POL_1:4,NOR_1:4,KSA_1:4,CZE_1:4,GRE_1:4,AUT_1:4,SCO_1:4,DEN_1:4,CRO_1:4,SRB_1:4,ARG_1:4,USA_1:4,SUI_1:4,SWE_1:4},process.env.SIGB?{ITA_B:+process.env.SIGB}:{},process.env.SIGE?JSON.parse(process.env.SIGE):{});
 // scossa = variazione casuale della forza tra una stagione e l'altra (vedi evolve in engine.js e decenni.js); Spagna, Portogallo e Olanda 2,4: con il freno, il valore che si avvicina di più alla storia vera (studi/europa/dominio.js)
-const SRCLBL={BRA_A_25:"Série A 2025",BRA_B_25:"Série B 2025",ITA_A_26:"Serie A 25-26",ITA_B_26:"Serie B 25-26",ENG_1_26:"Premier 25-26",ENG_2_26:"Championship 25-26",ENG_3_26:"League One 25-26",ENG_4_26:"League Two 25-26",ESP_1_26:"La Liga 25-26",ESP_2_26:"Segunda 25-26",GER_1_26:"Bundesliga 25-26",GER_2_26:"2. Bundesliga 25-26",GER_3_26:"3. Liga 25-26",FRA_1_26:"Ligue 1 25-26",FRA_2_26:"Ligue 2 25-26",POR_1_26:"Primeira Liga 25-26",POR_2_26:"Liga Portugal 2 25-26",NED_1_26:"Eredivisie 25-26",NED_2_26:"Eerste Divisie 25-26",TUR_1_26:"Süper Lig 25-26",BEL_1_26:"Pro League 25-26",POL_1_26:"Ekstraklasa 25-26",NOR_1_26:"Eliteserien 2025",KSA_1_26:"Saudi Pro League 25-26",CZE_1_26:"Chance Liga 25-26",GRE_1_26:"Super League 25-26",AUT_1_26:"Bundesliga 25-26",SCO_1_26:"Premiership 25-26",DEN_1_26:"Superliga 25-26",CRO_1_26:"HNL 25-26",SRB_1_26:"SuperLiga 25-26",ARG_1_26:"Liga Profesional 2025",USA_1_26:"MLS 2025"};
+const SRCLBL={BRA_A_25:"Série A 2025",BRA_B_25:"Série B 2025",ITA_A_26:"Serie A 25-26",ITA_B_26:"Serie B 25-26",ENG_1_26:"Premier 25-26",ENG_2_26:"Championship 25-26",ENG_3_26:"League One 25-26",ENG_4_26:"League Two 25-26",ESP_1_26:"La Liga 25-26",ESP_2_26:"Segunda 25-26",GER_1_26:"Bundesliga 25-26",GER_2_26:"2. Bundesliga 25-26",GER_3_26:"3. Liga 25-26",FRA_1_26:"Ligue 1 25-26",FRA_2_26:"Ligue 2 25-26",POR_1_26:"Primeira Liga 25-26",POR_2_26:"Liga Portugal 2 25-26",NED_1_26:"Eredivisie 25-26",NED_2_26:"Eerste Divisie 25-26",TUR_1_26:"Süper Lig 25-26",BEL_1_26:"Pro League 25-26",POL_1_26:"Ekstraklasa 25-26",NOR_1_26:"Eliteserien 2025",KSA_1_26:"Saudi Pro League 25-26",CZE_1_26:"Chance Liga 25-26",GRE_1_26:"Super League 25-26",AUT_1_26:"Bundesliga 25-26",SCO_1_26:"Premiership 25-26",DEN_1_26:"Superliga 25-26",CRO_1_26:"HNL 25-26",SRB_1_26:"SuperLiga 25-26",ARG_1_26:"Liga Profesional 2025",USA_1_26:"MLS 2025",SUI_1_26:"Super League 25-26",SWE_1_26:"Allsvenskan 2025"};
 function build(){
   const out={};
   for(const k of Object.keys(META)){
@@ -98,7 +101,7 @@ function build(){
       qual:t.qual,qr:t.qr,blas:(BL.squadre[k]||{})[t.n],qualAbs:r.level+t.qual,gcur:t.gcur,gprev:t.gprev,older:t.older||0,prev:t.prev?SRCLBL[t.prev]:null,curLbl:k==="SMR"?"2025-26":null,lg:k}))});
     if(/_(1|A)$/.test(k))verso(out[k]);
     for(const t of out[k].teams)if(AGGIUNTE[t.n]){const [a,d]=AGGIUNTE[t.n],q=(a+d)/2;t.att+=a;t.attAbs+=a;t.dif+=d;t.difAbs+=d;t.qual+=q;t.qualAbs+=q}
-    if(m.freno){const v=out[k].teams.map(t=>.4*(t.attAbs+t.difAbs)/2+.6*t.qualAbs),u=v.reduce((a,b)=>a+b,0)/v.length;out[k].divario=+Math.sqrt(v.reduce((a,x)=>a+(x-u)**2,0)/v.length).toFixed(2)}
+    if(m.freno){const v=out[k].teams.map(t=>.4*(t.attAbs+t.difAbs)/2+.6*t.qualAbs),u=v.reduce((a,b)=>a+b,0)/v.length;out[k].divario=+(m.freno*Math.sqrt(v.reduce((a,x)=>a+(x-u)**2,0)/v.length)).toFixed(2)}
     delete out[k].tags;
   }
   return out;

@@ -7,12 +7,12 @@ N=dict(zip(range(1,56),[("ENG","Inghilterra","England"),("ITA","Italia","Italy")
 EN={"Republic of Ireland":"IRL","Liechtenstein":"LIE","Gibraltar":"GIB","San Marino":"SMR"}
 for r in N.values():
     if r[2]:EN[r[2]]=r[0]
-SIM=("ENG","ITA","ESP","GER","FRA","POR","NED","TUR","BEL","POL","NOR","CZE","GRE","AUT","SCO","DEN","CRO","SRB","SMR") # le stesse di SIM in src/coppe.js
+SIM=("ENG","ITA","ESP","GER","FRA","POR","NED","TUR","BEL","POL","NOR","CZE","GRE","AUT","SCO","DEN","CRO","SRB","SUI","SWE","SMR") # le stesse di SIM in src/coppe.js
 # nomi: ClubElo -> nome mostrato (gli altri restano come su ClubElo)
 NOMI={"PSV":"PSV Eindhoven","Shakhtar":"Shakhtar Donetsk","Slavia Praha":"Slavia Praha","AEK":"AEK Athens","Olympiakos":"Olympiacos","St Gillis":"Union Saint-Gilloise","RB Salzburg":"Red Bull Salzburg","Lech":"Lech Poznań","Jagiellonia":"Jagiellonia Białystok","Beer-Sheva":"Hapoel Be'er Sheva","Nijmegen":"NEC","Levski":"Levski Sofia","FC Kobenhavn":"København","Crvena Zvezda":"Stella Rossa","Paphos":"Pafos","Kuopio":"KuPS","St Truiden":"Sint-Truiden","Hearts":"Heart of Midlothian","Craiova":"Universitatea Craiova","Hajduk":"Hajduk Split","Aarhus":"AGF","Odense":"Odense BK","Escaldes":"Inter Club d'Escaldes","Mj\u00e4llby":"Mj\u00e4llby AIF","Sabah FK":"Sabah","Ferencvaros":"Ferencváros","FK Riga":"Riga","Kauno Zalgiris":"Kauno Žalgiris","Karabakh Agdam":"Qarabağ","Egnatia Rrogozhi":"Egnatia","Sporting":"Sporting CP","Guimaraes":"Vitória Guimarães","Famalicao":"Famalicão","Waasland-Beveren":"Beveren","Zuerich":"Zürich","Besiktas":"Beşiktaş","Novi Sad":"Vojvodina","Brugge":"Club Brugge","Slovan":"Slovan Bratislava","Nordsjaelland":"Nordsjælland","Brondby":"Brøndby","Shamrock":"Shamrock Rovers","St Patricks":"St Patrick's Athletic","Bohemians Dublin":"Bohemian","Larnaca":"AEK Larnaca","Beitar":"Beitar Jerusalem","Netanya":"Maccabi Netanya","Hradec Kralove":"Hradec Králové","Mlada Boleslav":"Mladá Boleslav","Kasimpasa":"Kasımpaşa"}
 VERI={"Inter Milan":"Inter","AC Milan":"Milan","Bayern Munich":"Bayern München","Slavia Prague":"Slavia Praha","Sparta Prague":"Sparta Praha","Copenhagen":"København","Red Star Belgrade":"Stella Rossa","Qarabağ":"Qarabağ"}
 # club assenti da ClubElo o sotto la prima serie: forze stimate (quelle di Gibilterra e Andorra sono ipotesi)
-AGG={"GIB":[["Lincoln Red Imps",1250],["St Joseph's",1120],["Europa",1050]],"LIE":[["Vaduz",1428]],"AND":[["Atlètic Club d'Escaldes",1250]]}
+AGG={"GIB":[["Lincoln Red Imps",1250],["St Joseph's",1120],["Europa",1050]],"LIE":[["Balzers",1080]],"AND":[["Atlètic Club d'Escaldes",1250]]}
 DENTRO={VERI.get(n,n) for f in F for p in F[f] for n,_ in p}
 COEF={}
 for r,n,v in U["naz"][:55]:COEF[EN[n.split(" {{")[0]]]=v

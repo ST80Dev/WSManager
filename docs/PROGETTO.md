@@ -18,7 +18,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (35, 654 squadre)
+### Leghe (37, 682 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|
@@ -119,7 +119,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Portogallo**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto, in entrambe le serie. **Olanda**: 2 retrocesse + la 16ª contro chi vince la nacompetitie (3ª-8ª di Eerste Divisie); Eerste Divisie senza retrocessioni; playoff per il posto in Conference League. Stime e semplificazioni in `docs/NUOVO_PAESE.md`.
 - **Formule del campionato** (`formula` in `leagues.js`, codice in `engine.js`, richieste dall'utente il 23 dicembre 2026 per avere 34-38 giornate): i punti della prima fase restano interi e dopo la divisione nessuno esce dal suo gruppo.
   - `gironi` (Argentina, Stati Uniti, 30 squadre): 28 gare nel girone, 6 contro l'altro, poi playoff per il titolo a gara secca con le prime otto di ognuno (`titolo` in `REGOLE`). In classifica vengono prima le 16 qualificate. Gironi: Conference vere in MLS, sorteggio ogni anno in Argentina.
-  - `poule` (Rep. Ceca, Norvegia, 16): 30 giornate, poi quattro gironi da quattro (6). `quattro` (Croazia, 10): 36. `tregiri` (Danimarca, Scozia, Austria, 12): 33 + 5. `seiotto` (Grecia, Serbia, 14): 26, poi le prime sei altre 10 e le ultime otto 7.
+  - `poule` (Rep. Ceca, Norvegia, Svezia, 16): 30 giornate, poi quattro gironi da quattro (6). `quattro` (Croazia, 10): 36. `tregiri` (Danimarca, Scozia, Austria, Svizzera, 12): 33 + 5. `seiotto` (Grecia, Serbia, 14): 26, poi le prime sei altre 10 e le ultime otto 7.
   - Le giornate della fase finale sono vuote in `l.cal` finché non si conoscono i gruppi; `l.gr` = gruppo di ogni squadra.
 - **Paesi del 23 dicembre 2026**: retrocesse Rep. Ceca, Scozia e Croazia 1 più lo spareggio, Austria 1, Grecia, Danimarca, Serbia e Argentina 2, MLS nessuna. Le formule e il numero di retrocesse sono in parte scelte di gioco, non i regolamenti veri.
 - **Turchia, Belgio, Polonia, Norvegia, Arabia Saudita**: solo la prima serie. Retrocesse 3, 2, 3, 2 e 3, sostituite dai club più forti fuori dalle serie; in Norvegia la 14ª gioca anche lo spareggio. L'Arabia è fuori dalle coppe europee. Dettagli in `docs/NUOVO_PAESE.md`.
@@ -193,6 +193,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
    - Portogallo (2), Olanda (2): **FATTE** (dicembre 2026)
    - Turchia, Belgio, Polonia, Norvegia, Arabia Saudita (1 ciascuna): **FATTE** (23 dicembre 2026)
    - Rep. Ceca, Grecia, Austria, Scozia, Danimarca, Croazia, Serbia, Argentina, Stati Uniti (1 ciascuna): **FATTE** (23 dicembre 2026)
+   - Svizzera, Svezia (1 ciascuna): **FATTE** (23 dicembre 2026)
    - Poi, dopo una modifica al calendario da confermare con l'utente (sola andata, più di due gare tra le stesse squadre, gironi finali): Argentina, Stati Uniti, Danimarca, Grecia, Rep. Ceca, Scozia, Austria, Croazia, Serbia
    - 1 livello: Belgio, Turchia, Scozia, Austria, Svizzera, Grecia, Danimarca, Norvegia, Svezia, Croazia, Serbia, Repubblica Ceca, Polonia
    - Brasile e San Marino restano (Brasile fuori dalle coppe europee).
