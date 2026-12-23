@@ -40,6 +40,8 @@ function CART(v){return 5+8.3*v/73}
    altrimenti dove la curva è ripida gli attaccanti di una squadra offensiva starebbero in un'altra categoria rispetto ai suoi difensori */
 function PEN2(v){return AMPV(v)/13}
 var S1=1,P2=.5;
+/* forza della rosa al completo, riposata e col morale neutro */
+function forzaPiena(rosa){return forzaDa(migliore(neutra(rosa)))}
 function livella(sq){var v=LIV((sq.attAbs+sq.difAbs)/2);COMP=PEN(v);P2=PEN2(v);SD_TIT=AMPV(v);S1=SC(v);RIS=5.5*S1;CAR0=CART(v);return v}
 /* fuori categoria: rarissimi giocatori molto sopra la propria squadra, solo sotto il livello delle prime serie forti. Metà ragazzi (17-20 anni) che cresceranno,
    metà a fine carriera (32-35), questi ultimi fragili (g.fr) in due casi su tre. PU = probabilità per squadra alla nascita; negli anni ne arrivano pochi altri */
@@ -336,7 +338,10 @@ function arrivo(rosa,r,liv,giovane,rng,lato){
 }
 function mediaDi(l){return l.reduce(function(s,g){return s+valEsatto(g)},0)/Math.max(1,l.length)}
 /* un anno in più: crescita, declino, ritiri e giovani al loro posto. Restituisce una rosa nuova con ritirati e giovani (elenchi di giocatori) */
-function invecchia(rosa,rng){livella(forzaDa(migliore(neutra(rosa))));
+/* sboccio (facoltativo) = funzione che dice quanto cresce un giovane, 1 = come gli altri: solo per la squadra dell'utente, la cui forza viene dalla rosa.
+   In quel caso niente correzioni che tengono la rosa al suo livello, e i giovani arrivano dal vivaio, legato al livello storico del club (vivaio, in punti interni) */
+var VIVAIO=14, LOGORIO=1; /* il vivaio sta VIVAIO punti sotto l'undici tipico del club; LOGORIO = quanto perde ognuno in un anno: senza, una rosa lasciata a sé migliorerebbe da sola */
+function invecchia(rosa,rng,sboccio,vivaio){livella(forzaDa(migliore(neutra(rosa))));
   var out={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:[]},B=rosa.b===1,via=[],nuovi=[],rm=mediaDi(rosa.g);if(B)out.b=1;
   /* senza correzione ricambi e ritocchi appiattiscono la rosa negli anni: se i titolari si somigliano troppo, i forti crescono un po' di più e i deboli un po' meno */
   var ti={},tt=migliore(rosa).t.map(function(x){ti[x.g.id]=1;return valEsatto(x.g)}),tm=tt.reduce(function(a,b){return a+b},0)/tt.length;
@@ -345,7 +350,7 @@ function invecchia(rosa,rng){livella(forzaDa(migliore(neutra(rosa))));
     var g=copia(g0);g.eta++;g.m=Math.round(50+(g.m-50)*0.5);
     var e=g.r==="P"?g.eta-3:g.eta;
     if(rng()<(B?(g.eta>=25?1:g.eta>=23?.6:0):ritiro(e))){via.push(g0);return} /* nelle squadre B chi cresce va altrove */
-    var v0=valEsatto(g0),d=SC(v0)*(curva(e)+2.2*gauss(rng))+(ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-10.5*S1-v0,-10,10)); /* le riserve restano a distanza costante */
+    var v0=valEsatto(g0),d=SC(v0)*(curva(e)*(sboccio&&g.eta<=24?sboccio(g0):1)-(sboccio?LOGORIO:0)+2.2*gauss(rng))+(sboccio?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-10.5*S1-v0,-10,10)); /* le riserve restano a distanza costante */
     for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"){var x=d/5*(d<0?USURA[j]:1);g.a[j]=lim(Math.floor(g.a[j]+x+rng()),1,20)}
     if(rng()<0.15)g.a[CRT]=lim(g.a[CRT]+(g.eta<30||rng()<.5?1:-1),1,20); /* il Carattere matura piano */
     if(v0>=74&&g.eta<=28&&!completo(g)&&rng()<0.10){ /* qualche campione giovane diventa completo */
@@ -354,19 +359,22 @@ function invecchia(rosa,rng){livella(forzaDa(migliore(neutra(rosa))));
     }
     if(g.i>2*PAUSA)g.i-=2*PAUSA;else delete g.i; /* gli infortuni lunghi proseguono */
     if(g.s||g.h){var s=g.s||[],h=(g.h||[0,0,0,0,0]).map(function(x,j){return Math.round((x+(s[j]||0))/2)});if(h[0])g.h=h;else delete g.h}
-    delete g.c;delete g.k;delete g.s;delete g.p;delete g.y; /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
+    delete g.c;delete g.k;delete g.s;delete g.p;delete g.y;delete g.e;delete g.o; /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
     out.g.push(aggiorna(g));
   });
-  via.forEach(function(g){var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):rm+S1*(-6+6*gauss(rng)),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
+  via.forEach(function(g){var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng)),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
   out.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)});
   return {rosa:out,ritirati:via,giovani:nuovi};
 }
 /* porta la rosa alla nuova forza della squadra: da 1 a 4 cambi, poi piccoli ritocchi a tutti.
    Restituisce {rosa,partiti,arrivati,errore}; la rosa ricevuta non viene modificata. */
-function riallinea(rosa,sq,rng){
+/* di che cosa ha bisogno la rosa per arrivare alla forza sq: livello dell'undici, ampiezza, distacco delle riserve e punti da guadagnare in ogni ruolo */
+function bisogno(rosa,sq){var base=livella(sq),e=errori(migliore(neutra(rosa)),sq),q={};RUOLI.forEach(function(r){q[r]=quota(r,e[0],e[1])});return {base:base,amp:SD_TIT,ris:RIS,s1:S1,q:q,e:(e[0]+e[1])/2}}
+/* cambi = numero di sostituzioni con giocatori inventati; se manca si decide qui. Con il mercato vero (mercato.js) è 0: restano solo i ritocchi */
+function riallinea(rosa,sq,rng,cambi){
   var R={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:rosa.g.map(copia)},partiti=[],arrivati=[];if(rosa.b===1)R.b=1;
   var base=livella(sq);
-  var e=errori(migliore(neutra(R)),sq),k=Math.min(4,1+Math.floor((Math.abs(e[0])+Math.abs(e[1]))/2/6+rng()));
+  var e=errori(migliore(neutra(R)),sq),k=Math.min(4,1+Math.floor((Math.abs(e[0])+Math.abs(e[1]))/2/6+rng()));if(cambi!==undefined)k=cambi;
   for(var i=0;i<k;i++){
     e=errori(migliore(neutra(R)),sq);
     var ids=migliore(R).t.map(function(x){return x.g.id}),ea=e[0],ed=e[1],tot=ea+ed;
@@ -456,10 +464,11 @@ function assist(f,id,rng){
 var PAPERA=.022;
 function papera(g,rng){return rng()<lim(PAPERA*Math.exp(-.12*(g.a[PAR]-PAR0)-.06*(g.a[CRT]-13.3)),.008,.15)}
 /* in stagione: g.s = [presenze, somma dei voti, gol, assist, MoM] in tutte le partite; g.k = lo stesso nel solo campionato, più le porte inviolate: serve alle classifiche.
-   g.h = [presenze, somma dei voti, gol, assist, MoM] delle stagioni passate, dimezzate ogni anno: la fama di un giocatore, per il futuro mercato. Solo i portieri g.p = [porte inviolate, gol subiti, parate, papere] */
+   g.h = [presenze, somma dei voti, gol, assist, MoM] delle stagioni passate, dimezzate ogni anno: la fama di un giocatore, per il valore di mercato (mercato.js). Solo i portieri g.p = [porte inviolate, gol subiti, parate, papere] */
 function segna(g,v,gol,ass,lega){
   function piu(s,n){s=s||[];var o=[(s[0]||0)+1,(s[1]||0)+v,(s[2]||0)+gol,(s[3]||0)+ass,s[4]||0];if(n)o.push(s[5]||0);return o}
   g.s=piu(g.s);if(lega)g.k=piu(g.k,true);
+  var e=g.e||[0,0,0];g.e=[Math.round(10*(e[0]+1))/10,Math.round(10*(e[1]+v))/10,e[2]]; /* resa recente, per il valore di mercato (mercato.js) */
 }
 /* o = {gs, par, pap, d: parte di partita giocata}. La porta inviolata vale con almeno un'ora in campo */
 function segnaPorta(g,o,lega){var s=g.p||[0,0,0,0];if(lega&&g.k&&!o.gs&&o.d>=.66)g.k[5]++;g.p=[s[0]+(!o.gs&&o.d>=.66?1:0),s[1]+o.gs,s[2]+o.par,s[3]+o.pap]}
@@ -472,7 +481,7 @@ function migliore1(l,d,rng,manca){
   if(manca!==undefined){var a=manca?d:-d;if(rng()>(a>0?.88:a<0?.12:.5))return null}
   var o=null,m=-9;l.forEach(function(x){var a=x.c?-d:d,y=x.v+(a>0?MOM.VINCE+MOM.GOL*Math.min(a,4):0)+(x.p?MOM.P:0)+MOM.CASO*gauss(rng);if(y>m){m=y;o=x}});return o;
 }
-function premia(g,lega){if(!g)return;if(g.s)g.s[4]=(g.s[4]||0)+1;if(lega&&g.k)g.k[4]++}
+function premia(g,lega){if(!g)return;if(g.s)g.s[4]=(g.s[4]||0)+1;if(lega&&g.k)g.k[4]++;if(g.e)g.e[2]=Math.round(10*(g.e[2]+1))/10}
 /* gol, assist e lavoro del portiere nel voto. o = {gol, ass, par: parate, att: parate attese, pap: papere} */
 function gesti(o){return (o.gol?.35+o.gol:0)+.6*(o.ass||0)+(o.att===undefined?0:.2*lim(o.par-o.att,-4,6))-1.5*(o.pap||0)}
 /* pesi del voto di chi non segna, non serve e non para. Rivisti il 22 dicembre 2026 su richiesta dell'utente: il risultato sposta la media della squadra
@@ -520,7 +529,7 @@ function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"
 /* ---- controllo di una rosa letta da file ----
    Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
 function controlla(rosa){
-  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1},portieri=0;
+  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1},portieri=0;
   function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
   function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
   function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
@@ -544,6 +553,7 @@ function controlla(rosa){
     if(!num(g.m,0,100))er.push(q+"morale non valido");
     if(g.s!==undefined&&!(Array.isArray(g.s)&&(g.s.length===3||(g.s.length===4||g.s.length===5&&int(g.s[4],0,g.s[0]))&&int(g.s[3],0,1000))&&int(g.s[0],0,200)&&int(g.s[1],g.s[0],10*g.s[0])&&int(g.s[2],0,1000)))er.push(q+"voti non validi");
     if([["k",6],["h",5]].some(function(y){var z=g[y[0]];return z!==undefined&&!(Array.isArray(z)&&z.length===y[1]&&z.every(function(x){return int(x,0,5000)}))}))er.push(q+"statistiche non valide");
+    if(g.e!==undefined&&!(Array.isArray(g.e)&&g.e.length===3&&g.e.every(function(x){return num(x,0,5000)}))||g.o!==undefined&&!num(g.o,-3,6))er.push(q+"andamento non valido");
     if(g.p!==undefined&&!(Array.isArray(g.p)&&g.p.length===4&&g.r==="P"&&g.p.every(function(x){return int(x,0,2000)})))er.push(q+"dati del portiere non validi");
     if(g.q!==undefined&&!int(g.q,1,GIORNATE.length))er.push(q+"squalifica non valida");
     if(g.y!==undefined&&!int(g.y,1,99))er.push(q+"ammonizioni non valide");
@@ -697,8 +707,8 @@ function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j]
 /* settimane di stop ancora da passare, 0 se sta bene */
 function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
 
-return {pescaModulo:pescaModulo,POSTI:POSTI,INDOLE:INDOLE,NORMA:NORMA,assegna:assegna,fuoriLato:fuoriLato,PAESI:Object.keys(QUOTE),NAZIONI:function(p){var q=quote(p);return [q.loc].concat(Object.keys(q.altri))},CAR:CAR,TIPO:TIPO,MODULI:MODULI,seme:seme,genera:genera,stanchezza:stanchezza,LIV:LIV,INV:INV,PEN:PEN,AMPV:AMPV,migliorFormazione:migliorFormazione,forzaDa:forzaDa,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
-  config:function(o){if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
+return {pescaModulo:pescaModulo,POSTI:POSTI,INDOLE:INDOLE,NORMA:NORMA,assegna:assegna,fuoriLato:fuoriLato,PAESI:Object.keys(QUOTE),NAZIONI:function(p){var q=quote(p);return [q.loc].concat(Object.keys(q.altri))},CAR:CAR,TIPO:TIPO,MODULI:MODULI,seme:seme,genera:genera,stanchezza:stanchezza,LIV:LIV,INV:INV,PEN:PEN,AMPV:AMPV,migliorFormazione:migliorFormazione,forzaDa:forzaDa,forzaPiena:forzaPiena,valore:valore,completo:completo,
+  invecchia:invecchia,riallinea:riallinea,bisogno:bisogno,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
+  config:function(o){if("VIVAIO" in o)VIVAIO=o.VIVAIO;if("LOGORIO" in o)LOGORIO=o.LOGORIO;if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;
