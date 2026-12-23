@@ -1,5 +1,5 @@
 /* Disegno dello stadio in assonometria, a pezzi: rustico in piccolo, arena con gli anelli. Aspetto deciso in docs/FINANZE.md, prova in studi/stadio/bozza.html.
-   StadioVista.disegna(fin, lega, colori, lato scelto) restituisce un <svg>; ogni lato è un <g data-l>. fin = W.mio.fin (finanze.js). Nessun accesso alla pagina */
+   StadioVista.disegna(fin, lega, colori, lato scelto, nome sulla facciata) restituisce un <svg>; ogni lato è un <g data-l>. fin = W.mio.fin (finanze.js). Nessun accesso alla pagina */
 var StadioVista=(function(Finanze){
 "use strict";
 let S=null,LG=null;
@@ -55,7 +55,7 @@ function lato(k){const l=S.l[k],sel=S.sel===k,m=misura(k),mt=mat(k),cv=(d,z)=>[p
   if(mt)for(let x=-m.h+4;x<m.h-1;x+=8){o+=poly([pt(k,x,m.out,0),pt(k,x+4.4,m.out,0),pt(k,x+4.4,m.out,Math.min(m.top*.5,6)),pt(k,x+2.2,m.out,Math.min(m.top*.64,7.6)),pt(k,x,m.out,Math.min(m.top*.5,6))],k==='e'?'#5b5548':'#6d6657');for(let z=11;z<m.top-6;z+=8)o+=poly([pt(k,x-.6,m.out,z),pt(k,x+5,m.out,z),pt(k,x+5,m.out,z+3.4),pt(k,x-.6,m.out,z+3.4)],'#4b6472')}
   else for(let x=-m.h;x<=m.h+.1;x+=m.h/3)o+=line([pt(k,x,m.out,0),pt(k,x,m.out,m.top)],'#6e3621',1.1);
   o+=poly(cv(m.out,m.top+.6).concat(cv(m.out,m.top-(mt?1.8:.7)).reverse()),mt?S.c[0]:'#dcb98a');
-  if(k==='d'&&mt===2)o+=scritta(0,PY+m.out,m.top*.5+3.2,'ARENA',7,S.c[0])}
+  if(k==='d'&&mt===2)o+=scritta(0,PY+m.out,m.top*.5+3.2,S.nome,Math.min(7,3.6*m.h/S.nome.length),S.c[0])}
  if(l.c)o+=tetto(cv,m,mt,k,()=>{let s='';for(let x=-m.h;x<=m.h+.1;x+=m.h/(mt?4:8))s+=line([pt(k,x,m.out+1.5,m.top+6),pt(k,x,m.out-(m.out-D0)*.7,m.top+8)],mt?'#fff':'#7b3f22',.7);return s});
  if(mt<2)o+=bandiere(k,m);
  if(sel)o+=poly([pt(k,-m.h,D0,0),pt(k,m.h,D0,0),pt(k,m.h,m.out,m.top),pt(k,-m.h,m.out,m.top)],'none','stroke="#FFD23F" stroke-width="1.5" stroke-linejoin="round"');
@@ -110,6 +110,6 @@ function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const
  if(S.lav.some(x=>x.k==='x'))davanti+=gru(P(xE-14,yS+18,0));
  const q=3,b=B;B=null;const vb=[b[0]-q,b[1]-q,b[2]-b[0]+2*q,b[3]-b[1]+2*q].map(v=>v.toFixed(1)).join(' ');
  return '<svg class="stv" role="img" aria-label="Lo stadio, '+posti()+' posti" viewBox="'+vb+'"><defs><pattern id="stmat" width="4" height="2.4" patternUnits="userSpaceOnUse"><rect width="4" height="2.4" fill="#d9a27f"/><path d="M.1 .1h3.6v.95H.1zM-1.9 1.3h3.6v.95h-3.6zM2.1 1.3h3.6v.95H2.1z" fill="#B4603F"/></pattern></defs>'+suolo+dietro+o+davanti+'</svg>'}
-return {disegna:(F,lega,colori,sel)=>{S={l:F.l,x:F.x,lav:F.lav,pr:F.pr,T:F.T,c:colori,sel:sel};LG=lega;return disegna()}};
+return {disegna:(F,lega,colori,sel,nome)=>{S={nome:String(nome||'Arena').toUpperCase().replace(/[<>&]/g,''),l:F.l,x:F.x,lav:F.lav,pr:F.pr,T:F.T,c:colori,sel:sel};LG=lega;return disegna()}};
 })(typeof module!=="undefined"?require("./finanze.js"):Finanze);
 if(typeof module!=="undefined")module.exports=StadioVista;
