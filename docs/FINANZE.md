@@ -20,7 +20,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - **Terzo anello**: lo stadio può arrivare a 100 mila posti, perché anche i top club abbiano motivo di ampliarlo.
 - **Top club**: partono al massimo da 70 mila posti con il secondo anello già presente, anche se quello vero è più grande o ha un terzo anello.
 - **Tifosi**: nessun limite basso al numero massimo di spettatori, né nelle serie piccole né tra i top club.
-- **Manutenzione dello stadio** (23 dicembre 2026): una percentuale degli incassi, che cresce con la grandezza, per calmierare parecchio il vantaggio di costruire sempre di più.
+- **Manutenzione dello stadio** (23 dicembre 2026): costo fisso legato alla capienza, pieno o vuoto. Uno stadio grande rende solo se si riempie con continuità: 100 mila posti in un campionato medio o piccolo, pieni solo per le poche gare europee, non devono convenire.
 
 ## Regole
 - Una cassa sola: quota fissa della società (secondo serie e blasone, già al netto degli stipendi e con la TV compresa) + stadio e merchandising + premi + cessioni - costi di gestione - acquisti - lavori - rata.
@@ -30,8 +30,9 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - Qualità del posto da 1 a 5 stelle, ricavata dai pezzi; un prezzo per ogni qualità presente.
 - Prestito: uno alla volta, rata settimanale fissa. 10 settimane (+2%, fino al 20% del budget annuo), 25 (+4%, 40%), 50 (+8%, 80%). Si può rimborsare tutto in ogni momento pagando solo il capitale che resta, e chiederne subito un altro.
 - Cassa sotto zero: acquisti bloccati; se è ancora sotto zero alla finestra di mercato successiva, la società vende un giocatore a 0,8 volte il valore.
-- **Manutenzione** (`manutenzione` in `src/finanze.js`): 20% degli incassi dello stadio fino a 3 mila posti, 25% a 10 mila, 32% a 20 mila, 42% a 36 mila, 47% a 46 mila, 55% a 70 mila, 62% a 100 mila. Contano solo i posti fino a 1,2 volte i tifosi. Quello che resta al club cresce ancora, ma da 70 a 100 mila posti solo del 21% invece del 43%.
-- Rientro misurato a stadio pieno: 250 posti alla Carrarese 1,2 anni; copertura dei distinti a Lecce 2,6; secondo anello a Bologna 4,2; terzo anello all'Inter 5,5 (prima 2,0).
+- **Manutenzione** (`manutenzione` in `src/finanze.js`): ogni anno il 15% del valore dello stadio fino a 3 mila posti, 20% a 10 mila, 27% a 20 mila, 36% da 40 mila in su, più il 12% degli incassi. Valore = `c` x posti, quindi il costo per posto cresce con la grandezza e non dipende dalla serie. I posti di troppo ereditati all'inizio (Bari) non si pagano finché restano di troppo; quelli costruiti si pagano sempre.
+- Con 100 mila posti la manutenzione è 28,7 milioni: l'Inter va in pari al 44% di riempimento, il Bologna al 51%, il Modena al 90%, San Marino mai. Bologna con 30 mila tifosi perderebbe 11 milioni l'anno.
+- Rientro misurato a stadio pieno: 250 posti alla Carrarese 1,2 anni; copertura dei distinti a Lecce 1,8; secondo anello a Bologna 3,5; terzo anello all'Inter 3,7.
 - Costi di gestione: circa 20% della quota della società, da -30% a +30% secondo coppe e risultati. Un solo addebito a settimana.
 - Rifiuto della società: circa un titolare su quattro non è in vendita (rivale diretta, nessun sostituto nel ruolo, uomo simbolo). Si vede prima di offrire e resta uguale per tutta la finestra di mercato.
 - Contro la valanga: offerte del computer per i giocatori dell'utente tra 0,7 e 1,1 volte il valore, e più basse per chi non gioca; i migliori chiedono di andare in club più grandi; quota fissa della neopromossa piena solo al terzo anno.
@@ -88,9 +89,8 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
 - **Stadi veri** (chiesti dall'utente il 23 dicembre 2026): nome e capienza in `src/stadi.js`, 638 squadre, comprese quelle dei nove paesi in arrivo. Presi in blocco dai riquadri di Wikipedia in inglese (`studi/stadio/capienze.py`, poi `genera.js`); una ventina corretti o aggiunti a memoria, elencati in `genera.js`. Massimo iniziale 70 mila. Forma, sedili e copertura restano stimati dalla grandezza.
 - Senza dato (qualche club di San Marino, squadre B, neopromosse dalle serie non giocate): stima dal blasone, tra 0,8 e 1,1 volte i tifosi.
 - Tifosi di partenza: `blasone^0,75 x capienza^0,25`, dove «blasone» sono i tifosi stimati dal blasone.
-- Uno stadio troppo grande (Bari 58 mila posti) paga manutenzione e attira sponsor solo fino a 1,2 volte i tifosi, altrimenti rovinerebbe il club.
 - Se l'utente cambia squadra, cassa e stadio ripartono da quelli del club nuovo.
-- Budget annuo previsto: Arsenal 125 milioni, Real 95, Inter 73, Juventus 68, Bologna 31, Lecce 18, Modena 4,9, Crewe 1,6, Tre Fiori 157 mila. In cassa all'inizio il 55%. Tolta la manutenzione, lo stadio dà circa il 30% del budget all'Inter e un terzo a Bologna; dalla Serie B in giù circa metà.
+- Budget annuo previsto: Arsenal 133 milioni, Real 101, Inter 78, Juventus 70, Bologna 31, Lecce 17, Modena 4,3, Crewe 1,5, Tre Fiori 154 mila. In cassa all'inizio il 55%. Tolta la manutenzione, lo stadio dà circa un terzo del budget in Serie A e poco più del 40% dalla Serie B in giù.
 
 ## Da risolvere
 - Oggi `invecchia` (`src/rosa.js`) fa crescere i giovani solo per età e caso: minuti e rendimento non contano.
