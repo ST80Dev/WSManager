@@ -23,7 +23,8 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Cassa e stadio sono scritti nel
 
 ## Regole
 - Una cassa sola: quota fissa della società (secondo serie e blasone, già al netto degli stipendi e con la TV compresa) + stadio e merchandising + premi + cessioni - costi di gestione - acquisti - lavori - rata.
-- Stadio e merchandising circa metà delle entrate normali (Serie A tipica: quota 16 + stadio 15 - costi 6 = 25 milioni), cessioni e premi esclusi. L'incasso arriva dopo ogni gara in casa.
+- **Budget delle grandi alzati** (chiesto dall'utente il 23 dicembre 2026): con i valori di mercato la prima estate dell'Inter bastava per un titolare. Quota di riferimento 26 milioni in Serie A e 60 in Premier (erano 16 e 38), più distanza tra grandi e piccole, cassa iniziale 55% del budget annuo (era 40%). Inter: 41 milioni in cassa e 75 l'anno; Real 55 e 100; Bologna 16 e 28; Lecce 8 e 15. Serie B e sotto quasi invariate. I premi di campionato non seguono più la quota e restano quelli di prima.
+- Stadio e merchandising erano pensati per circa metà delle entrate normali: resta vero dalla Serie B in giù, per le grandi ora pesa di più la quota. Cessioni e premi esclusi. L'incasso arriva dopo ogni gara in casa.
 - Rientro di un lavoro riuscito: 1-2 stagioni. Il freno alla valanga sono i tifosi, che crescono piano con risultati, serie e blasone: i posti oltre i tifosi restano vuoti.
 - Qualità del posto da 1 a 5 stelle, ricavata dai pezzi; un prezzo per ogni qualità presente.
 - Prestito: uno alla volta, addebito settimanale fisso. In una stagione (interesse 5%) fino a metà del budget annuo, in due (10%) fino a un budget intero.
