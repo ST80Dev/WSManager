@@ -1,0 +1,3936 @@
+{
+"Milan": {
+"voce": "AC Milan",
+"stadio": "San Siro",
+"pagina": "San Siro",
+"cap": 75817
+},
+"Roma": {
+"voce": "AS Roma",
+"stadio": "Stadio Olimpico",
+"pagina": "Stadio Olimpico",
+"cap": 70634
+},
+"Monza": {
+"voce": "AC Monza",
+"stadio": "Stadio Brianteo",
+"pagina": "Stadio Brianteo",
+"cap": 17102
+},
+"Fiorentina": {
+"voce": "ACF Fiorentina",
+"stadio": "Stadio Artemio Franchi",
+"pagina": "Stadio Artemio Franchi",
+"cap": 43147
+},
+"Reggiana": {
+"voce": "AC Reggiana 1919",
+"stadio": "Mapei Stadium – Città del Tricolore",
+"pagina": "Mapei Stadium – Città del Tricolore",
+"cap": 21584
+},
+"Perugia": {
+"voce": "AC Perugia Calcio",
+"stadio": "Stadio Renato Curi",
+"pagina": "Stadio Renato Curi",
+"cap": 20000
+},
+"Gubbio": {
+"voce": "AS Gubbio 1910",
+"stadio": "Stadio Pietro Barbetti",
+"pagina": "Stadio Pietro Barbetti",
+"cap": 5300
+},
+"Carpi": {
+"voce": "AC Carpi",
+"stadio": "Stadio Sandro Cabassi",
+"pagina": "Stadio Sandro Cabassi",
+"cap": 5500
+},
+"Virtus": {
+"voce": "AC Virtus",
+"stadio": "San Marino",
+"pagina": "San Marino",
+"cap": 2000
+},
+"Libertas": {
+"voce": "AC Libertas",
+"stadio": "Campo Sportivo di Borgo Maggiore",
+"pagina": "",
+"cap": 500
+},
+"San Giovanni": {
+"voce": "AS San Giovanni",
+"stadio": "Stadio Borgo Maggiore |capacity = 1,000",
+"pagina": "",
+"cap": null
+},
+"Bournemouth": {
+"voce": "AFC Bournemouth",
+"stadio": "Dean Court",
+"pagina": "Dean Court",
+"cap": 12357
+},
+"AFC Wimbledon": {
+"voce": "AFC Wimbledon",
+"stadio": "Plough Lane",
+"pagina": "Plough Lane",
+"cap": 9215
+},
+"Accrington Stanley": {
+"voce": "Accrington Stanley F.C.",
+"stadio": "Crown Ground",
+"pagina": "Crown Ground",
+"cap": 5450
+},
+"Ceuta": {
+"voce": "AD Ceuta FC",
+"stadio": "Estadio Alfonso Murube",
+"pagina": "Estadio Alfonso Murube",
+"cap": 6500
+},
+"1. FC Köln": {
+"voce": "1. FC Köln",
+"stadio": "RheinEnergieStadion",
+"pagina": "RheinEnergieStadion",
+"cap": 50000
+},
+"Mainz 05": {
+"voce": "1. FSV Mainz 05",
+"stadio": "MEWA Arena",
+"pagina": "Mewa Arena",
+"cap": 33305
+},
+"Union Berlin": {
+"voce": "1. FC Union Berlin",
+"stadio": "Stadion An der Alten Försterei",
+"pagina": "Stadion An der Alten Försterei",
+"cap": 22012
+},
+"1. FC Magdeburg": {
+"voce": "1. FC Magdeburg",
+"stadio": "Avnet Arena",
+"pagina": "Avnet Arena",
+"cap": 30098
+},
+"1. FC Nürnberg": {
+"voce": "1. FC Nürnberg",
+"stadio": "Max-Morlock-Stadion",
+"pagina": "Max-Morlock-Stadion",
+"cap": 50000
+},
+"1. FC Kaiserslautern": {
+"voce": "1. FC Kaiserslautern",
+"stadio": "Fritz-Walter-Stadion",
+"pagina": "Fritz-Walter-Stadion",
+"cap": 49327
+},
+"1. FC Heidenheim": {
+"voce": "1. FC Heidenheim",
+"stadio": "Voith-Arena",
+"pagina": "Voith-Arena",
+"cap": 15000
+},
+"1. FC Saarbrücken": {
+"voce": "1. FC Saarbrücken",
+"stadio": "Ludwigsparkstadion",
+"pagina": "Ludwigsparkstadion",
+"cap": 16003
+},
+"Monaco": {
+"voce": "AS Monaco FC",
+"stadio": "Stade Louis II",
+"pagina": "Stade Louis II",
+"cap": 16360
+},
+"Auxerre": {
+"voce": "AJ Auxerre",
+"stadio": "Stade de l'Abbé-Deschamps",
+"pagina": "Stade de l'Abbé-Deschamps",
+"cap": 18541
+},
+"Saint-Étienne": {
+"voce": "AS Saint-Étienne",
+"stadio": "Stade Geoffroy-Guichard",
+"pagina": "Stade Geoffroy-Guichard",
+"cap": 41965
+},
+"Nancy": {
+"voce": "AS Nancy Lorraine",
+"stadio": "Stade Marcel Picot",
+"pagina": "Stade Marcel Picot",
+"cap": 20087
+},
+"Académico de Viseu": {
+"voce": "Académico de Viseu F.C.",
+"stadio": "Estádio do Fontelo",
+"pagina": "Estádio do Fontelo",
+"cap": 6912
+},
+"Académica": {
+"voce": "Académica de Coimbra (football)",
+"stadio": "Estádio Cidade de Coimbra",
+"pagina": "Estádio Cidade de Coimbra",
+"cap": 29622
+},
+"AVS": {
+"voce": "AVS Futebol SAD",
+"stadio": "Estádio do CD Aves",
+"pagina": "Estádio do CD Aves",
+"cap": 6230
+},
+"Ajax": {
+"voce": "AFC Ajax",
+"stadio": "Johan Cruyff Arena",
+"pagina": "Johan Cruyff Arena",
+"cap": 55865
+},
+"AZ": {
+"voce": "AZ Alkmaar",
+"stadio": "AFAS Stadion",
+"pagina": "AFAS Stadion",
+"cap": 19500
+},
+"ADO Den Haag": {
+"voce": "ADO Den Haag",
+"stadio": "Werktalent Stadion",
+"pagina": "ADO Den Haag Stadium",
+"cap": 15000
+},
+"Aalesund": {
+"voce": "Aalesunds FK",
+"stadio": "Color Line Stadion",
+"pagina": "Color Line Stadion",
+"cap": 10778
+},
+"Al-Hilal": {
+"voce": "Al Hilal SFC",
+"stadio": "Kingdom Arena",
+"pagina": "Kingdom Arena",
+"cap": 26000
+},
+"Al-Qadsiah": {
+"voce": "Al Qadsiah FC",
+"stadio": "Aramco Stadium",
+"pagina": "Aramco Stadium",
+"cap": 47000
+},
+"Al-Ahli": {
+"voce": "Al-Ahli Saudi FC",
+"stadio": "King Abdullah Sports City",
+"pagina": "King Abdullah Sports City",
+"cap": 62345
+},
+"Al-Shabab": {
+"voce": "Al Shabab Club",
+"stadio": "Al-Shabab Club Stadium",
+"pagina": "Al-Shabab Club Stadium",
+"cap": 13537
+},
+"Al-Ettifaq": {
+"voce": "Al-Ettifaq Club",
+"stadio": "Al-Ettifaq Club Stadium",
+"pagina": "Al-Ettifaq Club Stadium",
+"cap": 12924
+},
+"Al-Faisaly": {
+"voce": "Al Faisaly FC",
+"stadio": "Al-Majma'ah Sports City",
+"pagina": "Al Majma'ah Sports City",
+"cap": 6266
+},
+"Al-Taawoun": {
+"voce": "Al Taawoun FC",
+"stadio": "King Abdullah Sport City Stadium",
+"pagina": "King Abdullah Sports City Stadium Buraidah",
+"cap": 25000
+},
+"Al-Fateh": {
+"voce": "Al Fateh SC",
+"stadio": "Al-Fateh Stadium",
+"pagina": "",
+"cap": 11851
+},
+"Abha": {
+"voce": "Abha Club",
+"stadio": "Prince Sultan bin Abdulaziz Sports City",
+"pagina": "Prince Sultan bin Abdulaziz Sports City",
+"cap": 25000
+},
+"Sparta Praha": {
+"voce": "AC Sparta Prague",
+"stadio": "epet ARENA",
+"pagina": "Stadion Letná",
+"cap": 18349
+},
+"Slovácko": {
+"voce": "1. FC Slovácko",
+"stadio": "Městský fotbalový stadion",
+"pagina": "Městský fotbalový stadion Miroslava Valenty",
+"cap": 8121
+},
+"AEK Athens": {
+"voce": "AEK Athens F.C.",
+"stadio": "Agia Sophia Stadium",
+"pagina": "Agia Sophia Stadium",
+"cap": 31100
+},
+"Kifisia": {
+"voce": "A.E. Kifisia F.C.",
+"stadio": "Leoforos Alexandras Stadium",
+"pagina": "Leoforos Alexandras Stadium",
+"cap": 16003
+},
+"Aberdeen": {
+"voce": "Aberdeen F.C.",
+"stadio": "Pittodrie Stadium",
+"pagina": "Pittodrie Stadium",
+"cap": 19274
+},
+"AGF": {
+"voce": "Aarhus Gymnastikforening",
+"stadio": "Ceres Park Vejlby",
+"pagina": "Vejlby Stadium",
+"cap": 11500
+},
+"Horsens": {
+"voce": "AC Horsens",
+"stadio": "Hybel Arena Horsens",
+"pagina": "Forum Horsens Arena",
+"cap": 10400
+},
+"Jong Ajax": {
+"voce": "AFC Ajax",
+"stadio": "Johan Cruyff Arena",
+"pagina": "Johan Cruyff Arena",
+"cap": 55865
+},
+"Botafogo": {
+"voce": "Botafogo FR",
+"stadio": "Estádio Olímpico Nilton Santos",
+"pagina": "Estádio Olímpico Nilton Santos",
+"cap": 46831
+},
+"Chapecoense": {
+"voce": "Associação Chapecoense de Futebol",
+"stadio": "Arena Condá",
+"pagina": "Arena Condá",
+"cap": 20089
+},
+"Atlético Goianiense": {
+"voce": "Atlético Clube Goianiense",
+"stadio": "Antônio Accioly",
+"pagina": "Estádio Antônio Accioly",
+"cap": 12500
+},
+"Athletic": {
+"voce": "Athletic Club (MG)",
+"stadio": "Estádio Joaquim Portugal",
+"pagina": "Estádio Joaquim Portugal",
+"cap": 4655
+},
+"Avaí": {
+"voce": "Avaí FC",
+"stadio": "Estádio da Ressacada",
+"pagina": "Estádio Aderbal Ramos da Silva",
+"cap": 17800
+},
+"América Mineiro": {
+"voce": "América Futebol Clube (MG)",
+"stadio": "Arena Independência",
+"pagina": "Arena Independência",
+"cap": 23018
+},
+"Ponte Preta": {
+"voce": "Associação Atlética Ponte Preta",
+"stadio": "Moisés Lucarelli",
+"pagina": "Estádio Moisés Lucarelli",
+"cap": 19722
+},
+"Bologna": {
+"voce": "Bologna FC 1909",
+"stadio": "Stadio Renato Dall'Ara",
+"pagina": "Stadio Renato Dall'Ara",
+"cap": 36532
+},
+"Atalanta": {
+"voce": "Atalanta BC",
+"stadio": "New Balance Arena",
+"pagina": "Stadio di Bergamo",
+"cap": 23439
+},
+"Ascoli": {
+"voce": "Ascoli Calcio 1898 FC",
+"stadio": "Stadio Cino e Lillo Del Duca",
+"pagina": "Stadio Cino e Lillo Del Duca",
+"cap": 12461
+},
+"Benevento": {
+"voce": "Benevento Calcio",
+"stadio": "Stadio Ciro Vigorito",
+"pagina": "Stadio Ciro Vigorito",
+"cap": 16867
+},
+"Arsenal": {
+"voce": "Arsenal F.C.",
+"stadio": "Emirates Stadium",
+"pagina": "Emirates Stadium",
+"cap": 60704
+},
+"Aston Villa": {
+"voce": "Aston Villa F.C.",
+"stadio": "Villa Park",
+"pagina": "Villa Park",
+"cap": 43205
+},
+"Birmingham City": {
+"voce": "Birmingham City F.C.",
+"stadio": "St Andrew's",
+"pagina": "St Andrew's (stadium)",
+"cap": 29409
+},
+"Bolton Wanderers": {
+"voce": "Bolton Wanderers F.C.",
+"stadio": "Toughsheet Community Stadium",
+"pagina": "Toughsheet Community Stadium",
+"cap": 28723
+},
+"Blackburn Rovers": {
+"voce": "Blackburn Rovers F.C.",
+"stadio": "Ewood Park",
+"pagina": "Ewood Park",
+"cap": 31367
+},
+"Blackpool": {
+"voce": "Blackpool F.C.",
+"stadio": "Bloomfield Road",
+"pagina": "Bloomfield Road",
+"cap": 16500
+},
+"Barnsley": {
+"voce": "Barnsley F.C.",
+"stadio": "Oakwell",
+"pagina": "Oakwell",
+"cap": 23287
+},
+"Barnet": {
+"voce": "Barnet F.C.",
+"stadio": "The Hive Stadium",
+"pagina": "The Hive Stadium",
+"cap": 6500
+},
+"Atlético Madrid": {
+"voce": "Atlético Madrid",
+"stadio": "Estadio Riyadh Air Metropolitano",
+"pagina": "Metropolitano Stadium",
+"cap": 70813
+},
+"Athletic Bilbao": {
+"voce": "Athletic Bilbao",
+"stadio": "Estadio San Mamés",
+"pagina": "San Mamés Stadium (2013)",
+"cap": 53289
+},
+"Albacete": {
+"voce": "Albacete Balompié",
+"stadio": "Estadio Carlos Belmonte",
+"pagina": "Estadio Carlos Belmonte",
+"cap": 17524
+},
+"Bayer Leverkusen": {
+"voce": "Bayer 04 Leverkusen",
+"stadio": "BayArena",
+"pagina": "BayArena",
+"cap": 30210
+},
+"Borussia Dortmund": {
+"voce": "Borussia Dortmund",
+"stadio": "Signal Iduna Park",
+"pagina": "Westfalenstadion",
+"cap": 81365
+},
+"Borussia Mönchengladbach": {
+"voce": "Borussia Mönchengladbach",
+"stadio": "Borussia-Park",
+"pagina": "Borussia-Park",
+"cap": 54057
+},
+"Arminia Bielefeld": {
+"voce": "Arminia Bielefeld",
+"stadio": "SchücoArena",
+"pagina": "SchücoArena",
+"cap": 27332
+},
+"Alemannia Aachen": {
+"voce": "Alemannia Aachen",
+"stadio": "Tivoli",
+"pagina": "New Tivoli",
+"cap": 32960
+},
+"Angers": {
+"voce": "Angers SCO",
+"stadio": "Stade Raymond Kopa",
+"pagina": "Stade Raymond Kopa",
+"cap": 18752
+},
+"Amarante": {
+"voce": "Amarante F.C.",
+"stadio": "Estádio Municipal de Amarante",
+"pagina": "Estádio Municipal de Amarante",
+"cap": 5000
+},
+"Beşiktaş": {
+"voce": "Beşiktaş J.K.",
+"stadio": "Beşiktaş Stadıum",
+"pagina": "Beşiktaş Stadıum",
+"cap": 42684
+},
+"Amedspor": {
+"voce": "Amed S.F.K.",
+"stadio": "Diyarbakır Stadium",
+"pagina": "Diyarbakır Stadium",
+"cap": 33000
+},
+"Alanyaspor": {
+"voce": "Alanyaspor",
+"stadio": "Alanya Oba Stadium",
+"pagina": "Alanya Oba Stadium",
+"cap": 9789
+},
+"Al-Nassr": {
+"voce": "Al-Nassr FC",
+"stadio": "Al-Awwal Park",
+"pagina": "King Saud University Stadium",
+"cap": 26004
+},
+"Al-Ittihad": {
+"voce": "Al-Ittihad Club (Jeddah)",
+"stadio": "King Abdullah Sports City Stadium",
+"pagina": "King Abdullah Sports City Stadium",
+"cap": 66345
+},
+"Al-Kholood": {
+"voce": "Al-Kholood Club",
+"stadio": "Al-Hazem Stadium",
+"pagina": "Al-Hazem Club Stadium",
+"cap": 8000
+},
+"Al-Khaleej": {
+"voce": "Al-Khaleej FC",
+"stadio": "Qatif",
+"pagina": "Qatif",
+"cap": 12000
+},
+"Al-Fayha": {
+"voce": "Al-Fayha Club",
+"stadio": "Al-Majma'ah Sports City Stadium",
+"pagina": "Al Majma'ah Sports City Stadium",
+"cap": 7000
+},
+"Al-Hazem": {
+"voce": "Al-Hazem FC",
+"stadio": "Al-Hazem Club Stadium",
+"pagina": "Al-Hazem Club Stadium",
+"cap": 8000
+},
+"Al-Riyadh": {
+"voce": "Al-Riyadh SC",
+"stadio": "Prince Faisal bin Fahd Sports City Stadium",
+"pagina": "Prince Faisal bin Fahd Sports City Stadium",
+"cap": 22188
+},
+"Bohemians 1905": {
+"voce": "Bohemians 1905",
+"stadio": "Ďolíček",
+"pagina": "Ďolíček",
+"cap": 5000
+},
+"Aris": {
+"voce": "Aris Thessaloniki F.C.",
+"stadio": "Kleanthis Vikelidis Stadium",
+"pagina": "Kleanthis Vikelidis Stadium",
+"cap": 22800
+},
+"Asteras Tripolis": {
+"voce": "Asteras Tripolis F.C.",
+"stadio": "Theodoros Kolokotronis Stadium",
+"pagina": "Theodoros Kolokotronis Stadium",
+"cap": 7423
+},
+"Atromitos": {
+"voce": "Atromitos F.C.",
+"stadio": "Peristeri Stadium",
+"pagina": "Peristeri Stadium",
+"cap": 8969
+},
+"Boca Juniors": {
+"voce": "Boca Juniors",
+"stadio": "Estadio Alberto J. Armando",
+"pagina": "La Bombonera",
+"cap": 57200
+},
+"Argentinos Juniors": {
+"voce": "Argentinos Juniors",
+"stadio": "Estadio Diego Armando Maradona",
+"pagina": "Estadio Diego Armando Maradona",
+"cap": 26000
+},
+"Barracas Central": {
+"voce": "Barracas Central",
+"stadio": "Estadio Claudio Fabián Tapia",
+"pagina": "Estadio Claudio Chiqui Tapia",
+"cap": 12000
+},
+"Atlético Tucumán": {
+"voce": "Atlético Tucumán",
+"stadio": "Estadio Monumental José Fierro",
+"pagina": "Estadio Monumental José Fierro",
+"cap": 35200
+},
+"Austin FC": {
+"voce": "Austin FC",
+"stadio": "Q2 Stadium",
+"pagina": "Q2 Stadium",
+"cap": 20738
+},
+"Atlanta United": {
+"voce": "Atlanta United FC",
+"stadio": "Mercedes-Benz Stadium",
+"pagina": "Mercedes-Benz Stadium",
+"cap": 42500
+},
+"Almere City": {
+"voce": "Almere City FC",
+"stadio": "Yanmar Hanasaka Stadion",
+"pagina": "Yanmar Stadion",
+"cap": 5800
+},
+"Flamengo": {
+"voce": "CR Flamengo",
+"stadio": "Maracanã",
+"pagina": "Maracanã Stadium",
+"cap": 78838
+},
+"Athletico Paranaense": {
+"voce": "Club Athletico Paranaense",
+"stadio": "Arena da Baixada",
+"pagina": "Arena da Baixada",
+"cap": 42372
+},
+"Vasco da Gama": {
+"voce": "CR Vasco da Gama",
+"stadio": "São Januário",
+"pagina": "Estádio São Januário",
+"cap": 21880
+},
+"Botafogo-SP": {
+"voce": "Botafogo Futebol Clube (SP)",
+"stadio": "Santa Cruz",
+"pagina": "Estádio Santa Cruz",
+"cap": 29292
+},
+"Ceará": {
+"voce": "Ceará Sporting Club",
+"stadio": "Castelão",
+"pagina": "Castelão (Ceará)",
+"cap": 63908
+},
+"Cagliari": {
+"voce": "Cagliari Calcio",
+"stadio": "Unipol Domus",
+"pagina": "Unipol Domus",
+"cap": 16416
+},
+"Carrarese": {
+"voce": "Carrarese Calcio 1908",
+"stadio": "Stadio dei Marmi - IV Olimpionici Azzurri",
+"pagina": "Stadio dei Marmi (Carrara)",
+"cap": 3520
+},
+"Cesena": {
+"voce": "Cesena FC",
+"stadio": "Orogel Stadium - Dino Manuzzi",
+"pagina": "Stadio Dino Manuzzi",
+"cap": 20194
+},
+"Padova": {
+"voce": "Calcio Padova",
+"stadio": "Stadio Comunale Euganeo",
+"pagina": "Stadio Euganeo",
+"cap": 32420
+},
+"Brescia": {
+"voce": "Brescia Calcio",
+"stadio": "Stadio Mario Rigamonti",
+"pagina": "Stadio Mario Rigamonti",
+"cap": 19500
+},
+"Catania": {
+"voce": "Catania FC",
+"stadio": "Stadio Angelo Massimino",
+"pagina": "Stadio Angelo Massimino",
+"cap": 23266
+},
+"Campobasso": {
+"voce": "Campobasso FC",
+"stadio": "Stadio Antonio Molinari",
+"pagina": "Stadio Nuovo Romagnoli",
+"cap": 21800
+},
+"Foggia": {
+"voce": "Calcio Foggia 1920",
+"stadio": "Stadio Pino Zaccheria",
+"pagina": "Stadio Pino Zaccheria",
+"cap": 25085
+},
+"Brighton & Hove Albion": {
+"voce": "Brighton & Hove Albion F.C.",
+"stadio": "American Express Stadium",
+"pagina": "American Express Stadium",
+"cap": 32176
+},
+"Brentford": {
+"voce": "Brentford F.C.",
+"stadio": "Brentford Community Stadium",
+"pagina": "Brentford Community Stadium",
+"cap": 17250
+},
+"Chelsea": {
+"voce": "Chelsea F.C.",
+"stadio": "Stamford Bridge",
+"pagina": "Stamford Bridge (stadium)",
+"cap": 40044
+},
+"Cardiff City": {
+"voce": "Cardiff City F.C.",
+"stadio": "Cardiff City Stadium",
+"pagina": "Cardiff City Stadium",
+"cap": 33316
+},
+"Charlton Athletic": {
+"voce": "Charlton Athletic F.C.",
+"stadio": "The Valley",
+"pagina": "The Valley (stadium)",
+"cap": 27111
+},
+"Bristol City": {
+"voce": "Bristol City F.C.",
+"stadio": "Ashton Gate",
+"pagina": "Ashton Gate (stadium)",
+"cap": 27000
+},
+"Burnley": {
+"voce": "Burnley F.C.",
+"stadio": "Turf Moor",
+"pagina": "Turf Moor",
+"cap": 21944
+},
+"Bradford City": {
+"voce": "Bradford City A.F.C.",
+"stadio": "Valley Parade",
+"pagina": "Valley Parade",
+"cap": 24840
+},
+"Cambridge United": {
+"voce": "Cambridge United F.C.",
+"stadio": "Cledara Abbey Stadium",
+"pagina": "Cledara Abbey Stadium",
+"cap": 7953
+},
+"Burton Albion": {
+"voce": "Burton Albion F.C.",
+"stadio": "Pirelli Stadium",
+"pagina": "Pirelli Stadium",
+"cap": 6912
+},
+"Bromley": {
+"voce": "Bromley F.C.",
+"stadio": "Hayes Lane",
+"pagina": "Hayes Lane",
+"cap": null,
+"visto": 1
+},
+"Chesterfield": {
+"voce": "Chesterfield F.C.",
+"stadio": "SMH Group Stadium",
+"pagina": "SMH Group Stadium",
+"cap": 10600
+},
+"Cheltenham Town": {
+"voce": "Cheltenham Town F.C.",
+"stadio": "Whaddon Road",
+"pagina": "Whaddon Road",
+"cap": 7066
+},
+"Bristol Rovers": {
+"voce": "Bristol Rovers F.C.",
+"stadio": "Memorial Stadium",
+"pagina": "Memorial Stadium (Bristol)",
+"cap": 12534
+},
+"Osasuna": {
+"voce": "CA Osasuna",
+"stadio": "Estadio El Sadar",
+"pagina": "El Sadar Stadium",
+"cap": 23516
+},
+"Castellón": {
+"voce": "CD Castellón",
+"stadio": "Estadio SkyFi Castalia",
+"pagina": "Nou Estadi Castàlia",
+"cap": 15500
+},
+"Burgos": {
+"voce": "Burgos CF",
+"stadio": "Estadio Municipal El Plantío",
+"pagina": "Estadio El Plantío",
+"cap": 12194
+},
+"Sabadell": {
+"voce": "CE Sabadell FC",
+"stadio": "Nova Creu Alta",
+"pagina": "Estadi de la Nova Creu Alta",
+"cap": 11908
+},
+"Tenerife": {
+"voce": "CD Tenerife",
+"stadio": "Estadio Heliodoro Rodríguez López",
+"pagina": "Estadio Heliodoro Rodríguez López",
+"cap": 22824
+},
+"Eldense": {
+"voce": "CD Eldense",
+"stadio": "Estadio Municipal Nuevo Pepico Amat",
+"pagina": "Estadio Municipal Nuevo Pepico Amat",
+"cap": 5776
+},
+"Leganés": {
+"voce": "CD Leganés",
+"stadio": "Estadio Ontime Butarque",
+"pagina": "Estadio Municipal de Butarque",
+"cap": 14500
+},
+"Clermont": {
+"voce": "Clermont Foot 63",
+"stadio": "Stade Gabriel-Montpied",
+"pagina": "Stade Gabriel-Montpied",
+"cap": 11980
+},
+"Santa Clara": {
+"voce": "C.D. Santa Clara",
+"stadio": "Estádio de São Miguel",
+"pagina": "Estádio de São Miguel (Ponta Delgada)",
+"cap": 12500
+},
+"Nacional": {
+"voce": "C.D. Nacional",
+"stadio": "Estádio da Madeira",
+"pagina": "Estádio da Madeira",
+"cap": 5200
+},
+"Estrela da Amadora": {
+"voce": "C.F. Estrela da Amadora",
+"stadio": "Estádio José Gomes",
+"pagina": "Estádio José Gomes",
+"cap": 9288
+},
+"Casa Pia": {
+"voce": "Casa Pia A.C.",
+"stadio": "Estádio Pina Manique",
+"pagina": "Estádio Pina Manique",
+"cap": 6000
+},
+"Marítimo": {
+"voce": "C.S. Marítimo",
+"stadio": "Estádio do Marítimo",
+"pagina": "Estádio do Marítimo",
+"cap": 10600
+},
+"Tondela": {
+"voce": "C.D. Tondela",
+"stadio": "Estádio João Cardoso",
+"pagina": "Estádio João Cardoso",
+"cap": 5000
+},
+"Feirense": {
+"voce": "C.D. Feirense",
+"stadio": "Estádio Marcolino de Castro",
+"pagina": "Estádio Marcolino de Castro",
+"cap": 5401
+},
+"Cercle Brugge": {
+"voce": "Cercle Brugge KSV",
+"stadio": "Jan Breydel Stadium",
+"pagina": "Jan Breydel Stadium",
+"cap": 29062
+},
+"Celtic": {
+"voce": "Celtic F.C.",
+"stadio": "Celtic Park",
+"pagina": "Celtic Park",
+"cap": null,
+"visto": 1
+},
+"Brøndby": {
+"voce": "Brøndby IF",
+"stadio": "Brøndby Stadium",
+"pagina": "Brøndby Stadium",
+"cap": 28000
+},
+"Central Córdoba": {
+"voce": "Central Córdoba de Santiago del Estero",
+"stadio": "Estadio Alfredo Terrera",
+"pagina": "Estadio Alfredo Terrera",
+"cap": 20000
+},
+"Aldosivi": {
+"voce": "Club Atlético Aldosivi",
+"stadio": "Estadio José María Minella",
+"pagina": "Estadio José María Minella",
+"cap": 35354
+},
+"Chicago Fire": {
+"voce": "Chicago Fire FC",
+"stadio": "Soldier Field",
+"pagina": "Soldier Field",
+"cap": 61500
+},
+"Charlotte": {
+"voce": "Charlotte FC",
+"stadio": "Bank of America Stadium",
+"pagina": "Bank of America Stadium",
+"cap": 38000
+},
+"Montréal": {
+"voce": "CF Montréal",
+"stadio": "Saputo Stadium",
+"pagina": "Saputo Stadium",
+"cap": 19619
+},
+"Cruzeiro": {
+"voce": "Cruzeiro EC",
+"stadio": "Mineirão",
+"pagina": "Mineirão",
+"cap": 62000
+},
+"Atlético Mineiro": {
+"voce": "Clube Atlético Mineiro",
+"stadio": "Arena MRV",
+"pagina": "Arena MRV",
+"cap": 46000
+},
+"Coritiba": {
+"voce": "Coritiba Foot Ball Club",
+"stadio": "Couto Pereira",
+"pagina": "Estádio Couto Pereira",
+"cap": 40502
+},
+"Remo": {
+"voce": "Clube do Remo",
+"stadio": "Baenão",
+"pagina": "Baenão",
+"cap": 14032
+},
+"Criciúma": {
+"voce": "Criciúma Esporte Clube",
+"stadio": "Heriberto Hülse",
+"pagina": "Estádio Heriberto Hülse",
+"cap": 19300
+},
+"CRB": {
+"voce": "Clube de Regatas Brasil",
+"stadio": "Rei Pelé",
+"pagina": "Estádio Rei Pelé",
+"cap": 19105
+},
+"Cuiabá": {
+"voce": "Cuiabá Esporte Clube",
+"stadio": "Arena Pantanal",
+"pagina": "Arena Pantanal",
+"cap": 42968
+},
+"Náutico": {
+"voce": "Clube Náutico Capibaribe",
+"stadio": "Aflitos",
+"pagina": "Estádio dos Aflitos",
+"cap": 22856
+},
+"Como": {
+"voce": "Como 1907",
+"stadio": "Stadio Giuseppe Sinigaglia",
+"pagina": "Stadio Giuseppe Sinigaglia",
+"cap": 13602
+},
+"Empoli": {
+"voce": "Empoli FC",
+"stadio": "Stadio Carlo Castellani – Computer Gross Arena",
+"pagina": "Stadio Carlo Castellani",
+"cap": 16800
+},
+"Pescara": {
+"voce": "Delfino Pescara 1936",
+"stadio": "Stadio Adriatico – Giovanni Cornacchia",
+"pagina": "Stadio Adriatico – Giovanni Cornacchia",
+"cap": 20476
+},
+"Cosenza": {
+"voce": "Cosenza Calcio",
+"stadio": "Stadio San Vito-Gigi Marulla",
+"pagina": "Stadio San Vito-Gigi Marulla",
+"cap": 20987
+},
+"Coventry City": {
+"voce": "Coventry City F.C.",
+"stadio": "Coventry Building Society Arena",
+"pagina": "Coventry Building Society Arena",
+"cap": 32609
+},
+"Crystal Palace": {
+"voce": "Crystal Palace F.C.",
+"stadio": "Selhurst Park",
+"pagina": "Selhurst Park",
+"cap": 25194
+},
+"Derby County": {
+"voce": "Derby County F.C.",
+"stadio": "Pride Park Stadium",
+"pagina": "Pride Park Stadium",
+"cap": 33597
+},
+"Doncaster Rovers": {
+"voce": "Doncaster Rovers F.C.",
+"stadio": "Club Doncaster Sports Village",
+"pagina": "Eco-Power Stadium",
+"cap": 15231
+},
+"Crewe Alexandra": {
+"voce": "Crewe Alexandra F.C.",
+"stadio": "Gresty Road",
+"pagina": "Gresty Road",
+"cap": 10153
+},
+"Colchester United": {
+"voce": "Colchester United F.C.",
+"stadio": "Colchester Community Stadium",
+"pagina": "Colchester Community Stadium",
+"cap": 10105
+},
+"Crawley Town": {
+"voce": "Crawley Town F.C.",
+"stadio": "Broadfield Stadium",
+"pagina": "Broadfield Stadium",
+"cap": 5567
+},
+"Alavés": {
+"voce": "Deportivo Alavés",
+"stadio": "Mendizorroza",
+"pagina": "Mendizorrotza Stadium",
+"cap": 19840
+},
+"Deportivo La Coruña": {
+"voce": "Deportivo de A Coruña",
+"stadio": "Riazor",
+"pagina": "Estadio Riazor",
+"cap": 32490
+},
+"Elche": {
+"voce": "Elche CF",
+"stadio": "Estadio Martínez Valero",
+"pagina": "Estadio Martínez Valero",
+"cap": 33732
+},
+"Córdoba": {
+"voce": "Córdoba CF",
+"stadio": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+"pagina": "Estadio Nuevo Arcángel",
+"cap": 21650
+},
+"Cádiz": {
+"voce": "Cádiz CF",
+"stadio": "JP Financial Estadio",
+"pagina": "Nuevo Mirandilla",
+"cap": 20724
+},
+"Eintracht Frankfurt": {
+"voce": "Eintracht Frankfurt",
+"stadio": "Deutsche Bank Park",
+"pagina": "Waldstadion (Frankfurt)",
+"cap": 60100
+},
+"Dynamo Dresden": {
+"voce": "Dynamo Dresden",
+"stadio": "Rudolf-Harbig-Stadion",
+"pagina": "Rudolf-Harbig-Stadion",
+"cap": 32085
+},
+"Eintracht Braunschweig": {
+"voce": "Eintracht Braunschweig",
+"stadio": "Eintracht-Stadion",
+"pagina": "Eintracht-Stadion",
+"cap": 23325
+},
+"Troyes": {
+"voce": "ES Troyes AC",
+"stadio": "Stade de l'Aube",
+"pagina": "Stade de l'Aube",
+"cap": 20400
+},
+"Dijon": {
+"voce": "Dijon FCO",
+"stadio": "Stade Gaston Gérard",
+"pagina": "Stade Gaston Gérard",
+"cap": 15459
+},
+"Club Brugge": {
+"voce": "Club Brugge KV",
+"stadio": "Jan Breydel Stadium",
+"pagina": "Jan Breydel Stadium",
+"cap": 29062
+},
+"Al-Diriyah": {
+"voce": "Diriyah Club",
+"stadio": "Al-Awwal Park",
+"pagina": "King Saud University Stadium",
+"cap": 25000
+},
+"Dundee United": {
+"voce": "Dundee United F.C.",
+"stadio": "Tannadice Park",
+"pagina": "Tannadice Park",
+"cap": null,
+"visto": 1
+},
+"Dundee": {
+"voce": "Dundee F.C.",
+"stadio": "Dens Park",
+"pagina": "Dens Park",
+"cap": null,
+"visto": 1
+},
+"Gimnasia La Plata": {
+"voce": "Club de Gimnasia y Esgrima La Plata",
+"stadio": "Estadio Juan Carmelo Zerillo",
+"pagina": "Estadio Juan Carmelo Zerillo",
+"cap": 30973
+},
+"Vélez Sarsfield": {
+"voce": "Club Atlético Vélez Sarsfield",
+"stadio": "Estadio José Amalfitani",
+"pagina": "José Amalfitani Stadium",
+"cap": 49540
+},
+"River Plate": {
+"voce": "Club Atlético River Plate",
+"stadio": "Estadio Monumental",
+"pagina": "Estadio Monumental (Buenos Aires)",
+"cap": 85018
+},
+"Lanús": {
+"voce": "Club Atlético Lanús",
+"stadio": "Estadio Lanús",
+"pagina": "Estadio Ciudad de Lanús&nbsp;– Néstor Díaz Pérez",
+"cap": 47027
+},
+"Belgrano": {
+"voce": "Club Atlético Belgrano",
+"stadio": "Estadio Julio César Villagra",
+"pagina": "El Gigante de Alberdi",
+"cap": 38000
+},
+"Defensa y Justicia": {
+"voce": "Defensa y Justicia",
+"stadio": "Estadio Norberto Tomaghello",
+"pagina": "Estadio Norberto \"Tito\" Tomaghello",
+"cap": 20000
+},
+"Independiente": {
+"voce": "Club Atlético Independiente",
+"stadio": "Estadio Libertadores de América – Ricardo Enrique Bochini",
+"pagina": "Estadio Libertadores de América",
+"cap": 43187
+},
+"Huracán": {
+"voce": "Club Atlético Huracán",
+"stadio": "Estadio Tomás Adolfo Ducó",
+"pagina": "Estadio Tomás Adolfo Ducó",
+"cap": 48340
+},
+"Sarmiento": {
+"voce": "Club Atlético Sarmiento",
+"stadio": "Estadio Eva Perón",
+"pagina": "Estadio Eva Perón",
+"cap": 22000
+},
+"Tigre": {
+"voce": "Club Atlético Tigre",
+"stadio": "Estadio José Dellagiovanna",
+"pagina": "Estadio José Dellagiovanna",
+"cap": 26282
+},
+"Platense": {
+"voce": "Club Atlético Platense",
+"stadio": "Estadio Ciudad de Vicente López",
+"pagina": "Estadio Ciudad de Vicente López",
+"cap": 28530
+},
+"Banfield": {
+"voce": "Club Atlético Banfield",
+"stadio": "Estadio Florencio Solá",
+"pagina": "Estadio Florencio Solá",
+"cap": 34901
+},
+"Deportivo Riestra": {
+"voce": "Deportivo Riestra",
+"stadio": "Estadio Guillermo Laza",
+"pagina": "Estadio Guillermo Laza",
+"cap": 3000
+},
+"Columbus Crew": {
+"voce": "Columbus Crew",
+"stadio": "ScottsMiracle-Gro Field",
+"pagina": "ScottsMiracle-Gro Field",
+"cap": 20371
+},
+"Colorado Rapids": {
+"voce": "Colorado Rapids",
+"stadio": "Dick's Sporting Goods Park",
+"pagina": "Dick's Sporting Goods Park",
+"cap": 18062
+},
+"D.C. United": {
+"voce": "D.C. United",
+"stadio": "Audi Field",
+"pagina": "Audi Field",
+"cap": 20000
+},
+"De Graafschap": {
+"voce": "De Graafschap",
+"stadio": "De Vijverberg",
+"pagina": "De Vijverberg",
+"cap": 12600
+},
+"Bahia": {
+"voce": "Esporte Clube Bahia",
+"stadio": "Arena Fonte Nova",
+"pagina": "Arena Fonte Nova",
+"cap": 50025
+},
+"Vitória": {
+"voce": "Esporte Clube Vitória",
+"stadio": "Barradão",
+"pagina": "Barradão",
+"cap": 35618
+},
+"Juventude": {
+"voce": "Esporte Clube Juventude",
+"stadio": "Alfredo Jaconi",
+"pagina": "Estádio Alfredo Jaconi",
+"cap": 19924
+},
+"Südtirol": {
+"voce": "FC Südtirol",
+"stadio": "Stadio Druso",
+"pagina": "Stadio Druso",
+"cap": 5500
+},
+"Pro Vercelli": {
+"voce": "FC Pro Vercelli 1892",
+"stadio": "Stadio Silvio Piola",
+"pagina": "Stadio Silvio Piola (Vercelli)",
+"cap": 5500
+},
+"Domagnano": {
+"voce": "FC Domagnano",
+"stadio": "Campo sportivo di Domagnano",
+"pagina": "",
+"cap": 500
+},
+"Fiorentino": {
+"voce": "FC Fiorentino",
+"stadio": "",
+"pagina": "",
+"cap": null
+},
+"Everton": {
+"voce": "Everton F.C.",
+"stadio": "Hill Dickinson Stadium",
+"pagina": "Hill Dickinson Stadium",
+"cap": 52769
+},
+"Exeter City": {
+"voce": "Exeter City F.C.",
+"stadio": "St James Park",
+"pagina": "St James Park (Exeter)",
+"cap": 8720
+},
+"Barcelona": {
+"voce": "FC Barcelona",
+"stadio": "Camp Nou",
+"pagina": "Camp Nou",
+"cap": 62652
+},
+"Andorra": {
+"voce": "FC Andorra",
+"stadio": "Estadi de la FAF",
+"pagina": "Estadi de la FAF",
+"cap": 5108
+},
+"Bayern München": {
+"voce": "FC Bayern Munich",
+"stadio": "Allianz Arena",
+"pagina": "Allianz Arena",
+"cap": 75024
+},
+"FC Augsburg": {
+"voce": "FC Augsburg",
+"stadio": "WWK Arena",
+"pagina": "WWK Arena",
+"cap": 30660
+},
+"Schalke 04": {
+"voce": "FC Schalke 04",
+"stadio": "Veltins-Arena",
+"pagina": "Arena AufSchalke",
+"cap": 62273
+},
+"FC St. Pauli": {
+"voce": "FC St. Pauli",
+"stadio": "Millerntor-Stadion",
+"pagina": "Millerntor-Stadion",
+"cap": 29546
+},
+"Energie Cottbus": {
+"voce": "FC Energie Cottbus",
+"stadio": "LEAG Energie Stadion",
+"pagina": "Stadion der Freundschaft (Cottbus)",
+"cap": 22528
+},
+"FC Ingolstadt": {
+"voce": "FC Ingolstadt 04",
+"stadio": "Audi Sportpark",
+"pagina": "Audi Sportpark",
+"cap": 15200
+},
+"Hansa Rostock": {
+"voce": "FC Hansa Rostock",
+"stadio": "Ostseestadion",
+"pagina": "Ostseestadion",
+"cap": 29000
+},
+"Lorient": {
+"voce": "FC Lorient",
+"stadio": "Stade du Moustoir",
+"pagina": "Stade du Moustoir",
+"cap": 18110
+},
+"Metz": {
+"voce": "FC Metz",
+"stadio": "Stade Saint-Symphorien",
+"pagina": "Stade Saint-Symphorien",
+"cap": 28786
+},
+"Annecy": {
+"voce": "FC Annecy",
+"stadio": "Parc des Sports",
+"pagina": "Parc des Sports (Annecy)",
+"cap": 15714
+},
+"Nantes": {
+"voce": "FC Nantes",
+"stadio": "Stade de la Beaujoire",
+"pagina": "Stade de la Beaujoire",
+"cap": 35322
+},
+"Guingamp": {
+"voce": "En Avant Guingamp",
+"stadio": "Stade de Roudourou",
+"pagina": "Stade de Roudourou",
+"cap": 19033
+},
+"Sochaux": {
+"voce": "FC Sochaux-Montbéliard",
+"stadio": "Stade Auguste Bonal",
+"pagina": "Stade Auguste Bonal",
+"cap": 20005
+},
+"Porto": {
+"voce": "FC Porto",
+"stadio": "Estádio do Dragão",
+"pagina": "Estádio do Dragão",
+"cap": 50033
+},
+"Arouca": {
+"voce": "F.C. Arouca",
+"stadio": "Estádio Municipal de Arouca",
+"pagina": "Estádio Municipal de Arouca",
+"cap": 5600
+},
+"Alverca": {
+"voce": "F.C. Alverca",
+"stadio": "Complexo Desportivo FC Alverca",
+"pagina": "Complexo Desportivo FC Alverca",
+"cap": 6932
+},
+"Famalicão": {
+"voce": "F.C. Famalicão",
+"stadio": "Estádio Municipal 22 de Junho",
+"pagina": "Estádio Municipal 22 de Junho",
+"cap": 5186
+},
+"Penafiel": {
+"voce": "F.C. Penafiel",
+"stadio": "Estádio Municipal 25 de Abril",
+"pagina": "Estádio Municipal 25 de Abril",
+"cap": 5230
+},
+"Vizela": {
+"voce": "F.C. Vizela",
+"stadio": "Estádio do Futebol Clube de Vizela",
+"pagina": "Estádio do Futebol Clube de Vizela",
+"cap": 6000
+},
+"Felgueiras": {
+"voce": "F.C. Felgueiras (2006)",
+"stadio": "Estádio Dr. Machado de Matos",
+"pagina": "Estádio Dr. Machado de Matos",
+"cap": 7540
+},
+"Porto B": {
+"voce": "FC Porto",
+"stadio": "Estádio do Dragão",
+"pagina": "Estádio do Dragão",
+"cap": 50033
+},
+"Groningen": {
+"voce": "FC Groningen",
+"stadio": "Euroborg",
+"pagina": "Euroborg",
+"cap": 22550
+},
+"Excelsior": {
+"voce": "Excelsior Rotterdam",
+"stadio": "Stadion Woudestein",
+"pagina": "Stadion Woudestein",
+"cap": 4500
+},
+"Erzurumspor": {
+"voce": "Erzurumspor F.K.",
+"stadio": "Kazım Karabekir Stadium",
+"pagina": "Kazım Karabekir Stadium",
+"cap": 21374
+},
+"Eyüpspor": {
+"voce": "Eyüpspor",
+"stadio": "Esenyurt Necmi Kadıoğlu Stadium",
+"pagina": "Esenyurt Necmi Kadıoğlu Stadium",
+"cap": 4274
+},
+"Slovan Liberec": {
+"voce": "FC Slovan Liberec",
+"stadio": "Stadion u Nisy",
+"pagina": "Stadion u Nisy",
+"cap": 9900
+},
+"Hradec Králové": {
+"voce": "FC Hradec Králové",
+"stadio": "Malšovická aréna",
+"pagina": "Malšovická aréna",
+"cap": 9300
+},
+"Baník Ostrava": {
+"voce": "FC Baník Ostrava",
+"stadio": "Městský stadion",
+"pagina": "Městský stadion (Ostrava)",
+"cap": 15123
+},
+"Red Bull Salzburg": {
+"voce": "FC Red Bull Salzburg",
+"stadio": "Red Bull Arena",
+"pagina": "Red Bull Arena (Salzburg)",
+"cap": 30188
+},
+"Midtjylland": {
+"voce": "FC Midtjylland",
+"stadio": "MCH Arena",
+"pagina": "MCH Arena",
+"cap": 12055
+},
+"København": {
+"voce": "F.C. Copenhagen",
+"stadio": "Parken Stadium",
+"pagina": "Parken Stadium",
+"cap": 38065
+},
+"Nordsjælland": {
+"voce": "FC Nordsjælland",
+"stadio": "Right to Dream Park",
+"pagina": "Right to Dream Park",
+"cap": 9200
+},
+"Estudiantes": {
+"voce": "Estudiantes de La Plata",
+"stadio": "Estadio Jorge Luis Hirschi",
+"pagina": "Estadio Jorge Luis Hirschi",
+"cap": 32530
+},
+"Estudiantes Río Cuarto": {
+"voce": "Estudiantes de Río Cuarto",
+"stadio": "Estadio Antonio Candini",
+"pagina": "Estadio Ciudad de Río Cuarto",
+"cap": 12000
+},
+"FC Dallas": {
+"voce": "FC Dallas",
+"stadio": "Toyota Stadium",
+"pagina": "Toyota Stadium (Texas)",
+"cap": 10925
+},
+"FC Cincinnati": {
+"voce": "FC Cincinnati",
+"stadio": "TQL Stadium",
+"pagina": "TQL Stadium",
+"cap": 25513
+},
+"Emmen": {
+"voce": "FC Emmen",
+"stadio": "De Oude Meerdijk",
+"pagina": "De Oude Meerdijk",
+"cap": 8600
+},
+"Den Bosch": {
+"voce": "FC Den Bosch",
+"stadio": "de Vliert",
+"pagina": "de Vliert",
+"cap": 6936
+},
+"Eindhoven": {
+"voce": "FC Eindhoven",
+"stadio": "Jan Louwers Stadion",
+"pagina": "Jan Louwers Stadion",
+"cap": 4200
+},
+"Dordrecht": {
+"voce": "FC Dordrecht",
+"stadio": "Stadion Krommedijk",
+"pagina": "Stadion Krommedijk",
+"cap": 4235
+},
+"Fluminense": {
+"voce": "Fluminense FC",
+"stadio": "Maracanã",
+"pagina": "Maracanã Stadium",
+"cap": 78838
+},
+"Fortaleza": {
+"voce": "Fortaleza Esporte Clube",
+"stadio": "Castelão",
+"pagina": "Castelão (Ceará)",
+"cap": 63903
+},
+"Frosinone": {
+"voce": "Frosinone Calcio",
+"stadio": "Stadio Benito Stirpe",
+"pagina": "Stadio Benito Stirpe",
+"cap": 16227
+},
+"Genoa": {
+"voce": "Genoa CFC",
+"stadio": "Stadio Luigi Ferraris",
+"pagina": "Stadio Luigi Ferraris",
+"cap": 33205
+},
+"Forlì": {
+"voce": "Forlì FC",
+"stadio": "Stadio Tullo Morgagni",
+"pagina": "Stadio Tullo Morgagni",
+"cap": 3385
+},
+"Fulham": {
+"voce": "Fulham F.C.",
+"stadio": "Craven Cottage",
+"pagina": "Craven Cottage",
+"cap": 28107
+},
+"Fleetwood Town": {
+"voce": "Fleetwood Town F.C.",
+"stadio": "Highbury Stadium",
+"pagina": "Highbury Stadium (Fleetwood)",
+"cap": 5327
+},
+"Gillingham": {
+"voce": "Gillingham F.C.",
+"stadio": "Priestfield Stadium",
+"pagina": "Priestfield Stadium",
+"cap": 11582
+},
+"Getafe": {
+"voce": "Getafe CF",
+"stadio": "Estadio Coliseum",
+"pagina": "Estadio Coliseum",
+"cap": 16500
+},
+"Viktoria Köln": {
+"voce": "FC Viktoria Köln",
+"stadio": "Sportpark Höhenberg",
+"pagina": "Sportpark Höhenberg",
+"cap": 8343
+},
+"Fortuna Düsseldorf": {
+"voce": "Fortuna Düsseldorf",
+"stadio": "Merkur Spiel-Arena",
+"pagina": "Merkur Spiel-Arena",
+"cap": 54600
+},
+"Würzburger Kickers": {
+"voce": "FC Würzburger Kickers",
+"stadio": "Akon Arena",
+"pagina": "Akon Arena",
+"cap": 13090
+},
+"Gil Vicente": {
+"voce": "Gil Vicente F.C.",
+"stadio": "Estádio Cidade de Barcelos",
+"pagina": "Estádio Cidade de Barcelos",
+"cap": 12046
+},
+"Estoril": {
+"voce": "G.D. Estoril Praia",
+"stadio": "Estádio António Coimbra da Mota",
+"pagina": "Estádio António Coimbra da Mota",
+"cap": 5094
+},
+"Chaves": {
+"voce": "G.D. Chaves",
+"stadio": "Estádio Municipal Eng. Manuel Branco Teixeira",
+"pagina": "Estádio Municipal Eng. Manuel Branco Teixeira",
+"cap": 8400
+},
+"Twente": {
+"voce": "FC Twente",
+"stadio": "De Grolsch Veste",
+"pagina": "De Grolsch Veste",
+"cap": 30205
+},
+"Feyenoord": {
+"voce": "Feyenoord",
+"stadio": "De Kuip",
+"pagina": "De Kuip",
+"cap": 47500
+},
+"Fortuna Sittard": {
+"voce": "Fortuna Sittard",
+"stadio": "Fortuna Sittard Stadion",
+"pagina": "Fortuna Sittard Stadion",
+"cap": 12500
+},
+"Utrecht": {
+"voce": "FC Utrecht",
+"stadio": "Stadion Galgenwaard",
+"pagina": "Stadion Galgenwaard",
+"cap": 23750
+},
+"Galatasaray": {
+"voce": "Galatasaray S.K. (football)",
+"stadio": "Rams Park",
+"pagina": "Rams Park",
+"cap": 53387
+},
+"Fenerbahçe": {
+"voce": "Fenerbahçe S.K. (football)",
+"stadio": "Şükrü Saracoğlu Stadium",
+"pagina": "Şükrü Saracoğlu Stadium",
+"cap": 47911
+},
+"Gençlerbirliği": {
+"voce": "Gençlerbirliği S.K.",
+"stadio": "Eryaman Stadium",
+"pagina": "Eryaman Stadium",
+"cap": 20560
+},
+"Gaziantep": {
+"voce": "Gaziantep F.K.",
+"stadio": "Gaziantep Stadium",
+"pagina": "Gaziantep Stadium",
+"cap": 30320
+},
+"GKS Katowice": {
+"voce": "GKS Katowice",
+"stadio": "Arena Katowice",
+"pagina": "Arena Katowice",
+"cap": 15048
+},
+"Bodø/Glimt": {
+"voce": "FK Bodø/Glimt",
+"stadio": "Aspmyra Stadion",
+"pagina": "Aspmyra Stadion",
+"cap": 8270
+},
+"Fredrikstad": {
+"voce": "Fredrikstad FK",
+"stadio": "Fredrikstad Stadion",
+"pagina": "Fredrikstad Stadion",
+"cap": 12565
+},
+"Mladá Boleslav": {
+"voce": "FK Mladá Boleslav",
+"stadio": "Lokotrans Aréna",
+"pagina": "Lokotrans Aréna",
+"cap": 5000
+},
+"Teplice": {
+"voce": "FK Teplice",
+"stadio": "Na Stínadlech",
+"pagina": "Na Stínadlech",
+"cap": 17078
+},
+"Viktoria Plzeň": {
+"voce": "FC Viktoria Plzeň",
+"stadio": "Doosan Arena",
+"pagina": "Doosan Arena",
+"cap": 11700
+},
+"Jablonec": {
+"voce": "FK Jablonec",
+"stadio": "Stadion Střelnice",
+"pagina": "Stadion Střelnice",
+"cap": 5690
+},
+"Zbrojovka Brno": {
+"voce": "FC Zbrojovka Brno",
+"stadio": "ShipEx Arena",
+"pagina": "Městský fotbalový stadion Srbská",
+"cap": 10600
+},
+"Pardubice": {
+"voce": "FK Pardubice",
+"stadio": "CFIG Arena",
+"pagina": "CFIG Arena",
+"cap": 4620
+},
+"Zlín": {
+"voce": "FC Zlín",
+"stadio": "Letná Stadion",
+"pagina": "Letná Stadion (Zlín)",
+"cap": 5898
+},
+"Austria Wien": {
+"voce": "FK Austria Wien",
+"stadio": "Generali Arena",
+"pagina": "Franz Horr Stadium",
+"cap": 17565
+},
+"Falkirk": {
+"voce": "Falkirk F.C.",
+"stadio": "Falkirk Stadium",
+"pagina": "Falkirk Stadium",
+"cap": null,
+"visto": 1
+},
+"Dinamo Zagreb": {
+"voce": "GNK Dinamo Zagreb",
+"stadio": "Stadion Maksimir",
+"pagina": "Stadion Maksimir",
+"cap": 24851
+},
+"Vojvodina": {
+"voce": "FK Vojvodina",
+"stadio": "Karađorđe Stadium",
+"pagina": "Karađorđe Stadium",
+"cap": 14458
+},
+"Železničar": {
+"voce": "FK Železničar Pančevo",
+"stadio": "",
+"pagina": "",
+"cap": 2967
+},
+"IMT": {
+"voce": "FK IMT",
+"stadio": "Lagator Stadium",
+"pagina": "Lagator Stadium",
+"cap": 8030
+},
+"Čukarički": {
+"voce": "FK Čukarički",
+"stadio": "Čukarički Stadium",
+"pagina": "Čukarički Stadium",
+"cap": 4070
+},
+"Radnički 1923": {
+"voce": "FK Radnički 1923",
+"stadio": "Čika Dača Stadium",
+"pagina": "Čika Dača Stadium",
+"cap": 15100
+},
+"Radnik": {
+"voce": "FK Radnik Surdulica",
+"stadio": "Surdulica City Stadium",
+"pagina": "Surdulica City Stadium",
+"cap": 3312
+},
+"Novi Pazar": {
+"voce": "FK Novi Pazar",
+"stadio": "Novi Pazar City Stadium",
+"pagina": "Novi Pazar City Stadium",
+"cap": 10000
+},
+"Partizan": {
+"voce": "FK Partizan",
+"stadio": "Partizan Stadium",
+"pagina": "Partizan Stadium",
+"cap": 29775
+},
+"Mladost Lučani": {
+"voce": "FK Mladost Lučani",
+"stadio": "",
+"pagina": "",
+"cap": 6000
+},
+"Radnički Niš": {
+"voce": "FK Radnički Niš",
+"stadio": "Čair Stadium",
+"pagina": "Čair Stadium",
+"cap": 18151
+},
+"Mačva": {
+"voce": "FK Mačva Šabac",
+"stadio": "",
+"pagina": "",
+"cap": 5500
+},
+"Zemun": {
+"voce": "FK Zemun",
+"stadio": "Ub",
+"pagina": "Ub, Serbia",
+"cap": 4000
+},
+"Gimnasia de Mendoza": {
+"voce": "Gimnasia y Esgrima de Mendoza",
+"stadio": "Estadio Víctor Antonio Legrotaglie",
+"pagina": "Estadio Víctor Legrotaglie",
+"cap": 11500
+},
+"Volendam": {
+"voce": "FC Volendam",
+"stadio": "Kras Stadion",
+"pagina": "Kras Stadion",
+"cap": 6984
+},
+"Grêmio": {
+"voce": "Grêmio FBPA",
+"stadio": "Arena do Grêmio",
+"pagina": "Arena do Grêmio",
+"cap": 55662
+},
+"Novorizontino": {
+"voce": "Grêmio Novorizontino",
+"stadio": "Dr. Jorge Ismael de Biasi",
+"pagina": "Estádio Doutor Jorge Ismael de Biasi",
+"cap": 16000
+},
+"Goiás": {
+"voce": "Goiás Esporte Clube",
+"stadio": "Estádio da Serrinha",
+"pagina": "Estádio da Serrinha",
+"cap": 14450
+},
+"Inter": {
+"voce": "Inter Milan",
+"stadio": "San Siro",
+"pagina": "San Siro",
+"cap": 75817
+},
+"Juventus": {
+"voce": "Juventus FC",
+"stadio": "Juventus Stadium",
+"pagina": "Juventus Stadium",
+"cap": 41507
+},
+"Hellas Verona": {
+"voce": "Hellas Verona FC",
+"stadio": "Stadio Marcantonio Bentegodi",
+"pagina": "Stadio Marcantonio Bentegodi",
+"cap": 39211
+},
+"Hull City": {
+"voce": "Hull City A.F.C.",
+"stadio": "MKM Stadium",
+"pagina": "MKM Stadium",
+"cap": 24983
+},
+"Ipswich Town": {
+"voce": "Ipswich Town F.C.",
+"stadio": "Portman Road",
+"pagina": "Portman Road",
+"cap": 30056
+},
+"Huddersfield Town": {
+"voce": "Huddersfield Town A.F.C.",
+"stadio": "Accu Stadium",
+"pagina": "Kirklees Stadium",
+"cap": 24121
+},
+"Grimsby Town": {
+"voce": "Grimsby Town F.C.",
+"stadio": "Blundell Park",
+"pagina": "Blundell Park",
+"cap": 9546
+},
+"Granada": {
+"voce": "Granada CF",
+"stadio": "Estadio Nuevo Los Cármenes",
+"pagina": "Nuevo Estadio de Los Cármenes",
+"cap": 21600
+},
+"Girona": {
+"voce": "Girona FC",
+"stadio": "Estadi Montilivi",
+"pagina": "Estadi Montilivi",
+"cap": 14624
+},
+"Hamburger SV": {
+"voce": "Hamburger SV",
+"stadio": "Volksparkstadion",
+"pagina": "Volksparkstadion",
+"cap": 57000
+},
+"Hertha BSC": {
+"voce": "Hertha BSC",
+"stadio": "Olympiastadion",
+"pagina": "Olympiastadion (Berlin)",
+"cap": 74475
+},
+"Hannover 96": {
+"voce": "Hannover 96",
+"stadio": "Heinz von Heiden Arena",
+"pagina": "Heinz von Heiden Arena",
+"cap": 49000
+},
+"Holstein Kiel": {
+"voce": "Holstein Kiel",
+"stadio": "Holstein-Stadion",
+"pagina": "Holstein-Stadion",
+"cap": 15034
+},
+"Karlsruher SC": {
+"voce": "Karlsruher SC",
+"stadio": "BBBank Wildpark",
+"pagina": "Wildparkstadion",
+"cap": 33180
+},
+"Grenoble": {
+"voce": "Grenoble Foot 38",
+"stadio": "Stade des Alpes",
+"pagina": "Stade des Alpes",
+"cap": 20068
+},
+"Go Ahead Eagles": {
+"voce": "Go Ahead Eagles",
+"stadio": "De Adelaarshorst",
+"pagina": "De Adelaarshorst",
+"cap": 10400
+},
+"Kasımpaşa": {
+"voce": "Kasımpaşa S.K.",
+"stadio": "Recep Tayyip Erdoğan Stadium",
+"pagina": "Recep Tayyip Erdoğan Stadium",
+"cap": 14234
+},
+"Kocaelispor": {
+"voce": "Kocaelispor",
+"stadio": "Kocaeli Stadium",
+"pagina": "Kocaeli Stadium",
+"cap": 34829
+},
+"Göztepe": {
+"voce": "Göztepe S.K.",
+"stadio": "Gürsel Aksel Stadium",
+"pagina": "Gürsel Aksel Stadium",
+"cap": 376
+},
+"Gent": {
+"voce": "KAA Gent",
+"stadio": "Planet Group Arena",
+"pagina": "Planet Group Arena",
+"cap": 20175
+},
+"Genk": {
+"voce": "KRC Genk",
+"stadio": "Cegeka Arena",
+"pagina": "Cegeka Arena",
+"cap": 23718
+},
+"Westerlo": {
+"voce": "KVC Westerlo",
+"stadio": "Het Kuipje",
+"pagina": "Het Kuipje",
+"cap": 8035
+},
+"Mechelen": {
+"voce": "KV Mechelen",
+"stadio": "Achter de Kazerne",
+"pagina": "Achter de Kazerne",
+"cap": 16672
+},
+"Kortrijk": {
+"voce": "KV Kortrijk",
+"stadio": "Guldensporenstadion",
+"pagina": "Guldensporenstadion",
+"cap": 9399
+},
+"Górnik Zabrze": {
+"voce": "Górnik Zabrze",
+"stadio": "Arena Zabrze",
+"pagina": "Arena Zabrze",
+"cap": 28499
+},
+"Jagiellonia Białystok": {
+"voce": "Jagiellonia Białystok",
+"stadio": "Chorten Arena",
+"pagina": "Stadion Miejski (Białystok)",
+"cap": 22432
+},
+"Cracovia": {
+"voce": "KS Cracovia",
+"stadio": "Józef Piłsudski Cracovia Stadium",
+"pagina": "Józef Piłsudski Cracovia Stadium",
+"cap": 15016
+},
+"KFUM": {
+"voce": "KFUM-Kameratene Oslo",
+"stadio": "",
+"pagina": "",
+"cap": null
+},
+"HamKam": {
+"voce": "Hamarkameratene",
+"stadio": "Briskeby Arena",
+"pagina": "Briskeby Arena",
+"cap": 7600
+},
+"Start": {
+"voce": "IK Start",
+"stadio": "Sparebanken Norge Arena Kristiansand",
+"pagina": "Sør Arena",
+"cap": 14563
+},
+"Kalamata": {
+"voce": "Kalamata F.C.",
+"stadio": "Kalamata Municipal Stadium",
+"pagina": "Kalamata Municipal Stadium",
+"cap": 4496
+},
+"Iraklis": {
+"voce": "Iraklis F.C. (Thessaloniki)",
+"stadio": "Kaftanzoglio Stadium",
+"pagina": "Kaftanzoglio Stadium",
+"cap": 27560
+},
+"Grazer AK": {
+"voce": "Grazer AK",
+"stadio": "Merkur-Arena",
+"pagina": "Liebenauer Stadium",
+"cap": 16364
+},
+"Heart of Midlothian": {
+"voce": "Heart of Midlothian F.C.",
+"stadio": "Tynecastle Park",
+"pagina": "Tynecastle Park",
+"cap": null,
+"visto": 1
+},
+"Hibernian": {
+"voce": "Hibernian F.C.",
+"stadio": "Easter Road",
+"pagina": "Easter Road",
+"cap": null,
+"visto": 1
+},
+"Kilmarnock": {
+"voce": "Kilmarnock F.C.",
+"stadio": "Rugby Park",
+"pagina": "Rugby Park",
+"cap": 15003
+},
+"Hajduk Split": {
+"voce": "HNK Hajduk Split",
+"stadio": "Stadion Poljud",
+"pagina": "Stadion Poljud",
+"cap": 33803
+},
+"Rijeka": {
+"voce": "HNK Rijeka",
+"stadio": "Stadion Rujevica",
+"pagina": "Stadion Rujevica",
+"cap": 8191
+},
+"Gorica": {
+"voce": "HNK Gorica",
+"stadio": "Gradski stadion Velika Gorica",
+"pagina": "Gradski stadion Velika Gorica",
+"cap": 8000
+},
+"Independiente Rivadavia": {
+"voce": "Independiente Rivadavia",
+"stadio": "Estadio Bautista Gargantini",
+"pagina": "Estadio Bautista Gargantini",
+"cap": 24000
+},
+"Instituto": {
+"voce": "Instituto Atlético Central Córdoba",
+"stadio": "Estadio Juan Domingo Perón",
+"pagina": "Estadio Juan Domingo Perón",
+"cap": 22000
+},
+"Inter Miami": {
+"voce": "Inter Miami CF",
+"stadio": "Nu Stadium",
+"pagina": "Nu Stadium",
+"cap": 26700
+},
+"Houston Dynamo": {
+"voce": "Houston Dynamo FC",
+"stadio": "Shell Energy Stadium",
+"pagina": "Shell Energy Stadium",
+"cap": 20656
+},
+"Heracles Almelo": {
+"voce": "Heracles Almelo",
+"stadio": "Asito Stadion",
+"pagina": "Asito Stadion",
+"cap": 12080
+},
+"Helmond Sport": {
+"voce": "Helmond Sport",
+"stadio": "GS Staalwerken Stadion",
+"pagina": "GS Staalwerken Stadion",
+"cap": 3600
+},
+"Jong AZ": {
+"voce": "Jong AZ",
+"stadio": "Sportcomplex Kalverhoek",
+"pagina": "",
+"cap": 1000
+},
+"Jong FC Utrecht": {
+"voce": "Jong FC Utrecht",
+"stadio": "Sportcomplex Zoudenbalch",
+"pagina": "Sportcomplex Zoudenbalch",
+"cap": 1000
+},
+"Mirassol": {
+"voce": "Mirassol Futebol Clube",
+"stadio": "José Maria de Campos Maia",
+"pagina": "Estádio José Maria de Campos Maia",
+"cap": 15000
+},
+"Londrina": {
+"voce": "Londrina Esporte Clube",
+"stadio": "Estádio do Café",
+"pagina": "Estádio do Café",
+"cap": 30000
+},
+"Modena": {
+"voce": "Modena FC 2018",
+"stadio": "Stadio Alberto Braglia",
+"pagina": "Stadio Alberto Braglia",
+"cap": 21092
+},
+"Mantova": {
+"voce": "Mantova 1911",
+"stadio": "Stadio Danilo Martelli – Pata Stadium",
+"pagina": "Stadio Danilo Martelli",
+"cap": 14884
+},
+"Vicenza": {
+"voce": "LR Vicenza",
+"stadio": "Stadio Romeo Menti",
+"pagina": "Stadio Romeo Menti",
+"cap": 12000
+},
+"Manchester City": {
+"voce": "Manchester City F.C.",
+"stadio": "Etihad Stadium",
+"pagina": "City of Manchester Stadium",
+"cap": 61038
+},
+"Liverpool": {
+"voce": "Liverpool F.C.",
+"stadio": "Anfield",
+"pagina": "Anfield",
+"cap": 61276
+},
+"Leeds United": {
+"voce": "Leeds United F.C.",
+"stadio": "Elland Road",
+"pagina": "Elland Road",
+"cap": 37633
+},
+"Manchester United": {
+"voce": "Manchester United F.C.",
+"stadio": "Old Trafford",
+"pagina": "Old Trafford",
+"cap": 74158
+},
+"Middlesbrough": {
+"voce": "Middlesbrough F.C.",
+"stadio": "Riverside Stadium",
+"pagina": "Riverside Stadium",
+"cap": 33746
+},
+"Millwall": {
+"voce": "Millwall F.C.",
+"stadio": "The Den",
+"pagina": "The Den",
+"cap": 20146
+},
+"Lincoln City": {
+"voce": "Lincoln City F.C.",
+"stadio": "ProAmpac Stadium",
+"pagina": "Sincil Bank",
+"cap": 11400
+},
+"Luton Town": {
+"voce": "Luton Town F.C.",
+"stadio": "Kenilworth Road",
+"pagina": "Kenilworth Road",
+"cap": 12056
+},
+"Leicester City": {
+"voce": "Leicester City F.C.",
+"stadio": "King Power Stadium",
+"pagina": "King Power Stadium",
+"cap": 32259
+},
+"Milton Keynes Dons": {
+"voce": "Milton Keynes Dons F.C.",
+"stadio": "Stadium MK",
+"pagina": "Stadium MK",
+"cap": 30500
+},
+"Leyton Orient": {
+"voce": "Leyton Orient F.C.",
+"stadio": "Brisbane Road",
+"pagina": "Brisbane Road",
+"cap": 9271
+},
+"Mansfield Town": {
+"voce": "Mansfield Town F.C.",
+"stadio": "Field Mill",
+"pagina": "Field Mill",
+"cap": 10022
+},
+"Levante": {
+"voce": "Levante UD",
+"stadio": "Estadi Ciutat de València",
+"pagina": "Estadi Ciutat de València",
+"cap": 26354
+},
+"Málaga": {
+"voce": "Málaga CF",
+"stadio": "La Rosaleda",
+"pagina": "La Rosaleda Stadium",
+"cap": 30044
+},
+"MSV Duisburg": {
+"voce": "MSV Duisburg",
+"stadio": "MSV-Arena",
+"pagina": "MSV-Arena",
+"cap": 31364
+},
+"Lille": {
+"voce": "Lille OSC",
+"stadio": "Stade Pierre-Mauroy",
+"pagina": "Stade Pierre-Mauroy",
+"cap": 50186
+},
+"Le Mans": {
+"voce": "Le Mans FC",
+"stadio": "Stade Marie-Marvingt",
+"pagina": "Stade Marie-Marvingt",
+"cap": 25064
+},
+"Le Havre": {
+"voce": "Le Havre AC",
+"stadio": "Stade Océane",
+"pagina": "Stade Océane",
+"cap": 25178
+},
+"Montpellier": {
+"voce": "Montpellier HSC",
+"stadio": "Stade de la Mosson",
+"pagina": "Stade de la Mosson",
+"cap": 33556
+},
+"Moreirense": {
+"voce": "Moreirense F.C.",
+"stadio": "Parque de Jogos Comendador Joaquim de Almeida Freitas",
+"pagina": "Parque de Jogos Comendador Joaquim de Almeida Freitas",
+"cap": 6150
+},
+"Lusitânia Lourosa": {
+"voce": "Lusitânia F.C.",
+"stadio": "Estádio do Lusitânia de Lourosa FC",
+"pagina": "Estádio do Lusitânia de Lourosa FC",
+"cap": 4900
+},
+"Leixões": {
+"voce": "Leixões S.C.",
+"stadio": "Estádio do Mar",
+"pagina": "Estádio do Mar",
+"cap": 6000
+},
+"NEC": {
+"voce": "NEC Nijmegen",
+"stadio": "Goffertstadion",
+"pagina": "Goffertstadion",
+"cap": 12650
+},
+"Konyaspor": {
+"voce": "Konyaspor",
+"stadio": "Konya Municipality Stadium",
+"pagina": "Konya Metropolitan Municipality Stadium",
+"cap": 41600
+},
+"Lommel": {
+"voce": "Lommel SK",
+"stadio": "Soevereinstadion",
+"pagina": "Soevereinstadion",
+"cap": 8000
+},
+"Lech Poznań": {
+"voce": "Lech Poznań",
+"stadio": "Poznań Stadium",
+"pagina": "Poznań Stadium",
+"cap": 42837
+},
+"Legia": {
+"voce": "Legia Warsaw",
+"stadio": "Polish Army Stadium",
+"pagina": "Polish Army Stadium",
+"cap": 31103
+},
+"Korona Kielce": {
+"voce": "Korona Kielce",
+"stadio": "Kielce Municipal Stadium",
+"pagina": "Kielce Municipal Stadium",
+"cap": 15700
+},
+"Motor Lublin": {
+"voce": "Motor Lublin",
+"stadio": "Arena Lublin",
+"pagina": "Arena Lublin",
+"cap": 15247
+},
+"Lillestrøm": {
+"voce": "Lillestrøm SK",
+"stadio": "Åråsen Stadion",
+"pagina": "Åråsen Stadion",
+"cap": 12250
+},
+"Molde": {
+"voce": "Molde FK",
+"stadio": "Aker Stadion",
+"pagina": "Aker Stadion",
+"cap": 11249
+},
+"Kristiansund": {
+"voce": "Kristiansund BK",
+"stadio": "Kristiansund Stadion",
+"pagina": "Kristiansund Stadion",
+"cap": 4444
+},
+"Levadiakos": {
+"voce": "Levadiakos F.C.",
+"stadio": "Levadia Municipal Stadium",
+"pagina": "Levadia Municipal Stadium",
+"cap": 5915
+},
+"LASK": {
+"voce": "LASK",
+"stadio": "Raiffeisen Arena",
+"pagina": "Raiffeisen Arena (Linz)",
+"cap": 19080
+},
+"Motherwell": {
+"voce": "Motherwell F.C.",
+"stadio": "Fir Park",
+"pagina": "Fir Park",
+"cap": null,
+"visto": 1
+},
+"Lyngby": {
+"voce": "Lyngby Boldklub",
+"stadio": "Lyngby Stadion",
+"pagina": "Lyngby Stadion",
+"cap": 10000
+},
+"Osijek": {
+"voce": "NK Osijek",
+"stadio": "Opus Arena",
+"pagina": "Opus Arena",
+"cap": 13005
+},
+"Istra 1961": {
+"voce": "NK Istra 1961",
+"stadio": "Stadion Aldo Drosina",
+"pagina": "Stadion Aldo Drosina",
+"cap": 10000
+},
+"Rudeš": {
+"voce": "NK Rudeš",
+"stadio": "Stadion Kranjčevićeva",
+"pagina": "Stadion Kranjčevićeva",
+"cap": 5350
+},
+"Lokomotiva": {
+"voce": "NK Lokomotiva Zagreb",
+"stadio": "Stadion Maksimir",
+"pagina": "Stadion Maksimir",
+"cap": 24851
+},
+"LAFC": {
+"voce": "Los Angeles FC",
+"stadio": "BMO Stadium",
+"pagina": "BMO Stadium",
+"cap": 22000
+},
+"Minnesota United": {
+"voce": "Minnesota United FC",
+"stadio": "Allianz Field",
+"pagina": "Allianz Field",
+"cap": 19400
+},
+"LA Galaxy": {
+"voce": "LA Galaxy",
+"stadio": "Dignity Health Sports Park",
+"pagina": "Dignity Health Sports Park",
+"cap": 27000
+},
+"NAC Breda": {
+"voce": "NAC Breda",
+"stadio": "Rat Verlegh Stadion",
+"pagina": "Rat Verlegh Stadion",
+"cap": 20500
+},
+"MVV Maastricht": {
+"voce": "MVV Maastricht",
+"stadio": "De Geusselt",
+"pagina": "De Geusselt",
+"cap": 10234
+},
+"Operário Ferroviário": {
+"voce": "Operário Ferroviário Esporte Clube",
+"stadio": "Germano Krüger",
+"pagina": "Estádio Germano Krüger",
+"cap": 10632
+},
+"Parma": {
+"voce": "Parma Calcio 1913",
+"stadio": "Stadio Ennio Tardini",
+"pagina": "Stadio Ennio Tardini",
+"cap": 27906
+},
+"Palermo": {
+"voce": "Palermo FC",
+"stadio": "Stadio Renzo Barbera",
+"pagina": "Stadio Renzo Barbera",
+"cap": 36365
+},
+"Pisa": {
+"voce": "Pisa SC",
+"stadio": "Cetilar® Arena",
+"pagina": "Arena Garibaldi – Stadio Romeo Anconetani",
+"cap": 12508
+},
+"Newcastle United": {
+"voce": "Newcastle United F.C.",
+"stadio": "St James' Park",
+"pagina": "St James' Park",
+"cap": 52729
+},
+"Nottingham Forest": {
+"voce": "Nottingham Forest F.C.",
+"stadio": "City Ground",
+"pagina": "City Ground",
+"cap": 31212
+},
+"Norwich City": {
+"voce": "Norwich City F.C.",
+"stadio": "Carrow Road",
+"pagina": "Carrow Road",
+"cap": 27150
+},
+"Queens Park Rangers": {
+"voce": "Queens Park Rangers F.C.",
+"stadio": "Loftus Road Stadium",
+"pagina": "Loftus Road",
+"cap": 18439
+},
+"Portsmouth": {
+"voce": "Portsmouth F.C.",
+"stadio": "Fratton Park",
+"pagina": "Fratton Park",
+"cap": 20867
+},
+"Preston North End": {
+"voce": "Preston North End F.C.",
+"stadio": "Deepdale",
+"pagina": "Deepdale",
+"cap": 23404
+},
+"Oxford United": {
+"voce": "Oxford United F.C.",
+"stadio": "Kassam Stadium",
+"pagina": "Kassam Stadium",
+"cap": 12573
+},
+"Plymouth Argyle": {
+"voce": "Plymouth Argyle F.C.",
+"stadio": "Home Park",
+"pagina": "Home Park",
+"cap": 17000
+},
+"Notts County": {
+"voce": "Notts County F.C.",
+"stadio": "Meadow Lane",
+"pagina": "Meadow Lane",
+"cap": 19841
+},
+"Peterborough United": {
+"voce": "Peterborough United F.C.",
+"stadio": "London Road",
+"pagina": "London Road Stadium",
+"cap": 13512
+},
+"Port Vale": {
+"voce": "Port Vale F.C.",
+"stadio": "Vale Park",
+"pagina": "Vale Park",
+"cap": 16800
+},
+"Newport County": {
+"voce": "Newport County A.F.C.",
+"stadio": "Rodney Parade",
+"pagina": "Rodney Parade",
+"cap": 7850
+},
+"Oldham Athletic": {
+"voce": "Oldham Athletic A.F.C.",
+"stadio": "Boundary Park",
+"pagina": "Boundary Park",
+"cap": 13560
+},
+"Northampton Town": {
+"voce": "Northampton Town F.C.",
+"stadio": "Sixfields Stadium",
+"pagina": "Sixfields Stadium",
+"cap": 8203
+},
+"RB Leipzig": {
+"voce": "RB Leipzig",
+"stadio": "Red Bull Arena",
+"pagina": "Red Bull Arena (Leipzig)",
+"cap": 47800
+},
+"Paris Saint-Germain": {
+"voce": "Paris Saint-Germain FC",
+"stadio": "Parc des Princes",
+"pagina": "Parc des Princes",
+"cap": 47929
+},
+"Marseille": {
+"voce": "Olympique de Marseille",
+"stadio": "Stade Vélodrome",
+"pagina": "Stade Vélodrome",
+"cap": 67394
+},
+"Paris FC": {
+"voce": "Paris FC",
+"stadio": "Stade Jean-Bouin",
+"pagina": "Stade Jean-Bouin (Paris)",
+"cap": 20000
+},
+"Lyon": {
+"voce": "Olympique Lyonnais",
+"stadio": "Parc Olympique Lyonnais",
+"pagina": "Parc Olympique Lyonnais",
+"cap": 59186
+},
+"Nice": {
+"voce": "OGC Nice",
+"stadio": "Allianz Riviera",
+"pagina": "Allianz Riviera",
+"cap": 36178
+},
+"Pau": {
+"voce": "Pau FC",
+"stadio": "Nouste Camp",
+"pagina": "Nouste Camp",
+"cap": 4031
+},
+"Portimonense": {
+"voce": "Portimonense S.C.",
+"stadio": "Estádio Municipal",
+"pagina": "Estádio Municipal de Portimão",
+"cap": 4961
+},
+"PSV Eindhoven": {
+"voce": "PSV Eindhoven",
+"stadio": "Philips Stadion",
+"pagina": "Philips Stadion",
+"cap": 35000
+},
+"PEC Zwolle": {
+"voce": "PEC Zwolle",
+"stadio": "MAC³PARK Stadion",
+"pagina": "MAC³PARK Stadion",
+"cap": 14000
+},
+"OH Leuven": {
+"voce": "Oud-Heverlee Leuven",
+"stadio": "Den Dreef",
+"pagina": "Den Dreef",
+"cap": 10020
+},
+"La Louvière": {
+"voce": "RAAL La Louvière",
+"stadio": "Easi Arena",
+"pagina": "Easi Arena",
+"cap": 8050
+},
+"Piast Gliwice": {
+"voce": "Piast Gliwice",
+"stadio": "Piotr Wieczorek Stadium",
+"pagina": "Piotr Wieczorek Municipal Stadium",
+"cap": 9913
+},
+"Pogoń Szczecin": {
+"voce": "Pogoń Szczecin",
+"stadio": "Stadion Miejski im. Floriana Krygiera",
+"pagina": "Stadion Miejski im. Floriana Krygiera",
+"cap": 21163
+},
+"Neom": {
+"voce": "Neom SC",
+"stadio": "King Khalid Sports City Stadium",
+"pagina": "King Khalid Sports City Stadium",
+"cap": 12000
+},
+"Panathinaikos": {
+"voce": "Panathinaikos F.C.",
+"stadio": "Athens Olympic Stadium",
+"pagina": "Olympic Stadium (Athens)",
+"cap": 69618
+},
+"Olympiacos": {
+"voce": "Olympiacos F.C.",
+"stadio": "Georgios Karaiskakis Stadium",
+"pagina": "Georgios Karaiskakis Stadium",
+"cap": 33334
+},
+"PAOK": {
+"voce": "PAOK FC",
+"stadio": "Toumba Stadium",
+"pagina": "Toumba Stadium",
+"cap": 28703
+},
+"OFI": {
+"voce": "OFI Crete F.C.",
+"stadio": "Pankritio Stadium",
+"pagina": "Pankritio Stadium",
+"cap": 26240
+},
+"Panetolikos": {
+"voce": "Panetolikos F.C.",
+"stadio": "Panetolikos Stadium",
+"pagina": "Panetolikos Stadium",
+"cap": 7321
+},
+"OB": {
+"voce": "Odense Boldklub",
+"stadio": "Nature Energy Park",
+"pagina": "Odense Stadium",
+"cap": 15790
+},
+"Varaždin": {
+"voce": "NK Varaždin (2012)",
+"stadio": "Stadion Varteks",
+"pagina": "Stadion Varteks",
+"cap": 8818
+},
+"Slaven Belupo": {
+"voce": "NK Slaven Belupo",
+"stadio": "Gradski Stadion Ivan Kušek-Apaš",
+"pagina": "Gradski Stadion (Koprivnica)",
+"cap": 3134
+},
+"OFK Beograd": {
+"voce": "OFK Beograd",
+"stadio": "Omladinski Stadium",
+"pagina": "Omladinski Stadium",
+"cap": 10600
+},
+"Newell's Old Boys": {
+"voce": "Newell's Old Boys",
+"stadio": "Estadio Marcelo Bielsa",
+"pagina": "Estadio Marcelo Bielsa",
+"cap": 49000
+},
+"Nashville SC": {
+"voce": "Nashville SC",
+"stadio": "Geodis Park",
+"pagina": "Geodis Park",
+"cap": 30000
+},
+"New England Revolution": {
+"voce": "New England Revolution",
+"stadio": "Gillette Stadium",
+"pagina": "Gillette Stadium",
+"cap": 20000
+},
+"Philadelphia Union": {
+"voce": "Philadelphia Union",
+"stadio": "Subaru Park",
+"pagina": "Subaru Park",
+"cap": 18500
+},
+"Portland Timbers": {
+"voce": "Portland Timbers",
+"stadio": "Providence Park",
+"pagina": "Providence Park",
+"cap": 24686
+},
+"Orlando City": {
+"voce": "Orlando City SC",
+"stadio": "Inter.co Stadium",
+"pagina": "Inter.co Stadium",
+"cap": 24453
+},
+"New York City": {
+"voce": "New York City FC",
+"stadio": "Yankee Stadium",
+"pagina": "Yankee Stadium",
+"cap": 28743
+},
+"New York Red Bulls": {
+"voce": "New York Red Bulls",
+"stadio": "Sports Illustrated Stadium",
+"pagina": "Sports Illustrated Stadium",
+"cap": 25000
+},
+"Jong PSV": {
+"voce": "PSV Eindhoven",
+"stadio": "Philips Stadion",
+"pagina": "Philips Stadion",
+"cap": 35000
+},
+"Red Bull Bragantino": {
+"voce": "Red Bull Bragantino",
+"stadio": "Cícero de Souza Marques",
+"pagina": "Estádio Cícero de Souza Marques",
+"cap": 12000
+},
+"Corinthians": {
+"voce": "SC Corinthians Paulista",
+"stadio": "Neo Química Arena",
+"pagina": "Neo Química Arena",
+"cap": 48205
+},
+"Ravenna": {
+"voce": "Ravenna FC 1913",
+"stadio": "",
+"pagina": "",
+"cap": null
+},
+"Cosmos": {
+"voce": "S.S. Cosmos",
+"stadio": "Stadio Olimpico di San Marino",
+"pagina": "Stadio Olimpico di San Marino",
+"cap": 6664
+},
+"Juvenes/Dogana": {
+"voce": "S.S. Juvenes-Dogana",
+"stadio": "",
+"pagina": "",
+"cap": null
+},
+"Faetano": {
+"voce": "SC Faetano",
+"stadio": "Campo Sportivo Guido Della Valle",
+"pagina": "",
+"cap": 500
+},
+"Reading": {
+"voce": "Reading F.C.",
+"stadio": "Madejski Stadium",
+"pagina": "Madejski Stadium",
+"cap": 24161
+},
+"Rochdale": {
+"voce": "Rochdale A.F.C.",
+"stadio": "Spotland Stadium",
+"pagina": "Spotland Stadium",
+"cap": 10249
+},
+"Rotherham United": {
+"voce": "Rotherham United F.C.",
+"stadio": "New York Stadium",
+"pagina": "New York Stadium",
+"cap": 12021
+},
+"Real Madrid": {
+"voce": "Real Madrid CF",
+"stadio": "Bernabéu",
+"pagina": "Bernabéu (stadium)",
+"cap": 83186
+},
+"Real Betis": {
+"voce": "Real Betis",
+"stadio": "Estadio La Cartuja",
+"pagina": "Estadio La Cartuja",
+"cap": 70000
+},
+"Real Sociedad": {
+"voce": "Real Sociedad",
+"stadio": "Reale Arena",
+"pagina": "Anoeta Stadium",
+"cap": 40000
+},
+"Espanyol": {
+"voce": "RCD Espanyol",
+"stadio": "RCDE Stadium",
+"pagina": "RCDE Stadium",
+"cap": 40000
+},
+"Rayo Vallecano": {
+"voce": "Rayo Vallecano",
+"stadio": "Vallecas Stadium",
+"pagina": "Vallecas Stadium",
+"cap": 14708
+},
+"Racing Santander": {
+"voce": "Racing de Santander",
+"stadio": "El Sardinero",
+"pagina": "Campos de Sport de El Sardinero",
+"cap": 22222
+},
+"Celta Vigo": {
+"voce": "RC Celta de Vigo",
+"stadio": "Balaídos",
+"pagina": "Balaídos Stadium",
+"cap": 24870
+},
+"Mallorca": {
+"voce": "RCD Mallorca",
+"stadio": "Estadi Mallorca Son Moix",
+"pagina": "Estadi Mallorca Son Moix",
+"cap": 25736
+},
+"Valladolid": {
+"voce": "Real Valladolid",
+"stadio": "José Zorrilla Stadium",
+"pagina": "José Zorrilla Stadium",
+"cap": 27846
+},
+"Oviedo": {
+"voce": "Real Oviedo",
+"stadio": "Estadio Carlos Tartiere",
+"pagina": "Estadio Carlos Tartiere",
+"cap": 30500
+},
+"Real Sociedad B": {
+"voce": "Real Sociedad",
+"stadio": "Reale Arena",
+"pagina": "Anoeta Stadium",
+"cap": 40000
+},
+"Celta Fortuna": {
+"voce": "RC Celta Fortuna",
+"stadio": "Balaídos",
+"pagina": "Balaídos",
+"cap": 24870
+},
+"SC Freiburg": {
+"voce": "SC Freiburg",
+"stadio": "Europa-Park Stadion",
+"pagina": "Europa-Park Stadion",
+"cap": 34700
+},
+"Rot-Weiss Essen": {
+"voce": "Rot-Weiss Essen",
+"stadio": "Stadion an der Hafenstraße",
+"pagina": "Stadion an der Hafenstraße",
+"cap": 20650
+},
+"Fortuna Köln": {
+"voce": "SC Fortuna Köln",
+"stadio": "Südstadion",
+"pagina": "Südstadion",
+"cap": 11748
+},
+"Lens": {
+"voce": "RC Lens",
+"stadio": "Stade Bollaert-Delelis",
+"pagina": "Stade Bollaert-Delelis",
+"cap": 38223
+},
+"Strasbourg": {
+"voce": "RC Strasbourg Alsace",
+"stadio": "Stade de la Meinau",
+"pagina": "Stade de la Meinau",
+"cap": 32300
+},
+"Red Star": {
+"voce": "Red Star FC",
+"stadio": "Stade Bauer",
+"pagina": "Stade Bauer",
+"cap": 5600
+},
+"Rodez": {
+"voce": "Rodez AF",
+"stadio": "Stade Paul-Lignon",
+"pagina": "Stade Paul-Lignon",
+"cap": 5955
+},
+"Benfica": {
+"voce": "S.L. Benfica",
+"stadio": "Estádio da Luz",
+"pagina": "Estádio da Luz",
+"cap": 68100
+},
+"Braga": {
+"voce": "S.C. Braga",
+"stadio": "Estádio Municipal de Braga",
+"pagina": "Estádio Municipal de Braga",
+"cap": 30286
+},
+"Rio Ave": {
+"voce": "Rio Ave F.C.",
+"stadio": "Estádio do Rio Ave FC",
+"pagina": "Estádio do Rio Ave FC",
+"cap": 5300
+},
+"Benfica B": {
+"voce": "S.L. Benfica",
+"stadio": "Estádio da Luz",
+"pagina": "Estádio da Luz",
+"cap": 68100
+},
+"Farense": {
+"voce": "S.C. Farense",
+"stadio": "Estádio de São Luís",
+"pagina": "Estádio de São Luís",
+"cap": 7000
+},
+"Torreense": {
+"voce": "S.C.U. Torreense",
+"stadio": "Estádio Manuel Marques",
+"pagina": "Estádio Manuel Marques",
+"cap": 2431
+},
+"Cambuur": {
+"voce": "SC Cambuur",
+"stadio": "Kooi Stadion",
+"pagina": "Kooi Stadion",
+"cap": 15000
+},
+"Union Saint-Gilloise": {
+"voce": "Royale Union Saint-Gilloise",
+"stadio": "Joseph Marien Stadium",
+"pagina": "Joseph Marien Stadium",
+"cap": 9400
+},
+"Anderlecht": {
+"voce": "RSC Anderlecht",
+"stadio": "Constant Vanden Stock – Lotto Park",
+"pagina": "Constant Vanden Stock Stadium",
+"cap": 22500
+},
+"Charleroi": {
+"voce": "Royal Charleroi SC",
+"stadio": "Stade du Pays de Charleroi",
+"pagina": "Stade du Pays de Charleroi",
+"cap": 15000
+},
+"Antwerp": {
+"voce": "Royal Antwerp FC",
+"stadio": "Bosuilstadion",
+"pagina": "Bosuilstadion",
+"cap": 21000
+},
+"Raków Częstochowa": {
+"voce": "Raków Częstochowa",
+"stadio": "Miejski Stadion Piłkarski Raków",
+"pagina": "Miejski Stadion Piłkarski Raków",
+"cap": 5500
+},
+"Radomiak Radom": {
+"voce": "Radomiak Radom",
+"stadio": "Stadion im. Braci Czachorów",
+"pagina": "Stadion im. Braci Czachorów",
+"cap": 14440
+},
+"Rosenborg": {
+"voce": "Rosenborg BK",
+"stadio": "Lerkendal Stadion",
+"pagina": "Lerkendal Stadion",
+"cap": 21426
+},
+"Austria Lustenau": {
+"voce": "SC Austria Lustenau",
+"stadio": "Planet Pure Stadion",
+"pagina": "Reichshofstadion",
+"cap": 5138
+},
+"Rangers": {
+"voce": "Rangers F.C.",
+"stadio": "Ibrox Stadium",
+"pagina": "Ibrox Stadium",
+"cap": 51700
+},
+"Randers": {
+"voce": "Randers FC",
+"stadio": "Cepheus Park Randers",
+"pagina": "Randers Stadium",
+"cap": 10300
+},
+"Stella Rossa": {
+"voce": "Red Star Belgrade",
+"stadio": "Rajko Mitić Stadium",
+"pagina": "Red Star Stadium",
+"cap": 51755
+},
+"Rosario Central": {
+"voce": "Rosario Central",
+"stadio": "Estadio Gigante de Arroyito",
+"pagina": "Estadio Gigante de Arroyito",
+"cap": 46955
+},
+"Racing Club": {
+"voce": "Racing Club de Avellaneda",
+"stadio": "Estadio Presidente Perón",
+"pagina": "El Cilindro",
+"cap": 55880
+},
+"Real Salt Lake": {
+"voce": "Real Salt Lake",
+"stadio": "America First Field",
+"pagina": "America First Field",
+"cap": 20213
+},
+"RKC Waalwijk": {
+"voce": "RKC Waalwijk",
+"stadio": "Mandemakers Stadion",
+"pagina": "Mandemakers Stadion",
+"cap": 7508
+},
+"Roda JC Kerkrade": {
+"voce": "Roda JC Kerkrade",
+"stadio": "Parkstad Limburg Stadion",
+"pagina": "Parkstad Limburg Stadion",
+"cap": 19979
+},
+"Vitesse": {
+"voce": "SBV Vitesse",
+"stadio": "GelreDome",
+"pagina": "GelreDome",
+"cap": 21248
+},
+"Palmeiras": {
+"voce": "SE Palmeiras",
+"stadio": "Nubank Parque",
+"pagina": "Nubank Parque",
+"cap": 43713
+},
+"Santos": {
+"voce": "Santos FC",
+"stadio": "Vila Belmiro",
+"pagina": "Estádio Urbano Caldeira",
+"cap": 16068
+},
+"Internacional": {
+"voce": "SC Internacional",
+"stadio": "Beira-Rio",
+"pagina": "Estádio Beira-Rio",
+"cap": 50128
+},
+"Lazio": {
+"voce": "SS Lazio",
+"stadio": "Stadio Olimpico",
+"pagina": "Stadio Olimpico",
+"cap": 70634
+},
+"Napoli": {
+"voce": "SSC Napoli",
+"stadio": "Stadio Diego Armando Maradona",
+"pagina": "Stadio Diego Armando Maradona",
+"cap": 54732
+},
+"Arezzo": {
+"voce": "SS Arezzo",
+"stadio": "Stadio Città di Arezzo",
+"pagina": "Stadio Città di Arezzo",
+"cap": 13128
+},
+"Juve Stabia": {
+"voce": "SS Juve Stabia",
+"stadio": "Stadio Romeo Menti",
+"pagina": "Stadio Romeo Menti (Castellammare di Stabia)",
+"cap": 7642
+},
+"Bari": {
+"voce": "SSC Bari",
+"stadio": "Stadio Comunale San Nicola",
+"pagina": "Stadio San Nicola",
+"cap": 58270
+},
+"Torres": {
+"voce": "SEF Torres 1903",
+"stadio": "Stadio Vanni Sanna",
+"pagina": "Stadio Vanni Sanna",
+"cap": 6145
+},
+"Tre Penne": {
+"voce": "SP Tre Penne",
+"stadio": "City of San Marino",
+"pagina": "City of San Marino",
+"cap": 1000
+},
+"La Fiorita": {
+"voce": "SP La Fiorita",
+"stadio": "Stadio Igor Crescentini",
+"pagina": "",
+"cap": 500
+},
+"Folgore": {
+"voce": "SS Folgore Falciano Calcio",
+"stadio": "",
+"pagina": "",
+"cap": null
+},
+"Pennarossa": {
+"voce": "SS Pennarossa",
+"stadio": "Chiesanuova",
+"pagina": "Chiesanuova",
+"cap": null,
+"visto": 1
+},
+"San Marino Academy U22": {
+"voce": "San Marino Academy (women)",
+"stadio": "Stadio di Acquaviva",
+"pagina": "Stadio di Acquaviva",
+"cap": 2000
+},
+"Cailungo": {
+"voce": "SP Cailungo",
+"stadio": "Campo Sportivo di Domagnano",
+"pagina": "",
+"cap": 500
+},
+"Murata": {
+"voce": "SS Murata",
+"stadio": "Stadio Fonte dell'Ovo",
+"pagina": "Campo sportivo di Fonte dell'Ovo",
+"cap": 600
+},
+"Sheffield United": {
+"voce": "Sheffield United F.C.",
+"stadio": "Bramall Lane",
+"pagina": "Bramall Lane",
+"cap": 32050
+},
+"Salford City": {
+"voce": "Salford City F.C.",
+"stadio": "Moor Lane",
+"pagina": "Moor Lane",
+"cap": 5108
+},
+"Sevilla": {
+"voce": "Sevilla FC",
+"stadio": "Estadio Ramón Sánchez-Pizjuán",
+"pagina": "Ramón Sánchez-Pizjuán Stadium",
+"cap": 42714
+},
+"Eibar": {
+"voce": "SD Eibar",
+"stadio": "Estadio Municipal de Ipurúa",
+"pagina": "Ipurua Municipal Stadium",
+"cap": 8164
+},
+"SV Elversberg": {
+"voce": "SV Elversberg",
+"stadio": "Ursapharm-Arena",
+"pagina": "Waldstadion an der Kaiserlinde",
+"cap": 14221
+},
+"Werder Bremen": {
+"voce": "SV Werder Bremen",
+"stadio": "Weserstadion",
+"pagina": "Weser-Stadion",
+"cap": 42100
+},
+"SC Paderborn": {
+"voce": "SC Paderborn 07",
+"stadio": "Home Deluxe Arena",
+"pagina": "Home Deluxe Arena",
+"cap": 15000
+},
+"Darmstadt 98": {
+"voce": "SV Darmstadt 98",
+"stadio": "Merck-Stadion am Böllenfalltor",
+"pagina": "Merck-Stadion am Böllenfalltor",
+"cap": 17810
+},
+"Wehen Wiesbaden": {
+"voce": "SV Wehen Wiesbaden",
+"stadio": "BRITA-Arena",
+"pagina": "BRITA-Arena",
+"cap": 13500
+},
+"Waldhof Mannheim": {
+"voce": "SV Waldhof Mannheim",
+"stadio": "Carl-Benz-Stadion",
+"pagina": "Carl-Benz-Stadion",
+"cap": 25667
+},
+"Preußen Münster": {
+"voce": "SC Preußen Münster",
+"stadio": "LVM-Preußenstadion",
+"pagina": "Preußenstadion",
+"cap": 15000
+},
+"SC Verl": {
+"voce": "SC Verl",
+"stadio": "Sportclub Arena",
+"pagina": "Sportclub Arena",
+"cap": 5207
+},
+"SV Meppen": {
+"voce": "SV Meppen",
+"stadio": "Hänsch-Arena",
+"pagina": "Hänsch-Arena",
+"cap": 13241
+},
+"Jahn Regensburg": {
+"voce": "SSV Jahn Regensburg",
+"stadio": "Jahnstadion Regensburg",
+"pagina": "Jahnstadion Regensburg",
+"cap": 15210
+},
+"Sonnenhof Großaspach": {
+"voce": "SG Sonnenhof Großaspach",
+"stadio": "WIRmachenDRUCK Arena",
+"pagina": "WIRmachenDRUCK Arena",
+"cap": 10001
+},
+"Heerenveen": {
+"voce": "SC Heerenveen",
+"stadio": "Abe Lenstra Stadion",
+"pagina": "Abe Lenstra Stadion",
+"cap": 26100
+},
+"Telstar": {
+"voce": "SC Telstar",
+"stadio": "BUKO Stadion",
+"pagina": "Sportpark Schoonenberg",
+"cap": 6000
+},
+"Samsunspor": {
+"voce": "Samsunspor",
+"stadio": "19 Mayıs Stadium",
+"pagina": "Samsun 19 Mayıs Stadium",
+"cap": 33919
+},
+"Zulte Waregem": {
+"voce": "SV Zulte Waregem",
+"stadio": "Regenboogstadion",
+"pagina": "Elindus Arena",
+"cap": 12250
+},
+"Beveren": {
+"voce": "SK Beveren",
+"stadio": "Freethiel Stadion",
+"pagina": "Freethiel Stadion",
+"cap": 8190
+},
+"Brann": {
+"voce": "SK Brann",
+"stadio": "Brann Stadion",
+"pagina": "Brann Stadion",
+"cap": 17950
+},
+"Sandefjord": {
+"voce": "Sandefjord Fotball",
+"stadio": "Jotun Arena",
+"pagina": "Sandefjord Arena",
+"cap": 6582
+},
+"Sarpsborg": {
+"voce": "Sarpsborg 08 FF",
+"stadio": "Sarpsborg Stadion",
+"pagina": "Sarpsborg Stadion",
+"cap": 8022
+},
+"Slavia Praha": {
+"voce": "SK Slavia Prague",
+"stadio": "Fortuna Arena",
+"pagina": "Fortuna Arena",
+"cap": 19370
+},
+"Sigma Olomouc": {
+"voce": "SK Sigma Olomouc",
+"stadio": "Andrův stadion",
+"pagina": "Andrův stadion",
+"cap": 12566
+},
+"Artis Brno": {
+"voce": "SK Artis Brno",
+"stadio": "Městský fotbalový stadion Srbská",
+"pagina": "Městský fotbalový stadion Srbská",
+"cap": 10200
+},
+"Rapid Wien": {
+"voce": "SK Rapid Wien",
+"stadio": "Allianz Stadion",
+"pagina": "Allianz Stadion",
+"cap": 28345
+},
+"Sturm Graz": {
+"voce": "SK Sturm Graz",
+"stadio": "Merkur Arena",
+"pagina": "Liebenauer Stadium",
+"cap": 16364
+},
+"Ried": {
+"voce": "SV Ried",
+"stadio": "BWT X Upper Austrian Arena",
+"pagina": "BWT X Upper Austrian Arena",
+"cap": 7680
+},
+"Altach": {
+"voce": "SC Rheindorf Altach",
+"stadio": "CASHPOINT Arena",
+"pagina": "Stadion Schnabelholz",
+"cap": 8500
+},
+"San Lorenzo": {
+"voce": "San Lorenzo de Almagro",
+"stadio": "Estadio Pedro Bidegain",
+"pagina": "Estadio Pedro Bidegain",
+"cap": 47964
+},
+"San Jose Earthquakes": {
+"voce": "San Jose Earthquakes",
+"stadio": "PayPal Park",
+"pagina": "PayPal Park",
+"cap": 18000
+},
+"Seattle Sounders": {
+"voce": "Seattle Sounders FC",
+"stadio": "Lumen Field",
+"pagina": "Lumen Field",
+"cap": 37722
+},
+"San Diego FC": {
+"voce": "San Diego FC",
+"stadio": "Snapdragon Stadium",
+"pagina": "Snapdragon Stadium",
+"cap": 35000
+},
+"São Paulo": {
+"voce": "São Paulo FC",
+"stadio": "MorumBIS",
+"pagina": "Estádio do Morumbi",
+"cap": 72039
+},
+"Sport": {
+"voce": "Sport Club do Recife",
+"stadio": "Ilha do Retiro",
+"pagina": "Estádio Ilha do Retiro",
+"cap": 27325
+},
+"São Bernardo": {
+"voce": "São Bernardo FC",
+"stadio": "1º de Maio",
+"pagina": "Estádio 1º de Maio (São Bernardo do Campo)",
+"cap": 12578
+},
+"Torino": {
+"voce": "Torino FC",
+"stadio": "Stadio Olimpico Grande Torino",
+"pagina": "Stadio Olimpico Grande Torino",
+"cap": 27958
+},
+"Avellino": {
+"voce": "US Avellino 1912",
+"stadio": "Stadio Partenio-Adriano Lombardi",
+"pagina": "Stadio Partenio-Adriano Lombardi",
+"cap": 26000
+},
+"Sampdoria": {
+"voce": "UC Sampdoria",
+"stadio": "Stadio Comunale Luigi Ferraris",
+"pagina": "Stadio Luigi Ferraris",
+"cap": 33205
+},
+"Catanzaro": {
+"voce": "US Catanzaro 1929",
+"stadio": "Stadio Nicola Ceravolo",
+"pagina": "Stadio Nicola Ceravolo",
+"cap": 14650
+},
+"Spezia": {
+"voce": "Spezia Calcio",
+"stadio": "Stadio Alberto Picco",
+"pagina": "Stadio Alberto Picco",
+"cap": 11466
+},
+"Tre Fiori": {
+"voce": "Tre Fiori FC",
+"stadio": "Fiorentino",
+"pagina": "Fiorentino",
+"cap": 1000
+},
+"Tottenham Hotspur": {
+"voce": "Tottenham Hotspur F.C.",
+"stadio": "Tottenham Hotspur Stadium",
+"pagina": "Tottenham Hotspur Stadium",
+"cap": 62850
+},
+"Sunderland": {
+"voce": "Sunderland A.F.C.",
+"stadio": "Stadium of Light",
+"pagina": "Stadium of Light",
+"cap": 48095
+},
+"Stoke City": {
+"voce": "Stoke City F.C.",
+"stadio": "bet365 Stadium",
+"pagina": "bet365 Stadium",
+"cap": 30089
+},
+"Southampton": {
+"voce": "Southampton F.C.",
+"stadio": "St Mary's Stadium",
+"pagina": "St Mary's Stadium",
+"cap": 32384
+},
+"Swansea City": {
+"voce": "Swansea City A.F.C.",
+"stadio": "Swansea.com Stadium",
+"pagina": "Swansea.com Stadium",
+"cap": 21000
+},
+"Stockport County": {
+"voce": "Stockport County F.C.",
+"stadio": "Edgeley Park",
+"pagina": "Edgeley Park",
+"cap": 10852
+},
+"Sheffield Wednesday": {
+"voce": "Sheffield Wednesday F.C.",
+"stadio": "Hillsborough Stadium",
+"pagina": "Hillsborough Stadium",
+"cap": 39732
+},
+"Stevenage": {
+"voce": "Stevenage F.C.",
+"stadio": "Broadhall Way",
+"pagina": "Broadhall Way",
+"cap": 7318
+},
+"Tranmere Rovers": {
+"voce": "Tranmere Rovers F.C.",
+"stadio": "Prenton Park",
+"pagina": "Prenton Park",
+"cap": 16567
+},
+"Shrewsbury Town": {
+"voce": "Shrewsbury Town F.C.",
+"stadio": "New Meadow",
+"pagina": "New Meadow",
+"cap": 9875
+},
+"Swindon Town": {
+"voce": "Swindon Town F.C.",
+"stadio": "The County Ground",
+"pagina": "County Ground (Swindon)",
+"cap": 15728
+},
+"Almería": {
+"voce": "UD Almería",
+"stadio": "UD Almería Stadium",
+"pagina": "UD Almería Stadium",
+"cap": 18311
+},
+"Sporting Gijón": {
+"voce": "Sporting de Gijón",
+"stadio": "Estadio Municipal El Molinón – Enrique Castro \"Quini\"",
+"pagina": "El Molinón",
+"cap": 29371
+},
+"Las Palmas": {
+"voce": "UD Las Palmas",
+"stadio": "Estadio Gran Canaria",
+"pagina": "Estadio Gran Canaria",
+"cap": 32400
+},
+"TSG Hoffenheim": {
+"voce": "TSG 1899 Hoffenheim",
+"stadio": "SNP Arena",
+"pagina": "Rhein-Neckar-Arena",
+"cap": 30150
+},
+"Greuther Fürth": {
+"voce": "SpVgg Greuther Fürth",
+"stadio": "Sportpark Ronhof {{!}} Thomas Sommer",
+"pagina": "Sportpark Ronhof Thomas Sommer",
+"cap": 16626
+},
+"TSG Hoffenheim II": {
+"voce": "TSG 1899 Hoffenheim II",
+"stadio": "Dietmar-Hopp-Stadion",
+"pagina": "Dietmar-Hopp-Stadion",
+"cap": 6350
+},
+"TSV Havelse": {
+"voce": "TSV Havelse",
+"stadio": "Eilenriedestadion",
+"pagina": "Eilenriedestadion",
+"cap": 5001
+},
+"Rennes": {
+"voce": "Stade Rennais FC",
+"stadio": "Roazhon Park",
+"pagina": "Roazhon Park",
+"cap": 29778
+},
+"Brest": {
+"voce": "Stade Brestois 29",
+"stadio": "Stade Francis-Le Blé",
+"pagina": "Stade Francis-Le Blé",
+"cap": 15220
+},
+"Toulouse": {
+"voce": "Toulouse FC",
+"stadio": "Stadium de Toulouse",
+"pagina": "Stadium de Toulouse",
+"cap": 33150
+},
+"Reims": {
+"voce": "Stade de Reims",
+"stadio": "Stade Auguste-Delaune",
+"pagina": "Stade Auguste-Delaune",
+"cap": 21029
+},
+"Boulogne": {
+"voce": "US Boulogne",
+"stadio": "Stade de la Libération",
+"pagina": "Stade de la Libération",
+"cap": 9534
+},
+"Laval": {
+"voce": "Stade Lavallois",
+"stadio": "Stade Francis Le Basser",
+"pagina": "Stade Francis Le Basser",
+"cap": 11107
+},
+"Sporting CP": {
+"voce": "Sporting CP",
+"stadio": "Estádio José Alvalade",
+"pagina": "Estádio José Alvalade",
+"cap": 52707
+},
+"Sporting CP B": {
+"voce": "Sporting CP",
+"stadio": "Estádio José Alvalade",
+"pagina": "Estádio José Alvalade",
+"cap": 52707
+},
+"União de Leiria": {
+"voce": "U.D. Leiria",
+"stadio": "Estádio Dr. Magalhães Pessoa",
+"pagina": "Estádio Dr. Magalhães Pessoa",
+"cap": 23888
+},
+"Sparta Rotterdam": {
+"voce": "Sparta Rotterdam",
+"stadio": "Sparta Stadion",
+"pagina": "Sparta Stadion Het Kasteel",
+"cap": 11026
+},
+"Trabzonspor": {
+"voce": "Trabzonspor",
+"stadio": "Papara Park",
+"pagina": "Şenol Güneş Sports Complex",
+"cap": 41131
+},
+"Standard Liège": {
+"voce": "Standard Liège",
+"stadio": "Stade Maurice Dufrasne",
+"pagina": "Stade Maurice Dufrasne",
+"cap": 27670
+},
+"Sint-Truiden": {
+"voce": "Sint-Truidense VV",
+"stadio": "Stayen",
+"pagina": "Stayen",
+"cap": 14600
+},
+"Tromsø": {
+"voce": "Tromsø IL",
+"stadio": "Romssa Arena",
+"pagina": "Romssa Arena",
+"cap": 6691
+},
+"Hartberg": {
+"voce": "TSV Hartberg",
+"stadio": "Profertil Arena Hartberg",
+"pagina": "Stadion Hartberg",
+"cap": 5024
+},
+"St Johnstone": {
+"voce": "St Johnstone F.C.",
+"stadio": "McDiarmid Park",
+"pagina": "McDiarmid Park",
+"cap": null,
+"visto": 1
+},
+"St Mirren": {
+"voce": "St Mirren F.C.",
+"stadio": "St Mirren Park",
+"pagina": "St Mirren Park",
+"cap": 8000
+},
+"Silkeborg": {
+"voce": "Silkeborg IF",
+"stadio": "JYSK Park",
+"pagina": "JYSK Park",
+"cap": 10000
+},
+"Sønderjyske": {
+"voce": "Sønderjyske Fodbold",
+"stadio": "Sydbank Park",
+"pagina": "Haderslev Football Stadium",
+"cap": 10000
+},
+"Talleres": {
+"voce": "Talleres de Córdoba",
+"stadio": "Estadio Mario Alberto Kempes",
+"pagina": "Estadio Mario Alberto Kempes",
+"cap": 57000
+},
+"St. Louis City": {
+"voce": "St. Louis City SC",
+"stadio": "Energizer Park",
+"pagina": "Energizer Park",
+"cap": 22423
+},
+"Toronto FC": {
+"voce": "Toronto FC",
+"stadio": "BMO Field",
+"pagina": "BMO Field",
+"cap": 28351
+},
+"Sporting Kansas City": {
+"voce": "Sporting Kansas City",
+"stadio": "Sporting Park",
+"pagina": "Sporting Park",
+"cap": 18491
+},
+"TOP Oss": {
+"voce": "TOP Oss",
+"stadio": "Frans Heesen Stadion",
+"pagina": "Frans Heesen Stadion",
+"cap": 4561
+},
+"Vila Nova": {
+"voce": "Vila Nova Futebol Clube",
+"stadio": "Onésio Brasileiro Alvarenga",
+"pagina": "Estádio Onésio Brasileiro Alvarenga",
+"cap": 11788
+},
+"Sassuolo": {
+"voce": "US Sassuolo Calcio",
+"stadio": "Mapei Stadium – Città del Tricolore",
+"pagina": "Mapei Stadium – Città del Tricolore",
+"cap": 21584
+},
+"Lecce": {
+"voce": "US Lecce",
+"stadio": "Stadio Via del mare",
+"pagina": "Stadio Via del mare",
+"cap": 31533
+},
+"Udinese": {
+"voce": "Udinese Calcio",
+"stadio": "Bluenergy Stadium - Stadio Friuli",
+"pagina": "Stadio Friuli",
+"cap": 25132
+},
+"Venezia": {
+"voce": "Venezia FC",
+"stadio": "Stadio Pier Luigi Penzo",
+"pagina": "Stadio Pier Luigi Penzo",
+"cap": 12048
+},
+"Cremonese": {
+"voce": "US Cremonese",
+"stadio": "Stadio Giovanni Zini",
+"pagina": "Stadio Giovanni Zini",
+"cap": 15191
+},
+"Virtus Entella": {
+"voce": "Virtus Entella",
+"stadio": "Stadio Enrico Sannazzari",
+"pagina": "Stadio Comunale (Chiavari)",
+"cap": 5535
+},
+"Salernitana": {
+"voce": "US Salernitana 1919",
+"stadio": "Stadio Arechi",
+"pagina": "Stadio Arechi",
+"cap": 37800
+},
+"Livorno": {
+"voce": "US Livorno 1915",
+"stadio": "Armando Picchi",
+"pagina": "Stadio Armando Picchi",
+"cap": 14267
+},
+"Vis Pesaro": {
+"voce": "Vis Pesaro dal 1898",
+"stadio": "Stadio Tonino Benelli",
+"pagina": "Stadio Tonino Benelli",
+"cap": 4898
+},
+"Sambenedettese": {
+"voce": "US Sambenedettese",
+"stadio": "Stadio Riviera delle Palme",
+"pagina": "Stadio Riviera delle Palme",
+"cap": 13708
+},
+"Wolverhampton Wanderers": {
+"voce": "Wolverhampton Wanderers F.C.",
+"stadio": "Molineux Stadium",
+"pagina": "Molineux Stadium",
+"cap": 31750
+},
+"West Bromwich Albion": {
+"voce": "West Bromwich Albion F.C.",
+"stadio": "The Hawthorns",
+"pagina": "The Hawthorns",
+"cap": 26688
+},
+"West Ham United": {
+"voce": "West Ham United F.C.",
+"stadio": "London Stadium",
+"pagina": "London Stadium",
+"cap": 62500
+},
+"Wrexham": {
+"voce": "Wrexham A.F.C.",
+"stadio": "Racecourse Ground",
+"pagina": "Racecourse Ground",
+"cap": 10771
+},
+"Watford": {
+"voce": "Watford F.C.",
+"stadio": "Vicarage Road",
+"pagina": "Vicarage Road",
+"cap": 22200
+},
+"Wycombe Wanderers": {
+"voce": "Wycombe Wanderers F.C.",
+"stadio": "Adams Park",
+"pagina": "Adams Park",
+"cap": 9558
+},
+"Wigan Athletic": {
+"voce": "Wigan Athletic F.C.",
+"stadio": "Brick Community Stadium",
+"pagina": "Brick Community Stadium",
+"cap": 25138
+},
+"Walsall": {
+"voce": "Walsall F.C.",
+"stadio": "Bescot Stadium",
+"pagina": "Bescot Stadium",
+"cap": 11300
+},
+"York City": {
+"voce": "York City F.C.",
+"stadio": "York Community Stadium",
+"pagina": "York Community Stadium",
+"cap": 8500
+},
+"Villarreal": {
+"voce": "Villarreal CF",
+"stadio": "Estadio de la Cerámica",
+"pagina": "Estadio de la Cerámica",
+"cap": 23008
+},
+"Valencia": {
+"voce": "Valencia CF",
+"stadio": "Mestalla",
+"pagina": "Mestalla",
+"cap": 49430
+},
+"VfB Stuttgart": {
+"voce": "VfB Stuttgart",
+"stadio": "MHPArena",
+"pagina": "MHPArena",
+"cap": 60058
+},
+"VfL Wolfsburg": {
+"voce": "VfL Wolfsburg",
+"stadio": "Volkswagen Arena",
+"pagina": "Volkswagen Arena",
+"cap": 30000
+},
+"VfL Bochum": {
+"voce": "VfL Bochum",
+"stadio": "Vonovia Ruhrstadion",
+"pagina": "Vonovia Ruhrstadion",
+"cap": 27599
+},
+"VfL Osnabrück": {
+"voce": "VfL Osnabrück",
+"stadio": "Stadion an der Bremer Brücke",
+"pagina": "Stadion an der Bremer Brücke",
+"cap": 15741
+},
+"VfB Stuttgart II": {
+"voce": "VfB Stuttgart II",
+"stadio": "WIRmachenDRUCK Arena",
+"pagina": "WIRmachenDRUCK Arena",
+"cap": 10001
+},
+"Dunkerque": {
+"voce": "USL Dunkerque",
+"stadio": "Stade Marcel-Tribut",
+"pagina": "Stade Marcel-Tribut",
+"cap": 4933
+},
+"Vitória Guimarães": {
+"voce": "Vitória S.C.",
+"stadio": "Estádio D. Afonso Henriques",
+"pagina": "Estádio D. Afonso Henriques",
+"cap": 30029
+},
+"Willem II": {
+"voce": "Willem II Tilburg",
+"stadio": "Koning Willem II Stadion",
+"pagina": "Koning Willem II Stadion",
+"cap": 15220
+},
+"Başakşehir": {
+"voce": "İstanbul Başakşehir F.K.",
+"stadio": "Başakşehir Fatih Terim Stadium",
+"pagina": "Başakşehir Fatih Terim Stadium",
+"cap": 17067
+},
+"Rizespor": {
+"voce": "Çaykur Rizespor",
+"stadio": "Rize City Stadium",
+"pagina": "Rize City Stadium",
+"cap": 14879
+},
+"Çorum": {
+"voce": "Çorum F.K.",
+"stadio": "Çorum City Stadium",
+"pagina": "Çorum City Stadium",
+"cap": 15000
+},
+"Zagłębie Lubin": {
+"voce": "Zagłębie Lubin",
+"stadio": "Zagłębie Lubin Stadium",
+"pagina": "Stadion Zagłębia Lubin",
+"cap": 16100
+},
+"Wisła Kraków": {
+"voce": "Wisła Kraków",
+"stadio": "Synerise Arena Kraków",
+"pagina": "Henryk Reyman Municipal Stadium",
+"cap": 33326
+},
+"Widzew Łódź": {
+"voce": "Widzew Łódź",
+"stadio": "Widzew Łódź Stadium",
+"pagina": "Widzew Łódź Stadium",
+"cap": 18018
+},
+"Wisła Płock": {
+"voce": "Wisła Płock",
+"stadio": "Kazimierz Górski Stadion",
+"pagina": "Kazimierz Górski Stadium",
+"cap": 15004
+},
+"Śląsk Wrocław": {
+"voce": "Śląsk Wrocław",
+"stadio": "Tarczyński Arena Wrocław",
+"pagina": "Wrocław Stadium",
+"cap": 45105
+},
+"Wieczysta Kraków": {
+"voce": "Wieczysta Kraków",
+"stadio": "Synerise Arena Kraków",
+"pagina": "Henryk Reyman Municipal Stadium",
+"cap": 1500
+},
+"Viking": {
+"voce": "Viking FK",
+"stadio": "Viking Stadion",
+"pagina": "Viking Stadion",
+"cap": 15900
+},
+"Vålerenga": {
+"voce": "Vålerenga Fotball",
+"stadio": "Intility Arena",
+"pagina": "Intility Arena",
+"cap": 16555
+},
+"Volos": {
+"voce": "Volos F.C.",
+"stadio": "Panthessaliko Stadium",
+"pagina": "Panthessaliko Stadium",
+"cap": 22700
+},
+"WSG Tirol": {
+"voce": "WSG Tirol",
+"stadio": "Tivoli Stadion Tirol",
+"pagina": "Tivoli Stadion Tirol",
+"cap": 16008
+},
+"Wolfsberger AC": {
+"voce": "Wolfsberger AC",
+"stadio": "Lavanttal-Arena",
+"pagina": "Lavanttal-Arena",
+"cap": 7300
+},
+"Viborg": {
+"voce": "Viborg FF",
+"stadio": "Energi Viborg Arena",
+"pagina": "Viborg Stadium",
+"cap": 10000
+},
+"Unión": {
+"voce": "Unión de Santa Fe",
+"stadio": "Estadio 15 de Abril",
+"pagina": "Estadio 15 de Abril",
+"cap": 29000
+},
+"Vancouver Whitecaps": {
+"voce": "Vancouver Whitecaps FC",
+"stadio": "BC Place",
+"pagina": "BC Place",
+"cap": 27695
+},
+"VVV-Venlo": {
+"voce": "VVV-Venlo",
+"stadio": "Seacon Stadion – De Koel",
+"pagina": "De Koel",
+"cap": 8000
+}
+}

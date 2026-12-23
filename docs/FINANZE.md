@@ -23,7 +23,8 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Cassa e stadio sono scritti nel
 
 ## Regole
 - Una cassa sola: quota fissa della società (secondo serie e blasone, già al netto degli stipendi e con la TV compresa) + stadio e merchandising + premi + cessioni - costi di gestione - acquisti - lavori - rata.
-- Stadio e merchandising circa metà delle entrate normali (Serie A tipica: quota 16 + stadio 15 - costi 6 = 25 milioni), cessioni e premi esclusi. L'incasso arriva dopo ogni gara in casa.
+- **Budget delle grandi alzati** (chiesto dall'utente il 23 dicembre 2026): con i valori di mercato la prima estate dell'Inter bastava per un titolare. Quota di riferimento 26 milioni in Serie A e 60 in Premier (erano 16 e 38), più distanza tra grandi e piccole, cassa iniziale 55% del budget annuo (era 40%). Serie B e sotto quasi invariate. I premi di campionato non seguono più la quota e restano quelli di prima.
+- Stadio e merchandising erano pensati per circa metà delle entrate normali: resta vero dalla Serie B in giù, per le grandi ora pesa di più la quota. Cessioni e premi esclusi. L'incasso arriva dopo ogni gara in casa.
 - Rientro di un lavoro riuscito: 1-2 stagioni. Il freno alla valanga sono i tifosi, che crescono piano con risultati, serie e blasone: i posti oltre i tifosi restano vuoti.
 - Qualità del posto da 1 a 5 stelle, ricavata dai pezzi; un prezzo per ogni qualità presente.
 - Prestito: uno alla volta, addebito settimanale fisso. In una stagione (interesse 5%) fino a metà del budget annuo, in due (10%) fino a un budget intero.
@@ -80,15 +81,17 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
 - Per ogni lega quota e prezzo dei biglietti si ricavano dal livello: una lega nuova non richiede dati.
 - Premi di campionato: primo = 31% della quota tipica della lega (Serie A 5 milioni, Serie B 0,8), 2° 70%, 3° 50%, 4° 40%, prima metà 20%, promossa almeno 80%. Coppa nazionale: vinta 30%, finale 12%, semifinale 5%.
 - Tifosi: +0,3% a vittoria, -0,25% a sconfitta; a fine stagione secondo le attese, promozione, titoli ed Europa, al massimo +20%.
-- Capienza di partenza: stimata dal blasone, tra 0,8 e 1,1 volte i tifosi, massimo 70 mila.
+- **Stadi veri** (chiesti dall'utente il 23 dicembre 2026): nome e capienza in `src/stadi.js`, 638 squadre, comprese quelle dei nove paesi in arrivo. Presi in blocco dai riquadri di Wikipedia in inglese (`studi/stadio/capienze.py`, poi `genera.js`); una ventina corretti o aggiunti a memoria, elencati in `genera.js`. Massimo iniziale 70 mila. Forma, sedili e copertura restano stimati dalla grandezza.
+- Senza dato (qualche club di San Marino, squadre B, neopromosse dalle serie non giocate): stima dal blasone, tra 0,8 e 1,1 volte i tifosi.
+- Tifosi di partenza: `blasone^0,75 x capienza^0,25`, dove «blasone» sono i tifosi stimati dal blasone.
+- Uno stadio troppo grande (Bari 58 mila posti) si mantiene e attira sponsor solo fino a 1,2 volte i tifosi, altrimenti rovinerebbe il club.
 - Se l'utente cambia squadra, cassa e stadio ripartono da quelli del club nuovo.
-- Budget annuo misurato (una stagione): Bologna 22 milioni, Lecce 12, Inter 53, Modena 3,4, Crewe 1,2, Tre Fiori 130 mila. Arsenal con titolo e Champions ha chiuso con 160 milioni in più: da tarare con il mercato.
+- Budget annuo previsto, con gli stadi veri e le quote alzate: Real 100 milioni, Inter 79, Juventus 66, Bologna 30, Lecce 17, Bari 4,5, Modena 4,2, Crewe 1,3, Tre Fiori 108 mila. In cassa all'inizio il 55%.
 
 ## Da risolvere
 - Oggi `invecchia` (`src/rosa.js`) fa crescere i giovani solo per età e caso: minuti e rendimento non contano.
 - Oggi `riallinea` (`src/rosa.js`) riporta ogni anno la rosa alla forza della squadra con cambi automatici. Per la squadra dell'utente va invertito: la forza deve venire dalla rosa, altrimenti gli acquisti si annullano. Da concordare con la sessione principale.
 - I 100 mila posti con i prezzi di prova rendono oltre 120 milioni l'anno, contro circa 14 di un club tipico di Serie A: abbassare i prezzi giusti dei top club o alzarne i costi di gestione.
-- Capienze vere dei club da raccogliere; per gli altri una stima da blasone e serie.
 - Entrate della Serie C e delle altre leghe: misurate solo Premier, Serie A, Serie B, League Two e San Marino.
 
 ## Ordine consigliato

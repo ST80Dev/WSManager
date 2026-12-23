@@ -106,7 +106,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .scorre .tutta .q,.scorre .tutta .l:not(.q),.scorre .tutta td.club{position:sticky;left:0;background:var(--surface);z-index:2}.scorre .tutta .q{min-width:62px;box-sizing:border-box}.scorre .tutta .l:not(.q),.scorre .tutta td.club{left:62px;border-right:1px solid var(--line)}.scorre .tutta thead .l,.scorre .tutta thead .l:not(.q){z-index:4;background:var(--surface-2)}.scorre .gru span{position:sticky;left:8px}
 @media(max-width:560px){.tutta td.q .lt{display:block;font-size:10px;line-height:11px}.tutta .naz{display:none}.scorre .tutta .q{min-width:48px;padding-inline:8px 2px}.scorre .tutta .l:not(.q),.scorre .tutta td.club{left:48px;padding-left:4px}.tutta td.club .stt{display:table;margin:1px 0 0}}
 /* stadio e finanze */
-.stp{margin:14px -16px 0;background:#9FB07C}.stv{display:block;width:100%;height:min(62vh,96vw)}.stv g[data-l]{cursor:pointer}
+.stt2{margin:14px 0 0;font:700 22px/1.15 var(--font-display);color:var(--fg);letter-spacing:.01em;text-transform:none}.stp{margin:8px -16px 0;background:#9FB07C}.stv{display:block;width:100%;height:min(62vh,96vw)}.stv g[data-l]{cursor:pointer}
 .stn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;margin:12px 0}.stn b{display:block;font:700 21px/1.15 var(--font-display)}.stn span{font-size:13px;color:var(--muted)}
 .stl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.stl button{min-height:44px}.stl button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .lavl{display:grid;gap:8px;margin-top:10px}.lavl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;font-size:15px}.lavl button:disabled{opacity:.6;cursor:default}.lavl small{font-weight:400;font-size:13px;color:var(--muted)}.lavl i{font-style:normal;text-align:right;color:var(--gold)}
@@ -350,6 +350,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 </script>
 <script>
 /*AGENDA*/
+/*STADI*/
 /*FINANZE*/
 /*STADIO_VISTA*/
 </script>
@@ -959,12 +960,12 @@ function stelleT(s){return '<span class="stel" role="img" aria-label="'+s+' stel
 function finDi(){Finanze.assicura(W,LEAGUES);return W.mio.fin}
 function nomeLav(x){return x.k==="x"?Finanze.EXTRA[x.v].n:Finanze.LATI[x.k].n+", "+{p:nInt(x.q)+" posti",s:"sedili",c:"copertura",r:"nuovo anello da "+nInt(x.q)+" posti"}[x.v]}
 function carStadio(c){
-  var F=finDi(),n=W.mio.n,L=LEAGUES[Carriera.trova(W,n).id],g=Finanze.gara(F,L,1),k=latoSt,x=k==="x",V=Finanze.lavori(W,k),u=F.ult,h,q=[];
+  var F=finDi(),n=W.mio.n,L=LEAGUES[Carriera.trova(W,n).id],g=Finanze.gara(F,L,1),k=latoSt,x=k==="x",V=Finanze.lavori(W,k),u=F.ult,h,q=[],Z=Finanze.vero(n);
   if(x)h='<h2>Extra</h2><p>Tabellone '+F.x.tab+' di 3 · negozi '+F.x.neg+' di 5 · suite '+10*F.x.sui+' di 40</p>';
   else{var l=F.l[k];h='<h2>'+Finanze.LATI[k].n+'</h2><p>'+(l.p?stelleT(Finanze.stelle(F,k))+' '+nInt(l.p)+' posti '+(l.s?"con sedili":"su gradoni")+', '+(l.c?"coperti":"scoperti")+(l.r>1?', '+l.r+' anelli':'')+'. '+(Finanze.chiuso(F,k)?'<b>Chiuso per lavori.</b>':'Previsto pieno al '+Math.round(100*Finanze.pieno(F,L,k,1))+'%.'):'Non ancora costruito.')+'</p>'}
   h+='<div class="lavl">'+V.map(function(v){var si=confSt===k+v.v;return '<button data-lav="'+v.v+'"'+(v.no?' disabled':'')+(si?' class="primary"':'')+'><span>'+(si?"Tocca ancora per confermare":v.v==="p"?"+"+nInt(v.q)+" posti":v.v==="r"?v.t+", +"+nInt(v.q)+" posti":v.t)+'</span><i'+(si?' style="color:inherit"':'')+'>'+(v.no==="Già al massimo"?"":Finanze.scrivi(v.c))+'</i><small'+(si?' style="color:inherit"':'')+'>'+(v.no||v.e)+'</small><small'+(si?' style="color:inherit"':'')+'>'+settim(v.w)+'</small></button>'}).join("")+(V.length?'':'<p>Qui è tutto costruito.</p>')+'</div>';
   Finanze.ORD.forEach(function(j){var s=Finanze.stelle(F,j);if(F.l[j].p&&q.indexOf(s)<0)q.push(s)});q.sort();
-  c.innerHTML='<div class="stp">'+StadioVista.disegna(F,L,Colori.di(n),x?"":k)+'</div>'
+  c.innerHTML='<h2 class="stt2">'+esc(Z?Z[0]:Finanze.posti(F)>3500?"Stadio comunale":"Campo sportivo")+'</h2><div class="stp">'+StadioVista.disegna(F,L,Colori.di(n),x?"":k,Z&&Z[0])+'</div>'
     +'<div class="stn">'+[[nInt(Finanze.posti(F)),"posti"],[nInt(F.T),"tifosi interessati"],[nInt(g.sp),"spettatori previsti"],[Finanze.scrivi(F.cassa),"in cassa"]].map(function(y){return '<div><b>'+y[0]+'</b><span>'+y[1]+'</span></div>'}).join("")+'</div>'
     +(F.lav.length?'<p><b>Lavori in corso:</b> '+F.lav.map(function(y){return nomeLav(y)+' ('+settim(y.r)+')'}).join("; ")+'.</p>':'')
     +'<div class="cols"><section class="card"><div class="stl" role="group" aria-label="Settori">'+Finanze.ORD.concat("x").map(function(j){return '<button data-lato="'+j+'" aria-pressed="'+(j===k)+'">'+(j==="x"?"Extra":Finanze.LATI[j].n)+'</button>'}).join("")+'</div>'+h+'</section>'
