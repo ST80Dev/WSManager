@@ -1,0 +1,28 @@
+Ivor Pandur|CRO|2000-03-25|P|||16 14 14 1 1 1 15 14|18|Goalkeeper|
+Liam Kelly|SCO|1996-01-23|P|||15 11 10 1 1 1 11 13|0|Goalkeeper|
+Fraser Lennox|SCO|2007-04-01|P|||11 10 9 1 1 1 12 10||inventato|R
+Emmanuel Fernandez|NGA|2001-07-17|D||C|1 15 11 9 9 14 18* 13|18 g1|Defender|
+Olwethu Makhanya|RSA|2004-04-30|D||C|1 15 11 9 7 15 16 13|17 g1|Defender|
+Ben Godfrey|ENG|1998-01-15|D||C|1 14 11 10 7 16 17 13|2+6|Centre-back|
+John Souttar|SCO|1996-09-25|D||C|1 16 15 10 7 10 16 14|0|Centre-back|
+Dujon Sterling|ENG|1999-10-24|D|C|DS|1 14 12 12 8 16 16 13|14+1|Right-back|
+Kosta Nedeljković|SRB|2005-12-16|D||D|1 13 12 12 8 17* 15 12|1+3|Right-back|
+Ross McCrorie|SCO|1998-03-18|D|C|D|1 14 11 11 9 13 16 14|0+3|Defender, defensive midfielder|
+James Penrice|SCO|1998-12-22|D|C|S|1 13 17 12 9 16 14 15|13+1|Left-back|
+Tuur Rommens|BEL|2003-03-26|D||S|1 14 12 12 7 16 14 12|6+5|Left-back|
+Nicolas Raskin|BEL|2001-02-23|C||C|1 17 17 15 12 14 15 18*|16 g4|Midfielder|S
+Dan Neil|ENG|2001-12-13|C||C|1 16 17 16 11 12 12 14|13+2 g1|Defensive midfielder|
+Tochi Chukwuani|DEN|2003-03-24|C||C|1 16 12 15 11 15 17 13|2+10 g1|Defensive midfielder|
+Cammy Devlin|AUS|1998-06-07|C||C|1 17 14 11 10 15 15 18*|4+3|Defensive midfielder|
+Vanja Dragojević|SRB|2006-01-11|C||C|1 16 16 13 9 12 15 12|1+3|Defensive midfielder|
+Findlay Curtis|SCO|2006-06-09|A|C|SD|1 8 12 16 11 16 11 12|5+12|Midfielder|
+Ryan Naderi|CZE|2003-07-10|A||C|1 7 11 12 18 16 17* 15|14+3 g11|Forward|
+Lawrence Shankland|SCO|1995-08-10|A||C|1 7 14 14 17* 10 16 17*|5+1 g3|Striker|
+Kevin Kelsy|VEN|2004-07-27|A||C|1 6 10 11 17 15 18 13|8+6 g5|Forward|
+Youssef Chermiti|POR|2004-05-24|A||C|1 6 11 12 17 15 17 12|1+1|Striker|
+Bojan Miovski|MKD|1999-06-24|A||C|1 6 12 13 16* 15 15 13|0+6 g1|Forward|
+Djeidi Gassama|MTN|2003-09-10|A|C|SD|1 7 12 16 14 18* 14 12|15+3 g1|Left winger|
+Badredine Bouanani|ALG|2004-12-08|A|C|DS|1 7 16 16* 15 15 9 12|8+5 g2|Right-winger|
+Kim Min-su|KOR|2006-01-19|A|C|SD|1 8 14 16 14 15 11 14|14+2 g2|Winger, attacking midfielder|
+Daisuke Yokota|JPN|2000-06-15|A|C|DS|1 8 12 17 12 16* 11 13|1+3|Right winger|
+Ross McCausland|NIR|2003-05-12|A||DS|1 7 11 16 11 17 11 12|0||

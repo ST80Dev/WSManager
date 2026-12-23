@@ -1,0 +1,29 @@
+Stefan Ortega|GER|1992-11-06|P|||16 16 16* 1 1 1 14 14|14|Goalkeeper|
+Balša Popović|MNE|2000-06-10|P|||15 10 9 1 1 1 16 11||Goalkeeper|
+Dimitrios Stournaras|GRE|2001-05-30|P|||12 10 9 1 1 1 13 10||Goalkeeper|R
+Panagiotis Retsos|GRE|1998-08-09|D|C|CD|1 17 14 12 9 14 16 16*|10+1 g1|Centre-back|
+Lorenzo Pirola|ITA|2002-02-20|D||C|1 17 14 11 9 12 17 13|12+1|Centre-back|
+David Carmo|ANG|1999-07-19|D||C|1 17 13 11 8 12 17* 11|2+2 g1|Centre-back|
+Zinedin Smajlović|BIH|2003-12-20|D||C|1 15 11 9 6 13 16 11|4+1|Centre-back|
+Manolis Saliakas|GRE|1996-09-12|D|C|D|1 15 15 13 10 16 15 14|7+1 g1|Right-back|
+Marcus Holmgren Pedersen|NOR|2000-07-16|D|C|DS|1 15 14 12 9 17* 15 12|6+2|Right-back, right wing-back|
+Nair Tiknizyan|ARM|1999-05-12|D|C|S|1 16 17 14 11 16 12 12|11+1|Left-back|
+Bruno Onyemaechi|NGA|1999-04-03|D|C|S|1 15 12 12 8 16* 16 12|3+3|Left-back|
+Remo Freuler|SUI|1992-04-15|C||C|1 18 18 16 12 11 14 17*|10+3|Defensive midfielder|
+Santiago Hezze|ARG|2001-10-22|C||C|1 17* 17 15 9 15 16 15|5+6|Defensive midfielder|
+Gustavo Puerta|COL|2003-07-23|C||C|1 17 15 15 11 15 15 14|6+1|Central midfielder|
+Gustavo Sá|POR|2004-11-11|C|A|C|1 12 17 17 14 15 15 13|5+7|Attacking midfielder|
+Lorenzo Scipioni|ARG|2004-11-24|C|D|CD|1 15 15 16 11 16 12 12|5+1 g1|Midfielder|
+Chiquinho|POR|1995-07-19|C|A|C|1 13 16* 18 17 13 13 13|7+2 g1|Attacking midfielder|
+Kostas Fortounis|GRE|1992-10-16|A|C|CS|1 7 17* 17* 17 11 9 14|9+3 g2|Attacking midfielder, Winger|
+Yusuf Yazıcı|TUR|1997-01-29|C|A|C|1 10 18 18 16* 12 14 10||Attacking midfielder, Second striker|
+Theofanis Bakoulas|GRE|2005-01-04|C||C|1 15 14 12 9 12 13 11||Defensive midfielder|
+Gelson Martins|POR|1995-05-11|A|C|DS|1 8 15 17 14 18* 10 12|1+12 g1|Winger|
+Jota Silva|POR|1999-08-01|A|C|SD|1 10 15 15 16 16 15 16*|11+2 g8|Winger|
+Leon Bailey|JAM|1997-08-09|A|C|DS|1 7 15 17 16 18* 10 12|1+3 g3|Right winger|S
+Joel Roca|ESP|2005-06-07|A|C|SD|1 8 15 16 14 16 11 12|8+3 g2|Winger|
+Ayoub El Kaabi|MAR|1993-06-25|A||C|1 7 11 15 18* 16 16 18*|3|Striker|S
+Armando González|MEX|2003-04-20|A||C|1 7 14 14 16* 15 16 15|4+7 g4|Forward|
+Roman Yaremchuk|UKR|1995-11-27|A||C|1 6 12 14 17 14 17 12|2+3|Striker|
+Marius Mouandilmadji|CHA|1998-01-22|A||C|1 6 10 10 18 15 17* 12|5+4 g4|Striker|
+Stelios Karydis|GRE|2008-03-01|A|C|S|1 5 10 13 12 17 10 9||inventato|

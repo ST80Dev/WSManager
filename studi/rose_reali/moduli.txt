@@ -128,3 +128,8 @@ Racing Club|ARG_1|4-3-3|5 4
 Inter Miami|USA_1|4-3-3|21 19
 LAFC|USA_1|4-3-3|19 4
 LA Galaxy|USA_1|4-3-3|24 11
+Olympiacos|GRE_1|4-3-3|17 5
+AEK Athens|GRE_1|4-3-3|16 5
+Panathinaikos|GRE_1|4-3-3|18 5
+Celtic|SCO_1|4-3-3|15 7
+Rangers|SCO_1|4-3-3|12 12
