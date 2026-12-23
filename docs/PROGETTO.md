@@ -238,8 +238,8 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Punto di partenza (dicembre 2026)**: la pagina si apre sulla Home (Allena una squadra / Continua / Campionati). La scelta va per nazione, serie e squadra, con forza e obiettivo della società prima di confermare. Se una storia è già cominciata la carriera parte da una nuova, e la vecchia si perde solo alla conferma.
 
 ### Finanze e stadio — PRIMA PARTE FATTA (23 dicembre 2026, `src/finanze.js`, `src/stadio_vista.js`, dettagli in `docs/FINANZE.md`)
-- **Deciso dall'utente**: una cassa sola, stadio e negozi come leva principale, niente stipendi da gestire. Schede Stadio (lavori, biglietti, disegno) e Finanze (cassa, prestito) nella Carriera.
-- Manca il mercato: per ora la cassa serve solo allo stadio.
+- **Deciso dall'utente**: una cassa sola, niente stipendi da gestire; lo stadio conta ma non è l'entrata predominante, perché la manutenzione cresce con la grandezza. Schede Stadio (lavori, biglietti, disegno) e Finanze (cassa, prestito) nella Carriera.
+- La cassa serve per il mercato (`src/affari.js`, `docs/MERCATO.md`) e per lo stadio.
 
 ### Regole di fondo
 - **Chi non fa niente peggiora**: lasciare andare le cose fa perdere forza alla squadra.
