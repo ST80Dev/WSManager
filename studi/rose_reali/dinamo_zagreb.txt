@@ -1,0 +1,29 @@
+Dominik Kotarski|CRO|2000-02-10|P|||16 15 12 1 1 1 16 14|3|Goalkeeper|
+Ivan Nevistić|CRO|1998-07-31|P|||15 15 10 1 1 1 14 13||Goalkeeper|
+Danijel Zagorac|CRO|1987-02-07|P|||13 12 10 1 1 1 12 17||Goalkeeper|R
+Scott McKenna|SCO|1996-11-12|D||C|1 17 11 9 9 11 17* 16||Defender|
+Sergi Domínguez|ESP|2005-04-01|D||C|1 16 15* 13 8 14 14 14||Centre-back|
+Niko Galešić|CRO|2001-03-26|D||C|1 15 12 10 8 14 16 14||Defender|
+Stjepan Radeljić|BIH|1997-09-05|D||C|1 15 11 9 7 9 17 15||Centre-back|
+Moris Valinčić|CRO|2002-11-17|D|C|D|1 14 15 13 9 16 14 14||Right-back|
+Paul Tabinas|PHI|2002-07-05|D||D|1 13 12 11 7 17 13 13||Right-back|
+Bruno Goda|CRO|1998-04-17|D|C|S|1 14 14 12 9 16 14 14||Left-back|
+Matteo Pérez Vinlöf|SWE|2005-12-18|D|C|S|1 15 15 13 8 16* 12 13||Left-back|
+Josip Mišić|CRO|1994-06-28|C||C|1 17 17* 17 15 9 15 17*||Defensive midfielder|S
+Miha Zajc|SVN|1994-07-01|C|A|C|1 11 18 18 18 12 13 14||Midfielder|
+Kirill Kravtsov|RUS|2002-06-14|C||C|1 17 16 12 9 12 16 14||Defensive midfielder|
+Robert Mudražija|CRO|1997-05-05|C||C|1 15 15 15 11 12 14 15||Midfielder|
+Luka Stojković|CRO|2003-10-28|C|A|C|1 11 18 16* 18 16 13 15||Attacking midfielder|
+Lukas Kačavenda|CRO|2003-03-02|C|A|C|1 11 17 16* 17 16 12 12||Attacking midfielder|
+Sven Šunta|SVN|2007-05-07|C|A|C|1 8 16 17 11 15 10 11||Attacking midfielder|
+Luka Ivanušec|CRO|1998-11-26|A|C|SD|1 9 16 17* 14 15 10 14||Winger, attacking midfielder|
+Arbër Hoxha|ALB|1998-10-06|A|C|SD|1 8 15 15 16 17* 12 14||Left winger|
+Dani Rodríguez|ESP|2005-08-09|A||DS|1 6 16 16* 13 17* 9 13||Winger|
+Mislav Oršić|CRO|1992-12-29|A|C|SD|1 7 16 16 16* 11 11 15||Left winger|
+Mateo Lisica|CRO|2003-07-09|A|C|DS|1 8 12 16 15 16* 12 14||Winger|
+Iker Almena|ESP|2004-05-04|A|C|DS|1 7 15 16 12 16 10 13||Winger|
+Aleks Stojaković|SVN|2004-02-17|A|C|SD|1 7 12 16 12 17 11 12||Midfielder, winger, forward|
+Fran Topić|CRO|2004-03-20|A||SC|1 6 11 15 15 16 12 13||Forward|
+Noah Nsoki|FRA|2007-02-20|A||SD|1 5 11 16 11 16* 10 11||Winger|
+Dion Drena Beljo|CRO|2002-03-01|A||C|1 6 12 16 17* 16 17* 14|g16|Striker|S
+Smail Prevljak|BIH|1995-05-10|A||C|1 7 11 12 18 12 16 15||Forward|

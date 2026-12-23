@@ -1,0 +1,29 @@
+Christian Früchtl|GER|2000-01-28|P|||16 12 11 1 1 1 15 11||Goalkeeper|
+Christian Zawieschitzky|AUT|2007-05-02|P|||15 11 11 1 1 1 12 11||Goalkeeper|
+Lukas Ebner|AUT|2007-09-01|P|||12 9 9 1 1 1 12 9||inventato|R
+Kévin Boma|TOG|2002-11-20|D||C|1 16 12 10 8 14 17* 13||Centre-back|
+Tim Drexler|GER|2005-03-06|D||C|1 16 15 12 7 15 14 12||Defender|
+Leandro Morgalla|GER|2004-09-13|D||CD|1 15 12 11 7 14 15 13||Defender|
+Anrie Chase|JPN|2004-03-24|D||C|1 15 12 10 8 15 17* 12||Defender|
+John Mellberg|SWE|2006-07-30|D||CS|1 15 12 10 7 13 15 12||Centre-back, left-back|
+Valentin Zabransky|AUT|2007-02-02|D||C|1 14 11 10 6 13 14 12||centre-back|
+Stefan Lainer|AUT|1992-08-27|D||D|1 16 12 11 9 12 15 17*||Right-back|
+Nikolas Veratschnig|AUT|2003-01-24|D|C|D|1 14 16 13 12 17* 13 13||Midfielder|
+Frans Krätzig|GER|2003-01-14|D|C|S|1 13 18 14 13 16 14 13|||
+Dominik Schmid|SUI|1998-03-10|D|C|S|1 15 15 13 12 15 14 15||Left-back|
+Soumaïla Diabaté|MLI|2004-11-22|C||C|1 16 16 15 9 15 15 13||Midfielder|
+Umut Tohumcu|GER|2004-08-11|C||C|1 15 16 16 11 15 11 13||Midfielder|
+Abubakr Barry|GAM|2000-07-02|C||C|1 18 16 12 10 15 16* 14||Midfielder|
+Bartosz Mazurek|POL|2007-01-03|C|A|C|1 10 17 18 16 16 11 12||Midfielder|
+Sōta Kitano|JPN|2004-08-13|C|A|C|1 11 18 17* 17 17 10 13||Attacking midfielder|
+Justin Omoregie|AUT|2003-09-21|C|D|CD|1 14 14 14 11 15 15 12||Defender, midfielder|
+Johannes Moser|AUT|2008-01-16|C|A|C|1 9 16 17 12 15 10 11||Attacking midfielder|
+Jesper Lindstrøm|DEN|2000-02-29|A|C|DS|1 8 15 17 16 17* 9 11||Attacking midfielder|S
+Yorbe Vertessen|BEL|2001-01-08|A|C|SD|1 7 14 16 16 17* 11 12||Forward, winger|
+Edmund Baidoo|GHA|2006-01-30|A|C|DS|1 6 14 16 15 18* 11 12||Winger|
+Gaoussou Diakité|MLI|2005-09-26|A||SD|1 6 13 17 12 16* 11 11||Forward|
+Damir Redzic|HUN|2003-03-23|A||C|1 6 11 12 16 15 15 12||Forward|
+Karim Konaté|CIV|2004-03-21|A||C|1 6 12 17 16* 17* 16 13||Forward|S
+Haris Tabaković|BIH|1994-06-20|A||C|1 6 14 15 17* 11 18* 15|g8|Forward|
+Enrique Aguilar|SUI|2007-01-27|A||C|1 5 11 13 13 16 12 10||Forward|
+Aboubacar Camara|BFA|2006-09-30|A||C|1 5 10 11 16 16* 12 10|||
