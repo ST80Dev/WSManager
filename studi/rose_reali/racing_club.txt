@@ -1,0 +1,24 @@
+Facundo Cambeses|ARG|1997-04-09|P|||16 14 14 1 1 1 15 14||Goalkeeper|
+Matías Tagliamonte|ARG|1998-02-19|P|||15 11 10 1 1 1 15 12||Goalkeeper|
+Bruno Salvatierra|ARG|2007-05-01|P|||11 10 8 1 1 1 12 10||inventato|R
+Marco Di Cesare|ARG|2002-01-30|D||C|1 16 12 10 9 14 16 14||Centre-back, Central midfielder|
+Nazareno Colombo|ARG|1999-03-20|D||C|1 16 14 11 7 12 15 13||Centre-back|
+Marcos Rojo|ARG|1990-03-20|D||CS|1 16 15 11 9 8 16 16*||Defender|
+Matías Pérez|ARG|1999-03-03|D||C|1 15 11 9 6 11 16 13||Centre-back|
+Gonzalo Escudero|ARG|2007-04-01|D||C|1 14 10 9 5 13 13 11||Central defender|
+Ezequiel Cannavo|ARG|2002-06-12|D|C|D|1 15 12 11 7 17 12 13||Right-back|
+Juan Barinaga|ARG|2000-10-10|D||D|1 13 13 11 7 16 14 12||Right-back|
+Alfonso Espino|URU|1992-01-05|D|C|S|1 15 14 12 8 14 14 17*||Left-back|
+Ignacio Rodríguez|ARG|2002-02-22|D|C|S|1 15 12 12 8 16 12 13||Midfielder|
+Matías Kranevitter|ARG|1993-05-21|C||C|1 17 18 14 7 9 13 15||Defensive midfielder|
+Leonel Pérez|ARG|2004-08-09|C||C|1 18 17 12 8 12 15 14||Defensive midfielder|
+Ulises Ortegoza|CHI|1997-04-19|C||C|1 15 17 15 11 12 12 14||Midfielder|
+Gastón Lodico|ARG|1998-05-28|C||C|1 12 17 16 12 12 12 13||Midfielder|
+Matías Zaracho|ARG|1998-03-10|C|A|CD|1 12 17 17 15 16 12 15||Attacking midfielder|
+Matko Miljevic|USA|2001-05-09|C|A|C|1 10 18 16* 17 14 12 11||Attacking midfielder|
+Valentín Carboni|ARG|2005-03-05|A|C|DC|1 7 16 16* 15 14 12 12||Attacking midfielder|
+Adrián Martínez|ARG|1992-07-02|A||C|1 7 11 14 17* 15 17* 17*||Forward|S
+Tomás Conechny|ARG|1998-03-30|A|C|SD|1 8 15 15 14 15 11 13||Winger, attacking midfielder|
+Duván Vergara|COL|1996-09-09|A|C|DS|1 6 13 16 14 16 11 12||Winger|
+Lautaro Díaz|ARG|1998-05-21|A||CS|1 7 11 12 15 17 14 14||Forward|
+Nahuel Quiroga|ARG|2008-03-01|A||C|1 5 10 11 12 15 12 10||inventato|

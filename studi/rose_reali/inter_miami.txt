@@ -1,0 +1,26 @@
+Dayne St. Clair|CAN|1997-05-09|P|||16 14 10 1 1 1 16 14||Goalkeeper|S
+Rocco Ríos Novo|ARG|2002-06-04|P|||13 12 10 1 1 1 14 15||Goalkeeper|L
+Luis Barraza|USA|1996-11-08|P|||12 9 8 1 1 1 12 14||Goalkeeper|L
+Micael|BRA|2000-08-12|D||C|1 15 12 9 6 13 16 13||Centre-back|S
+Maximiliano Falcón|URU|1997-05-01|D||C|1 15 11 9 6 13 15 15||Defender|S
+Gonzalo Luján|ARG|2001-04-27|D||CD|1 15 12 10 6 12 14 13||Defender|S
+Tyler Hall|USA|2006-02-05|D||C|1 9 10 9 5 12 13 13||Defender|L
+Fricio Caicedo|ECU|2008-04-17|D||C|1 9 10 10 5 13 13 13||Centre-back|L
+Facundo Mura|ARG|1999-03-23|D|C|D|1 13 16 13 9 18 13 13||Right-back|S
+Ian Fray|JAM|2002-08-31|D||DC|1 11 12 11 8 15 14 15||Defender|L
+Sergio Reguilón|ESP|1996-12-16|D|C|S|1 15 16 14 10 16 12 15||Left-back|S
+Casemiro|BRA|1992-02-23|C|D|C|1 19* 18 16 17 8 19* 19*||Defensive midfielder|S
+Rodrigo De Paul|ARG|1994-05-24|C||C|1 16 17* 18 16 12 16 18*||Midfielder|S
+Telasco Segovia|VEN|2003-04-02|C|A|C|1 10 17 18 16 15 11 13||Midfielder|S
+Yannick Bright|ITA|2001-09-03|C||C|1 13 15 12 7 16 16 16||Midfielder|L
+David Ayala|ARG|2002-07-26|C||C|1 16 16 13 8 13 13 13||Midfielder|S
+Matías Galarza|PAR|2002-02-11|C||C|1 15 15 12 11 15 16 13||Midfielder|S
+Santiago Morales|USA|2007-02-09|C|A|C|1 6 15 12 12 14 8 13||Midfielder|L
+Preston Plambeck|USA|2005-12-20|C||C|1 9 13 10 8 11 10 13||Midfielder|L
+Lionel Messi|ARG|1987-06-24|A||DC|1 7 20* 20* 20* 16* 16 20*|g26|Forward|S
+Luis Suárez|URU|1987-01-24|A||C|1 5 17 18 18* 6 16 19*||Striker|S
+Germán Berterame|MEX|1998-11-13|A||C|1 7 11 14 17 15 15 15||Striker|S
+Tadeo Allende|ARG|1999-02-20|A|C|DS|1 7 11 14 17 17* 14 14||Winger|S
+Mateo Silvetti|ARG|2006-01-14|A|C|SC|1 6 14 16 14 16 9 12||Winger, attacking midfielder, wide midfielder|S
+Riquelme Fillipi|BRA|2006-09-15|A||SD|1 5 11 14 14 16 9 14||Winger|L
+Dániel Pintér|USA|2007-06-06|A||SD|1 5 11 12 12 16 10 14||Winger|L

@@ -1,0 +1,28 @@
+Álvaro Montero|COL|1995-03-29|P|||17 12 10 1 1 1 16* 13||Goalkeeper|
+Leandro Brey|ARG|2002-09-21|P|||15 14 11 1 1 1 15 11||Goalkeeper|
+Javier García|ARG|1987-01-29|P|||13 11 7 1 1 1 12 15||Goalkeeper|R
+Lautaro Di Lollo|ARG|2004-03-10|D||C|1 17 12 10 7 13 16 13||Defender|
+Ayrton Costa|ARG|1999-07-12|D||C|1 16 11 10 6 15 16 12||Centre-back|
+Nicolás Figal|ARG|1994-04-03|D||C|1 15 12 10 8 15 15 13||Centre-back|
+Marco Pellegrino|ARG|2002-07-18|D||C|1 15 12 9 6 12 17 12||Centre-back|
+Lautaro Blanco|ARG|1999-02-19|D|C|S|1 15 17 13 9 17 12 13||Left-back|
+Leandro Lozano|URU|1998-12-19|D|C|D|1 14 15 12 8 17 14 13||Right-back|
+Dylan Gorosito|ARG|2006-02-03|D||D|1 13 16 12 7 17 12 11||Right-back|
+Malcom Braida|ARG|1997-05-17|D|C|S|1 12 15 12 9 17 15 13||Winger|
+Leandro Paredes|ARG|1994-06-29|C||C|1 17 19* 18 18 7 15 17*||Defensive midfielder|S
+Santiago Ascacíbar|ARG|1997-02-25|C||C|1 16* 16 15 12 14 16 17*||Defensive midfielder|
+Milton Delgado|ARG|2005-06-16|C||C|1 17 17 15 8 15 14 13||Defensive midfielder|
+Rodrigo Battaglia|ARG|1991-07-12|C|D|C|1 18 16 12 12 10 18 14||Defensive midfielder, centre-back|
+Tomás Belmonte|ARG|1998-05-27|C|A|C|1 13 16 13 16 13 16 12||Midfielder|
+Williams Alarcón|CHI|2000-11-29|C|A|C|1 12 17 15 15 12 12 11||Midfielder|
+Camilo Rey Domenech|ARG|2006-03-10|C||C|1 15 16 14 9 14 12 11||Midfielder|
+Carlos Palacios|CHI|2000-07-20|C|A|CS|1 10 18 17* 16 16 10 11||Midfielder|
+Tomás Aranda|ARG|2007-05-09|C|A|CS|1 10 18 17* 16 17 9 12||attacking midfielder, Winger|
+Alan Velasco|ARG|2002-07-27|A|C|S|1 7 15 16* 15 16 9 11||Winger|
+Sebastián Villa|COL|1996-05-19|A|C|SD|1 7 14 16 15 18* 13 11||Winger|
+Miguel Merentiel|URU|1996-02-24|A||C|1 8 11 14 17* 16 16 17*||Forward|S
+Milton Giménez|ARG|1996-08-12|A||C|1 6 12 12 18 12 16* 13||Striker|
+Adam Bareiro|PAR|1996-07-26|A||C|1 6 11 12 17 14 17 14||Forward|
+Enner Valencia|ECU|1989-11-04|A||CS|1 7 12 14 16* 15 15 16*||Forward, winger|
+Ángel Romero|PAR|1992-07-04|A|C|DS|1 8 15 15 15 11 11 13||Winger|
+Leonel Flores|ARG|2007-02-06|A||S|1 6 12 15 14 18 10 10||Forward|

@@ -1,0 +1,27 @@
+Santiago Beltrán|ARG|2004-10-04|P|||15 16 15 1 1 1 15 11||Goalkeeper|
+Ezequiel Centurión|ARG|1997-05-18|P|||16 12 8 1 1 1 11 10||Goalkeeper|
+Bautista Ledesma|ARG|2007-03-01|P|||11 10 9 1 1 1 13 8||inventato|R
+Nicolás Otamendi|ARG|1988-02-12|D||C|1 18 15 11 11 9 17 18*||Centre-back|S
+Lucas Martínez Quarta|ARG|1996-05-10|D||C|1 17 15* 13 11 14 14 13||Centre-back|
+Lautaro Rivero|ARG|2003-11-01|D||C|1 17 13 11 6 13 15 11||Centre-back|
+Tobías Ramírez|ARG|2006-11-11|D||C|1 15 10 9 5 13 15 10||Central defender|
+Juan Portillo|ARG|2000-05-18|D|C|C|1 17 11 10 8 12 15 12||Centre-back, Defensive midfielder|
+Gonzalo Montiel|ARG|1997-01-01|D|C|D|1 17 14 13 13 14 13 15*||Right-back|
+Giovanni González|URU|1994-09-20|D||D|1 16 11 10 6 13 14 12||Right-back, centre-back|
+Marcos Acuña|ARG|1991-10-28|D|C|S|1 16 16* 14 12 12 15 16*||Left back|
+Francisco Ortega|ARG|1999-03-19|D|C|S|1 15 14 12 9 16 14 11||Left-back|
+Aníbal Moreno|ARG|1999-05-13|C||C|1 17* 18 15 10 11 16 13||Midfielder|
+Mauro Arambarri|URU|1995-09-30|C||C|1 18 16 15 15 12 16 15*||Central midfielder|
+Fausto Vera|ARG|2000-03-26|C||C|1 17 17 15 12 12 15 12||Midfielder|
+Tomás Galván|ARG|2000-04-11|C|A|C|1 11 17 16 12 16 11 11||Midfielder|
+Thiago Almada|ARG|2001-04-26|C|A|CS|1 12 18 20* 18 17 12 14||Attacking midfielder, left midfielder|S
+Juan Cruz Meza|ARG|2008-03-14|C|A|C|1 10 17 16* 14 16 9 9||Attacking midfielder|
+Lautaro Pereyra|ARG|2008-03-28|C|A|C|1 9 16 15 12 16 9 9||Midfielder, Forward|
+Santiago Espíndola|ARG|2008-03-17|C||C|1 15 13 12 8 13 13 9||Defensive midfielder|
+Lucas Silva|ARG|2007-02-26|C||C|1 15 16 12 9 12 11 10||Midfielder|
+Tobías Andrada|ARG|2007-02-02|C|A|C|1 10 15 15 11 14 10 9||Midfielder|
+Sebastián Driussi|ARG|1996-02-09|A|C|C|1 7 15 18 16* 12 11 12||Attacking midfielder, forward|
+Lucas Beltrán|ARG|2001-03-29|A|C|C|1 9 15 16 16 14 14 14*||Forward, attacking midfielder|
+Ángel Correa|ARG|1995-03-09|A|C|CD|1 7 16 17* 16 15 12 14||Forward, right winger|S
+Rafael Santos Borré|COL|1995-09-15|A||C|1 8 12 14 16 15 14 15*||Forward|
+Agustín Ruberto|ARG|2006-01-14|A||C|1 5 10 12 16 14 13 10||Forward|

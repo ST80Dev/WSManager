@@ -1,0 +1,24 @@
+Hugo Lloris|FRA|1986-12-26|P|||17 15 8 1 1 1 14 18*|29|Goalkeeper|S
+Thomas Hasal|CAN|1999-07-09|P|||15 10 9 1 1 1 11 9|3|Goalkeeper|L
+Dylan Mercer|USA|2007-06-01|P|||11 9 8 1 1 1 12 8||inventato|L
+Ryan Porteous|SCO|1999-03-25|D||C|1 16 12 9 7 12 16 15|29|Centre back|S
+Eddie Segura|COL|1997-02-02|D||C|1 15 15 10 6 12 14 12|27 g1|Defender|L
+Nkosi Tafari|USA|1997-03-23|D||C|1 15 11 9 6 11 17 11|24|Defender|L
+Aaron Long|USA|1992-10-12|D||C|1 14 10 9 7 11 17 12|17|Center-back|L
+Yevhen Cheberko|UKR|1998-01-23|D||CS|1 15 14 10 6 13 14 11|19|Centre-back|L
+Sergi Palencia|ESP|1996-03-23|D|C|D|1 15 16 13 8 15 11 14|18 g1|Right-back|S
+Ryan Hollingshead|USA|1991-04-16|D|C|SD|1 13 13 12 11 15 15 13|26 g1|Right-back|L
+Ryan Raposo|CAN|1999-03-05|D|A|SD|1 12 12 12 9 17 12 10|15|Wingback, Winger|L
+Igor Jesus|BRA|2003-03-07|C||C|1 17 16 14 8 13 16 11|8|Defensive midfielder|L
+Mark Delgado|USA|1995-05-16|C||C|1 17 18 14 10 11 13 13|32 g2|Midfielder|L
+Timothy Tillman|USA|1999-01-04|C|A|C|1 12 16 16 12 15 15 13|19 g1|Midfielder|S
+Mathieu Choinière|CAN|1999-02-07|C||C|1 15 16 15 12 14 14 14|33 g2|Midfielder, right winger|S
+Leo Walta|FIN|2003-06-24|C|A|C|1 12 17 17 12 12 11 13|6 g2|Midfielder|S
+Jude Terry|USA|2008-10-08|C|A|C|1 9 13 16 12 16 10 9|12 g2|Midfielder|L
+Son Heung-min|KOR|1992-07-08|A|C|SC|1 8 18 17 18* 15 11 17*|31 g7|Forward|S
+Denis Bouanga|GAB|1994-11-11|A||SC|1 8 14 17 17* 18* 14 15|32 g18|Winger, forward|S
+Armindo Sieb|GER|2003-02-17|A||CS|1 7 12 15 15 16 11 12|11 g1||S
+Jeremy Ebobisse|USA|1997-02-14|A||C|1 6 11 12 17 12 16 10|16|Striker|L
+Jacob Shaffelburg|CAN|1999-11-26|A|C|S|1 8 15 14 15 17* 13 11|21|Winger|L
+Tyler Boyd|USA|1994-12-30|A|C|SD|1 7 13 16 13 16 12 10|28 g1|Winger|L
+Thayllon|BRA|2001-11-15|A||SD|1 6 11 16 11 17 9 8|1|Winger|L
