@@ -6415,12 +6415,12 @@ function legaElenchi(k,lista,f){
 }
 /* planisfero con lo zoom sull'Europa: si tocca una bandiera o il suo paese. Largo sul computer, ritagliato e più alto sul telefono: k = scala del mondo, x e y = spostamento, zx e zy = angolo dello zoom e zk = sua scala, f e fe = larghezza delle bandiere fuori e dentro lo zoom */
 var LARGO=window.matchMedia?matchMedia("(min-width:860px)"):{matches:false};
-function forma(){return LARGO.matches?{W:640,H:256,k:1,x:0,y:-20,zx:238,zy:4,zk:1,f:26,fe:15}:{W:360,H:264,k:.7232,x:-57.9,y:46,zx:124,zy:4,zk:.9,f:24,fe:14}}
+function forma(){return LARGO.matches?{W:640,H:256,k:1,x:0,y:-20,zx:238,zy:4,zk:1,f:24,fe:11}:{W:360,H:264,k:.7232,x:-57.9,y:46,zx:124,zy:4,zk:.9,f:22,fe:10}}
 function postoB(p,F){var q=Mappa.paesi[p];return q.e?[q.b[0]*F.zk+F.zx,q.b[1]*F.zk+F.zy]:[q.b[0]*F.k+F.x,q.b[1]*F.k+F.y]}
 function planisfero(paese){
   var M=Mappa,F=forma(),t="",e="",bt="",be="";
   Object.keys(M.paesi).forEach(function(p){if(!primaLega(p))return;var q=M.paesi[p],si=p===paese,w=q.e?F.fe:F.f,h=w*.75,c=postoB(p,F),x=(c[0]-w/2).toFixed(1),y=(c[1]-h/2).toFixed(1),a='<path d="'+q.d+'"'+(si?' class="si"':'')+'/>',
-    b='<g role="button" tabindex="0" data-mp="'+esc(p)+'" aria-label="'+esc(p)+'" aria-pressed="'+si+'"><title>'+esc(p)+'</title><rect x="'+(x-1.2)+'" y="'+(y-1.2)+'" width="'+(w+2.4)+'" height="'+(h+2.4)+'" rx="2.2"/>'
+    b='<g role="button" tabindex="0" data-mp="'+esc(p)+'" aria-label="'+esc(p)+'" aria-pressed="'+si+'"><title>'+esc(p)+'</title><rect x="'+(x-.8)+'" y="'+(y-.8)+'" width="'+(w+1.6)+'" height="'+(h+1.6)+'" rx="1.6"/>'
       +(FLAGS[p]||"").replace("<svg ",'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ').replace('class="flag" ',"")+'</g>';
     if(q.e){e+=a;be+=b}else{t+=a;bt+=b}});
   function riq(c){return '<rect class="'+c+'" width="'+M.Z.w+'" height="'+M.Z.h+'" rx="8"/>'}
