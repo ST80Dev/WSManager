@@ -80,15 +80,17 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
 - Per ogni lega quota e prezzo dei biglietti si ricavano dal livello: una lega nuova non richiede dati.
 - Premi di campionato: primo = 31% della quota tipica della lega (Serie A 5 milioni, Serie B 0,8), 2° 70%, 3° 50%, 4° 40%, prima metà 20%, promossa almeno 80%. Coppa nazionale: vinta 30%, finale 12%, semifinale 5%.
 - Tifosi: +0,3% a vittoria, -0,25% a sconfitta; a fine stagione secondo le attese, promozione, titoli ed Europa, al massimo +20%.
-- Capienza di partenza: stimata dal blasone, tra 0,8 e 1,1 volte i tifosi, massimo 70 mila.
+- **Stadi veri** (chiesti dall'utente il 23 dicembre 2026): nome e capienza in `src/stadi.js`, 638 squadre, comprese quelle dei nove paesi in arrivo. Presi in blocco dai riquadri di Wikipedia in inglese (`studi/stadio/capienze.py`, poi `genera.js`); una ventina corretti o aggiunti a memoria, elencati in `genera.js`. Massimo iniziale 70 mila. Forma, sedili e copertura restano stimati dalla grandezza.
+- Senza dato (qualche club di San Marino, squadre B, neopromosse dalle serie non giocate): stima dal blasone, tra 0,8 e 1,1 volte i tifosi.
+- Tifosi di partenza: `blasone^0,75 x capienza^0,25`, dove «blasone» sono i tifosi stimati dal blasone.
+- Uno stadio troppo grande (Bari 58 mila posti) si mantiene e attira sponsor solo fino a 1,2 volte i tifosi, altrimenti rovinerebbe il club.
 - Se l'utente cambia squadra, cassa e stadio ripartono da quelli del club nuovo.
-- Budget annuo misurato (una stagione): Bologna 22 milioni, Lecce 12, Inter 53, Modena 3,4, Crewe 1,2, Tre Fiori 130 mila. Arsenal con titolo e Champions ha chiuso con 160 milioni in più: da tarare con il mercato.
+- Budget annuo previsto: Bologna 24 milioni, Lecce 15, Inter 57, Juventus 43, Modena e Bari 4,3, Crewe 1,3, Tre Fiori 108 mila (con gli stadi veri). Arsenal con titolo e Champions ha chiuso con 160 milioni in più: da tarare con il mercato.
 
 ## Da risolvere
 - Oggi `invecchia` (`src/rosa.js`) fa crescere i giovani solo per età e caso: minuti e rendimento non contano.
 - Oggi `riallinea` (`src/rosa.js`) riporta ogni anno la rosa alla forza della squadra con cambi automatici. Per la squadra dell'utente va invertito: la forza deve venire dalla rosa, altrimenti gli acquisti si annullano. Da concordare con la sessione principale.
 - I 100 mila posti con i prezzi di prova rendono oltre 120 milioni l'anno, contro circa 14 di un club tipico di Serie A: abbassare i prezzi giusti dei top club o alzarne i costi di gestione.
-- Capienze vere dei club da raccogliere; per gli altri una stima da blasone e serie.
 - Entrate della Serie C e delle altre leghe: misurate solo Premier, Serie A, Serie B, League Two e San Marino.
 
 ## Ordine consigliato
