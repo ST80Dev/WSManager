@@ -5450,12 +5450,12 @@ function incrisi(W,LEGHE){
   var o=[];Object.keys(W.leghe).forEach(function(id){rendimento(W,LEGHE,id,0,W.sett).forEach(function(x,i){if(x.g>=7&&zeta(x)<-1.4&&!World.RISERVE[W.leghe[id].teams[i].n])o.push({n:W.leghe[id].teams[i].n,id:id,p:presti(W.leghe[id].teams[i])})})});return o;
 }
 /* ---- fascia bassa: club di prestigio sotto BASSO ---- (chiesto dall'utente il 23 dicembre 2026)
-   Tra i campionati piccoli gli allenatori girano di più: bastano una stagione discreta, si guarda fino a SALTO punti sopra il proprio club e anche un po' sotto, e si preferisce chi viene da un altro campionato */
-var BASSO=24,SALTO=11;
+   Tra i campionati piccoli gli allenatori girano di più: bastano una stagione discreta, si guarda fino a 15 punti sopra (salto: 11 per i più grandi della fascia) il proprio club e anche un po' sotto, e si preferisce chi viene da un altro campionato */
+var BASSO=24;function salto(mio){return tra(mio,[8,BASSO],[15,11])}
 function interessi(W,LEGHE,q,z){
   var M=W.mio,A=M.man,s=W.sett;if(s<12||s>ULTIMA_OFF||s-A.da<FERMO)return[];
   var r=World.gen(W,"interessi",s,M.n),mio=presti(W.leghe[q.id].teams[q.i]);if(r()>lim(.27+.09*z+.012*(A.fama-mio),.05,.7))return[];
-  return scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&A.no.indexOf(c.n)<0&&c.p>=Math.min(A.fama,mio)-7&&c.p<=Math.max(A.fama+11,mio<BASSO&&z>0?mio+SALTO:0)}),q.id,mio,r,r()<.2?2:1,mio<BASSO);
+  return scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&A.no.indexOf(c.n)<0&&c.p>=Math.min(A.fama,mio)-7&&c.p<=Math.max(A.fama+11,mio<BASSO&&z>0?mio+salto(mio):0)}),q.id,mio,r,r()<.2?2:1,mio<BASSO);
 }
 /* fuori = vero: prima i club di altri campionati */
 function scelti(l,id,mio,r,n,fuori){
@@ -5482,7 +5482,7 @@ function estate(W,peggio,ok){
   var M=W.mio,A=M.man,q=Agenda.trova(W,M.n),mio=presti(W.leghe[q.id].teams[q.i]),r=World.gen(W,"offerte"),p=ok&&peggio>.8?.85:ok&&A.fama>mio+4?.5:.08;
   if(mio<BASSO){ /* una buona stagione basta quasi sempre, una così così spesso, una cattiva di rado */
     if(r()>(ok&&peggio>.6?.95:ok||peggio>.45?.7:.25))return[];
-    var l=tutti(W,M.n),su=scelti(l.filter(function(c){return c.p>mio&&c.p<=Math.max(A.fama+7,mio+(ok?SALTO:SALTO/2))}),q.id,101,r,ok&&peggio>.6?2:1,1),giu=scelti(l.filter(function(c){return c.p<=mio&&c.p>=mio-10}),q.id,101,r,1,1);
+    var l=tutti(W,M.n),su=scelti(l.filter(function(c){return c.p>mio&&c.p<=Math.max(A.fama+7,mio+salto(mio)*(ok?1:.5))}),q.id,101,r,ok&&peggio>.6?2:1,1),giu=scelti(l.filter(function(c){return c.p<=mio&&c.p>=mio-10}),q.id,101,r,1,1);
     return su.concat(giu.filter(function(){return !su.length||r()<.5}));
   }
   if(r()>p)return[];
