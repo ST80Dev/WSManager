@@ -1,6 +1,6 @@
 # Valori di mercato
 
-Disegno deciso con l'utente il 22 dicembre 2026. Non ancora nel gioco. Vale per la curva dei valori nuova (`studi/rose_reali/LEGGIMI.md`, ramo `claude/rose-giocatori`), non per la scala di oggi.
+Disegno deciso con l'utente il 22 dicembre 2026. I valori sono nel gioco (`src/mercato.js`, 23 dicembre 2026); acquisti e cessioni no. Vale per la curva dei valori nuova (`studi/rose_reali/LEGGIMI.md`, ramo `claude/rose-giocatori`).
 
 ## Decisioni dell'utente
 - Yamal circa 150 milioni; un campione di 30 anni (87-90) circa 80-100; in basso curva molto piatta: i migliori di San Marino qualche decina di migliaia di euro, minimo 2.500.
@@ -26,7 +26,7 @@ I tre numeri qui sotto sono punti aggiunti a `v`: dove la tabella è piatta (in 
 - Fama e forma insieme: da -3 a +6.
 
 ### Fama
-MoM per presenza e media voto rispetto al ruolo, attenuate se ha giocato poco: `1,6 x ln(MoM/atteso) + 0,8 x scarto della media voto in deviazioni`, con 15 gare fittizie nella media. All'inizio: a mano per i reali famosi (Yamal +3, Kane +4), scritta come stagioni passate finte in `g.h` così si consuma da sé; per gli altri il valore tipico di chi si stacca così dai compagni.
+`1,5 x resa` (stessa formula della forma, punto 2) sulle stagioni passate `g.h`. Una formula sola per le due voci, e un MoM isolato di un difensore non basta a spostare il prezzo. All'inizio chi ha almeno 20 anni riceve stagioni passate finte, tipiche per quanto si stacca dai compagni più un po' di caso (`Mercato.passato`): si consumano da sole. Per i reali famosi si scriveranno a mano in `g.h` quando le rose reali entrano nel gioco (Yamal +3, Kane +4).
 
 ### Forma (ogni 4 settimane)
 1. Presenze, voti e MoM recenti: `recente = 0,75 x recente + ultime 4 settimane`. Pesano soprattutto gli ultimi 3-4 mesi.
@@ -54,6 +54,13 @@ Regole complete in `docs/FINANZE.md` (ramo `claude/finanze`); formula e prezzo c
 - Forma, due stagioni di tutte le leghe, giocatori con almeno 12 presenze a metà anno: metà sta tra -12% e +11%; uno su 20 sale almeno del 40%, uno su 100 almeno del 73%, uno su 20 scende almeno del 23%. In 4 settimane di solito tra -5% e +4%, uno su 20 almeno +19%. Over 88: massimo 155 mln.
 - Variazione tipica in un anno per età: +24% a 17-19, circa 0 a 26-28, -20% a 29-31, -40% a 32-34.
 - 30 anni: Premier, Serie A e San Marino senza deriva. Serie B raddoppia e League Two sale da 2 a 6 volte, in una prova senza promozioni e retrocessioni: da ricontrollare nel gioco.
+
+Nel gioco (due mondi, `src/mercato.js`): settimana 24, metà dei giocatori tra -12% e +10%, uno su 20 almeno +39%, massimo 150 mln; totale di Serie A 5,9-6,4 mld all'inizio e 6,6-6,8 dopo un anno. La Serie B dopo un anno è salita da 0,6 a 0,8-1,2 mld: da seguire.
+
+## Nel gioco
+- `g.e` = [presenze, somma voti, MoM] recenti, `g.o` = forma in punti; il prezzo non si salva, si ricava. `Mercato.rivaluta(W)` a ogni settimana multipla di 4, da `Campo.settimana`.
+- `Carriera.rosa(W)` dà `euro` e `spinta` (percentuale dovuta alla forma) per ogni giocatore.
+- In pagina: colonna Prezzo nella Rosa, con una freccia se la forma sposta almeno il 10%, valore della rosa intera e riga nella scheda del giocatore.
 
 ## Aperto
 - Mercato tra le squadre del computer: i club ricchi devono comprare i fuori categoria delle serie basse (nella prova uno da 92 milioni in League Two).
