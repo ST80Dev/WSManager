@@ -177,6 +177,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Indice ancorato a 15 e 100** (non 0): una squadra a 0 suggerirebbe "non sa giocare".
 - Il divario dentro San Marino è reale (Murata 1V 4N 25P, 20-83) e non va compresso.
 - Punti delle classifiche **al netto delle penalizzazioni amministrative**.
+- **Pubblicazione** (24 dicembre 2026, approvata dall'utente): controllo automatico leggero su GitHub, senza PR obbligatorie; il sito si aggiorna solo se passa. Regole in `CLAUDE.md`.
 - **Stemmi** reali nella cartella `stemmi/` (937 squadre su 953), pubblicati per scelta dell'utente: i diritti sono dei club. Per toglierli: `stemmi/LEGGIMI.md`; restano scudetti disegnati con i colori.
 - **Bandiere** incorporate come SVG (le emoji non si vedono su Windows; la pagina pubblicata blocca le immagini esterne).
 - **Blasone al 5%** (scelto dall'utente, dicembre 2026): il valore più fedele ai dati; dal 15% in su i dati lo contraddicono e le scalate alla Como o all'Atalanta sparirebbero.
