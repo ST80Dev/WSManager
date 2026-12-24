@@ -40,11 +40,11 @@ Medie misurate (MoM per presenza; voto; deviazione): P 0,031; 6,26; 0,35. D 0,01
 A fine stagione la forma si azzera: quello che ha fatto passa nella fama.
 
 ## Valore stimato e osservatori (chiesto dall'utente il 23 dicembre 2026)
-- **Nessuno conosce il valore esatto**, nemmeno dei propri giocatori. `Mercato.stima(g, k)` dà il numero mostrato e un intervallo che contiene sempre il valore vero. Il numero non è il centro dell'intervallo.
+- **Nessuno conosce il valore esatto**, nemmeno dei propri giocatori. `Mercato.stima(g, k)` dà il numero mostrato: cade a caso entro uno scarto massimo attorno al valore vero.
 - **Ampiezza**: circa 10 punti fino a 20 anni, 6 a 25-30, un po' di più dopo i 33; meno per chi ha giocato molto ed è famoso; in proporzione all'ampiezza della fascia. L'errore è quasi tutto fisso per giocatore, quindi con gli anni la stima si avvicina al vero senza salti.
 - **Prezzi, richieste e offerte nascono dalla stima pubblica** (k = 1), uguale per tutti: dal prezzo non si ricava il valore vero.
 - **Osservatori** (scheda Società): sette livelli a prezzo fisso, uguale per tutti i club (deciso dall'utente): 0, 10 mila, 100 mila, 700 mila, 4, 15 e 50 milioni a stagione. Il dubbio resta 1 / 0,85 / 0,7 / 0,55 / 0,4 / 0,2 / 0: all'ultimo si vede il valore esatto. Per i propri giocatori ancora x 0,6. Si paga subito l'intera stagione e la precisione arriva all'istante; salendo durante l'anno si paga la differenza, scendendo si cambia dalla stagione dopo. In estate si rinnova da solo, al livello più alto che la cassa permette. Così non basta pagare durante il mercato. Giocare o fissare un giocatore non cambia la stima.
-- L'intervallo si vede solo nella scheda del giocatore e nel Mercato. In Rosa, Formazione e partita c'è un numero solo, spostato della stessa quantità in tutti i posti (`Campo.scosta`). Anche le caratteristiche mostrate sono stimate (`Mercato.carte`).
+- **L'intervallo non si mostra mai** (deciso dall'utente il 24 dicembre 2026): ovunque c'è un numero solo, spostato della stessa quantità in tutti i posti (`Campo.scosta`). Anche le caratteristiche mostrate sono stimate (`Mercato.carte`).
 - Lo staff, quando sceglie l'undici da solo, usa i valori veri.
 
 ## Trattative: un motore solo (approvato dall'utente il 23 dicembre 2026, `src/affari.js`)
@@ -100,13 +100,14 @@ La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 **Valanga**: in 20 anni e tre mondi i giocatori da 80 in su restano 435-485, i divari tra le squadre sono uguali o minori di prima e il club più vincente di Serie A, Premier e Liga prende 8-16 titoli su 20, contro 10-11 prima (un solo mondo di confronto).
 
 ## Mercato dell'utente (approvato il 23 dicembre 2026, `src/affari.js`, scheda Mercato)
-- **Cerca, tutto l'anno** (chiesto dall'utente): nome o squadra, ruolo, età, valore minimo, prezzo massimo, campionato, solo disponibili. Si compra e si vende solo nelle settimane 1-4 e 25-28.
+- **Cerca, tutto l'anno** (chiesto dall'utente): nome o squadra, ruolo, età, valore minimo e massimo (da 10 in su), prezzo massimo, campionato, solo disponibili. Si compra e si vende solo nelle settimane 1-4 e 25-28.
 - **Fissati** (chiesto dall'utente): da qualsiasi scheda di giocatore si tocca Fissa; fino a 60. L'elenco mostra squadra, prezzo di oggi e quanto è cambiato il valore da allora. Le schede si aprono da Rosa, ricerca, trasferimenti e classifiche dei giocatori.
 - **8 passi per finestra**, due a settimana (chiesto dall'utente il 23 dicembre 2026, `passo` e `avanza` in `affari.js`): a ogni passo arrivano offerte nuove, così si compra in base a quello che si riesce a vendere. Chi va avanti di settimana salta il secondo passo.
 - **Voglia di restare** (0-100, parte da 70; `umori` e `bilancioVoglia`): ogni 4 settimane contano le presenze rispetto al ruolo in squadra, il livello della squadra e il morale; a fine stagione obiettivo, promozione e retrocessione. Sotto 30 il giocatore chiede la cessione, finché non risale sopra 42: il morale resta basso e le offerte arrivano da sole, ma decide sempre l'utente. Dopo una retrocessione la chiedono i più forti, 5-7 in tutto.
 - **Limiti**: massimo 30 in rosa; vendendo sotto i 20, o sotto 2 portieri, 5 difensori, 5 centrocampisti e 3 attaccanti, arriva un giovane del vivaio (prima la vendita era vietata, e un club in debito restava bloccato); niente acquisti senza cassa; chi è appena arrivato non si rivende nella stessa finestra, altrimenti si guadagnava comprando riserve e rivendendole subito.
 - `Campo.passa` sposta un giocatore: la forza dell'utente cambia subito; chi vende promuove un giovane e resta più debole fino all'estate; chi compra lascia andare il più debole del ruolo.
 - **Vendita forzata**: cassa sotto zero alla fine di due finestre di fila, la società vende a 0,8 il giocatore più economico che copre il debito.
+- **Prezzo e stipendio** (deciso dall'utente il 24 dicembre 2026): negli elenchi il prezzo e, sotto, lo stipendio di un anno intero («+ 2,5 mln € / a»), arrotondati a scalini (`Mercato.scalino`: 1; 1,1 … 1,9; 2; 2,5 … 4,5; 5; 6 … 9), al massimo 11% dal vero. Nella scheda il prezzo è esatto. Lo stipendio mostrato conta l'età di chi arriva, non quella dei compagni che scalano nella gerarchia (`Affari.ingaggio`).
 - **Quanto si può spendere**: il Mercato mostra `Finanze.margine`, non la cassa, perché TV e sponsor entrano a inizio stagione ma servono per gli stipendi. È una riserva da spendere una volta sola, non un utile annuo. Scheda e filtro «Alla mia portata» contano anche lo stipendio del nuovo fino a fine stagione (`Affari.ingaggio`, con la stima, per non rivelare il valore vero). È un avviso: si può spendere di più se poi si vende.
 - **Costo del primo anno** (chiesto dall'utente): in lista, sotto il prezzo, lo stipendio in più fino a fine stagione; nella scheda la somma.
 - **Trasferimenti**: i passaggi dell'utente e, dalla seconda stagione, quelli estivi più importanti delle altre squadre.
