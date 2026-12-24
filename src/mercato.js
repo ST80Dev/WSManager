@@ -19,14 +19,14 @@ function resa(r,n,v,m,k){var a=ATT[r];return n?(m-n*a[0])/Math.sqrt(n*a[0]+1)+(v
 function fama(g){var h=g.h;return h?lim(1.5*resa(g.r,h[0],h[1],h[4]||0,8),FAMA[0],FAMA[1]):0}
 function punti(g,forma){return lim(fama(g)+forma,INSIEME[0],INSIEME[1])}
 var sorte=Rosa.sorte;
-/* ---- stima pubblica (chiesta dall'utente) ---- nessuno conosce la bravura esatta di un giocatore altrui. DUBBIO = metà dell'intervallo in punti di valore: largo per i ragazzi, stretto a 27-31 anni, di nuovo più largo dopo;
+/* ---- stima pubblica (chiesta dall'utente) ---- nessuno conosce la bravura esatta di un giocatore altrui. DUBBIO = scarto massimo in punti di valore: largo per i ragazzi, stretto a 27-31 anni, di nuovo più largo dopo;
    si restringe con le stagioni giocate e con la fama. L'errore è quasi tutto fisso per ogni giocatore, così la stima si avvicina al vero invece di saltare ogni anno.
-   k = quanto ne resta (1 per tutti, meno per chi l'utente segue da tempo). Restituisce {v: numero mostrato, lo, hi: estremi che contengono sempre il valore vero, x: stima non arrotondata} */
+   k = quanto ne resta (1 per tutti, meno per chi l'utente segue da tempo). Restituisce {v: numero mostrato, a caso entro lo scarto massimo, x: stima non arrotondata}. L'intervallo non si mostra mai (deciso dall'utente): si vede un numero solo */
 var DUBBIO=[[18,20,22,24,27,31,34],[4.4,3.9,3.4,3,2.6,2.6,3.2]];
 function stima(g,k){
   var a=linea(g.eta,DUBBIO[0],DUBBIO[1])*(1.2-.4*Math.min(1,(g.h?g.h[0]:0)/30))*(1-.12*Math.max(0,fama(g)))*Rosa.AMPV(g.v)/6*(k===undefined?1:k);
-  var x=g.v+a*.95*(1.75*(sorte(g.id)-.5)+.25*(sorte(g.id+"/"+g.eta)-.5)),d=.8*a*(sorte(g.id+"+")-.5),v=Math.round(x);
-  return {v:v,x:x,lo:Math.max(1,Math.min(v,Math.floor(g.v-a-d))),hi:Math.min(99,Math.max(v,Math.ceil(g.v+a-d)))};
+  var x=g.v+a*.95*(1.75*(sorte(g.id)-.5)+.25*(sorte(g.id+"/"+g.eta)-.5));
+  return {v:Math.round(x),x:x};
 }
 /* le caratteristiche come si vedono: spostate insieme alla stima q, più un piccolo errore ciascuna, così non rivelano il valore vero */
 function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-g.v)/5+(x>3?1.6*(k===undefined?1:k)*(sorte(g.id+"a"+j+g.eta)-.5):0),1,20))})}
@@ -39,6 +39,8 @@ function euro(g,forma){
 }
 /* due cifre significative, tre da 100 in su: 5,8 milioni, 120 mila */
 function tondo(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10+1e-9)-1);return Math.round(x/p)*p}
+/* cifra a colpo d'occhio (approvata dall'utente): da 1 a 2 di 0,1 in 0,1, da 2 a 5 di mezzo in mezzo, poi intere. Al massimo l'11% dal vero */
+function scalino(x){if(!(x>0))return 0;var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10+1e-9)),y=x/p,k=y<2?10:y<5?2:1;return Math.round(Math.round(y*k)*p/k)}
 function valore(g){return tondo(euro(g,g.o||0))}
 /* di quanto la forma di questa stagione sposta il valore, in percentuale */
 function spinta(g){return g.o?Math.round(100*(euro(g,g.o)/euro(g,0)-1)):0}
@@ -104,6 +106,6 @@ function scambi(C,rng,inverno){
 function scrivi(x){return x>=1e6?(x/1e6).toFixed(x<1e7&&x%1e6?1:0).replace(".",",")+" mln":x>=1e4?Math.round(x/1e3)+" mila":String(Math.round(x)).replace(/(\d)(\d{3})$/,"$1.$2")}
 /* euro per la sola bravura v, senza età, ruolo, fama e forma: base degli stipendi (finanze.js) */
 function base(v){return Math.exp(linea(v,VX,VY))}
-return {base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
+return {base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,scalino:scalino,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./rosa.js"):Rosa);
 if(typeof module!=="undefined")module.exports=Mercato;
