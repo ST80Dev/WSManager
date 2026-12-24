@@ -1,0 +1,55 @@
+# A ogni push controlla il gioco; da main pubblica il sito, ma solo se il controllo passa.
+# In GitHub: Settings > Pages > Source deve essere "GitHub Actions".
+name: Controllo e pubblicazione
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: index.html corrisponde ai sorgenti
+        run: |
+          node src/build.js
+          if ! git diff --quiet -- index.html; then
+            echo "::error::index.html non corrisponde a src/: lanciare node src/build.js e aggiungere index.html al commit"
+            exit 1
+          fi
+      - name: Prova rapida
+        run: node src/rapida_test.js
+      - name: Prepara il sito
+        if: github.ref == 'refs/heads/main'
+        run: mkdir _site && cp -r index.html stemmi _site/
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  pubblica:
+    needs: controllo
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.sito.outputs.page_url }}
+    # una pubblicazione per volta: se ne arrivano altre, resta in attesa solo l'ultima
+    concurrency:
+      group: sito
+      cancel-in-progress: false
+    steps:
+      - id: sito
+        uses: actions/deploy-pages@v5
