@@ -5550,14 +5550,14 @@ function blocco(W,x){
 function ingaggio(W,LEGHE,g,q,base){
   var R=W.rose[W.mio.n],z={v:(q||occhio(W,g)).v},b=base===undefined?Finanze.stipendi(W,LEGHE):base,n;R.g.push(z);try{n=Finanze.stipendi(W,LEGHE)}finally{R.g.pop()}return n-b;
 }
-/* f = {r: ruolo, e0, e1: età, v: valore minimo, m: quanto si può spendere, stipendio fino a fine stagione compreso, p: prezzo massimo, l: lega o paese, t: testo, si: solo chi è disponibile}, ord = "v" | "e" | "eta" */
+/* f = {r: ruolo, e0, e1: età, v, v1: valore minimo e massimo, come li vede l'utente, m: quanto si può spendere, stipendio fino a fine stagione compreso, p: prezzo massimo, l: lega o paese, t: testo, si: solo chi è disponibile}, ord = "v" | "e" | "eta" */
 function cerca(W,f,ord,LEGHE){
   var paga=f.m!==undefined&&LEGHE?Finanze.stipendi(W,LEGHE):0,resto=1-W.sett/World.SETT;
   var C=mondo(W),mio=C[W.mio.n],o=[],t=(f.t||"").toLowerCase().trim();
   for(var n in C){var c=C[n];if(c===mio||f.l&&c.id.indexOf(f.l)!==0)continue;var nome=t&&n.toLowerCase().indexOf(t)>=0;
     c.R.g.forEach(function(g){
       if(f.r&&g.r!==f.r&&g.r2!==f.r||f.e0&&g.eta<f.e0||f.e1&&g.eta>f.e1||t&&!nome&&g.n.toLowerCase().indexOf(t)<0)return;
-      var q=occhio(W,g);if(f.v&&q.v<f.v)return;var x=richiesta(W,g,c,mio);if(f.p&&x.e>f.p||f.si&&x.no||f.m!==undefined&&(x.e>f.m||x.e+resto*ingaggio(W,LEGHE,g,q,paga)>f.m))return;o.push({id:g.id,g:g,v:q.v,lo:q.lo,hi:q.hi,sq:n,lega:c.id,e:x.e,no:x.no,tit:x.tit})})}
+      var q=occhio(W,g);if(f.v&&q.v<f.v||f.v1&&q.v>f.v1)return;var x=richiesta(W,g,c,mio);if(f.p&&x.e>f.p||f.si&&x.no||f.m!==undefined&&(x.e>f.m||x.e+resto*ingaggio(W,LEGHE,g,q,paga)>f.m))return;o.push({id:g.id,g:g,v:q.v,lo:q.lo,hi:q.hi,sq:n,lega:c.id,e:x.e,no:x.no,tit:x.tit})})}
   return o.sort(function(a,b){return ord==="e"?a.e-b.e||b.v-a.v:ord==="eta"?a.g.eta-b.g.eta||b.v-a.v:b.v-a.v||a.e-b.e});
 }
 function di(W,id){var x=trova(W,id);if(!x)return null;x.id=id;var q=null;for(var l in W.leghe)W.leghe[l].teams.forEach(function(t){if(t.n===x.sq)q={id:l,t:t};});x.lega=q.id;x.mio=x.sq===W.mio.n;
@@ -6876,7 +6876,7 @@ function legaG(c,dopo){Array.prototype.forEach.call(c.querySelectorAll("[data-ag
 /* quanto si può spendere senza andare in rosso prima di fine stagione: la cassa contiene anche TV e sponsor incassati in anticipo, che servono per gli stipendi */
 function spendi(){finDi();return Math.max(0,Math.round(Finanze.margine(W,LEAGUES)))}
 /* ---- Mercato ---- */
-var merV="cer",merN=30,merO="v",merF={r:"",e1:"",v:"",p:"c",l:"",t:"",si:true},merC=null,merT=null;
+var merV="cer",merN=30,merO="v",VALF=[10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90],merF={r:"",e1:"",v:"",v1:"",p:"c",l:"",t:"",si:true},merC=null,merT=null;
 /* prezzo e, sotto, lo stipendio in più fino a fine stagione: insieme sono il costo del primo anno */
 function primoAnno(g,base){return Math.max(0,Math.round(Affari.ingaggio(W,LEAGUES,g,null,base)*(1-W.sett/World.SETT)))}
 function costoT(g,e,base){return Finanze.scrivi(e)+'<small>+'+Finanze.scrivi(primoAnno(g,base)).replace(' €','')+' stip.</small>'}
@@ -6896,12 +6896,13 @@ function merCerca(b,rifai){
   b.innerHTML='<div class="mfil"><label class="lar"><span>Nome o squadra</span><input type="search" data-t value="'+esc(merF.t)+'" autocomplete="off"></label>'
     +scelta("r","Ruolo",[["","Tutti"],["P","Portieri"],["D","Difensori"],["C","Centrocampisti"],["A","Attaccanti"]])
     +scelta("e1","Età",[["","Tutte"],[19,"Fino a 19"],[21,"Fino a 21"],[23,"Fino a 23"],[26,"Fino a 26"],[29,"Fino a 29"],[32,"Fino a 32"]])
-    +scelta("v","Valore minimo",[["","Qualsiasi"]].concat([20,30,40,50,55,60,65,70,75,80,85,90].map(function(x){return [x,"Da "+x]})))
+    +scelta("v","Valore da",[["","Qualsiasi"]].concat(VALF.map(function(x){return [x,"Da "+x]})))
+    +scelta("v1","Valore fino a",[["","Qualsiasi"]].concat(VALF.map(function(x){return [x,"Fino a "+x]})))
     +scelta("p","Prezzo",[["","Qualsiasi"],["c","Alla mia portata"]].concat(soldi([1e4,5e4,2e5,1e6,3e6,1e7,2e7,4e7,8e7])))
     +scelta("l","Campionato",[["","Tutti"]].concat(Object.keys(LEAGUES).map(function(k){return [k,LEAGUES[k].name+" · "+LEAGUES[k].country]})))
     +'<label class="spu"><input type="checkbox" data-si'+(merF.si?" checked":"")+'> Solo disponibili</label></div><div id="merL"></div>';
   function lista(){
-    if(!merC){var f={};for(var k in merF)f[k]=merF[k];f.e1=+f.e1||0;f.v=+f.v||0;if(f.p==="c"){f.m=spendi();f.p=0}else f.p=+f.p||0;merC=Affari.cerca(W,f,merO,LEAGUES)}
+    if(!merC){var f={};for(var k in merF)f[k]=merF[k];f.e1=+f.e1||0;f.v=+f.v||0;f.v1=+f.v1||0;if(f.p==="c"){f.m=spendi();f.p=0}else f.p=+f.p||0;merC=Affari.cerca(W,f,merO,LEAGUES)}
     var l=merC,L=$("merL"),pg=Finanze.stipendi(W,LEAGUES);
     L.innerHTML='<div class="mord"><span>'+nInt(l.length)+(l.length===1?" giocatore":" giocatori")+'</span>'+[["v","Valore"],["e","Prezzo"],["eta","Età"]].map(function(x){return '<button data-o="'+x[0]+'" aria-pressed="'+(x[0]===merO)+'">'+x[1]+'</button>'}).join("")+'</div>'
       +(l.length?'<div class="mrl">'+l.slice(0,merN).map(function(x){return rigaM(x.id,x.g,x.sq,costoT(x.g,x.e,pg),x.no?' · <span class="nov">non disponibile</span>':x.tit?'':' · riserva')}).join("")+'</div>':'<p>Nessun giocatore con questi filtri.</p>')+(l.length>merN?'<button class="altri" data-altri>Mostra altri</button>':'');
