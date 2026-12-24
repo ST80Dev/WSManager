@@ -16,6 +16,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - **Premi fissi**, uguali per tutti, non proporzionati a entrate o uscite.
 - **Rata del prestito fissa**, non legata all'incasso: chi perde e svuota lo stadio paga lo stesso. **Prestiti brevi e rimborso anticipato** (23 dicembre 2026): due anni bloccavano il gioco troppo a lungo.
 - **Schema del bilancio** (dell'utente, 24 dicembre 2026): si parte dalla riserva dell'anno prima; diritti TV e sponsor entrano a inizio anno e pagano quasi tutta la gestione; stadio e premi colmano il resto o creano margine. Il margine di un anno vale meno di un giocatore che migliora la squadra: gli acquisti si pagano soprattutto con le cessioni.
+- **Da dove deve venire la soddisfazione** (dell'utente, 24 dicembre 2026): far crescere giovani, usarli per vincere e poi venderli. Restare a un certo livello con sponsor e vittorie scontate non deve arricchire: al massimo tiene in pari.
 - **Rosso**: andare sotto zero durante l'anno è lecito, conta come si chiude. Dopo una chiusura in rosso la proprietà mette un apporto (fino al 10% degli stipendi) e, se anche la stagione dopo è avviata male, a fine mercato vende un giocatore. Alla **terza chiusura in rosso di fila** l'allenatore è esonerato.
 - **Premi europei alti**: vincere la Champions vale almeno 4-5 volte lo scudetto di Serie A, abbastanza per gran parte di un giocatore sopra 80 (82 = 42 milioni).
 - **Terzo anello**: lo stadio può arrivare a 100 mila posti, perché anche i top club abbiano motivo di ampliarlo.
