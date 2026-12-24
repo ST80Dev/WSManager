@@ -281,6 +281,7 @@ function coppa(F,x,P,L){
   if(p[m.t])muovi(F,"pre",p[m.t]);if(m.t==="FI"&&x.passa)muovi(F,"pre",p.v);
 }
 function quotaPremio(p,n){return p===1?1:p===2?.7:p===3?.5:p===4?.4:p<=n/2?.2:0}
+/* niente doppio malus (chiesto dall'utente): dove c'è la parte variabile una cattiva stagione non abbassa anche lo sponsor dell'anno dopo; il calo, fino all'8%, resta solo dove quella parte non c'è */
 /* crescita dello sponsor per i risultati: al massimo +5% l'anno fino al valore di campionato e blasone (m), poi sempre meno, nulla dal 25% in più. Vincere sempre un campionato piccolo non arricchisce all'infinito */
 function cresce(F,m,x){return x>0?.5*x*lim(1-(F.spb/m-1)/.25,0,1):x}
 /* fine stagione: premi di classifica e di coppa nazionale, tifosi. fine = W.mio.fine, meglio = quota di stagioni in cui sarebbe andata peggio */
@@ -290,7 +291,7 @@ function chiudi(W,LEGHE,fine,meglio){
   var x=fine.camp?1:quotaPremio(p,n);if(fine.sale)x=Math.max(x,.8);
   muovi(F,"pre",x*Z);muovi(F,"spo",Math.max(0,(1-variabile(L))*sponsor(F)-preso(F,"spo"))+variabile(L)*sponsor(F)*(fine.camp||fine.sale?1:fine.scende?0:merito(W,p,n)));F.sr=F.cassa<0?(F.sr||0)+1:0;F.tp={p:fine.sale?n:fine.scende?1:p,n:n};
   var t=.2*(meglio-.5)+(fine.sale?.2:0)-(fine.scende?.12:0)+(p===1?.06:0)+(v?.03:0),e=fine.eu;if(e)t+=e.v&&e.t==="FI"?.12:{FI:.08,SF:.06,QF:.04,OT:.03,FC:.02,GI:.02}[e.t]||0;
-  F.T=Math.max(60,Math.round(F.T*(1+Math.min(fine.sale?.2:.12,t))));F.spb=Math.round(F.spb*(1+cresce(F,mercatoSpo(L,q.t,1),lim(.5*t,-.08,.1)))*(fine.scende?.75:fine.sale?1.2:1));if(fine.sale||fine.scende)F.sce=fine.scende?1:0;F.sa=fine.sale?1:0;
+  F.T=Math.max(60,Math.round(F.T*(1+Math.min(fine.sale?.2:.12,t))));F.spb=Math.round(F.spb*(1+cresce(F,mercatoSpo(L,q.t,1),lim(.5*t,-.08*(1-variabile(L)/.2),.1)))*(fine.scende?.75:fine.sale?1.2:1));if(fine.sale||fine.scende)F.sce=fine.scende?1:0;F.sa=fine.sale?1:0;
 }
 /* annata nuova, dopo World.prossima */
 function annata(W,LEGHE){
