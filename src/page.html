@@ -381,6 +381,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 "use strict";
 var LEAGUES=/*DATA*/;
 var FUORI=/*FUORI*/;
+var IMPRONTA="/*IMPRONTA*/"; /* cambia quando cambiano squadre, rose vere o generatore dei giocatori */
 var ORDER=["ITA_A","ITA_B","ITA_C","ENG_1","ENG_2","ENG_3","ENG_4","ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2","POR_1","POR_2","NED_1","NED_2","TUR_1","BEL_1","POL_1","NOR_1","CZE_1","GRE_1","AUT_1","SUI_1","SCO_1","DEN_1","SWE_1","CRO_1","SRB_1","EST_1","LTU_1","LVA_1","CYP_1","UKR_1","SVK_1","BUL_1","ROU_1","HUN_1","BIH_1","ISL_1","FIN_1","SVN_1","KOS_1","MKD_1","IRL_1","ALB_1","MNE_1","LUX_1","MDA_1","WAL_1","MLT_1","NIR_1","FRO_1","AND_1","GIB_1","ARG_1","USA_1","KSA_1","BRA_A","BRA_B","SMR"];
 /* indice 0-100: 0 = livello teorico sotto qualunque campionato reale (l'ultima di San Marino vale circa 15), 100 = migliore squadra al mondo (stima). Lineare sulla scala interna */
 var IDX_LO=-88.2, IDX_HI=110, IDX_K=(IDX_HI-IDX_LO)/100;
@@ -417,6 +418,11 @@ function avanza(k){
 }
 function dopo(){ORDER.forEach(function(id){vista[id]=Math.max(1,W.leghe[id].played)});salva();render()}
 function nuovaStoria(seed){W=World.nuovo(origini(),FUORI,seed);vista={};collega();salva()}
+/* mondo salvato senza squadra da guidare e mai giocato: se nel frattempo sono usciti valori nuovi rinasce uguale (stesso seme) con quelli; le storie cominciate restano com'erano */
+function fresco(w){
+  if(!w||w.mio||w.sett||w.anno||!w.rose||w.imp===IMPRONTA)return w;
+  conReali=!!w.reali;return World.nuovo(origini(),FUORI,w.seed);
+}
 function origini(){var o={};ORDER.forEach(function(id){o[id]={};for(var k in LEAGUES[id])o[id][k]=LEAGUES[id][k];o[id].teams=ORIG[id]});return o}
 
 /* ---------- salvataggi: tre carriere in IndexedDB, file di testo compresso per le copie fuori dal browser ----------
@@ -466,7 +472,7 @@ function carica(fine){
     grezzo(CH[posto],function(tx){var r=tx?interpreta(tx):{};if(r.w&&!IND[posto])IND[posto]=riassunto(r.w);fine(r.w||null)})});
 }
 function riprendi(w,dove,msg){
-  posto=dove;W=w;vista={};Prova=null;nuovaCar=false;sceltaSq=null;eurT=null;daMin=null;schedaCar="sett";collega();if(W.mio)cur=Carriera.trova(W,W.mio.n).id;dopo();if(view==="car"&&!W.mio)setView("home");rinfresca();avviso(msg);
+  posto=dove;W=fresco(w);vista={};Prova=null;nuovaCar=false;sceltaSq=null;eurT=null;daMin=null;schedaCar="sett";collega();if(W.mio)cur=Carriera.trova(W,W.mio.n).id;dopo();if(view==="car"&&!W.mio)setView("home");rinfresca();avviso(msg);
 }
 function avviso(t){msgS=t||"";$("salMsg").textContent=msgS;var e=$("hMsg");if(e)e.textContent=msgS}
 /* mette da parte la carriera del posto i: si può ripristinare dalla Home. Le scritture vanno in fila, quindi un salva() subito dopo non la tocca */
@@ -1526,7 +1532,7 @@ function renderNaz(){
 function conRose(poi){
   if(W.rose)return poi();if($("prep"))return;
   var d=document.createElement("div");d.id="prep";d.innerHTML='<b role="status">Preparo i giocatori…</b>';document.body.appendChild(d);
-  setTimeout(function(){try{if(conReali&&W.anno===0)W.reali=1;else delete W.reali;Campo.assicura(W,LEAGUES);collega();salva()}finally{d.remove()}rinfrescaRe();poi()},60);
+  setTimeout(function(){try{if(conReali&&W.anno===0)W.reali=1;else delete W.reali;Campo.assicura(W,LEAGUES);W.imp=IMPRONTA;collega();salva()}finally{d.remove()}rinfrescaRe();poi()},60);
 }
 function rinfrescaRe(){renderRe();render()}
 /* scelta reali o inventati: finché non si gioca si può cambiare, e il mondo riparte uguale con gli altri giocatori */
@@ -1639,6 +1645,6 @@ var attesa=0;function fraPoco(){if(!attesa)attesa=requestAnimationFrame(function
 if(window.MutationObserver)new MutationObserver(fraPoco).observe(document.querySelector(".wrap"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});
 addEventListener("resize",fraPoco);
 function rinfresca(){if(view==="car")renderCar();if(view==="home")renderHome();if(view==="eur")renderEur();if(view==="gio"){if(soloCampi())conRose(renderGio);else setView("home")}renderRe();renderTabs();render();renderForze()}
-apriDB(function(){carica(function(w){if(w){W=w;collega();if(W.mio)cur=Carriera.trova(W,W.mio.n).id;ORDER.forEach(function(id){vista[id]=Math.max(1,W.leghe[id].played)});infoSalva()}else nuovaStoria();rinfresca();setView("home")})});
+apriDB(function(){carica(function(w){if(w){W=fresco(w);collega();if(W.mio)cur=Carriera.trova(W,W.mio.n).id;ORDER.forEach(function(id){vista[id]=Math.max(1,W.leghe[id].played)});infoSalva()}else nuovaStoria();rinfresca();setView("home")})});
 })();
 </script>
