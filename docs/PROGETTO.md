@@ -272,6 +272,10 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Elementi dello stadio a livelli toccabili nel disegno, requisiti per serie e coppe (chi non li ha gioca in affitto), tifosi stimati con una forbice, entrate e uscite con i tempi veri (23 dicembre 2026).
 - La cassa serve per il mercato (`src/affari.js`, `docs/MERCATO.md`) e per lo stadio.
 
+### Modalità Allenatore (24 dicembre 2026, `src/direttore.js`, dettagli in `docs/ALLENATORE.md`)
+- **Deciso dall'utente**: all'inizio si sceglie anche quanto gestire. **Manager** = tutto, come prima; **Allenatore** = solo la squadra, mentre soldi, stadio e trattative li segue il club con le stesse funzioni. Si cambia solo tra una stagione e l'altra.
+- La partita è identica nelle due modalità. Tra una partita e l'altra c'è «Vai alla prossima partita», che salta le settimane vuote e si ferma se c'è da decidere.
+
 ### Regole di fondo
 - **Chi non fa niente peggiora**: lasciare andare le cose fa perdere forza alla squadra.
 - **La crescita non è una linea retta**: le scelte non hanno sempre effetto positivo; niente palla di neve che porta automaticamente al vertice. Scalata possibile ma lunga (molte stagioni), come Como o Atalanta.

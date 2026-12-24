@@ -56,7 +56,7 @@ function decide(fid,d,ult,s,da){
 }
 
 /* ---- verifica ogni 4 settimane ---- */
-function nuovoMan(W,n,chi){var mod=chi&&MODI[chi.mod]?chi.mod:"lib",b=mod==="lib"?Math.round(Math.min(60,presti(squadra(W,n)))):MODI[mod].f;return {nome:chi&&chi.nome||"Allenatore",naz:chi&&chi.naz||"ITA",mod:mod,base:b,forma:0,viva:0,fama:b,max:b,da:0,v:0,ult:0,ver:[],off:[],no:[],gia:[]}}
+function nuovoMan(W,n,chi){var mod=chi&&MODI[chi.mod]?chi.mod:"lib",b=mod==="lib"?Math.round(Math.min(60,presti(squadra(W,n)))):MODI[mod].f;var A={nome:chi&&chi.nome||"Allenatore",naz:chi&&chi.naz||"ITA",mod:mod,base:b,forma:0,viva:0,fama:b,max:b,da:0,v:0,ult:0,ver:[],off:[],no:[],gia:[]};if(chi&&chi.gest==="all")A.gest="all";return A}
 /* dopo ogni settimana. Restituisce "via" se la società esonera: il resto lo fa Carriera */
 function settimana(W,LEGHE){
   var M=W.mio,A=M&&M.man,s=W.sett;if(!A||W.fine||s%OGNI||s<=A.v)return"";
