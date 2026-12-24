@@ -65,7 +65,7 @@ Misure: titolare comprato al minimo 1,01 volte il valore (mediana), venduto al m
 Regole complete in `docs/FINANZE.md` (ramo `claude/finanze`); formula e prezzo chiesto non cambiano.
 - Il giocatore può rifiutare un club di livello troppo più basso, la società può rifiutare qualunque offerta.
 - I giovani non migliorano per forza: contano caso, minuti e rendimento. Il +24% l'anno a 17-19 anni resta la media, molto più dispersa. Il premio gioventù resta uguale per tutti: la riuscita è nascosta e non deve leggersi dal prezzo.
-- Cassa ancora sotto zero alla finestra successiva: vendita forzata a 0,8 volte il valore.
+- Vendita forzata a 0,8 volte il valore: vedi sotto.
 
 ## Numeri misurati
 - Rose inventate, totale di lega: Premier 10,7 mld; Serie A 6,7; Serie B 625 mln; Serie C 118; League Two 69; San Marino 1,6. Serie A con le rose reali: 5,7 mld (Inter 609 mln, Lecce 63).
@@ -106,9 +106,9 @@ La forza del club resta il bersaglio della taratura e la rosa la segue, ma ora:
 - **Voglia di restare** (0-100, parte da 70; `umori` e `bilancioVoglia`): ogni 4 settimane contano le presenze rispetto al ruolo in squadra, il livello della squadra e il morale; a fine stagione obiettivo, promozione e retrocessione. Sotto 30 il giocatore chiede la cessione, finché non risale sopra 42: il morale resta basso e le offerte arrivano da sole, ma decide sempre l'utente. Dopo una retrocessione la chiedono i più forti, 5-7 in tutto.
 - **Limiti**: massimo 30 in rosa; vendendo sotto i 20, o sotto 2 portieri, 5 difensori, 5 centrocampisti e 3 attaccanti, arriva un giovane del vivaio (prima la vendita era vietata, e un club in debito restava bloccato); niente acquisti senza cassa; chi è appena arrivato non si rivende nella stessa finestra, altrimenti si guadagnava comprando riserve e rivendendole subito.
 - `Campo.passa` sposta un giocatore: la forza dell'utente cambia subito; chi vende promuove un giovane e resta più debole fino all'estate; chi compra lascia andare il più debole del ruolo.
-- **Vendita forzata**: cassa sotto zero alla fine di due finestre di fila, la società vende a 0,8 il giocatore più economico che copre il debito.
+- **Vendita forzata**: se l'ultima stagione si è chiusa con la cassa sotto zero e a fine finestra anche questa è stimata in rosso, la società vende a 0,8 il giocatore più economico che copre il buco (24 dicembre 2026; prima bastavano due finestre sotto zero).
 - **Prezzo e stipendio** (deciso dall'utente il 24 dicembre 2026): negli elenchi il prezzo e, sotto, lo stipendio di un anno intero («+ 2,5 mln € / a»), arrotondati a scalini (`Mercato.scalino`: 1; 1,1 … 1,9; 2; 2,5 … 4,5; 5; 6 … 9), al massimo 11% dal vero. Nella scheda il prezzo è esatto. Lo stipendio mostrato conta l'età di chi arriva, non quella dei compagni che scalano nella gerarchia (`Affari.ingaggio`).
-- **Quanto si può spendere**: il Mercato mostra `Finanze.margine`, non la cassa, perché TV e sponsor entrano a inizio stagione ma servono per gli stipendi. È una riserva da spendere una volta sola, non un utile annuo. Scheda e filtro «Alla mia portata» contano anche lo stipendio del nuovo fino a fine stagione (`Affari.ingaggio`, con la stima, per non rivelare il valore vero). È un avviso: si può spendere di più se poi si vende.
+- **Quanto si può spendere**: il Mercato mostra `Finanze.margine`, cioè quanto si può spendere chiudendo comunque la stagione in pari secondo la stima (biglietti compresi), non la cassa, perché TV e sponsor entrano a inizio stagione ma servono per gli stipendi. È una riserva da spendere una volta sola, non un utile annuo. Scheda e filtro «Alla mia portata» contano anche lo stipendio del nuovo fino a fine stagione (`Affari.ingaggio`, con la stima, per non rivelare il valore vero). È un avviso: si può spendere di più se poi si vende.
 - **Costo del primo anno** (chiesto dall'utente): in lista, sotto il prezzo, lo stipendio in più fino a fine stagione; nella scheda la somma.
 - **Trasferimenti**: i passaggi dell'utente e, dalla seconda stagione, quelli estivi più importanti delle altre squadre.
 

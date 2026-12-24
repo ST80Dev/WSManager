@@ -259,7 +259,8 @@ function giudizio(W,LEGHE){
   var via=scende&&W.leghe[q.id].teams.length&&!sotto(q.id),es=fid<FID_MIN;
   M.storia.push({anno:W.anno,n:M.n,id:q.id,pos:p+1,pt:tab[p].pt,ob:M.ob.testo,ok:ok,es:es,camp:vince,sale:sale,da:M.man?M.man.da:0,eu:breve(eu),cn:breve(cn)});
   M.fine={pos:p+1,pt:tab[p].pt,ok:ok,sale:sale,scende:scende,camp:vince,delta:fid-M.fid,eu:breve(eu),cn:breve(cn),es:es,via:!!via,off:[],scelta:null};M.fid=fid;
-  Finanze.chiudi(W,LEGHE,M.fine,peggio);Affari.bilancioVoglia(W,M.fine,sotto(q.id));
+  Finanze.chiudi(W,LEGHE,M.fine,peggio);if(M.fin&&M.fin.sr>=Finanze.ROSSI){es=true;M.fine.es=true;M.fine.fal=1;M.storia[M.storia.length-1].es=true} /* terza stagione di fila chiusa in rosso */
+  Affari.bilancioVoglia(W,M.fine,sotto(q.id));
   if(!M.man)M.man=Manager.nuovo(W,M.n);
   Manager.bilancio(W,LEGHE,att,M.fine);M.man.off=[];M.storia[M.storia.length-1].f=Math.round(M.man.fama);
   M.fine.off=es||via?Manager.ripieghi(W,LEGHE,false):Manager.estate(W,peggio,ok);

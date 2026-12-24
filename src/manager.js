@@ -7,7 +7,7 @@
 var Manager=(function(E,World,Agenda,Finanze){
 "use strict";
 var OGNI=4,PRIMA_USCITA=17,ULTIMA_OFF=40,FERMO=12,FID_ULT=24; /* PRIMA_USCITA: niente esonero prima di 12 settimane di campionato (cominciano alla 5) */
-var PROG={alto:{n:"Puntare in alto",p:.36,c:.08,a:.08},cresce:{n:"Crescere con calma",p:.5,c:0,a:0},conti:{n:"Rimettere in ordine i conti",p:.64,c:0,a:-.06}}; /* p: probabilità minima dell'obiettivo, c: cassa in più in quote degli stipendi, a: punti a partita attesi in più */
+var PROG={alto:{n:"Puntare in alto",p:.36,a:.08},cresce:{n:"Crescere con calma",p:.5,a:0},conti:{n:"Rimettere in ordine i conti",p:.64,a:-.06}}; /* p: probabilità minima dell'obiettivo, a: punti a partita attesi in più */
 function lim(x,a,b){return x<a?a:x>b?b:x}
 function squadra(W,n){var q=Agenda.trova(W,n);return q&&W.leghe[q.id].teams[q.i]}
 /* prestigio di un club sulla scala della fama: il voto di chi ci lavora ottenendo quello che ci si aspetta */
@@ -19,10 +19,10 @@ function salute(W,n){
   var f=Math.floor(World.gen({seed:W.seed,anno:0},"fase",n)()*3),r=World.gen({seed:W.seed,anno:Math.floor((W.anno+f)/3)},"conti",n);
   return lim((r()+r()+r()-1.5)*1.3,-1,1);
 }
-/* per il club dell'utente contano i soldi veri: cassa rispetto agli stipendi di un anno */
+/* per il club dell'utente contano i soldi veri: con quanta cassa chiuderà la stagione, in giocatori che migliorano la squadra (stessa scala della riserva iniziale, finanze.js) */
 function conti(W,LEGHE,n){
-  var M=W.mio,F=M&&M.n===n&&M.fin;if(!F||F.n!==n||!W.rose)return salute(W,n);
-  var s=Finanze.stipendi(W,LEGHE);return s>0?lim((Finanze.netta(W,LEGHE)/s-(F.cn===undefined?28:F.cn)/100)/.3,-1,1):salute(W,n);
+  var M=W.mio,F=M&&M.n===n&&M.fin,p;if(!F||F.n!==n||!W.rose)return salute(W,n);
+  p=Finanze.colpo(W,n);return p>0?lim((Finanze.finale(W,LEGHE)/p-.55)/.8,-1,1):salute(W,n);
 }
 /* si punta al meglio quando soldi e forza lo permettono; chi è sotto il proprio blasone ha più fretta; con i conti in rosso nessuna follia */
 function progetto(W,LEGHE,n,sal){ /* sal: conti già noti, facoltativi */
@@ -168,7 +168,7 @@ function dettagli(W,LEGHE,n){
   var q=Agenda.trova(W,n),t=W.leghe[q.id].teams[q.i],F=Finanze.stima(W,LEGHE,n),p=progetto(W,LEGHE,n),x=Agenda.posto(W,LEGHE,n),
     fz=W.leghe[q.id].teams.filter(function(y){return E.forza(y)>E.forza(t)}).length+1;
   function tondo(v){var k=Math.pow(10,Math.max(3,Math.floor(Math.log10(Math.max(1,v)))-1))*5;return v<k?Math.round(v/1e3)*1e3:Math.round(v/k)*k}
-  return {n:n,id:q.id,pos:x.p,pt:x.r.pt,pg:x.r.pg,su:W.leghe[q.id].teams.length,t:t,rango:fz,prog:p,conti:parola(p.c),cassa:tondo(F.cassa),posti:Finanze.posti(F),stadio:(Finanze.vero(n)||[""])[0]};
+  return {n:n,id:q.id,pos:x.p,pt:x.r.pt,pg:x.r.pg,su:W.leghe[q.id].teams.length,t:t,rango:fz,prog:p,conti:parola(p.c),cassa:tondo(F.ap),posti:Finanze.posti(F),stadio:(Finanze.vero(n)||[""])[0]};
 }
 
 /* ---- mercato delle panchine, a stagione finita. D = mondo della stagione nuova (Carriera.domani) ---- */
