@@ -7219,16 +7219,16 @@ function vogliaB(g){var i;if(g.z)return '<small title="Smette a fine stagione">r
 function inVendita(id){return !!W.mio&&Affari.stato(W).ven.indexOf(id)>=0}
 var CARTELLINO='<span class="ven" role="img" aria-label="In vendita" title="In vendita"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 2.5A1.5 1.5 0 0 1 2.5 1H8l7 7-7 7-7-7zM4.7 3.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span>';
 function legU(){return '<p class="fleg"><span>'+CARTELLINO+'in vendita</span></p><p class="fleg"><span>Morale:</span><span>'+umB(0,"a terra")+' a terra</span><span>'+umB(1,"giù")+' giù</span><span>'+umB(2,"normale")+' normale</span><span>'+umB(3,"buono")+' buono</span><span>'+umB(4,"alle stelle")+' alle stelle</span></p><p class="fleg"><span>Fedeltà:</span><span>'+resB(0,"bassa")+' vorrebbe cambiare</span><span>'+resB(1,"normale")+' normale</span><span>'+resB(2,"alta")+' legato alla squadra</span></p>'}
-/* le medie contano se ha giocato abbastanza: 30 minuti per ogni partita della squadra e almeno 270 in tutto. Sotto si leggono più leggere e, in ordine, vengono dopo */
+/* le medie contano se ha giocato abbastanza: 30 minuti per ogni partita della squadra e almeno 270 in tutto. Sotto si leggono più leggere, ma in ordine stanno con le altre (deciso dall'utente) */
 var MINIMO=[30,270],sogliaM=270;
 function soglia(l){var gare=l.reduce(function(s,g){return s+g.min},0)/990;return Math.max(MINIMO[1],MINIMO[0]*gare)}
 function lieve(g){return g.min<sogliaM}
 function media90(g,n){if(!g.min)return "–";var t=fmt(90*n/g.min);return lieve(g)?'<span class="lieve" title="Ha giocato poco: media poco indicativa">'+t+'</span>':t}
 var COLR=[["eta","Età","Età",function(g){return g.eta},0,"eta"],["v","Val","Valore",function(g){return g.v},function(g){return valB(g.v)},"pt"],["eu","Prezzo","Valore di mercato in euro",function(g){return g.euro},function(g){return (inVendita(g.id)?CARTELLINO:"")+Mercato.scrivi(g.euro)+freccia(g)}],["m","Morale","Morale",function(g){return g.morale},moraleB],["re","Fedeltà","Fedeltà: quanto è legato alla squadra",function(g){return g.z?null:Affari.voglia(W,g)},vogliaB],
-  ["pr","Minuti","Minuti a partita quando gioca e, in piccolo, le presenze. In ordine contano i minuti totali",function(g){return g.min},function(g){return g.gare?Math.round(g.min/g.gare)+"' <span class=\"npr\">·"+g.gare+"</span>":"–"},"sta"],["vo","Voto","Media voto della stagione e andamento recente",function(g){return g.media||0},function(g){return g.media===null?"–":lieve(g)?'<span class="lieve" title="Ha giocato poco: media poco indicativa">'+fmt(g.media,2)+"</span>"+andamento(g):"<b>"+fmt(g.media,2)+"</b>"+andamento(g)},"",1],
+  ["pr","Pres · Min","Presenze e, in piccolo, minuti a partita quando gioca. A pari presenze conta chi ha giocato più minuti",function(g){return g.gare+g.min/1e5},function(g){return g.gare?g.gare+" <span class=\"npr\">·"+Math.round(g.min/g.gare)+"'</span>":"–"},"sta"],["vo","Voto","Media voto della stagione e andamento recente",function(g){return g.media||0},function(g){return g.media===null?"–":lieve(g)?'<span class="lieve" title="Ha giocato poco: media poco indicativa">'+fmt(g.media,2)+"</span>"+andamento(g):"<b>"+fmt(g.media,2)+"</b>"+andamento(g)}],
   ["mo","MoM","Volte migliore in campo",function(g){return g.mom},function(g){return g.mom||"–"}],
   doppia("go","Gol","Subiti","Gol fatti",function(g){return g.gol},"gol subiti",function(q){return q[1]}),doppia("as","Assist","Inviolate","Assist",function(g){return g.ass},"partite senza subire gol",function(q){return q[0]}),
-  ["ga","Rec/90<small>(Parate/90)</small>","Palloni recuperati ogni 90 minuti. Portieri: parate ogni 90 minuti",function(g){return g.porta||!g.min?null:g.rec/g.min},function(g){return media90(g,g.porta?g.porta[2]:g.rec)},"",1],
+  ["ga","Rec/90<small>(Parate/90)</small>","Palloni recuperati ogni 90 minuti. Portieri: parate ogni 90 minuti",function(g){return g.porta||!g.min?null:g.rec/g.min},function(g){return media90(g,g.porta?g.porta[2]:g.rec)}],
   ["gi","Gialli","Ammonizioni in campionato",function(g){return g.gialli},function(g){return g.gialli||"–"}],["ro","Rossi","Espulsioni, coppe comprese",function(g){return g.rossi},function(g){return g.rossi||"–"}]];
 /* ordRosa = colonna, versoR = 1 dal più alto, -1 dal più basso */
 function carRosa(c){
@@ -7237,7 +7237,7 @@ function carRosa(c){
   function base(a,b){return (in_[b.id]||0)-(in_[a.id]||0)||R.indexOf(a.r)-R.indexOf(b.r)||b.v-a.v}
   l.sort(function(a,b){
     if(ordRosa==="n")return versoR*cognome(a.n).localeCompare(cognome(b.n));if(!C)return base(a,b);
-    var x=C[3](a),y=C[3](b),z=C[6]&&x!==null&&y!==null?lieve(a)-lieve(b):0;return z?z:x===null||y===null?(x===null)-(y===null)||base(a,b):versoR*(y-x)||base(a,b)}); /* chi non ha quel dato resta in fondo */
+    var x=C[3](a),y=C[3](b);return x===null||y===null?(x===null)-(y===null)||base(a,b):versoR*(y-x)||base(a,b)}); /* chi non ha quel dato resta in fondo */
   function th(k,t,ti,cl){return '<th class="'+(cl||"")+'"'+(ordRosa===k?' aria-sort="'+((k==="n"?-1:1)*versoR>0?"descending":"ascending")+'"':'')+'><button data-ord="'+k+'" aria-pressed="'+(ordRosa===k)+'" title="'+ti+'. Tocca per ordinare">'+t+'</button></th>'}
   function gru(t){return '<tr class="gru"><th colspan="'+(COLR.length+2)+'" scope="colgroup"><span>'+t+'</span></th></tr>'}
   var eta=l.reduce(function(s,g){return s+g.eta},0)/l.length,via=l.filter(function(g){return !g.abile}).length,tot=l.reduce(function(s,g){return s+g.euro},0);
