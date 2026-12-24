@@ -95,11 +95,9 @@ Completi: 0,6% di tutti, 18% di quelli da 80 in su, 0,2 per squadra in Serie A e
 ## 5. Morale
 
 Da 0 a 100, 50 neutro; `g.m`. Cambia dopo ogni partita con `aggiornaMorale`:
-- **squadra**: 2,6 × (punti fatti − punti attesi). Conta il risultato rispetto all'atteso: battere una squadra debole vale poco, così chi è forte non si gonfia da solo;
-- **personale**: 0,35 × (voto − 6,2); chi resta fuori perde 0,3, chi meriterebbe il posto 0,8;
-- **Carattere** alto riduce i cali; ogni partita si torna del 6% verso 50; a fine stagione la distanza da 50 si dimezza.
-
-**Smorzato il 24 dicembre 2026 su richiesta dell'utente** (prima 3,5 / 0,75 / 0,5 / 1,5 / 10%): il morale segue l'andamento della squadra e si muove piano; i casi fuori dal coro restano, ma sono pochi. La tabella qui sotto è di prima.
+- **squadra**: 3,5 × (punti fatti − punti attesi). Conta il risultato rispetto all'atteso: battere una squadra debole vale poco, così chi è forte non si gonfia da solo;
+- **personale**: 0,75 × (voto − 6,2); chi resta fuori perde 0,5, chi meriterebbe il posto 1,5;
+- **Carattere** alto riduce i cali; ogni partita si torna del 10% verso 50; a fine stagione la distanza da 50 si dimezza.
 
 Effetto: al massimo ±0,75 punti di livello, cioè ±2,5 punti interni se tutta la squadra è a 0 o a 100. Di norma la media di squadra oscilla di ±13, cioè circa ±0,65 punti interni.
 
