@@ -8,7 +8,8 @@ function verso(l){const f=t=>.4*(t.attAbs+t.difAbs)/2+.6*t.qualAbs,
   l.teams.forEach(t=>{if(t.blas===undefined)return;const d=s(t.blas-f(t));["att","dif","qual","attAbs","difAbs","qualAbs"].forEach(k=>t[k]+=d)})}
 /* correzioni volute dall'utente, in punti di attacco e difesa: il blasone resta quello storico, così il vantaggio può calare negli anni. PSG (23 dicembre 2026): la misura, fatta solo sul campionato, lo dava 13° club; ClubElo, che conta anche le coppe, 5°. Ora vale quanto la sua rosa vera. Con questa aggiunta ALLUNGO.FRA in coppe.js è più basso */
 /* Slavia Praha (23 dicembre 2026): i risultati recenti sono un'eccezione, la misura la dava pari al Siviglia; resta la prima ceca, poco sopra lo Sparta */
-const AGGIUNTE={"Paris Saint-Germain":[10,4],"Slavia Praha":[-5,-5]};
+/* Como (24 dicembre 2026): 8° per la misura, ma 5° nella classifica vera dopo 16 giornate e con la terza rosa della Serie A */
+const AGGIUNTE={"Paris Saint-Germain":[10,4],"Slavia Praha":[-5,-5],"Como":[3,3]};
 let CAL={};try{CAL=require("./calib.json")}catch(e){}
 const META={
   BRA_A:{name:"Série A",country:"Brasile",season:"2026",rule:"BRA",mu:1.30,homeRatio:1.45,
