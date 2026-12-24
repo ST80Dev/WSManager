@@ -78,7 +78,7 @@ function ferma(){
 }
 /* fatto della partita. casa = riguarda la squadra di casa: il pubblico è suo */
 function evento(k,casa){
-  if(!pronto())return;if(k!=="giallo")molla(.35);
+  if(!pronto()||k==="infortunio")return;if(k!=="giallo")molla(.35); /* infortunio: nessun suono; senza questa riga la partita si bloccava */
   if(k==="inizio"){suona("lungo",.7,0,true);suona("inizio",.9,.3)}
   else if(k==="gol"){if(casa){largo(5);suona("gol",1,0)}else gela()}
   else if(k==="rosso"){suona("corto",1,0,true);casa?suona("rosso",1,.5):suona("coro",1.2,.6)}
