@@ -25,7 +25,6 @@ Juventus|Manuel Locatelli|1 18 19 17 12 11 14 14
 Olympiacos|Lorenzo Pirola|1 16 14 11 9 12 17 13
 Paris FC|Diego Coppola|1 16 9 9 9 11 18 13
 Nottingham Forest|Nicolò Savona|1 16 11 11 10 14 15 12
-Napoli|Kevin De Bruyne|1 12 20 20 18 11 13 16
 Barcelona|Frenkie de Jong|1 17 20 20 9 15 14 14
 Manchester United|Bruno Fernandes|1 15 20 19 19 14 14 18
 Barcelona|Anthony Gordon|1 11 15 16 16 19 14 16
@@ -239,7 +238,6 @@ LAFC|Son Heung-min|1 8 18 16 17 14 12 16
 Porto|Victor Froholdt|1 16 15 15 15 17 17 18
 Liverpool|Alexander Isak|1 6 13 17 19 17 14 13
 Başakşehir|Eldor Shomurodov|1 8 14 14 16 15 17 16
-Napoli|Stanislav Lobotka|1 19 20 16 7 14 11 13
 Inter Miami|Lionel Messi|1 7 20 20 20 13 15 20
 Liverpool|Bradley Barcola|1 8 17 20 17 20 12 13
 Real Madrid|Arda Güler|1 13 20 20 20 15 11 14
@@ -376,7 +374,6 @@ Juventus|Douglas Luiz|1 13 19 15 13 12 15 11
 Juventus|Pape Matar Sarr|1 16 14 15 12 17 15 12
 Milan|Pervis Estupiñán|1 13 17 11 9 19 16 14
 Milan|Davide Bartesaghi|1 15 14 12 10 16 16 13
-Napoli|Mathías Olivera|1 16 12 11 8 15 17 13
 Atalanta|Thomas Thiesson Kristensen|1 14 13 11 9 12 19 12
 Atalanta|Isak Hien|1 16 11 9 5 16 17 12
 Atalanta|Mario Pašalić|1 15 17 15 17 14 16 15
@@ -384,3 +381,10 @@ Atalanta|Lazar Samardžić|1 11 19 18 16 14 12 10
 Lazio|Gustav Isaksen|1 8 13 16 16 17 12 15
 Lazio|Albert Guðmundsson|1 7 16 18 17 13 11 12
 Lazio|Fisayo Dele-Bashiru|1 16 16 14 14 15 18 13
+Inter|John Stones|1 15 17 15 7 14 15 15
+Inter|Manuel Akanji|1 15 17 12 6 16 17 15
+Inter|Henrikh Mkhitaryan|1 14 19 17 16 10 10 19
+Napoli|Stanislav Lobotka|1 19 20 15 7 13 10 13
+Napoli|Giovanni Di Lorenzo|1 16 15 13 11 15 15 16
+Napoli|Mathías Olivera|1 15 12 11 8 15 17 13
+Napoli|Kevin De Bruyne|1 11 20 20 18 10 13 16
