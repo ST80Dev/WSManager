@@ -1,9 +1,9 @@
 # Modalità Allenatore
 
-**Stato: PROPOSTA, non ancora approvata dall'utente (24 dicembre 2026).** Nessun codice scritto. Parole dell'utente: una modalità «più orientata verso l'allenatore e basta, quasi, con le finanze abbastanza gestite in automatico», per chi vuole «giocare subito con le grandi squadre, fare campionati in modo molto più veloce». La gestione completa resta com'è.
+**Stato: approvata dall'utente e realizzata sul ramo `claude/modalita-allenatore` (24 dicembre 2026), non ancora pubblicata.** Codice: `src/direttore.js`; pagina: `carDirettore`, `bottoniGest`. Parole dell'utente: una modalità «più orientata verso l'allenatore e basta, quasi, con le finanze abbastanza gestite in automatico», per chi vuole «giocare subito con le grandi squadre, fare campionati in modo molto più veloce». La gestione completa resta com'è.
 
 ## Che cosa dice il gioco di oggi
-Misure del 24 dicembre 2026, giocatori reali. Una sola storia per club: indicano la direzione, non sono medie.
+Misure del 24 dicembre 2026, giocatori reali. Una sola storia per club: indicano la direzione, non sono medie. Ripetendo la prova su altre tre storie l'Inter ferma cala molto di più (vedi «Prova»).
 
 ### Dove va il tempo
 | | Lecce | Inter |
@@ -47,7 +47,7 @@ Due scelte separate all'inizio: **dove** si parte (Libera, Intermedia, Gavetta) 
 |---|---|---|
 | Campo | formazione, modulo, atteggiamento, cambi: la partita resta com'è oggi | – |
 | Acquisti | uno o due ruoli per finestra, poi un nome su tre | prezzo, stipendio, trattativa |
-| Cessioni | fino a cinque punti fermi; sì o no sui titolari | riserve, chi ha chiesto di andarsene |
+| Cessioni | fino a cinque punti fermi; sì o no sui titolari, anche scontenti | riserve in età o scontente |
 | Soldi | – | biglietti, sponsor, stipendi, osservatori; mai prestiti |
 | Stadio | – | solo i lavori necessari per restare in regola |
 | Carriera | offerte di panchina | obiettivo, fiducia, esonero per i risultati |
@@ -55,8 +55,11 @@ Due scelte separate all'inizio: **dove** si parte (Libera, Intermedia, Gavetta) 
 ### Mercato
 - All'apertura di ogni finestra una schermata sola: ruoli da rinforzare (lo staff ne suggerisce due), punti fermi, tre nomi per ruolo con età, valore stimato e pro e contro a parole. Si può rispondere «nessuno dei tre» o «fai tu».
 - I tre nomi sono diversi per tipo: pronto, giovane, economico. Tutti già acquistabili con il budget, stipendio compreso.
+- Il direttore vede un giocatore del mondo su due, diverso a ogni finestra: così i nomi cambiano e non arriva sempre il migliore in assoluto. Per un ruolo i nomi possono essere meno di tre, o nessuno se mancano i soldi.
+- Se l'allenatore non risponde, all'ultima settimana di mercato decide il direttore.
+- Alla prima settimana di ogni finestra il club non vende: l'allenatore deve poter segnare i punti fermi. Per le riserve che valgono quasi come un titolare chiede lo stesso.
 - **Cessioni**: un punto fermo non si vende mai. Se chiede lui la cessione resta scontento, con il morale basso: è il prezzo della scelta. Un titolare si vende solo con il sì dell'allenatore. Nessuna cessione che lasci scoperto un ruolo.
-- Dopo una retrocessione il club vende chi vuole andarsene e propone i sostituti, anche oltre i due ruoli.
+- Ogni titolare venduto dà diritto a un acquisto in più: così dopo una retrocessione si può ricostruire.
 
 ### Perché l'automatico non rende più di Manager
 Il club compra alla cifra richiesta, che nel codice è il 4-14% sopra il minimo del venditore, e vende alla prima offerta, l'88-97% del massimo del compratore. Chi tratta a mano fa meglio. Inoltre ci sono al massimo due rinforzi per finestra, niente compravendita per guadagno e niente ampliamenti dello stadio. Non serve un malus artificiale.
@@ -64,7 +67,7 @@ Il club compra alla cifra richiesta, che nel codice è il 4-14% sopra il minimo 
 ### Perché non punisce l'allenatore
 - Nessuna vendita forzata e nessun esonero per i conti (`Finanze.ROSSI`): valgono solo i risultati.
 - Il club spende entro `Finanze.margine` e tiene una riserva, così resta in salute.
-- Requisiti dello stadio sistemati durante la stagione di deroga.
+- Requisiti dello stadio sistemati durante la stagione di deroga; se la cassa non basta paga la proprietà.
 
 ### Partite e velocità
 - **La partita non si tocca** (deciso dall'utente, 24 dicembre 2026): stessi tempi, stesse soste, stesse scelte. «Il gioco è bello per quello». Il ritmo rapido proposto all'inizio è scartato.
@@ -72,20 +75,20 @@ Il club compra alla cifra richiesta, che nel codice è il 4-14% sopra il minimo 
 - **Vai alla prossima partita**: salta le settimane vuote, ma si ferma per infortuni, mercato, ultimatum e offerte di panchina.
 
 ### Obiettivi
-In Allenatore i club di vertice chiedono di più: proposta, soglia di probabilità dal 50% al 36% (il progetto «puntare in alto», che esiste già) per i club più forti di ogni campionato. Da confermare.
+In Allenatore i club di vertice chiedono di più: proposta, soglia di probabilità dal 50% al 36% (il progetto «puntare in alto», che esiste già) per i club più forti di ogni campionato. Approvato. Tra i traguardi si aggiunge «almeno secondi» nelle prime serie. «Più forti» = circa il 15% di ogni campionato, tre squadre su venti.
 
 ### Cambio di gestione
 Solo a inizio stagione. La modalità compare accanto a ogni stagione dell'albo.
 
-## Ordine dei lavori, dopo l'approvazione
-1. Scelta della modalità, club automatico, schede Stadio e Finanze nascoste.
-2. Mercato con i tre nomi e punti fermi.
-3. Passaggio diretto da una partita alla successiva, con il salto delle settimane vuote.
-4. Obiettivi delle grandi e modalità nell'albo.
+## Prova
+Confronto accoppiato (stessa storia, club automatico contro club che nessuno tocca), tre stagioni, tre storie per club, allenatore finto che cede solo chi vuole andarsene:
 
-**Unica prova prevista**: gli stessi sei club con il club automatico. Atteso: forza stabile, sopra quella del club fermo e sotto la gestione tranquilla misurata in `docs/MERCATO.md` (Inter da 87 a 90-92 in tre stagioni); mai due chiusure in rosso di fila.
+| Club | Automatico, variazione di forza | Nessuno tocca nulla |
+|---|---|---|
+| Inter | -10,1, -4,0, -0,6 (media -4,9) | -8,1, -7,6, -5,6 (media -7,1) |
+| Bologna | +0,8, +2,9, -2,4 (media +0,4) | -0,4, +4,5, -0,5 (media +1,2) |
 
-## Domande aperte per l'utente
-1. Mercato con un nome su tre, oppure tutto al club?
-2. Il club può vendere un titolare senza chiedere?
-3. Obiettivi più alti per le grandi in Allenatore?
+- **Obiettivo del disegno raggiunto a metà.** I conti restano sani (una chiusura in rosso su 18 stagioni) e l'automatico non rende troppo. Ma la forza non è stabile: con sei storie l'automatico non è distinguibile dal club fermo, e l'Inter cala in tutti e due i casi.
+- Il motivo è il budget, non la scelta dei nomi: i rinforzi si pagano soprattutto con le cessioni (`docs/FINANZE.md`), e un allenatore che dice sempre di no non libera soldi. Da rivedere giocando.
+
+Attenzione: la forza di un club cambia da sola di 2-3 punti a stagione, quindi una storia sola non dice nulla.
