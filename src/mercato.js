@@ -39,6 +39,8 @@ function euro(g,forma){
 }
 /* due cifre significative, tre da 100 in su: 5,8 milioni, 120 mila */
 function tondo(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10+1e-9)-1);return Math.round(x/p)*p}
+/* cifra a colpo d'occhio (approvata dall'utente): da 1 a 2 di 0,1 in 0,1, da 2 a 5 di mezzo in mezzo, poi intere. Al massimo l'11% dal vero */
+function scalino(x){if(!(x>0))return 0;var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10+1e-9)),y=x/p,k=y<2?10:y<5?2:1;return Math.round(Math.round(y*k)*p/k)}
 function valore(g){return tondo(euro(g,g.o||0))}
 /* di quanto la forma di questa stagione sposta il valore, in percentuale */
 function spinta(g){return g.o?Math.round(100*(euro(g,g.o)/euro(g,0)-1)):0}
@@ -104,6 +106,6 @@ function scambi(C,rng,inverno){
 function scrivi(x){return x>=1e6?(x/1e6).toFixed(x<1e7&&x%1e6?1:0).replace(".",",")+" mln":x>=1e4?Math.round(x/1e3)+" mila":String(Math.round(x)).replace(/(\d)(\d{3})$/,"$1.$2")}
 /* euro per la sola bravura v, senza età, ruolo, fama e forma: base degli stipendi (finanze.js) */
 function base(v){return Math.exp(linea(v,VX,VY))}
-return {base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
+return {base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,scalino:scalino,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./rosa.js"):Rosa);
 if(typeof module!=="undefined")module.exports=Mercato;

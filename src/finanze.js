@@ -23,7 +23,7 @@ var RISTORO=[0,0,.04,.08,.13]; /* incasso del bar per spettatore, rispetto al pr
 /* requisiti minimi per giocare in casa (approvati dall'utente): r = livelli, cop = tribuna coperta. Chi non li ha gioca in uno stadio in affitto */
 var REQ=[{n:"Campionati dilettanti",p:0,r:{}},{n:"Serie C, League Two e simili",p:1500,r:{luc:2,cam:2,spg:1}},{n:"Serie B e simili, preliminari delle coppe",p:4500,cop:1,r:{luc:3,cam:2,spg:2}},{n:"Serie A e simili, gironi delle coppe",p:8000,cop:1,r:{luc:4,cam:3,spg:3,bar:2,tab:1}}];
 /* dal livello della lega: diritti TV medi, costi di gestione fissi, premio dello scudetto e prezzo di riferimento di un biglietto. San Marino, League Two, Serie B, Serie A, Premier */
-var LIV=[-26,39.7,55.1,74.8,84.7],TV=[8e3,1.5e6,9e6,52e6,105e6],GEST=[8e3,.8e6,3.5e6,14e6,24e6],SCUD=[8e3,.14e6,.81e6,5e6,11.9e6],P3=[3,6,10,20,26];
+var LIV=[-26,39.7,55.1,74.8,84.7],TV=[5e3,.9e6,7.5e6,52e6,105e6],GEST=[8e3,.8e6,3.5e6,14e6,24e6],SCUD=[8e3,.14e6,.81e6,5e6,11.9e6],P3=[3,6,10,20,26];
 var MVAR=.12; /* manutenzione legata agli incassi, oltre a quella fissa per posto */
 /* PREST = settimane: [interesse, quanto al massimo rispetto al budget annuo] */
 /* tifosi di partenza dal blasone */
@@ -46,21 +46,27 @@ function posto(W,LEGHE){var q=squadra(W),l=W.leghe[q.id],n=l.teams.length,p;if(l
 function tv(L,x){return log(L.level,LIV,TV)*(.5+.5*(1.7-1.4*(x.p-1)/Math.max(1,x.n-1)))}
 function sponsor(F){return F.spb*(1+.03*F.x.tab)}
 /* sponsor di un anno secondo campionato e blasone, tabellone escluso: SPV per un club col blasone pari al livello della lega, SPK = quanto pesa ogni punto di blasone in più o in meno. Curve ricavate dai 734 club */
-var SPL=[-26,-16,14,24,35,48,60,75,85],SPV=[2.6e4,2.7e4,1.4e5,6.7e5,1.4e6,5.8e6,22.5e6,54e6,57e6],SKL=[-26,14,30,60,85],SPK=[.036,.11,.095,.084,.023];
+var SPL=[-26,-16,14,24,35,48,60,75,85],SPV=[1.5e4,1.5e4,9.2e4,4.1e5,9.4e5,4.1e6,22.5e6,54e6,59e6],SKL=[-26,14,30,60,85],SPK=[.036,.11,.095,.084,.023];
 function mercatoSpo(L,t){var i=0,x=lim(L.level,SKL[0],SKL[4]);while(x>SKL[i+1])i++;return log(L.level,SPL,SPV)*Math.exp((SPK[i]+(SPK[i+1]-SPK[i])*(x-SKL[i])/(SKL[i+1]-SKL[i]))*(blas(t)-L.level))}
-/* stipendio annuo di un giocatore: dipende dalla bravura, non dal prezzo. Dopo una retrocessione scende verso il livello della serie, ma mai sotto il 60% */
-/* v = valore in euro. Sotto i 100 mila lo stipendio scende più in fretta del valore: tra i dilettanti si gioca quasi gratis (chiesto dall'utente) */
-function paga(v){return v>=1e6?.9e6*Math.pow(v/1e6,.65):v>=1e5?.9e6*Math.pow(v/1e6,.75):1.6e5*Math.pow(v/1e5,1.45)}
+/* stipendio annuo di un giocatore: dipende da bravura ed età, non dal prezzo. Dopo una retrocessione scende verso il livello della serie, ma mai sotto il 60% */
+/* v = valore a 27 anni in euro, PAGQ = quota che ne prende in un anno: quasi gratis tra i dilettanti, mai sopra l'80% (corretto il 24 dicembre 2026: tra 35 e 50 di overall superava il valore). Da 3,4 milioni in su 0,97 x milioni^0,65 */
+var PAGX=[1e3,3.4e3,1.2e4,2.1e4,5.3e4,1.1e5,4.2e5,8e5,1.6e6,3.4e6],PAGQ=[.2,.28,.38,.42,.64,.8,.8,.8,.76,.632];
+function paga(v){return v>=3.4e6?.97e6*Math.pow(v/1e6,.65):v*log(v,PAGX,PAGQ)}
+/* a parità di bravura (chiesto dall'utente): basso da ragazzi, massimo a 29-32 anni, poi scende ma mai sotto l'80%, se no converrebbe una rosa di soli anziani. Portieri tre anni dopo */
+var ETAX=[19,21,23,25,27,29,32,34,36,38],ETAY=[.55,.68,.82,.95,1.05,1.12,1.12,1,.88,.8];
+function eta(g){return g.eta===undefined?1:log(g.r==="P"?g.eta-3:g.eta,ETAX,ETAY)}
+/* per sola bravura */
 function stipendio(g,L,sce){var x=paga(mercato().base(g.v));return sce?Math.max(.6*x,Math.min(x,1.5*paga(mercato().base(LEV(L))))):x}
 function LEV(L){return ROSA().LIV(L.level)}
 function MAN(){return typeof module!=="undefined"?require("./manager.js"):Manager}
 function ROSA(){return typeof module!=="undefined"?require("./rosa.js"):Rosa}
-/* gli stipendi seguono la gerarchia (deciso dall'utente): i primi tre della rosa prendono di più, dal dodicesimo si scende in fretta, dal ventunesimo pochissimo. Il totale di una rosa normale resta quello di prima.
+/* gli stipendi seguono la gerarchia (deciso dall'utente), in ordine di bravura e non di paga, così un ragazzo forte non passa per riserva: i primi tre della rosa prendono di più, dal dodicesimo si scende in fretta, dal ventunesimo pochissimo. Il totale di una rosa normale resta quello di prima.
    Con lo stesso metro per tutti, vendere le ultime cinque riserve faceva risparmiare il 10% degli stipendi, e la rosa corta conveniva sempre */
 var GERARCHIA=[[3,1.45],[11,1.2],[16,.75],[20,.4],[99,.2]];
-function stipendi(W,LEGHE){
+/* bravura = 1: senza l'età, serve a ricavare lo stipendio di un nuovo arrivo (ingaggio in affari.js) */
+function stipendi(W,LEGHE,bravura){
   var R=W.rose&&W.rose[W.mio.n],q=squadra(W);if(!R)return 0;
-  return R.g.map(function(g){return stipendio(g,LEGHE[q.id],W.mio.fin&&W.mio.fin.sce)}).sort(function(a,b){return b-a}).reduce(function(s,x,i){var k=0;while(i>=GERARCHIA[k][0])k++;return s+x*GERARCHIA[k][1]},0);
+  return R.g.map(function(g){return [stipendio(g,LEGHE[q.id],W.mio.fin&&W.mio.fin.sce),bravura?1:eta(g)]}).sort(function(a,b){return b[0]-a[0]}).reduce(function(s,x,i){var k=0;while(i>=GERARCHIA[k][0])k++;return s+x[0]*x[1]*GERARCHIA[k][1]},0);
 }
 function gestione(W,LEGHE){return log(LEGHE[squadra(W).id].level,LIV,GEST)*(inEuropa(W)?1.25:1)}
 
@@ -274,6 +280,6 @@ function controlla(W){
 }
 /* 1,2 mln €; 850 mila €; 2.500 € */
 function scrivi(x){var a=Math.abs(x),s=x<0?"−":"";return s+(a>=999500?(a/1e6).toFixed(a<1e8?1:0).replace(".",",").replace(",0","")+" mln €":a>=1e4?Math.round(a/1e3)+" mila €":String(Math.round(a)).replace(/(\d)(\d{3})$/,"$1.$2")+" €")}
-return {livelli:livelli,netta:netta,margine:margine,RATA:RATA,preso:preso,REQ:REQ,grado:grado,manca:manca,affitto:affitto,forbice:forbice,vero:vero,stima:stima,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
+return {livelli:livelli,netta:netta,margine:margine,RATA:RATA,preso:preso,REQ:REQ,grado:grado,manca:manca,affitto:affitto,forbice:forbice,vero:vero,stima:stima,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,eta:eta,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./agenda.js"):Agenda,typeof module!=="undefined"?require("./stadi.js"):Stadi);
 if(typeof module!=="undefined")module.exports=Finanze;

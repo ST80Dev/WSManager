@@ -57,13 +57,13 @@ function blocco(W,x){
   var F=W.mio.fin,R=W.rose[W.mio.n];
   return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane 1-4 e 25-28":W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":"";
 }
-/* stipendio in più per un anno se arriva g, visto con la stima: comprende chi nella gerarchia gli lascia il posto */
+/* stipendio di un anno di g se arriva, visto con la stima: comprende chi nella gerarchia gli lascia il posto, per sola bravura, poi conta la sua età. base = Finanze.stipendi(W,LEGHE,1) già calcolato */
 function ingaggio(W,LEGHE,g,q,base){
-  var R=W.rose[W.mio.n],z={v:(q||occhio(W,g)).v},b=base===undefined?Finanze.stipendi(W,LEGHE):base,n;R.g.push(z);try{n=Finanze.stipendi(W,LEGHE)}finally{R.g.pop()}return n-b;
+  var R=W.rose[W.mio.n],z={v:(q||occhio(W,g)).v},b=base===undefined?Finanze.stipendi(W,LEGHE,1):base,n;R.g.push(z);try{n=Finanze.stipendi(W,LEGHE,1)}finally{R.g.pop()}return (n-b)*Finanze.eta(g);
 }
 /* f = {r: ruolo, e0, e1: età, v, v1: valore minimo e massimo, come li vede l'utente, m: quanto si può spendere, stipendio fino a fine stagione compreso, p: prezzo massimo, l: lega o paese, t: testo, si: solo chi è disponibile}, ord = "v" | "e" | "eta" */
 function cerca(W,f,ord,LEGHE){
-  var paga=f.m!==undefined&&LEGHE?Finanze.stipendi(W,LEGHE):0,resto=1-W.sett/World.SETT;
+  var paga=f.m!==undefined&&LEGHE?Finanze.stipendi(W,LEGHE,1):0,resto=1-W.sett/World.SETT;
   var C=mondo(W),mio=C[W.mio.n],o=[],t=(f.t||"").toLowerCase().trim();
   for(var n in C){var c=C[n];if(c===mio||f.l&&c.id.indexOf(f.l)!==0)continue;var nome=t&&n.toLowerCase().indexOf(t)>=0;
     c.R.g.forEach(function(g){
