@@ -86,7 +86,10 @@ lotta:["Si lotta a centrocampo","Tanti contrasti, poco spettacolo","Fase di stud
 tiene:["{s} tiene palla","{c} detta i tempi","{s} prova a salire","{s} cerca varchi","{c} chiede il pallone tra le linee","Cross di {c}, libera {d}","{c} si propone sulla fascia","Fraseggio di {s}, manca l'ultimo passaggio","{c} chiuso da {d}","{s} gioca nella metà campo avversaria"],
 preme:["{s} spinge forte","{v} non riesce a uscire","Assedio di {c} e compagni","{s} chiude gli avversari in area","{d} libera come può","{c} guida il pressing, {v} in affanno","Pallone in area, spazza {d}","Lo stadio sente il momento, {s} insiste"],
 tpar:["Tiro di {n}, {p} blocca","{n} ci prova, {p} attento","Conclusione di {n}, nessun problema per {p}","{n} calcia debole, para {p}","{p} controlla il tiro di {n}"],
-gia:["Giallo per {n}","Ammonito {n}","{n} finisce sul taccuino dell'arbitro","Cartellino giallo, {n} protesta","Fallo tattico di {n}, ammonito"]
+gia:["Giallo per {n}","Ammonito {n}","{n} finisce sul taccuino dell'arbitro","Cartellino giallo, {n} protesta","Fallo tattico di {n}, ammonito"],
+/* fallo: {c} e {s} lo commettono */
+fal:["Fallo di {c}, punizione per {v}","{c} trattiene {d}, l'arbitro fischia","Intervento in ritardo di {c} su {d}","{c} ferma {d} con le cattive, punizione","Gioco fermo, fallo di {c} a centrocampo","{d} a terra, fallo di {c}"],
+ang:["Calcio d'angolo per {s}, {v} libera","Angolo per {s}, nulla di fatto","{c} conquista un angolo, la difesa allontana","Corner per {s}, {p} esce e blocca","Angolo di {c}, spazza {d}"]
 };
 /* schemi: se(d, x) dice se l'azione può venire da lì (d = metri), a = serve chi passa (true), non serve (false); g = peso; b = battute; e = famiglia dell'esito.
    ang / pun: l'azione nasce da un angolo o da una punizione, che devono risultare nei numeri della partita */
@@ -121,11 +124,20 @@ function pesca(k,n){
 }
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function cognome(n){var i=n.indexOf(" ");return i<1?n:n.slice(i+1)}
-function frase(k,N){
-  var t=F[k][pesca(k,F[k].length)].replace(/\{(\w)\}/g,function(q,c){return esc(N[c])});
+function frase(k,N){return scrivi(F[k][pesca(k,F[k].length)],N)}
+function scrivi(t,N){
+  t=t.replace(/\{(\w)\}/g,function(q,c){return esc(N[c])});
   /* senza rose i nomi diventano "il portiere", "un difensore": preposizioni articolate; "ad" davanti alla a */
   t=t.replace(/\b(di|a|da|su) il /g,function(q,p){return {di:"del ",a:"al ",da:"dal ",su:"sul "}[p]}).replace(/\bad? (?=[AÀÁaàá])/g,"ad ").replace(/\bad (?=[^AÀÁaàá])/g,"a ");
   return t.replace(/(^|[.!] )([a-zà-ù])/g,function(q,p,c){return p+c.toUpperCase()});
+}
+/* il grido prima dell'esito. Non deve dire la stessa cosa della frase che segue («RESPINTA! … respinge», segnalato dall'utente): si scartano i gridi con una parola in comune. Se la frase è già un'esclamazione («Traversa! …») basta quella */
+var STESSE=[/\bpar(a|at[ao]|are)\b/i,/respin/i,/\bsalv/i,/\bgol\b/i,/\brete\b/i,/\bsegna/i,/\bmur[ao]/i,/chiu[ds]/i,/scampat|pericolo/i];
+function grido(ur,fr,N){
+  if(ur!=="urlo"&&ur!=="gelo"&&/^[^ ]{3,12}!/.test(fr))return fr;
+  var l=F[ur].filter(function(t){return !STESSE.some(function(r){return r.test(t)&&r.test(fr)})});if(!l.length)return fr;
+  var u=mem().u[ur+"_"]||[],f=l.filter(function(t){return u.indexOf(F[ur].indexOf(t))<0}),t=(f.length?f:l)[Math.floor(Math.random()*(f.length||l.length))];
+  u.push(F[ur].indexOf(t));while(u.length>2)u.shift();M.u[ur+"_"]=u;return scrivi(t,N)+" "+fr;
 }
 /* chi è in campo: g = [{n, r, da, a, v: [[minuto, voto]]}] o null; peso per reparto; seg = 1 favorisce chi in quel quarto d'ora sale di voto, -1 chi scende: i voti li ha già decisi il motore della partita */
 function voto(x,m){var l=(x.v||[]).filter(function(y){return typeof y[1]==="number"}),d=l.filter(function(y){return y[0]>=m-1e-6})[0]||l[l.length-1];return d?d[1]:6}
@@ -159,16 +171,20 @@ function azione(x){return tieni("t"+x.m+x.c,function(){
   if(x.e==="f"&&fam!=="pun"&&fam!=="rig"){var su=(x.loro||[]).filter(function(y){return (y.r==="D"||y.r==="C")&&salto(y,x.m)>0}),eroe=scelto(su,x.m,{D:4,C:1},[],1);
     if(eroe&&Math.random()<.7){N.d=cognome(eroe);k="d"+fam;ur="fud"}}
   if(x.e==="g"&&x.pn)k="papera";if(!F[k])k=k.charAt(0)+({misc:"piede",pun:"lont"}[fam]||"piede");
-  o.push(frase(ur,N)+" "+frase(k,N)+(x.dopo?". "+x.dopo:""));return o;
+  o.push(grido(ur,frase(k,N),N)+(x.dopo?". "+x.dopo:""));return o;
 })}
+/* l'azione comincia da fermo? Si guarda la prima battuta: "angolo", "fallo" o "" */
+function fermo(t){return /^Rimessa/.test(t)?"":/angolo\b|corner|bandierina/i.test(t)?"angolo":/punizione|\bfallo\b|mano fuori area/i.test(t)?"fallo":""}
+/* l'esito senza il grido, per l'elenco della cronaca */
+function pacato(t){return t.replace(/^[^a-zà-ù]{2,}! (?=.)/,"")}
 /* il racconto r è quello di un rigore? */
 function rigore(t){return /^RIGORE!/.test(t)}
 function rosso(x){return tieni("r"+x.m+x.c,function(){var N=nomi(x);return [frase(x.due?"ros1b":"ros1",N),frase("ros2",N),"CARTELLINO ROSSO! "+esc(x.sq)+" in "+x.resta]})}
 function infortunio(x){return tieni("i"+x.m+x.c,function(){var N=nomi(x);return [frase("inf1",N),frase("inf2",N)]})}
 /* chi ha sprecato o si è fatto parare un tiro: attaccanti più dei difensori, e tra loro chi in quel momento gioca male */
 function tiratore(g,m,fuori){return scelto(g,m,{D:1,C:3,A:7},[],fuori?-1:0)}
-/* righe brevi: k = lotta, tiene, preme, tpar, gia */
+/* righe brevi: k = lotta, tiene, preme, tpar, gia, fal, ang */
 function riga(k,x){return frase(k,nomi(x))}
-return {F:F,SCH:SCH,azione:azione,rigore:rigore,rosso:rosso,infortunio:infortunio,riga:riga,tiratore:tiratore,partita:partita};
+return {F:F,SCH:SCH,azione:azione,rigore:rigore,fermo:fermo,pacato:pacato,rosso:rosso,infortunio:infortunio,riga:riga,tiratore:tiratore,partita:partita};
 })();
 if(typeof module!=="undefined")module.exports=Telecronaca;
