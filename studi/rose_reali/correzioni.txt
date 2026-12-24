@@ -45,18 +45,15 @@ Real Sociedad|Álex Remiro|18 14 14 1 1 1 13 14
 Bayern München|Serge Gnabry|1 9 16 17 17 16 14 11
 Barcelona|Karim Adeyemi|1 7 15 17 15 20 13 10
 Barcelona|João Cancelo|1 16 16 17 13 16 14 12
-Napoli|Noa Lang|1 6 17 17 13 17 10 12
 Twente|Wout Weghorst|1 11 15 14 17 9 18 18
 Roma|Marten de Roon|1 18 17 13 11 13 17 17
 Liverpool|Federico Chiesa|1 8 14 16 16 16 12 15
 Como|Samuele Ricci|1 19 17 16 9 13 14 13
 Fulham|Timothy Castagne|1 17 12 11 10 15 15 14
-Milan|Alexis Saelemaekers|1 16 16 16 13 16 14 14
 Sunderland|Malick Fofana|1 7 13 18 14 19 10 11
 Sunderland|Thomas Meunier|1 18 11 11 11 10 16 13
 Barcelona|Dominik Livaković|16 15 12 1 1 1 16 14
 PSV Eindhoven|Ivan Perišić|1 12 17 16 14 11 13 19
-Como|Martin Baturina|1 10 19 18 15 17 11 13
 Crystal Palace|Jørgen Strand Larsen|1 7 15 15 16 13 19 12
 Fulham|Oscar Bobb|1 9 15 18 14 16 10 12
 Genoa|Leo Østigård|1 15 11 9 11 12 18 17
@@ -65,7 +62,6 @@ Real Madrid|Endrick|1 7 11 16 18 16 16 12
 Barcelona|Gabriel Jesus|1 13 15 17 15 15 15 17
 Flamengo|Danilo|1 19 15 11 8 10 15 16
 Lyon|Nicolás Tagliafico|1 18 14 11 10 13 14 19
-Roma|Nahuel Molina|1 15 18 17 14 17 14 13
 Real Betis|Giovanni Lo Celso|1 14 18 18 18 12 13 14
 Brighton & Hove Albion|Olivier Boscagli|1 17 18 15 9 14 15 12
 Al-Nassr|Mohamed Simakan|1 16 13 11 10 16 16 13
@@ -166,7 +162,6 @@ Fiorentina|Marin Pongračić|1 16 12 10 5 12 16 8
 Fiorentina|Nicolò Fagioli|1 14 19 18 12 11 9 11
 Real Madrid|Antonio Rüdiger|1 15 14 10 10 15 18 16
 Real Madrid|Trent Alexander-Arnold|1 15 20 17 16 15 14 12
-Juventus|Teun Koopmeiners|1 16 18 15 14 12 15 12
 Juventus|Randal Kolo Muani|1 7 14 15 15 18 16 12
 Juventus|Nick Woltemade|1 6 14 19 15 10 17 12
 Juventus|Douglas Luiz|1 14 19 16 13 12 15 11
@@ -196,19 +191,15 @@ Newcastle United|Matias Fernandez-Pardo|1 6 14 16 17 17 15 12
 Juventus|Guglielmo Vicario|17 17 13 1 1 1 14 13
 Sassuolo|Sebastiano Esposito|1 7 14 16 15 13 11 13
 Milan|Francesco Camarda|1 5 12 13 15 14 14 12
-Cagliari|Daniel Maldini|1 6 14 17 15 12 12 11
 Atalanta|Giacomo Raspadori|1 8 15 16 18 15 11 13
 Lazio|Andrea Pinamonti|1 6 13 14 17 12 17 14
 Atalanta|Giorgio Scalvini|1 17 15 13 12 14 16 12
 Napoli|Leonardo Spinazzola|1 15 17 16 12 17 13 13
 Aston Villa|Matteo Ruggeri|1 16 14 13 8 15 15 15
 Crystal Palace|Honest Ahanor|1 16 10 12 6 15 15 11
-Roma|Emanuele Lulli|1 12 13 13 9 16 15 12
-Lazio|Davide Frattesi|1 15 16 16 17 16 15 15
 Napoli|Antonio Vergara|1 12 16 19 14 16 10 13
 Torino|Cesare Casadei|1 16 14 14 15 14 17 13
 Napoli|Matteo Politano|1 12 16 18 14 16 9 14
-Bologna|Riccardo Orsolini|1 7 15 17 17 15 12 14
 Sassuolo|Domenico Berardi|1 8 18 17 16 10 11 13
 Frosinone|Alessio Zerbin|1 10 13 15 14 16 14 15
 Panathinaikos|Davide Calabria|1 16 14 13 11 15 12 15
@@ -258,7 +249,6 @@ Inter Miami|Lionel Messi|1 7 20 20 20 13 15 20
 Liverpool|Bradley Barcola|1 8 17 20 17 20 12 13
 Real Madrid|Arda Güler|1 13 20 20 20 15 11 14
 Arsenal|Viktor Gyökeres|1 7 12 15 18 16 19 15
-Napoli|Rasmus Højlund|1 6 10 14 18 18 16 15
 PSV Eindhoven|Ricardo Pepi|1 8 11 14 17 16 14 15
 Real Madrid|Jude Bellingham|1 17 19 19 17 15 18 18
 Liverpool|Florian Wirtz|1 14 20 20 18 17 13 16
@@ -274,3 +264,25 @@ Leeds United|Ethan Ampadu|1 19 17 16 9 11 18 17
 Galatasaray|Victor Osimhen|1 7 12 16 16 18 20 18
 Beşiktaş|Dušan Vlahović|1 5 10 16 17 15 20 15
 AEK Athens|Luka Jović|1 5 15 16 17 12 16 13
+Lazio|Davide Frattesi|1 16 17 16 17 16 15 15
+Roma|Emanuele Lulli|1 13 13 13 9 16 16 12
+Cagliari|Daniel Maldini|1 6 14 18 16 12 12 11
+Como|Mattia Liberali|1 5 15 16 13 14 9 12
+Bologna|Riccardo Orsolini|1 7 15 17 16 14 12 14
+Como|Martin Baturina|1 11 20 19 15 17 11 13
+Inter|Petar Sučić|1 12 16 17 14 16 15 14
+Como|Lucas Da Cunha|1 16 18 18 13 14 12 14
+Lazio|Kenneth Taylor|1 17 18 16 15 15 13 14
+Juventus|Teun Koopmeiners|1 15 17 15 14 12 15 12
+Napoli|Noa Lang|1 6 17 16 12 17 10 12
+Napoli|Rasmus Højlund|1 6 10 14 19 18 16 15
+Monza|Gustavo Varela|1 5 13 15 17 17 15 12
+Torino|Giovanni Simeone|1 8 10 14 17 13 13 18
+Roma|Nahuel Molina|1 14 17 17 14 17 14 13
+Roma|Santiago Castro|1 9 14 15 15 15 17 15
+Milan|Alexis Saelemaekers|1 15 15 15 13 16 14 14
+Milan|Yunus Musah|1 17 16 14 8 17 14 14
+Lazio|Adrian Przyborek|1 10 16 15 13 18 15 12
+Atalanta|Nikola Krstović|1 6 12 15 17 14 18 15
+Frosinone|Daniel Bîrligea|1 6 11 13 15 16 16 14
+Frosinone|Farès Ghedjemis|1 7 15 16 15 17 10 14
