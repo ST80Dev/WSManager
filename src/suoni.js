@@ -25,21 +25,25 @@ function avvia(){
 function verso(p,v,s){var t=X.currentTime;p.cancelScheduledValues(t);p.setTargetAtTime(v,t,s/3)}
 /* un file a caso del gruppo, mai due volte di fila lo stesso */
 function scegli(k){var L=FILE[k].filter(function(n){return n!==ult[k]&&B[n]});if(!L.length)L=FILE[k].filter(function(n){return B[n]});return L.length?ult[k]=L[Math.floor(Math.random()*L.length)]:null}
+/* secondi da saltare in testa al file: molte registrazioni hanno uno o due secondi di cori prima del boato o dell'«ohh». Misurati sull'attacco, così la reazione arriva insieme al testo dell'esito */
+var ATTACCO={G1:1.6,G2:1.7,G4:.5,M1:1.75,M2:.15,M3:2.35,E1:.6};
 /* suona un file del gruppo k: g = volume, d = ritardo in secondi. Le reazioni della folla si sostituiscono sfumando, i fischi si sommano */
 function suona(k,g,d,fischio){
   var n=scegli(k);if(!n)return;
-  var s=X.createBufferSource(),v=X.createGain(),t=X.currentTime+(d||0);s.buffer=B[n];v.gain.value=g*(fischio?.8:folla);s.connect(v);v.connect(uscita);
-  if(!fischio){vivi.forEach(function(x){verso(x.v.gain,0,1.2);try{x.s.stop(X.currentTime+2)}catch(e){}});vivi=[{s:s,v:v}];occupato=t+B[n].duration}
-  s.start(t);
+  var s=X.createBufferSource(),v=X.createGain(),t=X.currentTime+(d||0),da=ATTACCO[n]||0,V=g*(fischio?.8:folla);s.buffer=B[n];if(da){v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(V,t+.08)}else v.gain.value=V;s.connect(v);v.connect(uscita);
+  if(!fischio){vivi.forEach(function(x){verso(x.v.gain,0,1.2);try{x.s.stop(X.currentTime+2)}catch(e){}});vivi=[{s:s,v:v}];occupato=t+B[n].duration-da}
+  s.start(t,da);
 }
 /* n fischi identici e ravvicinati (chiesto dall'utente): sempre lo stesso pezzo dello stesso fischietto, che nel file dura 2 secondi. Restituisce quando finiscono */
 var COLPO=.42,PAUSA=.13;
-function fischi(n,g){
-  var b=B.lungo,t=X.currentTime+.03,i;if(b)for(i=0;i<n;i++){var s=X.createBufferSource(),v=X.createGain(),q=t+i*(COLPO+PAUSA);s.buffer=b;s.connect(v);v.connect(uscita);
-    v.gain.setValueAtTime(0,q);v.gain.linearRampToValueAtTime(g*.8,q+.015);v.gain.setValueAtTime(g*.8,q+COLPO-.05);v.gain.linearRampToValueAtTime(0,q+COLPO);s.start(q,.08,COLPO+.02)}
-  return n*(COLPO+PAUSA);
+function fischi(n,g,L){L=L||COLPO; /* L = durata di un colpo */
+  var b=B.lungo,t=X.currentTime+.03,i;if(b)for(i=0;i<n;i++){var s=X.createBufferSource(),v=X.createGain(),q=t+i*(L+PAUSA);s.buffer=b;s.connect(v);v.connect(uscita);
+    v.gain.setValueAtTime(0,q);v.gain.linearRampToValueAtTime(g*.8,q+.015);v.gain.setValueAtTime(g*.8,q+L-.05);v.gain.linearRampToValueAtTime(0,q+L);s.start(q,.08,L+.02)}
+  return n*(L+PAUSA);
 }
 function zitti(){vivi.forEach(function(x){verso(x.v.gain,0,.5);try{x.s.stop(X.currentTime+1)}catch(e){}});vivi=[]}
+/* il sottofondo, che ha cori suoi, si abbassa per lasciar sentire la reazione e poi risale */
+function largo(s){var t=X.currentTime,g=gelo.gain;g.cancelScheduledValues(t);g.setTargetAtTime(.3,t,.08);g.setTargetAtTime(1,t+s,1)}
 /* gol degli ospiti: lo stadio si ammutolisce e riprende piano */
 function gela(){zitti();var t=X.currentTime,g=gelo.gain;g.cancelScheduledValues(t);g.setTargetAtTime(.15,t,.15);g.setTargetAtTime(1,t+4.5,1.5);occupato=t+8}
 /* attesa del pubblico prima di un'azione che può finire in gol o no: cresce e finisce con la battuta dell'esito, tra s secondi. Uguale per tutti gli esiti */
@@ -76,10 +80,11 @@ function ferma(){
 function evento(k,casa){
   if(!pronto())return;if(k!=="giallo")molla(.35);
   if(k==="inizio"){suona("lungo",.7,0,true);suona("inizio",.9,.3)}
-  else if(k==="gol"){if(casa){verso(gelo.gain,1,.3);suona("gol",1,0)}else gela()}
+  else if(k==="gol"){if(casa){largo(5);suona("gol",1,0)}else gela()}
   else if(k==="rosso"){suona("corto",1,0,true);casa?suona("rosso",1,.5):suona("coro",1.2,.6)}
   else if(k==="giallo"){suona("corto",.45,0,true)}
-  else if(k==="occasione")suona("occasione",casa?.8:.35,0)
+  else if(k==="occasione"){largo(3.5);suona("occasione",casa?1.5:.6,0)}
+  else if(k==="rigore"){fischi(1,1,.95);occupato=X.currentTime+6}
   else if(k==="intervallo"){suona("applauso",.9,fischi(2,.9)+.2)}
   else{suona(k==="pari"?"applauso":k,1,fischi(3,.9)+.2)}
 }

@@ -41,7 +41,9 @@ pun2:["{a} la calcia tesa, {n} taglia davanti a {d}…","Pallone di {a} sul seco
 dir1:["Fallo su {c} al limite: punizione da {m} metri…","{n} si guadagna una punizione da ottima posizione…","Punizione dal limite, {p} sistema la barriera…","Intervento falloso di {d}: punizione centrale per {s}…","Tocco di mano fuori area, l'arbitro indica il punto…"],
 dir2:["Sul pallone ci sono {n} e {c}…","{n} posa il pallone e conta i passi…","Barriera a cinque, {n} guarda la porta…","{n} aspetta il fischio, stadio in silenzio…"],
 dir3:["Parte {n}, sopra la barriera…","Calcia {n}, a giro…","{n}, forte sul palo di {p}…","{n} la fa girare intorno alla barriera…","{n} prende la rincorsa… botta…","{n} calcia, il pallone si abbassa…"],
-rig1:["{n} entra in area, {d} lo tocca: a terra! L'arbitro indica il dischetto…","Trattenuta di {d} in area, {n} cade: è rigore…","{d} in ritardo su {c}: calcio di rigore per {s}…","Tocco di mano di {d}! Rigore per {s}…","{p} esce e travolge {c}: rigore…","Contatto in area, l'arbitro non ha dubbi: rigore…"],
+rig1:["{n} entra in area, {d} lo tocca: a terra!","Trattenuta di {d} in area, {n} cade…","{d} in ritardo su {c}, contatto in area…","Tiro di {c}, {d} ci mette la mano…","{p} esce e travolge {c}…","{c} salta {d} e finisce a terra in area…","Spinta di {d} su {n} in area, tutti guardano l'arbitro…"],
+/* il fischio: battuta a sé, comincia sempre con RIGORE! (vedi rigore) */
+rigf:["RIGORE! L'arbitro fischia e indica il dischetto.","RIGORE! Penalty per {s}, {v} protesta.","RIGORE! Nessun dubbio per l'arbitro: tiro dal dischetto per {s}.","RIGORE! Fischio deciso, {d} si mette le mani nei capelli.","RIGORE! {s} dagli undici metri."],
 rig2:["{n} sistema il pallone sul dischetto…","Va {n}. {p} saltella sulla linea…","{n} contro {p}, undici metri…","Proteste finite, sul dischetto c'è {n}…","{n} si asciuga le mani e guarda la porta…","{p} prova a innervosire {n}…"],
 rig3:["Rincorsa di {n}…","{n} parte lento…","{n} prende una rincorsa lunga… calcia…","Fischio dell'arbitro, {n} va…","{n} rallenta, guarda {p}…"],
 rim1:["Rimessa laterale lunga di {c}, come un cross…","{c} si asciuga le mani: rimessa in area…","Rimessa vicino alla bandierina, {s} riempie l'area…","{c} prende la rincorsa per la rimessa lunga…"],
@@ -108,7 +110,7 @@ var SCH=[
 {a:false,g:5,se:function(d){return d>=17},b:["fuori1","fuori2"],e:"lont"},
 {a:false,g:3,ang:1,se:function(d){return d>=16},b:["ang1","ang3","fuori2"],e:"lont"},
 {a:false,g:7,pun:1,se:function(d){return d>=17},b:["dir1","dir2","dir3"],e:"pun"},
-{a:false,g:9,pun:1,se:function(d,y){return d>=8&&d<=14&&Math.abs(y-34)<=7},b:["rig1","rig2","rig3"],e:"rig"}];
+{a:false,g:9,pun:1,se:function(d,y){return d>=8&&d<=14&&Math.abs(y-34)<=7},b:["rig1","rigf","rig2","rig3"],e:"rig"}];
 var K="simcamp_telecronaca",M=null;
 function mem(){if(M)return M;try{M=JSON.parse(localStorage.getItem(K))}catch(e){}if(!M||!M.u||!M.t)M={g:"",t:{},u:{}};return M}
 function salva(){try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}}
@@ -159,12 +161,14 @@ function azione(x){return tieni("t"+x.m+x.c,function(){
   if(x.e==="g"&&x.pn)k="papera";if(!F[k])k=k.charAt(0)+({misc:"piede",pun:"lont"}[fam]||"piede");
   o.push(frase(ur,N)+" "+frase(k,N)+(x.dopo?". "+x.dopo:""));return o;
 })}
+/* il racconto r è quello di un rigore? */
+function rigore(t){return /^RIGORE!/.test(t)}
 function rosso(x){return tieni("r"+x.m+x.c,function(){var N=nomi(x);return [frase(x.due?"ros1b":"ros1",N),frase("ros2",N),"CARTELLINO ROSSO! "+esc(x.sq)+" in "+x.resta]})}
 function infortunio(x){return tieni("i"+x.m+x.c,function(){var N=nomi(x);return [frase("inf1",N),frase("inf2",N)]})}
 /* chi ha sprecato o si è fatto parare un tiro: attaccanti più dei difensori, e tra loro chi in quel momento gioca male */
 function tiratore(g,m,fuori){return scelto(g,m,{D:1,C:3,A:7},[],fuori?-1:0)}
 /* righe brevi: k = lotta, tiene, preme, tpar, gia */
 function riga(k,x){return frase(k,nomi(x))}
-return {F:F,SCH:SCH,azione:azione,rosso:rosso,infortunio:infortunio,riga:riga,tiratore:tiratore,partita:partita};
+return {F:F,SCH:SCH,azione:azione,rigore:rigore,rosso:rosso,infortunio:infortunio,riga:riga,tiratore:tiratore,partita:partita};
 })();
 if(typeof module!=="undefined")module.exports=Telecronaca;
