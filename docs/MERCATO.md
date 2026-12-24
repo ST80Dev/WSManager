@@ -40,11 +40,11 @@ Medie misurate (MoM per presenza; voto; deviazione): P 0,031; 6,26; 0,35. D 0,01
 A fine stagione la forma si azzera: quello che ha fatto passa nella fama.
 
 ## Valore stimato e osservatori (chiesto dall'utente il 23 dicembre 2026)
-- **Nessuno conosce il valore esatto**, nemmeno dei propri giocatori. `Mercato.stima(g, k)` dà il numero mostrato e un intervallo che contiene sempre il valore vero. Il numero non è il centro dell'intervallo.
+- **Nessuno conosce il valore esatto**, nemmeno dei propri giocatori. `Mercato.stima(g, k)` dà il numero mostrato: cade a caso entro uno scarto massimo attorno al valore vero.
 - **Ampiezza**: circa 10 punti fino a 20 anni, 6 a 25-30, un po' di più dopo i 33; meno per chi ha giocato molto ed è famoso; in proporzione all'ampiezza della fascia. L'errore è quasi tutto fisso per giocatore, quindi con gli anni la stima si avvicina al vero senza salti.
 - **Prezzi, richieste e offerte nascono dalla stima pubblica** (k = 1), uguale per tutti: dal prezzo non si ricava il valore vero.
 - **Osservatori** (scheda Società): sette livelli a prezzo fisso, uguale per tutti i club (deciso dall'utente): 0, 10 mila, 100 mila, 700 mila, 4, 15 e 50 milioni a stagione. Il dubbio resta 1 / 0,85 / 0,7 / 0,55 / 0,4 / 0,2 / 0: all'ultimo si vede il valore esatto. Per i propri giocatori ancora x 0,6. Si paga subito l'intera stagione e la precisione arriva all'istante; salendo durante l'anno si paga la differenza, scendendo si cambia dalla stagione dopo. In estate si rinnova da solo, al livello più alto che la cassa permette. Così non basta pagare durante il mercato. Giocare o fissare un giocatore non cambia la stima.
-- L'intervallo si vede solo nella scheda del giocatore e nel Mercato. In Rosa, Formazione e partita c'è un numero solo, spostato della stessa quantità in tutti i posti (`Campo.scosta`). Anche le caratteristiche mostrate sono stimate (`Mercato.carte`).
+- **L'intervallo non si mostra mai** (deciso dall'utente il 24 dicembre 2026): ovunque c'è un numero solo, spostato della stessa quantità in tutti i posti (`Campo.scosta`). Anche le caratteristiche mostrate sono stimate (`Mercato.carte`).
 - Lo staff, quando sceglie l'undici da solo, usa i valori veri.
 
 ## Trattative: un motore solo (approvato dall'utente il 23 dicembre 2026, `src/affari.js`)

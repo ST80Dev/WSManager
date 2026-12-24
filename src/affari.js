@@ -68,7 +68,7 @@ function cerca(W,f,ord,LEGHE){
   for(var n in C){var c=C[n];if(c===mio||f.l&&c.id.indexOf(f.l)!==0)continue;var nome=t&&n.toLowerCase().indexOf(t)>=0;
     c.R.g.forEach(function(g){
       if(f.r&&g.r!==f.r&&g.r2!==f.r||f.e0&&g.eta<f.e0||f.e1&&g.eta>f.e1||t&&!nome&&g.n.toLowerCase().indexOf(t)<0)return;
-      var q=occhio(W,g);if(f.v&&q.v<f.v||f.v1&&q.v>f.v1)return;var x=richiesta(W,g,c,mio);if(f.p&&x.e>f.p||f.si&&x.no||f.m!==undefined&&(x.e>f.m||x.e+resto*ingaggio(W,LEGHE,g,q,paga)>f.m))return;o.push({id:g.id,g:g,v:q.v,lo:q.lo,hi:q.hi,sq:n,lega:c.id,e:x.e,no:x.no,tit:x.tit})})}
+      var q=occhio(W,g);if(f.v&&q.v<f.v||f.v1&&q.v>f.v1)return;var x=richiesta(W,g,c,mio);if(f.p&&x.e>f.p||f.si&&x.no||f.m!==undefined&&(x.e>f.m||x.e+resto*ingaggio(W,LEGHE,g,q,paga)>f.m))return;o.push({id:g.id,g:g,v:q.v,sq:n,lega:c.id,e:x.e,no:x.no,tit:x.tit})})}
   return o.sort(function(a,b){return ord==="e"?a.e-b.e||b.v-a.v:ord==="eta"?a.g.eta-b.g.eta||b.v-a.v:b.v-a.v||a.e-b.e});
 }
 function di(W,id){var x=trova(W,id);if(!x)return null;x.id=id;var q=null;for(var l in W.leghe)W.leghe[l].teams.forEach(function(t){if(t.n===x.sq)q={id:l,t:t};});x.lega=q.id;x.mio=x.sq===W.mio.n;
