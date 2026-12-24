@@ -14,9 +14,9 @@ Misure del 24 dicembre 2026, giocatori reali. Una sola storia per club: indicano
 | Azioni raccontate a partita (gol, rossi, occasioni, infortuni) | 7,3 | 7,8 |
 | Tocchi per seguire tutto, senza cambi né tattiche | circa 440 | circa 620 |
 
-- Durata **stimata** dai tempi scritti nel codice, non cronometrata: circa un minuto e mezzo di animazione più le soste, quindi 60-80 minuti a stagione per il Lecce e 75-110 per l'Inter seguendo tutto.
-- «Solo il risultato» (un tocco) e «Fino alla fine» (circa 12 secondi) esistono già. **Manca la via di mezzo**: una partita breve in cui si decide ancora qualcosa.
-- Stadio e Finanze sono schede che si possono già ignorare. Toglierle semplifica, ma fa risparmiare poco tempo: quello lo fa risparmiare il ritmo delle partite.
+- **Durata** (corretta dall'utente, che gioca: circa 2 minuti a partita più il tempo delle scelte; la prima stima era troppo bassa). Con 3 minuti in tutto, ipotesi, seguire ogni partita richiede circa 2 ore a stagione con il Lecce e 2 ore e 45 con l'Inter.
+- **Non misurato**: il tempo passato tra una partita e l'altra su mercato, stadio, biglietti e bilancio. È quello che questa modalità toglie, e dipende da quanto l'utente ci si dedica.
+- «Solo il risultato» (un tocco) e «Fino alla fine» esistono già per chi vuole saltare una partita.
 
 ### Che cosa succede se l'utente non tocca nulla per sei stagioni
 | Club | Forza, 1ª → 6ª stagione | Età media | Cassa a fine 1ª → 6ª (milioni) | Chiusure in rosso | Vendite forzate |
@@ -45,7 +45,7 @@ Due scelte separate all'inizio: **dove** si parte (Libera, Intermedia, Gavetta) 
 
 | Tema | Decide l'allenatore | Decide il club |
 |---|---|---|
-| Campo | formazione, modulo, atteggiamento, cambi, quali partite seguire | – |
+| Campo | formazione, modulo, atteggiamento, cambi: la partita resta com'è oggi | – |
 | Acquisti | uno o due ruoli per finestra, poi un nome su tre | prezzo, stipendio, trattativa |
 | Cessioni | fino a cinque punti fermi; sì o no sui titolari | riserve, chi ha chiesto di andarsene |
 | Soldi | – | biglietti, sponsor, stipendi, osservatori; mai prestiti |
@@ -66,9 +66,9 @@ Il club compra alla cifra richiesta, che nel codice è il 4-14% sopra il minimo 
 - Il club spende entro `Finanze.margine` e tiene una riserva, così resta in salute.
 - Requisiti dello stadio sistemati durante la stagione di deroga.
 
-### Velocità (utile anche in Manager)
-- **Ritmo rapido**: soste solo all'intervallo e al 70' circa, più gol subiti e rossi; si raccontano solo gol e rossi. Stima: 35-40 secondi a partita, 25-30 minuti a stagione seguendo tutto.
-- **Partite da seguire**: tutte, solo quelle importanti (dirette rivali, coppe dagli ottavi, ultime cinque giornate) o nessuna. Con circa 15 partite seguite, intorno al quarto d'ora a stagione (stima).
+### Partite e velocità
+- **La partita non si tocca** (deciso dall'utente, 24 dicembre 2026): stessi tempi, stesse soste, stesse scelte. «Il gioco è bello per quello». Il ritmo rapido proposto all'inizio è scartato.
+- Si risparmia **tra** una partita e l'altra: niente Stadio e Finanze, mercato in una schermata per finestra, dalla fine di una partita direttamente alla preparazione della successiva.
 - **Vai alla prossima partita**: salta le settimane vuote, ma si ferma per infortuni, mercato, ultimatum e offerte di panchina.
 
 ### Obiettivi
@@ -78,9 +78,9 @@ In Allenatore i club di vertice chiedono di più: proposta, soglia di probabilit
 Solo a inizio stagione. La modalità compare accanto a ogni stagione dell'albo.
 
 ## Ordine dei lavori, dopo l'approvazione
-1. Ritmo rapido, scelta delle partite e salto delle settimane vuote: danno quasi tutta la velocità e servono a entrambe le modalità.
-2. Scelta della modalità, club automatico, schede Stadio e Finanze nascoste.
-3. Mercato con i tre nomi e punti fermi.
+1. Scelta della modalità, club automatico, schede Stadio e Finanze nascoste.
+2. Mercato con i tre nomi e punti fermi.
+3. Passaggio diretto da una partita alla successiva, con il salto delle settimane vuote.
 4. Obiettivi delle grandi e modalità nell'albo.
 
 **Unica prova prevista**: gli stessi sei club con il club automatico. Atteso: forza stabile, sopra quella del club fermo e sotto la gestione tranquilla misurata in `docs/MERCATO.md` (Inter da 87 a 90-92 in tre stagioni); mai due chiusure in rosso di fila.
