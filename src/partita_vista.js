@@ -11,12 +11,13 @@
             mom: {id, c, n} da Carriera.mom a gara finita: il migliore in campo
             via: true prima del calcio d'inizio: solo formazioni e scelta di come cominciare (azione in più: indietro())
      azioni att(k), riprendi(), finoAllaFine(), continua() */
-var PartitaVista=(function(Stat,Colori,Stemmi,Sigle){
+var PartitaVista=(function(Stat,Colori,Stemmi,Sigle,Telecronaca){
 "use strict";
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
 /* ---- icone: griglia 24, tratto 2, estremi tondi, colore del testo ---- */
 var ICO={
+  audio:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15 9a4.500 4.500 0 010 6M17.500 6.500a8 8 0 010 11"/>',zitto:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9.500l5 5M20.500 9.500l-5 5"/>',
   gol:'<circle cx="12" cy="12" r="9"/><path d="M12 8l3.8 2.8-1.45 4.4h-4.7L8.2 10.8z" fill="currentColor"/><path d="M12 3v5M20.6 9.3l-4.8 1.5M17.3 19.3l-2.9-4.1M6.7 19.3l2.9-4.1M3.4 9.3l4.8 1.5"/>',
   porta:'<path d="M3 19V5h18v14"/><circle cx="12" cy="14" r="3" fill="currentColor"/>',
   tiro:'<circle cx="6" cy="18" r="3"/><path d="M9.5 14.5L20 4M13 4h7v7"/>',
@@ -65,6 +66,9 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 /* comandi: una riga, Avanti a destra */
 +'.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ctl .att{display:inline-flex;gap:0;margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ctl .att button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:0;padding:8px 13px;font-size:13px;white-space:nowrap}.ctl .att button+button{border-left:1px solid var(--line)}.ctl .att button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}'
 +'.ctl .txt{flex:1 1 200px;min-width:0;margin:0;font-size:14px;line-height:1.35}.ctl .dx{display:flex;gap:6px;margin-left:auto;align-items:center}.ctl .dx button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:13px}.ctl .dx .primary{font-size:15px;padding:8px 18px}.ctl .dx .muto{padding:8px;color:var(--muted)}.ctl .dx .muto[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}'
+/* telecronaca: una riga grande al posto dell'atteggiamento mentre il tempo scorre */
++'.tele{flex:1 1 320px;min-width:0;display:flex;align-items:center;gap:12px;min-height:58px;padding:5px 14px;border-radius:8px;border-left:7px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,var(--line)) 14%,var(--surface));font-size:16px;line-height:1.25}.tele>b{font:600 23px/1 var(--font-display);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}.tele span{min-width:0;overflow-wrap:anywhere}.tele span b{font-weight:600}.tele.gro{font-size:21px;font-weight:600;background:color-mix(in srgb,var(--c) 30%,var(--surface))}.tele.colpo{background:var(--fg);color:var(--bg)}.tele.gro>span{animation:pvtele .25s ease-out}@keyframes pvtele{from{opacity:0;transform:translateY(5px)}}@media(max-width:599px){.tele{flex-basis:100%;gap:9px;padding:5px 10px}.tele.gro{font-size:18px}}'
++'.crn .gro{font-size:1.16em;padding-block:5px;border-left-width:5px;background:color-mix(in srgb,var(--c) 13%,var(--surface))}.crn .gro .tx{font-weight:600}.crn .rac{grid-column:3/-1;font-size:.86em;color:var(--muted)}.crn .rac b{font:inherit;color:inherit;text-align:left;white-space:normal}.crn .tx b{font:inherit;color:inherit;white-space:normal}'
 +'.consiglio{flex:1 1 100%;order:9;border-top:1px solid var(--line);padding-top:6px;font-size:13px;color:var(--muted)}'
 /* finestra dei cambi: chi esce e chi entra affiancati, ogni numero con la sua scritta */
 +'.dcam{width:min(500px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:16px;text-align:left;font-size:14px;line-height:1.35}.dcam h3{margin:0;font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--fg);line-height:1.2}.dcam p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}.dcam .duo{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:6px;margin-top:12px}.dcam .duo>.pi{width:20px;height:20px;color:var(--muted);justify-self:center}'
@@ -125,7 +129,7 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 
 /* ---- stato della vista (non della partita) ---- */
 /* squadra mostrata sul telefono: "" = la tua */
-var sqVista="",panAperta=false,corsa=0,finestra="tot",annuncio=null,VEL=105;
+var sqVista="",panAperta=false,corsa=0,finestra="tot",annuncio=null,VEL=330; /* VEL = millisecondi per minuto; le azioni importanti fermano l'orologio finché si leggono */
 function preparaPagina(){
   if(document.getElementById("pvcss"))return;
   var s=document.createElement("style");s.id="pvcss";s.textContent=CSS;document.head.appendChild(s);
@@ -209,24 +213,42 @@ function conta(a){return a.filter(Boolean).length}
 /* nome proprio e cognome separati: il nome proprio sparisce nelle righe in cui non ci sta (vedi accorcia) */
 function nomeCro(n){var i=n.indexOf(" ");return i<1?esc(n):'<span class="np">'+esc(n.slice(0,i+1))+'</span>'+esc(n.slice(i+1))}
 /* riga: minuto, icona, sigla della squadra, testo. Il nome intero del club resta solo per chi usa un lettore di schermo */
-function cronaca(D,m,corre){
+/* vivo = {e, k, b}: l'azione che si sta raccontando e le battute già uscite */
+function cronaca(D,m,corre,vivo){
   var L=[],io=D.mia,SG=Sigle.coppia(D.casa,D.ospiti);
-  function p(m,k,t,cl,pr,c){L.push({m:m,k:k,t:t,cl:cl||"",pr:pr||0,c:c||""})}
+  function p(m,k,t,cl,pr,c,r){L.push({m:m,k:k,t:t,cl:cl||"",pr:pr||0,c:c||"",r:r?r.slice(0,-1).join(" "):""})}
   /* sigla del ruolo in cui ha giocato */
   function ruo(c,n){var x=D.pag&&D.pag[c]&&D.pag[c].g.filter(function(y){return y.n===n})[0];return x?' <small>'+RUO[x.r][0]+'</small>':""}
   p(0,"fischio","Calcio d'inizio","",-9);
-  D.ev.forEach(function(e){if(e.k==="gol")p(e.m,"gol",(e.c===io?"GOL!"+(e.n?" "+nomeCro(e.n):""):e.n?"Gol di "+nomeCro(e.n):"Gol subìto")+(e.p?" ("+esc(e.p)+")":"")+(e.pn?", papera di "+nomeCro(e.pn):e.an?", assist "+nomeCro(e.an):""),"gol "+e.c,1,e.c)});
+  D.ev.forEach(function(e){if(e.k==="gol"&&e.m<=m+1e-9)p(e.m,"gol",(e.c===io?"GOL!"+(e.n?" "+nomeCro(e.n):""):e.n?"Gol di "+nomeCro(e.n):"Gol subìto")+(e.p?" ("+esc(e.p)+")":"")+(e.pn?", papera di "+nomeCro(e.pn):e.an?", assist "+nomeCro(e.an):""),"gol gro "+e.c,1,e.c,racconto(D,"gol",e))});
   cambi(D).forEach(function(e){p(e.m,e.k,(e.m?{o:"Ora all'attacco",d:"Ora in difesa",e:"Ora in equilibrio"}:{o:"Si parte all'attacco",d:"Si parte in difesa",e:"Si parte in equilibrio"})[e.k],e.c,2,e.c)});
-  D.S.ti.forEach(function(s){if(s.o&&s.e!=="g")p(s.m,s.e==="p"?"porta":"tiro","Occasione"+(s.n?" "+nomeCro(s.n):"")+(s.e==="p"?", parata":", fuori"),s.c,0,s.c)});
+  D.S.ti.forEach(function(s){if(s.m<=m&&narrato(s))p(s.m,s.e==="p"?"porta":"tiro",racconto(D,"occasione",s).slice(-1)[0],s.c+" gro",0,s.c,racconto(D,"occasione",s))});
   D.S.gi.forEach(function(s){p(s.m,"giallo",s.n?"Ammonito "+nomeCro(s.n):"Un ammonito",s.c,0,s.c)});
   D.ev.forEach(function(e){if(!e.n)return;var s=nomeCro(e.n);
-    if(e.k==="cambio")p(e.m,"cambio",(e.por?"Va in porta ":"")+ico("su")+'<span class="sr">entra </span>'+s+ruo(e.c,e.n)+(e.x?" "+ico("giu")+'<span class="sr">esce </span>'+nomeCro(e.x)+ruo(e.c,e.x):"")+(e.por?": serviva un portiere":""),e.c,0,e.c);if(e.k==="porta")p(e.m,"porta","Senza portiere: tra i pali va "+s,e.c,0,e.c);if(e.k==="rosso")p(e.m,"rosso","Espulso "+s,e.c,1,e.c);if(e.k==="infortunio")p(e.m,"infortunio","Si fa male "+s,e.c,0,e.c)});
+    if(e.k==="cambio")p(e.m,"cambio",(e.por?"Va in porta ":"")+ico("su")+'<span class="sr">entra </span>'+s+ruo(e.c,e.n)+(e.x?" "+ico("giu")+'<span class="sr">esce </span>'+nomeCro(e.x)+ruo(e.c,e.x):"")+(e.por?": serviva un portiere":""),e.c,0,e.c);if(e.k==="porta")p(e.m,"porta","Senza portiere: tra i pali va "+s,e.c,0,e.c);if(e.k==="rosso"&&e.m<=m+1e-9)p(e.m,"rosso","Espulso "+s,e.c+" gro",1,e.c,racconto(D,"rosso",e));if(e.k==="infortunio")p(e.m,"infortunio","Si fa male "+s,e.c,0,e.c)});
   if(m>45||m===45&&!corre)p(45,"intervallo","Intervallo","",3);
   if(D.durata>Stat.DUR&&(m>Stat.DUR||m===Stat.DUR&&!corre))p(Stat.DUR,"supplementari","Parità: si va ai supplementari","",3);
   if(D.poi==="rig"&&!corre||D.rigori&&!corre)p(D.m,"rigore","Ancora parità: si va ai rigori","",4);
   if(D.rigori&&!corre){var V=conta(D.rigori.h)>conta(D.rigori.a)?"h":"a";p(D.m,"rigore","Vince ai rigori "+conta(D.rigori.h)+"–"+conta(D.rigori.a),"gol "+V,8,V)};
   if(D.fine&&!corre)p(D.m,"fischio","Fischio finale","",9);
-  return '<ul class="crn" tabindex="0" aria-label="Cronaca">'+L.filter(function(x){return x.m<=m+1e-9}).map(function(x,i){x.i=i;return x}).sort(function(a,b){return b.m-a.m||b.pr-a.pr||b.i-a.i}).map(function(x){return '<li class="'+x.cl+'"><b>'+(x.m?Stat.etichetta(x.m)+"'":"")+'</b>'+ico(x.k)+(x.c?'<abbr aria-hidden="true" title="'+esc(nomeDi(D,x.c))+'">'+SG[x.c]+'</abbr><span class="tx"><span class="sr">'+esc(nomeDi(D,x.c))+': </span>':'<span class="tx tutta">')+x.t+'</span></li>'}).join("")+'</ul>';
+  return '<ul class="crn" tabindex="0" aria-label="Cronaca">'+(vivo?'<li class="'+vivo.e.c+' gro vivo"><b>'+Stat.etichetta(vivo.e.m)+"'</b>"+ico(vivo.k==="rosso"?"fischio":vivo.k==="infortunio"?vivo.k:"tiro")/* mai l'icona del gol: svelerebbe l'esito */+'<abbr aria-hidden="true">'+SG[vivo.e.c]+'</abbr><span class="tx">'+vivo.b.join(" ")+'</span></li>':"")+L.filter(function(x){return x.m<=m+1e-9}).map(function(x,i){x.i=i;return x}).sort(function(a,b){return b.m-a.m||b.pr-a.pr||b.i-a.i}).map(function(x){return '<li class="'+x.cl+'"><b>'+(x.m?Stat.etichetta(x.m)+"'":"")+'</b>'+ico(x.k)+(x.c?'<abbr aria-hidden="true" title="'+esc(nomeDi(D,x.c))+'">'+SG[x.c]+'</abbr><span class="tx"><span class="sr">'+esc(nomeDi(D,x.c))+': </span>':'<span class="tx tutta">')+x.t+'</span>'+(x.r?'<span class="rac">'+x.r+'</span>':"")+'</li>'}).join("")+'</ul>';
+}
+
+/* ---- racconto delle azioni importanti (frasi in telecronaca.js) ---- */
+function gioc(D,c){return D.pag&&D.pag[c]?D.pag[c].g:null}
+/* quali tiri si raccontano: tutte le occasioni e una parte degli altri, se no i tiri da lontano raccontati sarebbero sempre gol */
+function narrato(s){return s.e!=="g"&&(!!s.o||(s.x>=16&&s.x<=30&&Math.floor(s.m*100)%5===0))}
+/* chi ha tirato: per i tiri senza gol la partita non lo dice. Resta scritto nel tiro */
+function tiratori(D){D.S.ti.forEach(function(s){if(!s.n&&s.e!=="g"&&s.m<=D.m+1e-9){var n=Telecronaca.tiratore(gioc(D,s.c),s.m,s.e==="f");if(n)s.n=n}})}
+function dati(D,e){var o=e.c==="h"?"a":"h";return {m:e.m,c:e.c,n:e.n,an:e.an,pn:e.pn,sq:nomeDi(D,e.c),av:nomeDi(D,o),io:gioc(D,e.c),loro:gioc(D,o),mia:e.c===D.mia}}
+function racconto(D,k,e){
+  var x=dati(D,e),i=e.c==="h"?0:1;
+  if(k==="rosso"){var r=11-D.ev.filter(function(y){return y.k==="rosso"&&y.c===e.c&&y.m<=e.m+1e-9}).length;x.resta=["sette","otto","nove","dieci"][r-7]||r;x.due=D.S.gi.some(function(y){return y.c===e.c&&y.n===e.n&&y.m<e.m});return Telecronaca.rosso(x)}
+  if(k==="infortunio")return Telecronaca.infortunio(x);
+  var t=k==="gol"?D.S.ti.filter(function(y){return y.e==="g"&&y.c===e.c&&Math.abs(y.m-e.m)<.02})[0]:e,R=Stat.riassunto(D.S,e.m);
+  x.e=k==="gol"?"g":e.e;x.d=t?t.x:11;x.y=t?t.y:34;x.ang=R.angoli[i]>0;x.pun=R.falli[1-i]>0;
+  if(k==="gol"){var p=punteggio(D,e.m),d=p[i]-p[1-i];x.dopo=d===0?"È il pareggio!":d===1?p[1-i]?"Di nuovo avanti!":"È il vantaggio!":d===2&&!p[1-i]?"Raddoppio!":d===-1?"Partita riaperta!":d<0?"Accorcia le distanze":p[i]+"–"+p[1-i]+"!"}
+  return Telecronaca.azione(x);
 }
 
 /* ---- riepilogo finale: due o tre frasi ricavate dai numeri ---- */
@@ -324,7 +346,7 @@ function rigoriVista(pv,D,fine){
   function tira(){
     if(k>=N)return chiuso();
     var c=di(k),i=quanti(c,k),n=nome(c,i),p=posta(k);tabella(true);dico(n?"Tira "+nomeCro(n):"Tira "+esc(nomeDi(D,c)),esc(p),p?"posta":"");
-    dopo(p?DECISIVO:ATTESA,function(){var x=R[c][i];k++;tabella(false);dico(x?"GOL!":"SBAGLIATO!",n?esc(n):esc(nomeDi(D,c)),x?"ok":"ko");dopo(p?ESITO+700:ESITO,tira)});
+    dopo(p?DECISIVO:ATTESA,function(){var x=R[c][i];k++;tabella(false);Suoni.evento(x?"gol":"occasione",c==="h");dico(x?"GOL!":"SBAGLIATO!",n?esc(n):esc(nomeDi(D,c)),x?"ok":"ko");dopo(p?ESITO+700:ESITO,tira)});
   }
   function chiuso(){
     clearTimeout(tm);av=null;k=N;tabella(false);var n=d.querySelector(".nuovo");if(n)n.classList.remove("nuovo");var v=gol("h",N)>gol("a",N)?"h":"a";
@@ -340,7 +362,7 @@ function rigoriVista(pv,D,fine){
 }
 /* ---- montaggio ---- */
 function mostra(box,D,Az){
-  preparaPagina();var C=Colori.coppia(D.casa,D.ospiti),id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
+  preparaPagina();Telecronaca.partita([D.casa,D.ospiti,D.comp,D.turno].join("|"),D.via);tiratori(D);var C=Colori.coppia(D.casa,D.ospiti),id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
   var corre=D.da!==null&&D.da!==undefined&&(D.da<D.m-.01||!!D.rigori)&&animato()&&!fermo(),ora=corre?D.da:D.m;
   box.innerHTML='<div class="pv'+(D.via?" via":"")+'" style="--hc:'+C.chiaro[0]+';--ac:'+C.chiaro[1]+';--hs:'+C.scuro[0]+';--as:'+C.scuro[1]+'"><section class="card" data-p="tab" aria-label="Punteggio"></section><section class="card ctl" data-p="scelte" aria-label="Comandi"></section>'
     +'<div class="quadro'+(D.pag&&(D.pag.h||D.pag.a)?"":" senza")+'">'
@@ -357,25 +379,49 @@ function mostra(box,D,Az){
     Array.prototype.forEach.call(pv.querySelectorAll("[data-f]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-f")===finestra)})}
   var NOTA='<span class="h"><i></i>▲ '+esc(D.casa)+'</span><span class="a"><i></i>▼ '+esc(D.ospiti)+"</span>";P.nota.innerHTML=NOTA;
   var crn="",largo=0;if(typeof ResizeObserver!=="undefined")new ResizeObserver(function(){var w=P.cro.clientWidth;if(w&&w!==largo){largo=w;accorcia(P.cro)}}).observe(P.cro);
-  function disegna(m,c){
+  function disegna(m,c,vivo){
     var q=!D.via&&!c&&!D.fine&&D.poi!=="rig"&&Az.distinta&&Az.distinta();D.restano=q?q.restano:undefined;
     ora=m;cambia(P.tab,tabellone(D,m,c));P.and.innerHTML=andamento(D,m);P.and.setAttribute("aria-label",testoAndamento(D,m));pannelli(m);
-    var x=cronaca(D,m,c);if(x!==crn){P.cro.innerHTML=crn=x;accorcia(P.cro)}if(P.altre)cambia(P.altre,altri(D,m));if(P.pag)cambia(P.pag,pagelle(D,m));
+    var x=cronaca(D,m,c,vivo);if(x!==crn){P.cro.innerHTML=crn=x;accorcia(P.cro)}if(P.altre)cambia(P.altre,altri(D,m));if(P.pag)cambia(P.pag,pagelle(D,m));
   }
+  /* azioni del tratto, in ordine: quelle con passi fermano l'orologio e si raccontano una battuta alla volta, le altre sono una riga che passa.
+     Nei tratti lunghi ("Fino alla fine") resta solo la battuta finale di gol e rossi. */
+  var coda=[],fatte=[],lungo=D.m-(D.da||0)>16,detto=null;
+  function prepara(){
+    function dentro(e){return e.m>D.da+1e-9&&e.m<=D.m+1e-9}
+    D.ev.forEach(function(e){if(!dentro(e))return;
+      if(e.k==="gol"||e.k==="rosso"||e.k==="infortunio"&&!lungo){var r=racconto(D,e.k,e);coda.push({m:e.m,k:e.k,e:e,passi:lungo?r.slice(-1):r})}
+      else if(e.k==="cambio"&&e.n)coda.push({m:e.m,k:e.k,e:e,riga:"Cambio: entra "+nomeCro(e.n)+(e.x?" per "+nomeCro(e.x):"")})});
+    S.ti.forEach(function(s){if(s.e==="g"||!dentro(s))return;
+      if(narrato(s)&&!lungo)coda.push({m:s.m,k:"occasione",e:s,passi:racconto(D,"occasione",s)});
+      else if(s.o||s.e==="p")coda.push({m:s.m,k:"tiro",e:s,riga:s.e==="p"?Telecronaca.riga("tpar",dati(D,s)):"Tiro"+(s.n?" di "+nomeCro(s.n):"")+", fuori"})});
+    S.gi.forEach(function(s){if(dentro(s))coda.push({m:s.m,k:"giallo",e:s,riga:s.n?Telecronaca.riga("gia",dati(D,s)):"Cartellino giallo"})});
+    coda.sort(function(a,b){return a.m-b.m||(a.passi?0:1)-(b.passi?0:1)});
+  }
+  /* che aria tira, quando non succede altro */
+  function aria(m){
+    var i=Math.floor(m),l=S.mo.slice(Math.max(0,i-2),i+1),x=l.length?l.reduce(function(a,b){return a+b},0)/l.length:0,f=Math.abs(x);
+    return {c:f<14?"":x>0?"h":"a",t:Telecronaca.riga(f<14?"lotta":f<42?"tiene":"preme",dati(D,{m:m,c:x>0?"h":"a"}))};
+  }
+  function tele(m,t,c,cl){detto={m:m,t:t,c:c||"",cl:cl||""};var e=P.scelte.querySelector(".tele");if(e)e.outerHTML=teleB()}
+  function teleB(){return '<div class="tele '+detto.c+" "+detto.cl+'"><b>'+Stat.etichetta(detto.m)+"'</b><span>"+detto.t+'</span></div>'}
+  function suono(x){Suoni.evento(x.k,x.e.c==="h")}
   function legaScelte(c){
+    var au=P.scelte.querySelector("[data-audio]");if(au)au.onclick=function(){Suoni.commuta(!Suoni.acceso());au.outerHTML=audioB();legaScelte(c)};
     Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(b){b.onclick=function(){D.att=b.getAttribute("data-att");Az.att(D.att);
       Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)});if(!D.via)consiglia(D.att)}});
     Array.prototype.forEach.call(pv.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="salta"){if(D.rigori)tiri();else arrivo()}else Az[z]()}});
   }
+  function audioB(){var si=Suoni.acceso();return '<button class="muto" data-audio aria-pressed="'+si+'" title="Suoni dello stadio">'+ico(si?"audio":"zitto")+'<span class="sr">Suoni dello stadio</span></button>'}
   function scelte(c){
     if(D.via){
       P.scelte.innerHTML='<p class="via-t">Come vuoi cominciare?</p><p class="via-s">Il piano vale per il primo quarto d\'ora: a ogni pausa puoi cambiarlo.</p><div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'">'+ico(k)+ATTT[k][0]+'<small>'+ATTT[k][1]+'</small></button>'}).join("")+'</div>'
-        +'<div class="dx"><button class="primary" data-z="riprendi">'+ico("fischio")+'Calcio d\'inizio</button><button data-z="indietro">Cambia formazione</button><button data-z="finoAllaFine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button></div>';
+        +'<div class="dx">'+audioB()+'<button class="primary" data-z="riprendi">'+ico("fischio")+'Calcio d\'inizio</button><button data-z="indietro">Cambia formazione</button><button data-z="finoAllaFine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button></div>';
       return legaScelte(c)}
     var tira=c&&D.rigori&&D.da>=D.m-.01;
     var att='<div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'" title="'+ATTT[k][1]+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'</button>'}).join("")+'</div>',rig=D.poi==="rig";
     var testo=D.fine&&!c?riepilogo(D)+(D.mom?" Migliore in campo: "+D.mom.n+" ("+nomeDi(D,D.mom.c)+").":""):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?(D.diretti?"Parità, niente supplementari":"Dopo 120 minuti è ancora parità")+": cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
-    P.scelte.innerHTML=(D.fine&&!c||tira||rig&&!c?"":att)+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'
+    P.scelte.innerHTML=(c&&!tira?teleB():(detto?teleB():"")+(D.fine&&!c||tira||rig&&!c?"":att))+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'+audioB()
       +(D.fine&&!c?"":'<button class="muto" data-anim aria-pressed="'+animato()+'" title="Fai scorrere i minuti">'+ico("supplementari")+'<span class="sr">Fai scorrere i minuti</span></button>')
       +(D.fine&&!c?'<button class="primary" data-z="continua">Continua'+ico("avanti")+'</button>':c?'<button class="primary" data-z="salta">Salta'+ico("fine")+'</button>'
         :(rig?"":'<button data-z="finoAllaFine" title="Gioca fino alla fine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button>')+'<button class="primary" data-z="riprendi">'+(rig?"Rigori":"Avanti")+ico("avanti")+'</button>')+'</div>';
@@ -421,6 +467,13 @@ function mostra(box,D,Az){
   var arrivato=false;
   function arrivo(){
     if(id!==corsa||arrivato)return;arrivato=true;fuoco=fuoco||box.contains(document.activeElement);id=++corsa;P.tab.classList.remove("gol-ora");disegna(D.m,false);
+    var nuovo=D.da!==null&&D.da!==undefined,meta=Math.abs(D.m-45)<1e-6||Math.abs(D.m-Stat.DUR)<1e-6&&!D.fine;
+    /* resta a video solo l'azione che ha fermato la partita; saltando, il suo suono parte adesso */
+    var ul=corre&&!D.fine&&!D.rigori&&!meta?coda.concat(fatte).filter(function(x){return x.passi&&x.k!=="infortunio"&&Math.abs(x.m-D.m)<.02}).pop():null;
+    detto=ul?{m:ul.m,t:ul.passi[ul.passi.length-1],c:ul.e.c,cl:"gro colpo"}:null;if(ul&&!ul.sentito)suono(ul);
+    if(!corre&&nuovo&&!D.fine&&!meta)D.ev.forEach(function(e){if((e.k==="gol"||e.k==="rosso")&&Math.abs(e.m-D.m)<.02)Suoni.evento(e.k,e.c==="h")});
+    Suoni.ambiente(D.via?"via":D.fine?"fine":meta?"intervallo":"pausa",pv,D.posti);
+    if(nuovo&&D.fine){var vh=D.gh-D.ga;if(D.rigori)vh=conta(D.rigori.h)-conta(D.rigori.a);Suoni.evento(vh>0?"vinta":vh<0?"persa":"pari")}else if(nuovo&&meta)Suoni.evento("intervallo");
     scelte(false);
     if(D.da!==null&&D.da!==undefined)annuncio.textContent=(D.fine?"Fine partita":Math.abs(D.m-45)<1e-6?"Intervallo":Stat.etichetta(D.m)+"'")+". "+D.casa+" "+D.gh+", "+D.ospiti+" "+D.ga+"."+(D.fine?" "+riepilogo(D):"");
   }
@@ -437,20 +490,36 @@ function mostra(box,D,Az){
   var tirando=false;
   function tiri(){if(arrivato||tirando||id!==corsa)return;tirando=true;disegna(D.m,true);cambia(P.tab,tabellone(D,D.m,true,0));rigoriVista(pv,D,arrivo)}
   if(!corre)return D.rigori&&D.da!==null&&D.da!==undefined?tiri():arrivo();
+  Suoni.ambiente("gioco",pv,D.posti);if(!D.da)Suoni.evento("inizio");
+  prepara();var A0=aria(D.da);detto={m:Math.max(D.da,.5),t:!D.da?"Si comincia!":Math.abs(D.da-45)<1e-6?"Via al secondo tempo":A0.t,c:!D.da||Math.abs(D.da-45)<1e-6?"":A0.c,cl:""};
   disegna(D.da,true);scelte(true);
-  var gol=golDi(D,D.m).filter(function(e){return e.m>D.da+1e-9}).map(function(e){return e.m}),passo=Math.min(VEL,5000/(D.m-D.da)),m=D.da,prima=null,pausa=0,ultimo=Math.floor(m);
+  var passo=lungo?8000/(D.m-D.da):VEL,m=D.da,prima=null,ultimo=Math.floor(m),fermi=0,letto=900,scena=null;
+  /* tempo di lettura di una battuta */
+  function durataB(x,i){return lungo?1300:(i===x.passi.length-1?1500:600)+42*x.passi[i].replace(/<[^>]*>/g,"").length}
+  function battuta(){
+    if(!scena.i&&scena.passi.length>1&&(scena.k==="gol"||scena.k==="occasione"))Suoni.attesa(scena.passi.slice(0,-1).reduce(function(a,b,i){return a+durataB(scena,i)},0)/1000);
+    var x=scena,t=x.passi[x.i],ultima=x.i===x.passi.length-1;x.i++;
+    fermi=durataB(x,x.i-1);
+    if(ultima){x.sentito=1;suono(x);disegna(x.m,true);annuncio.textContent=t.replace(/<[^>]*>/g,"");
+      if(x.k==="gol"){P.tab.classList.remove("gol-ora");void P.tab.offsetWidth;P.tab.classList.add("gol-ora")}}
+    else{if(x.k!=="infortunio")Suoni.livello(100);disegna(x.m-.005,true,{e:x.e,k:x.k,b:x.passi.slice(0,x.i)})}
+    tele(x.m,t,x.e.c,"gro"+(ultima?" colpo":""));
+  }
   function quadro(t){
     if(arrivato||tirando||id!==corsa||!pv.isConnected)return;
-    var dt=prima===null?0:Math.min(200,t-prima);prima=t;
-    if(pausa>0)pausa-=dt;
-    else{m+=dt/passo;
-      if(gol.length&&m>=gol[0]){m=gol.shift();pausa=m>=D.m-1e-9?450:800;disegna(m,true);P.tab.classList.remove("gol-ora");void P.tab.offsetWidth;P.tab.classList.add("gol-ora")}
-      else if(m>=D.m){return D.rigori?tiri():arrivo()}
-      else if(Math.floor(m)!==ultimo){ultimo=Math.floor(m);disegna(m,true)}}
+    var dt=prima===null?0:Math.min(200,t-prima);prima=t;letto-=dt;
+    if(fermi>0)fermi-=dt;
+    else if(scena&&scena.i<scena.passi.length)battuta();
+    else{
+      if(scena){scena=null;letto=0}
+      m+=dt/passo;
+      if(coda.length&&m>=coda[0].m){var x=coda.shift();fatte.push(x);m=x.m;if(x.passi){scena=x;x.i=0;battuta()}else{tele(m,x.riga,x.e.c);letto=1700;if(x.k==="giallo")Suoni.evento("giallo")}}
+      else if(m>=D.m)return D.rigori?tiri():arrivo();
+      else if(Math.floor(m)!==ultimo){ultimo=Math.floor(m);Suoni.livello(Math.abs(S.mo[ultimo]||0));disegna(m,true);if(letto<=0){var y=aria(m);tele(m,y.t,y.c);letto=1500}else{var b=P.scelte.querySelector(".tele>b");if(b)b.textContent=Stat.etichetta(m)+"'"}}}
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
 }
 return {mostra:mostra,ico:ico,ICO:ICO,riepilogo:riepilogo};
-})(typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./colori.js"):Colori,typeof module!=="undefined"?require("./stemmi.js"):Stemmi,typeof module!=="undefined"?require("./sigle.js"):Sigle);
+})(typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./colori.js"):Colori,typeof module!=="undefined"?require("./stemmi.js"):Stemmi,typeof module!=="undefined"?require("./sigle.js"):Sigle,typeof module!=="undefined"?require("./telecronaca.js"):Telecronaca);
 if(typeof module!=="undefined")module.exports=PartitaVista;
