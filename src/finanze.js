@@ -67,7 +67,13 @@ function stipendi(W,LEGHE,bravura){
   var R=W.rose&&W.rose[W.mio.n],q=squadra(W);if(!R)return 0;
   return R.g.map(function(g){return [stipendio(g,LEGHE[q.id],W.mio.fin&&W.mio.fin.sce),bravura?1:eta(g)]}).sort(function(a,b){return b[0]-a[0]}).reduce(function(s,x,i){var k=0;while(i>=GERARCHIA[k][0])k++;return s+x[0]*x[1]*GERARCHIA[k][1]},0);
 }
-function gestione(W,LEGHE){return log(LEGHE[squadra(W).id].level,LIV,GEST)*(inEuropa(W)?1.25:1)}
+/* costi di gestione: fissi dal livello della lega (GEST), poi più alti per i club sopra la media di una lega medio-alta (personale, trasferte, organizzazione). Conta il più alto tra forza e blasone: chi cresce spende di più, non solo chi è grande da sempre */
+var GRANDE=.045,GMAX=2.4;
+function gestBase(L){return log(L.level,LIV,GEST)}
+function gestione(W,LEGHE){var q=squadra(W),L=LEGHE[q.id];return gestBase(L)*Math.min(GMAX,Math.exp(GRANDE*lim((L.level-35)/25,0,1)*Math.max(0,Math.max(E.forza(q.t),blas(q.t))-L.level)))}
+/* ogni gara di coppa internazionale costa, vinta o persa, in casa o fuori: viaggio e organizzazione, in quota del premio d'ingresso */
+var VIAGGIO=.2;
+function costoCoppa(m){return !m||!EU[m.c]?0:TPREL.indexOf(m.t)>=0?.2*PREL:VIAGGIO*EU[m.c].FC}
 
 /* ---- stadio ---- */
 function posti(F){return ORD.reduce(function(a,k){return a+F.l[k].p},0)}
@@ -195,11 +201,11 @@ function annoTipo(W,LEGHE){
   var q=squadra(W),L=LEGHE[q.id],F=W.mio.fin,g=gara(F,L,1),n=W.leghe[q.id].cal.length/2,x=posto(W,LEGHE);if(affitto(W,LEGHE,{}))g={big:0,neg:0,tot:0};
   return {tv:tv(L,F.tp),spo:sponsor(F),big:n*g.big,neg:n*g.neg,pre:quotaPremio(x.p,x.n)*log(L.level,LIV,SCUD),sti:-stipendi(W,LEGHE),ges:-gestione(W,LEGHE),man:-manutenzione(F)};
 }
-/* stima di fine stagione, rifatta ogni settimana: quello che è già successo più il resto. Costi, TV e sponsor sono noti; gli incassi delle gare in casa che mancano partono dalla stima dei tifosi (forbice) e si correggono con la media vera di quelle giocate; il premio di campionato è quello del posto di oggi. Coppe, mercato e lavori futuri no */
+/* stima di fine stagione, rifatta ogni settimana: quello che è già successo più il resto. Costi, TV e sponsor sono noti; gli incassi delle gare in casa che mancano partono dalla stima dei tifosi (forbice) e si correggono con la media vera di quelle giocate; il premio di campionato è quello del posto di oggi. Delle coppe solo le gare già in calendario: costi, incassi in casa e premio d'ingresso, non le vittorie. Mercato e lavori futuri no */
 function stimaAnno(W,LEGHE){
-  var q=squadra(W),L=LEGHE[q.id],F=W.mio.fin,o={},r=(World.SETT-F.s)/World.SETT,k=0,n=0,x=posto(W,LEGHE),f=forbice(W),T=F.T,g;
+  var q=squadra(W),L=LEGHE[q.id],F=W.mio.fin,o={},r=(World.SETT-F.s)/World.SETT,k=0,n=0,fc=0,x=posto(W,LEGHE),f=forbice(W),T=F.T,g;
   VOCI.forEach(function(v){o[v[0]]=F.mov[v[0]]||0});if(W.fine)return o;
-  Agenda.partite(W,W.mio.n).forEach(function(p){if(p.casa&&!p.neutro){if(!p.fatta)n++;else if(!affitto(W,LEGHE,p)&&p.sett>(F.da||0))k++}});
+  Agenda.partite(W,W.mio.n).forEach(function(p){if(p.eu&&EU[p.eu.c]&&p.eu.t==="FC"&&!fc++&&!p.fatta)o.pre+=EU[p.eu.c].FC;if(!p.fatta)o.ges-=costoCoppa(p.eu);if(p.casa&&!p.neutro){if(!p.fatta)n++;else if(!affitto(W,LEGHE,p)&&p.sett>(F.da||0))k++}});
   F.T=(f[0]+f[1])/2;g=gara(F,L,1);F.T=T;if(affitto(W,LEGHE,{}))n=0;
   o.tv+=Math.max(0,tv(L,F.tp)-preso(F,"tv"));o.spo+=Math.max(0,sponsor(F)-preso(F,"spo"));
   ["big","neg"].forEach(function(v){o[v]+=n*((F.mov[v]||0)+3*g[v])/(k+3)});
@@ -226,7 +232,7 @@ function nuovo(W,LEGHE){
   F.er=Math.round(Math.max(0,posti(F)-1.2*T));var A=fasce(F,1);ORF.forEach(function(b){F.pr[b]=Math.max(1,Math.round(giusto(F,L,b,A)))});
   /* sponsor: secondo campionato e blasone (mercatoSpo). u = utile o perdita di un anno normale, in quote degli stipendi: la proprietà attenua gli estremi, il segno resta quello del club (rosa cara per il suo blasone = rosso). L'utile resta sotto i tre quarti degli incassi dello stadio: senza spettatori si chiude in rosso (chiesto dall'utente) */
   var a=annoTipo(W,LEGHE),x=posto(W,LEGHE),w=-a.sti,sal=MAN().salute(W,W.mio.n),eu=!inEuropa(W)?0:L.level>70&&x.p<=4?8e6:L.level>55?4e6:0;
-  var al=a.ges+a.man+a.tv+a.big+a.neg+a.pre+eu,tb=1+.03*F.x.tab,u=Math.min(.66*(a.big+a.neg)/w,UTILE+PROP*Math.tanh((mercatoSpo(L,q.t)*tb+al-w)/w/.35));
+  var al=-gestBase(L)+a.man+a.tv+a.big+a.neg+a.pre+eu,tb=1+.03*F.x.tab,u=Math.min(.66*(a.big+a.neg)/w,UTILE+PROP*Math.tanh((mercatoSpo(L,q.t)*tb+al-w)/w/.35));
   F.spb=Math.round(Math.max(.12*w,(1+u)*w-al)/tb);
   /* riserva: l'avanzo dell'anno prima, secondo i conti del club: in salute circa un giocatore che migliora la squadra, in pari mezzo, in difficoltà quasi nulla */
   F.cassa=Math.round(lim(.55+.8*sal,0,1.4)*colpo(W,W.mio.n));F.ap=F.cassa;
@@ -255,7 +261,7 @@ function aggiorna(W,LEGHE){
       else if(x.casa&&!x.neutro){var g=gara(F,L,richiamo(W,x,F,mia)*(.96+.08*World.gen(W,"pubblico",x.slot)()));
         muovi(F,"big",g.big);muovi(F,"neg",g.neg);F.pz=[(F.pz?F.pz[0]:0)+g.sp,(F.pz?F.pz[1]:0)+posti(F)];F.ult={sp:g.sp,big:g.big,neg:g.neg,s:s,av:x.a,v:g.v,p:g.p};F.ng=Math.min(20,(F.ng||0)+1);F.T=Math.max(60,Math.round(F.T*(1+lim(.012*(1-caro(F,L)),-.012,.004*(g.sp>.8*posti(F)?1:0)))))}
       F.f=Math.round(1000*(.85*F.f+.15*(x.e==="v"?1:x.e==="p"?-1:0)))/1000;F.T=Math.max(60,Math.round(F.T*(x.e==="v"?1.003:x.e==="p"?.9975:1)));
-      coppa(F,x,P,L)});
+      coppa(F,x,P,L);muovi(F,"ges",-costoCoppa(x.eu))});
     F.lav.forEach(function(x){if(--x.r<=0)finito(F,x)});F.lav=F.lav.filter(function(x){return x.r>0});
   }
 }
