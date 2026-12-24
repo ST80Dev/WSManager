@@ -34,7 +34,6 @@ Chelsea|Jordan Henderson|1 19 19 15 12 8 12 19
 Tottenham Hotspur|Dominic Solanke|1 12 15 16 15 14 17 14
 Paris Saint-Germain|Warren Zaïre-Emery|1 18 17 16 11 16 18 14
 Real Madrid|Ibrahima Konaté|1 17 12 10 7 16 19 12
-Real Madrid|Eduardo Camavinga|1 18 16 18 11 17 16 13
 Chelsea|Malo Gusto|1 16 17 14 8 17 13 14
 Crystal Palace|Jean-Philippe Mateta|1 6 11 13 19 15 19 14
 Paris Saint-Germain|Lucas Hernandez|1 18 11 11 7 14 17 15
@@ -228,15 +227,12 @@ Liverpool|Virgil van Dijk|1 20 15 14 11 10 19 18
 Arsenal|Jurriën Timber|1 17 16 16 10 16 16 15
 Liverpool|Ryan Gravenberch|1 18 16 19 12 15 18 13
 Barcelona|Pau Cubarsí|1 19 19 15 7 13 15 16
-Barcelona|Dani Olmo|1 14 19 19 18 16 13 13
 Athletic Bilbao|Nico Williams|1 9 16 20 14 20 12 13
 Fiorentina|David de Gea|17 13 11 1 1 1 13 16
-Atlético Madrid|Álex Baena|1 13 20 17 19 16 13 15
 Barcelona|Jules Koundé|1 18 16 15 10 16 15 14
 Real Madrid|Aurélien Tchouaméni|1 20 18 16 13 14 19 15
 Milan|Adrien Rabiot|1 16 17 16 16 15 18 16
 Juventus|Khéphren Thuram|1 16 14 17 12 17 19 13
-Real Madrid|Federico Valverde|1 16 19 17 17 19 17 18
 Liverpool|Dominik Szoboszlai|1 17 19 17 17 17 17 17
 Napoli|Scott McTominay|1 17 16 17 18 15 19 17
 Hull City|Oli McBurnie|1 8 13 15 17 11 20 16
@@ -255,7 +251,6 @@ Juventus|Kenan Yıldız|1 8 17 20 16 15 12 15
 Bayern München|Kim Min-jae|1 19 9 10 7 16 16 12
 LAFC|Son Heung-min|1 8 18 16 17 14 12 16
 Porto|Victor Froholdt|1 16 15 15 15 17 17 18
-Galatasaray|Victor Osimhen|1 7 12 16 17 18 20 18
 Liverpool|Alexander Isak|1 6 13 17 19 17 14 13
 Başakşehir|Eldor Shomurodov|1 8 14 14 16 15 17 16
 Napoli|Stanislav Lobotka|1 19 20 16 7 14 11 13
@@ -265,3 +260,17 @@ Real Madrid|Arda Güler|1 13 20 20 20 15 11 14
 Arsenal|Viktor Gyökeres|1 7 12 15 18 16 19 15
 Napoli|Rasmus Højlund|1 6 10 14 18 18 16 15
 PSV Eindhoven|Ricardo Pepi|1 8 11 14 17 16 14 15
+Real Madrid|Jude Bellingham|1 17 19 19 17 15 18 18
+Liverpool|Florian Wirtz|1 14 20 20 18 17 13 16
+Barcelona|Dani Olmo|1 14 20 19 18 16 13 13
+Atlético Madrid|Álex Baena|1 14 20 18 19 16 13 15
+Real Madrid|Eduardo Camavinga|1 19 17 18 11 17 16 13
+Inter|Pio Esposito|1 6 13 16 18 14 18 16
+Liverpool|Cody Gakpo|1 9 15 16 18 15 17 13
+Real Madrid|Federico Valverde|1 15 19 16 17 19 17 18
+Bayer Leverkusen|Ibrahim Maza|1 14 17 17 16 16 15 15
+Boca Juniors|Leandro Paredes|1 16 19 17 18 6 15 17
+Leeds United|Ethan Ampadu|1 19 17 16 9 11 18 17
+Galatasaray|Victor Osimhen|1 7 12 16 16 18 20 18
+Beşiktaş|Dušan Vlahović|1 5 10 16 17 15 20 15
+AEK Athens|Luka Jović|1 5 15 16 17 12 16 13
