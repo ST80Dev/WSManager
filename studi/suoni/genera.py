@@ -24,6 +24,11 @@ M3 196464 3.5 8 -14
 F1 263678 3 9 -16
 F2 654085 0 11 -13
 F3 316716 6 11 -15
+A1 196461 1 3.5 -15
+A2 196464 0.8 5 -16
+A3 196284 13.5 7 -16
+A4 612131 23 6.8 -16
+A5 263679 0 5 -16
 corto 78508 0 1.2 -14
 lungo 90743 0 2.1 -14
 """.strip().splitlines()]
@@ -31,6 +36,6 @@ def fai(r):
     n,f,da,du,liv=r[0],r[1],r[2],float(r[3]),float(r[4]);src=["-ss",da,"-t",str(du),"-i",f"{D}/{f}.mp3"]
     p=subprocess.run(["ffmpeg","-hide_banner"]+src+["-af","aformat=sample_rates=44100:channel_layouts=mono,asetnsamples=22050,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-","-f","null","-"],capture_output=True,text=True).stdout
     g=liv-max(float(x.split("=")[1]) for x in p.split() if "RMS_level=" in x and "inf" not in x)
-    w=n in("corto","lungo");sf="" if w or n[0]=="S" else f",afade=t=in:d={1.5 if n[0]=='C' else 0.08},afade=t=out:st={du-3.5}:d=3.5"
+    w=n in("corto","lungo");sf="" if w or n[0]=="S" else ",afade=t=in:d=0.4" if n[0]=="A" else f",afade=t=in:d={1.5 if n[0]=='C' else 0.08},afade=t=out:st={du-3.5}:d=3.5"
     subprocess.run(["ffmpeg","-v","error","-y"]+src+["-af",f"aformat=sample_rates=44100:channel_layouts=mono,volume={g:.1f}dB,alimiter=limit=0.9:level=0{sf}","-map_metadata","-1","-b:a","64k",f"{O}/{n}.mp3"],check=True)
 with cf.ThreadPoolExecutor(4) as e: list(e.map(fai,R))

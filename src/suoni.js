@@ -2,7 +2,7 @@
    Spento finché l'utente non lo accende: solo allora si scaricano i file di suoni/. Quando suonare lo decide partita_vista.js; qui come. */
 var Suoni=(function(){
 "use strict";
-var FILE={letto:["S1","S2","S3","S4"],coro:["C1","C2","C3","C4","C5","C6"],inizio:["I2"],gol:["G1","G2","G4"],rosso:["E1"],occasione:["M1","M2","M3"],applauso:["F1"],vinta:["F2"],persa:["F3"],corto:["corto"],lungo:["lungo"]};
+var FILE={letto:["S1","S2","S3","S4"],coro:["C1","C2","C3","C4","C5","C6"],inizio:["I2"],gol:["G1","G2","G4"],rosso:["E1"],occasione:["M1","M2","M3"],applauso:["F1"],vinta:["F2"],persa:["F3"],attesa:["A1","A2","A3","A4","A5"],corto:["corto"],lungo:["lungo"]};
 /* volume del sottofondo: più basso quando l'utente decide */
 var LIV={via:1,gioco:1.6,pausa:1.1,intervallo:.75,fine:.9};
 var X=null,uscita,letto,gelo,B={},P={},ult={},stato="",el=null,folla=1,giro=0,tCoro=0,tFine=0,occupato=0,vivi=[],guardia=0;
@@ -35,6 +35,14 @@ function suona(k,g,d,fischio){
 function zitti(){vivi.forEach(function(x){verso(x.v.gain,0,.5);try{x.s.stop(X.currentTime+1)}catch(e){}});vivi=[]}
 /* gol degli ospiti: lo stadio si ammutolisce e riprende piano */
 function gela(){zitti();var t=X.currentTime,g=gelo.gain;g.cancelScheduledValues(t);g.setTargetAtTime(.15,t,.15);g.setTargetAtTime(1,t+4.5,1.5);occupato=t+8}
+/* attesa del pubblico prima di un'azione che può finire in gol o no: cresce e finisce con la battuta dell'esito, tra s secondi. Uguale per tutti gli esiti */
+var tesa=null;
+function attesa(s){
+  if(!pronto())return;molla(.2);var n=scegli("attesa");if(!n)return;zitti();
+  var D=B[n].duration,t=X.currentTime,p=t+Math.max(0,s-D),o=Math.max(0,D-s),q=X.createBufferSource(),v=X.createGain();q.buffer=B[n];q.connect(v);v.connect(uscita);
+  v.gain.setValueAtTime(0,p);v.gain.linearRampToValueAtTime(.55*folla,p+.6);v.gain.linearRampToValueAtTime(1.15*folla,t+s);q.start(p,o);tesa={s:q,v:v};occupato=t+s+1;
+}
+function molla(f){if(tesa){verso(tesa.v.gain,0,f);try{tesa.s.stop(X.currentTime+f*2)}catch(e){}tesa=null}}
 function tappeto(q){
   if(q!==giro||!stato)return;var n=scegli("letto");if(!n)return void setTimeout(function(){tappeto(q)},400);
   var s=X.createBufferSource(),v=X.createGain(),t=X.currentTime,f=3,D=B[n].duration;s.buffer=B[n];s.connect(v);v.connect(letto);
@@ -54,16 +62,16 @@ function ambiente(s,e,posti){
 }
 var sospeso="";
 function ferma(){
-  if(!X||!stato)return;stato="";giro++;clearTimeout(tCoro);clearTimeout(tFine);clearInterval(guardia);verso(letto.gain,0,.8);vivi.forEach(function(x){verso(x.v.gain,0,.8);try{x.s.stop(X.currentTime+1.5)}catch(e){}});vivi=[];occupato=0;
+  if(!X||!stato)return;molla(.5);stato="";giro++;clearTimeout(tCoro);clearTimeout(tFine);clearInterval(guardia);verso(letto.gain,0,.8);vivi.forEach(function(x){verso(x.v.gain,0,.8);try{x.s.stop(X.currentTime+1.5)}catch(e){}});vivi=[];occupato=0;
 }
 /* fatto della partita. casa = riguarda la squadra di casa: il pubblico è suo */
 function evento(k,casa){
-  if(!pronto())return;
+  if(!pronto())return;if(k!=="giallo")molla(.35);
   if(k==="inizio"){suona("lungo",.7,0,true);suona("inizio",.9,.3)}
   else if(k==="gol"){if(casa){verso(gelo.gain,1,.3);suona("gol",1,0)}else gela()}
   else if(k==="rosso"){suona("corto",1,0,true);casa?suona("rosso",1,.5):suona("coro",1.2,.6)}
   else if(k==="giallo"){suona("corto",.45,0,true)}
-  else if(k==="occasione"){if(X.currentTime>occupato-3)suona("occasione",casa?.8:.35,0)}
+  else if(k==="occasione")suona("occasione",casa?.8:.35,0)
   else if(k==="intervallo"){suona("corto",.8,0,true);suona("lungo",.8,.6,true);suona("applauso",.9,1.4)}
   else{suona("corto",.9,0,true);suona("corto",.9,.7,true);suona("lungo",.9,1.4,true);suona(k==="pari"?"applauso":k,1,2.2)}
 }
@@ -72,6 +80,6 @@ function regola(v){scrivi("simcamp_volume",v);if(X)verso(uscita.gain,v/100,.1)}
 if(typeof document!=="undefined")document.addEventListener("visibilitychange",function(){if(X)document.hidden?X.suspend():stato&&X.resume()});
 var AUTORI=[["Schalke, Arena","studiob",63587,0],["Stadium Sound","cuauh89",163274,3],["St. Pauli-Bochum","ralphloop",492984,0],["Aris: canto e applauso","avakas",263679,4],["Wimbledon: coro ed esultanza","Dan_AudioFile",654084,4],["Charleroi","uglyback",432978,0],["Brentford: gol e cori","paulw2k",196461,4],["Brighton","Urkki69",588617,0],["Southampton","Quistard",237676,3],["Millerntor","itmightgetloud",829454,0],["Barcellona","jordiroquer",148153,4],["Cambuur","Sandermotions",494352,0],["Olympiastadion Helsinki","YleArkisto",316716,4],["Mineirão","felix.blume",612131,0],["Fischietti","joedeshon",78508,4],["Fischietti","Pablo-F",90743,3]];
 function autori(){return AUTORI.map(function(a){return '<a href="https://freesound.org/s/'+a[2]+'/" target="_blank" rel="noopener">'+a[0]+'</a> di '+a[1]+' ('+(a[3]?'<a href="https://creativecommons.org/licenses/by/'+a[3]+'.0/" target="_blank" rel="noopener">CC BY '+a[3]+'.0</a>':"CC0")+')'}).join(" · ")+". Registrazioni di Freesound, tagliate e livellate."}
-return {FILE:FILE,acceso:acceso,commuta:commuta,volume:volume,regola:regola,ambiente:ambiente,livello:livello,evento:evento,ferma:ferma,autori:autori,stato:function(){return {stato:stato,pronti:Object.keys(B).length,x:X&&X.state,ult:ult}}};
+return {FILE:FILE,acceso:acceso,commuta:commuta,volume:volume,regola:regola,ambiente:ambiente,livello:livello,evento:evento,attesa:attesa,ferma:ferma,autori:autori,stato:function(){return {stato:stato,pronti:Object.keys(B).length,x:X&&X.state,ult:ult}}};
 })();
 if(typeof module!=="undefined")module.exports=Suoni;

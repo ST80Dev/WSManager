@@ -18,7 +18,14 @@ Schermata rifatta il 22 dicembre 2026 su richiesta dell'utente: su tablet e comp
 - **Cronaca**: ogni riga ha minuto, icona, sigla di tre lettere della squadra (`src/sigle.js`, sempre diverse nella stessa partita) e testo; il nome intero del club resta solo per i lettori di schermo. Il nome proprio dei giocatori sparisce nelle righe in cui non ci sta (`accorcia`). Colore della squadra a sinistra; riempie l'altezza disponibile e scorre dentro.
 - **Andamento**, **numeri** in righe singole con barre a farfalla, **campo** con fasce e tiri, **altri campi**.
 - **Disposizione**: tre colonne da 960 px, due da 600, una sul telefono. Senza una proposta di cambio aperta, la griglia finisce a 885 px di altezza su 1440x900, 764 su 1180x820, 752 su 1024x768. In verticale (820x1180) restano sotto campo e altri risultati.
-- **Tempo che scorre**: circa 0,1 secondi al minuto, al massimo 5 secondi più una sosta a ogni gol; tasto "Salta"; spento con `prefers-reduced-motion`. La partita è salvata prima che parta l'animazione.
+- **Tempo che scorre** (24 dicembre 2026): 0,33 secondi al minuto, circa 5 a quarto d'ora; le azioni importanti fermano l'orologio finché si leggono. Una partita dura poco più di un minuto. "Fino alla fine": 8 secondi più gol e rossi. Tasto "Salta"; spento con `prefers-reduced-motion`. La partita è salvata prima che parta l'animazione.
+- **Telecronaca** (`src/telecronaca.js`): al posto dell'atteggiamento, mentre il tempo scorre, una riga grande racconta l'azione in 2-4 battute; poi resta in cronaca, in evidenza. Regole:
+  - le battute prima dell'esito, l'icona e il suono d'attesa sono **uguali per gol, parate e tiri fuori**: non si deve capire prima come finisce;
+  - si raccontano tutte le occasioni e un quinto degli altri tiri da 16-30 metri, altrimenti da lontano sarebbero sempre gol;
+  - schemi d'azione compresi angoli, punizioni, rigori e rimesse; angolo e punizione solo se risultano nei numeri. Il motore non ha i rigori: è solo racconto, per tiri senza assist da posizione compatibile;
+  - le frasi usate si ricordano da una partita all'altra e non tornano finché non sono passati i tre quarti del gruppo;
+  - i nomi seguono i **voti già decisi** per quel quarto d'ora: spreca più spesso chi scende, sventa un difensore che sale, serve chi sale. Non cambia risultato né voti;
+  - il suono dell'esito parte con la battuta dell'esito, mai prima.
 
 **Cambi a mano**: si tocca un proprio giocatore nell'elenco e si sceglie chi entra; prima chi gioca nello stesso reparto, poi i più in forma. `Carriera.campo` e `Carriera.cambio` (docs/ROSE.md, § 6 quater). I cambi ordinari li fa anche lo staff, finché non si toglie la spunta nelle istruzioni della carriera (`W.mio.regole.cambi`).
 
