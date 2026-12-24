@@ -23,7 +23,7 @@ var RISTORO=[0,0,.04,.08,.13]; /* incasso del bar per spettatore, rispetto al pr
 /* requisiti minimi per giocare in casa (approvati dall'utente): r = livelli, cop = tribuna coperta. Chi non li ha gioca in uno stadio in affitto */
 var REQ=[{n:"Campionati dilettanti",p:0,r:{}},{n:"Serie C, League Two e simili",p:1500,r:{luc:2,cam:2,spg:1}},{n:"Serie B e simili, preliminari delle coppe",p:4500,cop:1,r:{luc:3,cam:2,spg:2}},{n:"Serie A e simili, gironi delle coppe",p:8000,cop:1,r:{luc:4,cam:3,spg:3,bar:2,tab:1}}];
 /* dal livello della lega: diritti TV medi, costi di gestione fissi, premio dello scudetto e prezzo di riferimento di un biglietto. San Marino, League Two, Serie B, Serie A, Premier */
-var LIV=[-26,39.7,55.1,74.8,84.7],TV=[8e3,1.5e6,9e6,52e6,105e6],GEST=[8e3,.8e6,3.5e6,14e6,24e6],SCUD=[8e3,.14e6,.81e6,5e6,11.9e6],P3=[3,6,10,20,26];
+var LIV=[-26,39.7,55.1,74.8,84.7],TV=[8e3,1.5e6,9e6,52e6,105e6],GEST=[7e3,.8e6,3.5e6,14e6,24e6],SCUD=[8e3,.14e6,.81e6,5e6,11.9e6],P3=[3,6,10,20,26];
 var MVAR=.12; /* manutenzione legata agli incassi, oltre a quella fissa per posto */
 /* PREST = settimane: [interesse, quanto al massimo rispetto al budget annuo] */
 /* tifosi di partenza dal blasone */
@@ -46,7 +46,7 @@ function posto(W,LEGHE){var q=squadra(W),l=W.leghe[q.id],n=l.teams.length,p;if(l
 function tv(L,x){return log(L.level,LIV,TV)*(.5+.5*(1.7-1.4*(x.p-1)/Math.max(1,x.n-1)))}
 function sponsor(F){return F.spb*(1+.03*F.x.tab)}
 /* sponsor di un anno secondo campionato e blasone, tabellone escluso: SPV per un club col blasone pari al livello della lega, SPK = quanto pesa ogni punto di blasone in più o in meno. Curve ricavate dai 734 club */
-var SPL=[-26,-16,14,24,35,48,60,75,85],SPV=[2.6e4,2.7e4,1.4e5,6.7e5,1.4e6,5.8e6,22.5e6,54e6,57e6],SKL=[-26,14,30,60,85],SPK=[.036,.11,.095,.084,.023];
+var SPL=[-26,-16,14,24,35,48,60,75,85],SPV=[2.8e4,2.9e4,1.4e5,6.7e5,1.4e6,5.8e6,22.5e6,54e6,57e6],SKL=[-26,14,30,60,85],SPK=[.036,.11,.095,.084,.023];
 function mercatoSpo(L,t){var i=0,x=lim(L.level,SKL[0],SKL[4]);while(x>SKL[i+1])i++;return log(L.level,SPL,SPV)*Math.exp((SPK[i]+(SPK[i+1]-SPK[i])*(x-SKL[i])/(SKL[i+1]-SKL[i]))*(blas(t)-L.level))}
 /* stipendio annuo di un giocatore: dipende dalla bravura, non dal prezzo. Dopo una retrocessione scende verso il livello della serie, ma mai sotto il 60% */
 /* v = valore in euro. Sotto i 100 mila lo stipendio scende più in fretta del valore: tra i dilettanti si gioca quasi gratis (chiesto dall'utente) */
@@ -76,7 +76,11 @@ function fasce(F,chiusi){
   o.s=!chiusi&&chiuso(F,"t")?0:F.x.sui*SUITE;ORF.forEach(function(b){q[b]=(b==="s"||b[0]==="r"||!o[b]?1:q[b]/o[b])*(b!=="s"&&F.x.tet?1+TET:1)});return {p:o,q:q};
 }
 /* costo fisso annuo, pieno o vuoto: dipende da quanti posti e di che qualità, e dalla grandezza del primo anello. er = posti di troppo ereditati all'inizio: finché restano di troppo non si pagano; quelli costruiti dopo sì */
-function manutenzione(F){var A=fasce(F,1),n=posti(F),u=0,uno=A.p.t+A.p.d+A.p.c;ORF.forEach(function(b){u+=A.p[b]*FASCE[b].man*A.q[b]});return n?u*Math.pow(uno/36e3,.65)*Math.min(1,uno/3e3)*(1-lim(n-1.2*F.T,0,F.er||0)/n):0}
+/* spese fisse annue per livello, anche nel campetto più piccolo: erba, attrezzatura degli spogliatoi, luci (almeno 2.000 euro in tutto, chiesto dall'utente) */
+var CURA={cam:[0,1400,5000,6e4],spg:[400,1000,6000,25e3],luc:[0,200,800,6000,2e4]};
+function cura(F){var s=0;for(var k in CURA)s+=CURA[k][F.x[k]]||0;return s}
+function manutenzione(F){return cura(F)+postiMan(F)}
+function postiMan(F){var A=fasce(F,1),n=posti(F),u=0,uno=A.p.t+A.p.d+A.p.c;ORF.forEach(function(b){u+=A.p[b]*FASCE[b].man*A.q[b]});return n?u*Math.pow(uno/36e3,.65)*Math.min(1,uno/3e3)*(1-lim(n-1.2*F.T,0,F.er||0)/n):0}
 /* quanto deve essere pieno lo stadio, in media, per pagarsi la manutenzione in g gare in casa; più di 1 = in perdita anche se pieno */
 function pari(F,L,g){var A=fasce(F),z=0;ORF.forEach(function(b){z+=A.p[b]*F.pr[b]});z=(z+posti(F)*(F.x.neg*.05+RISTORO[F.x.bar||0])*p3(L))*(1-MVAR)*g;return z>0?manutenzione(F)/z:9}
 /* ---- requisiti ---- */
@@ -160,7 +164,7 @@ function lavori(W,k){
     if(l.p&&!l.c)o.push({v:"c",q:1,t:"Copertura",e:"Il posto vale di più",c:l.p*c*.8,w:6,no:l.s?"":"Prima servono i sedili"});
     if(l.p&&k!=="a"&&l.r<3)o.push({v:"r",q:d.m[l.r],t:(l.r+1)+"° anello",e:"Settore chiuso durante i lavori",c:d.m[l.r]*c*1.2,w:l.r===1?12:16,no:l.p<pieni?"Prima il settore va portato al massimo":l.s?"":"Prima servono i sedili"});
   }
-  o.forEach(function(x){x.c=Math.round(x.c);if(k!=="x"||x.v==="sui"||x.v==="tet"&&!F.x.tet){var m=manutenzione(F),z=k==="x"?F.x:l,h=x.v==="r"?"p":x.v;z[h]+=x.q;x.m=Math.max(0,manutenzione(F)-m);z[h]-=x.q} /* manutenzione in più all'anno */
+  o.forEach(function(x){x.c=Math.round(x.c);if(k!=="x"||x.v==="sui"||(x.v==="tet"||CURA[x.v])&&F.x[x.v]<EXTRA[x.v].max){var m=manutenzione(F),z=k==="x"?F.x:l,h=x.v==="r"?"p":x.v;z[h]+=x.q;x.m=Math.max(0,manutenzione(F)-m);z[h]-=x.q} /* manutenzione in più all'anno */
     if(!x.no)x.no=(k==="x"?F.lav.some(function(y){return y.k==="x"&&y.v===x.v}):incorso(F,k))?"Lavoro già in corso":F.cassa<x.c?"Cassa insufficiente":""});return o;
 }
 function costruisci(W,k,v){var F=W.mio.fin,x=lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no)return false;muovi(F,"lav",-x.c);F.lav.push({k:k,v:v,q:x.q,r:x.w});return true}
