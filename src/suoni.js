@@ -32,6 +32,13 @@ function suona(k,g,d,fischio){
   if(!fischio){vivi.forEach(function(x){verso(x.v.gain,0,1.2);try{x.s.stop(X.currentTime+2)}catch(e){}});vivi=[{s:s,v:v}];occupato=t+B[n].duration}
   s.start(t);
 }
+/* n fischi identici e ravvicinati (chiesto dall'utente): sempre lo stesso pezzo dello stesso fischietto, che nel file dura 2 secondi. Restituisce quando finiscono */
+var COLPO=.42,PAUSA=.13;
+function fischi(n,g){
+  var b=B.lungo,t=X.currentTime+.03,i;if(b)for(i=0;i<n;i++){var s=X.createBufferSource(),v=X.createGain(),q=t+i*(COLPO+PAUSA);s.buffer=b;s.connect(v);v.connect(uscita);
+    v.gain.setValueAtTime(0,q);v.gain.linearRampToValueAtTime(g*.8,q+.015);v.gain.setValueAtTime(g*.8,q+COLPO-.05);v.gain.linearRampToValueAtTime(0,q+COLPO);s.start(q,.08,COLPO+.02)}
+  return n*(COLPO+PAUSA);
+}
 function zitti(){vivi.forEach(function(x){verso(x.v.gain,0,.5);try{x.s.stop(X.currentTime+1)}catch(e){}});vivi=[]}
 /* gol degli ospiti: lo stadio si ammutolisce e riprende piano */
 function gela(){zitti();var t=X.currentTime,g=gelo.gain;g.cancelScheduledValues(t);g.setTargetAtTime(.15,t,.15);g.setTargetAtTime(1,t+4.5,1.5);occupato=t+8}
@@ -73,8 +80,8 @@ function evento(k,casa){
   else if(k==="rosso"){suona("corto",1,0,true);casa?suona("rosso",1,.5):suona("coro",1.2,.6)}
   else if(k==="giallo"){suona("corto",.45,0,true)}
   else if(k==="occasione")suona("occasione",casa?.8:.35,0)
-  else if(k==="intervallo"){suona("corto",.8,0,true);suona("lungo",.8,.6,true);suona("applauso",.9,1.4)}
-  else{suona("corto",.9,0,true);suona("corto",.9,.7,true);suona("lungo",.9,1.4,true);suona(k==="pari"?"applauso":k,1,2.2)}
+  else if(k==="intervallo"){suona("applauso",.9,fischi(2,.9)+.2)}
+  else{suona(k==="pari"?"applauso":k,1,fischi(3,.9)+.2)}
 }
 function commuta(si){scrivi("simcamp_suoni",si?"si":"no");if(si){if(el&&el.isConnected&&sospeso)ambiente(sospeso)}else ferma()}
 function regola(v){scrivi("simcamp_volume",v);if(X)verso(uscita.gain,v/100,.1)}

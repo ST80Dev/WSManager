@@ -66,9 +66,9 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 /* comandi: una riga, Avanti a destra */
 +'.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ctl .att{display:inline-flex;gap:0;margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ctl .att button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:0;padding:8px 13px;font-size:13px;white-space:nowrap}.ctl .att button+button{border-left:1px solid var(--line)}.ctl .att button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}'
 +'.ctl .txt{flex:1 1 200px;min-width:0;margin:0;font-size:14px;line-height:1.35}.ctl .dx{display:flex;gap:6px;margin-left:auto;align-items:center}.ctl .dx button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:13px}.ctl .dx .primary{font-size:15px;padding:8px 18px}.ctl .dx .muto{padding:8px;color:var(--muted)}.ctl .dx .muto[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}'
-/* telecronaca: una riga grande al posto dell'atteggiamento mentre il tempo scorre */
-+'.tele{flex:1 1 320px;min-width:0;display:flex;align-items:center;gap:12px;min-height:58px;padding:5px 14px;border-radius:8px;border-left:7px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,var(--line)) 14%,var(--surface));font-size:16px;line-height:1.25}.tele>b{font:600 23px/1 var(--font-display);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}.tele span{min-width:0;overflow-wrap:anywhere}.tele span b{font-weight:600}.tele.gro{font-size:21px;font-weight:600;background:color-mix(in srgb,var(--c) 30%,var(--surface))}.tele.colpo{background:var(--fg);color:var(--bg)}.tele.gro>span{animation:pvtele .25s ease-out}@keyframes pvtele{from{opacity:0;transform:translateY(5px)}}@media(max-width:599px){.tele{flex-basis:100%;gap:9px;padding:5px 10px}.tele.gro{font-size:18px}}'
-+'.crn .gro{font-size:1.16em;padding-block:5px;border-left-width:5px;background:color-mix(in srgb,var(--c) 13%,var(--surface))}.crn .gro .tx{font-weight:600}.crn .rac{grid-column:3/-1;font-size:.86em;color:var(--muted)}.crn .rac b{font:inherit;color:inherit;text-align:left;white-space:normal}.crn .tx b{font:inherit;color:inherit;white-space:normal}'
+/* telecronaca: in cima al riquadro della cronaca mentre il tempo scorre, la battuta di adesso in grande e sopra, più piccole, quelle già uscite */
++'.tele{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:center;align-items:baseline;box-sizing:border-box;min-height:172px;margin-bottom:10px;padding:12px 16px;border-radius:8px;border-left:7px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,var(--line)) 14%,var(--surface));font-size:20px;line-height:1.3}.tele>b{font:600 26px/1 var(--font-display);font-variant-numeric:tabular-nums;min-width:36px;text-align:right}.tele span{min-width:0;overflow-wrap:anywhere}.tele span b{font-weight:600}.tele small{grid-column:2;font-size:16px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}.tele.gro{background:color-mix(in srgb,var(--c) 30%,var(--surface))}.tele.gro>span{font-size:24px;font-weight:600}.tele.gro small{color:var(--fg);opacity:.8}.tele.colpo{background:var(--fg);color:var(--bg)}.tele.colpo small{color:var(--bg)}.tele.gro>span{animation:pvtele .25s ease-out}@keyframes pvtele{from{opacity:0;transform:translateY(5px)}}@media(max-width:599px){.tele{gap:4px 10px;padding:9px 11px;min-height:178px;font-size:18px}.tele small{font-size:14.5px}.tele.gro>span{font-size:20px}}'
++'.crn .gro{font-size:1.12em;padding-block:5px;border-left-width:5px;background:color-mix(in srgb,var(--c) 13%,var(--surface))}.crn .gro .tx{font-weight:600}.crn .rac{grid-column:3/-1;font-size:.86em;color:var(--muted)}.crn .rac b{font:inherit;color:inherit;text-align:left;white-space:normal}.crn .tx b{font:inherit;color:inherit;white-space:normal}'
 +'.consiglio{flex:1 1 100%;order:9;border-top:1px solid var(--line);padding-top:6px;font-size:13px;color:var(--muted)}'
 /* finestra dei cambi: chi esce e chi entra affiancati, ogni numero con la sua scritta */
 +'.dcam{width:min(500px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:16px;text-align:left;font-size:14px;line-height:1.35}.dcam h3{margin:0;font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--fg);line-height:1.2}.dcam p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}.dcam .duo{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:6px;margin-top:12px}.dcam .duo>.pi{width:20px;height:20px;color:var(--muted);justify-self:center}'
@@ -93,7 +93,7 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 +'.st{display:grid;grid-template-columns:32px minmax(0,1fr) 88px minmax(0,1fr) 32px;gap:6px;align-items:center;height:19px;font-size:12px}.st b{font-family:var(--font-display);font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums}.st b:last-child{text-align:right}.st span{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted);white-space:nowrap}.st span .pi{width:13px;height:13px}'
 +'.st u{height:7px;border-radius:4px;background:var(--surface-2);display:flex;text-decoration:none;overflow:hidden}.st u.h{justify-content:flex-end}.st u i{background:var(--c);border-radius:4px;transition:width .25s}.st.gr u{height:11px}'
 /* cronaca: riempie lo spazio che resta e scorre dentro */
-+'.cro{position:relative;min-height:230px}.crn{list-style:none;margin:0;padding:0;display:grid;gap:3px;align-content:start;font-size:12.5px;line-height:1.35;position:absolute;inset:0;overflow-y:auto}.crn li{display:grid;grid-template-columns:34px 16px 32px minmax(0,1fr);gap:5px;align-items:start;border-left:3px solid var(--c,transparent);padding-left:4px}.crn b{font-family:var(--font-display);font-weight:500;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.crn .pi{width:14px;height:14px;margin-top:1px;vertical-align:-2px}.crn span .pi{margin:0 1px 0 0}.crn .gol{font-weight:600}.crn .tutta{grid-column:3/-1}.crn .corto .np{display:none}.crn .tx{overflow-wrap:anywhere}.crn abbr{font-size:10.5px;font-weight:600;line-height:16px;text-align:center;text-decoration:none;border-radius:3px;background:color-mix(in srgb,var(--c) 22%,var(--surface));font-variant-numeric:tabular-nums}'
++'.o5{display:flex;flex-direction:column;min-height:430px}.cro{position:relative;flex:1;min-height:150px}.crn{list-style:none;margin:0;padding:0;display:grid;gap:5px;align-content:start;font-size:15px;line-height:1.4;position:absolute;inset:0;overflow-y:auto}.crn li{display:grid;grid-template-columns:38px 18px 38px minmax(0,1fr);gap:7px;align-items:start;border-left:3px solid var(--c,transparent);padding-left:4px}.crn b{font-family:var(--font-display);font-weight:500;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.crn .pi{width:16px;height:16px;margin-top:2px;vertical-align:-2px}.crn span .pi{margin:0 1px 0 0}.crn .gol{font-weight:600}.crn .tutta{grid-column:3/-1}.crn .corto .np{display:none}.crn .tx{overflow-wrap:anywhere}.crn abbr{font-size:11.5px;font-weight:600;line-height:20px;text-align:center;text-decoration:none;border-radius:3px;background:color-mix(in srgb,var(--c) 22%,var(--surface));font-variant-numeric:tabular-nums}'
 /* altri campi: una squadra per riga, così il nome ci sta intero */
 +'.pv .altre{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));font-size:12px;gap:6px 14px}.pv .altre div{display:block;border-left:2px solid var(--line);padding-left:7px}.pv .altre span{display:flex;align-items:center;line-height:18px}.pv .altre i{font-style:normal;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pv .altre b{font-family:var(--font-display);font-size:14px;font-weight:500;padding-left:6px;font-variant-numeric:tabular-nums}.pv .altre .su{font-weight:600}.pv .altre .su b{font-weight:700;color:var(--gold)}.pv .altre .stemma.p{width:14px;height:14px;margin-right:5px}'
 /* giocatori */
@@ -106,16 +106,16 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 +'.gio .mom{font:600 9.5px/1 var(--font-display);letter-spacing:.04em;background:var(--po);color:#16211C;border-radius:3px;padding:3px 4px;margin-right:2px}.pnc{font-size:11.5px;line-height:1.35;color:var(--muted);margin:3px 0 0!important;border:0;background:none}.pnc summary{padding:2px 0;font:600 11.5px/1.4 var(--font-body);letter-spacing:0;text-transform:none}.schede{display:none!important}@container(max-width:285px){.gio{grid-template-columns:17px minmax(0,1fr) auto 27px}.gio .no1{display:none}.gio .in{display:inline}}'
 +'@media(max-width:1024px){.gio .no1{display:none}.gio .in{display:inline;margin-right:.25em}}'
 +'.legf{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11px;color:var(--muted);margin:0}.legf svg{width:12px;height:12px;vertical-align:-2px;margin-right:3px}'
-/* tablet in verticale: giocatori sopra, il resto in due colonne */
-+'@media(min-width:600px){.quadro{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"pag pag" "and cro" "num cro" "cam alt"}.quadro.senza{grid-template-areas:"and cro" "num cro" "cam alt"}.opag{grid-area:pag}.o1{grid-area:and}.o4{grid-area:num}.o3{grid-area:cam}.o5{grid-area:cro;display:flex;flex-direction:column}.o6{grid-area:alt}.cro{flex:1}}'
-/* tablet in orizzontale e computer: tutto in tre colonne, e la testata su una riga */
-+'@media(min-width:960px){.quadro:not(.senza){grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"pag cro and" "pag cro num" "pag cro cam" "alt cro cam"}.wrap:has(#viewCar:not([hidden]) .pv) .brandrow .sub{display:none}}@media(min-width:1280px){.quadro{gap:10px}.gio{height:26px;font-size:13.5px}.crn{font-size:13px}.and .graf{height:72px}.st{height:22px}}'
+/* tablet in verticale: cronaca a tutta larghezza, poi i giocatori, il resto in due colonne */
++'@media(min-width:600px){.quadro{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"cro cro" "pag pag" "and num" "cam alt"}.quadro.senza{grid-template-areas:"and cro" "num cro" "cam alt"}.opag{grid-area:pag}.o1{grid-area:and}.o4{grid-area:num}.o3{grid-area:cam}.o5{grid-area:cro}.o6{grid-area:alt}}'
+/* tablet in orizzontale e computer: tutto in tre colonne con la cronaca al centro, la più larga, e la testata su una riga */
++'@media(min-width:960px){.quadro:not(.senza){grid-template-columns:minmax(0,1.12fr) minmax(0,1.5fr) minmax(0,.95fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"pag cro and" "pag cro num" "pag cro cam" "alt cro cam"}.pv .altre{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}.wrap:has(#viewCar:not([hidden]) .pv) .brandrow .sub{display:none}}@media(min-width:1280px){.quadro{gap:10px}.gio{height:26px;font-size:13.5px}.crn{font-size:16px}.and .graf{height:72px}.st{height:22px}}'
 /* schermi larghi ma bassi, come un tablet da 1024x768 */
 +'@media(min-width:960px) and (max-height:830px){.pv{gap:6px;margin-top:6px}.pv .card{padding:6px 9px}.quadro{gap:6px}.gio{height:22px}.and .graf{height:42px}.st{height:17px}.ctl .dx .primary{padding:6px 16px}.ctl .att button,.ctl .dx button{padding-block:6px}}'
 /* telefono */
 +'@media(max-width:599px){.schede{display:flex!important;flex:1 1 auto;max-width:250px}.schede button{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;padding:5px 7px;font-size:12.5px}.schede button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.schede .stemma.p{width:15px;height:15px;margin-right:4px}.pagd{grid-template-columns:minmax(0,1fr)}.pagd>[data-lato]{display:none}.pagd>.vista{display:block}.pagd h3{display:none}.gio{height:28px;font-size:14px}'
 +'.tab-r{gap:0 6px}.tab-s{flex-direction:column;align-items:flex-start;gap:3px}.tab-s.a{flex-direction:column;align-items:flex-end}.tab-s .stemma.g{width:32px;height:32px}.tab-n{font-size:14px}.tab-g{font-size:11px;gap:0 5px}.tab-p{font-size:36px;padding:0 2px}.tab-m,.tab-c{display:block;margin:0 auto}.tab-c{font-size:10.5px;max-width:130px}'
-+'.ctl{position:sticky;bottom:0;z-index:15;order:9;box-shadow:0 -4px 14px rgba(0,0,0,.14);margin-inline:-8px}.ctl{padding:7px 8px!important}.ctl .att button{flex-direction:column;gap:1px;padding:4px 5px;font-size:10px}.ctl .dx{gap:4px}.ctl .dx button,.ctl .dx .muto{padding:9px 6px}.ctl .dx .primary{padding:9px 11px;font-size:14px}.ctl .dx .primary .pi{display:none}.ctl .dx .lungo{display:none}.ctl .txt{flex-basis:100%}.crn{position:static;max-height:260px}.cro{min-height:0}.o5{order:2}.o1{order:3}.o3{order:4}.o4{order:5}.o6{order:6}.opag{order:1}.legf{order:8}}'
++'.ctl{position:sticky;bottom:0;z-index:15;order:9;box-shadow:0 -4px 14px rgba(0,0,0,.14);margin-inline:-8px}.ctl{padding:7px 8px!important}.ctl .att button{flex-direction:column;gap:1px;padding:4px 5px;font-size:10px}.ctl .dx{gap:4px}.ctl .dx button,.ctl .dx .muto{padding:9px 6px}.ctl .dx .primary{padding:9px 11px;font-size:14px}.ctl .dx .primary .pi{display:none}.ctl .dx .lungo{display:none}.ctl .txt{flex-basis:100%}.o5{order:1;min-height:0;height:430px}.crn{font-size:14.5px}.cro{min-height:0}.o1{order:3}.o3{order:4}.o4{order:5}.o6{order:6}.opag{order:2}.legf{order:8}}'
 /* rigori a tutto schermo: sempre scuri, come una grafica televisiva */
 +'.rgv{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0C110E;color:#F3F6F1;color-scheme:dark;--ok:#3DBB82;--ko:#F0503F;--oro:#F0B93A}.rgv[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}.rgv .h{--c:var(--hs)}.rgv .a{--c:var(--as)}'
 +'.rgh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:clamp(8px,2vh,20px) clamp(10px,4vw,60px);background:linear-gradient(100deg,color-mix(in srgb,var(--hs) 45%,#0C110E),#0C110E 45% 55%,color-mix(in srgb,var(--as) 45%,#0C110E))}.rgs{display:flex;align-items:center;gap:clamp(6px,1.5vw,18px);min-width:0;opacity:.45;transition:opacity .3s}.rgs.on{opacity:1}.rgs.a{flex-direction:row-reverse;text-align:right}.rgs .stemma.g{width:clamp(44px,9vh,92px);height:clamp(44px,9vh,92px);flex:none}.rgs b{font:600 clamp(16px,3vw,34px)/1.1 var(--font-display);min-width:0;overflow-wrap:anywhere}'
@@ -213,8 +213,7 @@ function conta(a){return a.filter(Boolean).length}
 /* nome proprio e cognome separati: il nome proprio sparisce nelle righe in cui non ci sta (vedi accorcia) */
 function nomeCro(n){var i=n.indexOf(" ");return i<1?esc(n):'<span class="np">'+esc(n.slice(0,i+1))+'</span>'+esc(n.slice(i+1))}
 /* riga: minuto, icona, sigla della squadra, testo. Il nome intero del club resta solo per chi usa un lettore di schermo */
-/* vivo = {e, k, b}: l'azione che si sta raccontando e le battute già uscite */
-function cronaca(D,m,corre,vivo){
+function cronaca(D,m,corre){
   var L=[],io=D.mia,SG=Sigle.coppia(D.casa,D.ospiti);
   function p(m,k,t,cl,pr,c,r){L.push({m:m,k:k,t:t,cl:cl||"",pr:pr||0,c:c||"",r:r?r.slice(0,-1).join(" "):""})}
   /* sigla del ruolo in cui ha giocato */
@@ -231,7 +230,7 @@ function cronaca(D,m,corre,vivo){
   if(D.poi==="rig"&&!corre||D.rigori&&!corre)p(D.m,"rigore","Ancora parità: si va ai rigori","",4);
   if(D.rigori&&!corre){var V=conta(D.rigori.h)>conta(D.rigori.a)?"h":"a";p(D.m,"rigore","Vince ai rigori "+conta(D.rigori.h)+"–"+conta(D.rigori.a),"gol "+V,8,V)};
   if(D.fine&&!corre)p(D.m,"fischio","Fischio finale","",9);
-  return '<ul class="crn" tabindex="0" aria-label="Cronaca">'+(vivo?'<li class="'+vivo.e.c+' gro vivo"><b>'+Stat.etichetta(vivo.e.m)+"'</b>"+ico(vivo.k==="rosso"?"fischio":vivo.k==="infortunio"?vivo.k:"tiro")/* mai l'icona del gol: svelerebbe l'esito */+'<abbr aria-hidden="true">'+SG[vivo.e.c]+'</abbr><span class="tx">'+vivo.b.join(" ")+'</span></li>':"")+L.filter(function(x){return x.m<=m+1e-9}).map(function(x,i){x.i=i;return x}).sort(function(a,b){return b.m-a.m||b.pr-a.pr||b.i-a.i}).map(function(x){return '<li class="'+x.cl+'"><b>'+(x.m?Stat.etichetta(x.m)+"'":"")+'</b>'+ico(x.k)+(x.c?'<abbr aria-hidden="true" title="'+esc(nomeDi(D,x.c))+'">'+SG[x.c]+'</abbr><span class="tx"><span class="sr">'+esc(nomeDi(D,x.c))+': </span>':'<span class="tx tutta">')+x.t+'</span>'+(x.r?'<span class="rac">'+x.r+'</span>':"")+'</li>'}).join("")+'</ul>';
+  return '<ul class="crn" tabindex="0" aria-label="Cronaca">'+L.filter(function(x){return x.m<=m+1e-9}).map(function(x,i){x.i=i;return x}).sort(function(a,b){return b.m-a.m||b.pr-a.pr||b.i-a.i}).map(function(x){return '<li class="'+x.cl+'"><b>'+(x.m?Stat.etichetta(x.m)+"'":"")+'</b>'+ico(x.k)+(x.c?'<abbr aria-hidden="true" title="'+esc(nomeDi(D,x.c))+'">'+SG[x.c]+'</abbr><span class="tx"><span class="sr">'+esc(nomeDi(D,x.c))+': </span>':'<span class="tx tutta">')+x.t+'</span>'+(x.r?'<span class="rac">'+x.r+'</span>':"")+'</li>'}).join("")+'</ul>';
 }
 
 /* ---- racconto delle azioni importanti (frasi in telecronaca.js) ---- */
@@ -367,7 +366,7 @@ function mostra(box,D,Az){
   box.innerHTML='<div class="pv'+(D.via?" via":"")+'" style="--hc:'+C.chiaro[0]+';--ac:'+C.chiaro[1]+';--hs:'+C.scuro[0]+';--as:'+C.scuro[1]+'"><section class="card" data-p="tab" aria-label="Punteggio"></section><section class="card ctl" data-p="scelte" aria-label="Comandi"></section>'
     +'<div class="quadro'+(D.pag&&(D.pag.h||D.pag.a)?"":" senza")+'">'
     +(D.pag&&(D.pag.h||D.pag.a)?'<section class="card opag"><h2>'+(D.via?"Le formazioni":"Giocatori e voti")+'<span class="sel schede" role="group" aria-label="Squadra"><button data-sq="h">'+Stemmi.di(D.casa,"p")+'<span>'+esc(D.casa)+'</span></button><button data-sq="a">'+Stemmi.di(D.ospiti,"p")+'<span>'+esc(D.ospiti)+'</span></button></span></h2><div class="pagd" data-p="pag"></div></section>':"")
-    +'<section class="card o5"><h2>Cronaca</h2><div class="cro" data-p="cro"></div></section>'
+    +'<section class="card o5"><h2>Cronaca</h2><div data-p="tele"></div><div class="cro" data-p="cro"></div></section>'
       +(D.altre&&D.altre.length?'<section class="card o6"><h2>Sugli altri campi</h2><div class="altre" data-p="altre"></div></section>':"")
     +'<section class="card o1"><h2>Andamento<span class="nota" data-p="nota"></span></h2><div class="and" data-p="and" role="img"></div></section>'
       +'<section class="card o4"><h2>I numeri<span class="sel" role="group" aria-label="Periodo"><button data-f="tot">Partita</button><button data-f="ult">Ultimi 15\'</button></span></h2><div data-p="barre"></div></section>'
@@ -379,10 +378,10 @@ function mostra(box,D,Az){
     Array.prototype.forEach.call(pv.querySelectorAll("[data-f]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-f")===finestra)})}
   var NOTA='<span class="h"><i></i>▲ '+esc(D.casa)+'</span><span class="a"><i></i>▼ '+esc(D.ospiti)+"</span>";P.nota.innerHTML=NOTA;
   var crn="",largo=0;if(typeof ResizeObserver!=="undefined")new ResizeObserver(function(){var w=P.cro.clientWidth;if(w&&w!==largo){largo=w;accorcia(P.cro)}}).observe(P.cro);
-  function disegna(m,c,vivo){
+  function disegna(m,c,scena_){ /* scena_ = 1: l'azione è ancora nella riga grande, in elenco arriva dopo */
     var q=!D.via&&!c&&!D.fine&&D.poi!=="rig"&&Az.distinta&&Az.distinta();D.restano=q?q.restano:undefined;
     ora=m;cambia(P.tab,tabellone(D,m,c));P.and.innerHTML=andamento(D,m);P.and.setAttribute("aria-label",testoAndamento(D,m));pannelli(m);
-    var x=cronaca(D,m,c,vivo);if(x!==crn){P.cro.innerHTML=crn=x;accorcia(P.cro)}if(P.altre)cambia(P.altre,altri(D,m));if(P.pag)cambia(P.pag,pagelle(D,m));
+    var x=cronaca(D,scena_?m-.005:m,c);if(x!==crn){P.cro.innerHTML=crn=x;accorcia(P.cro)}if(P.altre)cambia(P.altre,altri(D,m));if(P.pag)cambia(P.pag,pagelle(D,m));
   }
   /* azioni del tratto, in ordine: quelle con passi fermano l'orologio e si raccontano una battuta alla volta, le altre sono una riga che passa.
      Nei tratti lunghi ("Fino alla fine") resta solo la battuta finale di gol e rossi. */
@@ -403,8 +402,8 @@ function mostra(box,D,Az){
     var i=Math.floor(m),l=S.mo.slice(Math.max(0,i-2),i+1),x=l.length?l.reduce(function(a,b){return a+b},0)/l.length:0,f=Math.abs(x);
     return {c:f<14?"":x>0?"h":"a",t:Telecronaca.riga(f<14?"lotta":f<42?"tiene":"preme",dati(D,{m:m,c:x>0?"h":"a"}))};
   }
-  function tele(m,t,c,cl){detto={m:m,t:t,c:c||"",cl:cl||""};var e=P.scelte.querySelector(".tele");if(e)e.outerHTML=teleB()}
-  function teleB(){return '<div class="tele '+detto.c+" "+detto.cl+'"><b>'+Stat.etichetta(detto.m)+"'</b><span>"+detto.t+'</span></div>'}
+  function tele(m,t,c,cl,pre){detto={m:m,t:t,c:c||"",cl:cl||"",pre:pre||""};P.tele.innerHTML=teleB()}
+  function teleB(){return '<div class="tele '+detto.c+" "+detto.cl+'">'+(detto.pre?'<small>'+detto.pre+'</small>':"")+'<b>'+Stat.etichetta(detto.m)+"'</b><span>"+detto.t+'</span></div>'}
   function suono(x){Suoni.evento(x.k,x.e.c==="h")}
   function legaScelte(c){
     var au=P.scelte.querySelector("[data-audio]");if(au)au.onclick=function(){Suoni.commuta(!Suoni.acceso());au.outerHTML=audioB();legaScelte(c)};
@@ -421,7 +420,7 @@ function mostra(box,D,Az){
     var tira=c&&D.rigori&&D.da>=D.m-.01;
     var att='<div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'" title="'+ATTT[k][1]+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'</button>'}).join("")+'</div>',rig=D.poi==="rig";
     var testo=D.fine&&!c?riepilogo(D)+(D.mom?" Migliore in campo: "+D.mom.n+" ("+nomeDi(D,D.mom.c)+").":""):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?(D.diretti?"Parità, niente supplementari":"Dopo 120 minuti è ancora parità")+": cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
-    P.scelte.innerHTML=(c&&!tira?teleB():(detto?teleB():"")+(D.fine&&!c||tira||rig&&!c?"":att))+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'+audioB()
+    P.tele.innerHTML=c&&!tira&&detto?teleB():"";P.scelte.innerHTML=(D.fine&&!c||tira||rig&&!c?"":att)+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'+audioB()
       +(D.fine&&!c?"":'<button class="muto" data-anim aria-pressed="'+animato()+'" title="Fai scorrere i minuti">'+ico("supplementari")+'<span class="sr">Fai scorrere i minuti</span></button>')
       +(D.fine&&!c?'<button class="primary" data-z="continua">Continua'+ico("avanti")+'</button>':c?'<button class="primary" data-z="salta">Salta'+ico("fine")+'</button>'
         :(rig?"":'<button data-z="finoAllaFine" title="Gioca fino alla fine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button>')+'<button class="primary" data-z="riprendi">'+(rig?"Rigori":"Avanti")+ico("avanti")+'</button>')+'</div>';
@@ -468,9 +467,9 @@ function mostra(box,D,Az){
   function arrivo(){
     if(id!==corsa||arrivato)return;arrivato=true;fuoco=fuoco||box.contains(document.activeElement);id=++corsa;P.tab.classList.remove("gol-ora");disegna(D.m,false);
     var nuovo=D.da!==null&&D.da!==undefined,meta=Math.abs(D.m-45)<1e-6||Math.abs(D.m-Stat.DUR)<1e-6&&!D.fine;
-    /* resta a video solo l'azione che ha fermato la partita; saltando, il suo suono parte adesso */
+    /* l'azione che ha fermato la partita è la prima riga della cronaca; saltando, il suo suono parte adesso */
     var ul=corre&&!D.fine&&!D.rigori&&!meta?coda.concat(fatte).filter(function(x){return x.passi&&x.k!=="infortunio"&&Math.abs(x.m-D.m)<.02}).pop():null;
-    detto=ul?{m:ul.m,t:ul.passi[ul.passi.length-1],c:ul.e.c,cl:"gro colpo"}:null;if(ul&&!ul.sentito)suono(ul);
+    detto=null;if(ul&&!ul.sentito)suono(ul);
     if(!corre&&nuovo&&!D.fine&&!meta)D.ev.forEach(function(e){if((e.k==="gol"||e.k==="rosso")&&Math.abs(e.m-D.m)<.02)Suoni.evento(e.k,e.c==="h")});
     Suoni.ambiente(D.via?"via":D.fine?"fine":meta?"intervallo":"pausa",pv,D.posti);
     if(nuovo&&D.fine){var vh=D.gh-D.ga;if(D.rigori)vh=conta(D.rigori.h)-conta(D.rigori.a);Suoni.evento(vh>0?"vinta":vh<0?"persa":"pari")}else if(nuovo&&meta)Suoni.evento("intervallo");
@@ -504,10 +503,10 @@ function mostra(box,D,Az){
     if(!scena.i&&scena.passi.length>1&&(scena.k==="gol"||scena.k==="occasione"))Suoni.attesa(scena.passi.slice(0,-1).reduce(function(a,b,i){return a+durataB(scena,i)},0)/1000);
     var x=scena,t=x.passi[x.i],ultima=x.i===x.passi.length-1;x.i++;
     fermi=durataB(x,x.i-1);
-    if(ultima){x.sentito=1;suono(x);disegna(x.m,true);annuncio.textContent=t.replace(/<[^>]*>/g,"");
+    if(ultima){x.sentito=1;suono(x);disegna(x.m,true,1);annuncio.textContent=t.replace(/<[^>]*>/g,"");
       if(x.k==="gol"){P.tab.classList.remove("gol-ora");void P.tab.offsetWidth;P.tab.classList.add("gol-ora")}}
-    else{if(x.k!=="infortunio")Suoni.livello(100);disegna(x.m-.005,true,{e:x.e,k:x.k,b:x.passi.slice(0,x.i)})}
-    tele(x.m,t,x.e.c,"gro"+(ultima?" colpo":""));
+    else{if(x.k!=="infortunio")Suoni.livello(100);disegna(x.m-.005,true)}
+    tele(x.m,t,x.e.c,"gro"+(ultima?" colpo":""),x.passi.slice(0,x.i-1).join(" "));
   }
   function quadro(t){
     if(arrivato||tirando||id!==corsa||!pv.isConnected)return;
@@ -519,7 +518,7 @@ function mostra(box,D,Az){
       m+=dt/passo;
       if(coda.length&&m>=coda[0].m){var x=coda.shift();fatte.push(x);m=x.m;if(x.passi){scena=x;x.i=0;battuta()}else{tele(m,x.riga,x.e.c);letto=1700;if(x.k==="giallo")Suoni.evento("giallo")}}
       else if(m>=D.m)return D.rigori?tiri():arrivo();
-      else if(Math.floor(m)!==ultimo){ultimo=Math.floor(m);Suoni.livello(Math.abs(S.mo[ultimo]||0));disegna(m,true);if(letto<=0){var y=aria(m);tele(m,y.t,y.c);letto=1500}else{var b=P.scelte.querySelector(".tele>b");if(b)b.textContent=Stat.etichetta(m)+"'"}}}
+      else if(Math.floor(m)!==ultimo){ultimo=Math.floor(m);Suoni.livello(Math.abs(S.mo[ultimo]||0));disegna(m,true);if(letto<=0){var y=aria(m);tele(m,y.t,y.c);letto=1500}else{var b=P.tele.querySelector(".tele>b");if(b)b.textContent=Stat.etichetta(m)+"'"}}}
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
