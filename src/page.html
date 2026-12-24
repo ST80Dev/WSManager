@@ -46,7 +46,7 @@ h1{font-family:var(--font-display);font-weight:700;font-size:clamp(21px,5.5vw,28
 .views button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
 .due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;margin-top:10px;max-width:460px}.cb{display:flex;align-items:center;gap:8px}.cb select{flex:1;min-width:0;font-size:16px;font-weight:600;text-transform:none;letter-spacing:0;min-height:42px}
 .mappa{display:block;width:100%;max-width:680px;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--mare);cursor:pointer;--mare:#DCE8EC;--terra:#C3CCBF;--gioca:#8DBBA2;touch-action:manipulation}
-.mappa .re{fill:var(--terra)}.mappa .re,.mappa .pa>path{stroke:var(--mare);stroke-width:.5;stroke-linejoin:round}.mappa .pa>path{fill:var(--gioca)}.mappa .pa>.si{fill:var(--accent)}.mappa .zo{fill:var(--mare)}.mappa .bo{fill:none;stroke:var(--fg);stroke-width:1;opacity:.55}
+.mappa .re{fill:var(--terra)}.mappa .re,.mappa .pa>path{stroke:var(--mare);stroke-width:.5;stroke-linejoin:round}.mappa .pa>path{fill:var(--gioca)}.mappa .pa>.si{fill:var(--accent)}.mappa .pa>.no{fill:var(--terra)}.mappa .zo{fill:var(--mare)}.mappa .bo{fill:none;stroke:var(--fg);stroke-width:1;opacity:.55}
 .mappa [data-mp]>rect{fill:#fff;stroke:rgba(0,0,0,.35);stroke-width:.4}.mappa [data-mp][aria-pressed="true"]>rect{fill:var(--gold);stroke:var(--gold);stroke-width:2}.mappa [data-mp]:focus{outline:none}.mappa [data-mp]:focus-visible>rect{stroke:var(--fg);stroke-width:2}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mappa{--mare:#17252B;--terra:#364039;--gioca:#3F6E58}}:root[data-theme="dark"] .mappa{--mare:#17252B;--terra:#364039;--gioca:#3F6E58}
 @media(min-width:860px){.sceln{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:end}.sceln .ctl{grid-area:1/2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;justify-content:flex-end}.sceln .due{flex:0 1 290px;margin:0}.sceln .leagues{margin:0;align-items:center;min-height:42px;gap:5px}.sceln .leagues button{padding-left:9px;padding-right:9px}.sceln .tit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.sceln .tit h2.grande{font-size:24px;line-height:1.2;margin:0;white-space:nowrap}.sceln .moduli{margin:0;gap:4px;flex-wrap:nowrap}.sceln .moduli button{padding:5px 8px;font-size:13px}.sceln .modt{margin:0;font-size:12px;line-height:1.35;flex:1 0 100%;width:0}.sceln .mappa{grid-column:1/-1;margin:0;max-width:none}}
@@ -596,19 +596,20 @@ function legaElenchi(k,lista,f){
 var LARGO=window.matchMedia?matchMedia("(min-width:860px)"):{matches:false};
 function forma(){return LARGO.matches?{W:640,H:256,k:1,x:0,y:-20,zx:238,zy:4,zk:1,f:24,fe:9}:{W:360,H:334,k:.7232,x:-57.9,y:124,zx:124,zy:4,zk:.9,f:22,fe:8.4}}
 function postoB(p,F){var q=Mappa.paesi[p];return q.e?[q.b[0]*F.zk+F.zx,q.b[1]*F.zk+F.zy]:[q.b[0]*F.k+F.x,q.b[1]*F.k+F.y]}
-function planisfero(paese){
+/* ammessi = paesi da mostrare; senza, tutti */
+function planisfero(paese,ammessi){
   var M=Mappa,F=forma(),t="",e="",bt="",be="";
-  Object.keys(M.paesi).forEach(function(p){if(!primaLega(p))return;var q=M.paesi[p],si=p===paese,w=q.e?F.fe:F.f,h=w*.75,c=postoB(p,F),x=(c[0]-w/2).toFixed(1),y=(c[1]-h/2).toFixed(1),a='<path d="'+q.d+'"'+(si?' class="si"':'')+'/>',
+  Object.keys(M.paesi).forEach(function(p){if(!primaLega(p))return;if(ammessi&&ammessi.indexOf(p)<0){var no='<path class="no" d="'+M.paesi[p].d+'"/>';if(M.paesi[p].e)e+=no;else t+=no;return}var q=M.paesi[p],si=p===paese,w=q.e?F.fe:F.f,h=w*.75,c=postoB(p,F),x=(c[0]-w/2).toFixed(1),y=(c[1]-h/2).toFixed(1),a='<path d="'+q.d+'"'+(si?' class="si"':'')+'/>',
     b='<g role="button" tabindex="0" data-mp="'+esc(p)+'" aria-label="'+esc(p)+'" aria-pressed="'+si+'"><title>'+esc(p)+'</title><rect x="'+(x-.8)+'" y="'+(y-.8)+'" width="'+(w+1.6)+'" height="'+(h+1.6)+'" rx="1.6"/>'
       +(FLAGS[p]||"").replace("<svg ",'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ').replace('class="flag" ',"")+'</g>';
     if(q.e){e+=a;be+=b}else{t+=a;bt+=b}});
   function riq(c){return '<rect class="'+c+'" width="'+M.Z.w+'" height="'+M.Z.h+'" rx="8"/>'}
   return '<svg class="mappa" id="mappa" viewBox="0 0 '+F.W+' '+F.H+'" role="group" aria-label="Mappa del mondo: scegli la nazione"><defs><clipPath id="mpz">'+riq("")+'</clipPath></defs>'
     +'<g transform="translate('+F.x+' '+F.y+') scale('+F.k+')"><path class="re" d="'+M.terre+'"/><g class="pa">'+t+'</g></g>'+bt+'<g transform="translate('+F.zx+' '+F.zy+') scale('+F.zk+')">'+riq("zo")+'<g clip-path="url(#mpz)"><path class="re" d="'+M.est+'"/><g class="pa">'+e+'</g></g>'+riq("bo")+'</g>'+be+'</svg>'}
-function legaPlanisfero(f){
+function legaPlanisfero(f,ammessi){
   var s=$("mappa"),F=forma(),Z=Mappa.Z;function va(p,fuoco){f(p);if(fuoco){var e=document.querySelector('[data-mp="'+p+'"]');if(e)e.focus({preventScroll:true})}}
   s.onclick=function(ev){var b=s.getBoundingClientRect(),x=(ev.clientX-b.left)*F.W/b.width,y=(ev.clientY-b.top)*F.H/b.height,z=x>F.zx&&x<F.zx+Z.w*F.zk&&y>F.zy&&y<F.zy+Z.h*F.zk,g=ev.target.closest&&ev.target.closest("[data-mp]"),m=g?g.getAttribute("data-mp"):null,d=z?20:45;
-    if(!m)Object.keys(Mappa.paesi).forEach(function(p){var c=postoB(p,F),k=Math.hypot(c[0]-x,c[1]-y);if(!!Mappa.paesi[p].e===z&&primaLega(p)&&k<d){d=k;m=p}});if(m)va(m)};
+    if(!m)Object.keys(Mappa.paesi).forEach(function(p){var c=postoB(p,F),k=Math.hypot(c[0]-x,c[1]-y);if(!!Mappa.paesi[p].e===z&&primaLega(p)&&(!ammessi||ammessi.indexOf(p)>=0)&&k<d){d=k;m=p}});if(m)va(m)};
   s.onkeydown=function(ev){var p=ev.target.getAttribute("data-mp");if(p&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();va(p,true)}};
 }
 function nations(){var out=[];ORDER.forEach(function(id){var c=LEAGUES[id].country;if(out.indexOf(c)<0)out.push(c)});return out}
@@ -1347,7 +1348,7 @@ function chi(){if(!chiE){try{chiE=JSON.parse(localStorage.getItem("wsm-manager")
 function mondoScelta(){if(W.sett===0&&W.anno===0&&!W.mio&&!W.rose)return W;return Prova||(Prova=World.nuovo(origini(),FUORI))}
 function renderScelta(box){
   var P=mondoScelta(),nuova=P!==W;sceltaLega=sceltaLega||cur;
-  var paese=LEAGUES[sceltaLega].country,amm=function(id){return P.leghe[id].teams.some(function(x){return Manager.permesso(modoS,x)})},T=P.leghe[sceltaLega].teams.filter(function(x){return Manager.permesso(modoS,x)}).sort(function(a,b){return ovr(b)-ovr(a)}),t=T.filter(function(x){return x.n===sceltaSq})[0]||null,sch="";
+  var paese=LEAGUES[sceltaLega].country,amm=function(id){return P.leghe[id].teams.some(function(x){return Manager.permesso(modoS,ovr(x))})},T=P.leghe[sceltaLega].teams.filter(function(x){return Manager.permesso(modoS,ovr(x))}).sort(function(a,b){return ovr(b)-ovr(a)}),t=T.filter(function(x){return x.n===sceltaSq})[0]||null,sch="";
   if(t){var k=P.seed+t.n,ob=obiettivi[k]=obiettivi[k]||Carriera.obiettivo(P,origini(),t.n),TT=P.leghe[sceltaLega].teams,pos=TT.filter(function(x){return ovr(x)>ovr(t)}).length+1,q=(pos-1)/(TT.length-1);
     sch=Stemmi.di(t.n,"g")+'<h2 style="margin-top:8px">'+esc(t.n)+'</h2><p>'+esc(lgName(LEAGUES[sceltaLega]))+'</p><p><b>Overall '+n0(ovr(t))+'</b> · '+pos+'ª più forte su '+TT.length+'</p><p><b>Obiettivo della società:</b> '+esc(ob.testo)+'</p>'+(ob.prog?'<p><b>Progetto:</b> '+esc(Manager.PROG[ob.prog.k].n)+', conti '+Manager.parola(ob.prog.c)+'</p>':'')
       +'<p>'+(q<=.2?"Ci si aspetta che tu vinca: ogni passo falso pesa.":q<=.6?"Squadra di metà classifica: c'è spazio per sorprendere.":"Si parte da dietro: qui si lotta su ogni punto.")+'</p>'
@@ -1358,14 +1359,14 @@ function renderScelta(box){
   else sch=!T.length?'<h2>Nessun club disponibile</h2><p>In modalità '+Manager.MODI[modoS].n+' qui non ci sono club abbastanza piccoli: scegli un\'altra serie o un altro paese.</p>':'<h2>Nessuna squadra scelta</h2><p>Tocca una squadra per vedere quanto è forte e che cosa ti chiederà la società.</p>';
   function buona(c){return ORDER.filter(function(id){return LEAGUES[id].country===c&&amm(id)})[0]}
   var NZ=nations().filter(function(c){return c===paese||buona(c)});
-  box.innerHTML='<div class="sceg"><div class="sceln"><div class="tit"><h2 class="grande">Scegli la tua squadra</h2><div class="moduli" role="group" aria-label="Modalità">'+Object.keys(Manager.MODI).map(function(k){return '<button data-mod="'+k+'" aria-pressed="'+(k===modoS)+'">'+Manager.MODI[k].n+'</button>'}).join("")+'</div><p class="modt">'+Manager.MODI[modoS].t+' Poi non si cambia.</p></div>'+planisfero(paese)+'<div class="ctl">'+dueElenchi("sc",paese,NZ)
+  box.innerHTML='<div class="sceg"><div class="sceln"><div class="tit"><h2 class="grande">Scegli la tua squadra</h2><div class="moduli" role="group" aria-label="Modalità">'+Object.keys(Manager.MODI).map(function(k){return '<button data-mod="'+k+'" aria-pressed="'+(k===modoS)+'">'+Manager.MODI[k].n+'</button>'}).join("")+'</div><p class="modt">'+Manager.MODI[modoS].t+' Poi non si cambia.</p></div>'+planisfero(paese,NZ)+'<div class="ctl">'+dueElenchi("sc",paese,NZ)
     +'<div class="leagues" role="group" aria-label="Serie">'+ORDER.filter(function(id){return LEAGUES[id].country===paese}).map(function(id){return '<button data-lg="'+id+'"'+(amm(id)?'':' disabled')+' aria-selected="'+(id===sceltaLega)+'" aria-pressed="'+(id===sceltaLega)+'">'+esc(LEAGUES[id].name)+'</button>'}).join("")+'</div></div></div>'
     +'<div class="scegcols"><div class="sqlist">'+T.map(function(x){return '<button data-sq="'+esc(x.n)+'" aria-pressed="'+(x===t)+'"><span>'+Stemmi.di(x.n,"p")+esc(x.n)+'</span><i>'+n0(ovr(x))+'</i></button>'}).join("")+'</div>'
     +'<section class="card scheda" aria-live="polite">'+sch+'</section></div></div>';
   function ogni(a,f){Array.prototype.forEach.call(box.querySelectorAll("["+a+"]"),function(b){b.onclick=function(){f(b.getAttribute(a))}})}
   function vai(c){sceltaLega=buona(c)||primaLega(c);sceltaSq=null;renderCar()}
-  legaPlanisfero(vai);legaElenchi("sc",NZ,vai);
-  ogni("data-mod",function(k){modoS=k;sceltaSq=null;if(!amm(sceltaLega)){var l=buona(paese)||buona("Italia");if(l)sceltaLega=l}renderCar()});
+  legaPlanisfero(vai,NZ);legaElenchi("sc",NZ,vai);
+  ogni("data-mod",function(k){modoS=k;sceltaSq=null;if(!amm(sceltaLega)){var l=buona(paese)||buona("Italia")||buona("San Marino")||ORDER.filter(amm)[0];if(l)sceltaLega=l}renderCar()});
   ogni("data-lg",function(id){sceltaLega=id;sceltaSq=null;renderCar()});
   ogni("data-re",function(v){conReali=v==="1";renderCar()});
   ogni("data-sq",function(n){sceltaSq=n;renderCar();if(innerWidth<=720)box.querySelector(".scheda").scrollIntoView({block:"center"})});

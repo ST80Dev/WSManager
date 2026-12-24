@@ -160,8 +160,9 @@ function cacciato(W,s){W.mio.man.viva=0;s.e=male(ESO,W.mio.man.base);rifai(W)}
 function migliori(M){var l=M.storia.filter(function(s){return typeof s.v==="number"}).map(function(s){return s.v}).sort(function(a,b){return b-a}).slice(0,5);return {n:l.length,m:l.length?l.reduce(function(a,b){return a+b},0)/l.length:0}}
 
 /* ---- modalità di partenza: cambiano solo i club tra cui scegliere e la fama iniziale ---- */
-var MODI={lib:{n:"Libera",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999},int:{n:"Intermedia",t:"Niente grandi: seconde serie e campionati medi. Fama iniziale 25.",max:62,f:25},gav:{n:"Gavetta",t:"Solo i club più deboli, e nessuno ti conosce: fama 0.",max:42,f:0}};
-function permesso(mod,t){return E.forza(t)<=MODI[mod].max}
+/* max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
+var MODI={lib:{n:"Libera",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999},int:{n:"Intermedia",t:"Club fino a Overall 70: terze serie, campionati medi e piccoli. Fama iniziale 25.",max:70,f:25},gav:{n:"Gavetta",t:"Club fino a Overall 50, nei campionati più piccoli d'Europa. Nessuno ti conosce: fama 0.",max:50,f:0}};
+function permesso(mod,overall){return Math.round(overall)<=MODI[mod].max}
 
 /* ciò che si sa di un club prima di accettare. Conti e budget sono quelli che si trovano davvero arrivando adesso */
 function dettagli(W,LEGHE,n){
