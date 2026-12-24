@@ -391,7 +391,7 @@ function invecchia(rosa,rng,sboccio,vivaio,dote){var extra=0;livella(forzaDa(mig
     }
     if(g.i>2*PAUSA)g.i-=2*PAUSA;else delete g.i; /* gli infortuni lunghi proseguono */
     if(g.s||g.h){var s=g.s||[],h=(g.h||[0,0,0,0,0]).map(function(x,j){return Math.round((x+(s[j]||0))/2)});if(h[0])g.h=h;else delete g.h}
-    delete g.c;delete g.k;delete g.s;delete g.p;delete g.y;delete g.x;delete g.e;delete g.z;if(g.o){g.o=Math.round(70*g.o)/100;if(!g.o)delete g.o} /* la forma resta, attenuata, per il mercato estivo: poi si spegne da sé */ /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
+    delete g.c;delete g.k;delete g.s;delete g.p;delete g.y;delete g.x;delete g.t;delete g.e;delete g.z;if(g.o){g.o=Math.round(70*g.o)/100;if(!g.o)delete g.o} /* la forma resta, attenuata, per il mercato estivo: poi si spegne da sé */ /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
     out.g.push(aggiorna(g));
   });
   via.forEach(function(g){var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng)),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
@@ -562,7 +562,7 @@ function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"
 /* ---- controllo di una rosa letta da file ----
    Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
 function controlla(rosa){
-  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1,z:1,x:1},portieri=0;
+  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1,z:1,x:1,t:1},portieri=0;
   function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
   function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
   function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
@@ -592,6 +592,7 @@ function controlla(rosa){
     if(g.q!==undefined&&!int(g.q,1,GIORNATE.length))er.push(q+"squalifica non valida");
     if(g.y!==undefined&&!int(g.y,1,99))er.push(q+"ammonizioni non valide");
     if(g.x!==undefined&&!int(g.x,1,99))er.push(q+"espulsioni non valide");
+    if(g.t!==undefined&&!(Array.isArray(g.t)&&g.t.length===3&&int(g.t[0],1,200)&&int(g.t[1],1,120*g.t[0])&&int(g.t[2],0,5000)))er.push(q+"minuti non validi");
     if(g.c!==undefined&&!int(g.c,0,99))er.push(q+"condizione non valida");
     if(g.i!==undefined&&!int(g.i,1,2*FERMO[FERMO.length-1][2]+1))er.push(q+"infortunio non valido");
     var okR=RUOLI.indexOf(g.r)>=0,okA=Array.isArray(g.a)&&g.a.length===8;

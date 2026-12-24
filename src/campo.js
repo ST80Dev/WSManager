@@ -117,7 +117,7 @@ function noto(W,g){return .6*precisione(W)}
 function scosta(W,g){return Mercato.stima(g,noto(W,g)).v-g.v}
 /* un giocatore come lo mostra la pagina, con la stima al posto del valore vero */
 function vista(W,g,eu,lega,pg){var k=noto(W,g),q=Mercato.stima(g,k);return {id:g.id,n:g.n,naz:g.naz,eta:g.eta,r:g.r,r2:g.r2||"",l:g.l||"",v:q.v,euro:Mercato.valore(g),spinta:Mercato.spinta(g),a:Mercato.carte(g,q,k),oggi:Math.round(Rosa.oggi(g,g.r))+q.v-g.v,cond:Rosa.condizione(g),morale:g.m,umore:Rosa.parolaMorale(g.m),
-      media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,mom:g.s&&g.s[4]||0,ass:g.s&&g.s[3]||0,porta:g.r==="P"?(g.p||[0,0,0,0]).slice():null,gialli:g.y||0,rossi:g.x||0,forma:g.s&&g.e&&g.e[0]>=1?g.e[1]/g.e[0]:null,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g,eu),z:g.z||0}}
+      media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,mom:g.s&&g.s[4]||0,ass:g.s&&g.s[3]||0,porta:g.r==="P"?(g.p||[0,0,0,0]).slice():null,gialli:g.y||0,rossi:g.x||0,gare:g.t?g.t[0]:0,min:g.t?g.t[1]:0,rec:g.t?g.t[2]:0,forma:g.s&&g.e&&g.e[0]>=1?g.e[1]/g.e[0]:null,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g,eu),z:g.z||0}}
 
 /* ---- una squadra in campo ---- */
 /* formazione e forza del giorno, calcolate alla vigilia e usate una volta sola quando si gioca */
@@ -256,6 +256,17 @@ function porta(S,I,p){
     var g=p.sub.filter(function(y){return qui(y.m)});o[x[0]]={gs:g.length,pap:g.filter(function(y){return y.pap}).length,par:p.par.filter(qui).length,d:d,att:Stat.parate(p.ls,p.lf)*d}});
   return o;
 }
+/* ---- minuti e palloni recuperati (chiesti dall'utente il 24 dicembre 2026) ----
+   g.t = [presenze anche brevi, minuti, recuperi] della stagione, coppe comprese. I recuperi non esistono nella partita: si ricostruiscono a gara finita, come le parate, e non cambiano nulla.
+   Dipendono da minuti e posto in campo (BASE per 90'), da Difesa, Fisico e Velocità rispetto al livello dell'avversaria, da quanto ci si aspettava che questa attaccasse (ls) e, poco, dal voto senza gol e assist: lì dentro ci sono già risultato, gol subiti e giornata */
+var RECUPERI={BASE:{D:5.5,C:5,A:4},QUAL:.08,PRESS:.3,VOTO:.08};
+function recuperi(g,pos,d,p,voto,r){
+  var R=RECUPERI,q=.6*g.a[1]+.2*g.a[6]+.2*g.a[5]-Rosa.LIV(p.avv)/5,n=0,a=0;
+  p.gol.forEach(function(x){if(x===g.id)n++});p.as.forEach(function(x){if(x===g.id)a++});
+  var v=voto===undefined?0:lim(voto-(n?.35+n:0)-.6*a-6,-2.5,2.5);
+  return Stat.pois((R.BASE[pos]||R.BASE.D)*d*Math.exp(lim(R.QUAL*q,-1,.6)+R.VOTO*v)*Math.pow(lim(p.ls/1.35,.3,3),R.PRESS),r);
+}
+function segnaMinuti(g,pos,d,p,voto,r){var t=g.t||[0,0,0];g.t=[t[0]+1,t[1]+Math.max(1,Math.round(90*d)),t[2]+(g.r==="P"?0:recuperi(g,pos,d,p,voto,r))]}
 /* fine partita per una rosa: voti, morale, squalifiche, fatica e infortuni.
    p = {gf, gs, lf, ls, avv, gol:[id], as:[id di chi ha servito], sub e par (vedi porta), es:[id], am:[id], inf: {id:settimane} o undefined, fine, lega: solo in campionato, pg} */
 function registra(rosa,S,p,r){
@@ -263,6 +274,7 @@ function registra(rosa,S,p,r){
   S.u.concat(S.t).forEach(function(x){var id=x[0];ids.push(id);if(q[id]>=.2||p.gol.indexOf(id)>=0||p.as.indexOf(id)>=0||p.es.indexOf(id)>=0)f.t.push({g:I[id],p:x[1]})}); /* sotto i 18 minuti niente voto */
   var voti=p.voti?Rosa.segnaVoti(rosa,p.voti,p.gol,p.as,!!p.lega):Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:p.gol,assist:p.as,porta:K,espulsi:p.es,avv:p.avv,fini:p.fini={},lega:!!p.lega},r);
   for(var k in K)Rosa.segnaPorta(I[k],K[k],!!p.lega);
+  S.u.concat(S.t).forEach(function(x){if(I[x[0]])segnaMinuti(I[x[0]],x[1],q[x[0]],p,voti[x[0]],r)});
   abitua(rosa,partenza(rosa)); /* conta il modulo preparato, non quelli presi a partita in corso */
   Rosa.aggiornaMorale(rosa,{punti:p.gf>p.gs?3:p.gf===p.gs?1:0,attesi:Rosa.puntiAttesi(p.lf,p.ls),titolari:ids,voti:voti});
   p.es.forEach(function(id){if(I[id])I[id].x=(I[id].x||0)+1}); /* espulsioni della stagione, coppe comprese */
@@ -502,7 +514,8 @@ function leggera(W,rosa,camp,p,r){
   for(i=0;i<3&&i<B.length;i++)if(r()<PANCA[2-i])f.t.push({g:B[i].g,p:B[i].g.r,q:.4});
   var gol=Rosa.marcatori(f,p.gf,r),as=[],P=f.t[0].g,att=Stat.parate(p.ls,p.lf),o=K[P.id]={gs:p.gs,pap:0,par:Stat.pois(att,r),d:1,att:att};
   gol.forEach(function(id){var a=Rosa.assist(f,id,r);if(a)as.push(a)});for(i=0;i<p.gs;i++)if(Rosa.papera(P,r))o.pap++;
-  p.es=[];p.R={fini:{}};Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:gol,assist:as,porta:K,avv:p.avv,fini:p.R.fini,lega:camp},r);Rosa.segnaPorta(P,o,camp);
+  p.es=[];p.R={fini:{}};var voti=Rosa.daiVoti(f,{gf:p.gf,gs:p.gs,lf:p.lf,ls:p.ls,marcatori:gol,assist:as,porta:K,avv:p.avv,fini:p.R.fini,lega:camp},r);Rosa.segnaPorta(P,o,camp);
+  var sub=f.t.length-11,c={avv:p.avv,ls:p.ls,gol:gol,as:as};f.t.forEach(function(y){segnaMinuti(y.g,y.p,y.q||(y.p==="P"?1:1-.4*sub/10),c,voti[y.g.id],r)});
 }
 /* una squadra in una partita già decisa: nel dettaglio se è vicina, se no il conto rapido */
 function gioca(W,rosa,id,p,r){if(vicine(W)[rosa.n])aCoseFatte(rosa,id,p,r);else leggera(W,rosa,id!=="eu",p,r)}
