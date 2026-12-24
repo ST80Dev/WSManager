@@ -52,7 +52,6 @@ Como|Samuele Ricci|1 19 17 16 9 13 14 13
 Fulham|Timothy Castagne|1 17 12 11 10 15 15 14
 Sunderland|Malick Fofana|1 7 13 18 14 19 10 11
 Sunderland|Thomas Meunier|1 18 11 11 11 10 16 13
-Barcelona|Dominik Livaković|16 15 12 1 1 1 16 14
 PSV Eindhoven|Ivan Perišić|1 12 17 16 14 11 13 19
 Crystal Palace|Jørgen Strand Larsen|1 7 15 15 16 13 19 12
 Fulham|Oscar Bobb|1 9 15 18 14 16 10 12
@@ -94,7 +93,6 @@ Brighton & Hove Albion|Pascal Struijk|1 17 14 11 10 12 17 12
 Lazio|Danilho Doekhi|1 16 12 11 10 14 17 14
 Chelsea|Emmanuel Emegha|1 5 11 13 17 18 18 12
 Napoli|Sam Beukema|1 14 15 13 7 15 17 13
-Newcastle United|Sven Botman|1 16 16 12 9 11 17 14
 Marseille|Jeffrey de Lange|16 14 16 1 1 1 13 14
 Lazio|Romano Floriani Mussolini|1 14 15 13 10 17 13 15
 Frosinone|Antonio Raimondo|1 6 12 14 16 15 16 13
@@ -177,7 +175,6 @@ Real Madrid|Vinícius Júnior|1 7 17 20 18 20 14 12
 Arsenal|Gabriel Magalhães|1 19 13 13 11 14 19 18
 Brentford|Igor Thiago|1 8 12 15 17 16 20 16
 Flamengo|Lucas Paquetá|1 14 19 19 18 12 17 12
-Chelsea|João Pedro|1 9 15 17 19 13 16 14
 Santos|Neymar|1 5 19 20 15 11 6 12
 Manchester United|Matheus Cunha|1 9 16 18 15 15 15 14
 Inter Miami|Casemiro|1 19 17 15 17 8 19 19
@@ -230,7 +227,6 @@ Hull City|Oli McBurnie|1 8 13 15 17 11 20 16
 Bayern München|Harry Kane|1 10 20 19 20 10 18 18
 Manchester City|Phil Foden|1 11 17 19 19 16 9 14
 Bournemouth|Marcus Tavernier|1 14 16 16 18 16 14 15
-Chelsea|Morgan Rogers|1 10 15 18 17 15 18 15
 Al-Ahli|Ivan Toney|1 7 15 14 20 11 18 17
 Al-Hilal|Ollie Watkins|1 8 14 15 17 18 17 16
 Paris Saint-Germain|Khvicha Kvaratskhelia|1 11 17 20 16 18 14 17
@@ -248,7 +244,6 @@ Napoli|Stanislav Lobotka|1 19 20 16 7 14 11 13
 Inter Miami|Lionel Messi|1 7 20 20 20 13 15 20
 Liverpool|Bradley Barcola|1 8 17 20 17 20 12 13
 Real Madrid|Arda Güler|1 13 20 20 20 15 11 14
-Arsenal|Viktor Gyökeres|1 7 12 15 18 16 19 15
 PSV Eindhoven|Ricardo Pepi|1 8 11 14 17 16 14 15
 Real Madrid|Jude Bellingham|1 17 19 19 17 15 18 18
 Liverpool|Florian Wirtz|1 14 20 20 18 17 13 16
@@ -286,3 +281,91 @@ Lazio|Adrian Przyborek|1 10 16 15 13 18 15 12
 Atalanta|Nikola Krstović|1 6 12 15 17 14 18 15
 Frosinone|Daniel Bîrligea|1 6 11 13 15 16 16 14
 Frosinone|Farès Ghedjemis|1 7 15 16 15 17 10 14
+Arsenal|Viktor Gyökeres|1 7 12 15 19 16 19 15
+Arsenal|Martín Zubimendi|1 19 16 16 11 13 17 17
+Liverpool|Jeremie Frimpong|1 15 17 15 12 20 14 14
+Liverpool|Giorgi Mamardashvili|18 11 10 1 1 1 15 15
+Brentford|Kevin Schade|1 7 11 15 17 20 16 12
+Chelsea|Morgan Rogers|1 10 15 18 16 15 18 15
+Chelsea|João Pedro|1 9 15 16 19 12 16 14
+Chelsea|Pedro Neto|1 10 16 17 15 19 12 15
+Manchester City|Iliman Ndiaye|1 11 14 19 14 15 14 15
+Newcastle United|Harvey Barnes|1 7 14 16 17 17 14 15
+Newcastle United|Nico González|1 18 16 15 14 12 18 13
+Newcastle United|Jacob Murphy|1 9 17 15 15 16 12 15
+Newcastle United|Tino Livramento|1 15 14 15 9 18 13 14
+Newcastle United|Dan Burn|1 17 10 10 9 9 19 17
+Newcastle United|Jacob Ramsey|1 12 15 18 15 17 16 13
+Newcastle United|Amar Dedić|1 13 16 15 11 17 15 14
+Newcastle United|Fabian Schär|1 15 18 13 14 12 14 15
+Newcastle United|Yoane Wissa|1 6 12 15 16 16 13 15
+Newcastle United|Bazoumana Touré|1 6 13 17 13 19 10 12
+Newcastle United|Nick Pope|17 11 6 1 1 1 15 14
+Newcastle United|Sven Botman|1 15 16 12 9 11 17 14
+Newcastle United|Sean Steur|1 12 17 17 12 15 12 13
+Newcastle United|Aladji Bamba|1 17 15 13 9 15 17 12
+Manchester United|Bryan Mbeumo|1 9 16 16 17 15 14 16
+Manchester United|Matthijs de Ligt|1 16 13 11 10 12 16 14
+Manchester United|Carlos Baleba|1 18 13 15 11 16 18 11
+Manchester United|Amad Diallo|1 9 15 17 14 15 8 13
+Manchester United|Harry Maguire|1 15 15 11 12 7 19 16
+Manchester United|Andrey Santos|1 16 15 15 13 13 15 13
+Manchester United|Mason Mount|1 11 16 17 16 15 10 14
+Manchester United|Patrick Dorgu|1 12 11 16 12 18 17 12
+Manchester United|Luke Shaw|1 14 17 14 9 12 15 12
+Manchester United|Noussair Mazraoui|1 14 18 15 9 14 12 12
+Manchester United|Ayden Heaven|1 13 15 12 6 16 15 12
+Manchester United|Leny Yoro|1 15 13 13 7 16 12 11
+Manchester United|Manuel Ugarte|1 16 14 13 9 15 15 13
+Manchester United|Shea Lacey|1 6 14 15 12 13 9 11
+Manchester United|Harry Amass|1 12 13 13 7 17 11 11
+Manchester United|Karl Darlow|14 10 10 1 1 1 12 13
+Brighton & Hove Albion|Yankuba Minteh|1 10 12 17 14 20 13 9
+Brighton & Hove Albion|Stefanos Tzimas|1 6 11 15 16 15 15 9
+Brighton & Hove Albion|Evan Ferguson|1 7 12 15 15 13 18 10
+Brighton & Hove Albion|Ibrahim Osman|1 8 13 16 12 19 11 9
+Barcelona|Eric Garcia|1 17 17 13 9 13 13 15
+Barcelona|Gavi|1 16 15 16 11 14 16 19
+Barcelona|Alejandro Balde|1 13 13 15 8 20 15 12
+Barcelona|Gerard Martín|1 16 14 11 8 13 17 13
+Barcelona|Dominik Livaković|15 15 12 1 1 1 16 14
+Barcelona|Xavi Espart|1 16 13 13 8 17 12 14
+Barcelona|Andreas Christensen|1 16 15 12 6 12 16 12
+Barcelona|Roony Bardghji|1 7 14 16 15 14 13 11
+Barcelona|Marc Bernal|1 17 15 13 9 13 17 12
+Barcelona|Hamza Abdelkarim|1 6 11 12 15 15 17 11
+Barcelona|Jesse Bisiwu|1 7 13 14 11 18 13 10
+Barcelona|Wojciech Szczęsny|14 12 13 1 1 1 12 14
+Bayern München|Hiroki Itō|1 16 15 12 8 13 17 10
+Bayern München|Lennart Karl|1 10 17 17 18 17 13 13
+Bayern München|Manuel Neuer|16 15 17 1 1 1 10 15
+Bayern München|Ismael Saibari|1 15 14 16 16 14 18 12
+Bayern München|Sacha Boey|1 15 11 11 8 17 15 10
+Bayern München|Tom Bischof|1 16 15 15 13 13 15 13
+Bayern München|Bara Sapoko Ndiaye|1 16 12 14 10 16 17 10
+Bayern München|David Santos Daiber|1 14 14 14 12 14 14 10
+Bayern München|Sven Ulreich|14 11 13 1 1 1 13 12
+Borussia Dortmund|Ramy Bensebaini|1 16 15 12 15 12 14 13
+Borussia Dortmund|Ethan Nwaneri|1 9 17 18 18 17 11 12
+Borussia Dortmund|Konstantinos Karetsas|1 10 17 18 16 17 10 12
+Borussia Dortmund|Emre Can|1 16 14 12 12 10 16 13
+Borussia Dortmund|Filippo Mane|1 16 12 10 6 15 14 12
+Borussia Dortmund|Samuele Inácio|1 8 15 17 14 13 10 11
+Borussia Dortmund|Kauã Prates|1 12 17 14 9 17 14 11
+Borussia Dortmund|Luca Reggiani|1 15 10 10 6 14 16 11
+Borussia Dortmund|Alexander Meyer|15 12 12 1 1 1 13 13
+Borussia Dortmund|Mathis Albert|1 8 13 15 12 17 11 11
+Borussia Dortmund|Jan-Luca Riedl|1 14 13 10 6 13 12 11
+Borussia Dortmund|Patrick Drewes|12 10 12 1 1 1 15 11
+Bayer Leverkusen|Victor Boniface|1 7 12 17 17 13 18 11
+Bayer Leverkusen|Moussa Diaby|1 8 15 16 13 20 10 12
+Bayer Leverkusen|Christian Kofane|1 8 10 14 17 13 17 14
+Bayer Leverkusen|Tim Oermann|1 15 12 10 6 15 16 13
+Bayer Leverkusen|Nathan Tella|1 11 13 16 14 16 14 15
+Bayer Leverkusen|Martin Terrier|1 10 13 16 16 12 13 13
+Bayer Leverkusen|Eliesse Ben Seghir|1 8 15 16 14 15 9 12
+Bayer Leverkusen|Montrell Culbreath|1 14 13 15 12 17 14 12
+Bayer Leverkusen|Janis Blaswich|15 13 14 1 1 1 12 13
+Bayer Leverkusen|Niklas Lomb|12 11 12 1 1 1 14 12
+Brighton & Hove Albion|Femi Azeez|via
+Brighton & Hove Albion|Promise David|via
