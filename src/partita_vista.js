@@ -17,6 +17,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 
 /* ---- icone: griglia 24, tratto 2, estremi tondi, colore del testo ---- */
 var ICO={
+  audio:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15 9a4.500 4.500 0 010 6M17.500 6.500a8 8 0 010 11"/>',zitto:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9.500l5 5M20.500 9.500l-5 5"/>',
   gol:'<circle cx="12" cy="12" r="9"/><path d="M12 8l3.8 2.8-1.45 4.4h-4.7L8.2 10.8z" fill="currentColor"/><path d="M12 3v5M20.6 9.3l-4.8 1.5M17.3 19.3l-2.9-4.1M6.7 19.3l2.9-4.1M3.4 9.3l4.8 1.5"/>',
   porta:'<path d="M3 19V5h18v14"/><circle cx="12" cy="14" r="3" fill="currentColor"/>',
   tiro:'<circle cx="6" cy="18" r="3"/><path d="M9.5 14.5L20 4M13 4h7v7"/>',
@@ -324,7 +325,7 @@ function rigoriVista(pv,D,fine){
   function tira(){
     if(k>=N)return chiuso();
     var c=di(k),i=quanti(c,k),n=nome(c,i),p=posta(k);tabella(true);dico(n?"Tira "+nomeCro(n):"Tira "+esc(nomeDi(D,c)),esc(p),p?"posta":"");
-    dopo(p?DECISIVO:ATTESA,function(){var x=R[c][i];k++;tabella(false);dico(x?"GOL!":"SBAGLIATO!",n?esc(n):esc(nomeDi(D,c)),x?"ok":"ko");dopo(p?ESITO+700:ESITO,tira)});
+    dopo(p?DECISIVO:ATTESA,function(){var x=R[c][i];k++;tabella(false);Suoni.evento(x?"gol":"occasione",c==="h");dico(x?"GOL!":"SBAGLIATO!",n?esc(n):esc(nomeDi(D,c)),x?"ok":"ko");dopo(p?ESITO+700:ESITO,tira)});
   }
   function chiuso(){
     clearTimeout(tm);av=null;k=N;tabella(false);var n=d.querySelector(".nuovo");if(n)n.classList.remove("nuovo");var v=gol("h",N)>gol("a",N)?"h":"a";
@@ -362,20 +363,31 @@ function mostra(box,D,Az){
     ora=m;cambia(P.tab,tabellone(D,m,c));P.and.innerHTML=andamento(D,m);P.and.setAttribute("aria-label",testoAndamento(D,m));pannelli(m);
     var x=cronaca(D,m,c);if(x!==crn){P.cro.innerHTML=crn=x;accorcia(P.cro)}if(P.altre)cambia(P.altre,altri(D,m));if(P.pag)cambia(P.pag,pagelle(D,m));
   }
+  /* suoni: gli eventi tra due minuti. Un quarto d'ora scorre in meno di due secondi, quindi al massimo un'occasione per tratto e mai a ridosso di un gol o di un rosso */
+  var grossi=D.da===null||D.da===undefined?[]:D.ev.filter(function(e){return (e.k==="gol"||e.k==="rosso")&&e.m>D.da+1e-9&&e.m<=D.m+1e-9}),occ=0;
+  function suoni(da,a){
+    function in_(m){return m>da+1e-9&&m<=a+1e-9}
+    grossi.forEach(function(e){if(in_(e.m))Suoni.evento(e.k,e.c==="h")});
+    S.gi.forEach(function(x){if(in_(x.m))Suoni.evento("giallo")});
+    if(!occ)S.ti.forEach(function(x){if(!occ&&x.o&&x.e!=="g"&&in_(x.m)&&!grossi.some(function(e){return Math.abs(e.m-x.m)<9})){occ=1;Suoni.evento("occasione",x.c==="h")}});
+    Suoni.livello(Math.abs(S.mo[Math.max(0,Math.ceil(a)-1)]||0));
+  }
   function legaScelte(c){
+    var au=P.scelte.querySelector("[data-audio]");if(au)au.onclick=function(){Suoni.commuta(!Suoni.acceso());au.outerHTML=audioB();legaScelte(c)};
     Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(b){b.onclick=function(){D.att=b.getAttribute("data-att");Az.att(D.att);
       Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)});if(!D.via)consiglia(D.att)}});
     Array.prototype.forEach.call(pv.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="salta"){if(D.rigori)tiri();else arrivo()}else Az[z]()}});
   }
+  function audioB(){var si=Suoni.acceso();return '<button class="muto" data-audio aria-pressed="'+si+'" title="Suoni dello stadio">'+ico(si?"audio":"zitto")+'<span class="sr">Suoni dello stadio</span></button>'}
   function scelte(c){
     if(D.via){
       P.scelte.innerHTML='<p class="via-t">Come vuoi cominciare?</p><p class="via-s">Il piano vale per il primo quarto d\'ora: a ogni pausa puoi cambiarlo.</p><div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'">'+ico(k)+ATTT[k][0]+'<small>'+ATTT[k][1]+'</small></button>'}).join("")+'</div>'
-        +'<div class="dx"><button class="primary" data-z="riprendi">'+ico("fischio")+'Calcio d\'inizio</button><button data-z="indietro">Cambia formazione</button><button data-z="finoAllaFine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button></div>';
+        +'<div class="dx">'+audioB()+'<button class="primary" data-z="riprendi">'+ico("fischio")+'Calcio d\'inizio</button><button data-z="indietro">Cambia formazione</button><button data-z="finoAllaFine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button></div>';
       return legaScelte(c)}
     var tira=c&&D.rigori&&D.da>=D.m-.01;
     var att='<div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'" title="'+ATTT[k][1]+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'</button>'}).join("")+'</div>',rig=D.poi==="rig";
     var testo=D.fine&&!c?riepilogo(D)+(D.mom?" Migliore in campo: "+D.mom.n+" ("+nomeDi(D,D.mom.c)+").":""):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?(D.diretti?"Parità, niente supplementari":"Dopo 120 minuti è ancora parità")+": cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
-    P.scelte.innerHTML=(D.fine&&!c||tira||rig&&!c?"":att)+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'
+    P.scelte.innerHTML=(D.fine&&!c||tira||rig&&!c?"":att)+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'+audioB()
       +(D.fine&&!c?"":'<button class="muto" data-anim aria-pressed="'+animato()+'" title="Fai scorrere i minuti">'+ico("supplementari")+'<span class="sr">Fai scorrere i minuti</span></button>')
       +(D.fine&&!c?'<button class="primary" data-z="continua">Continua'+ico("avanti")+'</button>':c?'<button class="primary" data-z="salta">Salta'+ico("fine")+'</button>'
         :(rig?"":'<button data-z="finoAllaFine" title="Gioca fino alla fine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button>')+'<button class="primary" data-z="riprendi">'+(rig?"Rigori":"Avanti")+ico("avanti")+'</button>')+'</div>';
@@ -418,9 +430,13 @@ function mostra(box,D,Az){
     Array.prototype.forEach.call(d.querySelectorAll("[data-entra]"),function(b){b.onclick=function(){var x=Az.cambio(id,b.getAttribute("data-entra"));if(x){var y=d.querySelector(".err");if(!y){y=document.createElement("p");y.className="err";y.setAttribute("role","alert");d.insertBefore(y,d.querySelector(".bt"))}y.textContent="Cambio non possibile: "+x+"."}}});
   }
   if(P.pag)P.pag.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-esce]");if(b)sostituto(b.getAttribute("data-esce"))});
-  var arrivato=false;
+  var arrivato=false,ultS=D.da||0;
   function arrivo(){
     if(id!==corsa||arrivato)return;arrivato=true;fuoco=fuoco||box.contains(document.activeElement);id=++corsa;P.tab.classList.remove("gol-ora");disegna(D.m,false);
+    var nuovo=D.da!==null&&D.da!==undefined,meta=Math.abs(D.m-45)<1e-6||Math.abs(D.m-Stat.DUR)<1e-6&&!D.fine;
+    if(nuovo&&!D.rigori)suoni(ultS,D.m);
+    Suoni.ambiente(D.via?"via":D.fine?"fine":meta?"intervallo":"pausa",pv,D.posti);
+    if(nuovo&&D.fine){var vh=D.gh-D.ga;if(D.rigori)vh=conta(D.rigori.h)-conta(D.rigori.a);Suoni.evento(vh>0?"vinta":vh<0?"persa":"pari")}else if(nuovo&&meta)Suoni.evento("intervallo");
     scelte(false);
     if(D.da!==null&&D.da!==undefined)annuncio.textContent=(D.fine?"Fine partita":Math.abs(D.m-45)<1e-6?"Intervallo":Stat.etichetta(D.m)+"'")+". "+D.casa+" "+D.gh+", "+D.ospiti+" "+D.ga+"."+(D.fine?" "+riepilogo(D):"");
   }
@@ -437,6 +453,7 @@ function mostra(box,D,Az){
   var tirando=false;
   function tiri(){if(arrivato||tirando||id!==corsa)return;tirando=true;disegna(D.m,true);cambia(P.tab,tabellone(D,D.m,true,0));rigoriVista(pv,D,arrivo)}
   if(!corre)return D.rigori&&D.da!==null&&D.da!==undefined?tiri():arrivo();
+  Suoni.ambiente("gioco",pv,D.posti);if(!D.da)Suoni.evento("inizio");
   disegna(D.da,true);scelte(true);
   var gol=golDi(D,D.m).filter(function(e){return e.m>D.da+1e-9}).map(function(e){return e.m}),passo=Math.min(VEL,5000/(D.m-D.da)),m=D.da,prima=null,pausa=0,ultimo=Math.floor(m);
   function quadro(t){
@@ -444,9 +461,9 @@ function mostra(box,D,Az){
     var dt=prima===null?0:Math.min(200,t-prima);prima=t;
     if(pausa>0)pausa-=dt;
     else{m+=dt/passo;
-      if(gol.length&&m>=gol[0]){m=gol.shift();pausa=m>=D.m-1e-9?450:800;disegna(m,true);P.tab.classList.remove("gol-ora");void P.tab.offsetWidth;P.tab.classList.add("gol-ora")}
+      if(gol.length&&m>=gol[0]){m=gol.shift();suoni(ultS,m);ultS=m;pausa=m>=D.m-1e-9?450:800;disegna(m,true);P.tab.classList.remove("gol-ora");void P.tab.offsetWidth;P.tab.classList.add("gol-ora")}
       else if(m>=D.m){return D.rigori?tiri():arrivo()}
-      else if(Math.floor(m)!==ultimo){ultimo=Math.floor(m);disegna(m,true)}}
+      else if(Math.floor(m)!==ultimo){ultimo=Math.floor(m);suoni(ultS,m);ultS=m;disegna(m,true)}}
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);

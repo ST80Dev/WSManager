@@ -364,6 +364,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 /*PARTITA_STAT*/
 </script>
 <script>
+/*SUONI*/
 /*PARTITA_VISTA*/
 </script>
 <script>
@@ -1221,7 +1222,7 @@ function carSettimana(c){
       prec.length&&!(x.eu&&x.eu.and)?'Già affrontata quest\'anno: '+prec.map(function(p){return esc(p.h)+' '+ris(p)+' '+esc(p.a)}).join("; ")+'.':'',
       altra?'Settimana piena: '+(altra.slot%2?'nel fine settimana':'poi')+' anche '+esc(altra.h)+'–'+esc(altra.a)+' ('+esc(garaBreve(altra))+').':''])
       +squadraOggi()
-      +'<details class="scat"><summary>Opzioni della partita</summary><div class="inner"><label class="check"><input type="checkbox" id="cGol"'+(M.pausaGol?" checked":"")+'> Fermati dopo ogni gol</label><label class="check"><input type="checkbox" id="cCam"'+(M.regole.cambi===false?"":" checked")+'> I cambi ordinari li fa lo staff (se no li decidi tu; infortuni esclusi)</label><p><b>Quando non segui la partita</b>: atteggiamento di partenza e regole dello staff.</p>'
+      +'<details class="scat"><summary>Opzioni della partita</summary><div class="inner"><label class="check"><input type="checkbox" id="cGol"'+(M.pausaGol?" checked":"")+'> Fermati dopo ogni gol</label><label class="check"><input type="checkbox" id="cCam"'+(M.regole.cambi===false?"":" checked")+'> I cambi ordinari li fa lo staff (se no li decidi tu; infortuni esclusi)</label><label class="check"><input type="checkbox" id="cSuo"'+(Suoni.acceso()?" checked":"")+'> Suoni dello stadio</label><label class="check">Volume <input type="range" id="cVol" min="0" max="100" step="5" value="'+Suoni.volume()+'"></label><details><summary>Autori dei suoni</summary><p style="font-size:12.5px;color:var(--muted)">'+Suoni.autori()+'</p></details><p><b>Quando non segui la partita</b>: atteggiamento di partenza e regole dello staff.</p>'
       +bottoniAtt(M.att)+'<label class="check"><input type="checkbox" id="cAva"'+(M.regole.avanti?" checked":"")+'> Se siamo avanti dopo il 60\', difendi</label><label class="check"><input type="checkbox" id="cSot"'+(M.regole.sotto?" checked":"")+'> Se siamo sotto dopo il 60\', attacca</label></div></details>';
   }else h+='<section class="card"><h2>Settimana '+ora+'</h2>'+(s.mezza.length?s.mezza:[null]).map(function(p){return riga("Metà settimana",p,"Nessun impegno")}).join("")+riga("Fine settimana",s.fine,ora<World.PRIMA?"Pausa estiva: si parte alla settimana "+World.PRIMA:ora>World.ULTIMA?"Campionato finito":"Sosta del campionato")
     +'<p style="margin-top:12px">'+(s.mezza.length?"Gli impegni della settimana sono finiti.":"Questa settimana la squadra riposa.")+(x?' Si torna in campo nella settimana '+x.sett+': '+esc(x.h)+'–'+esc(x.a)+'.':'')+'</p><div class="rowact" style="margin-top:12px"><button id="cAva1" class="primary">Vai alla settimana successiva</button></div></section>';
@@ -1234,7 +1235,7 @@ function carSettimana(c){
   legaAtt(function(a){M.att=a;salva();Array.prototype.forEach.call(c.querySelectorAll("[data-att]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-att")===a)})});
   vai(c);
   function opz(id,f){var e=$(id);if(e)e.onchange=function(){f(this.checked);salva()}}
-  opz("cGol",function(v){M.pausaGol=v});opz("cAva",function(v){M.regole.avanti=v});opz("cSot",function(v){M.regole.sotto=v});opz("cCam",function(v){M.regole.cambi=v});
+  opz("cSuo",function(v){Suoni.commuta(v)});if($("cVol"))$("cVol").oninput=function(){Suoni.regola(this.value)};opz("cGol",function(v){M.pausaGol=v});opz("cAva",function(v){M.regole.avanti=v});opz("cSot",function(v){M.regole.sotto=v});opz("cCam",function(v){M.regole.cambi=v});
   su("cGio",function(){if(Carriera.inizia(W,LEAGUES)){daMin=null;salva();renderCar();scrollTo(0,0)}});
   su("cSim",function(){Carriera.inizia(W,LEAGUES);Carriera.finoAllaFine(W);finita()});
   su("cAva1",function(){Carriera.settimana(W,LEAGUES);dopo();renderCar();scrollTo(0,0)});
@@ -1258,7 +1259,7 @@ function renderLive(box){
   var g=e?Coppe.stessoTurno(W,e,e.sett):l.cal[v.g].map(function(x){return {h:l.teams[x.h].n,a:l.teams[x.a].n}}),m=g[v.k];
   var k=Carriera.manca(W),tot=Carriera.totale(v),fine=!k,sup=!!v.sup;
   PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:Carriera.adesso(W),da:da,via:Carriera.daIniziare(W),fine:fine,gh:tot[0],ga:tot[1],mia:v.casa?"h":"a",att:v.att,
-    casa:m.h,ospiti:m.a,comp:e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno:e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length,
+    posti:(Stadi[m.h]||[0,12000])[1]||12000,casa:m.h,ospiti:m.a,comp:e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno:e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length,
     andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,durata:sup||st.fine&&k&&k!=="rig"?124:undefined,diretti:!!e&&!!e.dir,poi:st.fine?k:"",rigori:v.rig,tiratori:v.rig?{h:Campo.tiratori(W,v,"h"),a:Campo.tiratori(W,v,"a")}:undefined,passa:Carriera.passa(W),coppa:!!e&&e.t==="FI",
     fase:v.rig?"Dopo i rigori":fine&&sup?"Dopo i supplementari":k==="rig"?"Si va ai rigori":st.fine&&k&&!sup?"Si va ai supplementari":undefined,
     pag:v.campo?Carriera.pagelle(W):null,mom:fine?Carriera.mom(W):null,
