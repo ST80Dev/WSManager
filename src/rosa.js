@@ -372,7 +372,18 @@ function mediaDi(l){return l.reduce(function(s,g){return s+valEsatto(g)},0)/Math
 var VIVAIO=14, LOGORIO=.8; /* il vivaio sta VIVAIO punti sotto l'undici tipico del club; LOGORIO = quanto perde ognuno in un anno: senza, una rosa lasciata a sé migliorerebbe da sola */
 /* dote (facoltativa) = riuscita nascosta del giovane, per le squadre del computer. extra = quanto la squadra guadagna o perde, in punti interni, perché i suoi titolari giovani
    sono cresciuti più o meno del previsto: in media zero, quindi i livelli delle leghe non si spostano */
-function invecchia(rosa,rng,sboccio,vivaio,dote){var extra=0;livella(forzaDa(migliore(neutra(rosa))));
+/* corta (facoltativa) = {n, P, D, C, A}: chi si ritira viene sostituito solo se la rosa scende sotto questi numeri. Per l'utente, che i giovani li sceglie da sé (affari.js) */
+var CORTA={n:18,P:2,D:5,C:5,A:3};
+/* i ragazzi del vivaio da offrire all'utente: uno per ruolo, gli altri dove la rosa è più corta. 16-19 anni, due punti sotto il vecchio vivaio perché hanno un anno in più per crescere. g.vv = 1: finché non ha giocato il mercato lo paga poco (mercato.js) */
+function primavera(rosa,vivaio,quanti,rng){
+  livella(forzaDa(migliore(neutra(rosa))));var o=[],n={},r,u,rm=mediaDi(rosa.g);RUOLI.forEach(function(k){n[k]=ROSTER[k]-rosa.g.filter(function(g){return g.r===k}).length});
+  for(var i=0;i<quanti;i++){
+    r=i<4?RUOLI[i]:["D","C","A","P"].map(function(k){return {r:k,x:n[k]+(k==="P"?-1.5:0)+rng()}}).sort(function(a,b){return b.x-a.x})[0].r;n[r]--;u=rng()<pUni(rm)/40;
+    var y=arrivo({g:rosa.g.concat(o),paese:rosa.paese},r,u?rm+stacco(rm,rng):lim(LIV(vivaio)+S1*(-VIVAIO-2+6*gauss(rng)),9,97),true,rng,QUOTA_LATI[r]&&QUOTA_LATI[r][Math.floor(rng()*QUOTA_LATI[r].length)]);
+    y.eta=16+Math.floor(4*rng());y.vv=1;o.push(y)}
+  return o.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)||b.v-a.v});
+}
+function invecchia(rosa,rng,sboccio,vivaio,dote,corta){var extra=0;livella(forzaDa(migliore(neutra(rosa))));
   var out={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:[]},B=rosa.b===1,via=[],nuovi=[],rm=mediaDi(rosa.g);if(B)out.b=1;
   /* senza correzione ricambi e ritocchi appiattiscono la rosa negli anni: se i titolari si somigliano troppo, i forti crescono un po' di più e i deboli un po' meno */
   var ti={},tt=migliore(rosa).t.map(function(x){ti[x.g.id]=1;return valEsatto(x.g)}),tm=tt.reduce(function(a,b){return a+b},0)/tt.length;
@@ -390,11 +401,11 @@ function invecchia(rosa,rng,sboccio,vivaio,dote){var extra=0;livella(forzaDa(mig
       if(es.length)g.a[es[Math.floor(rng()*es.length)]]=Math.round(lim(13+4*rng(),12,Math.max(12,mediaChiave(g)-1)));
     }
     if(g.i>2*PAUSA)g.i-=2*PAUSA;else delete g.i; /* gli infortuni lunghi proseguono */
-    if(g.s||g.h){var s=g.s||[],h=(g.h||[0,0,0,0,0]).map(function(x,j){return Math.round((x+(s[j]||0))/2)});if(h[0])g.h=h;else delete g.h}
+    if(g.s||g.h){var s=g.s||[],h=(g.h||[0,0,0,0,0]).map(function(x,j){return Math.round((x+(s[j]||0))/2)});if(h[0])g.h=h;else delete g.h;if(g.vv&&h[0]>=10)delete g.vv}
     delete g.c;delete g.k;delete g.s;delete g.p;delete g.y;delete g.x;delete g.t;delete g.e;delete g.z;if(g.o){g.o=Math.round(70*g.o)/100;if(!g.o)delete g.o} /* la forma resta, attenuata, per il mercato estivo: poi si spegne da sé */ /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
     out.g.push(aggiorna(g));
   });
-  via.forEach(function(g){var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng)),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
+  via.forEach(function(g){if(corta&&out.g.length>=corta.n&&out.g.filter(function(x){return x.r===g.r}).length>=corta[g.r])return;var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng)),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
   out.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)});
   return {rosa:out,ritirati:via,giovani:nuovi,extra:extra};
 }
@@ -562,7 +573,7 @@ function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"
 /* ---- controllo di una rosa letta da file ----
    Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
 function controlla(rosa){
-  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1,z:1,x:1,t:1},portieri=0;
+  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1,z:1,x:1,t:1,vv:1},portieri=0;
   function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
   function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
   function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
@@ -588,6 +599,7 @@ function controlla(rosa){
     if([["k",6],["h",5]].some(function(y){var z=g[y[0]];return z!==undefined&&!(Array.isArray(z)&&z.length===y[1]&&z.every(function(x){return int(x,0,5000)}))}))er.push(q+"statistiche non valide");
     if(g.e!==undefined&&!(Array.isArray(g.e)&&g.e.length===3&&g.e.every(function(x){return num(x,0,5000)}))||g.o!==undefined&&!num(g.o,-3,6))er.push(q+"andamento non valido");
     if(g.z!==undefined&&g.z!==1)er.push(q+"ritiro non valido");
+    if(g.vv!==undefined&&g.vv!==1)er.push(q+"vivaio non valido");
     if(g.p!==undefined&&!(Array.isArray(g.p)&&g.p.length===4&&g.r==="P"&&g.p.every(function(x){return int(x,0,2000)})))er.push(q+"dati del portiere non validi");
     if(g.q!==undefined&&!int(g.q,1,GIORNATE.length))er.push(q+"squalifica non valida");
     if(g.y!==undefined&&!int(g.y,1,99))er.push(q+"ammonizioni non valide");
@@ -746,7 +758,7 @@ function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j]
 function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
 
 return {pescaModulo:pescaModulo,POSTI:POSTI,INDOLE:INDOLE,NORMA:NORMA,assegna:assegna,fuoriLato:fuoriLato,PAESI:Object.keys(QUOTE),NAZIONI:function(p){var q=quote(p);return [q.loc].concat(Object.keys(q.altri))},CAR:CAR,TIPO:TIPO,MODULI:MODULI,seme:seme,genera:genera,stanchezza:stanchezza,LIV:LIV,INV:INV,PEN:PEN,AMPV:AMPV,migliorFormazione:migliorFormazione,forzaDa:forzaDa,forzaPiena:forzaPiena,valore:valore,completo:completo,
-  invecchia:invecchia,riallinea:riallinea,arrivo:arrivo,bisogno:bisogno,sorte:sorte,annuncia:annuncia,logorio:logorio,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
+  invecchia:invecchia,primavera:primavera,CORTA:CORTA,riallinea:riallinea,arrivo:arrivo,bisogno:bisogno,sorte:sorte,annuncia:annuncia,logorio:logorio,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
   config:function(o){if("VIVAIO" in o)VIVAIO=o.VIVAIO;if("LOGORIO" in o)LOGORIO=o.LOGORIO;if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;

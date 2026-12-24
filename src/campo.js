@@ -666,7 +666,12 @@ function passa(W,id,da,a,vivaio){
   function nuova_(R,n,f){var o={};for(var k in R)o[k]=R[k];o.g=f(R.g.slice());if(o.f)o.f={m:o.f.m,t:o.f.t.map(function(x){return x&&o.g.some(function(y){return y.id===x})?x:""})};o.g.sort(function(x,y){return "PDCA".indexOf(x.r)-"PDCA".indexOf(y.r)});W.rose[n]=o;return o}
   nuova_(D,da,function(G){G=G.filter(function(x){return x!==g});if(da!==io||vivaio){var b=Mercato.livello(T[da].t,D),s=Rosa.AMPV(b),r=World.gen(W,"promosso",id);G.push(Rosa.arrivo({g:G,paese:D.paese},g.r,Math.max(9,b-2*s+.6*s*Rosa.gauss(r)),true,r,g.l&&g.l[0]))}return G});
   nuova_(A,a,function(G){if(a!==io){var w=G.filter(function(x){return x.r===g.r}).sort(function(x,y){return x.v-y.v})[0];if(w)G=G.filter(function(x){return x!==w})}G.push(g);return G});
-  if(io===da||io===a)misura(W,io);var V=vicine(W);if(!V[a])sana(g);[da,a].forEach(function(n){if(V[n])giorno(W.rose[n],T[n].t,diCoppa(W,T[n].id,W.pr))});return true;
+  if(a!==io)delete g.vv;if(io===da||io===a)misura(W,io);var V=vicine(W);if(!V[a])sana(g);[da,a].forEach(function(n){if(V[n])giorno(W.rose[n],T[n].t,diCoppa(W,T[n].id,W.pr))});return true;
+}
+/* un ragazzo del vivaio entra nella rosa n */
+function aggiungi(W,n,g){
+  var R=rosaDi(W,n),o={},t,q,k;for(k in R)o[k]=R[k];o.g=R.g.concat([g]).sort(function(x,y){return "PDCA".indexOf(x.r)-"PDCA".indexOf(y.r)});W.rose[n]=o;misura(W,n);
+  for(k in W.leghe)W.leghe[k].teams.forEach(function(x){if(x.n===n){t=x;q=k}});giorno(o,t,diCoppa(W,q,W.pr));
 }
 /* l'utente ha cambiato club a stagione in corso: chi ora è lontano perde acciacchi e squalifiche, come in annata */
 function cambiata(W){if(!W.rose)return;var V=vicine(W);for(var n in W.rose)if(!V[n])W.rose[n].g.forEach(sana);forze(W)}
@@ -689,7 +694,7 @@ function annata(W,LEGHE){
   function gen(t){return World.gen(W,"rosa",t.n)}
   ogni(function(t,id){var x=rosaDi(W,t.n),r=gen(t),y={};if(x)scarto(y,x.d,RIENTRO);
     if(!x)R[t.n]=nuova(W,LEGHE,id,t);
-    else if(t.n===mio)R[t.n]=Rosa.invecchia(x,r,Mercato.sboccio,t.blas===undefined?(t.attAbs+t.difAbs)/2:t.blas).rosa;
+    else if(t.n===mio)R[t.n]=Rosa.invecchia(x,r,Mercato.sboccio,t.blas===undefined?(t.attAbs+t.difAbs)/2:t.blas,null,M.man&&M.man.gest==="all"?null:Rosa.CORTA).rosa;
     else{var z=Rosa.invecchia(x,r,null,0,x.b===1?null:Mercato.dote),q=QUOTA_GIOV*z.extra;R[t.n]=z.rosa;t.attAbs+=q;t.difAbs+=q;t.qualAbs+=q;if(x.b===1)R[t.n]=Rosa.riallinea(R[t.n],t,r).rosa;else C.push({n:t.n,t:meno(t,y.d),R:R[t.n],id:id,d:y.d})}
     if(y.d)R[t.n].d=y.d;
     t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
@@ -730,7 +735,7 @@ function controlla(W){
   if(!carta(8,"u")(v.rossi)||!carta(44)(v.gialli)||!carta(22,"s")(v.inf)||!v.inf.every(function(x){return int(x.s,1,34)}))return "cartellini non validi";
   return null;
 }
-return {mezza:mezza,inverno:inverno,passa:passa,noto:noto,precisione:precisione,vista:vista,misura:misura,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
+return {aggiungi:aggiungi,mezza:mezza,inverno:inverno,passa:passa,noto:noto,precisione:precisione,vista:vista,misura:misura,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
   vicine:vicine,cambiata:cambiata,proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./reali.js"):Reali);
 if(typeof module!=="undefined")module.exports=Campo;

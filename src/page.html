@@ -853,6 +853,7 @@ function avvisoMan(){
   var A=W.mio.man,h="";if(!A)return"";
   if(A.ult)h+='<section class="card fatto ultim" role="status"><p><b>Ultimatum della società.</b> Alla verifica della settimana '+(A.v+Manager.OGNI)+' servono segni di ripresa, o sarà esonero.</p></section>';
   if(A.off.length)h+='<section class="card fatto" role="status"><p><b>'+A.off.map(esc).join(" e ")+'</b> '+(A.off.length>1?"ti vogliono":"ti vuole")+' in panchina, da subito.</p><div class="rowact" style="margin-top:8px"><button data-vai="man">Vedi l\'offerta</button></div></section>';
+  var vv=Direttore.si(W)?null:Affari.vivaio(W);if(vv&&vv.resta&&!W.live)h+='<section class="card fatto" role="status"><p><b>Vivaio.</b> Puoi promuovere '+(vv.n?'ancora '+vv.resta:'fino a '+vv.resta+' ragazzi')+' entro la settimana 4. In rosa sei a '+W.rose[W.mio.n].g.length+'.</p><div class="rowact" style="margin-top:8px"><button data-vai="mer" data-viv>Guarda i ragazzi</button></div></section>';
   if(Direttore.aspetta(W))h+='<section class="card fatto" role="status"><p><b>Il mercato è aperto.</b> '+(Direttore.domande(W).length?"C\'è un\'offerta per un tuo titolare.":"Il direttore sportivo aspetta di sapere quale ruolo rinforzare.")+'</p><div class="rowact" style="margin-top:8px"><button data-vai="mer">Vai al mercato</button></div></section>';
   return h;
 }
@@ -953,7 +954,7 @@ function carRosa(c){
     apriG(b.getAttribute("data-gi"),function(){carRosa(c)})}});
   vai(c);
 }
-function vai(c){Array.prototype.forEach.call(c.querySelectorAll("[data-vai]"),function(b){b.onclick=function(){schedaCar=b.getAttribute("data-vai");gCar=null;postoSel=null;renderCar();scrollTo(0,0)}})}
+function vai(c){Array.prototype.forEach.call(c.querySelectorAll("[data-vai]"),function(b){b.onclick=function(){schedaCar=b.getAttribute("data-vai");if(b.hasAttribute("data-viv"))merV="viv";gCar=null;postoSel=null;renderCar();scrollTo(0,0)}})}
 var LATO={S:"sinistra",C:"centro",D:"destra"};
 function latiT(l){return l.split("").map(function(x){return LATO[x]}).join(" e ")}
 function schedaG(g,x_){
@@ -979,10 +980,10 @@ function apriG(id,dopo){
       if(x&&!x.mio&&Direttore.si(W))h+='<div class="aff"><p><small>Le trattative le segue il direttore sportivo: nel Mercato gli indichi il ruolo da rinforzare.</small></p></div>';
       else if(x&&!x.mio){var ing=Affari.ingaggio(W,LEAGUES,x.g),re=Math.round(Finanze.margine(W,LEAGUES)-x.e-ing*(1-W.sett/World.SETT));h+='<div class="aff"><p>Il club chiede <b>'+Finanze.scrivi(x.e)+'</b>'+(x.tit?' · titolare':' · riserva')+'<br>Stipendio: circa <b>'+Finanze.scrivi(Mercato.scalino(ing))+'</b> l\'anno<br><small>'+(re>=0?'Pagando la richiesta, a fine stagione ti resterebbero ancora '+Finanze.scrivi(re)+' da spendere':'Pagando la richiesta chiuderesti la stagione in rosso di '+Finanze.scrivi(-re)+', se non vendi qualcuno')+'.</small></p>'+(esito?'<p class="esi" role="status">'+esito+'</p>':'');
         if(x.perche)h+='<p class="nov">'+esc(x.perche)+'.</p>';
-        else{var P=Affari.proposte(W,x),bt=function(e,t){var no=e>finDi().cassa;return '<button data-offri="'+e+'"'+(no?' disabled':'')+(conf===e?' class="primary"':'')+'>'+(conf===e?"Tocca ancora: ":"")+t+' <b>'+Finanze.scrivi(e)+'</b></button>'};
+        else{var P=Affari.proposte(W,x),bt=function(e,t){var no=e>finDi().cassa||e>Finanze.tetto(W);return '<button data-offri="'+e+'"'+(no?' disabled':'')+(conf===e?' class="primary"':'')+'>'+(conf===e?"Tocca ancora: ":"")+t+' <b>'+Finanze.scrivi(e)+'</b></button>'};
           h+=(P.contro?bt(P.contro,"Accetta la controproposta,"):'')+(P.attesa?'<p><small>Per questo passo hai già trattato. Al prossimo puoi rilanciare, ma un altro club può arrivare prima.</small></p>':[["Offri poco,",0],["Offri il giusto,",1],["Paga quanto chiedono,",2]].map(function(y){return bt(P.l[y[1]],y[0])}).join(""))}
         h+='</div>'}
-      if(x&&x.mio){var v=inVendita(id),fe=Affari.stato(W).fer.indexOf(id)>=0,no=Affari.resta(W,x.g);h+='<div class="aff"><p>Fedeltà '+(x.g.z?'<b>smette a fine stagione':vogliaB(x.g)+' <b>'+VOGLIE[Affari.legame(W,x.g)])+'</b>'+(x.g.z?'':'<br><small>'+Affari.motivo(W,x.g)+'</small>')+'</p>'+(x.g.z?'<p><small>Ha annunciato il ritiro: nessun club lo compra. A fine stagione arriva un giovane del vivaio al suo posto.</small></p></div>':(Direttore.si(W)?'':'<button data-ven>'+(v?CARTELLINO:"")+(v?"Togli dalla vendita":"Metti in vendita")+'</button>')+'<button data-fer aria-pressed="'+fe+'">'+STELLA+(fe?"Togli da punto fermo":"Segna come punto fermo")+'</button><p><small>'+(no?esc(no)+".":Direttore.si(W)?(fe?"Il club non lo vende.":v?"Il club lo venderà se arriva un'offerta giusta.":"Un punto fermo non viene venduto. Puoi averne al massimo "+Direttore.FERMI+"."):fe?"È un promemoria per te: le offerte possono arrivare lo stesso.":v?"Le offerte arrivano in Mercato, Offerte, quando il mercato è aperto.":"Chi è in vendita riceve più offerte, ma un po' più basse.")+'</small></p></div>')}
+      if(x&&x.mio){var v=inVendita(id),fe=Affari.stato(W).fer.indexOf(id)>=0,no=Affari.resta(W,x.g);h+='<div class="aff"><p>Fedeltà '+(x.g.z?'<b>smette a fine stagione':vogliaB(x.g)+' <b>'+VOGLIE[Affari.legame(W,x.g)])+'</b>'+(x.g.z?'':'<br><small>'+Affari.motivo(W,x.g)+'</small>')+'</p>'+(x.g.z?'<p><small>Ha annunciato il ritiro: nessun club lo compra. '+(Direttore.si(W)?'A fine stagione arriva un giovane del vivaio al suo posto.':'Al suo posto non arriva nessuno: a inizio stagione puoi promuovere dal vivaio o comprare.')+'</small></p></div>':(Direttore.si(W)?'':'<button data-ven>'+(v?CARTELLINO:"")+(v?"Togli dalla vendita":"Metti in vendita")+'</button>')+'<button data-fer aria-pressed="'+fe+'">'+STELLA+(fe?"Togli da punto fermo":"Segna come punto fermo")+'</button><p><small>'+(no?esc(no)+".":Direttore.si(W)?(fe?"Il club non lo vende.":v?"Il club lo venderà se arriva un'offerta giusta.":"Un punto fermo non viene venduto. Puoi averne al massimo "+Direttore.FERMI+"."):fe?"È un promemoria per te: le offerte possono arrivare lo stesso.":v?"Le offerte arrivano in Mercato, Offerte, quando il mercato è aperto.":"Chi è in vendita riceve più offerte, ma un po' più basse.")+'</small></p></div>')}
     }
     D.innerHTML=h+(y?'':D.innerHTML)+'<div class="rowact"><button class="primary" data-no>Chiudi</button></div>';
     function su_(s,f){var b=D.querySelector(s);if(b)b.onclick=f}
@@ -998,7 +999,7 @@ function apriG(id,dopo){
 }
 function legaG(c,dopo){Array.prototype.forEach.call(c.querySelectorAll("[data-ag]"),function(b){b.onclick=function(){apriG(b.getAttribute("data-ag"),dopo)}})}
 /* quanto si può spendere senza andare in rosso prima di fine stagione: la cassa contiene anche TV e sponsor incassati in anticipo, che servono per gli stipendi */
-function spendi(){finDi();return Math.max(0,Math.round(Finanze.margine(W,LEAGUES)))}
+function spendi(){finDi();return Math.max(0,Math.round(Math.min(Finanze.margine(W,LEAGUES),Finanze.tetto(W))))}
 /* ---- Mercato ---- */
 var merV="cer",merN=30,merO="v",VALF=[10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90],merF={r:"",e1:"",v:"",v1:"",p:"c",l:"",t:"",si:true},merC=null,merT=null;
 /* prezzo e, sotto, lo stipendio di un anno intero, arrotondati a colpo d'occhio: la cifra esatta del prezzo è nella scheda */
@@ -1006,20 +1007,21 @@ function costoT(g,e,base){return Finanze.scrivi(Mercato.scalino(e))+'<small>+ '+
 function rigaM(id,g,sq,destra,sotto){var q=Affari.occhio(W,g);return '<button class="mr" data-ag="'+esc(id)+'"><i class="rl r'+g.r+'">'+Formazione.SIGLA[g.r]+'</i><span><b>'+esc(g.n)+(Affari.fissato(W,id)?' <u class="sta1" title="Fissato">★</u>':'')+'</b><small>'+(Affari.stato(W).fer.indexOf(id)>=0?STELLA:'')+(sq?Stemmi.di(sq,"p")+esc(sq)+' · ':'')+g.eta+' anni'+(g.z?' · <span class="nov">si ritira</span>':'')+(sotto||'')+'</small></span><em>'+valB(q.v)+'</em><strong>'+destra+'</strong></button>'}
 function carMercato(c){
   if(Direttore.si(W))return carDirettore(c);
-  var ap=Affari.finestra(W),S=Affari.stato(W),ora=W.sett+1,h='<p class="mst"><b>'+(ap<0?"Mercato chiuso":"Mercato aperto")+'</b> · '+(ap<0?(ora<25?(W.anno?"riapre":"nella prima stagione apre")+" alla settimana 25":"riapre in estate"):"fino alla settimana "+(ap?28:4)+", passo "+(Affari.passo(W)+1)+" di 8")+' · puoi spendere <b style="white-space:nowrap">'+Finanze.scrivi(spendi())+'</b><br><small>Stipendio dei nuovi compreso, per chiudere la stagione in pari: è una stima. In cassa ci sono '+Finanze.scrivi(finDi().cassa)+', ma servono anche per stipendi e gestione. Per spendere di più, vendi.</small></p>'
-    +'<div class="stl" role="group" aria-label="Mercato">'+[["cer","Cerca"],["des","Fissati"+(S.des.length?" "+S.des.length:"")],["off","Offerte"],["tra","Trasferimenti"]].map(function(x){return '<button data-mv="'+x[0]+'" aria-pressed="'+(x[0]===merV)+'">'+x[1]+'</button>'}).join("")+'</div><div id="merB"></div>';
+  var viv=Affari.vivaio(W);if(!viv&&merV==="viv")merV="cer";
+  var ap=Affari.finestra(W),S=Affari.stato(W),ora=W.sett+1,h='<p class="mst"><b>'+(ap<0?"Mercato chiuso":"Mercato aperto")+'</b> · '+(ap<0?(ora<25?(W.anno?"riapre":"nella prima stagione apre")+" alla settimana 25":"riapre in estate"):"fino alla settimana "+(ap?28:4)+", passo "+(Affari.passo(W)+1)+" di 8")+' · puoi spendere <b style="white-space:nowrap">'+Finanze.scrivi(spendi())+'</b><br><small>'+(Finanze.tetto(W)<Finanze.margine(W,LEAGUES)?'È il limite della società per gli acquisti di questa stagione. Quello che incassi vendendo si aggiunge tutto. In cassa ci sono '+Finanze.scrivi(finDi().cassa)+'.':'Stipendio dei nuovi compreso, per chiudere la stagione in pari: è una stima. In cassa ci sono '+Finanze.scrivi(finDi().cassa)+', ma servono anche per stipendi e gestione. Per spendere di più, vendi.')+'</small></p>'
+    +'<div class="stl" role="group" aria-label="Mercato">'+[["cer","Cerca"],["des","Fissati"+(S.des.length?" "+S.des.length:"")],["off","Offerte"],["tra","Trasferimenti"]].concat(viv?[["viv","Vivaio"+(viv.resta?" "+viv.resta:"")]]:[]).map(function(x){return '<button data-mv="'+x[0]+'" aria-pressed="'+(x[0]===merV)+'">'+x[1]+'</button>'}).join("")+'</div><div id="merB"></div>';
   if(ap>=0){var P=Carriera.prossimaPartita(W),pre=P&&P.sett===ora,sec=Affari.passo(W)%2;h=h.replace('<div class="stl"','<button class="pas" data-pas="'+(sec?pre?"p":"s":"m")+'">'+(sec?pre?"Vai alla partita della settimana":Affari.passo(W)===7?"Chiudi il mercato e vai avanti":"Prossimo passo: settimana "+(ora+1):"Prossimo passo: aspetta nuove offerte")+'</button><div class="stl"')}
   c.innerHTML=h;var ps=c.querySelector("[data-pas]");if(ps)ps.onclick=function(){var k=ps.getAttribute("data-pas");if(k==="p"){schedaCar="sett";renderCar();return}
     if(k==="m"){Affari.avanza(W);merV="off"}else Carriera.settimana(W,LEAGUES);merC=null;merConf="";salva();renderCar()};
   Array.prototype.forEach.call(c.querySelectorAll("[data-mv]"),function(b){b.onclick=function(){merV=b.getAttribute("data-mv");merC=null;carMercato(c);c.querySelector('[data-mv="'+merV+'"]').focus({preventScroll:true})}});
-  ({cer:merCerca,des:merFissati,off:merOfferte,tra:merTras}[merV])($("merB"),function(){carMercato(c)});
+  ({cer:merCerca,des:merFissati,off:merOfferte,tra:merTras,viv:merVivaio}[merV])($("merB"),function(){carMercato(c)});
 }
 /* mercato in modalità Allenatore: offerte per i titolari, ruolo da rinforzare, un nome su tre (direttore.js) */
 var dirR="",dirC="",dirMsg="";
 function carDirettore(c){
   var ap=Affari.finestra(W),S=Direttore.stato(W),ora=W.sett+1,ms=dirMsg,h,D=Direttore.domande(W),li=ap<0?[]:Direttore.liberi(W),si=Direttore.aperto(W);dirMsg="";
   if(li.indexOf(dirR)<0)dirR="";
-  h='<p class="mst"><b>'+(ap<0?"Mercato chiuso":"Mercato aperto")+'</b> · '+(ap<0?(ora<25?"riapre alla settimana 25":"riapre in estate"):"fino alla settimana "+(ap?28:4))+'</p>'+(ms?'<p class="esi" role="status">'+esc(ms)+'</p>':'');
+  h='<p class="mst"><b>'+(ap<0?"Mercato chiuso":"Mercato aperto")+'</b> · '+(ap<0?(ora<25?(W.anno?"riapre":"nella prima stagione apre")+" alla settimana 25":"riapre in estate"):"fino alla settimana "+(ap?28:4))+'</p>'+(ms?'<p class="esi" role="status">'+esc(ms)+'</p>':'');
   h+=D.map(function(d){var k=d.g.id;return '<section class="card mof"><h2>Vendiamo '+esc(d.g.n)+'?</h2>'+rigaM(k,d.g,"",Mercato.scrivi(Mercato.valore(d.g)),d.vuole?' · <span class="nov">vuole andare via</span>':'')
     +'<p>'+Stemmi.di(d.o.a,"p")+' <b>'+esc(d.o.a)+'</b> offre <b>'+Finanze.scrivi(d.o.e)+'</b>.'+(d.vuole?' Se resta controvoglia, il morale resterà basso.':'')+' Se parte, puoi chiedere un acquisto in più.</p><div class="rowact"><button data-si="'+esc(k)+'"'+(dirC===k?' class="primary"':'')+'>'+(dirC===k?"Conferma la vendita":"Vendi")+'</button><button data-nov="'+esc(k)+'">No, resta</button></div></section>'}).join("");
   if(ap>=0&&si&&li.length){
@@ -1042,6 +1044,14 @@ function carDirettore(c){
   ogni("data-si",function(id){if(!due(id,"data-si"))return;var n=nomeDi(id);fatto(Direttore.rispondi(W,id,true)?n+" è stato venduto.":"L'offerta non c'è più.")});
   ogni("data-nov",function(id){Direttore.rispondi(W,id,false);fatto("")});
   vai(c);merTras($("merB"),function(){carDirettore(c)});legaG(c,function(){carDirettore(c)});
+}
+/* i ragazzi del vivaio, a inizio stagione */
+function merVivaio(b,rifai){
+  var v=Affari.vivaio(W),G=W.rose[W.mio.n].g,n={},pg=Finanze.stipendi(W,LEAGUES,1);G.forEach(function(g){n[g.r]=(n[g.r]||0)+1});
+  b.innerHTML='<p>'+(v.resta?'Puoi promuovere ancora <b>'+v.resta+'</b> '+(v.resta===1?'ragazzo':'ragazzi')+', entro la settimana 4.':v.n>=v.max?'Hai già promosso '+v.max+' ragazzi: è il massimo per una stagione.':'La rosa è al completo.')+' In rosa sei a '+G.length+': '+["P","D","C","A"].map(function(r){return (n[r]||0)+" "+{P:"portieri",D:"difensori",C:"centrocampisti",A:"attaccanti"}[r]}).join(", ")+'.</p>'
+    +'<div class="mrl">'+v.g.map(function(g){var si=merConf===g.id;return '<div class="dirn"><div class="mr"><i class="rl r'+g.r+'">'+Formazione.SIGLA[g.r]+'</i><span><b>'+esc(g.n)+'</b><small>'+g.eta+' anni · '+["crescerà poco","può crescere","può crescere molto"][Affari.promessa(W,g)]+'</small></span><em>'+valB(Affari.occhio(W,g).v)+'</em><strong>'+Finanze.scrivi(Mercato.scalino(Affari.ingaggio(W,LEAGUES,g,null,pg)))+'<small>all\'anno</small></strong></div>'+(v.resta?'<div class="rowact" style="padding:0 10px 10px"><button data-pv="'+esc(g.id)+'"'+(si?' class="primary"':'')+'>'+(si?"Conferma: promuovi ":"Promuovi ")+esc(cognome(g.n))+'</button></div>':'')+'</div>'}).join("")+'</div>'
+    +'<p class="mno">La crescita è un parere dello staff, più preciso con osservatori migliori. Chi promuovi non si può vendere per questa stagione, e finché non ha giocato almeno 12 partite il mercato lo paga poco. Gli altri vanno via. Nessuno sostituisce da solo chi si ritira: se resti corto, compra.</p>';
+  Array.prototype.forEach.call(b.querySelectorAll("[data-pv]"),function(x){x.onclick=function(){var i=x.getAttribute("data-pv"),g=v.g.filter(function(z){return z.id===i})[0];if(merConf!==i){merConf=i;rifai();var y=document.querySelector('[data-pv="'+i+'"]');if(y)y.focus({preventScroll:true});return}merConf="";if(Affari.promuovi(W,i)){merC=null;salva();avviso(g.n+" è in prima squadra.")}rifai()}});
 }
 function scelta(k,t,l){return '<label><span>'+t+'</span><select data-f="'+k+'">'+l.map(function(x){return '<option value="'+x[0]+'"'+(String(x[0])===String(merF[k])?' selected':'')+'>'+esc(x[1])+'</option>'}).join("")+'</select></label>'}
 function merCerca(b,rifai){

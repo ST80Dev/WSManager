@@ -35,7 +35,7 @@ function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-
 var MODA=.45,LIMITE=Math.log(1.25);
 function euro(g,forma){
   var a=Rosa.AMPV(g.v)/6,e=g.r==="P"&&g.eta>28?Math.max(28,g.eta-3):g.eta,v=stima(g).x+a*linea(g.eta,GIOV[0],GIOV[1]),b=linea(v,VX,VY),m=linea(v+a*punti(g,forma),VX,VY)-b;
-  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*linea(e,CALO[0],CALO[1])*RUOLO[g.r]*(g.z?.35:1)); /* g.z: ha annunciato il ritiro */
+  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*linea(e,CALO[0],CALO[1])*RUOLO[g.r]*(g.z?.35:1)*(g.vv?linea((g.h?g.h[0]:0)+(g.s?g.s[0]:0),[0,12],[.35,1]):1)); /* g.vv: promosso dal vivaio dall'utente, prezzo pieno solo dopo 12 presenze, se no converrebbe promuovere per rivendere. g.z: ha annunciato il ritiro */
 }
 /* due cifre significative, tre da 100 in su: 5,8 milioni, 120 mila */
 function tondo(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10+1e-9)-1);return Math.round(x/p)*p}

@@ -5,9 +5,9 @@
    ros: 1 se a fine finestra la cassa era sotto zero}. Un passaggio = {id, n, r, v, eta, da, a, e: prezzo, f: 1 se vendita forzata, k: finestra (chi arriva non si rivende nella stessa)} */
 var Affari=(function(World,Rosa,Mercato,Campo,Finanze){
 "use strict";
-var APERTO=[[1,4],[25,28]],MIN=20,MAX=30,MINR={P:2,D:5,C:5,A:3},FISSI=60;
+var APERTO=[[1,4],[25,28]],MIN=Rosa.CORTA.n,MAX=30,MINR=Rosa.CORTA,FISSI=60;
 function lim(x,a,b){return x<a?a:x>b?b:x}
-function stato(W){var M=W.mio;var S=M.mer||(M.mer={des:[],ven:[],tra:[],est:[]});if(!S.vo||S.n!==M.n){S.vo={};S.via=[];S.fer=[];S.n=M.n;S.tr=[];delete S.os}if(!S.tr)S.tr=[];if(!S.fer)S.fer=[];return S}
+function stato(W){var M=W.mio;var S=M.mer||(M.mer={des:[],ven:[],tra:[],est:[]});if(!S.vo||S.n!==M.n){S.vo={};S.via=[];S.fer=[];S.n=M.n;S.tr=[];delete S.os;delete S.viv;delete S.pr}if(!S.tr)S.tr=[];if(!S.fer)S.fer=[];return S}
 /* 0 = estate, 1 = metà anno, -1 = chiuso */
 /* nell'estate della prima stagione il mercato è chiuso (deciso dall'utente il 24 dicembre 2026): le rose sono tarate così, si comincia a comprare e vendere a gennaio */
 function finestra(W){var s=W.sett+1;if(W.fine||!W.anno&&s<=APERTO[0][1])return -1;for(var i=0;i<2;i++)if(s>=APERTO[i][0]&&s<=APERTO[i][1])return i;return -1}
@@ -56,7 +56,7 @@ function richiesta(W,g,c,mio){
 /* perché l'utente non può comprare adesso, "" se può */
 function blocco(W,x){
   var F=W.mio.fin,R=W.rose[W.mio.n];
-  return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane "+(W.anno?"1-4 e 25-28":"25-28"):W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":"";
+  return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane "+(W.anno?"1-4 e 25-28":"25-28"):W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":Finanze.tetto(W)<.75*x.e?"La società non autorizza la spesa: per comprarlo devi prima vendere":"";
 }
 /* stipendio di un anno di g se arriva, visto con la stima: comprende chi nella gerarchia gli lascia il posto, per sola bravura, poi conta la sua età. base = Finanze.stipendi(W,LEGHE,1) già calcolato */
 function ingaggio(W,LEGHE,g,q,base){
@@ -100,7 +100,7 @@ function prendi(W,x,e){
 function proposte(W,x){var T=trattativa(W,x.id,""),o=[.8,.9,1].map(function(k){return Mercato.tondo(k*x.e)});return {l:o,contro:T&&T.e&&T.p>=passo(W)-1?T.e:0,attesa:!!T&&T.p===passo(W)}}
 /* l'utente offre e per il giocatore id. Restituisce {r: "si" | "contro" | "basso" | "chiusa" | "no", e}. Una mossa per passo, tranne accettare la controproposta */
 function offri(W,id,e){
-  var x=di(W,id);if(!x||x.mio||x.perche||!(e>0)||e>W.mio.fin.cassa)return {r:"no"};var P=proposte(W,x),T;
+  var x=di(W,id);if(!x||x.mio||x.perche||!(e>0)||e>W.mio.fin.cassa||e>Finanze.tetto(W))return {r:"no"};var P=proposte(W,x),T;
   if(P.contro&&e>=P.contro){prendi(W,x,P.contro);return {r:"si",e:P.contro}}
   if(P.attesa)return {r:"no"};if(e>=x.m){prendi(W,x,e);return {r:"si",e:e}}
   T=apri(W,id,"");var bassa=e<.85*x.m;T.n+=bassa?2:1;T.p=passo(W);T.e=bassa||T.n>2?0:Mercato.tondo(x.m+(x.e-x.m)*(T.n>1?.3:.6));
@@ -114,7 +114,7 @@ function concorrenza(W){
     S.est.unshift(voce(x.g,x.sq,a,Mercato.tondo(Mercato.valore(x.g)*(1+.1*momento(x.g)))));S.est.length=Math.min(160,S.est.length);S.tr=S.tr.filter(function(y){return y!==T});Campo.passa(W,T.id,x.sq,a)});
 }
 /* perché g non può lasciare la squadra dell'utente, "" se può. La rosa non è mai troppo corta per vendere: se serve arriva un giovane del vivaio, altrimenti chi è in debito resterebbe bloccato */
-function resta(W,g){if(stato(W).tra.some(function(x){return x.id===g.id&&x.k===quale(W)&&x.a===W.mio.n}))return "Appena acquistato: si può vendere dalla prossima finestra";return "";}
+function resta(W,g){if(stato(W).tra.some(function(x){return x.id===g.id&&x.k===quale(W)&&x.a===W.mio.n}))return "Appena acquistato: si può vendere dalla prossima finestra";if((stato(W).pr||{})[g.id]===W.anno)return "Promosso dal vivaio quest'anno: si può vendere dalla prossima stagione";return "";}
 /* chi comprerebbe g: club per cui sarebbe un titolare o quasi, i più vicini al suo livello. Restituisce i nomi dal più adatto */
 function interessati(W,C,g,r){
   var o=[];if(g.z)return o; /* nessuno compra chi sta per ritirarsi */
@@ -211,16 +211,27 @@ function elenco(W,mosse){
   var l=(mosse||[]).map(function(m){var u=World.gen(W,"prezzo",m.g.id)();return voce(m.g,m.da,m.a,Mercato.tondo(Mercato.valore(m.g)*(1+.1*momento(m.g)+.16*(u-.5))))}).sort(function(a,b){return b.e-a.e});
   S.est=l.filter(function(x,i){return i<40||L[x.da]||L[x.a]||fissato(W,x.id)}).slice(0,160);
 }
+/* ---- vivaio ---- (dell'utente, 24 dicembre 2026) a ogni inizio stagione, dalla seconda, GIOVANI ragazzi da cui sceglierne al massimo PROMOSSI, fino alla fine del mercato estivo. Chi resta fuori se ne va. Nessuno rimpiazza da sé chi si ritira: chi resta corto compra.
+   S.viv = {a: annata, n: promossi, g: [ragazzi]}, S.pr = {id: annata in cui è stato promosso}: non si vende in quella stagione */
+var GIOVANI=8,PROMOSSI=3;
+function vivaio(W){var S=W.mio&&W.rose?stato(W):null,v=S&&S.viv;return v&&v.a===W.anno&&finestra(W)===0?{g:v.g,n:v.n,max:PROMOSSI,resta:Math.max(0,Math.min(PROMOSSI-v.n,MAX-W.rose[W.mio.n].g.length))}:null}
+function promuovi(W,id){
+  var x=vivaio(W),S=stato(W),g=x&&x.g.filter(function(y){return y.id===id})[0];if(!g||W.live||!x.resta)return false;
+  S.viv.g=S.viv.g.filter(function(y){return y!==g});S.viv.n++;(S.pr=S.pr||{})[id]=W.anno;Campo.aggiungi(W,W.mio.n,g);return true;
+}
+/* quanto crescerà, secondo lo staff: 0 poco, 1 nella media, 2 molto. Senza osservatori ci prende una volta su due oltre al caso, con i migliori quasi sempre */
+function promessa(W,g){var u=Rosa.sorte(g.id+"p"),v=u<.5+.4*(1-Campo.precisione(W))?Mercato.riuscita(g.id):Mercato.riuscita(g.id+"q");return v<.5?0:v>1.4?2:1}
 function annata(W,mosse,LEGHE){
-  var S=stato(W),io=W.mio.n,id;elenco(W,mosse);delete S.pe;S.ven=[];delete S.h;rinnova(W,LEGHE);
+  var S=stato(W),io=W.mio.n,id;elenco(W,mosse);delete S.pe;S.ven=[];delete S.h;delete S.pr;delete S.viv;rinnova(W,LEGHE);
+  var c=mioClub(W);if(c&&!(W.mio.man&&W.mio.man.gest==="all"))S.viv={a:W.anno,n:0,g:Rosa.primavera(c.R,c.t.blas===undefined?(c.t.attAbs+c.t.difAbs)/2:c.t.blas,GIOVANI,World.gen(W,"vivaio",io))};
   var qui={};W.rose[io].g.forEach(function(g){qui[g.id]=1});for(id in S.vo)if(!qui[id])delete S.vo[id];S.via=S.via.filter(function(x){return qui[x]});S.fer=S.fer.filter(function(x){return qui[x]});
 }
 function controlla(W){
   var S=W.mio&&W.mio.mer;if(!S)return null;
   function id(x){return typeof x==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(x)}function num(x){return typeof x==="number"&&isFinite(x)&&x>=0&&x<1e12}function str(x){return typeof x==="string"&&x.length<=60&&!/[<>"`]/.test(x)}
   function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
-  return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.d)&&S.os.d<=6&&S.os.d===Math.floor(S.os.d))&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.fer===undefined||Array.isArray(S.fer)&&S.fer.length<=60&&S.fer.every(id))&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&(S.pe===undefined||S.pe===1)&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
+  return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.d)&&S.os.d<=6&&S.os.d===Math.floor(S.os.d))&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.fer===undefined||Array.isArray(S.fer)&&S.fer.length<=60&&S.fer.every(id))&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&(S.pe===undefined||S.pe===1)&&(S.pr===undefined||!!S.pr&&typeof S.pr==="object"&&Object.keys(S.pr).every(function(k){return id(k)&&num(S.pr[k])}))&&(S.viv===undefined||!!S.viv&&num(S.viv.a)&&num(S.viv.n)&&S.viv.n<=PROMOSSI&&Array.isArray(S.viv.g)&&S.viv.g.length<=GIOVANI&&(function(R){return !R||!Rosa.controlla({n:R.n,paese:R.paese,modulo:R.modulo,g:R.g.concat(S.viv.g)}).length})(W.rose&&W.rose[W.mio.n]))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
-return {club:mioClub,quale:quale,MINR:MINR,legame:legame,motivo:motivo,passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,fermo:fermo,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
+return {vivaio:vivaio,promuovi:promuovi,promessa:promessa,club:mioClub,quale:quale,MINR:MINR,legame:legame,motivo:motivo,passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,fermo:fermo,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
 })(typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./finanze.js"):Finanze);
 if(typeof module!=="undefined")module.exports=Affari;
