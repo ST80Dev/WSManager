@@ -235,6 +235,9 @@ function estingui(W){var F=W.mio.fin,x=residuo(F);if(!x||F.cassa<x)return false;
 /* si può andare sotto zero durante l'anno: conta come si chiude. Dopo una chiusura in rosso la proprietà mette fino a CAPIT degli stipendi; alla ROSSI-esima di fila il club ti esonera (F.sr) */
 var CAPIT=.1,ROSSI=3;
 var UTILE=.05,PROP=.12,TIRO=[.05,.02]; /* UTILE = risultato tipico di un anno normale in quote degli stipendi, PROP = quanto può spostarsi in su o in giù (24 dicembre 2026: l'utente non vuole un gioco sempre in perdita); quanto lo sponsor si avvicina ogni anno a quello di campionato e blasone, in su e in giù: in giù piano, gli sponsor non scappano di colpo */
+/* riserva di partenza in "colpi" [club in pari, quanto pesa la salute, massimo]. Nella prima stagione è la metà: i soldi dell'estate sono già nella rosa vera */
+function quota(W){return W.anno?[.55,.8,1.4]:[.28,.4,.7]}
+var PARI=.15;
 function nuovo(W,LEGHE){
   var q=squadra(W),L=LEGHE[q.id],r=World.gen(W,"stadio",W.mio.n),V=vero(W.mio.n),T=log(blas(q.t),BX,BY),I;T=Math.round(V?Math.pow(T,.75)*Math.pow(V[1],.25):T);I=impianto(V?V[1]:T*(.8+.3*r()));
   var F=W.mio.fin={ver:2,n:W.mio.n,s:W.sett,da:W.sett,cassa:0,T:T,f:0,l:I.l,x:I.x,pr:{},lav:[],pre:null,spb:0,sce:0,mov:{},prec:null,ult:null,ap:0,der:1,ng:0,tp:posto(W,LEGHE)};dota(F,L);
@@ -244,8 +247,10 @@ function nuovo(W,LEGHE){
   var al=-gestBase(L)+a.man+a.tv+a.big+a.neg+a.pre+eu,tb=1+.03*F.x.tab,u=Math.min(.66*(a.big+a.neg)/w,UTILE+PROP*Math.tanh((mercatoSpo(L,q.t)*tb+al-w)/w/.35));
   F.spb=Math.round(Math.max(.12*w,(1+u)*w-al)/tb);
   /* riserva: l'avanzo dell'anno prima, secondo i conti del club: in salute circa un giocatore che migliora la squadra, in pari mezzo, in difficoltà quasi nulla */
-  F.cassa=Math.round(lim(.55+.8*sal,0,1.4)*colpo(W,W.mio.n));F.ap=F.cassa;
+  var Q=quota(W);F.cassa=Math.round(lim(Q[0]+Q[1]*sal,0,Q[2])*colpo(W,W.mio.n));F.ap=F.cassa;
   if(!F.s)anticipo(W,LEGHE);else{var u=F.s/World.SETT;F.gia={spo:Math.round(subito(L)*sponsor(F)+RATE.filter(function(s){return s<=F.s}).length*rata(L,F,1)),tv:Math.round(a.tv)};F.cassa+=Math.round(F.gia.spo-sponsor(F)*u+F.gia.tv-a.tv*u);F.ap=F.cassa}
+  /* prima stagione: senza mercato d'estate non si può rimediare vendendo, quindi chi non tocca nulla deve poter chiudere almeno in pari (stima, con un margine) */
+  if(!W.anno){var g=Math.round(PARI*colpo(W,W.mio.n)-finale(W,LEGHE));if(g>0){F.cassa+=g;F.ap+=g}}
   return F;
 }
 /* finanze che l'utente troverebbe arrivando adesso nel club n. Non modifica nulla */
@@ -314,6 +319,6 @@ function controlla(W){
 }
 /* 1,2 mln €; 850 mila €; 2.500 € */
 function scrivi(x){var a=Math.abs(x),s=x<0?"−":"";return s+(a>=999500?(a/1e6).toFixed(a<1e8?1:0).replace(".",",").replace(",0","")+" mln €":a>=1e4?Math.round(a/1e3)+" mila €":String(Math.round(a)).replace(/(\d)(\d{3})$/,"$1.$2")+" €")}
-return {alto:alto,subito:subito,eta:eta,stimaAnno:stimaAnno,livelli:livelli,ROSSI:ROSSI,finale:finale,colpo:colpo,margine:margine,RATE:RATE,preso:preso,REQ:REQ,grado:grado,manca:manca,affitto:affitto,forbice:forbice,vero:vero,stima:stima,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
+return {quota:quota,alto:alto,subito:subito,eta:eta,stimaAnno:stimaAnno,livelli:livelli,ROSSI:ROSSI,finale:finale,colpo:colpo,margine:margine,RATE:RATE,preso:preso,REQ:REQ,grado:grado,manca:manca,affitto:affitto,forbice:forbice,vero:vero,stima:stima,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./agenda.js"):Agenda,typeof module!=="undefined"?require("./stadi.js"):Stadi);
 if(typeof module!=="undefined")module.exports=Finanze;

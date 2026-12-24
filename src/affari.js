@@ -9,7 +9,8 @@ var APERTO=[[1,4],[25,28]],MIN=20,MAX=30,MINR={P:2,D:5,C:5,A:3},FISSI=60;
 function lim(x,a,b){return x<a?a:x>b?b:x}
 function stato(W){var M=W.mio;var S=M.mer||(M.mer={des:[],ven:[],tra:[],est:[]});if(!S.vo||S.n!==M.n){S.vo={};S.via=[];S.fer=[];S.n=M.n;S.tr=[];delete S.os}if(!S.tr)S.tr=[];if(!S.fer)S.fer=[];return S}
 /* 0 = estate, 1 = metà anno, -1 = chiuso */
-function finestra(W){var s=W.sett+1;if(W.fine)return -1;for(var i=0;i<2;i++)if(s>=APERTO[i][0]&&s<=APERTO[i][1])return i;return -1}
+/* nell'estate della prima stagione il mercato è chiuso (deciso dall'utente il 24 dicembre 2026): le rose sono tarate così, si comincia a comprare e vendere a gennaio */
+function finestra(W){var s=W.sett+1;if(W.fine||!W.anno&&s<=APERTO[0][1])return -1;for(var i=0;i<2;i++)if(s>=APERTO[i][0]&&s<=APERTO[i][1])return i;return -1}
 function chiave(W){return W.sett<4?0:1} /* fuori finestra i prezzi sono quelli della più vicina già vista o in arrivo */
 function quale(W){return 2*W.anno+chiave(W)}
 function caso(W,che,id){return World.gen(W,che,chiave(W),id)}
@@ -55,7 +56,7 @@ function richiesta(W,g,c,mio){
 /* perché l'utente non può comprare adesso, "" se può */
 function blocco(W,x){
   var F=W.mio.fin,R=W.rose[W.mio.n];
-  return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane 1-4 e 25-28":W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":"";
+  return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane "+(W.anno?"1-4 e 25-28":"25-28"):W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":"";
 }
 /* stipendio di un anno di g se arriva, visto con la stima: comprende chi nella gerarchia gli lascia il posto, per sola bravura, poi conta la sua età. base = Finanze.stipendi(W,LEGHE,1) già calcolato */
 function ingaggio(W,LEGHE,g,q,base){
@@ -198,7 +199,7 @@ var INVERNO=26;
 function settimana(W,LEGHE){
   if(W.mio&&W.rose&&W.sett===INVERNO&&LEGHE){var via_={},mosse=Campo.inverno(W,LEGHE);mosse.forEach(function(m){via_[m.g.id]=1});var S0=stato(W);S0.tr=S0.tr.filter(function(x){return x.a||!via_[x.id]});elenco(W,mosse);S0.pe=1}
   if(W.mio&&W.rose&&W.sett%4===0&&!W.fine)umori(W);if(W.mio&&W.rose)concorrenza(W);
-  if(!W.mio||!W.mio.fin||W.sett!==APERTO[0][1]&&W.sett!==APERTO[1][1])return;var S=stato(W),F=W.mio.fin;
+  if(!W.mio||!W.mio.fin||!W.anno||W.sett!==APERTO[0][1]&&W.sett!==APERTO[1][1])return;var S=stato(W),F=W.mio.fin;
   delete S.ros;var buco=F.sr&&LEGHE?-Finanze.margine(W,LEGHE):0;if(!(buco>0))return;
   var C=mondo(W),r=caso(W,"forzata",""),l=W.rose[W.mio.n].g.filter(function(g){return !resta(W,g)}).map(function(g){return {g:g,e:Mercato.tondo(.8*Mercato.valore(g))}}).sort(function(a,b){return a.e-b.e});
   var x=l.filter(function(y){return y.e>=buco})[0]||l[l.length-1];if(!x)return;var a=interessati(W,C,x.g,r)[0];if(!a)return;via(W,x.g,a,x.e,true);

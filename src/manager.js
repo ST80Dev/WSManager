@@ -22,7 +22,7 @@ function salute(W,n){
 /* per il club dell'utente contano i soldi veri: con quanta cassa chiuderà la stagione, in giocatori che migliorano la squadra (stessa scala della riserva iniziale, finanze.js) */
 function conti(W,LEGHE,n){
   var M=W.mio,F=M&&M.n===n&&M.fin,p;if(!F||F.n!==n||!W.rose)return salute(W,n);
-  p=Finanze.colpo(W,n);return p>0?lim((Finanze.finale(W,LEGHE)/p-.55)/.8,-1,1):salute(W,n);
+  p=Finanze.colpo(W,n);var Q=Finanze.quota(W);return p>0?lim((Finanze.finale(W,LEGHE)/p-Q[0])/Q[1],-1,1):salute(W,n);
 }
 /* si punta al meglio quando soldi e forza lo permettono; chi è sotto il proprio blasone ha più fretta; con i conti in rosso nessuna follia */
 function progetto(W,LEGHE,n,sal){ /* sal: conti già noti, facoltativi */
