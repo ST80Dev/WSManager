@@ -35,7 +35,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - **L'anno può chiudere in utile o in rosso** (23 dicembre 2026) secondo spettatori, classifica e scelte. Senza spettatori si va in rosso.
 
 ## Regole
-- **Bilancio** (`src/finanze.js`): diritti TV e 70% degli sponsor a inizio stagione, 30% degli sponsor alla settimana 25; stipendi, gestione e manutenzione ogni settimana; biglietti a ogni gara in casa; premi delle coppe al turno raggiunto, di campionato a fine stagione. La cassa iniziale contiene quindi anche i soldi degli stipendi: la pagina dice quanto si può spendere senza andare sotto zero prima di fine stagione (`margine`). La salute dei conti vista dalla società usa la cassa senza gli anticipi (`netta`).
+- **Bilancio** (`src/finanze.js`): diritti TV e 70% degli sponsor a inizio stagione, 30% degli sponsor alla settimana 25; stipendi, gestione e manutenzione ogni settimana; biglietti a ogni gara in casa; premi delle coppe al turno raggiunto, di campionato a fine stagione. La cassa di inizio stagione contiene quindi anche i soldi degli stipendi: il budget è un'altra cifra (`margine`).
   - Sponsor e proprietà (`mercatoSpo`): dal livello del campionato e dal blasone. La proprietà attenua gli estremi: un anno normale parte tra -7% e +17% degli stipendi (rosa cara per il blasone = rosso), l'utile resta sotto i tre quarti degli incassi dello stadio. Misurato sui 986 club: uno su tre in rosso, risultato tipico +3% dei ricavi (24 dicembre 2026: l'utente non vuole un gioco sempre in perdita, dove si vende solo per rientrare); a stadio vuoto in rosso tutti.
   - Diritti TV: media di lega dal livello (Serie A 52 milioni, B 7,5, League Two 0,9, Premier 105), metà uguale per tutti e metà secondo il piazzamento dell'anno prima (promossa = ultima, retrocessa = prima; il primo anno, posto previsto).
   - Poi ogni anno: al massimo +10% o -12% secondo i risultati, +20% dopo una promozione, -25% dopo una retrocessione; in più si avvicina del 15% (in su) o del 5% (in giù) al valore di campionato e blasone. Il tabellone vale +3% per livello.
@@ -60,7 +60,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - Giovani fino a 23 anni: riuscita nascosta (circa uno su quattro non sboccia, uno su quattro sboccia molto) x minuti giocati x rendimento. Media generale di crescita uguale a oggi, per non spostare i livelli delle leghe.
 - Premi (milioni): scudetto 5. Champions 25 in tutto: ingresso 3, vittoria nella fase campionato 0,5 (8 gare), ottavi 2, quarti 3, semifinale 4, finale 4, coppa 5. Europa League 10 (1; 0,2; 0,8; 1,2; 1,6; 1,6; 2,2). Conference 4 (0,4; 0,1 per 6 gare; 0,3; 0,5; 0,6; 0,7; 0,9). Turno preliminare superato 20 mila euro.
 - Contro la caduta: tifosi che calano piano, costi che scendono con la serie.
-- Pagina Finanze: ricavi, costi, mercato e lavori, prestiti; colonne «finora», «stima a fine anno» e stagione scorsa. La cifra spendibile (`margine`) conta solo spese certe ed entrate garantite, non biglietti e premi.
+- Pagina Finanze: ricavi, costi, mercato e lavori, prestiti; colonne «finora», «stima a fine anno» e stagione scorsa. Il budget (`margine`) è la cassa stimata a fine stagione.
 - Squadre del computer: solo un budget di mercato, nessuno stadio da gestire.
 
 ## Stadio
