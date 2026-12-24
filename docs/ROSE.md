@@ -263,7 +263,7 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 
 Rose e giocatori sono dati JSON semplici, senza funzioni. Mostrare comunque i nomi come testo (escape), perché i file si possono modificare a mano.
 
-Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?, c?, i?}`; `c` = Condizione, `i` = mezze settimane di infortunio (§6 ter); `q` = giornate di squalifica da scontare, da 1 a 4; `y` = gialli in campionato.
+Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q?, y?, c?, i?}`; `c` = Condizione, `i` = mezze settimane di infortunio (§6 ter); `q` = giornate di squalifica da scontare, da 1 a 4; `y` = gialli in campionato; `x` = espulsioni della stagione, coppe comprese.
 
 **Tra due stagioni**: `Engine.evolve` (ed eventuale `sposta`) → `invecchia` → `riallinea` con la squadra evoluta.
 **Dopo una partita**: `marcatori` → `daiVoti` → `aggiornaMorale` → `squalifiche` → `fatica` (il morale va prima: deve vedere chi era fuori in questa partita). **Nelle coppe** niente `squalifiche`, che conta solo il campionato; `fatica` sì.
