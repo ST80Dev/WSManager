@@ -888,7 +888,9 @@ function barraC(c){return '<span class="cbar'+(c<70?" b":c<85?" m":"")+'" aria-h
 /* colonne della tabella Rosa: chiave, titolo, spiegazione, valore per ordinare, testo, classe. Le ultime solo per i portieri */
 function parPerc(g){var q=g.porta;return q&&q[1]+q[2]?100*q[2]/(q[1]+q[2]):null}
 /* colonna doppia (chiesto dall'utente): la statistica del giocatore e, tra parentesi nel titolo, quella che i portieri mostrano al suo posto. In ordine i portieri restano in fondo */
-function doppia(k,t,tp,d,f,dp,fp,sc){return [k,t+"<small>("+tp+")</small>",d+". Portieri: "+dp,function(g){return g.porta?null:f(g)},function(g){return g.porta?g.pres?fp(g.porta,g):"–":f(g)?sc?sc(f(g)):f(g):"–"}]}
+/* media delle ultime partite, dove le vecchie contano sempre meno (g.e), a confronto con quella della stagione */
+function formaB(g){var d=g.forma===null?0:g.forma-g.media;return g.forma===null?"–":fmt(g.forma,2)+(d>=.15?' <span class="su" title="Meglio della sua media">▲</span>':d<=-.15?' <span class="giu" title="Peggio della sua media">▼</span>':'')}
+function doppia(k,t,tp,d,f,dp,fp){return [k,t+"<small>("+tp+")</small>",d+". Portieri: "+dp,function(g){return g.porta?null:f(g)},function(g){return g.porta?g.pres?fp(g.porta,g):"–":f(g)||"–"}]}
 /* la forma di questa stagione sposta il valore di mercato: freccia solo se si nota */
 function freccia(g){return Math.abs(g.spinta)<10?"":g.spinta>0?' <span class="su" title="In crescita">▲</span>':' <span class="giu" title="In calo">▼</span>'}
 /* morale: il momento, cinque livelli come le tacche del telefono, da sinistra a destra: rosso, giallo, verde; grigie quelle non raggiunte. Fedeltà: il legame con la squadra, tre livelli (Affari.legame) */
@@ -906,9 +908,9 @@ var CARTELLINO='<span class="ven" role="img" aria-label="In vendita" title="In v
 function legU(){return '<p class="fleg"><span>'+CARTELLINO+'in vendita</span></p><p class="fleg"><span>Morale:</span><span>'+umB(0,"a terra")+' a terra</span><span>'+umB(1,"giù")+' giù</span><span>'+umB(2,"normale")+' normale</span><span>'+umB(3,"buono")+' buono</span><span>'+umB(4,"alle stelle")+' alle stelle</span></p><p class="fleg"><span>Fedeltà:</span><span>'+resB(0,"bassa")+' vorrebbe cambiare</span><span>'+resB(1,"normale")+' normale</span><span>'+resB(2,"alta")+' legato alla squadra</span></p>'}
 var COLR=[["eta","Età","Età",function(g){return g.eta}],["v","Val","Valore",function(g){return g.v},function(g){return valB(g.v)},"pt"],["eu","Prezzo","Valore di mercato in euro",function(g){return g.euro},function(g){return (inVendita(g.id)?CARTELLINO:"")+Mercato.scrivi(g.euro)+freccia(g)}],["m","Morale","Morale",function(g){return g.morale},moraleB],["re","Fedeltà","Fedeltà: quanto è legato alla squadra",function(g){return g.z?null:Affari.voglia(W,g)},vogliaB],
   ["pr","Pres","Presenze con voto",function(g){return g.pres},function(g){return g.pres||"–"},"sta"],["vo","Voto","Media voto",function(g){return g.media||0},function(g){return g.media===null?"–":"<b>"+fmt(g.media,2)+"</b>"}],
-  ["mo","MoM","Volte migliore in campo",function(g){return g.mom},function(g){return g.mom||"–"}],
+  ["fo","Forma","Media voto recente: freccia se si scosta dalla media della stagione",function(g){return g.forma},formaB],["mo","MoM","Volte migliore in campo",function(g){return g.mom},function(g){return g.mom||"–"}],
   doppia("go","Gol","Subiti","Gol fatti",function(g){return g.gol},"gol subiti",function(q){return q[1]}),doppia("as","Assist","Inviolate","Assist",function(g){return g.ass},"partite senza subire gol",function(q){return q[0]}),
-  doppia("ga","G+A","Parate","Gol più assist",function(g){return g.gol+g.ass},"parate",function(q){return q[2]}),doppia("mg","Gol/P","Par %","Gol a partita",function(g){return g.pres?g.gol/g.pres:0},"tiri in porta parati, in percentuale",function(q,g){var x=parPerc(g);return x===null?"–":n0(x)+"%"},function(x){return fmt(x,2)}),
+  doppia("ga","G+A","Par %","Gol più assist",function(g){return g.gol+g.ass},"tiri in porta parati, in percentuale",function(q,g){var x=parPerc(g);return x===null?"–":n0(x)+"%"}),
   ["gi","Gialli","Ammonizioni in campionato",function(g){return g.gialli},function(g){return g.gialli||"–"}],["ro","Rossi","Espulsioni, coppe comprese",function(g){return g.rossi},function(g){return g.rossi||"–"}]];
 /* ordRosa = colonna, versoR = 1 dal più alto, -1 dal più basso */
 function carRosa(c){
