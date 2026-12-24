@@ -32,10 +32,12 @@ function lati(g){return g.r==="P"||!g.l?"":'<span class="lt'+(g.l.length>2?" tre
 function testoRuoli(g){return RUOLO[g.r]+(g.r2?" o "+RUOLO[g.r2]:"")+(g.r!=="P"&&g.l?" ("+g.l.split("").map(function(l){return LATO[l]}).join(", ")+")":"")}
 function barra(c){return '<span class="cn'+(c<70?" bassa":c<85?" media":"")+'"><i style="width:'+c+'%"></i></span>'}
 function descrivi(g){return g.n+", "+Nomi.etichetta(g.naz)+", "+testoRuoli(g)+", condizione "+g.cond}
+/* chi rende meno fuori dal suo posto: solo il numero, tra parentesi e in giallo; il contorno giallo da 2 punti in su (chiesto dall'utente) */
+function perde(x){return x.meno?'<i class="me">(−'+x.meno+')</i>':""}
 /* tessera in campo. x = {id,p,l,v} dell'undici, g = giocatore, o = {i, sel, nome} */
 function tessera(x,g,o,xy){
   var male=g.r!==x.p&&g.r2!==x.p?"fuori ruolo":x.lato?"fuori lato":g.r!==x.p?"2º ruolo":"",t=descrivi(g)+". Gioca da "+RUOLO[x.p]+(x.p==="P"?"":", "+LATO[x.l])+", valore "+x.v+(male?", "+male+(x.meno?", "+x.meno+" in meno":""):"");
-  return '<button class="tess'+(o.n===4?" media":"")+(male?" male":"")+'" data-po="'+o.i+'" aria-pressed="'+o.sel+'" aria-label="'+esc(t)+'" title="'+esc(t)+'" style="left:'+xy[0]+'%;top:'+xy[1]+'%"><span class="n">'+Bandiere.svg(g.naz)+'<b>'+esc(o.nome)+'</b></span><span class="q"><strong>'+x.v+'</strong>'+ruoli(g)+lati(g)+'</span>'+barra(g.cond)+(male?'<em>'+male.replace("fuori ","")+(x.meno?' −'+x.meno:'')+'</em>':"")+'</button>';
+  return '<button class="tess'+(o.n===4?" media":"")+(x.meno>1?" male":"")+'" data-po="'+o.i+'" aria-pressed="'+o.sel+'" aria-label="'+esc(t)+'" title="'+esc(t)+'" style="left:'+xy[0]+'%;top:'+xy[1]+'%"><span class="n">'+Bandiere.svg(g.naz)+'<b>'+esc(o.nome)+'</b></span><span class="q"><strong>'+x.v+perde(x)+'</strong>'+ruoli(g)+lati(g)+'</span>'+barra(g.cond)+'</button>';
 }
 /* t = undici nell'ordine dei posti, I = giocatori per id, sel = posto scelto o null, S = nomi corti per id */
 function campo(t,I,sel,S){
@@ -51,10 +53,10 @@ if(typeof document!=="undefined"){var st=document.createElement("style");st.text
   +'.tess .q{display:flex;align-items:center;gap:3px}.tess strong{font-family:var(--font-display);font-size:14px;font-weight:600;margin-right:auto}'
   +'.rl{font:700 10.5px/15px var(--font-body);min-width:15px;text-align:center;border-radius:3px;color:#fff}.rP{background:#8A5C00}.rD{background:#2A6473}.rC{background:#0B6E4F}.rA{background:#A13A26}.rl.due{display:inline-block;margin:0;max-width:none;background:none;color:var(--fg);box-shadow:inset 0 0 0 1px currentColor}'
   +'.lt{font:500 11px/14px var(--font-body);color:var(--muted);white-space:nowrap}.lt i{font-style:normal}'
-  +'.cn{display:block;height:3px;border-radius:2px;background:var(--surface-2);overflow:hidden}.cn i{display:block;height:100%;background:var(--z1)}.cn.media i{background:var(--po)}.cn.bassa i{background:var(--rel)}.tess em{position:absolute;right:-1px;top:-8px;font:600 9px/12px var(--font-body);font-style:normal;background:var(--po);color:#111;border-radius:3px;padding:0 4px}'
+  +'.cn{display:block;height:3px;border-radius:2px;background:var(--surface-2);overflow:hidden}.cn i{display:block;height:100%;background:var(--z1)}.cn.media i{background:var(--po)}.cn.bassa i{background:var(--rel)}.me{font:600 11px/14px var(--font-body);color:var(--po);margin-left:3px}'
   +'.fleg{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:11.5px;color:var(--muted);align-items:center}.fleg>span{display:inline-flex;align-items:center;gap:4px}.fleg .cn{width:26px}'
   +'.fcols{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.fcols{grid-template-columns:minmax(0,480px) minmax(0,1fr);align-items:start}}'
-  +'@media(max-width:560px){.fcampo{margin-inline:-11px}.tess{padding:3px 4px 4px}.tess .n{gap:2px}.tess .n b{font-size:10.5px}.tess .naz{width:12px;height:9px}.tess strong{font-size:13px}.tess .rl{font-size:8.500px;line-height:12px;min-width:12px}.tess .q{gap:2px}.tess .lt{font-size:9.5px}.tess .tre{font-size:8px;letter-spacing:-.4px}.tess .tre i{display:none}.tess .q:has(.tre){gap:1px}.tess .q:has(.tre) .rl{min-width:10px}.tess .q:has(.tre) strong{font-size:12px}}';document.head.appendChild(st)}
-return {SIGLA:SR,sigle:function(g){return ruoli(g)+lati(g)},campo:campo,descrivi:descrivi,LEGENDA:LEGENDA};
+  +'@media(max-width:560px){.fcampo{margin-inline:-11px}.tess{padding:3px 4px 4px}.tess .n{gap:2px}.tess .n b{font-size:10.5px}.tess .naz{width:12px;height:9px}.tess strong{font-size:13px}.tess .rl{font-size:8.500px;line-height:12px;min-width:12px}.tess .q{gap:2px}.tess .me{font-size:9.5px;margin-left:2px}.tess .lt{font-size:9.5px}.tess .tre{font-size:8px;letter-spacing:-.4px}.tess .tre i{display:none}.tess .q:has(.tre){gap:1px}.tess .q:has(.tre) .rl{min-width:10px}.tess .q:has(.tre) strong{font-size:12px}}';document.head.appendChild(st)}
+return {SIGLA:SR,sigle:function(g){return ruoli(g)+lati(g)},campo:campo,perde:perde,descrivi:descrivi,LEGENDA:LEGENDA};
 })(typeof module!=="undefined"?require("./bandiere.js"):Bandiere,typeof module!=="undefined"?require("./nomi.js"):Nomi);
 if(typeof module!=="undefined")module.exports=Formazione;
