@@ -1,6 +1,6 @@
 # Modalità Allenatore
 
-**Stato: approvata dall'utente e realizzata sul ramo `claude/modalita-allenatore` (24 dicembre 2026), non ancora pubblicata.** Codice: `src/direttore.js`; pagina: `carDirettore`, `bottoniGest`. Parole dell'utente: una modalità «più orientata verso l'allenatore e basta, quasi, con le finanze abbastanza gestite in automatico», per chi vuole «giocare subito con le grandi squadre, fare campionati in modo molto più veloce». La gestione completa resta com'è.
+**Stato: approvata dall'utente e realizzata sul ramo `claude/modalita-allenatore` (24 dicembre 2026), pubblicata su `main` lo stesso giorno.** Codice: `src/direttore.js`; pagina: `carDirettore`, `bottoniGest`. Parole dell'utente: una modalità «più orientata verso l'allenatore e basta, quasi, con le finanze abbastanza gestite in automatico», per chi vuole «giocare subito con le grandi squadre, fare campionati in modo molto più veloce». La gestione completa resta com'è.
 
 ## Che cosa dice il gioco di oggi
 Misure del 24 dicembre 2026, giocatori reali. Una sola storia per club: indicano la direzione, non sono medie. Ripetendo la prova su altre tre storie l'Inter ferma cala molto di più (vedi «Prova»).
