@@ -39,6 +39,7 @@ function gela(){zitti();var t=X.currentTime,g=gelo.gain;g.cancelScheduledValues(
 var tesa=null;
 function attesa(s){
   if(!pronto())return;molla(.2);var n=scegli("attesa");if(!n)return;zitti();
+  if(B[n].duration<s*.55){n=FILE.attesa.filter(function(k){return B[k]}).sort(function(a,b){return B[b].duration-B[a].duration})[Math.floor(Math.random()*2)]||n;ult.attesa=n} /* attesa lunga: uno dei due più lunghi */
   var D=B[n].duration,t=X.currentTime,p=t+Math.max(0,s-D),o=Math.max(0,D-s),q=X.createBufferSource(),v=X.createGain();q.buffer=B[n];q.connect(v);v.connect(uscita);
   v.gain.setValueAtTime(0,p);v.gain.linearRampToValueAtTime(.55*folla,p+.6);v.gain.linearRampToValueAtTime(1.15*folla,t+s);q.start(p,o);tesa={s:q,v:v};occupato=t+s+1;
 }

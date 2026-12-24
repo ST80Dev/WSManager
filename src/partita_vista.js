@@ -494,8 +494,12 @@ function mostra(box,D,Az){
   prepara();var A0=aria(D.da);detto={m:Math.max(D.da,.5),t:!D.da?"Si comincia!":Math.abs(D.da-45)<1e-6?"Via al secondo tempo":A0.t,c:!D.da||Math.abs(D.da-45)<1e-6?"":A0.c,cl:""};
   disegna(D.da,true);scelte(true);
   var passo=lungo?8000/(D.m-D.da):VEL,m=D.da,prima=null,ultimo=Math.floor(m),fermi=0,letto=900,scena=null;
-  /* tempo di lettura di una battuta */
-  function durataB(x,i){return lungo?1300:(i===x.passi.length-1?1500:600)+42*x.passi[i].replace(/<[^>]*>/g,"").length}
+  /* tempo di una battuta: lettura comoda (60 ms a lettera), un respiro in più prima dell'esito, e l'esito resta di più se subito dopo c'è un'altra azione: i suoni non si accavallano */
+  function durataB(x,i){
+    if(lungo)return 2000;var l=60*x.passi[i].replace(/<[^>]*>/g,"").length,n=x.passi.length;
+    if(i<n-1)return 1000+l+(i===n-2?800:0);
+    return 2500+l+(coda.some(function(y){return y.passi&&y.m-x.m<7})?2000:0);
+  }
   function battuta(){
     if(!scena.i&&scena.passi.length>1&&(scena.k==="gol"||scena.k==="occasione"))Suoni.attesa(scena.passi.slice(0,-1).reduce(function(a,b,i){return a+durataB(scena,i)},0)/1000);
     var x=scena,t=x.passi[x.i],ultima=x.i===x.passi.length-1;x.i++;
