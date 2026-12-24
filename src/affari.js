@@ -162,6 +162,17 @@ function cambiaVoglia(W,g,d){
   if(x<CHIEDE&&i<0)S.via.push(g.id);else if(x>RESTA&&i>=0)S.via.splice(i,1);
 }
 function mioClub(W){for(var id in W.leghe){var t=W.leghe[id].teams.filter(function(x){return x.n===W.mio.n})[0];if(t)return club(W,W.mio.n,id,t)}}
+/* come si mostra la voglia: 0 = vorrebbe cambiare, 1 = normale, 2 = legato alla squadra. Una fascia uguale sopra e sotto NORMALE */
+var FASCIA=15;
+function legame(W,g){var x=voglia(W,g);return chiede(W,g.id)||x<NORMALE-FASCIA?0:x<NORMALE+FASCIA?1:2}
+/* perché, a parole: usa solo quello che conta davvero in umori */
+function motivo(W,g){
+  var c=mioClub(W),l=legame(W,g),G=c?W.leghe[c.id].played:0,q=G?(g.s?g.s[0]:0)/G:0;if(!c)return "";
+  var tit=c.tit(g),forte=(g.v-c.b)/c.amp>1.4,poco=G>=4&&!g.i&&q<(tit?.55:g.eta>22?.25:.1);
+  if(l===0)return forte?"È troppo forte per questa squadra: vuole un club più grande.":poco?"Gioca meno di quanto si aspetta.":g.m<42?"Il morale basso lo sta allontanando.":"È rimasto scontento dei mesi passati.";
+  if(l===2)return (tit&&q>.7?"Gioca con continuità e si sente al centro della squadra.":"Sta bene qui e non pensa a cambiare.")+(tit&&g.eta>=24&&g.a[7]>=17?" Ha la stoffa del capitano.":"");
+  return forte?"Sta bene, ma potrebbe puntare a un club più grande.":poco?"Per ora resta volentieri, ma vorrebbe giocare di più.":"Nessun problema con la squadra.";
+}
 /* ogni 4 settimane: contano presenze, livello della squadra e morale */
 function umori(W){
   var c=mioClub(W),G=c&&W.leghe[c.id].played;if(!c||G<4)return;
@@ -203,6 +214,6 @@ function controlla(W){
   function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
   return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.d)&&S.os.d<=6&&S.os.d===Math.floor(S.os.d))&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&(S.pe===undefined||S.pe===1)&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
-return {passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
+return {legame:legame,motivo:motivo,passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
 })(typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./finanze.js"):Finanze);
 if(typeof module!=="undefined")module.exports=Affari;

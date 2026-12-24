@@ -113,7 +113,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .scorre .tutta .q,.scorre .tutta .l:not(.q),.scorre .tutta td.club{position:sticky;left:0;background:var(--surface);z-index:2}.scorre .tutta .q{min-width:62px;box-sizing:border-box}.scorre .tutta .l:not(.q),.scorre .tutta td.club{left:62px;border-right:1px solid var(--line)}.scorre .tutta thead .l,.scorre .tutta thead .l:not(.q){z-index:4;background:var(--surface-2)}.scorre .gru span{position:sticky;left:8px}
 @media(max-width:560px){.tutta td.q .lt{display:block;font-size:10px;line-height:11px}.tutta .naz{display:none}.scorre .tutta .q{min-width:48px;padding-inline:8px 2px}.scorre .tutta .l:not(.q),.scorre .tutta td.club{left:48px;padding-left:4px}.tutta td.club .stt{display:table;margin:1px 0 0}}
 /* stadio e finanze */
-.um{display:inline-block;box-sizing:border-box;min-width:26px;padding:0 4px;border:1.5px solid var(--line);border-radius:6px;font:700 17px/18px system-ui,sans-serif;text-align:center;color:var(--muted)}.um.u0,.um.u1{border-color:var(--rel);color:var(--rel)}.um.u3,.um.u4{border-color:var(--z1);color:var(--z1)}.um.u0{background:var(--rel);color:var(--on-accent)}.um.u4{background:var(--z1);color:var(--on-accent)}.ven{display:inline-block;border-radius:4px;padding:2px 3px;margin-right:5px;background:var(--po);color:#16211C;line-height:0;vertical-align:-2px}.ven svg{width:13px;height:13px;display:block}
+.um{display:inline-block;box-sizing:border-box;min-width:26px;padding:0 4px;border:1.5px solid var(--line);border-radius:6px;font:700 17px/18px system-ui,sans-serif;text-align:center;color:var(--muted)}.um.u0,.um.u1{border-color:var(--rel);color:var(--rel)}.um.u3,.um.u4{border-color:var(--z1);color:var(--z1)}.um.u0{background:var(--rel);color:var(--on-accent)}.um.u4{background:var(--z1);color:var(--on-accent)}.um.vr{border-radius:99px}.ven{display:inline-block;border-radius:4px;padding:2px 3px;margin-right:5px;background:var(--po);color:#16211C;line-height:0;vertical-align:-2px}.ven svg{width:13px;height:13px;display:block}
 .stt2{margin:14px 0 0;font:700 22px/1.15 var(--font-display);color:var(--fg);letter-spacing:.01em;text-transform:none}.stp{margin:8px -16px 0;background:#9FB07C}.stv{display:block;width:100%;height:min(62vh,96vw)}.stv g[data-l],.stv g[data-e]{cursor:pointer}.liv{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.liv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:15px}.liv b{font-weight:600}.liv i{font-style:normal;color:var(--muted)}.liv small{grid-column:1/-1;font-size:13px;color:var(--muted)}.liv li.ora{border-color:var(--accent);border-width:2px}.liv li.ora i{color:var(--accent);font-weight:600}.liv li.gia{opacity:.6}.req{margin:4px 0;padding-left:20px}
 .stn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;margin:12px 0}.stn b{display:block;font:700 21px/1.15 var(--font-display)}.stn span{font-size:13px;color:var(--muted)}
 .stl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.stl button{min-height:44px}.stl button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
@@ -5694,6 +5694,17 @@ function cambiaVoglia(W,g,d){
   if(x<CHIEDE&&i<0)S.via.push(g.id);else if(x>RESTA&&i>=0)S.via.splice(i,1);
 }
 function mioClub(W){for(var id in W.leghe){var t=W.leghe[id].teams.filter(function(x){return x.n===W.mio.n})[0];if(t)return club(W,W.mio.n,id,t)}}
+/* come si mostra la voglia: 0 = vorrebbe cambiare, 1 = normale, 2 = legato alla squadra. Una fascia uguale sopra e sotto NORMALE */
+var FASCIA=15;
+function legame(W,g){var x=voglia(W,g);return chiede(W,g.id)||x<NORMALE-FASCIA?0:x<NORMALE+FASCIA?1:2}
+/* perché, a parole: usa solo quello che conta davvero in umori */
+function motivo(W,g){
+  var c=mioClub(W),l=legame(W,g),G=c?W.leghe[c.id].played:0,q=G?(g.s?g.s[0]:0)/G:0;if(!c)return "";
+  var tit=c.tit(g),forte=(g.v-c.b)/c.amp>1.4,poco=G>=4&&!g.i&&q<(tit?.55:g.eta>22?.25:.1);
+  if(l===0)return forte?"È troppo forte per questa squadra: vuole un club più grande.":poco?"Gioca meno di quanto si aspetta.":g.m<42?"Il morale basso lo sta allontanando.":"È rimasto scontento dei mesi passati.";
+  if(l===2)return (tit&&q>.7?"Gioca con continuità e si sente al centro della squadra.":"Sta bene qui e non pensa a cambiare.")+(tit&&g.eta>=24&&g.a[7]>=17?" Ha la stoffa del capitano.":"");
+  return forte?"Sta bene, ma potrebbe puntare a un club più grande.":poco?"Per ora resta volentieri, ma vorrebbe giocare di più.":"Nessun problema con la squadra.";
+}
 /* ogni 4 settimane: contano presenze, livello della squadra e morale */
 function umori(W){
   var c=mioClub(W),G=c&&W.leghe[c.id].played;if(!c||G<4)return;
@@ -5735,7 +5746,7 @@ function controlla(W){
   function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
   return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.d)&&S.os.d<=6&&S.os.d===Math.floor(S.os.d))&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&(S.pe===undefined||S.pe===1)&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
-return {passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
+return {legame:legame,motivo:motivo,passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
 })(World,Rosa,Mercato,Campo,Finanze);
 /* Il manager e il suo mercato: progetto dei club, verifica della fiducia ogni 4 settimane, ultimatum, fama, offerte, albo d'oro.
    Stato in W.mio.man: {nome, naz, fama: 0-100, da: settimana di arrivo nel club, v: settimana dell'ultima verifica, ult: settimana dell'ultimatum o 0,
@@ -6847,16 +6858,14 @@ function parPerc(g){var q=g.porta;return q&&q[1]+q[2]?100*q[2]/(q[1]+q[2]):null}
 function neutro(f){return function(g){var x=f(g);return x===null?"":x||(g.pres?0:"–")}}
 /* la forma di questa stagione sposta il valore di mercato: freccia solo se si nota */
 function freccia(g){return Math.abs(g.spinta)<10?"":g.spinta>0?' <span class="su" title="In crescita">▲</span>':' <span class="giu" title="In calo">▼</span>'}
-/* morale e voglia di restare a cinque livelli attorno alla media, con gli stessi segni: da 0 (molto sotto) a 4 (molto sopra) */
-var SEGNI=["−−","−","=","+","++"],VOGLIE=["vuole andare via","bassa","normale","buona","alta"];
-function gradino(x,S){var i=0;while(i<4&&x>=S[i])i++;return i}
-function umB(i,t){return '<span class="um u'+i+'" role="img" aria-label="'+t+'" title="'+t+'">'+SEGNI[i]+'</span>'}
-function moraleB(g){return umB(gradino(g.morale,[25,42,58,75]),"Morale: "+esc(g.umore))} /* soglie di Rosa.parolaMorale */
-function vogliaL(g){return Affari.chiede(W,g.id)?0:Math.max(1,gradino(Affari.voglia(W,g),[30,60,80,92]))} /* si parte da 70; 0 = ha chiesto la cessione */
-function vogliaB(g){return g.z?'<small title="Smette a fine stagione">ritiro</small>':umB(vogliaL(g),"Voglia di restare: "+VOGLIE[vogliaL(g)])}
+/* morale: il momento, cinque livelli. Voglia di restare: il legame con la squadra, tre livelli (Affari.legame). Un segno solo: agli estremi cambia lo sfondo */
+var SEGNI=["−","−","=","+","+"],VOGLIE=["bassa","normale","alta"];
+function umB(i,t,k){return '<span class="um u'+i+(k?" "+k:"")+'" role="img" aria-label="'+t+'" title="'+t+'">'+SEGNI[i]+'</span>'}
+function moraleB(g){var i=0;while(i<4&&g.morale>=[25,42,58,75][i])i++;return umB(i,"Morale: "+esc(g.umore))} /* soglie di Rosa.parolaMorale */
+function vogliaB(g){var i;if(g.z)return '<small title="Smette a fine stagione">ritiro</small>';i=Affari.legame(W,g);return umB(i+1,"Voglia di restare: "+VOGLIE[i],"vr")}
 function inVendita(id){return !!W.mio&&Affari.stato(W).ven.indexOf(id)>=0}
 var CARTELLINO='<span class="ven" role="img" aria-label="In vendita" title="In vendita"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 2.5A1.5 1.5 0 0 1 2.5 1H8l7 7-7 7-7-7zM4.7 3.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span>';
-function legU(){return '<p class="fleg"><span>'+CARTELLINO+'in vendita</span><span>Morale e voglia di restare:</span><span>'+umB(0,"molto basso")+' a terra, o vuole andare via</span><span>'+umB(1,"basso")+' sotto la media</span><span>'+umB(2,"normale")+' normale</span><span>'+umB(3,"buono")+' sopra</span><span>'+umB(4,"alto")+' molto sopra</span></p>'}
+function legU(){return '<p class="fleg"><span>'+CARTELLINO+'in vendita</span></p><p class="fleg"><span>Morale:</span><span>'+umB(0,"a terra")+' a terra</span><span>'+umB(1,"giù")+' giù</span><span>'+umB(2,"normale")+' normale</span><span>'+umB(3,"buono")+' buono</span><span>'+umB(4,"alle stelle")+' alle stelle</span></p><p class="fleg"><span>Voglia di restare:</span><span>'+umB(1,"bassa","vr")+' vorrebbe cambiare</span><span>'+umB(2,"normale","vr")+' normale</span><span>'+umB(3,"alta","vr")+' legato alla squadra</span></p>'}
 var COLR=[["eta","Età","Età",function(g){return g.eta}],["v","Val","Valore",function(g){return g.v},function(g){return valB(g.v)},"pt"],["eu","Prezzo","Valore di mercato in euro",function(g){return g.euro},function(g){return (inVendita(g.id)?CARTELLINO:"")+Mercato.scrivi(g.euro)+freccia(g)}],["m","Morale","Morale",function(g){return g.morale},moraleB],["re","Resta","Voglia di restare",function(g){return g.z?null:Affari.voglia(W,g)},vogliaB],
   ["pr","Pres","Presenze con voto",function(g){return g.pres},function(g){return g.pres||"–"},"sta"],["vo","Voto","Media voto",function(g){return g.media||0},function(g){return g.media===null?"–":"<b>"+fmt(g.media,2)+"</b>"}],
   ["go","Gol","Gol fatti",function(g){return g.gol},function(g){return g.gol||"–"}],["as","Assist","Assist",function(g){return g.ass},function(g){return g.ass||"–"}],["mo","MoM","Volte migliore in campo",function(g){return g.mom},function(g){return g.mom||"–"}],["gi","Gialli","Ammonizioni in campionato",function(g){return g.gialli},function(g){return g.gialli||"–"}]]
@@ -6912,7 +6921,7 @@ function apriG(id,dopo){
         else{var P=Affari.proposte(W,x),bt=function(e,t){var no=e>finDi().cassa;return '<button data-offri="'+e+'"'+(no?' disabled':'')+(conf===e?' class="primary"':'')+'>'+(conf===e?"Tocca ancora: ":"")+t+' <b>'+Finanze.scrivi(e)+'</b></button>'};
           h+=(P.contro?bt(P.contro,"Accetta la controproposta,"):'')+(P.attesa?'<p><small>Per questo passo hai già trattato. Al prossimo puoi rilanciare, ma un altro club può arrivare prima.</small></p>':[["Offri poco,",0],["Offri il giusto,",1],["Paga quanto chiedono,",2]].map(function(y){return bt(P.l[y[1]],y[0])}).join(""))}
         h+='</div>'}
-      if(x&&x.mio){var v=Affari.stato(W).ven.indexOf(id)>=0,no=Affari.resta(W,x.g);h+='<div class="aff"><p>Voglia di restare '+(x.g.z?'<b>smette a fine stagione':vogliaB(x.g)+' <b>'+VOGLIE[vogliaL(x.g)])+'</b></p>'+(x.g.z?'<p><small>Ha annunciato il ritiro: nessun club lo compra. A fine stagione arriva un giovane del vivaio al suo posto.</small></p></div>':'<button data-ven>'+(v?CARTELLINO:"")+(v?"Togli dalla vendita":"Metti in vendita")+'</button><p><small>'+(no?esc(no)+".":v?"Le offerte arrivano in Mercato, Offerte, quando il mercato è aperto.":"Chi è in vendita riceve più offerte, ma un po' più basse.")+'</small></p></div>')}
+      if(x&&x.mio){var v=Affari.stato(W).ven.indexOf(id)>=0,no=Affari.resta(W,x.g);h+='<div class="aff"><p>Voglia di restare '+(x.g.z?'<b>smette a fine stagione':vogliaB(x.g)+' <b>'+VOGLIE[Affari.legame(W,x.g)])+'</b>'+(x.g.z?'':'<br><small>'+Affari.motivo(W,x.g)+'</small>')+'</p>'+(x.g.z?'<p><small>Ha annunciato il ritiro: nessun club lo compra. A fine stagione arriva un giovane del vivaio al suo posto.</small></p></div>':'<button data-ven>'+(v?CARTELLINO:"")+(v?"Togli dalla vendita":"Metti in vendita")+'</button><p><small>'+(no?esc(no)+".":v?"Le offerte arrivano in Mercato, Offerte, quando il mercato è aperto.":"Chi è in vendita riceve più offerte, ma un po' più basse.")+'</small></p></div>')}
     }
     D.innerHTML=h+(y?'':D.innerHTML)+'<div class="rowact"><button class="primary" data-no>Chiudi</button></div>';
     function su_(s,f){var b=D.querySelector(s);if(b)b.onclick=f}
