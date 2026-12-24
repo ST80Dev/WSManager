@@ -169,17 +169,20 @@ function legame(W,g){var x=voglia(W,g);return chiede(W,g.id)||x<NORMALE-FASCIA?0
 function motivo(W,g){
   var c=mioClub(W),l=legame(W,g),G=c?W.leghe[c.id].played:0,q=G?(g.s?g.s[0]:0)/G:0;if(!c)return "";
   var tit=c.tit(g),forte=(g.v-c.b)/c.amp>1.4,poco=G>=4&&!g.i&&q<(tit?.55:g.eta>22?.25:.1);
-  if(l===0)return forte?"È troppo forte per questa squadra: vuole un club più grande.":poco?"Gioca meno di quanto si aspetta.":g.m<42?"Il morale basso lo sta allontanando.":"È rimasto scontento dei mesi passati.";
+  if(l===0)return altrove(W,g)?"Vuole provare un'esperienza altrove: non dipende da come va qui.":forte?"È troppo forte per questa squadra: vuole un club più grande.":poco?"Gioca meno di quanto si aspetta.":g.m<42?"Il morale basso lo sta allontanando.":"Da qualche tempo ha la testa altrove.";
   if(l===2)return (tit&&q>.7?"Gioca con continuità e si sente al centro della squadra.":"Sta bene qui e non pensa a cambiare.")+(tit&&g.eta>=24&&g.a[7]>=17?" Ha la stoffa del capitano.":"");
   return forte?"Sta bene, ma potrebbe puntare a un club più grande.":poco?"Per ora resta volentieri, ma vorrebbe giocare di più.":"Nessun problema con la squadra.";
 }
+/* ogni anno qualcuno vuole cambiare aria anche se gioca e sta bene (chiesto dall'utente): circa uno per rosa, da una settimana a caso. Il punto a cui scende la voglia: 20 = chiede la cessione, 45 = ci pensa soltanto; 0 = non è il suo caso */
+function altrove(W,g){var r=World.gen(W,"altrove",g.id),si=r()<(g.eta>31?.025:.05),da=8+Math.floor(30*r());return si&&W.sett>=da?r()<.5?20:45:0}
 /* ogni 4 settimane: contano presenze, livello della squadra e morale */
 function umori(W){
   var c=mioClub(W),G=c&&W.leghe[c.id].played;if(!c||G<4)return;
   c.R.g.forEach(function(g){
     var q=(g.s?g.s[0]:0)/G,x=(g.v-c.b)/c.amp,d=.08*(NORMALE-12*Math.max(0,x-1.4)-voglia(W,g))+(g.m-50)/15;
     if(!g.i){if(c.tit(g))d+=q<.35?-9:q<.55?-4:q>.7?3:0;else if(g.eta>22)d+=q<.25?-3:0;else d+=q<.1?-2:q>.3?2:0}
-    cambiaVoglia(W,g,d);if(chiede(W,g.id))g.m=Math.min(g.m,40)});
+    var A=altrove(W,g);if(A)d=Math.min(d,.5*(A-voglia(W,g)));
+    cambiaVoglia(W,g,d);if(chiede(W,g.id)&&!A)g.m=Math.min(g.m,40)});
 }
 /* a fine stagione. sotto = lega in cui si scende, "" se non si scende. Con la retrocessione chiedono la cessione i più forti sopra il livello della nuova serie: 5-7 in tutto, contando chi voleva già andarsene, e comunque almeno due */
 function bilancioVoglia(W,fine,sotto){

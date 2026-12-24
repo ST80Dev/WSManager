@@ -449,7 +449,7 @@ function aggiornaVecchia(rosa,sq,rng){
 /* ---- morale (0-100, 50 = neutro) ----
    Non è una caratteristica: cambia durante l'anno. Conta il risultato rispetto a quello atteso, non la vittoria in sé,
    e ogni settimana torna un po' verso 50: così chi è forte non si gonfia da solo. */
-var MOR={SQ:3.5,TIT:0,PANCA:-0.5,ESCLUSO:-1.5,VOTO:0.75,RIENTRO:0.10};
+var MOR={SQ:2.6,TIT:0,PANCA:-0.3,ESCLUSO:-0.8,VOTO:0.35,RIENTRO:0.06};
 /* punti attesi dalla squadra con gol attesi lf contro la squadra con ls */
 function puntiAttesi(lf,ls){
   var a=[Math.exp(-lf)],b=[Math.exp(-ls)],v=0,x=0,cb=0,M=Math.max(12,Math.ceil(Math.max(lf,ls)*2+10));
