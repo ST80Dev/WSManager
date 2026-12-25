@@ -41,7 +41,7 @@ Misure del 24 dicembre 2026, giocatori reali. Una sola storia per club: indicano
 All'Inter la società ha chiesto il 4º posto in tutte e sei le stagioni. La fiducia guarda anche i punti attesi, quindi non è tutto facile, ma l'obiettivo di oggi **non basta** a tenere alta la difficoltà.
 
 ## Disegno proposto
-Due scelte separate all'inizio: **dove** si parte (Libera, Intermedia, Gavetta) e **quanto** si gestisce (Allenatore, Manager). Tutte le combinazioni valgono. Un motore solo: in Allenatore le stesse funzioni vengono chiamate dal club invece che dall'utente.
+Due scelte separate all'inizio: **dove** si parte (Rookie, Semi-Pro, Pro, Elite) e **quanto** si gestisce (Allenatore, Manager). Tutte le combinazioni valgono. Un motore solo: in Allenatore le stesse funzioni vengono chiamate dal club invece che dall'utente.
 
 | Tema | Decide l'allenatore | Decide il club |
 |---|---|---|

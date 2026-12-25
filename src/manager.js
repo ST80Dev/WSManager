@@ -163,7 +163,8 @@ function migliori(M){var l=M.storia.filter(function(s){return typeof s.v==="numb
 
 /* ---- modalità di partenza: cambiano solo i club tra cui scegliere e la fama iniziale ---- */
 /* max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
-var MODI={lib:{n:"Libera",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999},int:{n:"Intermedia",t:"Club fino a Overall 70: terze serie, campionati medi e piccoli. Fama iniziale 25.",max:70,f:25},gav:{n:"Gavetta",t:"Club fino a Overall 50, nei campionati più piccoli d'Europa. Nessuno ti conosce: fama 0.",max:50,f:0}};
+/* caso: 1 = il club non si sceglie, si sorteggia */
+var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i più deboli del gioco: Overall fino a 30. Nessuno ti conosce: fama 0.",max:30,f:0,caso:1},gav:{n:"Semi-Pro",t:"Club fino a Overall 50, nei campionati più piccoli d'Europa. Nessuno ti conosce: fama 0.",max:50,f:0},int:{n:"Pro",t:"Club fino a Overall 70: terze serie, campionati medi e piccoli. Fama iniziale 25.",max:70,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999}};
 function permesso(mod,overall){return Math.round(overall)<=MODI[mod].max}
 
 /* ciò che si sa di un club prima di accettare. Conti e budget sono quelli che si trovano davvero arrivando adesso */
