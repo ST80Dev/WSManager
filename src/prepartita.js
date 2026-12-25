@@ -151,5 +151,5 @@ function stile(){
   +'@keyframes pp-st{from{opacity:0}}@keyframes pp-zo{from{transform:scale(1.5)}}@keyframes pp-sx{from{opacity:0;transform:translateX(-70px)}}@keyframes pp-dx{from{opacity:0;transform:translateX(70px)}}@keyframes pp-gi{from{opacity:0;scale:.4}}@keyframes pp-li{from{opacity:0;transform:translateY(8px)}}@keyframes pp-via{to{opacity:0;visibility:hidden}}';
   document.head.appendChild(s);
 }
-return {mostra:mostra};
+return {mostra:mostra,impianto:impianto};
 })();

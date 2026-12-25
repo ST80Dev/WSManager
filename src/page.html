@@ -1430,7 +1430,7 @@ function renderLive(box){
     finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a,true));salva();renderCar()}};
   if(Carriera.daIniziare(W)){var pr=Agenda.partite(W,W.mio.n).filter(function(x){return !x.fatta&&x.h===m.h&&x.a===m.a&&x.sett===W.sett+1})[0];if(pr)return Prepartita.mostra(box,W,LEAGUES,{x:pr,v:v,comp:comp,turno:turno,posti:posti},Az)}
   PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:Carriera.adesso(W),da:da,fine:fine,gh:tot[0],ga:tot[1],mia:v.casa?"h":"a",att:v.att,
-    posti:posti,casa:m.h,ospiti:m.a,comp:comp,turno:turno,
+    posti:posti,casa:m.h,ospiti:m.a,stadio:e&&e.neutro?Prepartita.impianto(W,LEAGUES,{h:m.h,a:m.a,neutro:true,eu:e},W.mio.n).nome:Finanze.nome(m.h),comp:comp,turno:turno,
     andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,durata:sup||st.fine&&k&&k!=="rig"?124:undefined,diretti:!!e&&!!e.dir,poi:st.fine?k:"",rigori:v.rig,tiratori:v.rig?{h:Campo.tiratori(W,v,"h"),a:Campo.tiratori(W,v,"a")}:undefined,passa:Carriera.passa(W),coppa:!!e&&e.t==="FI",
     fase:v.rig?"Dopo i rigori":fine&&sup?"Dopo i supplementari":k==="rig"?"Si va ai rigori":st.fine&&k&&!sup?"Si va ai supplementari":undefined,
     pag:v.campo?Carriera.pagelle(W):null,mom:fine?Carriera.mom(W):null,

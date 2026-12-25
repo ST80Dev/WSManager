@@ -2479,6 +2479,7 @@ var ICO={
   o:'<path d="M6 12l6-6 6 6M6 18l6-6 6 6"/>',
   e:'<path d="M5 9h14M5 15h14"/>',
   d:'<path d="M12 3l8 3v5.500c0 4.700-3.300 8-8 9.500-4.700-1.500-8-4.800-8-9.500V6z"/>',
+  stadio:'<path d="M3 9v8c0 2 4 3.500 9 3.500s9-1.500 9-3.500V9"/><ellipse cx="12" cy="9" rx="9" ry="3.500"/><path d="M12 5.500V2l4 1.300-4 1.300M8 12.300v8M16 12.300v8"/>',
   fischio:'<circle cx="8.500" cy="14" r="5.500"/><path d="M8.500 8.500H21v4.500h-7M8.500 14v.1M15 5V3M19 5.500l1-1.500"/>',
   intervallo:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
   supplementari:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.500 2h5"/>',
@@ -2509,6 +2510,7 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 +'.tab-r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 14px;align-items:center}.tab-s{display:flex;align-items:center;gap:10px;min-width:0}.tab-s.a{flex-direction:row-reverse;text-align:right}.tab-s .stemma.g{width:42px;height:42px;flex:none}'
 +'.tab-n{min-width:0;font-weight:600;font-size:18px;line-height:1.15;overflow-wrap:anywhere}.tab-g{font-size:12px;font-weight:400;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 8px;margin-top:2px}.a .tab-g{justify-content:flex-end}.tab-g .pi{width:12px;height:12px;vertical-align:-2px;margin-right:3px}'
 +'.tab-x{text-align:center}.tab-p{font-family:var(--font-display);font-weight:600;font-size:36px;line-height:1;white-space:nowrap;padding:0 8px;border-radius:8px}.tab-m,.tab-c{display:inline}.tab-m{font-family:var(--font-display);font-size:15px;letter-spacing:.03em;line-height:1.25;margin-right:8px}.tab-m .pi{width:15px;height:15px;margin-right:4px;vertical-align:-2px}.tab-c{font-size:11.5px;color:var(--muted);line-height:1.3}'
++'.tab-l{font-size:12px;line-height:1.3;color:var(--muted);max-width:290px;margin:1px auto 0;text-wrap:balance}.tab-l .pi{width:13px;height:13px;margin-right:4px;vertical-align:-2px}@media(max-width:599px){.tab-l{font-size:10.5px;max-width:130px}}'
 +'.gol-ora .tab-p{animation:pvgol .7s ease-out}@keyframes pvgol{0%,60%{background:var(--gold);color:var(--bg);transform:scale(1.08)}100%{transform:none}}'
 +'.rig{display:flex;gap:2px;flex-wrap:wrap;margin-top:3px}.a .rig{justify-content:flex-end}.rig .pi{width:16px;height:16px}.rig .no{color:var(--muted)}'
 /* comandi: una riga, Avanti a destra */
@@ -2602,7 +2604,7 @@ function tabellone(D,m,corre,nr){
   function somma(a){return (a||[]).reduce(function(x,y){return x+(y?1:0)},0)}
   function lato(c){return '<div class="tab-s '+c+'">'+Stemmi.di(nomeDi(D,c),"g")+'<div class="tab-n">'+esc(nomeDi(D,c))+marc(c)+(R&&(!corre||nr!==undefined)?rig(c):"")+'</div></div>'}
   return '<div class="tab-r">'+lato("h")+'<div class="tab-x"><div class="tab-p">'+p[0]+"–"+p[1]+'</div><div class="tab-m">'+quando+(R&&(!corre||nr!==undefined)?" "+somma(R.h)+"–"+somma(R.a):"")+'</div><div class="tab-c">'+esc(D.comp||"")+(D.turno?" · "+esc(D.turno):"")
-    +(D.andata?'<br>andata '+(+D.andata.ga)+"–"+(+D.andata.gh)+', totale <b>'+(p[0]+ +D.andata.gh)+"–"+(p[1]+ +D.andata.ga)+'</b>':"")+'</div></div>'+lato("a")+'</div>';
+    +(D.andata?'<br>andata '+(+D.andata.ga)+"–"+(+D.andata.gh)+', totale <b>'+(p[0]+ +D.andata.gh)+"–"+(p[1]+ +D.andata.ga)+'</b>':"")+'</div>'+(D.stadio?'<div class="tab-l">'+ico("stadio")+esc(D.stadio)+'</div>':"")+'</div>'+lato("a")+'</div>';
 }
 
 /* ---- cambi di atteggiamento, letti dai tratti ---- */
@@ -3148,7 +3150,7 @@ function stile(){
   +'@keyframes pp-st{from{opacity:0}}@keyframes pp-zo{from{transform:scale(1.5)}}@keyframes pp-sx{from{opacity:0;transform:translateX(-70px)}}@keyframes pp-dx{from{opacity:0;transform:translateX(70px)}}@keyframes pp-gi{from{opacity:0;scale:.4}}@keyframes pp-li{from{opacity:0;transform:translateY(8px)}}@keyframes pp-via{to{opacity:0;visibility:hidden}}';
   document.head.appendChild(s);
 }
-return {mostra:mostra};
+return {mostra:mostra,impianto:impianto};
 })();
 
 </script>
@@ -3605,7 +3607,7 @@ var Stadi={
 "Macarthur":["Campbelltown Stadium",17500],"Macará":["Estadio Bellavista",16467],"Macaé":["Moacyrzão",15000],"Maccabi Haifa":["Sammy Ofer Stadium",30950],"Maccabi Netanya":["Netanya Stadium",13610],
 "Maccabi Tel Aviv":["Bloomfield Stadium",29400],"Macclesfield Town":["Moss Rose",5911],"Maceratese":["Stadio Helvia Recina",5846],"Machida Zelvia":["Machida GION Stadium",15489],
 "Mafra":["Estádio Municipal de Mafra",1249],"Magpies":["Victoria Stadium",2300],"Maidstone United":["Gallagher Stadium",4200],"Mainz 05":["MEWA Arena",33305],"Mainz 05 II":["Bruchwegstadion",18700],
-"Makedonija G.P.":["Gjorče Petrov Stadium",3000],"Makedonikos":["Makedonikos Stadium",7500],"Malatyaspor":["Malatya İlçe Stadyumu",500],"Malisheva":["Stadiumi Malisheva",0],"Mallorca":["Estadi Mallorca Son Moix",25736],
+"Makedonija G.P.":["Gjorče Petrov Stadium",3000],"Makedonikos":["Makedonikos Stadium",7500],"Malatyaspor":["Malatya İlçe Stadyumu",500],"Malisheva":["Stadiumi Liman Gegaj",0],"Mallorca":["Estadi Mallorca Son Moix",25736],
 "Malmö":["Eleda Stadion",22500],"Mamer 32":["Terrain Mamer",2000,1],"Manchester 62":["Victoria Stadium",2000],"Manchester City":["Etihad Stadium",61038],"Manchester United":["Old Trafford",74158],
 "Mansfield Town":["Field Mill",10022],"Mantova":["Stadio Danilo Martelli",14884],"Marek":["Stadion Bonchuk",16000],"Maribor":["Ljudski vrt",11709],"Marine":["Rossett Park",3058],"Marisca Mersch":["Terrain Mersch",2000,1],
 "Marsaxlokk":["Marsaxlokk Ground",1000],"Marseille":["Stade Vélodrome",67394],"Marsonia":["Gradski Stadion uz Savu",6000],"Martigues":["Stade Francis-Turcan",11500],"Marília":["Estádio Bento de Abreu",15010],
@@ -9124,7 +9126,7 @@ function renderLive(box){
     finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a,true));salva();renderCar()}};
   if(Carriera.daIniziare(W)){var pr=Agenda.partite(W,W.mio.n).filter(function(x){return !x.fatta&&x.h===m.h&&x.a===m.a&&x.sett===W.sett+1})[0];if(pr)return Prepartita.mostra(box,W,LEAGUES,{x:pr,v:v,comp:comp,turno:turno,posti:posti},Az)}
   PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:Carriera.adesso(W),da:da,fine:fine,gh:tot[0],ga:tot[1],mia:v.casa?"h":"a",att:v.att,
-    posti:posti,casa:m.h,ospiti:m.a,comp:comp,turno:turno,
+    posti:posti,casa:m.h,ospiti:m.a,stadio:e&&e.neutro?Prepartita.impianto(W,LEAGUES,{h:m.h,a:m.a,neutro:true,eu:e},W.mio.n).nome:Finanze.nome(m.h),comp:comp,turno:turno,
     andata:e&&e.and?{gh:e.and[0],ga:e.and[1]}:undefined,durata:sup||st.fine&&k&&k!=="rig"?124:undefined,diretti:!!e&&!!e.dir,poi:st.fine?k:"",rigori:v.rig,tiratori:v.rig?{h:Campo.tiratori(W,v,"h"),a:Campo.tiratori(W,v,"a")}:undefined,passa:Carriera.passa(W),coppa:!!e&&e.t==="FI",
     fase:v.rig?"Dopo i rigori":fine&&sup?"Dopo i supplementari":k==="rig"?"Si va ai rigori":st.fine&&k&&!sup?"Si va ai supplementari":undefined,
     pag:v.campo?Carriera.pagelle(W):null,mom:fine?Carriera.mom(W):null,
