@@ -1,4 +1,4 @@
-// Confronto tra due modi di gestire i cambi, sulle stesse partite. Si lancia con giro.sh. Bracci "staff:politica[:ATTESA]", staff 0 = di prima, 1 = nuovo; politica = e, adatta, noprop, solo, staff. VERO=1 usa il motore senza gol accoppiati
+// CONTIENE EFFETTI NASCOSTI NEI RISULTATI (docs/STAFF.md). Confronto tra due modi di gestire la partita, sulle stesse gare. Si lancia con giro.sh. Bracci "staff:politica:ATTESA:FORZA:STANCO"; staff 0 = di prima, 1 = nuovo; politica = e, o, d, adatta, noprop, solo, auto, staff, mai. VERO=1 usa il motore senza gol accoppiati
 const R=__dirname+"/../../src/";require(R+"manager.js").auto.si=true;
 const L=require(R+"leagues.js")(),F=require(R+"blasone.json").fuori,World=require(R+"world.js"),C=require(R+"carriera.js"),K=require(R+"campo.js");
 const [,,parte,sec,pol,lin]=process.argv,cl=x=>JSON.parse(JSON.stringify(x));
@@ -16,15 +16,15 @@ const t0=Date.now();let s0=0;const base=W.seed;
 const stati=[];for(let i=0;i<6;i++){for(let j=0;j<(i?5:3);j++)C.settimana(W,L);stati.push(cl(W))}
 const t1=Date.now();let k=0;
 while(Date.now()-t1<+sec*1000){const st=stati[k%6];
-  MARC=segni(k+1e6*+parte);for(const m of [0,1]){const [sf,pl,pa]=BR[m].split(":");const Z=require(R+"staff.js");Z.config({ATTESA:+(pa||.001)});K.config({STAFF:+sf});if(lin&&lin[0]==="{")st.mio.linee=m||lin.includes('"tutti"')?JSON.parse(lin):undefined;st.mio.regole.cambi=!(lin==="zero"&&m);const w=st;const p0=w.pr,rose=w._r;
+  MARC=segni(k+1e6*+parte);for(const m of [0,1]){const [sf,pl,pa,fo,sta]=BR[m].split(":");require(R+"effetti.js").config({FORZA:+(fo||1)});K.config({STANCO:+(sta||.75)});const Z=require(R+"staff.js");Z.config({ATTESA:+(pa||.001)});K.config({STAFF:+sf});st.mio.regole=Object.assign({avanti:false,sotto:false,cambi:pl!=="mai"},m&&lin?JSON.parse(lin):{});const w=st;const p0=w.pr,rose=w._r;
     // la partita non tocca il mondo se non si chiude: si prepara una volta sola
     w.live=null;if(!w._ok){C.inizia(w,L);w._ok=1;w.live=null}
     w.seed=base+7919*k;const a=process.hrtime.bigint();C.inizia(w,L);const v=w.live;
-    if(pl==="solo")while(!C.passo(w,ad(w),true));
-    else while(!C.finita(w)){const at=pl==="e"?"e":pl==="staff"?C.indirizzo(w).att:ad(w);if(pl!=="noprop"&&at!==v.att&&v.st.t>0&&C.proposta(w,at))C.sostituisci(w,at);C.passo(w,at)}
+    if(pl==="solo")while(!C.passo(w,ad(w),true));else if(pl==="auto")C.finoAllaFine(w);
+    else while(!C.finita(w)){const at=pl==="e"||pl==="mai"?"e":pl==="o"||pl==="d"?pl:pl==="regole"?C.auto(w):pl==="staff"?C.indirizzo(w).att:ad(w);if(pl!=="noprop"&&pl!=="o"&&pl!=="d"&&at!==v.att&&v.st.t>0&&C.proposta(w,at))C.sostituisci(w,at);C.passo(w,at)}
     const d=(v.st.gh-v.st.ga)*(v.casa?1:-1),e=ex[m];e.ms+=Number(process.hrtime.bigint()-a)/1e6;T[m].push(d>0?3:d?0:1);
-    const S=v.campo[v.casa?"h":"a"],lato=v.casa?"h":"a";e.n++;for(const x of S.u)if(x[4]){const q=PS.orologio(x[3],FI);e.min+=q;if(q<56)e.pt++;};e.cambi+=S.u.filter(x=>x[4]).length;e.inf+=v.ev.filter(x=>x.k==="infortunio"&&x.c===lato).length;
+    const S=v.campo[v.casa?"h":"a"],lato=v.casa?"h":"a";e.n++;e.cond+=v.st.gh+v.st.ga;for(const x of S.u)if(x[4]){const q=PS.orologio(x[3],FI);e.min+=q;if(q<56)e.pt++;};e.cambi+=S.u.filter(x=>x[4]).length;e.inf+=v.ev.filter(x=>x.k==="infortunio"&&x.c===lato).length;
     w.live=null;w.seed=base}
   k++}
 let q=0,q2=0;for(let i=0;i<k;i++){const x=T[1][i]-T[0][i];q+=x;q2+=x*x}
-console.log("#"+JSON.stringify({sq,k,m:q/k,v:(q2/k-(q/k)**2)/k,p:[0,1].map(m=>T[m].reduce((a,b)=>a+b,0)/k),cambi:ex.map(e=>e.cambi/k),inf:ex.map(e=>e.inf/k),qm:ex.map(e=>e.min/e.cambi),pr:ex.map(e=>e.pt/k),ms:ex.map(e=>e.ms/k)}));
+console.log("#"+JSON.stringify({sq,k,m:q/k,v:(q2/k-(q/k)**2)/k,p:[0,1].map(m=>T[m].reduce((a,b)=>a+b,0)/k),cambi:ex.map(e=>e.cambi/k),inf:ex.map(e=>e.inf/k),qm:ex.map(e=>e.min/e.cambi),pr:ex.map(e=>e.pt/k),gol:ex.map(e=>e.cond/k),ms:ex.map(e=>e.ms/k)}));
