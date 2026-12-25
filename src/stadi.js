@@ -250,7 +250,7 @@ var Stadi={
 "Macarthur":["Campbelltown Stadium",17500],"Macará":["Estadio Bellavista",16467],"Macaé":["Moacyrzão",15000],"Maccabi Haifa":["Sammy Ofer Stadium",30950],"Maccabi Netanya":["Netanya Stadium",13610],
 "Maccabi Tel Aviv":["Bloomfield Stadium",29400],"Macclesfield Town":["Moss Rose",5911],"Maceratese":["Stadio Helvia Recina",5846],"Machida Zelvia":["Machida GION Stadium",15489],
 "Mafra":["Estádio Municipal de Mafra",1249],"Magpies":["Victoria Stadium",2300],"Maidstone United":["Gallagher Stadium",4200],"Mainz 05":["MEWA Arena",33305],"Mainz 05 II":["Bruchwegstadion",18700],
-"Makedonija G.P.":["Gjorče Petrov Stadium",3000],"Makedonikos":["Makedonikos Stadium",7500],"Malatyaspor":["Malatya İlçe Stadyumu",500],"Malisheva":["Stadiumi Malisheva",0],"Mallorca":["Estadi Mallorca Son Moix",25736],
+"Makedonija G.P.":["Gjorče Petrov Stadium",3000],"Makedonikos":["Makedonikos Stadium",7500],"Malatyaspor":["Malatya İlçe Stadyumu",500],"Malisheva":["Stadiumi Liman Gegaj",0],"Mallorca":["Estadi Mallorca Son Moix",25736],
 "Malmö":["Eleda Stadion",22500],"Mamer 32":["Terrain Mamer",2000,1],"Manchester 62":["Victoria Stadium",2000],"Manchester City":["Etihad Stadium",61038],"Manchester United":["Old Trafford",74158],
 "Mansfield Town":["Field Mill",10022],"Mantova":["Stadio Danilo Martelli",14884],"Marek":["Stadion Bonchuk",16000],"Maribor":["Ljudski vrt",11709],"Marine":["Rossett Park",3058],"Marisca Mersch":["Terrain Mersch",2000,1],
 "Marsaxlokk":["Marsaxlokk Ground",1000],"Marseille":["Stade Vélodrome",67394],"Marsonia":["Gradski Stadion uz Savu",6000],"Martigues":["Stade Francis-Turcan",11500],"Marília":["Estádio Bento de Abreu",15010],
