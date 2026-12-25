@@ -8,6 +8,8 @@ var MIN=2500,OGNI=4,RESTA=.75;
 var VX=[9,18,30,42,58,66,74,82,88,92,96,100,104],VY=[2.5e3,4e3,25e3,150e3,1.2e6,4e6,13e6,42e6,85e6,112e6,134e6,150e6,160e6].map(Math.log);
 var GIOV=[[17,19,21,23,25,26],[6,4.5,3,1.5,.5,0]];                              /* punti in più ai giovani */
 var CALO=[[28,29,30,31,32,33,34,35,37,39],[1,.97,.93,.87,.8,.74,.55,.37,.18,.1]]; /* calo per età, portieri tre anni dopo */
+var CALOC=[1,.97,.93,.9,.87,.83,.72,.58,.38,.22]; /* lo stesso per i campioni: da 80 in su il cartellino regge di più (chiesto dall'utente) */
+function campione(v){return lim((v-70)/10,0,1)}
 var RUOLO={P:.65,D:.88,C:1,A:1};
 /* attese per ruolo: MoM per presenza, media voto, deviazione tra giocatori */
 var ATT={P:[.0315,6.26,.35],D:[.0176,6.31,.31],C:[.0391,6.41,.36],A:[.0702,6.18,.48]};
@@ -35,7 +37,7 @@ function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-
 var MODA=.45,LIMITE=Math.log(1.25);
 function euro(g,forma){
   var a=Rosa.AMPV(g.v)/6,e=g.r==="P"&&g.eta>28?Math.max(28,g.eta-3):g.eta,v=stima(g).x+a*linea(g.eta,GIOV[0],GIOV[1]),b=linea(v,VX,VY),m=linea(v+a*punti(g,forma),VX,VY)-b;
-  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*linea(e,CALO[0],CALO[1])*RUOLO[g.r]*(g.z?.35:1)*(g.vv?linea((g.h?g.h[0]:0)+(g.s?g.s[0]:0),[0,12],[.35,1]):1)); /* g.vv: promosso dal vivaio dall'utente, prezzo pieno solo dopo 12 presenze, se no converrebbe promuovere per rivendere. g.z: ha annunciato il ritiro */
+  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*(linea(e,CALO[0],CALO[1])+(linea(e,CALO[0],CALOC)-linea(e,CALO[0],CALO[1]))*campione(v))*RUOLO[g.r]*(g.z?.35:1)*(g.vv?linea((g.h?g.h[0]:0)+(g.s?g.s[0]:0),[0,12],[.35,1]):1)); /* g.vv: promosso dal vivaio dall'utente, prezzo pieno solo dopo 12 presenze, se no converrebbe promuovere per rivendere. g.z: ha annunciato il ritiro */
 }
 /* due cifre significative, tre da 100 in su: 5,8 milioni, 120 mila */
 function tondo(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10+1e-9)-1);return Math.round(x/p)*p}
@@ -110,6 +112,6 @@ function scambi(C,rng,inverno){
 function scrivi(x){return x>=1e6?(x/1e6).toFixed(x<1e7&&x%1e6?1:0).replace(".",",")+" mln":x>=1e4?Math.round(x/1e3)+" mila":String(Math.round(x)).replace(/(\d)(\d{3})$/,"$1.$2")}
 /* euro per la sola bravura v, senza età, ruolo, fama e forma: base degli stipendi (finanze.js) */
 function base(v){return Math.exp(linea(v,VX,VY))}
-return {base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,scalino:scalino,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
+return {campione:campione,base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,scalino:scalino,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./rosa.js"):Rosa);
 if(typeof module!=="undefined")module.exports=Mercato;

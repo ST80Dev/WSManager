@@ -53,9 +53,11 @@ function mercatoSpo(L,t,tetto){var i=0,x=lim(L.level,SKL[0],SKL[4]);while(x>SKL[
 /* v = valore a 27 anni in euro, PAGQ = quota che ne prende in un anno: quasi gratis tra i dilettanti, mai sopra l'80% (corretto il 24 dicembre 2026: tra 35 e 50 di overall superava il valore). Da 3,4 milioni in su 0,97 x milioni^0,65 */
 var PAGX=[1e3,3.4e3,1.2e4,2.1e4,5.3e4,1.1e5,4.2e5,8e5,1.6e6,3.4e6],PAGQ=[.2,.28,.38,.42,.64,.8,.8,.8,.76,.632];
 function paga(v){return v>=3.4e6?.97e6*Math.pow(v/1e6,.65):v*log(v,PAGX,PAGQ)}
-/* a parità di bravura (chiesto dall'utente): basso da ragazzi, massimo a 29-32 anni, poi scende ma mai sotto l'80%, se no converrebbe una rosa di soli anziani. Portieri tre anni dopo */
-var ETAX=[19,21,23,25,27,29,32,34,36,38],ETAY=[.55,.68,.82,.95,1.05,1.12,1.12,1,.88,.8];
-function eta(g){return g.eta===undefined?1:log(g.r==="P"?g.eta-3:g.eta,ETAX,ETAY)}
+/* a parità di bravura (chiesto dall'utente): un po' meno da ragazzi (dal 25 dicembre 2026 lo sconto è più piccolo: comprare giovani conveniva sempre), massimo a 29-32 anni, poi scende ma mai sotto il 75%. Portieri tre anni dopo. Il totale di una rosa tipica resta quello di prima */
+var ETAX=[19,21,23,25,27,29,32,34,36,38],ETAY=[.75,.81,.86,.92,.98,1.05,1.05,.94,.83,.75];
+/* oltre i 32 anni i più forti (campione in mercato.js: per intero da 80 in su) non calano, anzi chiedono un po' di più (chiesto dall'utente). v = bravura come la vede l'utente, se il giocatore è di altri */
+var ANZX=[32,35],ANZY=[1.05,1.13];
+function eta(g,v){if(g.eta===undefined)return 1;var e=g.r==="P"?g.eta-3:g.eta,x=log(e,ETAX,ETAY);return e<=32?x:x+(log(e,ANZX,ANZY)-x)*mercato().campione(v===undefined?g.v:v)}
 /* per sola bravura */
 function stipendio(g,L,sce){var x=paga(mercato().base(g.v));return sce?Math.max(.6*x,Math.min(x,1.5*paga(mercato().base(LEV(L))))):x}
 function LEV(L){return ROSA().LIV(L.level)}
