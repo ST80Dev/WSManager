@@ -199,7 +199,7 @@ function curva(c){const Q=[];
 const mix=(a,b,t)=>{const h=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),x=h(a),y=h(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 /* colore delle scritte sui sedili: bianco, o scuro se i sedili sono chiari */
 const luma=c=>{const v=parseInt(c.slice(1),16);return((v>>16)*.3+(v>>8&255)*.59+(v&255)*.11)},chiara=c=>luma(c[0])<165?'#ffffff':luma(c[1])<120?c[1]:'#1c2428';
-const LAR=c=>c===' '?.3:/[IÍ'.]/.test(c)?.3:/[MW]/.test(c)?.84:/[JLEFT]/.test(c)?.56:.68;
+const LAR=c=>c===' '?.3:/[IÍİ'.]/.test(c)?.3:/[MW]/.test(c)?.84:/[JLEFT]/.test(c)?.56:.68;
 const posL=(t,h)=>{let x=0;const o=[...t].map(c=>{const w=LAR(c)*h,m=x+w/2;x+=w+h*.06;return m});return{o:o.map(m=>m-x/2),w:x}};
 function lungo(V,k0,u,d){const D=p=>[p.x+p.nx*d,p.y+p.ny*d];let k=k0,s=u<0?-1:1,r=Math.abs(u);for(let g=0;g<KC;g++){const a=V[(k+KC)%KC],b=V[(k+s+KC)%KC],A=D(a),B=D(b),l=Math.hypot(A[0]-B[0],A[1]-B[1]);if(l>=r){const f=r/(l||1),m=q=>a[q]+(b[q]-a[q])*f;return{x:m('x'),y:m('y'),nx:m('nx'),ny:m('ny')}}r-=l;k=(k+s+KC)%KC}return V[k0]}
 /* tratti consecutivi dell'anello per cui vale una condizione: [indici], chiuso se vale ovunque */
