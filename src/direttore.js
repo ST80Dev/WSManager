@@ -1,10 +1,10 @@
 /* Modalità Allenatore: quello che fa il club al posto dell'utente. Direttore sportivo, biglietti, osservatori, lavori obbligatori. Disegno in docs/ALLENATORE.md. Nessun accesso alla pagina.
    Un motore solo: qui si chiamano le stesse funzioni che in Manager chiama l'utente (affari.js, finanze.js). Il club compra alla cifra richiesta e vende alla prima offerta: per questo rende meno di chi tratta a mano.
    Stato: W.mio.man.gest = "all" (Allenatore) oppure assente (Manager); W.mio.ds = {n: club, q: finestra, max: acquisti possibili, f: acquisti fatti, x: 1 se l'allenatore ha chiuso il mercato, no: [titolari che non si vendono in questa finestra],
-   nomi: {ruolo: [{id, t: tipo}]}, via: [ruoli già sistemati o scartati], u: riserve vendute} */
+   nomi: {ruolo: [{id, t: tipo}]}, via: [ruoli già sistemati o scartati], u: riserve vendute, fv: venduti tra chi non rientra nei piani} */
 var Direttore=(function(World,Mercato,Finanze,Affari,Agenda){
 "use strict";
-var ACQUISTI=2,CESSIONI=3,FERMI=5,ROSA_MIN=23,RUOLI=["P","D","C","A"],TIPI={pronto:"Pronto",giovane:"Giovane",economico:"Economico"};
+var ACQUISTI=2,CESSIONI=3,FERMI=5,FUORI_MAX=3,ROSA_MIN=23,RUOLI=["P","D","C","A"],TIPI={pronto:"Pronto",giovane:"Giovane",economico:"Economico"};
 function si(W){return !!(W.mio&&W.mio.man&&W.mio.man.gest==="all")}
 function stato(W){
   var M=W.mio,q=Affari.quale(W),S=M.ds;if(!S||S.n!==M.n||S.q!==q)S=M.ds={n:M.n,q:q,max:ACQUISTI,f:0,x:0,no:[],nomi:{},via:[],u:0};return S;
@@ -12,7 +12,7 @@ function stato(W){
 /* si può cambiare gestione solo a stagione finita o prima che cominci */
 function cambiabile(W){return !!(W.mio&&W.mio.man&&!W.live&&(W.fine||W.sett===0))}
 function imposta(W,LEGHE,all){
-  if(!cambiabile(W)||all===si(W))return false;var A=W.mio.man;if(all)A.gest="all";else delete A.gest;delete W.mio.ds;
+  if(!cambiabile(W)||all===si(W))return false;var A=W.mio.man;if(all)A.gest="all";else{delete A.gest;if(W.mio.mer)delete W.mio.mer.fuo}delete W.mio.ds;
   if(W.mio.fin)W.mio.fin.sr=0; /* i conti in rosso dell'altra gestione non pesano */
   if(W.mio.fine)delete W.mio.fine.ob;else settimana(W,LEGHE);return true;
 }
@@ -46,7 +46,7 @@ function lavori(W,LEGHE,L){
 function ruoli(W){
   var c=Affari.club(W);if(!c)return[];
   return RUOLI.map(function(r){var p=c.perno(r),v=c.R.g.filter(function(g){return g.r===r&&c.tit(g)}),x=(c.b-p[0])/c.amp+.35*(c.b-c.amp-p[1])/c.amp;
-    v.forEach(function(g){if((r==="P"?g.eta-3:g.eta)>=32)x+=.5/v.length+.15;if(Affari.chiede(W,g.id))x+=.4});return {r:r,x:x}}).sort(function(a,b){return b.x-a.x}).map(function(y){return y.r});
+    v.forEach(function(g){if((r==="P"?g.eta-3:g.eta)>=32)x+=.5/v.length+.15;if(Affari.chiede(W,g.id)||fuori(W,g.id))x+=.4});return {r:r,x:x}}).sort(function(a,b){return b.x-a.x}).map(function(y){return y.r});
 }
 /* tre nomi diversi per un ruolo, già alla portata del club, stipendio compreso. Il club non conosce tutti: ogni finestra vede un giocatore su due. Restano gli stessi per tutta la finestra */
 function nomi(W,LEGHE,r){
@@ -85,13 +85,29 @@ function liberi(W){var S=stato(W);return ruoli(W).filter(function(r){return S.vi
 function chiudi(W){stato(W).x=1}
 
 /* ---- cessioni ---- */
+/* chi non rientra nei piani (chiesto dall'utente, 25 dicembre 2026): si segna quando si vuole, anche a mercato chiuso, e il club lo vende appena può, senza chiedere. Al massimo FUORI_MAX per finestra, contando i venduti. Intanto il suo morale resta basso (Affari.umori) */
+function fuori(W,id){return Affari.fuori(W).indexOf(id)>=0}
+function postiFuori(W){return Math.max(0,FUORI_MAX-Affari.fuori(W).length-(Affari.finestra(W)>=0&&stato(W).fv||0))} /* a finestra chiusa si segna già per la prossima */
+function segnaFuori(W,id){
+  if(!si(W)||W.live)return false;var A=Affari.stato(W),via=fuori(W,id),g=W.rose[W.mio.n].g.filter(function(x){return x.id===id})[0];if(!via&&(!g||g.z||!postiFuori(W)))return false;
+  if(via)A.ven=A.ven.filter(function(x){return x!==id});else A.fer=A.fer.filter(function(x){return x!==id});
+  A.fuo=via?A.fuo.filter(function(x){return x!==id}):Affari.fuori(W).concat(id);return true;
+}
+/* il reparto è già al minimo: prima di vendere serve un altro giocatore */
+function minimo(W,g){var R=W.rose[W.mio.n].g;return R.length<=Affari.MIN||R.filter(function(x){return x.r===g.r}).length<=Affari.MINR[g.r]}
+/* un'offerta da almeno 0,85 volte il valore si accetta subito; nella seconda metà della finestra va bene qualsiasi cifra. Un titolare venduto dà diritto a un acquisto in più, come in rispondi */
+function vendiFuori(W){
+  var S=stato(W),A=Affari.stato(W),c=Affari.club(W),l=c.R.g.filter(function(g){return fuori(W,g.id)&&!g.z&&!Affari.resta(W,g)}),O;if(!l.length)return;
+  l.forEach(function(g){if(A.ven.indexOf(g.id)<0)A.ven.push(g.id)});O=Affari.offerte(W);
+  l.forEach(function(g){var o=O[g.id],t=conta(c,g);if(!o||minimo(W,g)||o[0].e<.85*Mercato.valore(g)&&Affari.passo(W)<4||!Affari.vendi(W,g.id,o[0].a))return;S.fv=(S.fv||0)+1;S.nomi={};if(t){S.max++;S.x=0;S.via=S.via.filter(function(r){return r!==g.r})}});
+}
 function fermo(W,id){return Affari.stato(W).fer.indexOf(id)>=0}
 /* titolari e riserve di pari livello: il club non li vende senza chiedere */
 function conta(c,g){return c.tit(g)||g.v>=c.perno(g.r)[0]-.4*c.amp}
 /* offerte per i titolari che aspettano un sì o un no: [{g, o: offerta migliore, vuole}] */
 function domande(W){
   if(!si(W)||W.live||Affari.finestra(W)<0)return[];var S=stato(W),c=Affari.club(W),O=Affari.offerte(W);
-  return c.R.g.filter(function(g){var o=O[g.id];return o&&conta(c,g)&&!fermo(W,g.id)&&S.no.indexOf(g.id)<0&&!Affari.resta(W,g)&&(Affari.chiede(W,g.id)||o[0].e>=.95*Mercato.valore(g))}).map(function(g){return {g:g,o:O[g.id][0],vuole:Affari.chiede(W,g.id)}});
+  return c.R.g.filter(function(g){var o=O[g.id];return o&&conta(c,g)&&!fuori(W,g.id)&&!fermo(W,g.id)&&S.no.indexOf(g.id)<0&&!Affari.resta(W,g)&&(Affari.chiede(W,g.id)||o[0].e>=.95*Mercato.valore(g))}).map(function(g){return {g:g,o:O[g.id][0],vuole:Affari.chiede(W,g.id)}});
 }
 /* chi parte può essere sostituito: un acquisto in più */
 function rispondi(W,id,vende){
@@ -101,7 +117,7 @@ function rispondi(W,id,vende){
 /* riserve: si vendono quelle in età tranne la prima di ogni ruolo, o tutte se i conti sono in rosso, e chi vuole andarsene. Mai i ragazzi fino a 21 anni, i punti fermi e l'ultimo di un reparto */
 function riserve(W,LEGHE){
   var S=stato(W),A=Affari.stato(W),c=Affari.club(W),rosso=Finanze.margine(W,LEGHE)<0,n={},O;c.R.g.forEach(function(g){n[g.r]=(n[g.r]||0)+1});
-  var l=c.R.g.filter(function(g){return !conta(c,g)&&!g.z&&!fermo(W,g.id)&&!Affari.resta(W,g)&&(Affari.chiede(W,g.id)||g.eta>21&&(c.tit(c.R.g.filter(function(x){return x.r===g.r&&c.ger[x.id]===c.ger[g.id]-1})[0]||g)?rosso:g.eta>=(g.r==="P"?31:28)))}).sort(function(a,b){return b.eta-a.eta});
+  var l=c.R.g.filter(function(g){return !conta(c,g)&&!fuori(W,g.id)&&!g.z&&!fermo(W,g.id)&&!Affari.resta(W,g)&&(Affari.chiede(W,g.id)||g.eta>21&&(c.tit(c.R.g.filter(function(x){return x.r===g.r&&c.ger[x.id]===c.ger[g.id]-1})[0]||g)?rosso:g.eta>=(g.r==="P"?31:28)))}).sort(function(a,b){return b.eta-a.eta});
   A.ven=l.map(function(g){return g.id});if(!l.length)return;O=Affari.offerte(W);
   l.forEach(function(g){var o=O[g.id],R=W.rose[W.mio.n].g;if(!o||S.u>=CESSIONI||R.length<=ROSA_MIN||n[g.r]<=Affari.MINR[g.r]+1||o[0].e<.85*Mercato.valore(g)&&!Affari.chiede(W,g.id)&&!rosso)return;if(Affari.vendi(W,g.id,o[0].a)){S.u++;n[g.r]--}});
 }
@@ -112,7 +128,7 @@ function settimana(W,LEGHE){
   prezzi(W,LEGHE,L);if(W.sett===0)osservatori(W,LEGHE);lavori(W,LEGHE,L);
   var i=Affari.finestra(W);if(i<0){Affari.stato(W).ven=[];return}
   /* le due metà della settimana: l'allenatore vede le offerte della seconda. Alla prima settimana non si vende: deve poter scegliere i punti fermi */
-  var prima=Affari.passo(W)<2;if(!prima)riserve(W,LEGHE);if(Affari.avanza(W)&&!prima)riserve(W,LEGHE);
+  var prima=Affari.passo(W)<2;function giro(){if(!prima)riserve(W,LEGHE);vendiFuori(W)}giro();if(Affari.avanza(W))giro();
   var S=stato(W);if(Affari.passo(W)>=6&&!S.f&&!S.x&&!S.via.length)ruoli(W).slice(0,S.max).forEach(function(r){scegliTu(W,LEGHE,r)}); /* nessuna risposta: all'ultima settimana decide il direttore */
 }
 /* c'è qualcosa che aspetta l'allenatore? */
@@ -120,8 +136,8 @@ function aspetta(W){return si(W)&&!W.live&&!W.fine&&!W.mio.eso&&(aperto(W)&&libe
 function controlla(W){
   var M=W.mio,A=M&&M.man,S=M&&M.ds;function ids(l){return Array.isArray(l)&&l.length<=60&&l.every(function(x){return typeof x==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(x)})}function int(x){return typeof x==="number"&&x>=0&&x<1e6&&x===Math.floor(x)}
   if(A&&A.gest!==undefined&&A.gest!=="all")return "gestione non valida";if(!S)return null;
-  return typeof S.n==="string"&&[S.q,S.max,S.f,S.x,S.u].every(int)&&ids(S.no)&&Array.isArray(S.via)&&S.via.every(function(r){return RUOLI.indexOf(r)>=0})&&!!S.nomi&&Object.keys(S.nomi).every(function(r){return RUOLI.indexOf(r)>=0&&Array.isArray(S.nomi[r])&&ids(S.nomi[r].map(function(y){return y&&y.id}))&&S.nomi[r].every(function(y){return Object.prototype.hasOwnProperty.call(TIPI,y.t)})})?null:"mercato del club non valido";
+  return typeof S.n==="string"&&[S.q,S.max,S.f,S.x,S.u,S.fv||0].every(int)&&ids(S.no)&&Array.isArray(S.via)&&S.via.every(function(r){return RUOLI.indexOf(r)>=0})&&!!S.nomi&&Object.keys(S.nomi).every(function(r){return RUOLI.indexOf(r)>=0&&Array.isArray(S.nomi[r])&&ids(S.nomi[r].map(function(y){return y&&y.id}))&&S.nomi[r].every(function(y){return Object.prototype.hasOwnProperty.call(TIPI,y.t)})})?null:"mercato del club non valido";
 }
-return {FERMI:FERMI,TIPI:TIPI,si:si,stato:stato,cambiabile:cambiabile,imposta:imposta,ruoli:ruoli,liberi:liberi,nomi:nomi,guadagno:guadagno,aperto:aperto,compra:compra,scarta:scarta,scegliTu:scegliTu,chiudi:chiudi,domande:domande,rispondi:rispondi,settimana:settimana,aspetta:aspetta,controlla:controlla};
+return {FUORI_MAX:FUORI_MAX,fuori:fuori,postiFuori:postiFuori,segnaFuori:segnaFuori,minimo:minimo,FERMI:FERMI,TIPI:TIPI,si:si,stato:stato,cambiabile:cambiabile,imposta:imposta,ruoli:ruoli,liberi:liberi,nomi:nomi,guadagno:guadagno,aperto:aperto,compra:compra,scarta:scarta,scegliTu:scegliTu,chiudi:chiudi,domande:domande,rispondi:rispondi,settimana:settimana,aspetta:aspetta,controlla:controlla};
 })(typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./finanze.js"):Finanze,typeof module!=="undefined"?require("./affari.js"):Affari,typeof module!=="undefined"?require("./agenda.js"):Agenda);
 if(typeof module!=="undefined")module.exports=Direttore;

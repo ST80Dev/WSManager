@@ -274,6 +274,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 
 ### Modalità Allenatore (24 dicembre 2026, `src/direttore.js`, dettagli in `docs/ALLENATORE.md`)
 - **Deciso dall'utente**: all'inizio si sceglie anche quanto gestire. **Manager** = tutto, come prima; **Allenatore** = solo la squadra, mentre soldi, stadio e trattative li segue il club con le stesse funzioni. Si cambia solo tra una stagione e l'altra.
+- **Non rientra nei piani** (25 dicembre 2026, chiesto dall'utente): in Allenatore si segnalano fino a tre giocatori per finestra, anche da inizio stagione; il club li vende da solo appena apre il mercato.
 - La partita è identica nelle due modalità. Tra una partita e l'altra c'è «Vai alla prossima partita», che salta le settimane vuote e si ferma se c'è da decidere.
 
 ### Regole di fondo
