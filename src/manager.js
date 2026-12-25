@@ -163,8 +163,8 @@ function migliori(M){var l=M.storia.filter(function(s){return typeof s.v==="numb
 
 /* ---- modalità di partenza: cambiano solo i club tra cui scegliere e la fama iniziale ---- */
 /* max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
-/* caso = il club non si sceglie: si sorteggia tra quelli ammessi, al massimo i pp più deboli di ogni paese */
-var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i club più deboli del gioco: Overall sotto 40, al massimo 5 per paese. Nessuno ti conosce: fama 0.",max:39,f:0,caso:1,pp:5},gav:{n:"Semi-Pro",t:"Club fino a Overall 50, nei campionati più piccoli d'Europa. Nessuno ti conosce: fama 0.",max:50,f:0},int:{n:"Pro",t:"Club fino a Overall 70: terze serie, campionati medi e piccoli. Fama iniziale 25.",max:70,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999}};
+/* caso = il club non si sceglie: si sorteggia tra quelli ammessi, al massimo i pp più deboli di ogni paese. min = da quale Overall parte il sorteggio facoltativo: sono i club che le modalità più basse non hanno */
+var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i club più deboli del gioco: Overall fino a 42, al massimo 7 per paese. Nessuno ti conosce: fama 0.",max:42,f:0,caso:1,pp:7},gav:{n:"Semi-Pro",t:"Club fino a Overall 50, nei campionati più piccoli d'Europa. Nessuno ti conosce: fama 0.",max:50,min:43,f:0},int:{n:"Pro",t:"Club fino a Overall 70: terze serie, campionati medi e piccoli. Fama iniziale 25.",max:70,min:51,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999,min:71}};
 function permesso(mod,overall){return Math.round(overall)<=MODI[mod].max}
 
 /* ciò che si sa di un club prima di accettare. Conti e budget sono quelli che si trovano davvero arrivando adesso */

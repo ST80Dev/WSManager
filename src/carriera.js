@@ -219,10 +219,10 @@ function settimana(W,LEGHE){
     if(!W.live)inizia(W,LEGHE);finoAllaFine(W);chiudi(W,LEGHE);if(W.sett>s0)return true}
   var x=Campo.settimana(W,LEGHE);Finanze.aggiorna(W,LEGHE);Affari.settimana(W,LEGHE);verifica(W,LEGHE);giudizio(W,LEGHE);Direttore.settimana(W,LEGHE);return x;
 }
-/* salta le settimane senza partite fino alla prossima, o a fine stagione. Si ferma prima se c'è qualcosa da decidere: mercato, ultimatum, offerte di panchina, esonero. Restituisce le settimane passate */
+/* salta le settimane senza partite fino alla prossima, o a fine stagione. Si ferma prima se c'è qualcosa da decidere o da vedere: sorteggi, mercato, ultimatum, offerte di panchina, esonero. Restituisce le settimane passate */
 function avanti(W,LEGHE){
-  var M=W.mio,n=0,P,u=M.man.ult;
-  do{if(!settimana(W,LEGHE))break;n++;P=W.fine?null:prossimaPartita(W)}while(!W.fine&&!M.eso&&!(P&&P.sett===W.sett+1)&&!M.man.off.length&&M.man.ult===u&&!(Direttore.si(W)?Direttore.aspetta(W):Affari.finestra(W)>=0));
+  var M=W.mio,n=0,P,u=M.man.ult,so=!!Agenda.pronto(W);
+  do{if(!settimana(W,LEGHE))break;n++;P=W.fine?null:prossimaPartita(W)}while(!W.fine&&!M.eso&&!(P&&P.sett===W.sett+1)&&!M.man.off.length&&M.man.ult===u&&(so||!Agenda.pronto(W))&&!(Direttore.si(W)?Direttore.aspetta(W):Affari.finestra(W)>=0));
   return n;
 }
 
@@ -304,7 +304,7 @@ function controlla(W,LEGHE){
   try{
     var M=W.mio,v=W.live;if(!M){W.mio=null;W.live=null;return null}
     var q=trova(W,M.n);
-    if(!q||!num(M.fid)||M.fid<0||M.fid>100||!ATT[M.att]||!M.regole||!M.ob||!int(M.ob.pos)||!str(M.ob.testo)||M.ob.dist.length!==W.leghe[q.id].teams.length||!M.ob.dist.every(num))return "carriera non valida";
+    if(!q||!num(M.fid)||M.fid<0||M.fid>100||!ATT[M.att]||!M.regole||!M.ob||!int(M.ob.pos)||!str(M.ob.testo)||M.ob.dist.length!==W.leghe[q.id].teams.length||!M.ob.dist.every(num)||M.sor!==undefined&&!(Array.isArray(M.sor)&&M.sor.length<20&&M.sor.every(str)))return "carriera non valida";
     if(!M.storia.every(function(s){return int(s.anno)&&str(s.n)&&LEGHE[s.id]&&int(s.pos)&&int(s.pt)&&str(s.ob)&&europa(s.eu)&&europa(s.cn)}))return "storia della carriera non valida";
     if(!!M.fine!==!!W.fine)return "carriera non valida";
     if(M.fine&&!(europa(M.fine.eu)&&europa(M.fine.cn)&&int(M.fine.pos)&&int(M.fine.pt)&&num(M.fine.delta)&&M.fine.off.every(function(n){return !!trova(W,n)})&&(M.fine.scelta===null||M.fine.off.indexOf(M.fine.scelta)>=0)))return "carriera non valida";
