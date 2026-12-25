@@ -87,7 +87,7 @@ function paese(id){return id.slice(0,3)}
 function scambi(C,rng,inverno){
   var posti={P:[],D:[],C:[],A:[]},libero={P:[],D:[],C:[],A:[]},mosse=[];
   C.forEach(function(c){
-    var b=Rosa.bisogno(c.R,c.t),ti={},k=inverno?Math.floor(2.6*rng())+(Math.abs(c.t.sor||0)>1.3?1:0):Math.min(5,2+Math.floor(2*rng())+Math.round(Math.abs(b.e)/5));Rosa.migliorFormazione(c.R).t.forEach(function(x){ti[x.g.id]=1});
+    var b=Rosa.bisogno(c.R,c.t),ti={},k=inverno?Math.floor(2.6*rng())+(Math.abs(c.t.sor||0)>1.3?1:0):Math.min(6,2+Math.floor(2*rng())+Math.round(Math.abs(b.e)/2.5));Rosa.migliorFormazione(c.R).t.forEach(function(x){ti[x.g.id]=1});
     var l=c.R.g.filter(function(g){return !g.z&&(!inverno||!g.i)}).map(function(g){
       var x=(g.v-b.base)/b.amp,e=g.r==="P"?g.eta-3:g.eta,s=4*rng();
       if(ti[g.id])s-=lim(b.q[g.r]/b.amp*2,-2,2)*x;else s+=1.5+(e>31?2:0);          /* deve crescere: via i titolari deboli; deve scendere: via i forti */

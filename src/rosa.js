@@ -269,7 +269,7 @@ function neutra(rosa){return {modulo:rosa.modulo,g:rosa.g.map(function(g){if(g.m
 var GIOV=24, SAZIO=94; /* da SAZIO-20 in su un giovane cresce sempre meno, anche quelli dell'utente */
 function ritocca(rosa,sq,rng,giovani,tetto){livella(sq);
   function alto(g){return tetto&&valEsatto(g)>=tetto+.5} /* oltre il tetto (genera): la mossa si annulla */
-  function fermo(g){return giovani&&g.eta<=GIOV}
+  function fermo(g,s){return giovani&&(g.eta<=GIOV||s>0&&g.eta>30)} /* s = verso della mossa: chi ha passato i 30 può calare ma non risale */
   var R=neutra(rosa),mem={},f=migliore(R,0,0,0,mem),e=errori(f,sq),toccati={},blocco={},giro,fughe=0,top=1e9,cop;
   function norma(e){return e[0]*e[0]+e[1]*e[1]+e[2]*e[2]}
   function segna(){var n=norma(e);if(n<top){top=n;cop=R.g.map(function(x){return x.a.slice()})}} /* la mossa a caso può peggiorare: alla fine si torna al punto migliore */
@@ -279,7 +279,7 @@ function ritocca(rosa,sq,rng,giovani,tetto){livella(sq);
     var wa=0,wd=0,mosse=[];f.t.forEach(function(x){wa+=PA[x.p];wd+=PD[x.p]});
     f.t.forEach(function(x){if(fermo(x.g))return;var bl=blocco[x.g.id],tc=toccati[x.g.id],TX=TIPO[x.p],TG=TIPO[x.g.r],OP=OFF[x.p],DP=DFE[x.p],pa=PA[x.p],pd=PD[x.p];for(var j=0;j<8;j++){
       if(TX[j]==="e"||TG[j]==="e")continue;
-      for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=2*j+(s>0?1:0);if(v<1||v>20||bl&&bl[k])continue;
+      for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=2*j+(s>0?1:0);if(fermo(x.g,s)||v<1||v>20||bl&&bl[k])continue;
         var ea=e[0],ed=e[1],eq=e[2];
         if(j===CRT)eq-=s*K_CAR/f.t.length;else{var da=s*2.5*pa*OP[j]/wa,dd=s*2.5*pd*DP[j]/wd;ea-=(da+dd)/COMP+(da-dd)/P2;ed-=(da+dd)/COMP-(da-dd)/P2}
         var n1=ea*ea+ed*ed+eq*eq;
@@ -287,7 +287,7 @@ function ritocca(rosa,sq,rng,giovani,tetto){livella(sq);
       }}});
     if(!mosse.length){ /* bloccati perché ogni ritocco cambia gli undici: una mossa a caso dal punto migliore e si riprova */
       segna();if(n0<.06||fughe++>=(top>.25?40:8))break;torna();var y=f.t[Math.floor(rng()*f.t.length)].g,h=Math.floor(7*rng());
-      if(TIPO[y.r][h]!=="e"&&!fermo(y)){var y0=y.a[h];y.a[h]=lim(y0+(rng()<.5?1:-1),1,20);if(y.a[h]>y0&&alto(y))y.a[h]=y0}blocco={};f=migliore(R,0,0,0,mem);e=errori(f,sq);continue}
+      if(TIPO[y.r][h]!=="e"&&!fermo(y)){var y0=y.a[h];y.a[h]=lim(y0+(rng()<.5?1:-1),1,20);if(y.a[h]>y0&&(alto(y)||fermo(y,1)))y.a[h]=y0}blocco={};f=migliore(R,0,0,0,mem);e=errori(f,sq);continue}
     /* lontano dal bersaglio: mossa a caso tra le utili, per non caricare sempre le stesse caratteristiche; vicino: la migliore */
     var m;
     if(n0>1.5){var mn=Math.min.apply(null,mosse.map(function(q){return q.c}));var l=mosse.filter(function(q){return q.c===mn});m=l[Math.floor(rng()*l.length)]}
@@ -456,7 +456,7 @@ function riallinea(rosa,sq,rng,cambi,giovani){
   /* il resto della distanza, un po' a tutti: +/-1 su alcune caratteristiche a caso */
   for(i=0;i<3;i++){
     e=errori(migliore(neutra(R)),sq);if(Math.abs(e[0])+Math.abs(e[1])<3)break;
-    R.g.forEach(function(g){if(giovani&&g.eta<=GIOV)return;var q=quota(g.r,e[0],e[1])/5;for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"&&rng()<Math.abs(q)%1)g.a[j]=lim(g.a[j]+(q>0?1:-1)*Math.ceil(Math.abs(q)),1,20)});
+    R.g.forEach(function(g){if(giovani&&g.eta<=GIOV)return;var q=quota(g.r,e[0],e[1])/5;if(giovani&&g.eta>30&&q>0)return;for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"&&rng()<Math.abs(q)%1)g.a[j]=lim(g.a[j]+(q>0?1:-1)*Math.ceil(Math.abs(q)),1,20)});
   }
   R.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)}); /* prima dei ritocchi: a pari valore gli undici dipendono dall'ordine */
   var err=ritocca(R,sq,rng,giovani);

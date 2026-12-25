@@ -457,12 +457,12 @@ function mostra(box,D,Az){
     /* modulo che ne risulta: quello indicato dal gioco, altrimenti contato sui reparti dopo il cambio */
     var Q=D.pag&&D.pag[D.mia],mo=q.modulo||null,L=(q.esce&&q.entra?[q]:[]).concat(q.altri||[]);
     if(!mo&&Q){var k=schieramento(Q,D.m),da=mod(k);L.forEach(function(y){if(k[y.esce.p]!==undefined)k[y.esce.p]--;if(k[y.entra.p]!==undefined)k[y.entra.p]++});if(mod(k)!==da)mo={da:da,a:mod(k)}}
-    var t=L.length?"Vuoi fare questo cambio?":"Vuoi cambiare modulo?",x=q.sposta;
+    var t=L.length>1?"Vuoi fare questi cambi?":L.length?"Vuoi fare questo cambio?":"Vuoi cambiare modulo?",x=q.sposta;
     finestra('<h3>'+t+'</h3><p>'+(q.perche?'Motivo: '+esc(q.perche)+'. ':'')+'L\u2019atteggiamento resta '+ATTT[a][0].toLowerCase()+' anche se rifiuti.</p>'
       +L.map(function(y){return '<div class="duo">'+uomo("esce",y.esce)+ico("avanti")+uomo("entra",y.entra)+'</div><p class="riep">'+scarto(y.entra.v-y.esce.v," rispetto a chi esce")+'</p>'}).join("")
       +(x?'<div class="duo" style="grid-template-columns:minmax(0,1fr)">'+uomo("resta",x)+'</div><p class="riep">'+scarto(x.v-x.prima," rispetto a dove gioca adesso ("+x.prima+(RUO[x.da]?" da "+RUO[x.da][1]:"")+")")+'</p>':"")
       +(mo?'<p class="riep">Il modulo passa dal <b>'+esc(mo.da)+'</b> al <b>'+esc(mo.a)+'</b></p>':"")
-      +'<div class="bt"><button data-no>No, lascia così</button><button class="primary" data-si>'+(L.length?"Fai il cambio":"Cambia modulo")+'</button></div>',t)
+      +'<div class="bt"><button data-no>No, lascia così</button><button class="primary" data-si>'+(L.length>1?"Fai i cambi":L.length?"Fai il cambio":"Cambia modulo")+'</button></div>',t)
       .querySelector("[data-si]").onclick=function(){Az.sostituisci(a)};
   }
   /* cambio a mano: si tocca chi esce nell'elenco, poi chi entra tra i panchinari. Prima chi gioca nello stesso reparto, poi il più in forma */

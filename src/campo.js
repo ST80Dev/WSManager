@@ -780,6 +780,16 @@ function inverno(W,LEGHE){
     ["attAbs","difAbs","qualAbs"].forEach(function(k){t[k]+=lim(n[k]-o[k],-3,3)});t.qr=t.qualAbs-(t.attAbs+t.difAbs)/2;giorno(c.R,c.t,diCoppa(W,c.id,W.pr))});
   return mosse;
 }
+/* l'estate non cancella quello che è successo ai giocatori (deciso dall'utente): la forza prevista è solo l'ambizione con cui il club va sul mercato, poi vale la rosa che ha davvero.
+   Si tolgono solo la media della lega (i livelli restano fermi) e il vantaggio che il mercato dà sempre ai più forti: senza, in dieci anni il divario di una lega raddoppia. MASSIMO = scarto più grande ammesso in un'estate */
+var MASSIMO=6;
+function tieni(C){
+  var L={};C.forEach(function(c){var x=Rosa.forzaPiena(c.R);c.g=[x.attAbs-c.t.attAbs,x.difAbs-c.t.difAbs];c.f=(c.t.attAbs+c.t.difAbs)/2;(L[c.id]=L[c.id]||[]).push(c)});
+  for(var id in L){var l=L[id],n=l.length,mf=0,m=[0,0],b=0,v=0;l.forEach(function(c){mf+=c.f/n;m[0]+=c.g[0]/n;m[1]+=c.g[1]/n});
+    l.forEach(function(c){b+=(c.f-mf)*(c.g[0]+c.g[1]-m[0]-m[1])/2;v+=(c.f-mf)*(c.f-mf)});b=v?Math.max(0,b/v):0;
+    l.forEach(function(c){var a=lim(c.g[0]-m[0]-b*(c.f-mf),-MASSIMO,MASSIMO),d=lim(c.g[1]-m[1]-b*(c.f-mf),-MASSIMO,MASSIMO);
+      (c.t===c.t0?[c.t]:[c.t,c.t0]).forEach(function(t){t.attAbs+=a;t.difAbs+=d;t.qualAbs+=(a+d)/2});delete c.g;delete c.f})}
+}
 /* annata nuova, dopo World.prossima: un anno in più, ritiri, giovani e pochi cambi. Chi entra nelle serie riceve una rosa, chi esce la perde */
 var QUOTA_GIOV=.5; /* quanta parte della crescita imprevista dei titolari giovani resta alla squadra: il resto lo pagano i compagni */
 function annata(W,LEGHE){
@@ -789,10 +799,11 @@ function annata(W,LEGHE){
   ogni(function(t,id){var x=rosaDi(W,t.n),r=gen(t),y={};if(x)scarto(y,x.d,RIENTRO);
     if(!x)R[t.n]=nuova(W,LEGHE,id,t);
     else if(t.n===mio)R[t.n]=Rosa.invecchia(x,r,Mercato.sboccio,t.blas===undefined?(t.attAbs+t.difAbs)/2:t.blas,null,M.man&&M.man.gest==="all"?null:Rosa.CORTA,W.seed).rosa;
-    else{var z=Rosa.invecchia(x,r,null,0,x.b===1?null:Mercato.dote,null,W.seed,fattoAnno()),q=QUOTA_GIOV*z.extra;R[t.n]=z.rosa;t.attAbs+=q;t.difAbs+=q;t.qualAbs+=q;if(x.b===1)R[t.n]=Rosa.riallinea(R[t.n],t,r).rosa;else C.push({n:t.n,t:meno(t,y.d),R:R[t.n],id:id,d:y.d})}
+    else{var z=Rosa.invecchia(x,r,null,0,x.b===1?null:Mercato.dote,null,W.seed,fattoAnno()),q=QUOTA_GIOV*z.extra;R[t.n]=z.rosa;t.attAbs+=q;t.difAbs+=q;t.qualAbs+=q;if(x.b===1)R[t.n]=Rosa.riallinea(R[t.n],t,r).rosa;else C.push({n:t.n,t0:t,t:meno(t,y.d),R:R[t.n],id:id,d:y.d})}
     if(y.d)R[t.n].d=y.d;
     t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
   mosse=Mercato.scambi(C,World.gen(W,"mercato"));
+  tieni(C);
   C.forEach(function(c){R[c.n]=Rosa.riallinea(c.R,c.t,World.gen(W,"ritocchi",c.n),0,true).rosa;if(c.d)R[c.n].d=c.d});
   var x=mio&&rosaDi(W,mio);if(x&&x.f&&R[mio]){var I=indice(R[mio]);R[mio].f={m:x.f.m,t:x.f.t.map(function(id){return I[id]?id:""})};if(x.k)R[mio].k=x.k} /* chi resta in panchina ritrova le sue scelte */
   var V=M?lega(W,M.fine&&M.fine.scelta||M.n):{};for(var n in R)if(!V[n])R[n].g.forEach(sana);
