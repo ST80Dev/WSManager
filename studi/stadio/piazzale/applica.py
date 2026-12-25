@@ -43,6 +43,6 @@ r("if(k==='d'&&S.nome.length&&m.top>7)","if(k==='d'&&S.nome.length&&m.top>7&&fas
 r("if(k==='d'&&mt===2){","if(k==='d'&&mt===2&&faseIn()<2){")
 r("if(C.ins!==0&&","if(C.ins!==0&&faseIn()<2&&")
 # distinti rialzati quando davanti ci sono gli edifici: un basamento sotto la tribuna, solo con un anello
-r("return{h,a,out:a[a.length-1].d","if(k==='d'&&l.p&&l.r<2&&S.g0!==1&&faseIn()>1){a[0].D+=7;const U=5.5;a[0].z0+=U;a[0].z1+=U+1.5}return{h,a,out:a[a.length-1].d")
-r("if(g.some(Boolean))G.push({n:{fc:C.fc?(p,t)=>C.fc(p,t,j):undefined},g})}","if(g.some(Boolean))G.push({n:{fc:C.fc?(p,t)=>C.fc(p,t,j):undefined},g})}\n if(G.length===1&&faseIn()>1)V.forEach((p,i)=>{const g=G[0].g[i],u=5.5*Math.max(0,Math.min(1,(p.ny+.1)/.9));if(g){g.z0+=u;g.z1+=u*1.25;g.D+=u*1.1}});")
+r("return{h,a,out:a[a.length-1].d","if(k==='d'&&l.p&&l.r<2&&S.g0!==1&&faseIn()>1){const U=rialzo();a[0].D+=U*1.25;a[0].z0+=U;a[0].z1+=U*1.27}return{h,a,out:a[a.length-1].d")
+r("if(g.some(Boolean))G.push({n:{fc:C.fc?(p,t)=>C.fc(p,t,j):undefined},g})}","if(g.some(Boolean))G.push({n:{fc:C.fc?(p,t)=>C.fc(p,t,j):undefined},g})}\n if(G.length===1&&faseIn()>1)V.forEach((p,i)=>{const g=G[0].g[i],u=rialzo()*Math.max(0,Math.min(1,(p.ny+.1)/.9));if(g){g.z0+=u;g.z1+=u*1.25;g.D+=u*1.1}});")
 open(V,'w').write(s)
