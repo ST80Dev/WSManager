@@ -111,21 +111,31 @@ function gioca(W,s,lim,ora,suo,k,c,r,rg,solo){
   for(;;){
     var x=Campo.prossimo(v,ora(lim)),t=x?Math.max(s.t,Math.min(lim,suo(x.t))):lim,f=Campo.effetti(W,v,(ora(s.t)+ora(t))/2),chi=E.liveAvanti(s,t,r,k[0]*f[0],k[1]*f[1]);
     Campo.gialli(W,v,ora(s.t));if(chi){gol(W,chi,ora(s.t),rg);return chi}if(!x)return"";
-    var q=totale(v);if(Campo.fatto(W,v,x,ora(s.t),q[0]-q[1],v.casa?{h:v.att,a:c}:{h:c,a:v.att},chi0))return"rosso";
+    var q=totale(v);if(Campo.fatto(W,v,x,ora(s.t),q[0]-q[1],v.casa?{h:v.att,a:c}:{h:c,a:v.att},chi0,perStaff(W)))return"rosso";
   }
 }
 function gol(W,chi,t,rg){var v=W.live,e={t:t,k:"gol",c:chi,p:totale(v).join("-")},m=Campo.marcatore(W,v,chi,t,rg);for(var k in m)e[k]=m[k];v.ev.push(e)}
 /* atteggiamento per il prossimo tratto. solo = nessuno a cui chiedere: il cambio che lo accompagna si fa da sé */
-function prendi(W,att,solo){var v=W.live;if(!ATT[att])return;if(solo&&att!==v.att&&tempo(v)>0)Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att);v.att=att}
+/* quello che serve allo staff dell'utente per decidere (Campo.quadro) */
+var pausa_=new WeakMap();
+function perStaff(W){
+  var v=W.live,k=pausa_.get(v);if(k===undefined){var s=v.eu?v.eu.slot||2*v.eu.sett:World.quando(W.leghe[v.id],v.g),p=Agenda.partite(W,W.mio.n).filter(function(x){return !x.fatta&&x.slot>s})[0];k=p?p.slot-s:0;pausa_.set(v,k)}
+  var voti=null,c=v.casa?"h":"a";
+  return {c:c,ATT:ATT,poi:k,linee:W.mio.linee,cpu:function(d,t){return t>1&&t<1+.5/3?"e":sceltaCpu(d,t)},
+    voto:function(id){if(!voti){voti={};var p=Campo.pagella(W,v,c,tempo(v),genCampo(W));if(p)p.g.forEach(function(x){voti[x.id]=x.v.length?x.v[x.v.length-1][1]:null})}return voti[id]===undefined?null:voti[id]}};
+}
+function prendi(W,att,solo){var v=W.live;if(!ATT[att])return;if(solo&&att!==v.att&&tempo(v)>0)Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att,false,perStaff(W));v.att=att}
 /* pagelle fin qui: {h, a}, ognuna null se la squadra non ha una rosa */
 function pagelle(W){var v=W.live;return {h:Campo.pagella(W,v,"h",tempo(v),genCampo(W)),a:Campo.pagella(W,v,"a",tempo(v),genCampo(W))}}
 /* migliore in campo della partita seguita, a gara finita */
 function mom(W){return Campo.mom(W,W.live,genCampo(W))}
 function tempo(v){return v.sup?1+v.sup.t/3:v.st.t}
 /* mossa da proporre all'utente se sceglie att (Campo.proposta): cambio, modulo nuovo o tutti e due; null se non c'è. Non modifica nulla */
-function proposta(W,att){var v=W.live;return v&&ATT[att]&&!finita(W)&&manca(W)!=="rig"?Campo.proposta(W,v,v.casa?"h":"a",tempo(v),att):null}
+function proposta(W,att){var v=W.live;return v&&ATT[att]&&!finita(W)&&manca(W)!=="rig"?Campo.proposta(W,v,v.casa?"h":"a",tempo(v),att,perStaff(W)):null}
+/* il consiglio dello staff in questo momento, atteggiamento compreso (Campo.indirizzo); null se non c'è una partita in corso */
+function indirizzo(W){var v=W.live;return v&&!finita(W)&&manca(W)!=="rig"?Campo.indirizzo(W,v,v.casa?"h":"a",tempo(v),v.att,perStaff(W)):null}
 /* l'utente accetta: atteggiamento e cambio insieme */
-function sostituisci(W,att){if(!proposta(W,att))return false;var v=W.live;Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att,true);v.att=att;return true}
+function sostituisci(W,att){if(!proposta(W,att))return false;var v=W.live;Campo.tattica(W,v,v.casa?"h":"a",tempo(v),att,true,perStaff(W));v.att=att;return true}
 /* chi è in campo e chi può entrare, adesso (Campo.distinta); null senza rosa */
 function campo(W){var v=W.live;return v&&Campo.distinta(W,v,v.casa?"h":"a",tempo(v))}
 function candidati(W,esce){var v=W.live;return v&&Campo.candidati(W,v,v.casa?"h":"a",tempo(v),esce)}
@@ -322,6 +332,6 @@ function controlla(W,LEGHE){
     return null;
   }catch(x){return "carriera incompleta o danneggiata"}
 }
-return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,daIniziare:daIniziare,annulla:annulla,passo:passo,pagelle:pagelle,mom:mom,proposta:proposta,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,candidati:candidati,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,avanti:avanti,deveScegliere:deveScegliere,accetta:accetta,domani:domani,promessa:promessa,rifiuta:rifiuta,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
+return {ATT:ATT,FINE:FINE,minuto:minuto,statistiche:statistiche,trova:trova,obiettivo:obiettivo,scegli:scegli,prossimaPartita:prossimaPartita,inizia:inizia,daIniziare:daIniziare,annulla:annulla,passo:passo,pagelle:pagelle,mom:mom,proposta:proposta,indirizzo:indirizzo,sostituisci:sostituisci,rosa:rosa,schiera:schiera,riordina:riordina,campo:campo,candidati:candidati,cambio:cambio,manca:manca,finita:finita,adesso:adesso,pausa:pausa,totale:totale,passa:passa,rigori:rigori,auto:auto,finoAllaFine:finoAllaFine,chiudi:chiudi,settimana:settimana,avanti:avanti,deveScegliere:deveScegliere,accetta:accetta,domani:domani,promessa:promessa,rifiuta:rifiuta,prossima:prossima,controlla:controlla,aggiorna:aggiorna,sceltaCpu:sceltaCpu};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./finanze.js"):Finanze,typeof module!=="undefined"?require("./affari.js"):Affari,typeof module!=="undefined"?require("./manager.js"):Manager,typeof module!=="undefined"?require("./agenda.js"):Agenda,typeof module!=="undefined"?require("./direttore.js"):Direttore,typeof module!=="undefined"?require("./elo.js"):Elo);
 if(typeof module!=="undefined")module.exports=Carriera;

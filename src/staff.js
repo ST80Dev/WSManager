@@ -1,0 +1,181 @@
+/* Le decisioni dello staff dell'utente: un'unica valutazione per i cambi automatici e per le proposte. Scelte e numeri in docs/ROSE.md, § 6 quater.
+   Ogni mossa (nessun cambio, cambio, cambio di modulo, doppio cambio; adesso o al prossimo controllo) vale i punti attesi della partita, stimati con il modello gol del gioco,
+   meno quanto costa: il cambio che non resta per un infortunio, la fatica portata alla prossima gara, il rischio di farsi male, le linee dell'utente. Tutto in punti di classifica.
+   Non conosce la pagina né il salvataggio: riceve da Campo il quadro della partita (vedi decidi). */
+var Staff=(function(E,Rosa,Stat){
+"use strict";
+var PASSO=.05;      /* quanto è fine il conto del tempo che resta: circa 4 minuti */
+var DOPO=.055;      /* distanza tra un controllo e il successivo, circa 5 minuti */
+var PUNTO=.045;     /* punti di classifica per ogni punto interno di attacco e difesa in una gara intera */
+var MINIMO=.002;    /* sotto questo guadagno un cambio non si fa */
+var ATTESA=.001;       /* aspettare lascia aperte altre scelte: si cambia adesso solo se rimandare di cinque minuti costa più di così */
+var TORNA=.06;      /* chi torna all'atteggiamento normale vuole il modulo di partenza: lo si propone anche se costa fino a tanto */
+var GARE_FERMO=4.5; /* gare saltate in media per un infortunio */
+var N=8;            /* scarto massimo considerato */
+
+/* ---- linee dell'utente ----
+   Ognuna è un peso o un vincolo, quindi si sommano. NOMI PROVVISORI: l'elenco definitivo lo approva l'utente.
+   limita: ogni cambio deve rendere di più · titolari: esce solo chi è molto stanco, o per cambiare modulo · presto: cambi anche nel primo tempo per chi va molto male ·
+   giovani: avanti di 2 entrano i giovani · posto: "mai" | "secondo" (predefinito) | "si" = fuori ruolo · ammoniti: escono prima · riposo: conta di più la prossima gara */
+var PESI={limita:.008, titolari:3, presto:.03, giovani:.03, ammoniti:.015, riposo:4};
+var CONTRASTI=[["limita","giovani"],["limita","riposo"],["titolari","presto"],["titolari","riposo"]];
+/* le coppie incompatibili tra le linee scelte: [[a, b]], vuoto se vanno d'accordo */
+function contrasti(L){return CONTRASTI.filter(function(x){return L&&L[x[0]]&&L[x[1]]})}
+
+function min(o,t){return o.min(t)}
+/* ---- forza nel tempo ----
+   La stanchezza entra in modo lineare in Rosa.forzaDa: basta un conto da riposati e poi si toglie quella di ciascuno */
+function profilo(o,S){
+  var f=o.forza(S),wa=0,wd=0;S.t.forEach(function(x){wa+=Rosa.PA[x[1]];wd+=Rosa.PD[x[1]]});
+  return {a:f[0],d:f[1],m:S.m,l:S.t.filter(function(x){return x[1]!=="P"}).map(function(x){return [Rosa.PA[x[1]]/wa/.3,Rosa.PD[x[1]]/wd/.3,o.I[x[0]],x[2]]})};
+}
+function forzaA(o,p,t,k){
+  var a=p.a,d=p.d,i,x,q;for(i=0;i<p.l.length;i++){x=p.l[i];q=(x[3]<t?o.fiato(x[2],x[3],t):0)-k;a-=x[0]*q;d-=x[1]*q}
+  return [a,d];
+}
+/* i tratti di tempo che restano, uguali per tutte le mosse dello stesso controllo */
+function griglia(o){
+  if(o.G)return o.G;var G=[],n=Math.max(1,Math.ceil((o.fine-o.t)/PASSO)),h=(o.fine-o.t)/n,i;
+  for(i=0;i<n;i++){var t=o.t+(i+.5)*h;G.push({t:t,h:h,k:o.tipico(t)})}
+  /* ritmi base per scarto: [mio, suo] */
+  o.R=[];for(i=-N;i<=N;i++){var r=E.ritmi({lh:o.lm,la:o.ls},Math.max(i,0),Math.max(-i,0),1,1);o.R.push(r)}
+  return o.G=G;
+}
+/* quanto vale finire con lo scarto d */
+function esito(o,d){
+  var x=d+(o.prima||0);
+  if(o.coppa==="secca")return x>0?3:x<0?0:o.pari;
+  if(o.coppa==="andata")return 1.5+1.5*Math.tanh(.62*d);
+  return x>0?3:x===0?1:0;
+}
+/* atteggiamento ipotizzato da qui alla fine: quello scelto finché il risultato non cambia segno, poi normale */
+function mio(o,att,d){return att==="e"||(d>0)===(o.d>0)&&(d<0)===(o.d<0)?att:"e"}
+/* punti attesi con i profili p (fino al tempo ts) e q (dopo), con l'atteggiamento att */
+function punti(o,att,p,q,ts){
+  var G=griglia(o),V=[],i,d,W,k=0;
+  for(d=-N;d<=N;d++)V.push(esito(o,d));
+  if(o.q&&o.fine===1){W=V.slice();for(d=-1;d<=1;d++){if(o.q>0&&d<=0)W[d+N]+=o.q*(V[d+N+1]-V[d+N]);if(o.q<0&&d>=0)W[d+N]-=o.q*(V[d+N-1]-V[d+N])}V=W}
+  for(i=G.length-1;i>=0;i--){
+    var g=G[i],x=q&&g.t>=ts?q:p,f=forzaA(o,x,g.t,g.k),z=o.scontro(x.m),km=Math.exp((f[0]-o.avv[1]+z)/40),ks=Math.exp((o.avv[0]-f[1]-z)/40);
+    W=new Array(2*N+1);
+    for(d=-N;d<=N;d++){
+      var A=o.ATT[mio(o,att,d)],c=o.ATT[o.cpu(d+(o.prima||0),g.t)],r=o.R[d+N],rm=r[0]*km*A[0]*c[1],rs=r[1]*ks*A[1]*c[0],R=rm+rs,e=(1-Math.exp(-R*g.h))/R;
+      k=V[d+N];W[d+N]=k+(d<N?rm*e*(V[d+N+1]-k):0)+(d>-N?rs*e*(V[d+N-1]-k):0);
+    }
+    V=W;
+  }
+  return V[Math.max(-N,Math.min(N,o.d))+N];
+}
+/* ---- la prossima gara ---- */
+/* punti che costa far giocare g da "da" fino alla fine invece di toglierlo adesso: Condizione alla prossima gara e rischio di farsi male.
+   Conta solo ciò che si può ancora risparmiare. Negli infortuni del gioco il rischio è dei titolari */
+function fatica(o,g,da,titolare){
+  var c=Rosa.condizione(g),s=Rosa.sforzo(g),gia=da<o.t?(o.min(o.t)-o.min(da))/Stat.DUR:0,resta=(o.min(o.fine)-o.min(o.t))/Stat.DUR,x=0;
+  if(o.poi>0){x=dopo(g,c-s*(gia+resta),o.poi)-dopo(g,c-s*gia,o.poi)}
+  var m=titolare?Rosa.rischio(g)*resta*GARE_FERMO*3:0; /* 3 = punti di livello tra lui e chi lo sostituisce */
+  return (x*(o.linee.riposo?PESI.riposo:1)+m)*PUNTO*.3;
+}
+/* punti di livello che mancheranno a g, finita la gara con Condizione c, dopo n mezze settimane */
+function dopo(g,c,n){var q={},k;for(k in g)q[k]=g[k];delete q.i;q.c=Math.max(0,Math.min(100,c));var R={g:[q]};for(k=0;k<n&&k<8;k++)Rosa.riposo(R);return Rosa.calo(q)}
+
+/* ---- mosse possibili ----
+   {l: [{i, g, p, m}], S: squadra dopo}: i = posto di chi esce, g = chi entra (assente: si sposta chi c'è), p = reparto, m = modulo nuovo */
+function conti(S){var k={D:0,C:0,A:0};S.t.forEach(function(x){if(x[1]!=="P")k[x[1]]++});return k}
+function sa(o,g,p){return g.r===p||g.r2===p&&o.linee.posto!=="mai"||o.linee.posto==="si"&&g.r!=="P"}
+function puo(o,S,x){return x[1]!=="P"&&!(x[2]>0)} /* chi è entrato non esce, il portiere solo per infortunio o rosso */
+/* livello di oggi di g in quel posto */
+function lv(o,g,p,l){return Rosa.oggi(g,p,l)}
+function uomoPerUomo(o){
+  var c=[];o.S.t.forEach(function(x,i){if(!puo(o,o.S,x))return;var g=o.I[x[0]],v=lv(o,g,x[1],x[3])-o.fiato(g,x[2],o.fine);
+    o.B.forEach(function(b){if(sa(o,b,x[1])&&lv(o,b,x[1],x[3])>v-1)c.push([{i:i,g:b,p:x[1]}])})}); /* chi resterebbe sotto anche al 90' non si guarda */
+  return c;
+}
+/* passaggi a un altro modulo con uno o due uomini, nel verso dell'atteggiamento */
+function diModulo(o){
+  var S=o.S,K=conti(S),M=Rosa.MODULI,c=[],n=K.D+K.C+K.A;if(n<8)return c;
+  o.mete.forEach(function(m){
+    var su=[],giu=[];["D","C","A"].forEach(function(r){for(var j=K[r];j<M[m][r];j++)su.push(r);for(j=M[m][r];j<K[r];j++)giu.push(r)});
+    if(!giu.length||giu.length>2)return;if(n<10)su=su.slice(0,giu.length);if(su.length!==giu.length||S.r<0)return;
+    var passi=giu.map(function(da,j){return uno(da,su[j])});
+    if(passi.length===1)passi[0].forEach(function(x){c.push([con(x,m)])});
+    else passi[0].slice(0,4).forEach(function(x){passi[1].slice(0,4).forEach(function(y){if(x.i===y.i||x.g&&x.g===y.g)return;if(x.g||y.g)c.push([con(x),con(y,m)])})});
+  });
+  function con(x,m){var y={i:x.i,p:x.p};if(x.g)y.g=x.g;if(m)y.m=m;return y}
+  /* chi passa il posto da un reparto all'altro: i migliori scambi */
+  function uno(da,a){var l=[];S.t.forEach(function(x,i){if(x[1]!==da)return;var g=o.I[x[0]],q=lv(o,g,da,x[3])-o.fiato(g,x[2],o.t);
+      if(puo(o,S,x)&&S.r>0)o.B.forEach(function(b){if(sa(o,b,a))l.push({i:i,g:b,p:a,v:lv(o,b,a,x[3])-q})});
+      if(sa(o,g,a))l.push({i:i,p:a,v:lv(o,g,a,x[3])-o.fiato(g,x[2],o.t)-q})});
+    return l.sort(function(x,y){return y.v-x.v}).slice(0,8)}
+  return c;
+}
+/* bonus (+) o costo (-) delle linee per una mossa; null = vietata */
+function linee(o,l){
+  var L=o.linee,b=0,i,x,g,y,modulo=l.some(function(z){return z.m});
+  for(i=0;i<l.length;i++){x=l[i];if(!x.g)continue;y=o.S.t[x.i];g=o.I[y[0]];
+    if(L.limita)b-=PESI.limita;
+    var male=L.presto&&o.voto&&o.voto(g.id)!==null&&o.voto(g.id)<=4;
+    if(o.t<o.META&&!male&&o.S.t.length===11&&!o.chiesto)return null;
+    if(L.titolari&&!modulo&&!male&&o.fiato(g,y[2],o.t)<PESI.titolari)return null;
+    if(male)b+=PESI.presto;
+    if(L.ammoniti&&o.am[g.id])b+=PESI.ammoniti;
+    if(L.giovani&&o.d>=2&&x.g.eta<=21)b+=PESI.giovani}
+  return b;
+}
+/* valore di una mossa in confronto a non fare nulla: {v: adesso, dopo: aspettando il prossimo controllo, S, l} */
+function valuta(o,l){
+  var b=linee(o,l);if(b===null)return null;
+  var S=o.fai(l,o.t),k=l.filter(function(x){return x.g}),c=b;
+  k.forEach(function(x){var y=o.S.t[x.i];c+=fatica(o,o.I[y[0]],y[2],!y[2])-fatica(o,x.g,o.t,false)});
+  if(k.length)c-=scorta(o,o.S.r-k.length)-scorta(o,o.S.r);
+  var v=punti(o,o.att,profilo(o,S))+c-o.base,w=-9;
+  if(!o.chiesto&&o.fine-o.t>DOPO*1.5){var t=o.t+DOPO;w=punti(o,o.att,o.p0,profilo(o,o.fai(l,t)),t)+c*(1-DOPO/(o.fine-o.t))-o.base}
+  return {v:v,dopo:w,l:l,S:S};
+}
+/* quanto si rischia restando con r cambi: la probabilità di averne bisogno di più per infortunio, per quanto costa finire in dieci */
+function scorta(o,r){
+  if(r>2)return 0;if(o.L10===undefined){
+    var s=0;o.S.t.forEach(function(x){if(!x[2])s+=Rosa.rischio(o.I[x[0]])});o.L=s*(o.fine-o.t);
+    var p={a:o.p0.a+40*Math.log(.55),d:o.p0.d-40*Math.log(1.45),m:o.p0.m,l:o.p0.l};o.L10=.5*Math.max(0,o.base-punti(o,o.att,p)); /* a metà del tempo che resta, in media */
+  }
+  var P=0,q=Math.exp(-o.L),k;for(k=0;k<=r;k++){P+=q;q*=o.L/(k+1)}return (1-P)*o.L10;
+}
+function prepara(o){o.linee=o.linee||{};o.G=null;delete o.L10;o.p0=profilo(o,o.S);o.base=punti(o,o.att,o.p0);return o}
+
+/* ---- la decisione ----
+   o = {S, I, B: chi può entrare, t, fine: 1 o 4/3, d: scarto della gara, prima: scarto dell'andata, coppa: ""|"secca"|"andata", lm, ls: ritmi, q: gol decisivo, avv: [attacco, difesa] dell'avversaria adesso,
+        att, ATT, cpu(d,t), scontro(m), forza(S), fai(l,t), fiato(g,da,t), tipico(t), min(t), am: ammoniti, voto(id), poi: mezze settimane fino alla prossima gara,
+        mete: moduli ammessi, linee, tieni: cambi da lasciare, chiesto: proposta all'utente (non si può aspettare)}
+   Restituisce null (nessun cambio) o {l, v, S, perche} */
+function decidi(o){
+  prepara(o);var S=o.S,c=[],r=S.r-(o.tieni||0);
+  if(r>0)c=uomoPerUomo(o);
+  if(o.mete&&o.mete.length)c=c.concat(diModulo(o).filter(function(l){return l.filter(function(x){return x.g}).length<=r}));
+  var z=[];c.forEach(function(l){var x=valuta(o,l);if(x)z.push(x)});if(!z.length)return null;
+  z.sort(function(a,b){return Math.max(b.v,b.dopo)-Math.max(a.v,a.dopo)});
+  /* i cambi rimasti vanno agli uomini dove servono di più: chi viene dopo in graduatoria non li consuma */
+  var posti={},n=0,b=null;
+  z.forEach(function(x){var i=x.l[0].i;if(!x.l[0].m&&!posti[i]){posti[i]=1;n++}x.n=x.l[0].m||x.l.length>1?0:n;});
+  z.forEach(function(x){if(x.n>Math.max(1,r)||x.v<MINIMO||!o.chiesto&&x.v<=x.dopo+ATTESA)return;if(!b||x.v>b.v)b=x});
+  if(o.chiesto&&o.att==="e"&&o.mete&&o.mete.length){var u=z.filter(function(x){return x.l[x.l.length-1].m}).sort(function(x,y){return y.v-x.v})[0];if(u&&u.v>-TORNA)b=u}
+  if(!b)return null;
+  /* il doppio cambio: il secondo si valuta insieme al primo */
+  if(o.chiesto&&b.l.length===1&&b.l[0].g&&r>1){
+    z.slice(0,12).forEach(function(y){if(y.l.length>1||y.l[0].m||!y.l[0].g||y.l[0].i===b.l[0].i||y.l[0].g===b.l[0].g||b.due)return;
+      var x=valuta(o,[b.l[0],y.l[0]]);if(x&&x.v>b.v+3*MINIMO){x.due=1;b=x}})}
+  b.perche=perche(o,b);return b;
+}
+/* il motivo principale, in poche parole */
+function perche(o,b){
+  var x=b.l[b.l.length-1],y=o.S.t[x.i],g=o.I[y[0]],v;
+  if(b.l.some(function(z){return z.m})){v=Rosa.INDOLE[b.S.m]-Rosa.INDOLE[o.S.m];return v>0?(o.d<0?"serve un gol":"per vincerla"):v<0?(o.d>0?"proteggere il vantaggio":o.d===0?"tenere il pari":"limitare i danni"):"riequilibrare"}
+  var L=o.linee;if(L.presto&&o.voto&&o.voto(g.id)!==null&&o.voto(g.id)<=4)return "sta andando male";
+  if(o.fiato(g,y[2],o.t)>=1.5)return "stanco";
+  if(Rosa.calo(g)>=1)return "poco riposato";
+  if(L.giovani&&o.d>=2&&x.g.eta<=21)return "spazio a un giovane";
+  if(L.ammoniti&&o.am[g.id])return "ammonito";
+  if(lv(o,x.g,x.p,y[3])-lv(o,g,y[1],y[3])+o.fiato(g,y[2],o.t)>0)return "chi entra rende di più";
+  return "riposa per la prossima";
+}
+return {decidi:decidi,punti:function(o,att){prepara(o);return punti(o,att,o.p0)},contrasti:contrasti,CONTRASTI:CONTRASTI,PESI:PESI,config:function(o){if("ATTESA" in o)ATTESA=o.ATTESA;if("MINIMO" in o)MINIMO=o.MINIMO}};
+})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat);
+if(typeof module!=="undefined")module.exports=Staff;

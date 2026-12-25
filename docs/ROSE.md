@@ -215,6 +215,30 @@ Richieste dall'utente (dicembre 2026): automatiche, con criteri coerenti; quando
 - **Coppe**: chi le gioca perde in media 0,2 punti interni in più degli altri e fa 0,4 punti in meno in campionato, dentro l'errore (±0,4). La stanchezza da coppe esiste ma pesa poco.
 - I **club esteri senza rosa** ricevono lo scarto medio delle squadre con rosa (circa −2,6), altrimenti nelle coppe partirebbero avvantaggiati.
 
+### Lo staff dell'utente (25 dicembre 2026, chiesto dall'utente)
+
+File `src/staff.js`; `Campo.quadro` gli prepara la partita, `Carriera.perStaff` i dati di carriera. Vale solo per la squadra dell'utente: quelle del computer usano ancora i cambi ordinari e tattici descritti sopra.
+
+- **Un solo giudizio** per cambi automatici e proposte. Ogni mossa (nessun cambio, cambio, modulo, doppio cambio) vale i punti di classifica attesi, calcolati sul modello gol del gioco con punteggio, tempo che resta, forza delle due squadre minuto per minuto, uomini in campo e atteggiamenti. In coppa contano il passaggio del turno e l'andata.
+- **Costi**, sempre in punti: restare senza cambi se qualcuno si fa male, Condizione alla prossima gara, rischio di infortunio di chi resta. Il giallo non pesa, perché nel gioco non cambia la partita.
+- **Aspettare**: lo staff ci pensa ogni 5 minuti dalla ripresa e cambia solo se rimandare costa più di `ATTESA`. Prima dell'intervallo solo in dieci. A chi segue la partita resta un cambio fino al terzo momento.
+- **Proposte**: solo mosse che rendono, nel verso dell'atteggiamento scelto; se non ce ne sono, nessuna. Eccezione: tornando all'atteggiamento normale si propone il modulo di partenza anche se costa un po' (`TORNA`). `perche` dà il motivo, `guadagno` i punti; la pagina non li mostra ancora. `Carriera.indirizzo(W)` consiglia anche l'atteggiamento; non è ancora usato.
+- **Linee dell'utente** (`W.mio.linee`): pesi (`PESI`) o vincoli della stessa funzione, quindi si sommano; `Staff.contrasti` elenca le coppie incompatibili. Nomi ed elenco provvisori, in attesa dell'approvazione dell'utente: nessuna schermata le imposta.
+- **Limite**: lo staff conosce i ritmi di gol veri della partita, compresa la giornata estratta all'inizio, che l'utente non vede.
+
+Misure (`studi/staff/giro.sh`, punti a stagione, ± un errore standard; Inter, Torino, Lecce, Palermo). "Accoppiate" = stessi gol possibili per i due staff, quindi molto meno rumore.
+
+| Confronto | Punti |
+|---|---|
+| Staff nuovo contro quello di prima, motore vero, 70.000 gare | +0,7 ± 0,2 |
+| Lo stesso, gare accoppiate, due gruppi di carriere | +0,5 ± 0,1 e +1,2 ± 0,2 |
+| Nessun cambio ordinario contro lo staff di prima (accoppiate) | −1,5 ± 0,1 |
+| Accettare le proposte: staff di prima / nuovo (accoppiate, prima di introdurre `ATTESA`) | +0,4 ± 0,1 / +0,8 ± 0,2 |
+| Atteggiamento scelto dallo staff contro attaccare se sotto e difendere se avanti dal 60' (accoppiate) | +2,1 ± 0,4 |
+| Linee, costo: limita −0,7 ± 0,2; titolari −0,5 ± 0,2; le altre dentro l'errore | |
+
+Cambi a gara 3,3 invece di 4,7: quelli in più non rendevano. Il risparmio di fatica per la gara dopo entra nel conto ma non è stato misurato su stagioni intere.
+
 ## 6 quinquies. Squadre vicine e lontane (23 dicembre 2026, chiesto dall'utente)
 
 Prima ogni settimana si calcolavano formazione, cambi e stanchezza di tutte le 682 squadre: oltre il 90% del tempo. Ora:
