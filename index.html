@@ -2315,7 +2315,7 @@ dtesta:["{d} anticipa {n} di testa","{d} svetta e allontana","{d} toglie il pall
 dlont:["{d} ci mette il corpo e devia sul fondo","{d} esce in tempo e mura {n}","Il tiro di {n} sbatte su {d}","{d} si butta e respinge la conclusione","{d} ci mette la testa e ferma il pallone"],
 /* ---- grida ---- */
 urlo:["GOOOL!","RETE!","GOL!","È GOL!","GOL GOL GOL!","ECCOLO!"],gelo:["Gol {s}.","Rete {s}.","Gol subìto.","Segna {s}."],
-par:["PARATA!","RESPINTA!","CHE PARATA!","SALVA TUTTO!","NIENTE DA FARE!"],fuo:["NIENTE!","SFUMATO!","NO!","CHE OCCASIONE!","PECCATO!"],fud:["NIENTE!","MURATO!","CHE INTERVENTO!","RESPINTO!","CHE CHIUSURA!"],fuoa:["PERICOLO SCAMPATO!","SALVI!","CHE BRIVIDO!","NIENTE!","PASSATA!"],
+par:["PARATA!","RESPINTA!","CHE PARATA!","SALVATAGGIO!","NIENTE DA FARE!"],fuo:["NIENTE!","SFUMATO!","NO!","CHE OCCASIONE!","PECCATO!"],fud:["NIENTE!","MURATO!","CHE INTERVENTO!","RESPINTO!","CHE CHIUSURA!","SALVATAGGIO!"],fuoa:["PERICOLO SCAMPATO!","FUORI!","CHE BRIVIDO!","NIENTE!","PASSATA!"],
 /* ---- cartellini e infortuni ---- */
 ros1:["Entrata durissima di {n} a centrocampo…","{n} arriva in netto ritardo sull'avversario…","{n} perde la testa e reagisce…","{n} entra a piedi uniti…","{n} ferma {d} lanciato a rete…","Gioco fermo, {n} a muso duro con {d}…","{n} alza troppo il gomito nel contrasto…"],
 ros1b:["{n}, già ammonito, trattiene {d}…","Altro fallo di {n}, che ha già un giallo…","{n} ferma la ripartenza, ed è già ammonito…"],
@@ -2373,7 +2373,7 @@ function scrivi(t,N){
   return t.replace(/(^|[.!] )([a-zà-ù])/g,function(q,p,c){return p+c.toUpperCase()});
 }
 /* il grido prima dell'esito. Non deve dire la stessa cosa della frase che segue («RESPINTA! … respinge», segnalato dall'utente): si scartano i gridi con una parola in comune. Se la frase è già un'esclamazione («Traversa! …») basta quella */
-var STESSE=[/\bpar(a|at[ao]|are)\b/i,/respin/i,/\bsalv/i,/\bgol\b/i,/\brete\b/i,/\bsegna/i,/\bmur[ao]/i,/chiu[ds]/i,/scampat|pericolo/i];
+var STESSE=[/\bpar(a|at[ao]|are)\b/i,/respin/i,/\bsalv/i,/\bgol\b/i,/\brete\b/i,/\bsegna/i,/\bmur[ao]/i,/chiu[ds]/i,/scampat|pericolo/i,/\bfuori\b/i];
 function grido(ur,fr,N){
   if(ur!=="urlo"&&ur!=="gelo"&&/^[^ ]{3,12}!/.test(fr))return fr;
   var l=F[ur].filter(function(t){return !STESSE.some(function(r){return r.test(t)&&r.test(fr)})});if(!l.length)return fr;
@@ -2937,13 +2937,13 @@ function mostra(box,D,Az){
   disegna(D.da,true);scelte(true);
   var passo=lungo?8000/(D.m-D.da):VEL,m=D.da,prima=null,ultimo=Math.floor(m),fermi=0,letto=0,scena=null;
   /* tempo minimo di lettura di una riga di passaggio (chiesto dall'utente): finché non è passato niente la sostituisce, e se serve l'orologio aspetta */
-  function lettura(t){return Math.max(2600,1200+60*t.replace(/<[^>]*>/g,"").length)}
+  function lettura(t){return Math.max(2200,1000+50*t.replace(/<[^>]*>/g,"").length)}
   letto=lettura(detto.t);
-  /* tempo di una battuta: lettura comoda (60 ms a lettera), un respiro in più prima dell'esito; l'esito resta quasi due secondi più delle altre battute, e ancora di più se subito dopo c'è un'altra azione: i suoni non si accavallano */
+  /* tempo di una battuta: lettura comoda (50 ms a lettera), un respiro in più prima dell'esito; l'esito resta quasi due secondi più delle altre battute, e ancora di più se subito dopo c'è un'altra azione: i suoni non si accavallano */
   function durataB(x,i){
-    if(lungo)return 2000;var l=60*x.passi[i].replace(/<[^>]*>/g,"").length,n=x.passi.length;
-    if(i<n-1)return 1000+l+(i===n-2?800:0);
-    return 4300+l+(coda.some(function(y){return y.passi&&y.m-x.m<7})?2000:0);
+    if(lungo)return 2000;var l=50*x.passi[i].replace(/<[^>]*>/g,"").length,n=x.passi.length;
+    if(i<n-1)return 900+l+(i===n-2?700:0);
+    return 3700+l+(coda.some(function(y){return y.passi&&y.m-x.m<7})?2000:0);
   }
   function battuta(){
     /* nei rigori prima il fallo, poi il fischio, e l'attesa del pubblico comincia dopo il fischio */
