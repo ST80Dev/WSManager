@@ -8,6 +8,8 @@ var MIN=2500,OGNI=4,RESTA=.75;
 var VX=[9,18,30,42,58,66,74,82,88,92,96,100,104],VY=[2.5e3,4e3,25e3,150e3,1.2e6,4e6,13e6,42e6,85e6,112e6,134e6,150e6,160e6].map(Math.log);
 var GIOV=[[17,19,21,23,25,26],[6,4.5,3,1.5,.5,0]];                              /* punti in più ai giovani */
 var CALO=[[28,29,30,31,32,33,34,35,37,39],[1,.97,.93,.87,.8,.74,.55,.37,.18,.1]]; /* calo per età, portieri tre anni dopo */
+var CALOC=[1,.97,.93,.9,.87,.83,.72,.58,.38,.22]; /* lo stesso per i campioni: da 80 in su il cartellino regge di più (chiesto dall'utente) */
+function campione(v){return lim((v-70)/10,0,1)}
 var RUOLO={P:.65,D:.88,C:1,A:1};
 /* attese per ruolo: MoM per presenza, media voto, deviazione tra giocatori */
 var ATT={P:[.0315,6.26,.35],D:[.0176,6.31,.31],C:[.0391,6.41,.36],A:[.0702,6.18,.48]};
@@ -35,7 +37,7 @@ function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-
 var MODA=.45,LIMITE=Math.log(1.25);
 function euro(g,forma){
   var a=Rosa.AMPV(g.v)/6,e=g.r==="P"&&g.eta>28?Math.max(28,g.eta-3):g.eta,v=stima(g).x+a*linea(g.eta,GIOV[0],GIOV[1]),b=linea(v,VX,VY),m=linea(v+a*punti(g,forma),VX,VY)-b;
-  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*linea(e,CALO[0],CALO[1])*RUOLO[g.r]*(g.z?.35:1)*(g.vv?linea((g.h?g.h[0]:0)+(g.s?g.s[0]:0),[0,12],[.35,1]):1)); /* g.vv: promosso dal vivaio dall'utente, prezzo pieno solo dopo 12 presenze, se no converrebbe promuovere per rivendere. g.z: ha annunciato il ritiro */
+  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*(linea(e,CALO[0],CALO[1])+(linea(e,CALO[0],CALOC)-linea(e,CALO[0],CALO[1]))*campione(v))*RUOLO[g.r]*(g.z?.35:1)*(g.vv?linea((g.h?g.h[0]:0)+(g.s?g.s[0]:0),[0,12],[.35,1]):1)); /* g.vv: promosso dal vivaio dall'utente, prezzo pieno solo dopo 12 presenze, se no converrebbe promuovere per rivendere. g.z: ha annunciato il ritiro */
 }
 /* due cifre significative, tre da 100 in su: 5,8 milioni, 120 mila */
 function tondo(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10+1e-9)-1);return Math.round(x/p)*p}
@@ -65,11 +67,15 @@ function passato(rosa,t,rng,reale){
     if(reale)while(g.v>=85&&fama(g)<Math.min(4,(g.v-81)/3)){g.h[1]+=2;g.h[4]++}}); /* i campioni veri sono già famosi: 85 = +1,3, da 93 in su +4 */
   return rosa;
 }
-/* quanto cresce un giovane (fino a 23 anni) della squadra dell'utente: riuscita nascosta x minuti x rendimento. Un quarto non sboccia, un quarto sboccia molto.
-   La riuscita viene dall'id, quindi non cambia mai e non occupa posto nel salvataggio */
+/* quanto cresce un giovane (fino a 23 anni) della squadra dell'utente: riuscita nascosta x minuti x rendimento. La riuscita è un talento fisso (un quarto basso, un quarto alto) ma non basta:
+   ogni anno il ragazzo può regredire, restare fermo, crescere o esplodere, e il talento sposta solo le probabilità (chiesto dall'utente il 25 dicembre 2026: con la crescita costante comprare giovani rendeva sempre).
+   Tutto viene da id ed età, quindi non cambia ricaricando e non occupa posto nel salvataggio */
 function riuscita(id){var u=sorte(id);return u<.25?.15:u<.75?1:1.8}
-function dote(g){return riuscita(g.id)/.9875} /* solo il talento, media 1: per le squadre del computer */
-function sboccio(g){var s=g.s||[0,0,0,0,0],q=Math.min(1,s[0]/25);return riuscita(g.id)*(.35+.95*q)*lim(1+.25*resa(g.r,s[0],s[1],s[4]||0,8),.6,1.5)}
+var ANNO=[[.25,.65,.96],[.15,.5,.88],[.08,.35,.77]],ESITO=[-1,0,.95,3.6],MEDIA=.656; /* per talento: soglie tra i quattro esiti. MEDIA = crescita media */
+function stagione(g){var r=riuscita(g.id),p=ANNO[r<.5?0:r>1.4?2:1],u=sorte(g.id+"s"+g.eta),i=0;while(i<3&&u>=p[i])i++;return ESITO[i]}
+function dote(g){return 1+stagione(g)-MEDIA} /* media 1: per le squadre del computer */
+/* giocare aiuta sempre: fa crescere di più e limita il regresso */
+function sboccio(g){var s=g.s||[0,0,0,0,0],q=Math.min(1,s[0]/25);var x=stagione(g);return x<0?x*(1.35-.55*q):x*(.35+.95*q)*lim(1+.25*resa(g.r,s[0],s[1],s[4]||0,8),.6,1.5)}
 /* ---- mercato tra le squadre del computer, a inizio stagione e a metà anno (inverno: da 0 a 2 cambi per club, 3 per chi va molto peggio o molto meglio del previsto; gli infortunati restano) ----
    C = [{n, t: squadra con la forza nuova, R: rosa già invecchiata, id: lega}], senza la squadra dell'utente e le squadre B. Cambia le rose e restituisce i passaggi [{g, da, a}].
    Ogni club lascia andare da 2 a 5 giocatori e per ognuno cerca un sostituto nello stesso ruolo tra quelli lasciati dagli altri: nessuno viene inventato e nessuno sparisce.
@@ -106,6 +112,6 @@ function scambi(C,rng,inverno){
 function scrivi(x){return x>=1e6?(x/1e6).toFixed(x<1e7&&x%1e6?1:0).replace(".",",")+" mln":x>=1e4?Math.round(x/1e3)+" mila":String(Math.round(x)).replace(/(\d)(\d{3})$/,"$1.$2")}
 /* euro per la sola bravura v, senza età, ruolo, fama e forma: base degli stipendi (finanze.js) */
 function base(v){return Math.exp(linea(v,VX,VY))}
-return {base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,scalino:scalino,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
+return {campione:campione,base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,scalino:scalino,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./rosa.js"):Rosa);
 if(typeof module!=="undefined")module.exports=Mercato;
