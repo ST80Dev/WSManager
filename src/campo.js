@@ -375,8 +375,8 @@ function proposta(W,v,c,t,att){
   var S=v.campo&&v.campo[c];if(!S)return null;var rosa=rosaGara(W,S.n),I=indice(rosa),x=tattico(rosa,I,S,t,att,true,ammoniti(v,c));if(!x)return null;
   var y=S.t[x.i],e=I[y[0]],o={};
   var T=copia(S),ora=uomo(W,I,S,y,t);esegui(I,T,x,t);
-  if(x.g){o.esce=ora;o.entra=uomo(I,T,trovaPosto(T,x.g.id),t)}
-  else{o.sposta=uomo(I,T,trovaPosto(T,e.id),t);o.sposta.da=y[1];o.sposta.prima=ora.v}
+  if(x.g){o.esce=ora;o.entra=uomo(W,I,T,trovaPosto(T,x.g.id),t)}
+  else{o.sposta=uomo(W,I,T,trovaPosto(T,e.id),t);o.sposta.da=y[1];o.sposta.prima=ora.v}
   if(x.p!==y[1])o.modulo={da:assetto(S),a:assetto(T)};return o; /* in dieci sono gli uomini veri, per esempio 4-3-2 */
 }
 function tattica(W,v,c,t,att,chiesto){
