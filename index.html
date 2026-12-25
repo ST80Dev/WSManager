@@ -3228,7 +3228,7 @@ var Stadi={
 /* Finanze e stadio della squadra dell'utente. Regole e decisioni in docs/FINANZE.md. Nessun accesso alla pagina.
    Stato in W.mio.fin: {ver: 2, n: squadra, s: settimane già contate, cassa, T: tifosi, f: andamento da -1 a 1, l: {lato: {p: posti, s: sedili, c: copertura, r: anelli}},
    x: {bar, luc, cam, spg, tab, neg, sui, tet: livelli}, pr: {fascia: prezzo}, lav: [{k: lato o "x", v: che cosa, q: quanto, r: settimane che mancano}], pre: {r: rata, n: settimane che mancano, c: capitale, t: durata} o null,
-   spb: sponsor annui senza tabellone, gia: {spo, tv} già incassati dal club prima dell'arrivo dell'utente, tp: {p, n} posto dell'anno prima per i diritti TV, sce: 1 dopo una retrocessione, er: posti di troppo ereditati, pz: [spettatori, posti] delle gare in casa della stagione,
+   spb: sponsor annui senza tabellone, gia: {spo, tv} già incassati dal club prima dell'arrivo dell'utente, tp: {p, n} posto dell'anno prima per i diritti TV, sce: 1 dopo una retrocessione, 2 dopo una promozione, er: posti di troppo ereditati, pz: [spettatori, posti] delle gare in casa della stagione,
    da: settimana di arrivo nel club, sr: stagioni di fila chiuse con la cassa sotto zero, der: 1 se la stagione è in deroga dai requisiti, ng: gare in casa viste (stringe la stima dei tifosi), sa: 1 tra fine stagione e annata nuova se promossa,
    mov: {voce: totale della stagione}, prec: mov dell'anno prima, ult: ultima gara in casa, ap: cassa a inizio stagione}.
    Non tocca i risultati: usa numeri casuali con chiavi proprie */
@@ -3276,7 +3276,7 @@ var SPL=[-26,-16,14,24,35,48,60,75,85],SPV=[1.5e4,1.5e4,9.2e4,4.1e5,9.4e5,4.1e6,
 /* tetto = 1: oltre STACCO punti sopra il livello della lega il blasone non conta più. Serve per la crescita: chi domina un campionato piccolo o medio ha già raccolto quasi tutto quello che quel mercato può dare */
 var STACCO=14;
 function mercatoSpo(L,t,tetto){var i=0,x=lim(L.level,SKL[0],SKL[4]);while(x>SKL[i+1])i++;return log(L.level,SPL,SPV)*Math.exp((SPK[i]+(SPK[i+1]-SPK[i])*(x-SKL[i])/(SKL[i+1]-SKL[i]))*(tetto?Math.min(STACCO,blas(t)-L.level):blas(t)-L.level))}
-/* stipendio annuo di un giocatore: dipende da bravura ed età, non dal prezzo. Dopo una retrocessione scende verso il livello della serie, ma mai sotto il 60% */
+/* stipendio annuo di un giocatore: dipende da bravura ed età, non dal prezzo. Dopo una retrocessione (sce = 1) scende verso il livello della serie, ma mai sotto il 60%; dopo una promozione (sce = 2) chi resta chiede un aumento: fino al 30%, ma non oltre lo stipendio tipico della nuova serie (chiesto dall'utente) */
 /* v = valore a 27 anni in euro, PAGQ = quota che ne prende in un anno: quasi gratis tra i dilettanti, mai sopra l'80% (corretto il 24 dicembre 2026: tra 35 e 50 di overall superava il valore). Da 3,4 milioni in su 0,97 x milioni^0,65 */
 var PAGX=[1e3,3.4e3,1.2e4,2.1e4,5.3e4,1.1e5,4.2e5,8e5,1.6e6,3.4e6],PAGQ=[.2,.28,.38,.42,.64,.8,.8,.8,.76,.632];
 function paga(v){return v>=3.4e6?.97e6*Math.pow(v/1e6,.65):v*log(v,PAGX,PAGQ)}
@@ -3286,7 +3286,8 @@ var ETAX=[19,21,23,25,27,29,32,34,36,38],ETAY=[.75,.81,.86,.92,.98,1.05,1.05,.94
 var ANZX=[32,35],ANZY=[1.05,1.13];
 function eta(g,v){if(g.eta===undefined)return 1;var e=g.r==="P"?g.eta-3:g.eta,x=log(e,ETAX,ETAY);return e<=32?x:x+(log(e,ANZX,ANZY)-x)*mercato().campione(v===undefined?g.v:v)}
 /* per sola bravura */
-function stipendio(g,L,sce){var x=paga(mercato().base(g.v));return sce?Math.max(.6*x,Math.min(x,1.5*paga(mercato().base(LEV(L))))):x}
+function stipendio(g,L,sce){var x=paga(mercato().base(g.v));if(!sce)return x;var t=paga(mercato().base(LEV(L)));return sce===2?Math.max(x,Math.min(AUMENTO*x,t)):Math.max(.6*x,Math.min(x,1.5*t))}
+var AUMENTO=1.3;
 function LEV(L){return ROSA().LIV(L.level)}
 function MAN(){return Manager}
 function ROSA(){return Rosa}
@@ -3532,7 +3533,7 @@ function chiudi(W,LEGHE,fine,meglio){
   var x=fine.camp?1:quotaPremio(p,n);if(fine.sale)x=Math.max(x,.8);
   muovi(F,"pre",x*Z);muovi(F,"spo",rata(L,F,fine.scende?0:fine.camp||fine.sale?Math.max(1,merito(W,p,n)):merito(W,p,n)));F.sr=F.cassa<0?(F.sr||0)+1:0;F.tp={p:fine.sale?n:fine.scende?1:p,n:n};
   var t=.2*(meglio-.5)+(fine.sale?.2:0)-(fine.scende?.12:0)+(p===1?.06:0)+(v?.03:0),e=fine.eu;if(e)t+=e.v&&e.t==="FI"?.12:{FI:.08,SF:.06,QF:.04,OT:.03,FC:.02,GI:.02}[e.t]||0;
-  F.T=Math.max(60,Math.round(F.T*(1+Math.min(fine.sale?.2:.12,t))));F.spb=Math.round(F.spb*(1+cresce(F,mercatoSpo(L,q.t,1),lim(.5*t,-.08*(1-alto(L)),.1)))*(fine.scende?.75:fine.sale?1.2:1));if(fine.sale||fine.scende)F.sce=fine.scende?1:0;F.sa=fine.sale?1:0;
+  F.T=Math.max(60,Math.round(F.T*(1+Math.min(fine.sale?.2:.12,t))));F.spb=Math.round(F.spb*(1+cresce(F,mercatoSpo(L,q.t,1),lim(.5*t,-.08*(1-alto(L)),.1)))*(fine.scende?.75:fine.sale?1.2:1));if(fine.sale||fine.scende)F.sce=fine.scende?1:2;F.sa=fine.sale?1:0;
 }
 /* annata nuova, dopo World.prossima */
 function annata(W,LEGHE){
@@ -3544,7 +3545,7 @@ function controlla(W){
   var F=W.mio&&W.mio.fin;if(!F)return null;
   function int(x,a,b){return typeof x==="number"&&x===Math.floor(x)&&x>=a&&x<=b}function soldi(x){return int(x,-1e13,1e13)}
   function voci(m){return !!m&&typeof m==="object"&&Object.keys(m).every(function(k){return VOCI.some(function(v){return v[0]===k})&&soldi(m[k])})}
-  try{var ok=F.ver===2&&F.n===W.mio.n&&soldi(F.spb)&&F.spb>=0&&int(F.sce,0,1)&&!!F.tp&&int(F.tp.p,1,60)&&int(F.tp.n,1,60)&&(F.gia===undefined||soldi(F.gia.spo)&&soldi(F.gia.tv))&&int(F.s,0,World.SETT)&&soldi(F.cassa)&&soldi(F.ap)&&int(F.T,0,1e8)&&(F.pz===undefined||F.pz.length===2&&F.pz.every(function(x){return int(x,0,1e9)}))&&(F.er===undefined||int(F.er,0,1e5))&&typeof F.f==="number"&&Math.abs(F.f)<=1&&voci(F.mov)&&(F.prec===null||voci(F.prec))
+  try{var ok=F.ver===2&&F.n===W.mio.n&&soldi(F.spb)&&F.spb>=0&&int(F.sce,0,2)&&!!F.tp&&int(F.tp.p,1,60)&&int(F.tp.n,1,60)&&(F.gia===undefined||soldi(F.gia.spo)&&soldi(F.gia.tv))&&int(F.s,0,World.SETT)&&soldi(F.cassa)&&soldi(F.ap)&&int(F.T,0,1e8)&&(F.pz===undefined||F.pz.length===2&&F.pz.every(function(x){return int(x,0,1e9)}))&&(F.er===undefined||int(F.er,0,1e5))&&typeof F.f==="number"&&Math.abs(F.f)<=1&&voci(F.mov)&&(F.prec===null||voci(F.prec))
     &&ORD.every(function(k){var l=F.l[k],m=0;for(var i=0;i<l.r;i++)m+=LATI[k].m[i];return int(l.r,1,LATI[k].m.length)&&int(l.p,0,m)&&int(l.s,0,1)&&int(l.c,0,1)})&&Object.keys(EXTRA).every(function(k){return int(F.x[k],EXTRA[k].min,EXTRA[k].max)})
     &&ORF.every(function(b){return int(F.pr[b],1,2000)})&&F.lav.length<=12&&int(F.der,0,1)&&int(F.ng,0,20)&&(F.da===undefined||int(F.da,0,World.SETT))&&(F.sr===undefined||int(F.sr,0,50))&&(F.sa===undefined||int(F.sa,0,1))&&F.lav.every(function(x){return int(x.r,1,16)&&int(x.q,1,9000)&&(x.k==="x"?!!EXTRA[x.v]:!!LATI[x.k]&&/^[pscr]$/.test(x.v))})
     &&(F.pre===null||int(F.pre.r,1,1e12)&&int(F.pre.n,1,100)&&(F.pre.c===undefined||int(F.pre.c,1,1e12)&&int(F.pre.t,F.pre.n,100)))&&(F.ult===null||["sp","big","neg","s"].every(function(k){return int(F.ult[k],0,1e10)})&&typeof F.ult.av==="string"&&F.ult.av.length<60&&(F.ult.af===undefined||F.ult.af===1)&&(F.ult.v===undefined||ORF.every(function(b){return int(F.ult.v[b],0,1e6)&&int(F.ult.p[b],0,1e6)})));
