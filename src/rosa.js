@@ -266,7 +266,7 @@ function errori(f,sq){var x=forzaDa(f);return [sq.attAbs-x.attAbs,sq.difAbs-x.di
 function neutra(rosa){return {modulo:rosa.modulo,g:rosa.g.map(function(g){if(g.m===50&&g.c===undefined)return g;var c={};for(var k in g)c[k]=g[k];c.m=50;delete c.c;return c})}}
 /* ritocchi di +/-1 sui titolari finché la formazione migliore dà la forza voluta. a[] è condiviso con i giocatori veri. */
 /* giovani = vero: chi non ha più di GIOV anni non viene toccato, la sua crescita è sua. Se la squadra deve salire o scendere cambiano gli altri */
-var GIOV=24, SAZIO=94; /* da SAZIO-20 in su un giovane del computer cresce sempre meno: i ritocchi non lo frenano più */
+var GIOV=24, SAZIO=94; /* da SAZIO-20 in su un giovane cresce sempre meno, anche quelli dell'utente */
 function ritocca(rosa,sq,rng,giovani,tetto){livella(sq);
   function alto(g){return tetto&&valEsatto(g)>=tetto+.5} /* oltre il tetto (genera): la mossa si annulla */
   function fermo(g){return giovani&&g.eta<=GIOV}
@@ -392,7 +392,7 @@ function invecchia(rosa,rng,sboccio,vivaio,dote,corta){var extra=0;livella(forza
     var g=copia(g0);g.eta++;g.m=Math.round(50+(g.m-50)*0.5);
     var e=logorio(g);
     if(B?rng()<(g.eta>=25?1:g.eta>=23?.6:0):rosa.z?g.z:rng()<ritiro(e,g0.v)){via.push(g0);return} /* nelle squadre B chi cresce va altrove */
-    var v0=valEsatto(g0),caso=2.2*gauss(rng),suo=dote&&g.eta<=GIOV,k=g.eta>GIOV?1:sboccio?sboccio(g0):dote?dote(g0)*lim((SAZIO-v0)/20,.1,1):1,d=SC(v0)*(curva(e)*k-(sboccio?LOGORIO:0)+caso)+(sboccio||suo?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-10.5*S1-v0,-10,10)); /* le riserve restano a distanza costante */
+    var v0=valEsatto(g0),caso=2.2*gauss(rng),suo=dote&&g.eta<=GIOV,k=g.eta>GIOV?1:sboccio||dote?(sboccio||dote)(g0)*lim((SAZIO-v0)/20,.1,1):1,d=SC(v0)*(curva(e)*k-(sboccio?LOGORIO:0)+caso)+(sboccio||suo?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-10.5*S1-v0,-10,10)); /* le riserve restano a distanza costante */
     if(suo&&ti[g0.id])extra+=SC(v0)*(curva(e)*(k-1)+caso)/11/COMP;
     for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"){var x=d/5*(d<0?USURA[j]:1);g.a[j]=lim(Math.floor(g.a[j]+x+rng()),1,20)}
     if(rng()<0.15)g.a[CRT]=lim(g.a[CRT]+(g.eta<30||rng()<.5?1:-1),1,20); /* il Carattere matura piano */
