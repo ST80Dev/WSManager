@@ -155,7 +155,6 @@ Paris Saint-Germain|Maghnes Akliouche|1 12 18 17 16 17 13 11
 Tottenham Hotspur|Xavi Simons|1 12 19 17 17 18 10 10
 Tottenham Hotspur|Richarlison|1 11 11 15 16 13 17 14
 Fiorentina|Pedro Gonçalves|1 8 17 16 16 13 9 11
-Fiorentina|Marin Pongračić|1 16 12 10 5 12 16 8
 Fiorentina|Nicolò Fagioli|1 14 19 18 12 11 9 11
 Real Madrid|Antonio Rüdiger|1 15 14 10 10 15 18 16
 Real Madrid|Trent Alexander-Arnold|1 15 20 17 16 15 14 12
@@ -388,3 +387,11 @@ Napoli|Stanislav Lobotka|1 19 20 15 7 13 10 13
 Napoli|Giovanni Di Lorenzo|1 16 15 13 11 15 15 16
 Napoli|Mathías Olivera|1 15 12 11 8 15 17 13
 Napoli|Kevin De Bruyne|1 11 20 20 18 10 13 16
+Fiorentina|Franco Mastantuono|1 8 16 16 15 14 11 13
+Fiorentina|Radu Drăgușin|1 14 9 8 9 14 17 12
+Fiorentina|Marin Pongračić|1 16 12 10 5 12 15 8
+Fiorentina|Álex Jiménez|1 13 12 14 9 18 11 11
+Lecce|Tiago Gabriel|1 16 12 10 7 13 17 14
+Monza|Patrick Cutrone|1 7 12 13 13 15 14 15
+Monza|Dany Mota|1 7 12 11 14 16 13 14
+Monza|Michael Folorunsho|1 15 13 12 15 14 18 14
