@@ -6545,8 +6545,8 @@ function migliori(M){var l=M.storia.filter(function(s){return typeof s.v==="numb
 
 /* ---- modalità di partenza: cambiano solo i club tra cui scegliere e la fama iniziale ---- */
 /* max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
-/* caso: 1 = il club non si sceglie, si sorteggia */
-var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i più deboli del gioco: Overall fino a 30. Nessuno ti conosce: fama 0.",max:30,f:0,caso:1},gav:{n:"Semi-Pro",t:"Club fino a Overall 50, nei campionati più piccoli d'Europa. Nessuno ti conosce: fama 0.",max:50,f:0},int:{n:"Pro",t:"Club fino a Overall 70: terze serie, campionati medi e piccoli. Fama iniziale 25.",max:70,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999}};
+/* caso = il club non si sceglie: si sorteggia tra i tanti più deboli del gioco, al massimo pp per paese */
+var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i 20 club più deboli del gioco, al massimo 4 per paese. Nessuno ti conosce: fama 0.",max:50,f:0,caso:20,pp:4},gav:{n:"Semi-Pro",t:"Club fino a Overall 50, nei campionati più piccoli d'Europa. Nessuno ti conosce: fama 0.",max:50,f:0},int:{n:"Pro",t:"Club fino a Overall 70: terze serie, campionati medi e piccoli. Fama iniziale 25.",max:70,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999}};
 function permesso(mod,overall){return Math.round(overall)<=MODI[mod].max}
 
 /* ciò che si sa di un club prima di accettare. Conti e budget sono quelli che si trovano davvero arrivando adesso */
@@ -8012,7 +8012,7 @@ function mondoScelta(){if(W.sett===0&&W.anno===0&&!W.mio&&!W.rose)return W;retur
 function renderScelta(box){
   var P=mondoScelta(),nuova=P!==W;sceltaLega=sceltaLega||cur;
   /* Rookie: il sorteggio dipende dal seme della storia, così cambiando modalità e tornando esce sempre lo stesso club */
-  var caso=!!Manager.MODI[modoS].caso;if(caso){var urna=[];ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){if(Manager.permesso(modoS,ovr(x)))urna.push([id,x.n])})});var es=urna[Math.floor(World.gen({seed:P.seed,anno:0},"rookie","")()*urna.length)];sceltaLega=es[0];sceltaSq=es[1]}
+  var MD=Manager.MODI[modoS],caso=!!MD.caso;if(caso){var urna=[],pp={};ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){urna.push([id,x.n,ovr(x)])})});urna=urna.sort(function(a,b){return a[2]-b[2]}).filter(function(x){var c=LEAGUES[x[0]].country;return (pp[c]=(pp[c]||0)+1)<=MD.pp}).slice(0,MD.caso);var es=urna[Math.floor(World.gen({seed:P.seed,anno:0},"rookie","")()*urna.length)];sceltaLega=es[0];sceltaSq=es[1]}
   var paese=LEAGUES[sceltaLega].country,amm=function(id){return P.leghe[id].teams.some(function(x){return Manager.permesso(modoS,ovr(x))})},T=P.leghe[sceltaLega].teams.filter(function(x){return Manager.permesso(modoS,ovr(x))}).sort(function(a,b){return ovr(b)-ovr(a)}),t=T.filter(function(x){return x.n===sceltaSq})[0]||null,sch="";
   if(t){var k=P.seed+t.n+gestS,ob=obiettivi[k]=obiettivi[k]||Carriera.obiettivo(P,origini(),t.n,undefined,!!gestS),TT=P.leghe[sceltaLega].teams,pos=TT.filter(function(x){return ovr(x)>ovr(t)}).length+1,q=(pos-1)/(TT.length-1);
     sch=Stemmi.di(t.n,"g")+'<h2 style="margin-top:8px">'+esc(t.n)+'</h2><p>'+esc(lgName(LEAGUES[sceltaLega]))+(caso?'</p><p>Sorteggiata tra '+urna.length+' squadre.':'')+'</p><p><b>Overall '+n0(ovr(t))+'</b> · '+pos+'ª più forte su '+TT.length+'</p><p><b>Obiettivo della società:</b> '+esc(ob.testo)+'</p>'+(ob.prog?'<p><b>Progetto:</b> '+esc(Manager.PROG[ob.prog.k].n)+', conti '+Manager.parola(ob.prog.c)+'</p>':'')
