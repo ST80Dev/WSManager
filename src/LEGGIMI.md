@@ -18,6 +18,7 @@ File principali
 - partita_stat.js   statistiche della partita seguita, ricavate senza toccare il risultato (prove: node partita_test.js)
 - partita_vista.js  grafica della partita seguita: icone, campo, andamento, barre, tempo che scorre (docs/GRAFICA_PARTITA.md)
 - colori.js     colori tipici delle squadre e scelta di due tinte distinte (prove: node colori_test.js)
+- impianti.js   nome dello stadio di ogni squadra (generato da studi/stadio/nomi.js)
 - sigle.js      sigle di tre lettere dei club, per la cronaca (prove: node sigle_test.js)
 - stemmi.js     stemmi dalla cartella ../stemmi, con scudetto disegnato quando mancano
 - voti_test.js  prove dei voti dei giocatori durante la partita
