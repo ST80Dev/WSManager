@@ -65,11 +65,14 @@ function passato(rosa,t,rng,reale){
     if(reale)while(g.v>=85&&fama(g)<Math.min(4,(g.v-81)/3)){g.h[1]+=2;g.h[4]++}}); /* i campioni veri sono già famosi: 85 = +1,3, da 93 in su +4 */
   return rosa;
 }
-/* quanto cresce un giovane (fino a 23 anni) della squadra dell'utente: riuscita nascosta x minuti x rendimento. Un quarto non sboccia, un quarto sboccia molto.
-   La riuscita viene dall'id, quindi non cambia mai e non occupa posto nel salvataggio */
+/* quanto cresce un giovane (fino a 23 anni) della squadra dell'utente: riuscita nascosta x minuti x rendimento. La riuscita è un talento fisso (un quarto basso, un quarto alto) ma non basta:
+   ogni anno il ragazzo può restare fermo, crescere o esplodere, e il talento sposta solo le probabilità (chiesto dall'utente il 25 dicembre 2026: con la crescita costante comprare giovani rendeva sempre).
+   Tutto viene da id ed età, quindi non cambia ricaricando e non occupa posto nel salvataggio */
 function riuscita(id){var u=sorte(id);return u<.25?.15:u<.75?1:1.8}
-function dote(g){return riuscita(g.id)/.9875} /* solo il talento, media 1: per le squadre del computer */
-function sboccio(g){var s=g.s||[0,0,0,0,0],q=Math.min(1,s[0]/25);return riuscita(g.id)*(.35+.95*q)*lim(1+.25*resa(g.r,s[0],s[1],s[4]||0,8),.6,1.5)}
+var ANNO=[[.65,.96],[.5,.88],[.35,.77]],CRESCE=.75,SCATTO=3.6,MEDIA=.738; /* per talento: fermo sotto la prima soglia, scatto sopra la seconda. MEDIA = crescita media */
+function stagione(g){var r=riuscita(g.id),p=ANNO[r<.5?0:r>1.4?2:1],u=sorte(g.id+"s"+g.eta);return u<p[0]?0:u<p[1]?CRESCE:SCATTO}
+function dote(g){return stagione(g)/MEDIA} /* media 1: per le squadre del computer */
+function sboccio(g){var s=g.s||[0,0,0,0,0],q=Math.min(1,s[0]/25);return stagione(g)*(.35+.95*q)*lim(1+.25*resa(g.r,s[0],s[1],s[4]||0,8),.6,1.5)}
 /* ---- mercato tra le squadre del computer, a inizio stagione e a metà anno (inverno: da 0 a 2 cambi per club, 3 per chi va molto peggio o molto meglio del previsto; gli infortunati restano) ----
    C = [{n, t: squadra con la forza nuova, R: rosa già invecchiata, id: lega}], senza la squadra dell'utente e le squadre B. Cambia le rose e restituisce i passaggi [{g, da, a}].
    Ogni club lascia andare da 2 a 5 giocatori e per ognuno cerca un sostituto nello stesso ruolo tra quelli lasciati dagli altri: nessuno viene inventato e nessuno sparisce.
