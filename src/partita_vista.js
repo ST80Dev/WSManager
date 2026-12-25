@@ -31,7 +31,6 @@ var ICO={
   o:'<path d="M6 12l6-6 6 6M6 18l6-6 6 6"/>',
   e:'<path d="M5 9h14M5 15h14"/>',
   d:'<path d="M12 3l8 3v5.500c0 4.700-3.300 8-8 9.500-4.700-1.500-8-4.800-8-9.500V6z"/>',
-  stadio:'<path d="M3 9v8c0 2 4 3.500 9 3.500s9-1.500 9-3.500V9"/><ellipse cx="12" cy="9" rx="9" ry="3.500"/><path d="M12 5.500V2l4 1.300-4 1.300M8 12.300v8M16 12.300v8"/>',
   fischio:'<circle cx="8.500" cy="14" r="5.500"/><path d="M8.500 8.500H21v4.500h-7M8.500 14v.1M15 5V3M19 5.500l1-1.500"/>',
   intervallo:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
   supplementari:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.500 2h5"/>',
@@ -62,7 +61,6 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 +'.tab-r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 14px;align-items:center}.tab-s{display:flex;align-items:center;gap:10px;min-width:0}.tab-s.a{flex-direction:row-reverse;text-align:right}.tab-s .stemma.g{width:42px;height:42px;flex:none}'
 +'.tab-n{min-width:0;font-weight:600;font-size:18px;line-height:1.15;overflow-wrap:anywhere}.tab-g{font-size:12px;font-weight:400;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 8px;margin-top:2px}.a .tab-g{justify-content:flex-end}.tab-g .pi{width:12px;height:12px;vertical-align:-2px;margin-right:3px}'
 +'.tab-x{text-align:center}.tab-p{font-family:var(--font-display);font-weight:600;font-size:36px;line-height:1;white-space:nowrap;padding:0 8px;border-radius:8px}.tab-m,.tab-c{display:inline}.tab-m{font-family:var(--font-display);font-size:15px;letter-spacing:.03em;line-height:1.25;margin-right:8px}.tab-m .pi{width:15px;height:15px;margin-right:4px;vertical-align:-2px}.tab-c{font-size:11.5px;color:var(--muted);line-height:1.3}'
-+'.tab-l{font-size:12px;line-height:1.3;color:var(--muted);max-width:290px;margin:1px auto 0;text-wrap:balance}.tab-l .pi{width:13px;height:13px;margin-right:4px;vertical-align:-2px}@media(max-width:599px){.tab-l{font-size:10.5px;max-width:130px}}'
 +'.gol-ora .tab-p{animation:pvgol .7s ease-out}@keyframes pvgol{0%,60%{background:var(--gold);color:var(--bg);transform:scale(1.08)}100%{transform:none}}'
 +'.rig{display:flex;gap:2px;flex-wrap:wrap;margin-top:3px}.a .rig{justify-content:flex-end}.rig .pi{width:16px;height:16px}.rig .no{color:var(--muted)}'
 /* comandi: una riga, Avanti a destra */
@@ -159,7 +157,7 @@ function tabellone(D,m,corre,nr){
   function somma(a){return (a||[]).reduce(function(x,y){return x+(y?1:0)},0)}
   function lato(c){return '<div class="tab-s '+c+'">'+Stemmi.di(nomeDi(D,c),"g")+'<div class="tab-n">'+esc(nomeDi(D,c))+marc(c)+(R&&(!corre||nr!==undefined)?rig(c):"")+'</div></div>'}
   return '<div class="tab-r">'+lato("h")+'<div class="tab-x"><div class="tab-p">'+p[0]+"–"+p[1]+'</div><div class="tab-m">'+quando+(R&&(!corre||nr!==undefined)?" "+somma(R.h)+"–"+somma(R.a):"")+'</div><div class="tab-c">'+esc(D.comp||"")+(D.turno?" · "+esc(D.turno):"")
-    +(D.andata?'<br>andata '+(+D.andata.ga)+"–"+(+D.andata.gh)+', totale <b>'+(p[0]+ +D.andata.gh)+"–"+(p[1]+ +D.andata.ga)+'</b>':"")+'</div>'+(D.stadio?'<div class="tab-l">'+ico("stadio")+esc(D.stadio)+'</div>':"")+'</div>'+lato("a")+'</div>';
+    +(D.andata?'<br>andata '+(+D.andata.ga)+"–"+(+D.andata.gh)+', totale <b>'+(p[0]+ +D.andata.gh)+"–"+(p[1]+ +D.andata.ga)+'</b>':"")+'</div></div>'+lato("a")+'</div>';
 }
 
 /* ---- cambi di atteggiamento, letti dai tratti ---- */
