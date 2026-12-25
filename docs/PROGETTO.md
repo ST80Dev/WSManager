@@ -272,6 +272,8 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 ### Suoni della partita — IN PROVA (24 dicembre 2026, `src/suoni.js`, dettagli in `docs/SUONI.md`)
 
 ### Finanze e stadio — PRIMA PARTE FATTA (23 dicembre 2026, `src/finanze.js`, `src/stadio_vista.js`, dettagli in `docs/FINANZE.md`)
+
+Dal 25 dicembre 2026 stadi ovali, con pista, per paese e famosi disegnati uno per uno, ampliabili (`docs/FINANZE.md`, «Aspetto degli stadi»). Altri famosi in una sessione dedicata.
 - **Deciso dall'utente**: un bilancio con le voci principali, stipendi automatici e sei prezzi dei biglietti; lo stadio conta ma non è l'entrata predominante, perché la manutenzione cresce con la grandezza. Schede Stadio (lavori, biglietti, disegno) e Finanze (cassa, prestito) nella Carriera.
 - Elementi dello stadio a livelli toccabili nel disegno, requisiti per serie e coppe (chi non li ha gioca in affitto), tifosi stimati con una forbice, entrate e uscite con i tempi veri (23 dicembre 2026).
 - La cassa serve per il mercato (`src/affari.js`, `docs/MERCATO.md`) e per lo stadio.
