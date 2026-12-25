@@ -137,7 +137,7 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
   - `src/stadi_famosi.js`: progetti uno per uno, con i loro tratti; in testa al file c'è come si scrivono. Tavola di prova: `studi/stadio/tavola.js`.
   - `src/stadio_vista.js`: due costruttori. Quattro lati dritti, oppure la «conca»: una curva (ovale, pista da 400 m, rettangolo smussato) e anelli, muro e tetto a distanza costante. Gli angoli sono quattro varchi che si chiudono quando si costruiscono.
   - **Ampliare uno stadio famoso** (chiesto dall'utente): `F.rif` ricorda posti e anelli di partenza. I posti in più allungano l'ultimo anello, un anello nuovo sta sopra il progetto con un sopralzo in vetro e acciaio, e tetto, torri e piloni si alzano con lui; palchi, luci, tabelloni, negozi e bar si aggiungono come negli altri. Con un ampliamento grosso cambia fisionomia: va bene così.
-  - Gli stadi famosi partono con i tetti che hanno davvero (`tet`, `cop`) e con gli angoli: valgono un po' di più e costano di più di manutenzione. Il massimo iniziale resta 70 mila.
+  - Gli stadi famosi partono con i tetti che hanno davvero (`tet`, `cop`) e con gli angoli; unica eccezione, la tribuna è coperta se il campionato lo chiede, altrimenti il club non sarebbe in regola. Quelli coperti: valgono un po' di più e costano di più di manutenzione. Il massimo iniziale resta 70 mila.
 - Senza dato (qualche club di San Marino, squadre B, neopromosse dalle serie non giocate): stima dal blasone, tra 0,8 e 1,1 volte i tifosi.
 - Tifosi di partenza: `blasone^0,75 x capienza^0,25`, dove «blasone» sono i tifosi stimati dal blasone.
 - Se l'utente cambia squadra, cassa e stadio ripartono da quelli del club nuovo.

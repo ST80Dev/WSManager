@@ -158,10 +158,11 @@ function impianto(N){
 }
 /* aspetto: ricorda com'era lo stadio all'inizio, così il disegno sa che cosa ha aggiunto il manager. rif0 = posti; per gli stadi famosi fam = squadra e rif = {lato: {p, r}}.
    Lo stadio famoso parte con i tetti del progetto vero (deciso con l'utente, 25 dicembre 2026) e sempre con gli angoli */
-function aspetto(F,n){
+function aspetto(F,n,L){
   var f=Famosi.di(n),R={};
   if(f){if(!F.l.a.p){var v=4000,l=F.l;QUATTRO.forEach(function(k){var q=Math.min(l[k].p-500,1000);if(q>0&&v>0){l[k].p-=q;v-=q}});l.a={p:4000-v,s:1,c:0,r:1}}
     QUATTRO.concat("a").forEach(function(k){if(F.l[k].p&&(f.tet||(f.cop||"").indexOf(k)>=0))F.l[k].s=F.l[k].c=1});if(f.tet)F.x.tet=1;
+    else QUATTRO.concat("a").forEach(function(k){if((f.cop||"").indexOf(k)<0&&!(k==="t"&&REQ[grado(L)].cop))F.l[k].c=0}); /* scoperto dove lo è davvero, ma la tribuna resta coperta se il campionato lo chiede */
     QUATTRO.concat("a").forEach(function(k){R[k]={p:F.l[k].p,r:F.l[k].r}});F.fam=n;F.rif=R}
   F.rif0=posti(F);return F}
 var EFF={bar:"Più incasso per ogni spettatore",luc:"Serve per salire di categoria e per le coppe",cam:"Serve per salire di categoria e per le coppe",spg:"Serve per salire di categoria e per le coppe",tab:"Sponsor +3%",neg:"Più incasso per ogni spettatore",sui:SUITE+" posti di lusso",tet:"Un anello unico sopra tutte le tribune, il campo resta aperto: ogni posto vale di più"};
@@ -256,7 +257,7 @@ function quota(W){return W.anno?[.55,.8,1.4]:[.28,.4,.7]}
 var PARI=.15;
 function nuovo(W,LEGHE){
   var q=squadra(W),L=LEGHE[q.id],r=World.gen(W,"stadio",W.mio.n),V=vero(W.mio.n),T=log(blas(q.t),BX,BY),I;T=Math.round(V?Math.pow(T,.75)*Math.pow(V[1],.25):T);I=impianto(V?V[1]:T*(.8+.3*r()));
-  var F=W.mio.fin={ver:2,n:W.mio.n,s:W.sett,da:W.sett,cassa:0,T:T,f:0,l:I.l,x:I.x,pr:{},lav:[],pre:null,spb:0,sce:0,mov:{},prec:null,ult:null,ap:0,der:1,ng:0,tp:posto(W,LEGHE)};dota(F,L);aspetto(F,W.mio.n);
+  var F=W.mio.fin={ver:2,n:W.mio.n,s:W.sett,da:W.sett,cassa:0,T:T,f:0,l:I.l,x:I.x,pr:{},lav:[],pre:null,spb:0,sce:0,mov:{},prec:null,ult:null,ap:0,der:1,ng:0,tp:posto(W,LEGHE)};dota(F,L);aspetto(F,W.mio.n,L);
   F.er=Math.round(Math.max(0,posti(F)-1.2*T));var A=fasce(F,1);ORF.forEach(function(b){F.pr[b]=Math.max(1,Math.round(giusto(F,L,b,A)))});
   /* sponsor: secondo campionato e blasone (mercatoSpo). u = utile o perdita di un anno normale, in quote degli stipendi: la proprietà attenua gli estremi, il segno resta quello del club (rosa cara per il suo blasone = rosso). L'utile resta sotto i tre quarti degli incassi dello stadio: senza spettatori si chiude in rosso (chiesto dall'utente) */
   var a=annoTipo(W,LEGHE),x=posto(W,LEGHE),w=-a.sti,sal=MAN().salute(W,W.mio.n),eu=!inEuropa(W)?0:L.level>70&&x.p<=4?8e6:L.level>55?4e6:0;
@@ -270,7 +271,7 @@ function nuovo(W,LEGHE){
   return F;
 }
 /* solo la forma di uno stadio da N posti, per disegnarlo: club fuori dai campionati del gioco */
-function sagoma(N,L,n){var I=impianto(N),F={l:I.l,x:I.x,lav:[],pr:{},T:N};dota(F,L);return aspetto(F,n)}
+function sagoma(N,L,n){var I=impianto(N),F={l:I.l,x:I.x,lav:[],pr:{},T:N};dota(F,L);return aspetto(F,n,L)}
 /* finanze che l'utente troverebbe arrivando adesso nel club n. Non modifica nulla */
 function stima(W,LEGHE,n){var V={};for(var k in W)V[k]=W[k];V.mio={n:n};return nuovo(V,LEGHE)}
 function assicura(W,LEGHE){
