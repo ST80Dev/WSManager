@@ -285,9 +285,12 @@ function promessa(W,LEGHE,n){
   var f=W.mio.fine,P=f.ob=f.ob||{},o;if(!P[n]){o=obiettivo(domani(W,LEGHE),LEGHE,n,n===W.mio.n?Manager.conti(W,LEGHE,n):undefined,Direttore.si(W));P[n]={pos:o.pos,testo:o.testo,prog:o.prog};if(n!==W.mio.n)P[n].cassa=Finanze.stima(domani(W,LEGHE),LEGHE,n).ap}return P[n];
 }
 /* passa all'annata successiva, con la nuova squadra se l'utente ha accettato un'offerta */
+/* partite giocate con i club allenati, per gli scontri diretti: [anno, casa, ospiti, gol, gol, competizione]. Le più vecchie si perdono */
+var RICORDI=600;
+function ricordi(W){return (W.mio.sco||[]).concat(Agenda.partite(W,W.mio.n).filter(function(x){return x.fatta}).map(function(x){return [W.anno,x.h,x.a,x.gh,x.ga,x.eu?x.eu.c:x.id]})).slice(-RICORDI)}
 function prossima(W,LEGHE){
   if(!W.fine||deveScegliere(W))return false;
-  var M=W.mio,pro=M&&M.fine?promessa(W,LEGHE,M.fine.scelta||M.n):null;var el=M?Elo.chiudi(W,LEGHE):null;if(!World.prossima(W,LEGHE))return false;
+  var M=W.mio,pro=M&&M.fine?promessa(W,LEGHE,M.fine.scelta||M.n):null;var el=M?Elo.chiudi(W,LEGHE):null,sco=M?ricordi(W):null;if(!World.prossima(W,LEGHE))return false;if(M)M.sco=sco;
   var mosse=Campo.annata(W,LEGHE);if(el)Elo.apri(W,el);
   if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;var A=M.man;A.da=A.v=A.ult=0;A.ver=[];A.off=[];A.no=[];A.gia=[];M.ob=obiettivo(W,LEGHE,M.n);M.ob.pos=pro.pos;M.ob.testo=pro.testo;M.ob.prog=pro.prog;Finanze.annata(W,LEGHE);if(pro.cassa!==undefined){M.fin.cassa+=pro.cassa-M.fin.ap;M.fin.ap=pro.cassa}Affari.annata(W,mosse,LEGHE);Direttore.settimana(W,LEGHE)}
   return true;
@@ -304,7 +307,7 @@ function controlla(W,LEGHE){
   try{
     var M=W.mio,v=W.live;if(!M){W.mio=null;W.live=null;return null}
     var q=trova(W,M.n);
-    if(!q||!num(M.fid)||M.fid<0||M.fid>100||!ATT[M.att]||!M.regole||!M.ob||!int(M.ob.pos)||!str(M.ob.testo)||M.ob.dist.length!==W.leghe[q.id].teams.length||!M.ob.dist.every(num)||M.sor!==undefined&&!(Array.isArray(M.sor)&&M.sor.length<20&&M.sor.every(str)))return "carriera non valida";
+    if(!q||!num(M.fid)||M.fid<0||M.fid>100||!ATT[M.att]||!M.regole||!M.ob||!int(M.ob.pos)||!str(M.ob.testo)||M.ob.dist.length!==W.leghe[q.id].teams.length||!M.ob.dist.every(num)||M.sor!==undefined&&!(Array.isArray(M.sor)&&M.sor.length<20&&M.sor.every(str))||M.sco!==undefined&&!(Array.isArray(M.sco)&&M.sco.length<=RICORDI&&M.sco.every(function(y){return Array.isArray(y)&&y.length===6&&int(y[0])&&str(y[1])&&str(y[2])&&int(y[3])&&int(y[4])&&str(y[5])})))return "carriera non valida";
     if(!M.storia.every(function(s){return int(s.anno)&&str(s.n)&&LEGHE[s.id]&&int(s.pos)&&int(s.pt)&&str(s.ob)&&europa(s.eu)&&europa(s.cn)}))return "storia della carriera non valida";
     if(!!M.fine!==!!W.fine)return "carriera non valida";
     if(M.fine&&!(europa(M.fine.eu)&&europa(M.fine.cn)&&int(M.fine.pos)&&int(M.fine.pt)&&num(M.fine.delta)&&M.fine.off.every(function(n){return !!trova(W,n)})&&(M.fine.scelta===null||M.fine.off.indexOf(M.fine.scelta)>=0)))return "carriera non valida";

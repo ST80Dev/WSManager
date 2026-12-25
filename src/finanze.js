@@ -260,6 +260,8 @@ function nuovo(W,LEGHE){
   if(!W.anno){var g=Math.round(PARI*colpo(W,W.mio.n)-finale(W,LEGHE));if(g>0){F.cassa+=g;F.ap+=g}}
   return F;
 }
+/* solo la forma di uno stadio da N posti, per disegnarlo: club fuori dai campionati del gioco */
+function sagoma(N,L){var I=impianto(N),F={l:I.l,x:I.x,lav:[],pr:{},T:N};dota(F,L);return F}
 /* finanze che l'utente troverebbe arrivando adesso nel club n. Non modifica nulla */
 function stima(W,LEGHE,n){var V={};for(var k in W)V[k]=W[k];V.mio={n:n};return nuovo(V,LEGHE)}
 function assicura(W,LEGHE){
@@ -326,6 +328,6 @@ function controlla(W){
 }
 /* 1,2 mln €; 850 mila €; 2.500 € */
 function scrivi(x){var a=Math.abs(x),s=x<0?"−":"";return s+(a>=999500?(a/1e6).toFixed(a<1e8?1:0).replace(".",",").replace(",0","")+" mln €":a>=1e4?Math.round(a/1e3)+" mila €":String(Math.round(a)).replace(/(\d)(\d{3})$/,"$1.$2")+" €")}
-return {tetto:tetto,quota:quota,alto:alto,subito:subito,eta:eta,stimaAnno:stimaAnno,livelli:livelli,ROSSI:ROSSI,finale:finale,colpo:colpo,margine:margine,RATE:RATE,preso:preso,REQ:REQ,grado:grado,gradoGara:gradoGara,manca:manca,affitto:affitto,forbice:forbice,vero:vero,stima:stima,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
+return {tetto:tetto,quota:quota,alto:alto,subito:subito,eta:eta,stimaAnno:stimaAnno,livelli:livelli,ROSSI:ROSSI,finale:finale,colpo:colpo,margine:margine,RATE:RATE,preso:preso,REQ:REQ,grado:grado,gradoGara:gradoGara,manca:manca,affitto:affitto,forbice:forbice,vero:vero,stima:stima,sagoma:sagoma,richiamo:richiamo,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./agenda.js"):Agenda,typeof module!=="undefined"?require("./stadi.js"):Stadi);
 if(typeof module!=="undefined")module.exports=Finanze;

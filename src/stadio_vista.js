@@ -1,5 +1,5 @@
 /* Disegno dello stadio in assonometria, a pezzi: rustico in piccolo, arena con gli anelli. Aspetto deciso in docs/FINANZE.md, prova in studi/stadio/bozza.html.
-   StadioVista.disegna(fin, lega, colori, lato scelto, nome sulla facciata, segni) restituisce un <svg>; ogni lato è un <g data-l>, ogni elemento con un livello (bar, luci, campo, spogliatoi, tabellone, negozi) un <g data-e>. fin = W.mio.fin (finanze.js). Nessun accesso alla pagina */
+   StadioVista.disegna(fin, lega, colori, lato scelto, nome sulla facciata, segni) restituisce un <svg>; segni = 0: solo da guardare, senza i posti da costruire; ogni lato è un <g data-l>, ogni elemento con un livello (bar, luci, campo, spogliatoi, tabellone, negozi) un <g data-e>. fin = W.mio.fin (finanze.js). Nessun accesso alla pagina */
 var StadioVista=(function(Finanze){
 "use strict";
 let S=null,LG=null;
@@ -32,7 +32,7 @@ const banco=(x,y,c,t)=>ombra(x+4,y+3,5)+box(x,y,8,4.5,3.4,'#efe3c8','#c9b78f','#
 /* elemento toccabile: c = disegno, x, y = centro a terra, w, h = area che risponde al dito, mai più piccola di 20 unità */
 const tocca=(k,c,x,y,w,h)=>{const[a,b]=P(x,y,0).split(',').map(Number);w=Math.max(20,w);h=Math.max(20,h);return`<g data-e="${k}"><rect x="${a-w/2}" y="${b-h+4}" width="${w}" height="${h}" fill="#fff" fill-opacity="0"/>${c}</g>`};
 /* posto libero per un elemento che non c'è ancora */
-const vuoto=(k,x,y,t)=>{const[a,b]=P(x,y,0).split(',').map(Number);return tocca(k,`<circle cx="${a}" cy="${b-3}" r="3.6" fill="#fff" opacity=".85"/><path d="M${a-1.9} ${b-3}h3.8M${a} ${b-4.9}v3.8" stroke="#2f5a34" stroke-width="1"/><text x="${a}" y="${b+4.5}" text-anchor="middle" font-family="Oswald,sans-serif" font-size="3.6" fill="#2b3328">${t}</text>`,x,y,20,20)};
+const vuoto=(k,x,y,t)=>{if(S.segni===0)return'';const[a,b]=P(x,y,0).split(',').map(Number);return tocca(k,`<circle cx="${a}" cy="${b-3}" r="3.6" fill="#fff" opacity=".85"/><path d="M${a-1.9} ${b-3}h3.8M${a} ${b-4.9}v3.8" stroke="#2f5a34" stroke-width="1"/><text x="${a}" y="${b+4.5}" text-anchor="middle" font-family="Oswald,sans-serif" font-size="3.6" fill="#2b3328">${t}</text>`,x,y,20,20)};
 const ombrellone=(x,y,c)=>{const[a,b]=P(x,y,0).split(',').map(Number);return`<ellipse cx="${a+.8}" cy="${b}" rx="2.4" ry="1" fill="#1d2b16" opacity=".25"/><path d="M${a} ${b}v-3.6" stroke="#6b4a2c" stroke-width=".4"/><path d="M${a-2.6} ${b-3}q2.6 -3 5.2 0z" fill="${c}"/><path d="M${a-.9} ${b-3}q.9 -3 1.8 0z" fill="#fff"/>`};
 /* bar: chiosco, bar con i tavolini, tavola calda, ristorante a due piani */
 const bar=(x,y,n)=>{const c=S.c[0],w=[0,8,12,16,19][n];let o='';
@@ -64,6 +64,7 @@ function gradoni(cv,g,seat,fill,seme,mt){const n=Math.max(3,Math.round(g.D/(mt==
  return o}
 function bandiere(k,m){let o='';const n=Math.max(2,Math.round(m.h/9));for(let i=0;i<=n;i++){const u=-m.h+2*m.h*i/n,z=m.top+(S.l[k].c?8:0),[a,b]=pt(k,u,m.out,z+5).split(',').map(Number);o+=line([pt(k,u,m.out,z),pt(k,u,m.out,z+5)],'#5b4636',.5)+`<path d="M${a} ${b}q2 -1.2 3.6 0t3.6 0v2.5q-2 1.2 -3.6 0t-3.6 0z" fill="${S.c[i%2]}" stroke="#0003" stroke-width=".2"/>`}return o}
 function lato(k){const l=S.l[k],sel=S.sel===k,m=misura(k),mt=mat(k),cv=(d,z)=>[pt(k,-m.h,d,z),pt(k,m.h,d,z)],ha=k==='t'||k==='d'?PX:PY;let o='';
+ if(!l.p&&S.segni===0)return'';
  if(!l.p){const[a,b]=pt(k,0,D0+3.5,0).split(',').map(Number);return`<g data-l="${k}">${poly([pt(k,-ha*.6,D0,0),pt(k,ha*.6,D0,0),pt(k,ha*.6,D0+7,0),pt(k,-ha*.6,D0+7,0)],'#ffffff2e',`stroke="${sel?'#FFD23F':'#fff'}" stroke-width=".8" stroke-dasharray="2.5 2"`)}<circle cx="${a}" cy="${b}" r="4.4" fill="#fff"/><path d="M${a-2.3} ${b}h4.6M${a} ${b-2.3}v4.6" stroke="#2f5a34" stroke-width="1.2"/></g>`}
  o+=poly([pt(k,-m.h,D0,0),pt(k,m.h,D0,0),pt(k,m.h,m.out,0),pt(k,-m.h,m.out,0)].map((p,i)=>{const[a,b]=p.split(',').map(Number);return(a+m.top*.7)+','+(b+m.top*.12)}),'#1d2b16','opacity=".3"');
  
@@ -139,11 +140,12 @@ function filaLuci(k,m,q){const[d,z]=gronda(k,m),n=[0,4,6,8,12][q],h=m[k].h*.94,v
  return`<g data-e="luc">${line([pt(k,-h,d,z-1),pt(k,h,d,z-1)],'#fff',11,'stroke-opacity="0"')}${o}</g>`}
 /* tabellone in diagonale nell'angolo, rivolto al campo. n = -1 a sinistra, 1 a destra; z = altezza del bordo su cui poggia, o del tetto a cui è appeso */
 function tab(n,x,y,z,appeso,ru,i){const h=6+Math.max(1,i)*2,b=h*2,g=n<0?-.6:.35,p=Math.cos(g)*b/3,t=Math.sin(g)*b/3,c=ru?'#6b4a2c':'#59636a',v=appeso?z-h-2:z+(z?3:6);
+ if(!i&&S.segni===0)return'';
  if(!i&&!z)return vuoto('tab',x,y,'TABELLONE');
  const[a,w]=P(x,y,v+h/2).split(',').map(Number);P(x,y,v+h+3);const area=`<rect x="${a-11}" y="${w-11}" width="22" height="22" fill="#fff" fill-opacity="0"/>`;
  if(!i)return`<g data-e="tab">${area}<circle cx="${a}" cy="${w}" r="3.6" fill="#fff" opacity=".85"/><path d="M${a-1.9} ${w}h3.8M${a} ${w-1.9}v3.8" stroke="#2f5a34" stroke-width="1"/><text x="${a}" y="${w+7.5}" text-anchor="middle" font-family="Oswald,sans-serif" font-size="3.6" fill="#2b3328">TABELLONE</text></g>`;
  const e=appeso?[v+h,z]:[z,v],pali=[-1,1].map(s=>line([P(x+s*p,y+s*t,e[0]),P(x+s*p,y+s*t,e[1])],c,appeso?.8:1.3)).join('');
- return`<g data-e="tab">${area}${pali}${piano(x,y-1,v,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#a87343':'#3b4148'}"/>`)}${piano(x,y,v,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#2f4a3a':'#0b120e'}" stroke="${ru?'#a87343':'#59636a'}" stroke-width=".9"/><text y="${-h*.2}" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="${h*.8}" fill="${ru?'#f7f7ee':'#FFD23F'}">2-1</text>`)}</g>`}
+ return`<g data-e="tab">${area}${pali}${piano(x,y-1,v,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#a87343':'#3b4148'}"/>`)}${piano(x,y,v,g,`<rect x="${-b/2}" y="${-h}" width="${b}" height="${h}" fill="${ru?'#2f4a3a':'#0b120e'}" stroke="${ru?'#a87343':'#59636a'}" stroke-width=".9"/><text y="${-h*.2}" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="${h*.8}" fill="${ru?'#f7f7ee':'#FFD23F'}">${S.segni===0?'0-0':'2-1'}</text>`)}</g>`}
 /* segnalino su ciò che si può migliorare: segni = {elemento o lato: "si" si può migliorare, anche se oggi mancano soldi o requisiti, "lav" lavori in corso}; niente segno = già al massimo */
 function segno(k,p){const v=S.segni[k];if(!v)return'';const[a,b]=p.split(',').map(Number),f={si:'#0B7A4B',lav:'#E08A00'}[v],R=4.3;
  return`<g data-${L[k]?'l':'e'}="${k}"><circle cx="${a}" cy="${b}" r="8" fill="#fff" fill-opacity="0"/><circle cx="${a}" cy="${b}" r="${R}" fill="${f}" stroke="#fff" stroke-width="1.1"/><path d="${v==='lav'?`M${a-1.7} ${b-2}h3.4l-3.4 4h3.4z`:`M${a} ${b+2.3}v-4.4M${a-2} ${b-.2}l2 -2.1l2 2.1`}" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>`}
