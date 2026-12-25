@@ -116,7 +116,7 @@ function noto(W,g){return .6*precisione(W)}
 /* di quanto il valore mostrato si scosta da quello vero: sposta insieme tutti i numeri di quel giocatore, così i confronti tra i posti restano giusti */
 function scosta(W,g){return Mercato.stima(g,noto(W,g)).v-g.v}
 /* un giocatore come lo mostra la pagina, con la stima al posto del valore vero */
-function vista(W,g,eu,lega,pg){var k=noto(W,g),q=Mercato.stima(g,k);return {id:g.id,n:g.n,naz:g.naz,eta:g.eta,r:g.r,r2:g.r2||"",l:g.l||"",v:q.v,euro:Mercato.valore(g),spinta:Mercato.spinta(g),a:Mercato.carte(g,q,k),oggi:Math.round(Rosa.oggi(g,g.r))+q.v-g.v,cond:Rosa.condizione(g),morale:g.m,umore:Rosa.parolaMorale(g.m),
+function vista(W,g,eu,lega,pg){var k=noto(W,g),q=Mercato.stima(g,k);return {id:g.id,n:g.n,naz:g.naz,eta:g.eta,r:g.r,r2:g.r2||"",l:g.l||"",v:q.v,euro:Mercato.valore(g),spinta:Mercato.spinta(g),cre:g.w===undefined?0:g.v-g.w,a:Mercato.carte(g,q,k),oggi:Math.round(Rosa.oggi(g,g.r))+q.v-g.v,cond:Rosa.condizione(g),morale:g.m,umore:Rosa.parolaMorale(g.m),
       media:Rosa.mediaVoto(g),pres:g.s?g.s[0]:0,gol:g.s?g.s[2]:0,mom:g.s&&g.s[4]||0,ass:g.s&&g.s[3]||0,porta:g.r==="P"?(g.p||[0,0,0,0]).slice():null,gialli:g.y||0,rossi:g.x||0,gare:g.t?g.t[0]:0,min:g.t?g.t[1]:0,rec:g.t?g.t[2]:0,forma:g.s&&g.e&&g.e[0]>=1?g.e[1]/g.e[0]:null,diffida:!!lega&&Rosa.diffidato(g,lega,pg),squal:g.q||0,stop:Rosa.settimaneFuori(g),abile:abile(g,eu),z:g.z||0}}
 
 /* ---- una squadra in campo ---- */
@@ -650,9 +650,19 @@ function settimana(W,LEGHE,esito,v){
   var s=W.sett+1;mezza(W,LEGHE);prepara(W,2*s+1);
   inData(W,LEGHE,2*s+1,esito,v,function(){World.settimana(W,LEGHE,esito)});
   if(W.sett===RITIRI)for(var n in W.rose)Rosa.annuncia(W.rose[n],World.gen(W,"ritiri",n));
-  if(W.sett%Mercato.OGNI===0)Mercato.rivaluta(W);
+  if(W.sett%Mercato.OGNI===0){Mercato.rivaluta(W);tappa(W)}
   return true;
 }
+/* crescita a tappe: ogni quattro settimane arriva la parte maturata della crescita o del calo dell'anno (Rosa.tappa). La squadra dell'utente cambia forza con la rosa;
+   alle altre arriva a tappe la stessa quota che prima ricevevano in estate, così il totale dell'anno e i livelli delle leghe restano quelli di prima */
+function tappa(W){
+  var io=W.mio&&W.mio.n,V=vicine(W),f=W.sett/World.SETT,f0=f-Mercato.OGNI/World.SETT;
+  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var R=rosaDi(W,t.n),q;if(!R)return;
+    if(t.n===io){Rosa.tappa(R,f,f0,W.seed,Mercato.sboccio);misura(W,io)}
+    else{q=QUOTA_GIOV*Rosa.tappa(R,f,f0,W.seed,null,R.b===1?null:Mercato.dote);t.attAbs+=q;t.difAbs+=q;t.qualAbs+=q}
+    if(V[t.n])giorno(R,t,diCoppa(W,id,W.pr))});
+}
+function fattoAnno(){return Math.floor(World.SETT/Mercato.OGNI)*Mercato.OGNI/World.SETT}
 /* la forza della squadra dell'utente viene dalla rosa: l'undici migliore, riposato e col morale neutro. Da richiamare a ogni acquisto o cessione */
 function misura(W,n){
   var t=null,id;for(id in W.leghe)W.leghe[id].teams.forEach(function(x){if(x.n===n)t=x});var R=rosaDi(W,n);if(!t||!R)return;
@@ -694,8 +704,8 @@ function annata(W,LEGHE){
   function gen(t){return World.gen(W,"rosa",t.n)}
   ogni(function(t,id){var x=rosaDi(W,t.n),r=gen(t),y={};if(x)scarto(y,x.d,RIENTRO);
     if(!x)R[t.n]=nuova(W,LEGHE,id,t);
-    else if(t.n===mio)R[t.n]=Rosa.invecchia(x,r,Mercato.sboccio,t.blas===undefined?(t.attAbs+t.difAbs)/2:t.blas,null,M.man&&M.man.gest==="all"?null:Rosa.CORTA).rosa;
-    else{var z=Rosa.invecchia(x,r,null,0,x.b===1?null:Mercato.dote),q=QUOTA_GIOV*z.extra;R[t.n]=z.rosa;t.attAbs+=q;t.difAbs+=q;t.qualAbs+=q;if(x.b===1)R[t.n]=Rosa.riallinea(R[t.n],t,r).rosa;else C.push({n:t.n,t:meno(t,y.d),R:R[t.n],id:id,d:y.d})}
+    else if(t.n===mio)R[t.n]=Rosa.invecchia(x,r,Mercato.sboccio,t.blas===undefined?(t.attAbs+t.difAbs)/2:t.blas,null,M.man&&M.man.gest==="all"?null:Rosa.CORTA,W.seed).rosa;
+    else{var z=Rosa.invecchia(x,r,null,0,x.b===1?null:Mercato.dote,null,W.seed,fattoAnno()),q=QUOTA_GIOV*z.extra;R[t.n]=z.rosa;t.attAbs+=q;t.difAbs+=q;t.qualAbs+=q;if(x.b===1)R[t.n]=Rosa.riallinea(R[t.n],t,r).rosa;else C.push({n:t.n,t:meno(t,y.d),R:R[t.n],id:id,d:y.d})}
     if(y.d)R[t.n].d=y.d;
     t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
   mosse=Mercato.scambi(C,World.gen(W,"mercato"));

@@ -46,7 +46,7 @@ Generatore di 22 giocatori inventati per squadra, coerenti con la forza tarata. 
 - **Valore complessivo**: media pesata delle caratteristiche chiave e utili (Carattere 8%). Un'estranea conta solo oltre 11: 0,5 punti di valore per ogni punto in più.
 - **Portiere schierato in campo**: rende il 60%, altrimenti con Difesa e Fisico alti sarebbe un discreto difensore.
 - **Generazione**: 11 titolari sparsi attorno al livello, riserve sotto il titolare più debole del reparto. Si spostano i livelli finché attacco e difesa tornano, si arrotonda, poi ritocchi di ±1 portano l'errore sotto 0,25.
-- **Età**: 17-37 anni alla creazione della rosa, almeno 21 per chi parte ben sopra la media della squadra. crescita fino a 26 anni, stabile 27-29, poi declino (Velocità e Fisico per primi). Portieri tre anni più tardi. Ritiro tra 33 e 38 (portieri 36-41).
+- **Età**: 17-37 anni alla creazione della rosa, almeno 21 per chi parte ben sopra la media della squadra. crescita fino a 26 anni, stabile 27-29, poi declino (Velocità e Fisico per primi). Portieri tre anni più tardi. Ritiro tra 33 e 38 (portieri 36-41). Crescita e calo arrivano a tappe ogni 4 settimane (`Rosa.tappa`, vedi MERCATO.md «Crescita a tappe»).
 - **Riallineamento**: 1-4 cambi secondo la distanza dalla nuova forza, poi piccoli ritocchi a tutti.
 
 ## 3 bis. Reparti, lati, moduli e affiatamento
@@ -238,6 +238,7 @@ Il rng è sempre `Engine.mulberry32(seme)`. In pagina `nomi.js` va prima di `ros
 | `Rosa.migliorFormazione(rosa, modulo?, assenti?)` | `{modulo, t:[{g, p}]}`; senza modulo usa quello della squadra; `assenti` = elenco di id (infortuni); squalificati e infortunati sono già esclusi, e la scelta tiene conto della Condizione |
 | `Rosa.forzaDa(formazione)` | `{attAbs, difAbs, qualAbs, qr}` (con meno di 11 giocatori applica l'effetto di un'espulsione per ogni assente), da passare a `Engine.expected` ed `edge` |
 | `Rosa.valore(g, posizione?)`, `Rosa.completo(g)` | valore 0-100; vero/falso |
+| `Rosa.tappa(rosa, f, f0, seme, sboccio, dote)` | crescita maturata alla parte `f` dell'anno; cambia i giocatori sul posto |
 | `Rosa.invecchia(rosa, rng)` | `{rosa, ritirati, giovani}`, rosa nuova |
 | `Rosa.riallinea(rosa, squadra, rng)` | `{rosa, partiti, arrivati, errore}`, rosa nuova |
 | `Rosa.puntiAttesi(lf, ls)` | punti attesi dai gol attesi |
