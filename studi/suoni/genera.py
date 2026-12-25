@@ -1,5 +1,6 @@
 """Ritaglia e livella i suoni della partita in suoni/*.mp3. Uso: python3 studi/suoni/genera.py <cartella con gli originali di Freesound, <id>.mp3>
    Ogni riga: nome, id Freesound, secondo d'inizio, durata, livello del punto più forte (dB).
+   112543 e 800654 durano quasi un'ora: ne sono stati scaricati solo i byte 14000000-16500000 e 18000000-20500000 (curl -r), e i secondi partono da lì.
    Con altri nomi dopo la cartella rifà solo quelli."""
 import subprocess,sys,os,concurrent.futures as cf
 D=sys.argv[1];O=os.path.join(os.path.dirname(__file__),"..","..","suoni")
@@ -8,12 +9,21 @@ S1 63587 5 45 -20
 S2 163274 3 45 -20
 S3 492984 28 45 -19
 S4 829454 38 45 -19
+S5 112543 12 45 -19
+S6 206003 30 45 -19
+S7 800654 36 45 -19
 C1 263679 17 18 -17
 C2 654084 0 15 -18
 C3 432978 0 16 -17
 C4 196284 16 20 -17
 C5 588617 0 13 -18
 C6 612131 27 14 -16
+C7 133833 0 16 -13
+C8 237681 8.5 16 -17
+C9 746441 21 16 -17
+C10 204680 36 15 -17
+C11 417783 0 16 -17
+C12 591564 5 16 -17
 I2 829456 25 13 -16
 I3 829456 45.3 9 -16
 G1 196461 3 14 -11
