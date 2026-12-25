@@ -178,18 +178,17 @@ function sorteggia(W,c,t){
 }
 
 /* ---- inizio e passaggio di stagione ---- */
-/* T = {paese: chi entra più avanti}; s = settimana già cominciata: le coppe con il primo turno passato aspettano la stagione dopo */
-function avvia(W,T,s){
-  W.cn.ed={};
-  for(var c in F){var t=turni(c)[0];if(F[c].t[t][0]<=s)continue;W.cn.ed[c]={e:(T[c]||[]).slice(),turni:[]};sorteggia(W,c,t)}
-}
+/* T = {paese: chi entra più avanti} */
+function avvia(W,T){W.cn.ed={};for(var c in F)apri(W,c,T[c])}
+function apri(W,c,e){W.cn.ed[c]={e:(e||[]).slice(),turni:[]};sorteggia(W,c,turni(c)[0])}
+/* apre le coppe che mancano (carriera nuova, o paese entrato nel gioco a carriera già avviata) e ne restituisce i codici: i turni già passati li gioca Coppe.recupera */
 function nuovo(W){
-  W.cn={ed:{},albo:[]};var T={},s=Math.max(W.sett,W.live?W.sett+1:0,W.eu?W.eu.sett:0),c;
+  if(!W.cn)W.cn={ed:{},albo:[]};var T={},c,o=Object.keys(F).filter(function(c){return !W.cn.ed[c]});if(!o.length)return o;
   for(c in VERI){
     if(!W.anno){T[c]=VERI[c];continue} /* storia già avanti negli anni: si ricava da com'è adesso */
     var z=W.eu&&W.eu.ed?Object.keys(W.eu.ed.naz).filter(function(n){return W.eu.ed.naz[n]===c}):[];
     T[c]=(c==="POR"||c==="NED")&&z.length?z.slice(0,8):forti(W,c).slice(0,VERI[c].length)}
-  avvia(W,T,s);
+  o.forEach(function(c){apri(W,c,T[c])});return o;
 }
 function finale(W,c){var ed=W.cn&&W.cn.ed[c],b=ed&&ed.turni.filter(function(b){return b.t==="FI"})[0],m=b&&b.g[0];return m&&m.v?[m.v,m.v===m.h?m.a:m.h]:null}
 /* a campionati finiti, prima che le squadre cambino serie: chi entrerà più avanti l'anno dopo. naz = chi gioca in Europa */
@@ -198,7 +197,7 @@ function fine(W,LEGHE,naz){
     T[c]=c==="ITA"?uniche([f[0]].concat(C)).slice(0,8):c==="ESP"?uniche(C.slice(0,2).concat(f,C)).slice(0,4):c==="SMR"?[f[0]||C[0]]:Object.keys(naz).filter(function(n){return naz[n]===c})}
   return T;
 }
-function poi(W,T){if(!W.cn)W.cn={ed:{},albo:[]};avvia(W,T,0)}
+function poi(W,T){if(!W.cn)W.cn={ed:{},albo:[]};avvia(W,T)}
 
 /* ---- settimana ---- */
 function partite(W,s,n){

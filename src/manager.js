@@ -79,8 +79,10 @@ function incrisi(W,LEGHE){
 var BASSO=24;function salto(mio){return tra(mio,[8,BASSO],[15,11])}
 function interessi(W,LEGHE,q,z){
   var M=W.mio,A=M.man,s=W.sett;if(s<12||s>ULTIMA_OFF||s-A.da<FERMO)return[];
-  var r=World.gen(W,"interessi",s,M.n),mio=presti(W.leghe[q.id].teams[q.i]);if(r()>lim(.27+.09*z+.012*(A.fama-mio),.05,.7))return[];
-  return scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&A.no.indexOf(c.n)<0&&c.p>=Math.min(A.fama,mio)-7&&c.p<=Math.max(A.fama+11,mio<BASSO&&z>0?mio+salto(mio):0)}),q.id,mio,r,r()<.2?2:1,mio<BASSO);
+  var r=World.gen(W,"interessi",s,M.n),mio=presti(W.leghe[q.id].teams[q.i]);if(r()>lim(.27+.15*z+.012*(A.fama-mio),.03,.7))return[];
+  /* quanto in alto si guarda dipende dai risultati di questa stagione (chiesto dall'utente il 25 dicembre 2026): chi va peggio del previsto non fa salti, quello pieno arriva solo con un andamento molto sopra le attese */
+  var su=tra(z,[-1,0,1,2],[-6,0,6,11]),tetto=Math.max(A.fama+su,mio+Math.min(0,su),mio<BASSO&&z>0?mio+Math.min(1,z)*salto(mio):0);
+  return scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&A.no.indexOf(c.n)<0&&c.p>=Math.min(A.fama,mio)-7&&c.p<=tetto}),q.id,mio,r,r()<.2?2:1,mio<BASSO);
 }
 /* fuori = vero: prima i club di altri campionati */
 function scelti(l,id,mio,r,n,fuori){

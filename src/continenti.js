@@ -88,7 +88,8 @@ function sorteggia(W,k,P){
   W.ct.ed[k]={sq:sq,turni:T};
 }
 function avvia(W,Q){W.ct.ed={};COPPE.forEach(function(k){sorteggia(W,k,Q[k])})}
-function nuovo(W){W.ct={ed:{},albo:[]};if((W.eu?W.eu.sett:W.sett)<S1.G1[0]-1)avvia(W,qualificate(W))}
+/* come Nazionali.nuovo: se mancano le apre e ne restituisce i codici */
+function nuovo(W){if(!W.ct)W.ct={ed:{},albo:[]};if(Object.keys(W.ct.ed).length)return[];avvia(W,qualificate(W));return COPPE.slice()}
 function poi(W,Q){if(!W.ct)W.ct={ed:{},albo:[]};avvia(W,Q)}
 
 /* ---- gironi ---- */

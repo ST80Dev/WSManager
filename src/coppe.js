@@ -52,7 +52,12 @@ function nuovo(W,subito){
     var I=indice(W);eu.ed={naz:{},turni:[],fase:{},liste:null,vera:true};
     COPPE.forEach(function(c){D.fasce[c].forEach(function(n){eu.ed.naz[n]=I[n].c});sorteggia(W,c,D.fasce[c])});
   }
-  Naz.nuovo(W);Ct.nuovo(W);
+  recupera(W);
+}
+/* apre le coppe nazionali e continentali che mancano e gioca subito i turni delle settimane già passate, così ogni paese ha la sua stagione completa anche se è entrato nel gioco a carriera avviata (dall'utente, 25 dicembre 2026) */
+function recupera(W){
+  var o=Naz.nuovo(W).concat(Ct.nuovo(W));if(!o.length)return;
+  for(var s=1;s<=W.eu.sett;s++){gare(W,Naz.partite(W,s).concat(Ct.partite(W,s)).filter(function(m){return o.indexOf(m.c)>=0}),s);Naz.dopo(W,s,scrivi);Ct.dopo(W,s,scrivi)}
 }
 
 /* ---- accesso ---- */
@@ -202,14 +207,17 @@ var RIG=[[4,2],[4,3],[5,4],[3,2],[5,3],[4,1],[6,5],[7,6]];
 /* gioca la settimana di coppa successiva. esito (facoltativo) = {h,a,gh,ga,s,d}: gara dell'utente, risultato al 90' e, se li ha giocati, supplementari e rigori */
 function gioca(W,esito){
   var eu=W.eu;if(!eu)return;eu.sett++;
-  var L=partite(W,eu.sett),s=eu.sett,I;if(!L.length)return;I=indice(W);
+  var L=partite(W,eu.sett),s=eu.sett;if(!L.length)return;gare(W,L,s,esito);
+  if(eu.ed)dopo(W,s);Naz.dopo(W,s,scrivi);Ct.dopo(W,s,scrivi);
+}
+function gare(W,L,s,esito){
+  if(!L.length)return;var eu=W.eu,I=indice(W);
   L.forEach(function(m){
     var x=risultato(W,I,m,s),e=attesi(I,m.h,m.a,m.neutro,m.c);
     if(esito&&esito.h===m.h&&esito.a===m.a)x=[esito.gh,esito.ga];
     if(m.t==="FC"){var R=eu.ed.fase[m.c].ris;(R[m.g]=R[m.g]||[])[m.k]=x;return}
     if(Ct.girone(m.t)){trovaB(W,m.c,m.t,m.p).g[m.k].r1=x;return}
     decidi(trovaB(W,m.c,m.t,m.p).g[m.k],m,x,e,X.gen(W,"eu","supplementari",m.c,m.t,m.p,m.k),esito);});
-  if(eu.ed)dopo(W,s);Naz.dopo(W,s,scrivi);Ct.dopo(W,s,scrivi);
 }
 /* scrive il risultato x della gara m nella sfida q e, se è quella che decide, chi passa: supplementari, rigori o, negli spareggi con m.pz, la squadra di casa */
 function decidi(q,m,x,e,r3,esito){
@@ -324,7 +332,7 @@ function fine(W,LEGHE){
   return A;
 }
 /* salvataggi di quando un paese aveva solo club esteri: ora le stesse squadre, con lo stesso nome, stanno nelle leghe simulate */
-function aggiorna(W){if(W.eu&&!W.cn)Naz.nuovo(W); /* salvataggi di prima delle coppe nazionali: entrano quelle non ancora cominciate */
+function aggiorna(W){if(W.eu)recupera(W);
   if(W.eu&&W.eu.est)Object.keys(W.eu.est).forEach(function(c){if(SIM[c]&&!D.est[c])delete W.eu.est[c]})}
 function poi(W,A){if(!A)return;forma(W);avvia(W,A);Naz.poi(W,A.cn);Ct.poi(W,A.ct)}
 

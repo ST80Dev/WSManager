@@ -10,7 +10,7 @@ G=[("golo","Gol degli ospiti","Lo stadio tace, esulta solo il settore ospiti",.4
 ("protesta","Proteste","Fallo o giallo contro la squadra di casa; anche nelle espulsioni di casa",.85),("spinta","Incitamento","Angolo, fallo a favore, giallo o rosso agli ospiti",.6),("applauso","Applauso","Intervallo, pareggio, cambio di casa, infortunio",1.1),
 ("rosso","Espulsione di casa","Fischi del pubblico (in partita si alternano con le proteste)",1.1),("inizio","Calcio d'inizio","Dopo il fischio",1.1),("vinta","Vittoria finale","Dopo i tre fischi",1.2),("persa","Sconfitta finale","Dopo i tre fischi",1.2),
 ("attesa","Attesa","Cresce prima dell'esito di un'azione",.8),("coro","Cori","Ogni 18-42 secondi",.6),("letto","Sottofondo","Sempre presente, basso",.95),("lungo","Fischietto lungo","Inizio, intervallo, fine, rigore",.72),("corto","Fischietto corto","Falli e cartellini",.68)]
-NUOVI="T1 T2 T3 G5 G6 M6 M7 M8 P1 P2 N1 N2 N3 F4 F5 F6 I3 S5 S6 S7 C7 C8 C9 C10 C11 C12".split()
+NUOVI="".split()
 LU=dict(S1="Schalke",S2="stadio non indicato",S3="St. Pauli",S4="Amburgo, Millerntor",S5="Elche-Granada",S6="Norvegia",S7="Valencia-Betis",C1="Salonicco, Aris",C2="Wimbledon",C3="Charleroi",C4="Brentford",C5="Brighton",C6="Belo Horizonte, Mineirão",C7="West Ham",C8="Southampton",C9="Inglesi a Euro 2024",C10="Leeuwarden, Cambuur",C11="stadio non indicato",C12="Ipswich")
 visti=set();D=[]
 for k,t,q,v in G:
