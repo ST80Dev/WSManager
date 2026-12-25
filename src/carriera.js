@@ -278,7 +278,7 @@ function deveScegliere(W){var f=W.mio&&W.mio.fine;return !!(W.mio&&W.mio.eso||f&
 var DOM={f:null,d:null};
 function domani(W,LEGHE){
   if(DOM.f===W.fine)return DOM.d;var V={},k;for(k in W)if(k!=="rose"&&k!=="mio"&&k!=="live")V[k]=W[k];
-  V=JSON.parse(JSON.stringify(V));V.mio={n:W.mio.n};World.prossima(V,LEGHE);V.rose=W.rose;delete V.mio;DOM={f:W.fine,d:V};return V;
+  V=JSON.parse(JSON.stringify(V));V.mio={n:W.mio.n};Campo.estate(V);World.prossima(V,LEGHE);V.rose=W.rose;delete V.mio;DOM={f:W.fine,d:V};return V;
 }
 /* obiettivo che il club n chiederà nella prossima stagione e, se è un club nuovo, la cassa: quello mostrato è quello che poi vale */
 function promessa(W,LEGHE,n){
@@ -290,7 +290,7 @@ var RICORDI=600;
 function ricordi(W){return (W.mio.sco||[]).concat(Agenda.partite(W,W.mio.n).filter(function(x){return x.fatta}).map(function(x){return [W.anno,x.h,x.a,x.gh,x.ga,x.eu?x.eu.c:x.id]})).slice(-RICORDI)}
 function prossima(W,LEGHE){
   if(!W.fine||deveScegliere(W))return false;
-  var M=W.mio,pro=M&&M.fine?promessa(W,LEGHE,M.fine.scelta||M.n):null;var el=M?Elo.chiudi(W,LEGHE):null,sco=M?ricordi(W):null;if(!World.prossima(W,LEGHE))return false;if(M)M.sco=sco;
+  Campo.estate(W);var M=W.mio,pro=M&&M.fine?promessa(W,LEGHE,M.fine.scelta||M.n):null;var el=M?Elo.chiudi(W,LEGHE):null,sco=M?ricordi(W):null;if(!World.prossima(W,LEGHE))return false;if(M)M.sco=sco;
   var mosse=Campo.annata(W,LEGHE);if(el)Elo.apri(W,el);
   if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;var A=M.man;A.da=A.v=A.ult=0;A.ver=[];A.off=[];A.no=[];A.gia=[];M.ob=obiettivo(W,LEGHE,M.n);M.ob.pos=pro.pos;M.ob.testo=pro.testo;M.ob.prog=pro.prog;Finanze.annata(W,LEGHE);if(pro.cassa!==undefined){M.fin.cassa+=pro.cassa-M.fin.ap;M.fin.ap=pro.cassa}Affari.annata(W,mosse,LEGHE);Direttore.settimana(W,LEGHE)}
   return true;

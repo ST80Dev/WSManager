@@ -653,20 +653,25 @@ function settimana(W,LEGHE,esito,v){
   if(W.sett%Mercato.OGNI===0){Mercato.rivaluta(W);tappa(W)}
   return true;
 }
-/* crescita a tappe: ogni quattro settimane arriva la parte maturata della crescita o del calo dell'anno (Rosa.tappa). La squadra dell'utente cambia forza con la rosa;
-   alle altre arriva a tappe la stessa quota che prima ricevevano in estate, così il totale dell'anno e i livelli delle leghe restano quelli di prima */
+/* crescita a tappe: ogni quattro settimane arriva la parte maturata della crescita o del calo dell'anno (Rosa.tappa). Tutte le squadre cambiano forza con la rosa, come quella dell'utente
+   (chiesto dall'utente: anche le altre si possono indebolire), al netto della media della lega, così i livelli delle leghe restano fermi.
+   La quota per i giovani, che prima arrivava in estate, è per sempre; il resto (t.tp = [attacco, difesa]) in estate si toglie, perché quei club si rinnovano sul mercato (estate) */
 function tappa(W){
   var io=W.mio&&W.mio.n,V=vicine(W),f=W.sett/World.SETT,f0=f-Mercato.OGNI/World.SETT;
-  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var R=rosaDi(W,t.n),q;if(!R)return;
-    if(t.n===io){Rosa.tappa(R,f,f0,W.seed,Mercato.sboccio);misura(W,io)}
-    else{q=QUOTA_GIOV*Rosa.tappa(R,f,f0,W.seed,null,R.b===1?null:Mercato.dote);t.attAbs+=q;t.difAbs+=q;t.qualAbs+=q}
-    if(V[t.n])giorno(R,t,diCoppa(W,id,W.pr))});
+  for(var id in W.leghe){var L=[],ma=0,md=0;W.leghe[id].teams.forEach(function(t){var R=rosaDi(W,t.n),q,x,y;if(!R)return;
+      if(t.n===io){Rosa.tappa(R,f,f0,W.seed,Mercato.sboccio);misura(W,io);if(V[io])giorno(R,t,diCoppa(W,id,W.pr));return}
+      x=Rosa.forzaPiena(R);q=QUOTA_GIOV*Rosa.tappa(R,f,f0,W.seed,null,R.b===1?null:Mercato.dote);y=Rosa.forzaPiena(R);
+      L.push({t:t,R:R,q:q,a:y.attAbs-x.attAbs,d:y.difAbs-x.difAbs});ma+=y.attAbs-x.attAbs-q;md+=y.difAbs-x.difAbs-q});
+    L.forEach(function(z){var t=z.t,a=z.a-ma/L.length,d=z.d-md/L.length,p=t.tp||[0,0];t.attAbs+=a;t.difAbs+=d;t.qualAbs+=(a+d)/2;
+      t.tp=[Math.round(1e3*(p[0]+a-z.q))/1e3,Math.round(1e3*(p[1]+d-z.q))/1e3];if(V[t.n])giorno(z.R,t,diCoppa(W,id,W.pr))})}
 }
+/* da chiamare prima di World.prossima */
+function estate(W){for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var p=t.tp;if(!p)return;t.attAbs-=p[0];t.difAbs-=p[1];t.qualAbs-=(p[0]+p[1])/2;delete t.tp})}
 function fattoAnno(){return Math.floor(World.SETT/Mercato.OGNI)*Mercato.OGNI/World.SETT}
 /* la forza della squadra dell'utente viene dalla rosa: l'undici migliore, riposato e col morale neutro. Da richiamare a ogni acquisto o cessione */
 function misura(W,n){
   var t=null,id;for(id in W.leghe)W.leghe[id].teams.forEach(function(x){if(x.n===n)t=x});var R=rosaDi(W,n);if(!t||!R)return;
-  var x=Rosa.forzaPiena(R),d=R.d||[0,0];t.attAbs=x.attAbs+d[0];t.difAbs=x.difAbs+d[1];t.qr=x.qr;t.qualAbs=(t.attAbs+t.difAbs)/2+x.qr;
+  var x=Rosa.forzaPiena(R),d=R.d||[0,0];t.attAbs=x.attAbs+d[0];t.difAbs=x.difAbs+d[1];t.qr=x.qr;t.qualAbs=(t.attAbs+t.difAbs)/2+x.qr;delete t.tp;
 }
 /* il giocatore id passa dalla squadra da alla squadra a. Le squadre del computer restano con lo stesso numero di uomini: chi vende promuove un giovane (la squadra dell'utente solo con vivaio), chi compra lascia andare il più debole del ruolo.
    Le rose sono oggetti nuovi, perché i calcoli del giorno sono legati al vecchio. La squadra dell'utente cambia forza subito; le altre rendono di più o di meno fino all'estate */
@@ -746,6 +751,6 @@ function controlla(W){
   return null;
 }
 return {aggiungi:aggiungi,mezza:mezza,inverno:inverno,passa:passa,noto:noto,precisione:precisione,vista:vista,misura:misura,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
-  vicine:vicine,cambiata:cambiata,proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
+  estate:estate,vicine:vicine,cambiata:cambiata,proposta:proposta,tattica:tattica,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./reali.js"):Reali);
 if(typeof module!=="undefined")module.exports=Campo;
