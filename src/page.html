@@ -425,10 +425,10 @@ function avanza(k){
 }
 function dopo(){ORDER.forEach(function(id){vista[id]=Math.max(1,W.leghe[id].played)});salva();render()}
 function nuovaStoria(seed){W=World.nuovo(origini(),FUORI,seed);vista={};collega();salva()}
-/* mondo salvato senza squadra da guidare e mai giocato: se nel frattempo sono usciti valori nuovi rinasce uguale (stesso seme) con quelli; le storie cominciate restano com'erano */
+/* mondo salvato senza squadra da guidare e mai giocato: se nel frattempo sono usciti valori nuovi rinasce uguale (stesso seme) con quelli, paesi e coppe compresi; le storie cominciate restano com'erano */
 function fresco(w){
-  if(!w||w.mio||w.sett||w.anno||!w.rose||w.imp===IMPRONTA)return w;
-  conReali=!!w.reali;return World.nuovo(origini(),FUORI,w.seed);
+  if(!w||w.mio||w.sett||w.anno||w.rose&&w.imp===IMPRONTA)return w;
+  if(w.rose)conReali=!!w.reali;return World.nuovo(origini(),FUORI,w.seed);
 }
 function origini(){var o={};ORDER.forEach(function(id){o[id]={};for(var k in LEAGUES[id])o[id][k]=LEAGUES[id][k];o[id].teams=ORIG[id]});return o}
 
@@ -1592,7 +1592,7 @@ var REGOLE_NAZ={
   SMR:"Quindici squadre: la detentrice entra ai quarti. Andata e ritorno fino alle semifinali."};
 function renderNaz(){
   var box=$("viewEur"),c=eurC,mio=W.mio&&W.mio.n,I=Coppe.indice(W),ed=W.cn&&W.cn.ed[c],eu=W.eu,id=ORDER.filter(function(x){return LEAGUES[x].country===Coppe.nazionali[c].p})[0],st=anno(id),h='<div class="eur">'+scegliCoppa(),T=turniEu(c),i;indNaz=I;
-  if(!ed)h+='<section class="card"><h2>'+Coppe.NOMI[c]+'</h2><p>Questa stagione era già cominciata quando sono arrivate le coppe nazionali: si parte dalla prossima.</p></section>';
+  if(!ed)h+='<section class="card"><h2>'+Coppe.NOMI[c]+'</h2><p>Il tabellone non è ancora pronto: ricarica la pagina.</p></section>';
   else{
     if(eurT===null){eurT=0;for(i=0;i<T.length;i++)if(T[i].s<=eu.sett)eurT=i}eurT=Math.max(0,Math.min(T.length-1,eurT));
     var ult=T[T.length-1],fin=Coppe.trovaB(W,c,ult.t,"").g[0].v&&ult.t==="FI",w=Coppe.sett(c,ult.t).filter(function(s){return s>eu.sett})[0];
