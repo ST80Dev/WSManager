@@ -287,6 +287,7 @@ Dal 25 dicembre 2026 stadi ovali, con pista, per paese e famosi disegnati uno pe
 
 ### Regole di fondo
 - **Chi non fa niente peggiora**: lasciare andare le cose fa perdere forza alla squadra.
+- **Crescita a tappe** (25 dicembre 2026, dall'utente): il valore dei giocatori cambia ogni 4 settimane, non solo a fine stagione, per tutte le squadre; il totale annuo resta lo stesso (docs/MERCATO.md).
 - **La crescita non è una linea retta**: le scelte non hanno sempre effetto positivo; niente palla di neve che porta automaticamente al vertice. Scalata possibile ma lunga (molte stagioni), come Como o Atalanta.
 - Le scelte valgono poco per singola partita e molto sulla stagione: la strategia migliore ≈ 3-6 punti a stagione rispetto al giocare sempre equilibrato (da verificare con il banco di prova).
 - Scala assoluta e nessun tetto legato alla lega: una crescita costruita in basso conta anche dopo la promozione.
