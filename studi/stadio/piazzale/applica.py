@@ -37,5 +37,12 @@ r("\nfunction disegna(){","""
 function basi(m){if(S.x.neg<4)return'';const B=[],di=(k,s)=>{const w=2*m[k].h,n=Math.max(2,Math.round(w/9));for(let i=0;i<n;i++){const u=-m[k].h+w*(i+.5)/n;B.push({H:m[k].top,w:w/n,ban:k==='d'&&Math.abs(u)>45?1+i%2:0,F:(t,z,d)=>pt(k,s>0?-m[k].h+w*(i+t)/n:m[k].h-w*(i+t)/n,m[k].out+(d||0),z)})}},an=(q,A,C)=>{const x=(i,z,d)=>{const t=i/6,a=t*Math.PI/2;return pa(q,a,m[A].out*(1-t)+m[C].out*t+(d||0),z)};for(let i=0;i<6;i++)B.push({H:m[A].top,w:8,F:(t,z,d)=>x(q[0]>0?i+t:i+1-t,z,d)})};
  di('e',-1);if(S.l.a.p){const n=B.length;an(AN[3],'d','o');B.splice(n,6,...B.slice(n).reverse());an(AN[2],'d','e')}di('d',1);return vetrine(B)}
 function disegna(){""")
-r(" return{sotto,o:fa1"," return{tp:Math.max(...V.filter(p=>p.ny>.9).map(top)),yW:x=>{const l=V.filter(p=>p.ny>0).map(p=>[p.x+p.nx*(out(p)+sp*.4),p.y+p.ny*(out(p)+sp*.4)]).sort((a,b)=>a[0]-b[0]);for(let i=0;i<l.length-1;i++)if(l[i][0]<=x&&l[i+1][0]>=x)return l[i][1]+(l[i+1][1]-l[i][1])*(x-l[i][0])/((l[i+1][0]-l[i][0])||1);return l[x<0?0:l.length-1][1]},sotto,o:fa1")
+r(" return{sotto,o:fa1"," return{tp:Math.max(...V.filter(p=>p.ny>.9).map(top)),yW:x=>{const od=Math.max(...V.filter(p=>p.ny>.9).map(out)),l=V.filter(p=>p.ny>0).map(p=>{const w=(U[iV(p)]?out(p):od)+sp*.4;return[p.x+p.nx*w,p.y+p.ny*w]}).sort((a,b)=>a[0]-b[0]);for(let i=0;i<l.length-1;i++)if(l[i][0]<=x&&l[i+1][0]>=x)return l[i][1]+(l[i+1][1]-l[i][1])*(x-l[i][0])/((l[i+1][0]-l[i][0])||1);return l[x<0?0:l.length-1][1]},sotto,o:fa1")
+# il nome dello stadio passa sull'atrio
+r("if(k==='d'&&S.nome.length&&m.top>7)","if(k==='d'&&S.nome.length&&m.top>7&&faseIn()<2)")
+r("if(k==='d'&&mt===2){","if(k==='d'&&mt===2&&faseIn()<2){")
+r("if(C.ins!==0&&","if(C.ins!==0&&faseIn()<2&&")
+# distinti rialzati quando davanti ci sono gli edifici: un basamento sotto la tribuna, solo con un anello
+r("return{h,a,out:a[a.length-1].d","if(k==='d'&&l.p&&l.r<2&&S.g0!==1&&faseIn()>1){a[0].D+=7;const U=5.5;a[0].z0+=U;a[0].z1+=U+1.5}return{h,a,out:a[a.length-1].d")
+r("if(g.some(Boolean))G.push({n:{fc:C.fc?(p,t)=>C.fc(p,t,j):undefined},g})}","if(g.some(Boolean))G.push({n:{fc:C.fc?(p,t)=>C.fc(p,t,j):undefined},g})}\n if(G.length===1&&faseIn()>1)V.forEach((p,i)=>{const g=G[0].g[i],u=5.5*Math.max(0,Math.min(1,(p.ny+.1)/.9));if(g){g.z0+=u;g.z1+=u*1.25;g.D+=u*1.1}});")
 open(V,'w').write(s)
