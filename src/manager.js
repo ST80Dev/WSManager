@@ -79,8 +79,10 @@ function incrisi(W,LEGHE){
 var BASSO=24;function salto(mio){return tra(mio,[8,BASSO],[15,11])}
 function interessi(W,LEGHE,q,z){
   var M=W.mio,A=M.man,s=W.sett;if(s<12||s>ULTIMA_OFF||s-A.da<FERMO)return[];
-  var r=World.gen(W,"interessi",s,M.n),mio=presti(W.leghe[q.id].teams[q.i]);if(r()>lim(.27+.09*z+.012*(A.fama-mio),.05,.7))return[];
-  return scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&A.no.indexOf(c.n)<0&&c.p>=Math.min(A.fama,mio)-7&&c.p<=Math.max(A.fama+11,mio<BASSO&&z>0?mio+salto(mio):0)}),q.id,mio,r,r()<.2?2:1,mio<BASSO);
+  var r=World.gen(W,"interessi",s,M.n),mio=presti(W.leghe[q.id].teams[q.i]);if(r()>lim(.27+.15*z+.012*(A.fama-mio),.03,.7))return[];
+  /* quanto in alto si guarda dipende dai risultati di questa stagione (chiesto dall'utente il 25 dicembre 2026): chi va peggio del previsto non fa salti, quello pieno arriva solo con un andamento molto sopra le attese */
+  var su=tra(z,[-1,0,1,2],[-6,0,6,11]),tetto=Math.max(A.fama+su,mio+Math.min(0,su),mio<BASSO&&z>0?mio+Math.min(1,z)*salto(mio):0);
+  return scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&A.no.indexOf(c.n)<0&&c.p>=Math.min(A.fama,mio)-7&&c.p<=tetto}),q.id,mio,r,r()<.2?2:1,mio<BASSO);
 }
 /* fuori = vero: prima i club di altri campionati */
 function scelti(l,id,mio,r,n,fuori){
@@ -161,7 +163,8 @@ function migliori(M){var l=M.storia.filter(function(s){return typeof s.v==="numb
 
 /* ---- modalità di partenza: cambiano solo i club tra cui scegliere e la fama iniziale ---- */
 /* max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
-var MODI={lib:{n:"Libera",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999},int:{n:"Intermedia",t:"Club fino a Overall 70: terze serie, campionati medi e piccoli. Fama iniziale 25.",max:70,f:25},gav:{n:"Gavetta",t:"Club fino a Overall 50, nei campionati più piccoli d'Europa. Nessuno ti conosce: fama 0.",max:50,f:0}};
+/* caso = il club non si sceglie: si sorteggia tra quelli ammessi, al massimo i pp più deboli di ogni paese. min = da quale Overall parte il sorteggio facoltativo: sono i club che le modalità più basse non hanno */
+var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i club più deboli del gioco: Overall fino a 42, al massimo 6 per paese. Nessuno ti conosce: fama 0.",max:42,f:0,caso:1,pp:6},gav:{n:"Semi-Pro",t:"Club fino a Overall 61: campionati piccoli, quarte serie e fondo delle terze. Nessuno ti conosce: fama 0.",max:61,min:43,f:0},int:{n:"Pro",t:"Club fino a Overall 72: terze serie, metà bassa delle seconde, campionati medi. Fama iniziale 25.",max:72,min:62,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999,min:73}};
 function permesso(mod,overall){return Math.round(overall)<=MODI[mod].max}
 
 /* ciò che si sa di un club prima di accettare. Conti e budget sono quelli che si trovano davvero arrivando adesso */
@@ -169,7 +172,7 @@ function dettagli(W,LEGHE,n){
   var q=Agenda.trova(W,n),t=W.leghe[q.id].teams[q.i],F=Finanze.stima(W,LEGHE,n),p=progetto(W,LEGHE,n),x=Agenda.posto(W,LEGHE,n),
     fz=W.leghe[q.id].teams.filter(function(y){return E.forza(y)>E.forza(t)}).length+1;
   function tondo(v){var k=Math.pow(10,Math.max(3,Math.floor(Math.log10(Math.max(1,v)))-1))*5;return v<k?Math.round(v/1e3)*1e3:Math.round(v/k)*k}
-  return {n:n,id:q.id,pos:x.p,pt:x.r.pt,pg:x.r.pg,su:W.leghe[q.id].teams.length,t:t,rango:fz,prog:p,conti:parola(p.c),cassa:tondo(F.ap),posti:Finanze.posti(F),stadio:(Finanze.vero(n)||[""])[0]};
+  return {n:n,id:q.id,pos:x.p,pt:x.r.pt,pg:x.r.pg,su:W.leghe[q.id].teams.length,t:t,rango:fz,prog:p,conti:parola(p.c),cassa:tondo(F.ap),posti:Finanze.posti(F),stadio:Finanze.nome(n)};
 }
 
 /* ---- mercato delle panchine, a stagione finita. D = mondo della stagione nuova (Carriera.domani) ---- */

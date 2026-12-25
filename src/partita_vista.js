@@ -9,7 +9,7 @@
             pag: {h, a} da Carriera.pagelle: giocatori con il voto a ogni blocco; null se la squadra non ha una rosa
             (azioni facoltative per i cambi: distinta() da Carriera.campo, cambio(idEsce, idEntra) -> null o motivo del rifiuto)
             mom: {id, c, n} da Carriera.mom a gara finita: il migliore in campo
-            via: true prima del calcio d'inizio: solo formazioni e scelta di come cominciare (azione in più: indietro())
+            prima del calcio d'inizio c'è Prepartita (prepartita.js)
      azioni att(k), riprendi(), finoAllaFine(), continua() */
 var PartitaVista=(function(Stat,Colori,Stemmi,Sigle,Telecronaca){
 "use strict";
@@ -79,9 +79,6 @@ var CSS='.pv{display:grid;gap:8px;margin-top:10px;--ch:var(--hc);--ca:var(--ac)}
 +'.dcam em{font-style:normal;font-size:12px;font-weight:600;border-radius:3px;padding:1px 6px;background:var(--surface-2);color:var(--fg)}.dcam em.me{background:var(--po);color:#16211C}.dcam em.no{background:var(--rel);color:var(--on-accent)}.dcam .va{margin-top:auto;padding-top:3px;font-size:13px;color:var(--muted)}.dcam .va strong{font-family:var(--font-display);font-size:26px;font-weight:600;line-height:1;color:var(--fg);margin-left:4px}.dcam .piu{color:var(--z1)}.dcam .men{color:var(--rel)}.dcam .riep{margin:10px 0 0;padding:8px 11px;border-radius:8px;background:var(--surface-2);color:var(--fg);font-size:14px}.dcam .riep+.riep{margin-top:4px}'
 +'.dcam .bt{display:flex;gap:8px;margin:14px -16px -16px;padding:10px 16px 16px;position:sticky;bottom:-16px;background:var(--surface)}.dcam .bt button{flex:1;padding:11px 10px;font-size:14.5px}.dcam .scelta{display:grid;gap:6px;margin-top:6px}.dcam .scelta button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;text-align:left;font-weight:400;padding:8px 11px}.dcam .scelta .nu{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;font-size:15px}.dcam .scelta .do{grid-column:1;display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;color:var(--muted)}.dcam .scelta .va{grid-column:2;grid-row:1/3;margin:0;padding:0;text-align:right}.dcam .scelta .va b{display:block;font-size:12px}.dcam .chi{margin-top:14px;font-weight:600;color:var(--fg)}.dcam .err{color:var(--rel);font-weight:600}'
 /* prima del calcio d'inizio: formazioni e scelta del piano, in grande */
-+'.pv.via .o1,.pv.via .o3,.pv.via .o4,.pv.via .o5,.pv.via .o6,.pv.via .legf{display:none}.pv.via .quadro{grid-template-columns:minmax(0,1fr);grid-template-areas:"pag";grid-template-rows:auto}.pv.via .vt{display:none}.pv.via .gio{grid-template-columns:17px minmax(0,1fr)}.pv.via .ctl{position:static;order:0;display:block;margin:0;padding:16px!important;box-shadow:none;border-top:4px solid var(--gold)}'
-+'.via-t{margin:0;font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;line-height:1.15}.via-s{margin:2px 0 12px;font-size:13.5px;color:var(--muted)}.via .ctl .att{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;overflow:visible}.via .ctl .att button,.via .ctl .att button+button{display:flex;flex-direction:column;gap:3px;align-items:center;white-space:normal;padding:14px 8px;font-size:15px;line-height:1.25;border:2px solid var(--line);border-radius:10px}'
-+'.via .ctl .att .pi{width:28px;height:28px}.via .ctl .att small{font-weight:400;font-size:12px;opacity:.8}.via .ctl .att button[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--surface));color:var(--fg)}.via .ctl .dx{margin:14px 0 0;gap:8px;flex-wrap:wrap}.via .ctl .dx button{background:none;padding:10px 12px}.via .ctl .dx button.primary{flex:1 1 240px;order:-1;justify-content:center;background:#F0B93A;border-color:#F0B93A;color:#16211C;font-family:var(--font-display);font-size:19px;letter-spacing:.05em;text-transform:uppercase;padding:12px 18px}.via .ctl .dx .primary .pi{display:block!important}.via .ctl .dx .lungo{display:inline!important}'
 /* griglia dei riquadri */
 +'.quadro{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.sel{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}.sel button{border:0;border-radius:0;padding:2px 8px;font-size:11.5px;letter-spacing:0;text-transform:none}.sel button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}'
 /* andamento */
@@ -151,7 +148,7 @@ function durata(D){return Math.max(Stat.DUR,D.durata||0,D.S.mo.length)}
 function tabellone(D,m,corre,nr){
   var R=D.rigori;if(R&&nr!==undefined){var x=Math.ceil(nr/2),y=Math.floor(nr/2);R={h:R.h.slice(0,R.p==="h"?x:y),a:R.a.slice(0,R.p==="h"?y:x)}}
   var p=punteggio(D,m),fine=D.fine&&!corre,sosta=!corre&&Math.abs(m-45)<1e-6;
-  var quando=D.via?ico("fischio")+"Squadre in campo":nr!==undefined?ico("rigore")+"Rigori":D.fase&&!corre?ico("supplementari")+esc(D.fase):fine?ico("fischio")+"Fine partita":sosta?ico("intervallo")+"Intervallo":ico(m>Stat.DUR?"supplementari":"fischio")+Stat.etichetta(m)+"'";
+  var quando=nr!==undefined?ico("rigore")+"Rigori":D.fase&&!corre?ico("supplementari")+esc(D.fase):fine?ico("fischio")+"Fine partita":sosta?ico("intervallo")+"Intervallo":ico(m>Stat.DUR?"supplementari":"fischio")+Stat.etichetta(m)+"'";
   function marc(c){return '<div class="tab-g">'+golDi(D,m).filter(function(e){return e.c===c}).map(function(e){return '<span>'+ico("gol")+(e.n?esc(e.n)+" ":"")+Stat.etichetta(e.m)+"'</span>"}).join("")+'</div>'}
   function rig(c){return '<div class="rig">'+R[c].map(function(x){return ico(x?"si":"no",x?"":"no")}).join("")+'<span class="sr">'+esc(nomeDi(D,c))+": "+somma(R[c])+' rigori segnati</span></div>'}
   function somma(a){return (a||[]).reduce(function(x,y){return x+(y?1:0)},0)}
@@ -366,11 +363,11 @@ function rigoriVista(pv,D,fine){
 /* ---- montaggio ---- */
 var detto=null; /* ultima battuta mostrata; g = partita */
 function mostra(box,D,Az){
-  preparaPagina();Telecronaca.partita([D.casa,D.ospiti,D.comp,D.turno].join("|"),D.via);tiratori(D);var C=Colori.coppia(D.casa,D.ospiti),id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
+  preparaPagina();Telecronaca.partita([D.casa,D.ospiti,D.comp,D.turno].join("|"));tiratori(D);var C=Colori.coppia(D.casa,D.ospiti),id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
   var corre=D.da!==null&&D.da!==undefined&&(D.da<D.m-.01||!!D.rigori)&&animato()&&!fermo(),ora=corre?D.da:D.m;
-  box.innerHTML='<div class="pv'+(D.via?" via":"")+'" style="--hc:'+C.chiaro[0]+';--ac:'+C.chiaro[1]+';--hs:'+C.scuro[0]+';--as:'+C.scuro[1]+'"><section class="card" data-p="tab" aria-label="Punteggio"></section><section class="card ctl" data-p="scelte" aria-label="Comandi"></section>'+(D.via?"":'<div data-p="tele"></div>')
+  box.innerHTML='<div class="pv" style="--hc:'+C.chiaro[0]+';--ac:'+C.chiaro[1]+';--hs:'+C.scuro[0]+';--as:'+C.scuro[1]+'"><section class="card" data-p="tab" aria-label="Punteggio"></section><section class="card ctl" data-p="scelte" aria-label="Comandi"></section>'+'<div data-p="tele"></div>'
     +'<div class="quadro'+(D.pag&&(D.pag.h||D.pag.a)?"":" senza")+'">'
-    +(D.pag&&(D.pag.h||D.pag.a)?'<section class="card opag"><h2>'+(D.via?"Le formazioni":"Giocatori e voti")+'<span class="sel schede" role="group" aria-label="Squadra"><button data-sq="h">'+Stemmi.di(D.casa,"p")+'<span>'+esc(D.casa)+'</span></button><button data-sq="a">'+Stemmi.di(D.ospiti,"p")+'<span>'+esc(D.ospiti)+'</span></button></span></h2><div class="pagd" data-p="pag"></div></section>':"")
+    +(D.pag&&(D.pag.h||D.pag.a)?'<section class="card opag"><h2>Giocatori e voti<span class="sel schede" role="group" aria-label="Squadra"><button data-sq="h">'+Stemmi.di(D.casa,"p")+'<span>'+esc(D.casa)+'</span></button><button data-sq="a">'+Stemmi.di(D.ospiti,"p")+'<span>'+esc(D.ospiti)+'</span></button></span></h2><div class="pagd" data-p="pag"></div></section>':"")
     +'<section class="card o5"><h2>Cronaca</h2><div class="cro" data-p="cro"></div></section>'
       +(D.altre&&D.altre.length?'<section class="card o6"><h2>Sugli altri campi</h2><div class="altre" data-p="altre"></div></section>':"")
     +'<section class="card o1"><h2>Andamento<span class="nota" data-p="nota"></span></h2><div class="and" data-p="and" role="img"></div></section>'
@@ -384,7 +381,7 @@ function mostra(box,D,Az){
   var NOTA='<span class="h"><i></i>▲ '+esc(D.casa)+'</span><span class="a"><i></i>▼ '+esc(D.ospiti)+"</span>";P.nota.innerHTML=NOTA;
   var crn="",largo=0;if(typeof ResizeObserver!=="undefined")new ResizeObserver(function(){var w=P.cro.clientWidth;if(w&&w!==largo){largo=w;accorcia(P.cro)}}).observe(P.cro);
   function disegna(m,c,scena_){ /* scena_ = 1: l'azione è ancora nella riga grande, in elenco arriva dopo */
-    var q=!D.via&&!c&&!D.fine&&D.poi!=="rig"&&Az.distinta&&Az.distinta();D.restano=q?q.restano:undefined;
+    var q=!c&&!D.fine&&D.poi!=="rig"&&Az.distinta&&Az.distinta();D.restano=q?q.restano:undefined;
     ora=m;cambia(P.tab,tabellone(D,m,c));P.and.innerHTML=andamento(D,m);P.and.setAttribute("aria-label",testoAndamento(D,m));pannelli(m);
     var x=cronaca(D,scena_?m-.005:m,c,detto&&detto.g===chi&&/colpo/.test(detto.cl)?detto.m:-1);if(x!==crn){P.cro.innerHTML=crn=x;accorcia(P.cro)}if(P.altre)cambia(P.altre,altri(D,m));if(P.pag)cambia(P.pag,pagelle(D,m));
   }
@@ -422,16 +419,12 @@ function mostra(box,D,Az){
   function legaScelte(c){
     var au=P.scelte.querySelector("[data-audio]");if(au)au.onclick=function(){Suoni.commuta(!Suoni.acceso());au.outerHTML=audioB();legaScelte(c)};
     Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(b){b.onclick=function(){D.att=b.getAttribute("data-att");Az.att(D.att);
-      Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)});if(!D.via)consiglia(D.att)}});
+      Array.prototype.forEach.call(P.scelte.querySelectorAll("[data-att]"),function(q){q.setAttribute("aria-pressed",q===b)});consiglia(D.att)}});
     Array.prototype.forEach.call(pv.querySelectorAll("[data-z]"),function(b){b.onclick=function(){var z=b.getAttribute("data-z");if(z==="riprendi"&&Date.now()-fermaDa<450)return; /* un tocco su Salta arrivato tardi non fa ripartire */if(z==="salta"){if(D.rigori)tiri();else arrivo()}else Az[z]()}});
   }
   function audioB(){var si=Suoni.acceso();return '<button class="muto" data-audio aria-pressed="'+si+'" title="Suoni dello stadio">'+ico(si?"audio":"zitto")+'<span class="sr">Suoni dello stadio</span></button>'}
   var fermaDa=0;
   function scelte(c){
-    if(D.via){
-      P.scelte.innerHTML='<p class="via-t">Come vuoi cominciare?</p><p class="via-s">Il piano vale per il primo quarto d\'ora: a ogni pausa puoi cambiarlo.</p><div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'">'+ico(k)+ATTT[k][0]+'<small>'+ATTT[k][1]+'</small></button>'}).join("")+'</div>'
-        +'<div class="dx">'+audioB()+'<button class="primary" data-z="riprendi">'+ico("fischio")+'Calcio d\'inizio</button><button data-z="indietro">Cambia formazione</button><button data-z="finoAllaFine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button></div>';
-      return legaScelte(c)}
     var tira=c&&D.rigori&&D.da>=D.m-.01;
     var att='<div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===D.att)+'" title="'+ATTT[k][1]+'"'+(c?" disabled":"")+'>'+ico(k)+ATTT[k][0]+'</button>'}).join("")+'</div>',rig=D.poi==="rig";
     var testo=D.fine&&!c?riepilogo(D)+(D.mom?" Migliore in campo: "+D.mom.n+" ("+nomeDi(D,D.mom.c)+").":""):tira?"Cinque tiri a testa, poi a oltranza.":rig&&!c?(D.diretti?"Parità, niente supplementari":"Dopo 120 minuti è ancora parità")+": cinque tiri a testa, poi a oltranza.":D.poi==="sup"&&!c&&D.m<=Stat.DUR?"Parità: si va ai supplementari.":"";
@@ -489,7 +482,7 @@ function mostra(box,D,Az){
     var ul=corre&&!D.fine&&!D.rigori&&!meta?coda.concat(fatte).filter(function(x){return x.passi&&x.k!=="infortunio"&&Math.abs(x.m-D.m)<.02}).pop():null;
     if(scena||ul&&!ul.sentito)detto=null;if(ul&&!ul.sentito)suono(ul);
     if(!corre&&nuovo&&!D.fine&&!meta)D.ev.forEach(function(e){if((e.k==="gol"||e.k==="rosso")&&Math.abs(e.m-D.m)<.02)Suoni.evento(e.k,e.c==="h")});
-    Suoni.ambiente(D.via?"via":D.fine?"fine":meta?"intervallo":"pausa",pv,D.posti);
+    Suoni.ambiente(D.fine?"fine":meta?"intervallo":"pausa",pv,D.posti);
     if(nuovo&&D.fine){var vh=D.gh-D.ga;if(D.rigori)vh=conta(D.rigori.h)-conta(D.rigori.a);Suoni.evento(vh>0?"vinta":vh<0?"persa":"pari")}else if(nuovo&&meta)Suoni.evento("intervallo");
     scelte(false);
     if(D.da!==null&&D.da!==undefined)annuncio.textContent=(D.fine?"Fine partita":Math.abs(D.m-45)<1e-6?"Intervallo":Stat.etichetta(D.m)+"'")+". "+D.casa+" "+D.gh+", "+D.ospiti+" "+D.ga+"."+(D.fine?" "+riepilogo(D):"");
@@ -551,6 +544,6 @@ function mostra(box,D,Az){
   }
   requestAnimationFrame(quadro);
 }
-return {mostra:mostra,ico:ico,ICO:ICO,riepilogo:riepilogo};
+return {mostra:mostra,ATTT:ATTT,prepara:preparaPagina,ico:ico,ICO:ICO,riepilogo:riepilogo};
 })(typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./colori.js"):Colori,typeof module!=="undefined"?require("./stemmi.js"):Stemmi,typeof module!=="undefined"?require("./sigle.js"):Sigle,typeof module!=="undefined"?require("./telecronaca.js"):Telecronaca);
 if(typeof module!=="undefined")module.exports=PartitaVista;

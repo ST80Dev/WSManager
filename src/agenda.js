@@ -1,5 +1,5 @@
 /* Agenda della carriera: partite della squadra dell'utente settimana per settimana, andamento, serie e notizie.
-   Tutto si ricava dallo stato del mondo: non salva nulla e non usa numeri casuali. Nessun accesso alla pagina.
+   Tutto si ricava dallo stato del mondo: non salva nulla (tranne i sorteggi già visti, W.mio.sor) e non usa numeri casuali. Nessun accesso alla pagina.
    W.sett = settimane concluse: quella di gioco è W.sett + 1. In ogni settimana prima le gare di metà settimana, poi il fine settimana: x.slot = 2 x settimana, +1 nel fine settimana. */
 var Agenda=(function(E,World,Coppe,Spareggi){
 "use strict";
@@ -68,8 +68,8 @@ function serie(W,n){
 }
 
 /* notizie della settimana, dalla più importante. Ognuna è {k:tipo, t:testo}; i testi contengono nomi da proteggere in pagina */
-function notizie(W,LEGHE,n,ob){
-  var o=[],q=trova(W,n),l=W.leghe[q.id],G=l.cal.length,x=posto(W,LEGHE,n),u=ultime(W,n,1)[0],P=prossime(W,n,3),restano=l.cal.slice(l.played).filter(function(g){return !g.length||g.some(function(m){return m.h===q.i||m.a===q.i})}).length,ora=W.sett+1;
+function notizie(W,LEGHE,n,ob){ /* le gare ancora da sorteggiare non si nominano */
+  var o=[],q=trova(W,n),l=W.leghe[q.id],G=l.cal.length,x=posto(W,LEGHE,n),u=ultime(W,n,1)[0],P=prossime(W,n,9).filter(function(x){return !nascosta(W,x)}).slice(0,3),restano=l.cal.slice(l.played).filter(function(g){return !g.length||g.some(function(m){return m.h===q.i||m.a===q.i})}).length,ora=W.sett+1;
   function metti(k,t){o.push({k:k,t:t})}
   function gior(k){return k===1?"1 giornata":k+" giornate"}
   function pti(k){return k===1?"1 punto":k+" punti"}
@@ -100,6 +100,49 @@ function notizie(W,LEGHE,n,ob){
   if(!l.played&&!u&&ob)metti("ob","La società chiede: "+ob.testo+".");
   return o;
 }
-return {partite:partite,ultime:ultime,prossime:prossime,settimana:settimana,dopo:dopo,posto:posto,bilancio:bilancio,serie:serie,notizie:notizie,trova:trova};
+/* ---- sorteggi ---- (chiesto dall'utente, 25 dicembre 2026) Gli accoppiamenti sono già decisi dal gioco: qui si dice quando mostrarli al club dell'utente. Un sorteggio per ogni coppa che comincia: l'avversaria del primo turno
+   (coppa nazionale, preliminari europei), le tre del girone (altri continenti), le otto o sei della fase campionato. Si vede ANTICIPO settimane prima della prima gara, o appena si conosce; fino ad allora la pagina nasconde quelle gare.
+   Evento = {k: chiave, c: coppa, t: turno, tipo: "uno" | "girone" | "fase", s: settimana della prima gara, x: le gare}. W.mio.sor = chiavi "annata|club|k" già viste */
+var ANTICIPO=2;
+function tipoDi(x){var m=x.eu;return Coppe.nazionali[m.c]?"uno":Coppe.continentali[m.c]?/^G\d$/.test(m.t)?"girone":"":m.t==="FC"?"fase":/^(Q\d|PO)$/.test(m.t)?"uno":""}
+function eventi(W){
+  var M=W.mio,o={},l=[],prel=0;if(!M||W.fine)return l;
+  europee(W,M.n).forEach(function(x){
+    var t=tipoDi(x),m=x.eu,naz=!!Coppe.nazionali[m.c],k=naz||t==="girone"?m.c:t==="fase"?m.c+"FC":"PREL";if(!t)return;
+    if(!o[k]){o[k]={k:k,c:m.c,t:m.t,p:m.p,tipo:t,s:x.sett,via:x.fatta,x:[]};l.push(o[k])}
+    if(t!=="uno"||o[k].c===m.c&&o[k].t===m.t)o[k].x.push(x)});
+  return l.filter(function(e){return !e.via&&(M.sor||[]).indexOf(W.anno+"|"+M.n+"|"+e.k)<0}).sort(function(a,b){return a.s-b.s});
+}
+function pronto(W){return eventi(W).filter(function(e){return W.sett+1>=e.s-ANTICIPO})[0]||null}
+function nascosta(W,x){return !!x.eu&&!x.fatta&&!x.eu.slot&&eventi(W).some(function(e){return e.x.some(function(y){return y.sett===x.sett&&y.eu.c===x.eu.c})})}
+/* il turno t della coppa c non si può ancora mostrare */
+function coperto(W,c,t){return eventi(W).some(function(e){return e.c===c&&(e.tipo==="uno"?e.t===t:e.tipo==="fase"?t==="FC":/^G/.test(t))})}
+function visto(W,e){var M=W.mio;M.sor=(M.sor||[]).filter(function(x){return x.indexOf(W.anno+"|")===0});M.sor.push(W.anno+"|"+M.n+"|"+e.k)}
+/* le estrazioni di un evento: [{n: estratta, x: le sue gare, vaso: nome dell'urna, urna: nomi che potevano uscire, compresa n}] */
+function estrazioni(W,e){
+  var n=W.mio.n,ed=W.eu.ed,I=Coppe.indice(W),o=[],per={};
+  e.x.forEach(function(x){var a=x.casa?x.a:x.h;if(!per[a]){per[a]={n:a,x:[]};o.push(per[a])}per[a].x.push(x)});
+  if(e.tipo==="fase"){
+    var F=ed.fase[e.c],q=e.c==="CO"?6:9,fuori={}; /* F.sq va per fasce */
+    o.forEach(function(y){y.f=Math.floor(F.sq.indexOf(y.n)/q)});o.sort(function(a,b){return a.f-b.f||a.x[0].sett-b.x[0].sett});
+    o.forEach(function(y){y.vaso="Fascia "+(y.f+1);y.urna=F.sq.slice(y.f*q,y.f*q+q).filter(function(m){return m!==n&&!fuori[m]&&(m===y.n||ed.naz[m]!==ed.naz[n])});fuori[y.n]=1});
+  }else if(e.tipo==="girone"){
+    var sq=W.ct.ed[e.c].sq,mt=Coppe.continentali[e.c].meta,g=Math.floor(sq.indexOf(n)/4),mia=mt&&mt.indexOf(I[n].c)>=0,via={};
+    o.forEach(function(y,i){y.vaso=(i+1)+"ª avversaria";y.urna=sq.filter(function(m){return m!==n&&!via[m]&&(m===y.n||I[m].c!==I[n].c&&Math.floor(sq.indexOf(m)/4)!==g&&(!mt||mt.indexOf(I[m].c)>=0===mia))});via[y.n]=1});
+  }else{
+    /* le avversarie possibili: chi sta nell'altra urna. Per le nazionali, chi è toccato alle squadre come la nostra (stessa serie, o entrate insieme a turno inoltrato) */
+    var G=Coppe.trovaB(W,e.c,e.t,e.p).g,tutte=[],u=[];G.forEach(function(m){tutte.push(m.h,m.a)});
+    if(Coppe.nazionali[e.c]){
+      var E0=W.cn.ed[e.c].e,ins=E0.indexOf(n)>=0;function pari(m){return ins?E0.indexOf(m)>=0:I[m].liv===I[n].liv}
+      G.forEach(function(m){if(pari(m.h))u.push(m.a);if(pari(m.a))u.push(m.h)});u=u.filter(function(m,i){return m!==n&&u.indexOf(m)===i});if(u.length<4)u=tutte.filter(function(m){return m!==n});
+    }else{
+      var z=tutte.slice().sort(function(a,b){return Coppe.coef(W,b)-Coppe.coef(W,a)||(a<b?-1:1)}),me=z.length/2,su=z.indexOf(n)<me;
+      u=(su?z.slice(me):z.slice(0,me)).filter(function(m){return m===o[0].n||ed.naz[m]!==ed.naz[n]});if(u.indexOf(o[0].n)<0)u.push(o[0].n);
+    }
+    o[0].vaso=Coppe.TURNI[e.t];o[0].urna=u;
+  }
+  return o;
+}
+return {sorteggi:eventi,pronto:pronto,nascosta:nascosta,coperto:coperto,visto:visto,estrazioni:estrazioni,ANTICIPO:ANTICIPO,partite:partite,ultime:ultime,prossime:prossime,settimana:settimana,dopo:dopo,posto:posto,bilancio:bilancio,serie:serie,notizie:notizie,trova:trova};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./spareggi.js"):Spareggi);
 if(typeof module!=="undefined")module.exports=Agenda;

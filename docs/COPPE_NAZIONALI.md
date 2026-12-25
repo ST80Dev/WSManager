@@ -45,7 +45,7 @@ Quante volte una squadra di prima serie esce contro una di serie inferiore, e il
 I campioni veri sono piccoli: Italia e Francia sembrano un po' più sorprendenti del vero, ma con 34 e 27 gare la differenza può essere caso. Nelle voci il grassetto non indica sempre chi ha passato il turno: contare dal punteggio.
 
 ## Salvataggi
-Stato in `W.cn`. In una carriera di prima, `aggiorna` crea solo le coppe non ancora cominciate a quella settimana; le altre partono dalla stagione dopo.
+Stato in `W.cn`. Se a una carriera già avviata mancano delle coppe (paesi arrivati dopo nel gioco), `Coppe.recupera` le apre e gioca subito i turni delle settimane passate, come già succede per i campionati (dall'utente, 25 dicembre 2026). Vale anche per le coppe degli altri continenti. Prima partivano dalla stagione dopo.
 
 ## Turchia, Belgio, Polonia, Norvegia, Arabia Saudita
 Tabellone semplice (`gen` in `F`): si parte dai sedicesimi con 32 squadre, la prima serie più i club più forti fuori dalle serie; chi è di serie inferiore gioca in casa. Confrontato con le voci di Wikipedia 2026-27: in Arabia e Polonia i sedicesimi sono proprio così (in Polonia comprese le cinque squadre europee), in Norvegia corrispondono al terzo turno, in Belgio le semifinali sono in due gare. **Semplificazioni**: niente turni prima dei sedicesimi, date diverse dal vero (in Norvegia la coppa vera scavalca l'anno) e in Turchia niente fase a gironi.
