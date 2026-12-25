@@ -138,6 +138,12 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
   - `src/stadio_vista.js`: due costruttori. Quattro lati dritti, oppure la «conca»: una curva (ovale, pista da 400 m, rettangolo smussato) e anelli, muro e tetto a distanza costante. Gli angoli sono quattro varchi che si chiudono quando si costruiscono.
   - **Ampliare uno stadio famoso** (chiesto dall'utente): `F.rif` ricorda posti e anelli di partenza. I posti in più allungano l'ultimo anello, un anello nuovo sta sopra il progetto con un sopralzo in vetro e acciaio, e tetto, torri e piloni si alzano con lui; palchi, luci, tabelloni, negozi e bar si aggiungono come negli altri. Con un ampliamento grosso cambia fisionomia: va bene così.
   - Gli stadi famosi partono con i tetti che hanno davvero (`tet`, `cop`) e con gli angoli; unica eccezione, la tribuna è coperta se il campionato lo chiede, altrimenti il club non sarebbe in regola. Quelli coperti: valgono un po' di più e costano di più di manutenzione. Il massimo iniziale resta 70 mila.
+  - **Piazzale** (approvato dall'utente sulle prove, 26 dicembre 2026). Tutto in `src/stadio_vista.js`, da `faseIn` a `impianto`; costi e incassi non cambiano. Cresce in cinque fasi:
+    - fino a 1.500 posti campetto con staccionata; fino a 6 mila chioschi e palazzina d'ingresso; fino a 12 mila edificio basso con bar, ingresso e negozio; fino a 25 mila primo impianto moderno; oltre, con i negozi almeno al livello 3, impianto grande.
+    - Il livello del bar alza l'ala sinistra, quello dei negozi la destra (maxischermo, secondo volume, vetrate); gli spogliatoi stanno in fondo a destra.
+    - Quattro stili dal medio in su (`stileFronte`): 0 vetro e metallo, 1 bianco curvo, 2 mattoni e acciaio, 3 nero spigoloso. Seguono la facciata dello stadio, altrimenti il nome della squadra: sempre lo stesso per la stessa squadra.
+    - Dalla terza fase i distinti sono larghi quanto il campo e, con un anello solo, rialzati (`rialzo`) perché si vedano dietro gli edifici. Il nome dello stadio passa sull'atrio.
+    - Niente fontane e ombrelloni: l'utente vuole architettura da impianto moderno americano. Prova: `studi/stadio/tavola.js fronte fasi`.
 - Senza dato (qualche club di San Marino, squadre B, neopromosse dalle serie non giocate): stima dal blasone, tra 0,8 e 1,1 volte i tifosi.
 - Tifosi di partenza: `blasone^0,75 x capienza^0,25`, dove «blasone» sono i tifosi stimati dal blasone.
 - Se l'utente cambia squadra, cassa e stadio ripartono da quelli del club nuovo.
