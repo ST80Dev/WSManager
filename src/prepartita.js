@@ -31,9 +31,9 @@ function impianto(W,LEGHE,x,mio){
   var n=x.h,I=Coppe.indice(W),o={};
   if(x.neutro){var stesso=I[x.h].c===I[x.a].c,l=Object.keys(Stadi).filter(function(k){return k!==x.h&&k!==x.a&&Agenda.trova(W,k)&&I[k]&&(!stesso||I[k].c===I[x.h].c)}).sort(function(a,b){return Stadi[b][1]-Stadi[a][1]||(a<b?-1:1)}).slice(0,stesso?4:12);
     if(l.length)n=scegli(l,World.gen(W,"finale",x.eu.c,x.eu.t)())}
-  var q=Agenda.trova(W,n),L=q?LEGHE[q.id]:{level:I[n].rif||50},Z=Finanze.vero(n),F=n===mio?W.mio.fin:q?Finanze.stima(W,LEGHE,n):Finanze.sagoma(Z?Z[1]:8000,L);
-  o.di=n;o.F=F;o.L=L;o.vero=Z&&Z[0];o.posti=n!==mio&&Z?Z[1]:Finanze.posti(F);o.af=n===mio&&x.casa&&!x.neutro&&!!Finanze.affitto(W,LEGHE,x);
-  o.nome=o.vero||(n===mio?(o.posti>3500?"Stadio comunale":"Campo sportivo"):"Stadio di casa");o.ignoto=!q&&!Z; /* club fuori dai campionati e stadio non noto: niente numeri inventati */
+  var q=Agenda.trova(W,n),L=q?LEGHE[q.id]:{level:I[n].t.qualAbs||50},Z=Finanze.vero(n),F=n===mio?W.mio.fin:q?Finanze.stima(W,LEGHE,n):Finanze.sagoma(Z?Z[1]:8000,L);
+  o.di=n;o.F=F;o.L=L;o.posti=n!==mio&&Z?Z[1]:Finanze.posti(F);o.af=n===mio&&x.casa&&!x.neutro&&!!Finanze.affitto(W,LEGHE,x);
+  o.nome=Finanze.nome(n)||"Stadio di casa";
   o.sp=o.posti*(x.neutro?.97:.7);if(q&&!x.neutro)o.sp=Finanze.gara(F,L,n===mio?Finanze.richiamo(W,x,F,Engine.forza(W.leghe[q.id].teams[q.i])):1.05).sp;
   o.sp=Math.min(o.posti,o.sp);o.sp=o.sp<1000?Math.round(o.sp/10)*10:Math.round(o.sp/100)*100;return o;
 }
@@ -106,10 +106,10 @@ function mostra(box,W,LEGHE,o,Az){
   var chiave=[W.seed,W.anno,x.slot,x.h,x.a].join("|"),anima=visti.k!==chiave;visti.k=chiave;
   box.innerHTML='<section class="tv pp'+(anima?" anima":"")+'" style="--c1:'+C[0]+';--c2:'+C[1]+'" aria-label="Presentazione della partita"><div class="tv-n"><b>'+esc(o.comp)+'</b><span>'+esc(o.turno)+'</span><span>'+T.giorno.slice(0,3)+'<u>'+T.giorno.slice(3)+'</u>, <u>ore </u>'+T.ora+'</span></div>'
     +'<div class="pp-t">'+lato(H,"h")+'<div class="tv-v">VS</div>'+lato(A,"a")
-      +'<div class="pp-st'+(T.notte?" notte":"")+' c-'+T.cielo+'" inert>'+StadioVista.disegna(IM.F,IM.L,Colori.di(IM.di),"",IM.vero||"",0)+tempo(T.cielo)+'<p><b>'+esc(IM.nome)+'</b><span>'+sole(T.cielo,T.notte)+CIELO[T.cielo]+', '+String(T.gradi).replace("-","−")+' °C</span></p></div></div>'
+      +'<div class="pp-st'+(T.notte?" notte":"")+' c-'+T.cielo+'" inert>'+StadioVista.disegna(IM.F,IM.L,Colori.di(IM.di),"",IM.nome,0)+tempo(T.cielo)+'<p><b>'+esc(IM.nome)+'</b><span>'+sole(T.cielo,T.notte)+CIELO[T.cielo]+', '+String(T.gradi).replace("-","−")+' °C</span></p></div></div>'
     +'<div class="pp-c"><div class="att" role="group" aria-label="Come vuoi cominciare">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===v.att)+'" title="'+PartitaVista.ATTT[k][1]+'">'+ico(k)+PartitaVista.ATTT[k][0]+'</button>'}).join("")+'</div><button class="vai" data-z="riprendi">'+ico("fischio")+'Calcio d\'inizio</button><div class="al"><button data-z="indietro">Cambia formazione</button><button data-z="finoAllaFine">Fino alla fine</button>'+audioB()+'</div></div>'
     +'<div class="pp-l"><button class="salta" data-salta>Salta la presentazione</button>'+elenco(H,"h",SH,pan("h"))+'<div class="pp-k">'+campo()+carte(H,"h",SH)+carte(A,"a",SA)+'</div>'+elenco(A,"a",SA,pan("a"))+'</div>'
-    +'<div class="pp-x"><section><h3>La partita</h3><dl class="pp-i">'+info("Stadio",esc(IM.nome)+(x.neutro?"<small>campo neutro</small>":IM.af?"<small>il tuo non è in regola: si gioca in affitto</small>":""))+(IM.ignoto?"":info("Capienza",num(IM.posti)+" posti")+info("Spettatori attesi","circa "+num(IM.sp)))+info("Calcio d'inizio",T.giorno+", ore "+T.ora)+info("Meteo",CIELO[T.cielo]+", "+String(T.gradi).replace("-","−")+" °C")+info("Arbitro",Bandiere.svg(R.naz)+" "+esc(R.n))+(x.eu&&x.eu.and?info("Andata",x.eu.and[1]+"–"+x.eu.and[0]+" in casa di "+esc(x.a)):"")+'</dl></section>'
+    +'<div class="pp-x"><section><h3>La partita</h3><dl class="pp-i">'+info("Stadio",esc(IM.nome)+(x.neutro?"<small>campo neutro</small>":IM.af?"<small>il tuo non è in regola: si gioca in affitto</small>":""))+info("Capienza",(Stadi[IM.di]&&Stadi[IM.di][2]?"circa ":"")+num(IM.posti)+" posti")+info("Spettatori attesi","circa "+num(IM.sp))+info("Calcio d'inizio",T.giorno+", ore "+T.ora)+info("Meteo",CIELO[T.cielo]+", "+String(T.gradi).replace("-","−")+" °C")+info("Arbitro",Bandiere.svg(R.naz)+" "+esc(R.n))+(x.eu&&x.eu.and?info("Andata",x.eu.and[1]+"–"+x.eu.and[0]+" in casa di "+esc(x.a)):"")+'</dl></section>'
       +'<section><h3>Ultime partite</h3>'+ultime(H)+ultime(A)+'</section><section><h3>Scontri diretti</h3>'+scontri(LEGHE,diretti(W,x),x,W.anno)+'</section>'
       +'<section class="pp-d"><h3>Da tenere d\'occhio</h3><div><div><h4>'+Stemmi.di(x.h,"p")+'<span>'+esc(x.h)+'</span></h4>'+voci(H,x.h===W.mio.n)+'</div><div><h4>'+Stemmi.di(x.a,"p")+'<span>'+esc(x.a)+'</span></h4>'+voci(A,x.a===W.mio.n)+'</div></div></section></div></section>';
   var S=box.firstChild;function tutti(q,f){Array.prototype.forEach.call(S.querySelectorAll(q),f)}
