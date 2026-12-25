@@ -39,7 +39,7 @@ const spogliatoi=(x,y,n)=>{const w=[8,10,13,15][n],d=[3.4,5,6,7][n],h=[2.7,3.4,4
  if(n===1)o=casa(x,y,w,d,h,'#e6d3ac','#bda87e',2);
  else{o=ombra(x+w*.6,y+d/2,w*.55)+box(x,y,w,d,h,['#c4ccc9','','#efe6cf','#dfe6e8'][n],['#8f9a97','','#c2b48f','#9fb0b6'][n],['#9aa5a2','','#8b918d','#59636a'][n]);
   if(!n)for(let i=1;i<8;i+=1.3)o+=line([P(x+i,y+d,.2),P(x+i,y+d,h-.2)],'#a4aeab',.3);
-  o+=fin(x+1,y+d,0,1.6,2.1,'#5b3a1e');for(let i=0;i<n+1;i++)o+=fin(x+3.6+i*(w-4.6)/(n+1),y+d,n>2?.5:1.2,n>2?2.4:1.4,n>2?h-1.4:1.1,'#8fc3d6');if(n>1)o+=poly([P(x,y+d,h),P(x+w,y+d,h),P(x+w,y+d,h-.7),P(x,y+d,h-.7)],S.c[0])}
+  o+=fin(x+1,y+d,0,1.6,2.1,'#5b3a1e');for(let i=0;i<n+1;i++)o+=fin(x+3.6+i*(w-4.6)/(n+1),y+d,n>2?.5:1.2,n>2?2.4:1.4,n>2?h-1.4:1.1,'#8fc3d6');if(n>1)o+=poly([P(x,y+d,h),P(x+w,y+d,h),P(x+w,y+d,h-.7),P(x,y+d,h-.7)],S.q[0])}
  return tocca('spg',o+scritta(x+w/2,y+d+.1,h+(n===1?2.6:.4),'SPOGLIATOI',1.9,'#4a3b28'),x+w/2,y+d,w+6,20)};
 const T=()=>S.g||{};
 const palma=(x,y,h)=>{const[a,b]=P(x,y,0).split(',').map(Number),t=b-h*KZ;let o=ombra(x,y,h*.2)+`<path d="M${a} ${b}q${h*.06} ${-h*.35} ${-h*.03} ${t-b}" fill="none" stroke="#8a6a45" stroke-width="${h*.075}"/>`;for(let i=0;i<8;i++){const g=i/8*6.283+.3,X=Math.cos(g)*h*.34,Y=Math.sin(g)*h*.15;o+=`<path d="M${a-h*.03} ${t}q${X*.55} ${Y*.5-h*.17} ${X} ${Y+h*.05}q${-X*.4} ${-h*.09-Y*.4} ${-X} ${-Y-h*.05}z" fill="${i%2?'#3f7a3c':'#5c9a4a'}"/>`}return o};
@@ -73,7 +73,7 @@ function gradoni(cv,g,seat,fill,seme,mt){const n=Math.max(3,Math.round(g.D/(mt==
  for(let i=0;i<n;i++){const r=cv(d(i+.55),z(i+.55)),st=seat?(i===n-1?S.c[1]:S.c[0]):mt?(i%2?'#bcc0ba':'#a9aea8'):(i%2?'#c08a52':'#a87343');o+=line(r,st,1.6);
   if(fill>.03&&i<n-(seat?1:0)){const g1=(.9/fill-.9+.12)*(mt===2?1.6:1),s2=(g1*2+1).toFixed(2);o+=line(r,['#f4e3d0','#2b3038','#f7f7f4'][(i+seme)%3],1.2,`opacity="${G}" stroke-dasharray="1 ${s2}" stroke-dashoffset="${((i*1.7+seme)%5).toFixed(1)}"`);if(mt<2)o+=line(r,i%2?S.c[0]:'#d8a47f',1.35,`stroke-dasharray="1 ${s2}" stroke-dashoffset="${((i*1.7+seme)%5+1+g1).toFixed(2)}"`)}}
  return o}
-function bandiere(k,m){let o='';const n=Math.max(2,Math.round(m.h/9));for(let i=0;i<=n;i++){const u=-m.h+2*m.h*i/n,z=m.top+(S.l[k].c?8:0),[a,b]=pt(k,u,m.out,z+5).split(',').map(Number);o+=line([pt(k,u,m.out,z),pt(k,u,m.out,z+5)],'#5b4636',.5)+`<path d="M${a} ${b}q2 -1.2 3.6 0t3.6 0v2.5q-2 1.2 -3.6 0t-3.6 0z" fill="${S.c[i%2]}" stroke="#0003" stroke-width=".2"/>`}return o}
+function bandiere(k,m){let o='';const n=Math.max(2,Math.round(m.h/9));for(let i=0;i<=n;i++){const u=-m.h+2*m.h*i/n,z=m.top+(S.l[k].c?8:0),[a,b]=pt(k,u,m.out,z+5).split(',').map(Number);o+=line([pt(k,u,m.out,z),pt(k,u,m.out,z+5)],'#5b4636',.5)+`<path d="M${a} ${b}q2 -1.2 3.6 0t3.6 0v2.5q-2 1.2 -3.6 0t-3.6 0z" fill="${S.q[i%2]}" stroke="#0003" stroke-width=".2"/>`}return o}
 function lato(k){const l=S.l[k],sel=S.sel===k,m=misura(k),mt=mat(k),cv=(d,z)=>[pt(k,-m.h,d,z),pt(k,m.h,d,z)],ha=k==='t'||k==='d'?PX:PY;let o='';
  if(!l.p&&S.segni===0)return'';
  if(!l.p){const[a,b]=pt(k,0,D0+3.5,0).split(',').map(Number);return`<g data-l="${k}">${poly([pt(k,-ha*.6,D0,0),pt(k,ha*.6,D0,0),pt(k,ha*.6,D0+7,0),pt(k,-ha*.6,D0+7,0)],'#ffffff2e',`stroke="${sel?'#FFD23F':'#fff'}" stroke-width=".8" stroke-dasharray="2.5 2"`)}<circle cx="${a}" cy="${b}" r="4.4" fill="#fff"/><path d="M${a-2.3} ${b}h4.6M${a} ${b-2.3}v4.6" stroke="#2f5a34" stroke-width="1.2"/></g>`}
@@ -325,7 +325,7 @@ const MURI={
  bianconero(F,H,i){let o=poly([F(0,0),F(1,0),F(1,H),F(0,H)],'#2a3036')+poly([F(0,0),F(1,0),F(1,H*.24),F(0,H*.24)],'#6d8894');for(let j=0;j<4;j++)for(let k=0;k<3;k++)o+=poly([F(k/3,H*(.26+.18*j)),F((k+.92)/3,H*(.26+.18*j)),F((k+.92)/3,H*(.42+.18*j)),F(k/3,H*(.42+.18*j))],(i*3+k+j*2)%5<2?'#f4f6f7':(i+k+j)%3?'#9da7ad':'#3a4249');return o}};
 
 /* ===== piazzale: ingresso, negozi, bar e spogliatoi davanti alla tribuna; cresce in cinque fasi (docs/FINANZE.md) ===== */
-const VETRO='#ffe9a8',lx=(x,y,z,d,h,c)=>poly([P(x,y,z),P(x,y+d,z),P(x,y+d,z+h),P(x,y,z+h)],c),chiaroC=()=>luma(S.c[0])>200?S.c[1]:S.c[0],secC=()=>luma(S.c[0])>200?S.c[0]:S.c[1];
+const VETRO='#ffe9a8',lx=(x,y,z,d,h,c)=>poly([P(x,y,z),P(x,y+d,z),P(x,y+d,z+h),P(x,y,z+h)],c),chiaroC=()=>luma(S.q[0])>200?S.q[1]:S.q[0],secC=()=>luma(S.q[0])>200?S.q[0]:S.q[1];
 /* fase dell'ingresso: 0 campetto, 1 piccolo, 2 piccolo-medio, 3 medio, 4 grande */
 const faseIn=()=>{const N=posti(),n=S.x.neg;return N<1500?0:N<6000?1:N<12000?2:N<25000||n<3?3:4};
 const profondo=()=>[27,29,33,36+1.5*S.x.neg+S.x.bar,46+2.6*S.x.neg+2*S.x.bar][faseIn()];
@@ -333,7 +333,7 @@ const profondo=()=>[27,29,33,36+1.5*S.x.neg+S.x.bar,46+2.6*S.x.neg+2*S.x.bar][fa
 const rialzo=()=>[0,0,2.5,4,5.5][faseIn()];
 const maglia=(x,y,z,c,s=1.5)=>poly([P(x-.9*s,y,z+1.9*s),P(x-.45*s,y,z+2.2*s),P(x+.45*s,y,z+2.2*s),P(x+.9*s,y,z+1.9*s),P(x+.7*s,y,z+1.4*s),P(x+.45*s,y,z+1.5*s),P(x+.45*s,y,z+.3*s),P(x-.45*s,y,z+.3*s),P(x-.45*s,y,z+1.5*s),P(x-.7*s,y,z+1.4*s)],c);
 const persona=(x,y,c)=>{const[a,b]=P(x,y,0).split(',').map(Number);return`<ellipse cx="${a+.5}" cy="${b}" rx=".9" ry=".4" fill="#1d2b16" opacity=".3"/><path d="M${a} ${b}v-1.900" stroke="${c}" stroke-width="1.1" stroke-linecap="round"/><circle cx="${a}" cy="${b-2.6}" r=".55" fill="#e8c4a0"/>`};
-const gente=(l)=>l.map(([x,y],i)=>persona(x,y,[S.c[0],'#2b3038',secC(),'#5b6b77'][i%4])).join('');
+const gente=(l)=>l.map(([x,y],i)=>persona(x,y,[S.q[0],'#2b3038',secC(),'#5b6b77'][i%4])).join('');
 const lampione=(x,y,h=7)=>{const[a,b]=P(x,y,h).split(',').map(Number);return line([P(x,y,0),P(x,y,h)],'#3b454c',.6)+`<circle cx="${a}" cy="${b}" r="2" fill="#fff3b0" opacity=".35"/><circle cx="${a}" cy="${b}" r=".9" fill="#fff6c4"/>`};
 const siepe=(x,y,w,d=1.6,h=1.5)=>box(x,y,w,d,h,'#3f7038','#2f5a34','#5d9148');
 const tavolino=(x,y)=>box(x,y,2,1.3,1,'#8a5f36','#6b4a2c','#d9b27a');
@@ -555,7 +555,7 @@ function disegna(){const m={};['t','d','o','e'].forEach(k=>m[k]=misura(k));const
 Famosi.attrezzi({P,line,asta,rampa,poly,box});
 /* g = aspetto: progetto famoso (F.fam, nome del club), altrimenti il tipo ricavato da squadra, paese e grandezza (chi = {n, c}). Senza niente: lo stadio di sempre */
 return {disegna:(F,lega,colori,sel,nome,segni,chi)=>{const f=F.fam&&Famosi.di(F.fam),g=f?f.g():chi?Tipi.di(chi.n,chi.c,posti0(F)):undefined;
- S={pos:{},stile:chi&&chi.stile,segni:segni,g:g,F:F,rif:f?F.rif:null,sigla:g&&g.sigla,club:String(chi&&chi.n||'').toUpperCase().replace(/[<>&]/g,''),nome:String(nome||'Arena').toUpperCase().replace(/[<>&]/g,''),l:F.l,x:F.x,lav:F.lav,pr:F.pr,T:F.T,c:f?f.c:colori,sel:sel};LG=lega;return disegna()}};
+ S={pos:{},stile:chi&&chi.stile,segni:segni,g:g,F:F,rif:f?F.rif:null,sigla:g&&g.sigla,club:String(chi&&chi.n||'').toUpperCase().replace(/[<>&]/g,''),nome:String(nome||'Arena').toUpperCase().replace(/[<>&]/g,''),l:F.l,x:F.x,lav:F.lav,pr:F.pr,T:F.T,c:f?f.c:colori,q:f&&f.club.length<2?f.c:colori,sel:sel};LG=lega;return disegna()}};
 function posti0(F){return F.rif0||Finanze.posti(F)}
 })(typeof module!=="undefined"?require("./finanze.js"):Finanze,typeof module!=="undefined"?require("./stadi_famosi.js"):StadiFamosi,typeof module!=="undefined"?require("./stadi_tipi.js"):StadiTipi);
 if(typeof module!=="undefined")module.exports=StadioVista;

@@ -141,6 +141,7 @@ Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `
   - **Piazzale** (approvato dall'utente sulle prove, 26 dicembre 2026). Tutto in `src/stadio_vista.js`, da `faseIn` a `impianto`; costi e incassi non cambiano. Cresce in cinque fasi:
     - fino a 1.500 posti campetto con staccionata; fino a 6 mila chioschi e palazzina d'ingresso; fino a 12 mila edificio basso con bar, ingresso e negozio; fino a 25 mila primo impianto moderno; oltre, con i negozi almeno al livello 3, impianto grande.
     - Il livello del bar alza l'ala sinistra, quello dei negozi la destra (maxischermo, secondo volume, vetrate); gli spogliatoi stanno in fondo a destra.
+    - Negli stadi in comune (Milan e Inter, Roma e Lazio…) piazzale e bandiere hanno i colori del club che si allena (`S.q`), lo stadio i suoi (`S.c`).
     - Quattro stili dal medio in su (`stileFronte`): 0 vetro e metallo, 1 bianco curvo, 2 mattoni e acciaio, 3 nero spigoloso. Seguono la facciata dello stadio, altrimenti il nome della squadra: sempre lo stesso per la stessa squadra.
     - Dalla terza fase i distinti sono larghi quanto il campo e, con un anello solo, rialzati (`rialzo`) perché si vedano dietro gli edifici. Il nome dello stadio passa sull'atrio.
     - Niente fontane e ombrelloni: l'utente vuole architettura da impianto moderno americano. Prova: `studi/stadio/tavola.js fronte fasi`.

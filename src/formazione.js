@@ -44,7 +44,7 @@ function campo(t,I,sel,S){
   var h="";["A","C","D","P"].forEach(function(p){var l=[];t.forEach(function(x,i){if(x.p===p)l.push(i)});l.forEach(function(i,k){h+=tessera(t[i],I[t[i].id],{i:i,sel:i===sel,nome:S[t[i].id],n:l.length},posto(p,k,l.length))})});
   return '<div class="fcampo">'+prato()+h+'</div>';
 }
-var LEGENDA='<p class="fleg"><span><span class="rl rP">G</span> portiere</span><span><span class="rl rD">D</span> difensore</span><span><span class="rl rC">M</span> centrocampista</span><span><span class="rl rA">A</span> attaccante</span><span><span class="rl rC due">M</span> secondo ruolo</span><span><span class="lt">L/C/R</span> sinistra, centro, destra</span><span>'+barra(80)+' condizione</span></p>';
+var LEGENDA='<p class="fleg"><span><span class="rl rC due">M</span> secondo ruolo</span><span><span class="lt">L/C/R</span> lato</span><span>'+barra(80)+' condizione</span></p>';
 if(typeof document!=="undefined"){var st=document.createElement("style");st.textContent=
   ':root{--erba0:#2F7A4B;--erba1:#3A8957;--erba2:#348152}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--erba0:#173F28;--erba1:#1D4B31;--erba2:#1A452C}}:root[data-theme="dark"]{--erba0:#173F28;--erba1:#1D4B31;--erba2:#1A452C}'
   +'.fcampo{position:relative;max-width:460px;margin:0 auto;aspect-ratio:72/82;border-radius:8px;overflow:hidden;background:var(--erba0)}.prato{position:absolute;inset:0;width:100%;height:100%}'
