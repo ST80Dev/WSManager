@@ -26,7 +26,10 @@ Sostituzioni e opzioni più incisive; ogni scelta ha un lato buono e uno cattivo
 | Pochi cambi | intesa | panchina scontenta nella ripresa |
 | Fuori chi gioca male | undici di Carattere alto | undici di Carattere basso |
 | Non cambiare modulo | primo tempo | ultima mezz'ora |
-| Giovani, Risparmia i titolari | crescita e riposo | calo di attenzione dal secondo gol di vantaggio |
+| Giovani, Risparmia i titolari | crescita e riposo; undici di Carattere alto | calo di attenzione dal secondo gol di vantaggio |
+| Tieni un cambio | si è avanti | si insegue: la squadra aspetta forze che non arrivano |
+| Solo il suo ruolo | primo tempo | ripresa, soprattutto se non si è avanti |
+| Anche fuori posto | ripresa, se si insegue | primo tempo e in vantaggio |
 
 - **Giornata** (`giornata`): 1,1 × z × |z| punti di livello, tagliata a 5, meno ampia con Carattere alto. Il voto la contiene per 0,6 e il resto è caso, quindi all'inizio dice poco. Lo staff ne legge 0,45 punti di livello per ogni voto di scarto dai compagni.
 - **Stanchezza** (`STANCO`) da 0,5 a 0,75; **atteggiamenti** (`ATT`): offensivo 1,23 / 1,42, difensivo 0,65 / 0,82.
@@ -47,7 +50,7 @@ Punti a stagione, ± un errore standard, gare accoppiate, due gruppi di carriere
 | Attaccare sempre / difendere sempre | −4,8 ± 1,0 / −7,3 ± 0,9 (prima dell'ultima taratura) |
 | Tutto per rimontare | +0,8 ± 0,2 in media; per squadra da −0,3 a +2,3 |
 | Proteggi il vantaggio | +0,5 ± 0,2 in media; per squadra da −0,7 a +1,3 |
-| Pochi cambi, Fuori chi gioca male, Giovani, Risparmia, Tieni un cambio, posto | tra −0,2 e +0,3, dentro l'errore; per squadra di segno diverso |
+| Linee rese più incisive (ultima taratura): Pochi −0,3 ± 0,4; Fuori chi gioca male +0,2 ± 0,4; Non cambiare modulo +0,3 ± 0,3; Tieni 0,0 ± 0,1; Solo il suo ruolo +0,3 ± 0,2; Anche fuori posto +0,2 ± 0,3; Giovani e Risparmia 0,0 (prima di raddoppiarne il calo di attenzione) | per squadra da −1,8 a +1,0 |
 
 **Limite aperto**: rimonta e vantaggio in media restano un po' favorevoli rispetto a non fare nulla; diventano neutre o negative secondo squadra e avversaria.
 

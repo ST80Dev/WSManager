@@ -100,7 +100,7 @@ function audioB(){var si=Suoni.acceso();return '<button class="muto" data-audio 
 /* ---- opzioni della partita ----
    Stanno in W.mio.regole e W.mio.pausaGol, valgono anche per le partite non seguite. Qui solo i nomi: che cosa comportano è in docs/STAFF.md e non si dice nella pagina */
 var LINEE=[["pochi","Pochi cambi"],["male","Fuori chi gioca male"],["giovani","Giovani se avanti di 2"],["riposo","Risparmia i titolari"],["sotto","Tutto per rimontare"],["avanti","Proteggi il vantaggio"],["tieni","Tieni un cambio fino all'80'"],["fisso","Non cambiare modulo"]],
-  POSTO=[["mai","Solo il suo ruolo"],["secondo","Anche il secondo"],["si","Anche fuori posto"]],CHI=[["1","Lo staff"],["0","Io"]],aperte=false;
+  POSTO=[["mai","Solo il suo ruolo"],["secondo","Anche il secondo"],["si","Anche fuori posto"]],CONTRO={pochi:["giovani","riposo"],giovani:["pochi"],riposo:["pochi"]},CHI=[["1","Lo staff"],["0","Io"]],aperte=false;
 function attive(R){var l=LINEE.filter(function(x){return R[x[0]]}).map(function(x){return x[1]});if(R.cambi===false)l.unshift("Cambi a mano");return l.length?l.join(" · "):"Nessuna linea scelta"}
 function opzioni(M){
   var R=M.regole;
@@ -113,7 +113,7 @@ function legaOpzioni(S,M,salva){
   var d=S.querySelector(".pp-op"),R=M.regole;function tutti(q,f){Array.prototype.forEach.call(d.querySelectorAll(q),f)}
   function fatto(){d.querySelector("[data-att-l]").textContent=attive(R);salva()}
   d.addEventListener("toggle",function(){aperte=d.open});
-  tutti("[data-l]",function(e){e.onchange=function(){var k=e.getAttribute("data-l");if(k==="gol")M.pausaGol=e.checked;else if(e.checked)R[k]=true;else R[k]=false;fatto()}});
+  tutti("[data-l]",function(e){e.onchange=function(){var k=e.getAttribute("data-l");if(k==="gol")M.pausaGol=e.checked;else{R[k]=e.checked;if(e.checked)(CONTRO[k]||[]).forEach(function(z){R[z]=false;d.querySelector('[data-l="'+z+'"]').checked=false})} /* le linee in contrasto si escludono */fatto()}});
   tutti("[data-s]",function(b){b.onclick=function(){var k=b.getAttribute("data-s"),x=b.getAttribute("data-v");R[k]=k==="cambi"?x==="1":x;tutti('[data-s="'+k+'"]',function(q){q.setAttribute("aria-pressed",q===b)});fatto()}});
   d.querySelector("[data-vol]").oninput=function(){Suoni.regola(this.value)};
 }

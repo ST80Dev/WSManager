@@ -53,10 +53,14 @@ function lista(q){
   var T=.66;if((!E.length||E[0].t>T)&&!(A.length>1&&A[1][0]<T)&&!(S.mm&&S.mm.length&&S.mm[0][0]<T)){d=q.scarto(T);x=tir("fermi",d<0?-.14:d>0?.09:-.01,1.1);on(T,.05,E.length?Math.max(0,E[0].t-T-.05):1,.05,.2,x,x)}
   /* il clima che creano le linee date allo staff */
   var c=0,h=0;S.t.concat(S.u).forEach(function(x){if(x[2]===0){c+=I[x[0]].a[CRT];h++}});c=h?c/h:11;
-  if(L.male){x=tir("severi",.06*(c-12),1.2);on(.1,.1,1,.1,1,x,.8*x)}
-  if(L.pochi){x=tir("fiducia",.04,.9);on(.05,.1,.4,.1,0,.5*x,x);x=tir("panchina",-.07,1);on(.6,.1,1,.1,1,x,.5*x)}
-  if(L.fisso){x=tir("automatismi",.06,.9);on(.05,.1,.45,.1,.2,x,.7*x);x=tir("prevedibili",-.08,1.1);on(.6,.1,1,.1,1,x,.4*x)}
-  if(q.due!==null&&q.due!==undefined&&(L.giovani||L.riposo)){x=tir("cali"+q.due,-.09*((L.giovani?1:0)+(L.riposo?1:0)),1);on(q.due,.1,1,.1,1,.4*x,x)}
+  d=q.scarto(.6);
+  if(L.male){x=tir("severi",.06*(c-12),3);on(.1,.1,1,.1,1,x,.8*x)}
+  if(L.pochi){x=tir("fiducia",.05,2.4);on(.05,.1,.4,.1,0,.5*x,x);x=tir("panchina",-.05+(d>0?.09:d<0?-.09:0),2.8);on(.6,.1,1,.1,1,x,.5*x)}
+  if(L.fisso){x=tir("automatismi",.06,2.2);on(.05,.1,.45,.1,.2,x,.7*x);x=tir("prevedibili",-.06+(d>0?.1:d<0?-.08:0),2.8);on(.6,.1,1,.1,1,x,.4*x)}
+  if(L.tieni){x=tir("attesa",-.04+(d>0?.05:d<0?-.08:.02),2.2);on(.6,.05,.2,.1,0,x,.6*x)}
+  if(L.posto==="mai"){x=tir("ruoli",.05,1.8);on(.05,.1,.5,.1,0,.6*x,x);x=tir("rigidi",-.06+(d>0?.06:0),2.2);on(.62,.1,1,.1,1,x,.5*x)}
+  if(L.posto==="si"){x=tir("duttili",-.05,1.8);on(.05,.1,.5,.1,0,.6*x,x);x=tir("imprevedibili",.03+(d<0?.06:d>0?-.08:0),2.4);on(.62,.1,1,.1,1,x,.5*x)}
+  if(q.due!==null&&q.due!==undefined&&(L.giovani||L.riposo)){x=tir("cali"+q.due,-.06*((L.giovani?1:0)+(L.riposo?1:0))+.03*(c-12),6);on(q.due,.1,1,.1,1,.4*x,x)}
   return o;
 }
 return {lista:lista,somma:somma,giornata:giornata,config:function(o){if("FORZA" in o)FORZA=o.FORZA}};
