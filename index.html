@@ -220,6 +220,14 @@ select{font-family:var(--font-body);font-size:14px;color:var(--fg);background:va
 .dlm{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:10px 0;font-size:14px}.dlm dt{color:var(--muted)}.dlm dd{margin:0;font-weight:600}
 .albo{list-style:none;margin:0;padding:0}.albo li{padding:8px 0;border-top:1px solid var(--line)}.albo li:first-child{border-top:0}.albo b,.albo small{display:flex;align-items:center;gap:6px}.albo small{color:var(--muted)}
 .ultim{color:var(--rel)}.card.fatto.ultim{border-left-color:var(--rel)}.albo li p{margin:3px 0 0;font-size:13px;color:var(--muted)}.albo strong{color:var(--fg)}.albo .esit{margin-left:auto;font-weight:400;font-size:13px;color:var(--muted)}.albo .esit.si{color:var(--accent)}.albo .esit.no{color:var(--rel)}
+.sort{display:flex;flex-direction:column;gap:12px;margin-top:14px}.sort .rowact{margin:0}.sort .mappa{margin:0;cursor:default;max-width:none}.sort .mappa .mira{fill:none;stroke:var(--gold);stroke-width:2.2}.sort .mappa .mira+.mira{stroke:#000;stroke-width:.5;opacity:.6}
+.sortb{margin:0 0 14px}@media(min-width:860px){.sceln .sortb{margin:0;padding:5px 10px;font-size:13px}}
+.ruota{position:relative;height:172px;overflow:hidden;perspective:900px;border:1px solid var(--line);border-radius:10px;-webkit-mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent)}
+.ruota .giro{position:absolute;left:10px;right:10px;top:64px;height:44px;transform-style:preserve-3d;will-change:transform}
+.ruota .tas{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-weight:600;font-size:17px;white-space:nowrap;backface-visibility:hidden;-webkit-backface-visibility:hidden}.ruota .tas b{flex:1;overflow:hidden;text-overflow:ellipsis}.ruota .tas svg{flex:none}
+.ruota .lente{position:absolute;left:5px;right:5px;top:61px;height:50px;border:3px solid var(--gold);border-radius:9px;pointer-events:none}
+.sort.fatta .lente,.sort.fatta .mira{animation:batte .45s ease-in-out 3 alternate}@keyframes batte{to{opacity:.25}}
+@media(min-width:860px){.sort{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,560px);grid-template-rows:auto 1fr;align-items:start}.sort.tutto{grid-template-columns:minmax(280px,320px) minmax(0,1fr)}.sort .rowact{grid-column:1}.sort .mappa{grid-column:2;grid-row:1/3}}
 .modt{margin:8px 0 14px;font-size:14px;color:var(--muted)}.leagues button:disabled{opacity:.4}
 .chim{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}.chim input{font-family:var(--font-body);font-size:16px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px;width:100%;box-sizing:border-box}
 .rowact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -6545,8 +6553,8 @@ function migliori(M){var l=M.storia.filter(function(s){return typeof s.v==="numb
 
 /* ---- modalità di partenza: cambiano solo i club tra cui scegliere e la fama iniziale ---- */
 /* max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
-/* caso = il club non si sceglie: si sorteggia tra i tanti più deboli del gioco, al massimo pp per paese */
-var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i 20 club più deboli del gioco, al massimo 4 per paese. Nessuno ti conosce: fama 0.",max:50,f:0,caso:20,pp:4},gav:{n:"Semi-Pro",t:"Club fino a Overall 50, nei campionati più piccoli d'Europa. Nessuno ti conosce: fama 0.",max:50,f:0},int:{n:"Pro",t:"Club fino a Overall 70: terze serie, campionati medi e piccoli. Fama iniziale 25.",max:70,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999}};
+/* caso = il club non si sceglie: si sorteggia tra quelli ammessi, al massimo i pp più deboli di ogni paese */
+var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i club più deboli del gioco: Overall sotto 40, al massimo 5 per paese. Nessuno ti conosce: fama 0.",max:39,f:0,caso:1,pp:5},gav:{n:"Semi-Pro",t:"Club fino a Overall 50, nei campionati più piccoli d'Europa. Nessuno ti conosce: fama 0.",max:50,f:0},int:{n:"Pro",t:"Club fino a Overall 70: terze serie, campionati medi e piccoli. Fama iniziale 25.",max:70,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999}};
 function permesso(mod,overall){return Math.round(overall)<=MODI[mod].max}
 
 /* ciò che si sa di un club prima di accettare. Conti e budget sono quelli che si trovano davvero arrivando adesso */
@@ -8005,6 +8013,42 @@ function finePan(c,f,id,obbligo){
   if($("fL"))$("fL").onchange=function(){fineL=this.value;fineS="";renderCar();$("fL").focus()};
   if($("fS"))$("fS").onchange=function(){fineS=this.value;renderCar();$("fS").focus()};
 }
+/* ---- sorteggio della Rookie ---- una ruota di nomi che parte veloce e rallenta, mentre un riquadro segue sulla cartina la nazione della squadra al centro. Il risultato è già deciso (es): qui lo si mostra soltanto.
+   sortK = seme della storia per cui il sorteggio è già stato visto */
+/* sortV = {urna, es}: sorteggio facoltativo delle altre modalità, chiesto e non ancora mostrato. Tra tutti i club ammessi tranne le squadre riserve; sulla ruota ne girano TASSELLI, compreso quello estratto */
+var sortV=null,TASSELLI=24;
+function estrai(P){
+  var l=[],o;ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){if(!World.RISERVE[x.n]&&Manager.permesso(modoS,ovr(x)))l.push([id,x.n])})});
+  for(var i=0;i<Math.min(TASSELLI,l.length);i++){var j=i+Math.floor(Math.random()*(l.length-i));o=l[i];l[i]=l[j];l[j]=o}
+  return {urna:l.slice(0,TASSELLI),es:l[0]};
+}
+var sortK=null,SORT_MS=6500,SORT_GIRI=74;
+function sorteggio(box,P,urna,es,fine,subito){
+  var r=World.gen({seed:P.seed,anno:0},"ruota",""),l=urna.map(function(x){return {x:x,z:r()}}).sort(function(a,b){return a.z-b.z}).map(function(y){return y.x});if(l.length<18)l=l.concat(l); /* con pochi nomi la ruota li porta due volte, se no è troppo stretta */
+  var n=l.length,w=l.indexOf(es),passo=360/n,R=Math.round(22/Math.tan(Math.PI/n)),F=forma(),Z=Mappa.Z,paesi=[];
+  l.forEach(function(x){var c=LEAGUES[x[0]].country;if(paesi.indexOf(c)<0)paesi.push(c)});var eu=paesi.every(function(c){return Mappa.paesi[c].e});
+  var m=planisfero(null,paesi).replace(/ role="button" tabindex="0"/g,"").replace(/ aria-pressed="false"/g,"").replace('role="group" aria-label="Mappa del mondo: scegli la nazione"','aria-hidden="true"');
+  if(eu)m=m.replace(/viewBox="[^"]*"/,'viewBox="'+[F.zx,F.zy,Z.w*F.zk,Z.h*F.zk].join(" ")+'"');
+  m=m.slice(0,m.lastIndexOf("</svg>"))+'<rect class="mira" rx="2.5"/></svg>';
+  box.innerHTML='<div class="sort'+(eu?'':' tutto')+'"><div class="ruota" aria-hidden="true"><div class="giro">'+l.map(function(x,i){return '<div class="tas" style="transform:rotateX('+(-i*passo)+'deg) translateZ('+R+'px)">'+Stemmi.di(x[1],"p")+'<b>'+esc(x[1])+'</b>'+(FLAGS[LEAGUES[x[0]].country]||"")+'</div>'}).join("")+'</div><div class="lente"></div></div><div class="rowact"><button class="primary" id="sVia">Sorteggia la squadra</button></div>'+m+'</div>';
+  var S=box.firstChild,giro=S.querySelector(".giro"),mira=S.querySelector(".mira"),via=$("sVia"),t0=0,ora=-1,quando=0,chiuso=false;
+  function mostra(p,t){
+    giro.style.transform="translateZ("+(-R)+"px) rotateX("+(p*passo).toFixed(2)+"deg)";var i=((Math.round(p)%n)+n)%n;if(i===ora||t-quando<80&&p<w)return;ora=i;quando=t; /* mai più di 12 salti al secondo sulla cartina */
+    var c=LEAGUES[l[i][0]].country,q=postoB(c,F);var la=(Mappa.paesi[c].e?F.fe:F.f)+9,al=la-9;al=al*.75+9;[["x",q[0]-la/2],["y",q[1]-al/2],["width",la],["height",al]].forEach(function(y){mira.setAttribute(y[0],y[1].toFixed(1))});
+    Array.prototype.forEach.call(S.querySelectorAll(".pa>.si"),function(y){y.classList.remove("si")});var g=paths[c];if(g)g.classList.add("si");
+  }
+  var paths={};Array.prototype.forEach.call(S.querySelectorAll(".pa>path"),function(y){paesi.forEach(function(c){if(Mappa.paesi[c].d===y.getAttribute("d"))paths[c]=y})});
+  function chiudi(){if(chiuso||!S.isConnected)return;chiuso=true;fine()}
+  function passa(t){
+    if(chiuso||!S.isConnected)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/SORT_MS);mostra(w-SORT_GIRI*Math.pow(1-k,3),t);
+    if(k<1)return requestAnimationFrame(passa);S.classList.add("fatta");setTimeout(chiudi,1500);
+  }
+  mostra(w-SORT_GIRI,0);
+  via.onclick=function(){
+    if(t0||window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return chiudi();
+    via.textContent="Salta";via.className="";var hd=document.querySelector("header");S.style.scrollMarginTop=(hd?hd.offsetHeight:0)+10+"px";S.scrollIntoView({block:"start",behavior:"smooth"});requestAnimationFrame(passa)};
+  if(subito)via.onclick();
+}
 /* la scelta guarda la storia che sta per cominciare: quella attuale se è ancora ferma alla prima settimana, altrimenti una nuova */
 /* nome e nazionalità del manager: gli ultimi usati, altrimenti già pronti */
 function chi(){if(!chiE){try{chiE=JSON.parse(localStorage.getItem("wsm-manager"))}catch(e){}if(!chiE||typeof chiE.nome!=="string"||Bandiere.CODICI.indexOf(chiE.naz)<0)chiE={nome:Nomi.crea("ITA",Math.random),naz:"ITA"}}return chiE}
@@ -8012,7 +8056,7 @@ function mondoScelta(){if(W.sett===0&&W.anno===0&&!W.mio&&!W.rose)return W;retur
 function renderScelta(box){
   var P=mondoScelta(),nuova=P!==W;sceltaLega=sceltaLega||cur;
   /* Rookie: il sorteggio dipende dal seme della storia, così cambiando modalità e tornando esce sempre lo stesso club */
-  var MD=Manager.MODI[modoS],caso=!!MD.caso;if(caso){var urna=[],pp={};ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){urna.push([id,x.n,ovr(x)])})});urna=urna.sort(function(a,b){return a[2]-b[2]}).filter(function(x){var c=LEAGUES[x[0]].country;return (pp[c]=(pp[c]||0)+1)<=MD.pp}).slice(0,MD.caso);var es=urna[Math.floor(World.gen({seed:P.seed,anno:0},"rookie","")()*urna.length)];sceltaLega=es[0];sceltaSq=es[1]}
+  var MD=Manager.MODI[modoS],caso=!!MD.caso;if(caso){var urna=[],pp={};ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){if(Manager.permesso(modoS,ovr(x)))urna.push([id,x.n,ovr(x)])})});urna=urna.sort(function(a,b){return a[2]-b[2]}).filter(function(x){var c=LEAGUES[x[0]].country;return (pp[c]=(pp[c]||0)+1)<=MD.pp});var es=urna[Math.floor(World.gen({seed:P.seed,anno:0},"rookie","")()*urna.length)];sceltaLega=es[0];sceltaSq=es[1]}var gira=caso?null:sortV,daFare=!!gira||caso&&sortK!==P.seed;sortV=null;
   var paese=LEAGUES[sceltaLega].country,amm=function(id){return P.leghe[id].teams.some(function(x){return Manager.permesso(modoS,ovr(x))})},T=P.leghe[sceltaLega].teams.filter(function(x){return Manager.permesso(modoS,ovr(x))}).sort(function(a,b){return ovr(b)-ovr(a)}),t=T.filter(function(x){return x.n===sceltaSq})[0]||null,sch="";
   if(t){var k=P.seed+t.n+gestS,ob=obiettivi[k]=obiettivi[k]||Carriera.obiettivo(P,origini(),t.n,undefined,!!gestS),TT=P.leghe[sceltaLega].teams,pos=TT.filter(function(x){return ovr(x)>ovr(t)}).length+1,q=(pos-1)/(TT.length-1);
     sch=Stemmi.di(t.n,"g")+'<h2 style="margin-top:8px">'+esc(t.n)+'</h2><p>'+esc(lgName(LEAGUES[sceltaLega]))+(caso?'</p><p>Sorteggiata tra '+urna.length+' squadre.':'')+'</p><p><b>Overall '+n0(ovr(t))+'</b> · '+pos+'ª più forte su '+TT.length+'</p><p><b>Obiettivo della società:</b> '+esc(ob.testo)+'</p>'+(ob.prog?'<p><b>Progetto:</b> '+esc(Manager.PROG[ob.prog.k].n)+', conti '+Manager.parola(ob.prog.c)+'</p>':'')
@@ -8025,13 +8069,16 @@ function renderScelta(box){
   else sch=!T.length?'<h2>Nessun club disponibile</h2><p>In modalità '+Manager.MODI[modoS].n+' qui non ci sono club abbastanza piccoli: scegli un\'altra serie o un altro paese.</p>':'<h2>Nessuna squadra scelta</h2><p>Tocca una squadra per vedere quanto è forte e che cosa ti chiederà la società.</p>';
   function buona(c){return ORDER.filter(function(id){return LEAGUES[id].country===c&&amm(id)})[0]}
   var NZ=nations().filter(function(c){return c===paese||buona(c)});
-  box.innerHTML='<div class="sceg"><div class="sceln"><div class="tit"><h2 class="grande">'+(caso?'La tua squadra':'Scegli la tua squadra')+'</h2><div class="moduli" role="group" aria-label="Modalità">'+Object.keys(Manager.MODI).map(function(k){return '<button data-mod="'+k+'" aria-pressed="'+(k===modoS)+'">'+Manager.MODI[k].n+'</button>'}).join("")+'</div><p class="modt">'+Manager.MODI[modoS].t+' Poi non si cambia.</p></div>'+(caso?'':planisfero(paese,NZ)+'<div class="ctl">'+dueElenchi("sc",paese,NZ)
+  box.innerHTML='<div class="sceg"><div class="sceln"><div class="tit"><h2 class="grande">'+(daFare?'Il sorteggio':caso?'La tua squadra':'Scegli la tua squadra')+'</h2><div class="moduli" role="group" aria-label="Modalità">'+Object.keys(Manager.MODI).map(function(k){return '<button data-mod="'+k+'" aria-pressed="'+(k===modoS)+'">'+Manager.MODI[k].n+'</button>'}).join("")+'</div><p class="modt">'+Manager.MODI[modoS].t+' Poi non si cambia.</p>'+(caso||gira?'':'<button id="sTu" class="sortb">Sorteggia una squadra</button>')+'</div>'+(caso||gira?'':planisfero(paese,NZ)+'<div class="ctl">'+dueElenchi("sc",paese,NZ)
     +'<div class="leagues" role="group" aria-label="Serie">'+ORDER.filter(function(id){return LEAGUES[id].country===paese}).map(function(id){return '<button data-lg="'+id+'"'+(amm(id)?'':' disabled')+' aria-selected="'+(id===sceltaLega)+'" aria-pressed="'+(id===sceltaLega)+'">'+esc(LEAGUES[id].name)+'</button>'}).join("")+'</div></div>')+'</div>'
-    +'<div class="scegcols">'+(caso?'':'<div class="sqlist">'+T.map(function(x){return '<button data-sq="'+esc(x.n)+'" aria-pressed="'+(x===t)+'"><span>'+Stemmi.di(x.n,"p")+esc(x.n)+'</span><i>'+n0(ovr(x))+'</i></button>'}).join("")+'</div>')
-    +'<section class="card scheda" aria-live="polite">'+sch+'</section></div></div>';
+    +(daFare?'<div id="sorte"></div></div>':'<div class="scegcols">'+(caso?'':'<div class="sqlist">'+T.map(function(x){return '<button data-sq="'+esc(x.n)+'" aria-pressed="'+(x===t)+'"><span>'+Stemmi.di(x.n,"p")+esc(x.n)+'</span><i>'+n0(ovr(x))+'</i></button>'}).join("")+'</div>')
+    +'<section class="card scheda" aria-live="polite">'+sch+'</section></div></div>');
   function ogni(a,f){Array.prototype.forEach.call(box.querySelectorAll("["+a+"]"),function(b){b.onclick=function(){f(b.getAttribute(a))}})}
   function vai(c){sceltaLega=buona(c)||primaLega(c);sceltaSq=null;renderCar()}
-  if(!caso){legaPlanisfero(vai,NZ);legaElenchi("sc",NZ,vai)}
+  if(gira)sorteggio($("sorte"),P,gira.urna,gira.es,function(){sceltaLega=gira.es[0];sceltaSq=gira.es[1];renderCar();var sc=box.querySelector(".scheda");if(innerWidth<=720){sc.style.scrollMarginTop=document.querySelector("header").offsetHeight+10+"px";sc.scrollIntoView({block:"start"})}else scrollTo(0,0);if($("cVia"))$("cVia").focus({preventScroll:true})},true);
+  else if(daFare)sorteggio($("sorte"),P,urna,es,function(){sortK=P.seed;renderCar();scrollTo(0,0);if($("cVia"))$("cVia").focus({preventScroll:true})});
+  su("sTu",function(){sortV=estrai(P);renderCar()});
+  if(!caso&&!gira){legaPlanisfero(vai,NZ);legaElenchi("sc",NZ,vai)}
   ogni("data-mod",function(k){if(caso)sceltaLega=cur;modoS=k;sceltaSq=null;paese=LEAGUES[sceltaLega].country;if(!amm(sceltaLega)){var l=buona(paese)||buona("Italia")||buona("San Marino")||ORDER.filter(amm)[0];if(l)sceltaLega=l}renderCar()});
   ogni("data-lg",function(id){sceltaLega=id;sceltaSq=null;renderCar()});
   ogni("data-ge",function(v){gestS=+v;renderCar()});
