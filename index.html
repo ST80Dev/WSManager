@@ -2244,7 +2244,7 @@ function zitti(){vivi.forEach(function(x){verso(x.v.gain,0,.5);try{x.s.stop(X.cu
 /* il sottofondo, che ha cori suoi, si abbassa per lasciar sentire la reazione e poi risale */
 function largo(s,q){var t=X.currentTime,g=gelo.gain;g.cancelScheduledValues(t);g.setTargetAtTime(q||.3,t,.08);g.setTargetAtTime(1,t+s,1)}
 /* gol degli ospiti: lo stadio si ammutolisce e riprende piano; si sente solo l'esultanza del settore ospiti (chiesta dall'utente) */
-function gela(){zitti();var t=X.currentTime,g=gelo.gain;g.cancelScheduledValues(t);g.setTargetAtTime(.15,t,.15);g.setTargetAtTime(1,t+4.5,1.5);suona("golo",.48,.1,false,4.5,true);occupato=t+8}
+function gela(){zitti();var t=X.currentTime,g=gelo.gain;g.cancelScheduledValues(t);g.setTargetAtTime(.15,t,.15);g.setTargetAtTime(1,t+4.5,1.5);suona("golo",.72,.1,false,4.5,true);occupato=t+8}
 /* attesa del pubblico prima di un'azione che può finire in gol o no: cresce e finisce con la battuta dell'esito, tra s secondi. Uguale per tutti gli esiti */
 var tesa=null;
 function attesa(s){
