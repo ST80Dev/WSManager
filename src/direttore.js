@@ -38,7 +38,7 @@ function lavori(W,LEGHE,L){
     if(m.k==="cop")return fai("t",F.l.t.s?"c":"s");
     if(m.k!=="posti")return fai("x",m.k);
     var n=Finanze.posti(F);F.lav.forEach(function(y){if(y.v==="p")n+=y.q});
-    ["o","e","d","t"].forEach(function(k){if(n<m.v){var p=F.lav.length;if(fai(k,"p")&&F.lav.length>p)n+=F.lav[p].q}})});
+    ["c","d","t"].forEach(function(k){if(n<m.v){var p=F.lav.length;if(fai(k,"p")&&F.lav.length>p)n+=F.lav[p].q}})});
 }
 
 /* ---- ruoli e nomi ---- */

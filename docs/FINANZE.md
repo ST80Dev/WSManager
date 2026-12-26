@@ -29,7 +29,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - **Stipendi**: una riga automatica, niente contratti. Dopo una retrocessione scendono verso il livello della serie, con un minimo.
 - **Economia dei dilettanti** (23 dicembre 2026): a San Marino si gioca quasi gratis e poche migliaia di euro devono bastare per un giocatore. Sotto i 100 mila euro di valore lo stipendio scende più in fretta (`paga`): a San Marino il giocatore medio vale 3.400 euro e ne prende circa 950 l'anno. Club tipico delle serie dilettanti: stipendi 24 mila (cifre riviste il 24 dicembre 2026, vedi «Stipendi»). Tifosi, gestione, manutenzione e lavori ridotti di conseguenza; da Serie C in su cambia poco.
 - **Costi di gestione fissi** per serie, non in percentuale: se i ricavi calano deve intervenire l'utente.
-- **Sei fasce di prezzo**: suite, poltronissime, distinti, curve, 2° anello, 3° anello. Contano i prezzi del primo anello, gli altri fanno volume. Un settore a poco prezzo si riempie e può togliere clienti agli altri. Posti di qualità costano più manutenzione: 20 mila di qualità quasi come 50 mila semplici.
+- **Tre settori, fasce che nascono con lo stadio** (dell'utente, 26 dicembre 2026): si costruisce su tribuna centrale, distinti e curve (insieme). Uno stadio piccolo ha solo questi tre prezzi; le poltronissime nascono con la tribuna coperta da almeno 3 mila posti in uno stadio da almeno 10 mila (un quinto della tribuna), 2° anello, 3° anello e suite quando si costruiscono. Gli angoli non sono un lavoro a parte: quando i quattro lati sono almeno al 40%, l'aumento di posti delle curve chiude gli angoli, con prezzo e migliorie delle curve. Contano i prezzi del primo anello, gli altri fanno volume. Un settore a poco prezzo si riempie e può togliere clienti agli altri. Posti di qualità costano più manutenzione: 20 mila di qualità quasi come 50 mila semplici.
 - **Elementi toccabili** (23 dicembre 2026): bar, luci, campo, spogliatoi, tabellone e negozi si toccano nel disegno, anche nello stadio più piccolo, e si migliorano a livelli con costi proporzionati.
 - **Requisiti per giocare in casa**: insieme di posti, copertura ed elementi sopra un certo livello. Chi non è in regola **non è escluso**: gioca in uno stadio in affitto, senza incasso e con meno vantaggio del campo. Una stagione di deroga dopo una promozione, nessuna nelle coppe internazionali. Le squadre del computer sono fuori da queste regole.
 - **Tifosi e riempimento non esatti**: una forbice e giudizi a parole; i numeri veri si vedono dopo la partita in casa.
@@ -53,7 +53,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
   - Scartati dall'utente: premi alla rosa in percentuale (uguale a premi più bassi) e costi in proporzione agli stipendi (uguale ad alzarli). Centro medico a livelli: rimandato. Rinnovi automatici e centro sportivo, proposti per frenare la cassa: annullati dall'utente il 25 dicembre 2026, al loro posto valgono stipendi per età, campioni anziani e aumenti da promozione.
   - Riserva iniziale: secondo i conti del club (`salute`, visibile prima di sceglierlo), in prezzi di un giocatore che migliora la squadra (`colpo`, 2 punti sopra la media degli undici più forti): in salute circa 1, in pari mezzo, in difficoltà quasi zero. Per l'utente la salute si misura sulla cassa stimata a fine stagione (`finale`). **Prima stagione** (`quota`, deciso dall'utente il 24 dicembre 2026): la metà, perché i soldi dell'estate sono già nella rosa vera e il mercato apre a gennaio; in più la riserva è alzata quanto serve perché, senza fare nulla, la stima di fine anno sia almeno in pari (`PARI`).
   - Osservatori: spesa scelta dall'utente nella scheda Società, da 0 a 50 milioni l'anno, uguale per tutti i club (`osservatori`, effetto in `docs/MERCATO.md`).
-- **Biglietti** (`vendi`): 2 x tifosi persone con disponibilità diverse confrontano qualità e prezzo di ogni fascia e scelgono, o restano a casa. Prezzo giusto = prezzo della lega (A 20 euro) x qualità: suite 7, poltronissime 2,2, distinti e angoli 1,25, curve 0,8, 2° anello 0,75, 3° 0,55; nel primo anello x 0,5 sui gradoni scoperti, +0,2 con i sedili, +0,3 con la copertura.
+- **Biglietti** (`vendi`): 2 x tifosi persone con disponibilità diverse confrontano qualità e prezzo di ogni fascia e scelgono, o restano a casa. Prezzo giusto = prezzo della lega (A 20 euro) x qualità: suite 7, poltronissime 3,3, tribuna centrale 2,2 (1,925 quando ci sono le poltronissime: il valore totale non cambia), distinti 1,25, curve e angoli 0,8, 2° anello 0,75, 3° 0,55; nel primo anello x 0,5 sui gradoni scoperti, +0,2 con i sedili, +0,3 con la copertura.
 - **Prezzi e tifosi**: più cari del giusto, i tifosi calano (fino a -1,2% a gara in casa); popolari e stadio pieno oltre l'80%, crescono (fino a +0,4%).
 - **Manutenzione**: tutta fissa, pieno o vuoto, **mai legata agli incassi** (ribadito dall'utente il 24 dicembre 2026: pulizia, apertura e sicurezza si pagano per il pienone). È il conto da fare prima di ampliare. Euro l'anno per posto finito in un campionato come la Serie A: suite 1.300, poltronissime 400, distinti 200, curve 120, 2° anello 75, 3° 55, per un fattore che dipende dalla categoria (`MANL`: San Marino 0,045, Serie C 0,39, B 0,57, A 0,95). Ogni posto costa uguale, vecchio o nuovo (26 dicembre 2026): prima dipendeva dalla grandezza, e tra mille e tremila posti uno aggiunto costava il doppio perché faceva rincarare anche gli altri. In più una spesa fissa per livello di campo, spogliatoi e luci (`CURA`), almeno 2.000 euro l'anno anche nel campetto più piccolo (chiesto dall'utente): campo 1.400, 5.000, 60 mila; spogliatoi 400, 1.000, 6.000, 25 mila; luci 200, 800, 6.000, 20 mila. I posti di troppo ereditati all'inizio (Bari) non si pagano finché restano di troppo.
 - **Costi dei lavori** abbassati due volte il 26 dicembre 2026 (`kc`, da 0,28 nelle categorie basse a 0,8 in cima): l'utente fa notare che chi resta uno o due anni in un club, o gioca dove c'è una sola serie, con rientri di 2-5 anni non costruirebbe mai. Con lo stadio pieno (tifosi al 140% dei posti) quasi tutto rientra in circa un anno in basso e in 1-2,5 in alto. Con meno tifosi che posti ampliare non si ripaga; sedili, copertura, bar e negozi sì.
@@ -71,16 +71,16 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - Squadre del computer: solo un budget di mercato, nessuno stadio da gestire.
 
 ## Stadio
-Quattro lati (tribuna, distinti, due curve) e quattro angoli. Ogni lato ha posti, sedili, copertura, secondo anello.
+Per l'utente tre settori: tribuna centrale, distinti, curve. Nei dati restano quattro lati e gli angoli, perché servono al disegno e agli stadi famosi. Ogni lato ha posti, sedili, copertura, secondo anello.
 
 **Costo base a posto** `c = max(20, 40 x (posti totali / 1000)^0,65) x kc` euro: cresce con la grandezza dello stadio. È anche un freno alla valanga.
 
 | Pezzo | Costo | Settimane | Condizione |
 |---|---|---|---|
-| Curva | 1 c a posto | 4 | |
+| Curve | 1 c a posto | 4 | le due insieme |
 | Distinti | 1,5 c | 6 | |
-| Tribuna | 2,2 c | 8 | |
-| Angolo | 1,5 c | 4 | i due lati vicini |
+| Tribuna centrale | 2,2 c | 8 | |
+| Angoli (dentro l'aumento delle curve) | 1 c | 6 | quattro lati almeno al 40% |
 | Sedili | 0,5 c | 2 | lato chiuso |
 | Copertura | 0,8 c | 6 | sedili |
 | Secondo anello | 1,2 c | 12, lato chiuso | sedili, lato al massimo |
