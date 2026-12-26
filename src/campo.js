@@ -659,8 +659,8 @@ function settimana(W,LEGHE,esito,v){
 function tappa(W){
   var io=W.mio&&W.mio.n,V=vicine(W),f=W.sett/World.SETT,f0=f-Mercato.OGNI/World.SETT;
   for(var id in W.leghe){var L=[],ma=0,md=0;W.leghe[id].teams.forEach(function(t){var R=rosaDi(W,t.n),q,x,y;if(!R)return;
-      if(t.n===io){Rosa.tappa(R,f,f0,W.seed,Mercato.sboccio);misura(W,io);if(V[io])giorno(R,t,diCoppa(W,id,W.pr));return}
-      x=Rosa.forzaPiena(R);q=QUOTA_GIOV*Rosa.tappa(R,f,f0,W.seed,null,R.b===1?null:Mercato.dote);y=Rosa.forzaPiena(R);
+      if(t.n===io){Rosa.tappa(R,f,f0,W.seed,Mercato.sboccio);indici.delete(R);misura(W,io);if(V[io])giorno(R,t,diCoppa(W,id,W.pr));return}
+      x=Rosa.forzaPiena(R);q=QUOTA_GIOV*Rosa.tappa(R,f,f0,W.seed,null,R.b===1?null:Mercato.dote);indici.delete(R);y=Rosa.forzaPiena(R);
       L.push({t:t,R:R,q:q,a:y.attAbs-x.attAbs,d:y.difAbs-x.difAbs});ma+=y.attAbs-x.attAbs-q;md+=y.difAbs-x.difAbs-q});
     L.forEach(function(z){var t=z.t,a=z.a-ma/L.length,d=z.d-md/L.length,p=t.tp||[0,0];t.attAbs+=a;t.difAbs+=d;t.qualAbs+=(a+d)/2;
       t.tp=[Math.round(1e3*(p[0]+a-z.q))/1e3,Math.round(1e3*(p[1]+d-z.q))/1e3];if(V[t.n])giorno(z.R,t,diCoppa(W,id,W.pr))})}
