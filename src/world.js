@@ -293,15 +293,30 @@ function regole(W,LEGHE,p,ultima_,F,alb){
   F.entrate[p]=cand.slice(0,u.giu.length).map(nome);
 }
 function nome(t){return t.n}
-/* il livello medio di ogni paese si muove negli anni, a cicli lunghi: W.der[c] = [spostamento dal livello di partenza, spinta dell'ultimo anno].
-   La spinta dura (SPINTA) e nasce per metà dal caso e per metà da come sono andati i suoi club in Europa rispetto agli anni prima (solo caso nei primi 4 anni: lo storico vero non è paragonabile); TORNA è il richiamo debole verso il livello di partenza.
+/* il livello medio di ogni paese si muove negli anni: W.der[c] = [spostamento dal livello di partenza, spinta dell'ultimo anno].
+   La spinta dura (SPINTA) e nasce per metà dal caso e per metà da come sono andati i suoi club in Europa rispetto agli anni prima (solo caso nei primi 4 anni: lo storico vero non è paragonabile); TORNA è il richiamo verso il livello di partenza.
    La media di tutti i paesi resta ferma. Restituisce di quanto cambia quest'anno ogni paese. Da chiamare dopo Coppe.fine, che aggiorna il ranking */
-var DER={SPINTA:.8,TORNA:.05,SD:.4,MAX:12};
-function deriva(W){
+/* ---- ondate (chieste dall'utente il 26 dicembre 2026) ---- ogni tanto in un paese un gruppo di club della prima serie sale o scende insieme per qualche stagione. Vale per tutti i paesi con un campionato nel gioco.
+   W.ond = [{p: paese, s: 1 o -1, a: estati che restano, c: [[club, punti a estate]]}], una per paese. Spostano la forza prevista, cioè l'ambizione sul mercato, mai la squadra dell'utente;
+   il blasone segue piano, quindi a ondata finita il richiamo del blasone riporta indietro una parte. Le positive toccano meno i primi due, per non allargare il divario.
+   Il paese intero si sposta di conseguenza (deriva). Restituisce {spinte per club, spostamento medio per paese} */
+var OND={P:.12,ANNI:[2,4],PUNTI:[1.5,3.5]};
+function onde(W){
+  var o={club:{},paese:{}},io=W.mio&&W.mio.n;W.ond=(W.ond||[]).filter(function(x){return x.a>0});
+  Object.keys(PIRAMIDI).forEach(function(p){
+    var r=gen(W,p,"ondate"),x=W.ond.filter(function(y){return y.p===p})[0],T=W.leghe[PIRAMIDI[p].serie[0]].teams;
+    if(!x&&r()<OND.P){
+      var s=r()<.5?-1:1,n=Math.min(2+Math.floor(4*r()),Math.floor(T.length/4)),l=T.slice().sort(function(a,b){return E.forza(b)-E.forza(a)}).map(function(t,i){return {n:t.n,k:r()/(s>0&&i<2?.35:i<T.length*.6?1:.5)}}).filter(function(y){return y.n!==io}).sort(function(a,b){return a.k-b.k}).slice(0,n);
+      if(l.length)W.ond.push(x={p:p,s:s,a:OND.ANNI[0]+Math.floor((OND.ANNI[1]-OND.ANNI[0]+1)*r()),c:l.map(function(y){return [y.n,Math.round(10*(OND.PUNTI[0]+(OND.PUNTI[1]-OND.PUNTI[0])*r()))/10]})})}
+    if(!x)return;x.a--;var k=PIRAMIDI[p].c,m=0;x.c.forEach(function(y){if(y[0]===io)return;o.club[y[0]]=x.s*y[1];if(T.some(function(t){return t.n===y[0]}))m+=x.s*y[1]/T.length});o.paese[k]=m});
+  return o;
+}
+var DER={SPINTA:.4,TORNA:.25,SD:1.8,MAX:8};
+function deriva(W,ond){
   var D=W.der=W.der||{},c=Object.keys(PIRAMIDI).map(function(p){return PIRAMIDI[p].c}).concat(W.eu?Object.keys(W.eu.est):[]),o={},m=0;
   c.forEach(function(k){var d=D[k]||[0,0],r=gen(W,k,"deriva"),z=W.eu&&W.eu.naz[k],x=E.gauss(r),y=E.gauss(r);
     if(z&&W.anno>=4){var a=media(z.slice(0,4));if(a>0)y=Math.max(-2,Math.min(2,(z[4]-a)/Math.max(3,.3*a)))}
-    var v=DER.SPINTA*d[1]+DER.SD*Math.SQRT1_2*(x+y);D[k]=[d[0],v];o[k]=v-DER.TORNA*d[0];m+=o[k]/c.length});
+    var v=DER.SPINTA*d[1]+DER.SD*Math.SQRT1_2*(x+y);D[k]=[d[0],v];o[k]=v-DER.TORNA*d[0]+(ond&&ond.paese[k]||0);m+=o[k]/c.length});
   c.forEach(function(k){var u=Math.max(-DER.MAX,Math.min(DER.MAX,D[k][0]+o[k]-m));o[k]=u-D[k][0];D[k]=[Math.round(1000*u)/1000,Math.round(1000*D[k][1])/1000]});
   return o;
 }
@@ -312,7 +327,7 @@ function tetto(t){var f=E.forza(t),b=t.blas;if(f>TETTO[0])E.sposta(t,sotto(f)-f)
 /* passa all'annata successiva: scambi tra le serie, evoluzione delle forze, livello dei paesi che si sposta piano */
 function prossima(W,LEGHE){
   if(!W.fine)return false;
-  var F=W.fine,A=Coppe.fine(W,LEGHE),der=deriva(W);
+  var F=W.fine,A=Coppe.fine(W,LEGHE),ond=onde(W),der=deriva(W,ond);
   if(W.eu)Object.keys(W.eu.est).forEach(function(c){W.eu.est[c].forEach(function(t){E.sposta(t,der[c])})});
   var sor={};Object.keys(W.leghe).forEach(function(id){var T=W.leghe[id].teams,P=[],z;classifica(W,LEGHE,id).forEach(function(x){P[x.i]=x.pt});z=E.sorpresa(T.map(E.forza),P);T.forEach(function(t,i){sor[t.n]=z[i]})});
   Object.keys(PIRAMIDI).forEach(function(p){
@@ -321,7 +336,7 @@ function prossima(W,LEGHE){
     W.fuori[p].forEach(function(t){tutte[t.n]=t;dove[t.n]=""});
     s.forEach(function(id,i){if(i)F.leghe[id].su.forEach(function(n){dove[n]=s[i-1]});F.leghe[id].giu.forEach(function(n){dove[n]=s[i+1]||""})});
     F.entrate[p].forEach(function(n){dove[n]=s[s.length-1]});
-    var nuove={};Object.keys(tutte).sort().forEach(function(n){var x=sor[n],k=LEGHE[s[0]].scossa;nuove[n]=E.evolve(tutte[n],r,{SHOCK:x===undefined?k:k*Math.sqrt(1-RISULTATI*RISULTATI)});if(x!==undefined){var b=nuove[n].blas;E.sposta(nuove[n],k*RISULTATI*x);nuove[n].blas=b;nuove[n].sor=Math.round(100*x)/100}else delete nuove[n].sor});
+    var nuove={};Object.keys(tutte).sort().forEach(function(n){var x=sor[n],k=LEGHE[s[0]].scossa;nuove[n]=E.evolve(tutte[n],r,{SHOCK:x===undefined?k:k*Math.sqrt(1-RISULTATI*RISULTATI)});if(x!==undefined){var b=nuove[n].blas;E.sposta(nuove[n],k*RISULTATI*x);nuove[n].blas=b;nuove[n].sor=Math.round(100*x)/100}else delete nuove[n].sor;if(ond.club[n]){var bo=nuove[n].blas;E.sposta(nuove[n],ond.club[n]);nuove[n].blas=bo}});
     function in_(id){return Object.keys(nuove).filter(function(n){return dove[n]===id}).map(function(n){return nuove[n]})}
     s.forEach(function(id){W.leghe[id].teams=in_(id)});W.fuori[p]=in_("");
     W.rif[p]+=der[PIRAMIDI[p].c];var d=W.rif[p]-media(W.leghe[s[0]].teams.map(E.forza));
