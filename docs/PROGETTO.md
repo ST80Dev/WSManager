@@ -234,8 +234,8 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - Nella Carriera la partita europea si gioca come quelle di campionato; il cammino europeo può solo aiutare la fiducia della società.
 - Prove: `node src/coppe_test.js [anni] [storie]`.
 
-### Quarta coppa europea — FATTA (26 dicembre 2026, approvata dall'utente, `src/coppe.js`, codice `C4`)
-- Non esiste nella realtà. **Nome provvisorio** «Quarta coppa»: sta solo in `NOMI` di `coppe.js`.
+### Discovery League, quarta coppa europea — FATTA (26 dicembre 2026, approvata dall'utente, `src/coppe.js`, codice `C4`)
+- Non esiste nella realtà. Nome scelto dall'utente: sta solo in `NOMI` di `coppe.js`.
 - **Preliminari** (settimane 5-6 e 7-8): eliminate al 1° turno di Conference + una squadra nuova per ogni federazione dal 21° posto in giù (33, senza Russia e Liechtenstein: la prima non qualificata); poi le vincenti + le eliminate al 2° turno, percorso piazzate. **Gironi**: 24 da 4, sei partite nelle settimane della Conference, con le vincenti e le eliminate di 2° turno (campioni), 3° turno e playoff di Conference. Inghilterra, Italia, Spagna, Germania e Francia non entrano mai: i posti vanno alle migliori eliminate del 2° preliminare. Passano le 24 prime: 8 agli ottavi, 16 agli spareggi.
 - **Conti dei turni**: le eliminate dalla Conference cambiano un po' ogni anno. Se al 1° preliminare sono poche, le migliori lo saltano; se sono troppe, le ultime una o due del percorso campioni passano dal 2° preliminare. Le nuove restano sempre 33 e le squadre dei gironi 96 (verificato su 36 stagioni).
 - **Chi vince** parte dai playoff di Conference, se non è già lì o in una coppa migliore. In quel caso la quinta federazione comincia dal 2° turno di Conference, perché i posti ai playoff restano cinque.

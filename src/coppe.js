@@ -1,12 +1,12 @@
 /* Coppe. Quelle nazionali stanno in nazionali.js e passano da qui per calendario, gare e salvataggi.
    Coppe europee, formato 2026-27: preliminari, fase campionato a 36 con fasce, spareggi, ottavi, quarti, semifinali, finale.
    Stato in W.eu: {sett, naz:{cod:[5 stagioni]}, club:{nome:[5 stagioni]}, est:{cod:[squadre]}, vinc:{CL,EL,CO}, ed:edizione in corso, albo}.
-   Quarta coppa (codice C4, dalla stagione 2026-27 del gioco, non esiste nella realtà): due preliminari per chi esce dalla Conference e per una squadra in più delle federazioni oltre il 20° posto, 24 gironi da 4 (ed.fase.C4 = {sq: quattro per girone in ordine di fascia, r: campi di ogni girone, ris}), poi eliminazione diretta tra le 24 prime. ed.nu = squadre che giocano solo quella.
+   Discovery League (codice C4, dalla stagione 2026-27 del gioco, non esiste nella realtà): due preliminari per chi esce dalla Conference e per una squadra in più delle federazioni oltre il 20° posto, 24 gironi da 4 (ed.fase.C4 = {sq: quattro per girone in ordine di fascia, r: campi di ogni girone, ris}), poi eliminazione diretta tra le 24 prime. ed.nu = squadre che giocano solo quella.
    Posti delle federazioni dal ranking su cinque stagioni, con un anno di ritardo (ordine); per il primo anno la lista d'accesso 2026-27 con Portogallo e Olanda scambiati (ordine vero dal 2027-28). Posti extra in Champions alle due federazioni migliori della stagione prima. */
 var Coppe=(function(E,D,Naz,Sp,Ct){
 "use strict";
 var X=null; /* funzioni di World: gen, inForma, PIRAMIDI, classifica */
-var NOMI={CL:"Champions League",EL:"Europa League",CO:"Conference League",C4:"Quarta coppa"},COPPE=["CL","EL","CO","C4"]; /* nome della quarta coppa: solo qui */
+var NOMI={CL:"Champions League",EL:"Europa League",CO:"Conference League",C4:"Discovery League"},COPPE=["CL","EL","CO","C4"]; /* nome della quarta coppa: solo qui */
 var TURNI={Q1:"Primo turno preliminare",Q2:"Secondo turno preliminare",Q3:"Terzo turno preliminare",PO:"Playoff di qualificazione",P1:"Primo turno preliminare",P2:"Secondo turno preliminare",FC:"Fase campionato",SP:"Spareggi",OT:"Ottavi",QF:"Quarti",SF:"Semifinali",FI:"Finale"};
 var SETT={Q1:[1,2],Q2:[3,4],Q3:[5,6],PO:[7,8],SP:[33,34],OT:[36,37],QF:[39,40],SF:[43,44],FI:[48],P1:[5,6],P2:[7,8]},FASE=[11,14,17,20,23,26,29,31];FASE.slice(0,6).forEach(function(s,g){SETT["G"+(g+1)]=[s]});
 var GRANDI={ENG:1,ITA:1,ESP:1,GER:1,FRA:1},GIR=24,PICCOLE=20,CAMPI=[[[0,3],[1,2]],[[2,0],[3,1]],[[0,1],[2,3]]],DIRETTI=["SP","OT","QF","SF","FI"]; /* quarta coppa: chi non entra mai, quanti gironi, oltre quale posto c'è una squadra in più, tre giornate poi a campi invertiti */
