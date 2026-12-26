@@ -507,13 +507,13 @@ function mostra(box,D,Az){
   disegna(D.da,true);scelte(true);
   var passo=lungo?8000/(D.m-D.da):VEL,m=D.da,prima=null,ultimo=Math.floor(m),fermi=0,letto=0,scena=null;
   /* tempo minimo di lettura di una riga di passaggio (chiesto dall'utente): finché non è passato niente la sostituisce, e se serve l'orologio aspetta */
-  function lettura(t){return Math.max(2600,1200+60*t.replace(/<[^>]*>/g,"").length)}
+  function lettura(t){return Math.max(2200,1000+50*t.replace(/<[^>]*>/g,"").length)}
   letto=lettura(detto.t);
-  /* tempo di una battuta: lettura comoda (60 ms a lettera), un respiro in più prima dell'esito; l'esito resta quasi due secondi più delle altre battute, e ancora di più se subito dopo c'è un'altra azione: i suoni non si accavallano */
+  /* tempo di una battuta: lettura comoda (50 ms a lettera), un respiro in più prima dell'esito; l'esito resta quasi due secondi più delle altre battute, e ancora di più se subito dopo c'è un'altra azione: i suoni non si accavallano */
   function durataB(x,i){
-    if(lungo)return 2000;var l=60*x.passi[i].replace(/<[^>]*>/g,"").length,n=x.passi.length;
-    if(i<n-1)return 1000+l+(i===n-2?800:0);
-    return 4300+l+(coda.some(function(y){return y.passi&&y.m-x.m<7})?2000:0);
+    if(lungo)return 2000;var l=50*x.passi[i].replace(/<[^>]*>/g,"").length,n=x.passi.length;
+    if(i<n-1)return 900+l+(i===n-2?700:0);
+    return 3700+l+(coda.some(function(y){return y.passi&&y.m-x.m<7})?2000:0);
   }
   function battuta(){
     /* nei rigori prima il fallo, poi il fischio, e l'attesa del pubblico comincia dopo il fischio */

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Prova suoni stadio</title>
+<meta name="claude:search" content="Banco di ascolto dei suoni di stadio di un gioco di calcio: si ascolta ogni registrazione da sola, divisa per evento (gol, occasioni, proteste, cori), e si segna se tenerla o scartarla. In fondo un riepilogo da copiare. Campo verde scuro, linee bianche. Soundboard, audio test.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d3b26;--sc:#092c1c;--ink:#fff;--mu:#b9d6c6;--gi:#ffd23f;--ro:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif;padding-bottom:92px}
+main,header>div,footer>div,.barra>div{max-width:1000px;margin:auto;padding-inline:16px}
+h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.1;margin:0}
+header{background:var(--sc);padding-block:22px 18px;border-bottom:3px solid #fff}
+h1{font-size:34px}header p{margin:8px 0 14px;color:var(--mu);max-width:62ch}
+button{font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:transparent;border:1.5px solid #ffffff73;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gi);outline-offset:2px}
+button[aria-pressed=true]{background:#fff;color:#092c1c;border-color:#fff}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+section{padding:22px 0 16px;border-bottom:2px solid #ffffff40}
+h2{font-size:24px}section>p{margin:4px 0 12px;color:var(--mu);font-size:15px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+li{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--sc);border-radius:10px;padding:8px}
+li>*{position:relative}li>i{position:absolute;inset:0 auto 0 0;width:0;background:#ffffff1f}
+.pl{background:var(--gi);color:#092c1c;border-color:var(--gi);min-width:84px}
+li b{font:600 19px/1.1 Oswald,sans-serif}li small{display:block;color:var(--mu);font-size:13px}
+li small em{font-style:normal;color:var(--gi);font-weight:600}
+.no[aria-pressed=true]{background:var(--ro);border-color:var(--ro)}
+.barra{position:fixed;inset:auto 0 0 0;background:#fff;color:#092c1c;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+.barra>div{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.barra button{color:#fff;background:#092c1c;border-color:#092c1c;flex:none}
+textarea{width:100%;margin-top:12px;min-height:90px;font:16px/1.4 "IBM Plex Sans",sans-serif;border-radius:8px;border:0;padding:10px;background:#fff;color:#092c1c}
+footer{color:var(--mu);font-size:14px;padding-top:18px}footer a{color:#fff}
+@media(max-width:480px){li{grid-template-columns:auto minmax(0,1fr)}li .si,li .no{grid-row:2}li .si{grid-column:1}li .no{grid-column:2}}
+</style></head><body>
+<header><div><h1>Prova suoni stadio</h1>
+<p>Tocca Ascolta: ogni suono parte come in partita, allo stesso volume e dallo stesso punto. Segna Tieni o Scarta, poi copia il riepilogo e incollalo in chat.</p>
+<div class="op"><button id="fondo" aria-pressed="false">Con il sottofondo</button><button id="soli" aria-pressed="false">Solo i nuovi</button></div></div></header>
+<main id="l"></main>
+<footer><div><p>Autori delle registrazioni (Freesound, tagliate e livellate): <span id="aut"></span></p></div></footer>
+<div class="barra"><div><span id="conto" role="status"></span><button id="copia">Copia riepilogo</button></div></div>
+<script>{
+/*DATI*/
+const $=i=>document.getElementById(i),K="wsm_ascolto";let voti={},X,out,B={},ora=null,letto=null,raf=0;
+try{voti=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const tutti=D.flatMap(g=>g.f.map(f=>({...f,g})));
+$("l").innerHTML=D.map(g=>`<section><h2>${g.t}</h2><p>${g.q}</p><ul>${g.f.map((f,i)=>`<li data-n="${f.n}"${f.nu?" data-nu":""}><i></i><button class="pl" aria-label="Ascolta ${g.t} ${i+1}">Ascolta</button><div><b>${f.l||i+1}</b><small>${f.n}${f.nu?" · <em>nuovo</em>":""}</small></div><button class="si">Tieni</button><button class="no">Scarta</button></li>`).join("")}</ul></section>`).join("");
+$("aut").innerHTML=A.map(a=>`<a href="https://freesound.org/s/${a[2]}/">${a[0]}</a> di ${a[1]} (${a[3]?"CC BY "+a[3]+".0":"CC0"})`).join(" · ");
+const li=n=>document.querySelector(`li[data-n="${n}"]`);
+function audio(){if(X){X.resume();return}X=new (window.AudioContext||webkitAudioContext)();out=X.createGain();out.gain.value=.7;const c=X.createDynamicsCompressor();c.threshold.value=-10;c.knee.value=6;c.ratio.value=12;c.attack.value=.003;c.release.value=.2;out.connect(c);c.connect(X.destination)}
+const carica=n=>B[n]||(B[n]=fetch("suoni/"+n+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((s,x)=>X.decodeAudioData(a,s,x))).catch(e=>{delete B[n];throw e}));
+const filtro=f=>{const q=X.createBiquadFilter();q.type="lowpass";q.frequency.value=f;q.Q.value=.5;q.connect(out);return q};
+function ferma(){if(!ora)return;const o=ora;ora=null;cancelAnimationFrame(raf);if(o.s){try{o.s.stop()}catch(e){}}const e=li(o.n);e.querySelector(".pl").textContent="Ascolta";e.querySelector("i").style.width=0}
+async function suona(n){
+  const era=ora&&ora.n===n;ferma();if(era)return;audio();const o=ora={n},f=tutti.find(x=>x.n===n),e=li(n),p=e.querySelector(".pl");p.textContent="Carico";
+  let b;try{b=await carica(n)}catch(x){if(ora===o){ora=null;p.textContent="Riprova"}return}if(ora!==o)return;
+  const s=o.s=X.createBufferSource(),v=X.createGain(),t=X.currentTime+.03,k=f.g.k,d=k==="golo"?Math.min(6.5,b.duration-f.a):b.duration-f.a;s.buffer=b;s.connect(v);v.connect(k==="golo"?filtro(1300):k==="letto"?filtro(1500):out);
+  if(k==="attesa"){v.gain.setValueAtTime(.22,t);v.gain.linearRampToValueAtTime(f.v,t+d)}else{v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(f.v,t+.08)}
+  if(k==="golo")v.gain.setTargetAtTime(0,t+4.5,.6);s.start(t,f.a);s.stop(t+d);s.onended=()=>{if(ora===o)ferma()};p.textContent="Ferma";
+  const giro=()=>{if(ora!==o)return;e.querySelector("i").style.width=Math.min(100,100*(X.currentTime-t)/d)+"%";raf=requestAnimationFrame(giro)};giro()}
+$("fondo").onclick=async()=>{audio();const b=$("fondo");if(letto){try{letto.stop()}catch(e){}letto=null;b.setAttribute("aria-pressed",false);return}
+  b.setAttribute("aria-pressed",true);const s=letto=X.createBufferSource(),v=X.createGain();v.gain.value=.95;try{s.buffer=await carica("S2")}catch(e){letto=null;b.setAttribute("aria-pressed",false);return}if(letto!==s)return;s.loop=true;s.connect(v);v.connect(filtro(1500));s.start()};
+$("soli").onclick=()=>{const b=$("soli"),si=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",si);document.querySelectorAll("li").forEach(e=>e.hidden=si&&!("nu" in e.dataset));document.querySelectorAll("li[hidden]").forEach(e=>e.style.display="none");document.querySelectorAll("li:not([hidden])").forEach(e=>e.style.display="");document.querySelectorAll("section").forEach(s=>s.hidden=!s.querySelector("li:not([hidden])"))};
+function segna(){let n=0;tutti.forEach(f=>{const e=li(f.n),v=voti[f.n];if(v)n++;e.querySelector(".si").setAttribute("aria-pressed",v==="t");e.querySelector(".no").setAttribute("aria-pressed",v==="s")});$("conto").textContent=n+" giudicati su "+tutti.length}
+$("l").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=b.closest("li").dataset.n;if(b.classList.contains("pl"))return void suona(n);const v=b.classList.contains("si")?"t":"s";if(voti[n]===v)delete voti[n];else voti[n]=v;try{localStorage.setItem(K,JSON.stringify(voti))}catch(x){}segna()};
+$("copia").onclick=async()=>{const di=v=>tutti.filter(f=>voti[f.n]===v).map(f=>f.n+" ("+f.g.t+")").join(", ")||"nessuno",t="Suoni da tenere: "+di("t")+".\nSuoni da scartare: "+di("s")+".",b=$("copia");
+  try{await navigator.clipboard.writeText(t);b.textContent="Copiato"}catch(x){let a=$("testo");if(!a){a=document.createElement("textarea");a.id="testo";a.setAttribute("aria-label","Riepilogo da copiare");document.querySelector("footer>div").append(a)}a.value=t;a.focus();a.select();b.textContent="Copia dal riquadro"}setTimeout(()=>b.textContent="Copia riepilogo",2500)};
+segna();
+}</script></body></html>
