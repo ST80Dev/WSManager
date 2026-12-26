@@ -310,11 +310,12 @@ function punti(W){
   D.naz.forEach(function(x){c=x[0];naz[c]=num[c]?tre((nz[c]||0)/num[c]):0;if(ed.vera)naz[c]=Math.max(naz[c],x[3]||0)}); /* 2026-27: i preliminari veri sono nel dato UEFA */
   return {club:club,naz:naz};
 }
-/* ranking su cinque stagioni, l'ultima è quella in corso: {club:[{n,c,t}],naz:[{c,nome,s,t}]} */
+/* ranking su cinque stagioni, l'ultima è quella in corso: {club:[{n,c,t}],naz:[{c,nome,s,t,v,e,p}]}: v = posto a fine stagione scorsa, e = ora avrebbe il posto in più in Champions, p = posti nelle coppe della prossima stagione */
 function ranking(W){
   var eu=W.eu,P=punti(W),in_=!!eu.ed,I=indice(W);
   function t(a,x){a=a||[0,0,0,0,0];return in_?a.slice(1).concat([x||0]):a}
   var nz=D.naz.map(function(x){var s=t(eu.naz[x[0]],P.naz[x[0]]);return {c:x[0],nome:x[1],s:s,t:somma(s)}}).sort(function(a,b){return b.t-a.t}),nt={};nz.forEach(function(x){nt[x.c]=x.t});
+  var ex=extra(in_?P.naz:ultima(eu.naz));nz.slice().sort(function(a,b){return somma(eu.naz[b.c])-somma(eu.naz[a.c])}).forEach(function(x,i){x.v=i+1;x.e=ex.indexOf(x.c)>=0;x.p=posti(RANGO[x.c],x.c).length+(x.e?1:0)});
   var nomi={};Object.keys(eu.club).concat(Object.keys(P.club)).forEach(function(n){if(I[n])nomi[n]=1});
   var cl=Object.keys(nomi).map(function(n){var s=t(eu.club[n],P.club[n]);return {n:n,c:I[n].c,s:s,t:Math.max(somma(s),.2*nt[I[n].c])}}).sort(function(a,b){return b.t-a.t||(a.n<b.n?-1:1)});
   return {club:cl,naz:nz};
