@@ -8,7 +8,7 @@ const cl=x=>JSON.parse(JSON.stringify(x));let ko=0;const ok=(n,c)=>{console.log(
  for(let i=0;i<36&&C.prossimaPartita(w);i++){const e0=C.schiera(w,nm[i%6]);if(e0)er=e0;C.inizia(w,L);const v=w.live,c=v.casa?"h":"a",S0=v.campo[c],k=()=>["D","C","A"].map(p=>S0.t.filter(x=>x[1]===p).length).join("-");
   const via=[["o","e"],["d","e"],["e","o","e"],["o","d","e"]][i%4];let n=0;const base=k();
   while(!C.finita(w)){const at=via[Math.min(n++,via.length-1)],pr=C.proposta(w,at),undici=S0.t.length===11,prima=k();
-   if(v.st.t>0&&at!==v.att&&S0.r>0&&at==="e"&&!pr)senza++; // solo se chi può entrare vale almeno 5 punti in meno
+   if(v.st.t>0&&at!==v.att&&S0.r>0&&at==="e"&&prima!==base&&undici&&!pr)senza++; // con il modulo di partenza lo staff può non avere niente da consigliare
    if(pr&&at!==v.att){if(undici&&!M[prima])er="assetto fuori dai moduli "+prima;C.sostituisci(w,at);const dopo=k();
     if(undici&&!M[dopo])er="modulo inesistente "+dopo;if(pr.modulo?pr.modulo.da!==prima||pr.modulo.a!==dopo:prima!==dopo)er="modulo diverso dalla proposta "+prima+" "+dopo;
     if(pr.modulo){modu++;vie[prima+">"+dopo]=1}else pari++;if(at==="e"){torna++;if(undici&&prima!==base&&!pr.modulo)fermi++;if(undici&&dopo===base&&prima!==base)rientri++;if(+dopo.split("-")[2]>Math.max(+prima.split("-")[2],M[S0.m].A))er="attaccanti in più del modulo"}}

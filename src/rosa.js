@@ -269,7 +269,7 @@ function neutra(rosa){return {modulo:rosa.modulo,g:rosa.g.map(function(g){if(g.m
 var GIOV=24, SAZIO=94; /* da SAZIO-20 in su un giovane cresce sempre meno, anche quelli dell'utente */
 function ritocca(rosa,sq,rng,giovani,tetto){livella(sq);
   function alto(g){return tetto&&valEsatto(g)>=tetto+.5} /* oltre il tetto (genera): la mossa si annulla */
-  function fermo(g){return giovani&&g.eta<=GIOV}
+  function fermo(g,s){return giovani&&(g.eta<=GIOV||s>0&&g.eta>30)} /* s = verso della mossa: chi ha passato i 30 può calare ma non risale */
   var R=neutra(rosa),mem={},f=migliore(R,0,0,0,mem),e=errori(f,sq),toccati={},blocco={},giro,fughe=0,top=1e9,cop;
   function norma(e){return e[0]*e[0]+e[1]*e[1]+e[2]*e[2]}
   function segna(){var n=norma(e);if(n<top){top=n;cop=R.g.map(function(x){return x.a.slice()})}} /* la mossa a caso può peggiorare: alla fine si torna al punto migliore */
@@ -279,7 +279,7 @@ function ritocca(rosa,sq,rng,giovani,tetto){livella(sq);
     var wa=0,wd=0,mosse=[];f.t.forEach(function(x){wa+=PA[x.p];wd+=PD[x.p]});
     f.t.forEach(function(x){if(fermo(x.g))return;var bl=blocco[x.g.id],tc=toccati[x.g.id],TX=TIPO[x.p],TG=TIPO[x.g.r],OP=OFF[x.p],DP=DFE[x.p],pa=PA[x.p],pd=PD[x.p];for(var j=0;j<8;j++){
       if(TX[j]==="e"||TG[j]==="e")continue;
-      for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=2*j+(s>0?1:0);if(v<1||v>20||bl&&bl[k])continue;
+      for(var s=-1;s<=1;s+=2){var v=x.g.a[j]+s,k=2*j+(s>0?1:0);if(fermo(x.g,s)||v<1||v>20||bl&&bl[k])continue;
         var ea=e[0],ed=e[1],eq=e[2];
         if(j===CRT)eq-=s*K_CAR/f.t.length;else{var da=s*2.5*pa*OP[j]/wa,dd=s*2.5*pd*DP[j]/wd;ea-=(da+dd)/COMP+(da-dd)/P2;ed-=(da+dd)/COMP-(da-dd)/P2}
         var n1=ea*ea+ed*ed+eq*eq;
@@ -287,7 +287,7 @@ function ritocca(rosa,sq,rng,giovani,tetto){livella(sq);
       }}});
     if(!mosse.length){ /* bloccati perché ogni ritocco cambia gli undici: una mossa a caso dal punto migliore e si riprova */
       segna();if(n0<.06||fughe++>=(top>.25?40:8))break;torna();var y=f.t[Math.floor(rng()*f.t.length)].g,h=Math.floor(7*rng());
-      if(TIPO[y.r][h]!=="e"&&!fermo(y)){var y0=y.a[h];y.a[h]=lim(y0+(rng()<.5?1:-1),1,20);if(y.a[h]>y0&&alto(y))y.a[h]=y0}blocco={};f=migliore(R,0,0,0,mem);e=errori(f,sq);continue}
+      if(TIPO[y.r][h]!=="e"&&!fermo(y)){var y0=y.a[h];y.a[h]=lim(y0+(rng()<.5?1:-1),1,20);if(y.a[h]>y0&&(alto(y)||fermo(y,1)))y.a[h]=y0}blocco={};f=migliore(R,0,0,0,mem);e=errori(f,sq);continue}
     /* lontano dal bersaglio: mossa a caso tra le utili, per non caricare sempre le stesse caratteristiche; vicino: la migliore */
     var m;
     if(n0>1.5){var mn=Math.min.apply(null,mosse.map(function(q){return q.c}));var l=mosse.filter(function(q){return q.c===mn});m=l[Math.floor(rng()*l.length)]}
@@ -383,7 +383,29 @@ function primavera(rosa,vivaio,quanti,rng){
     y.eta=16+Math.floor(4*rng());y.vv=1;o.push(y)}
   return o.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)||b.v-a.v});
 }
-function invecchia(rosa,rng,sboccio,vivaio,dote,corta){var extra=0;livella(forzaDa(migliore(neutra(rosa))));
+/* ---- crescita a tappe (chiesta dall'utente il 25 dicembre 2026) ---- la crescita o il calo dell'anno non arriva più tutto in estate: ogni quattro settimane (tappa, da Campo.settimana) se ne applica la parte maturata, e invecchia aggiunge solo il resto.
+   g.u = punti di valore già ricevuti in questa stagione, assente se nessuno; g.w = valore a inizio stagione, solo per la squadra dell'utente.
+   matura = punti dell'anno maturati quando ne è passata la parte f (1 = tutto). seme lega il caso dell'anno alla carriera */
+var PASSO_T=2; /* massimo a tappa: chi cambia squadra segue regole diverse e non deve fare salti */
+function matura(g,v0,f,sboccio,dote,caso){
+  var k=g.eta+1>GIOV?f:(sboccio?sboccio(g,f):dote?dote(g)*f:f)*(sboccio||dote?lim((SAZIO-v0)/20,.1,1):1);
+  return SC(v0)*(curva(logorio(g,g.eta+1))*k+f*(caso-(sboccio?LOGORIO:0)));
+}
+function casoAnno(g,seme){var i=0,t=g.id+"c"+g.eta+"/"+seme+"/";return 2.2*gauss(function(){return sorte(t+i++)})}
+/* porta il giocatore da u a x punti ricevuti. L'arrotondamento è fissato per giocatore e anno: tante tappe danno lo stesso risultato di una sola */
+function sposta(g,u,x){for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"){var s=sorte(g.id+"q"+j+g.eta),q=Math.floor(x/5*(x<0?USURA[j]:1)+s)-Math.floor(u/5*(u<0?USURA[j]:1)+s);if(q)g.a[j]=lim(g.a[j]+q,1,20)}}
+/* f, f0 = parte dell'anno passata adesso e alla tappa prima. Cambia i giocatori sul posto; restituisce quanto guadagna la squadra per i titolari giovani, come extra in invecchia */
+function tappa(rosa,f,f0,seme,sboccio,dote){
+  var extra=0,M=MODULI[rosa.modulo],n={},l=rosa.g.slice().sort(function(a,b){return b.v-a.v}),ti={};l.forEach(function(g){n[g.r]=(n[g.r]||0)+1;if(n[g.r]<=(g.r==="P"?1:M[g.r]))ti[g.id]=1});
+  rosa.g.forEach(function(g){
+    var u=g.u||0,v0=valEsatto(g)-u,c=casoAnno(g,seme),s=SC(v0),x=u+lim(matura(g,v0,f,sboccio,dote,c)-u,-PASSO_T*s,PASSO_T*s);
+    if(dote&&g.eta<GIOV&&ti[g.id])extra+=(f-f0)*s*(curva(logorio(g,g.eta+1))*(dote(g)*lim((SAZIO-v0)/20,.1,1)-1)+c)/11/PEN(valEsatto(g));
+    if(sboccio&&g.w===undefined)g.w=g.v;
+    x=Math.round(100*x)/100;sposta(g,u,x);if(x)g.u=x;else delete g.u;aggiorna(g)});
+  return extra;
+}
+/* seme e fatto (facoltativi): come in tappa; fatto = parte dell'anno già arrivata a tappe */
+function invecchia(rosa,rng,sboccio,vivaio,dote,corta,seme,fatto){var extra=0;fatto=fatto||0;livella(forzaDa(migliore(neutra(rosa))));
   var out={n:rosa.n,paese:rosa.paese,modulo:rosa.modulo,g:[]},B=rosa.b===1,via=[],nuovi=[],rm=mediaDi(rosa.g);if(B)out.b=1;
   /* senza correzione ricambi e ritocchi appiattiscono la rosa negli anni: se i titolari si somigliano troppo, i forti crescono un po' di più e i deboli un po' meno */
   var ti={},tt=migliore(rosa).t.map(function(x){ti[x.g.id]=1;return valEsatto(x.g)}),tm=tt.reduce(function(a,b){return a+b},0)/tt.length;
@@ -392,17 +414,17 @@ function invecchia(rosa,rng,sboccio,vivaio,dote,corta){var extra=0;livella(forza
     var g=copia(g0);g.eta++;g.m=Math.round(50+(g.m-50)*0.5);
     var e=logorio(g);
     if(B?rng()<(g.eta>=25?1:g.eta>=23?.6:0):rosa.z?g.z:rng()<ritiro(e,g0.v)){via.push(g0);return} /* nelle squadre B chi cresce va altrove */
-    var v0=valEsatto(g0),caso=2.2*gauss(rng),suo=dote&&g.eta<=GIOV,k=g.eta>GIOV?1:sboccio||dote?(sboccio||dote)(g0)*lim((SAZIO-v0)/20,.1,1):1,d=SC(v0)*(curva(e)*k-(sboccio?LOGORIO:0)+caso)+(sboccio||suo?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-10.5*S1-v0,-10,10)); /* le riserve restano a distanza costante */
-    if(suo&&ti[g0.id])extra+=SC(v0)*(curva(e)*(k-1)+caso)/11/COMP;
-    for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"){var x=d/5*(d<0?USURA[j]:1);g.a[j]=lim(Math.floor(g.a[j]+x+rng()),1,20)}
+    var u=g0.u||0,v0=valEsatto(g0)-u,caso=seme===undefined?2.2*gauss(rng):casoAnno(g0,seme),suo=dote&&g.eta<=GIOV,d=matura(g0,v0,1,sboccio,dote,caso)+(sboccio||suo?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-10.5*S1-v0,-10,10)); /* le riserve restano a distanza costante */
+    if(suo&&ti[g0.id])extra+=(1-fatto)*SC(v0)*(curva(e)*(dote(g0)*lim((SAZIO-v0)/20,.1,1)-1)+caso)/11/COMP;
+    g.eta--;sposta(g,u,d);g.eta++;
     if(rng()<0.15)g.a[CRT]=lim(g.a[CRT]+(g.eta<30||rng()<.5?1:-1),1,20); /* il Carattere matura piano */
     if(v0>=74&&g.eta<=28&&!completo(g)&&rng()<0.10){ /* qualche campione giovane diventa completo */
-      var es=[];for(j=1;j<7;j++)if(TIPO[g.r][j]==="e")es.push(j);
+      var es=[],j;for(j=1;j<7;j++)if(TIPO[g.r][j]==="e")es.push(j);
       if(es.length)g.a[es[Math.floor(rng()*es.length)]]=Math.round(lim(13+4*rng(),12,Math.max(12,mediaChiave(g)-1)));
     }
     if(g.i>2*PAUSA)g.i-=2*PAUSA;else delete g.i; /* gli infortuni lunghi proseguono */
     if(g.s||g.h){var s=g.s||[],h=(g.h||[0,0,0,0,0]).map(function(x,j){return Math.round((x+(s[j]||0))/2)});if(h[0])g.h=h;else delete g.h;if(g.vv&&h[0]>=10)delete g.vv}
-    delete g.c;delete g.k;delete g.s;delete g.p;delete g.y;delete g.x;delete g.t;delete g.e;delete g.z;if(g.o){g.o=Math.round(70*g.o)/100;if(!g.o)delete g.o} /* la forma resta, attenuata, per il mercato estivo: poi si spegne da sé */ /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
+    delete g.c;delete g.k;delete g.s;delete g.p;delete g.y;delete g.x;delete g.t;delete g.e;delete g.z;delete g.u;delete g.w;if(g.o){g.o=Math.round(70*g.o)/100;if(!g.o)delete g.o} /* la forma resta, attenuata, per il mercato estivo: poi si spegne da sé */ /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
     out.g.push(aggiorna(g));
   });
   via.forEach(function(g){if(corta&&out.g.length>=corta.n&&out.g.filter(function(x){return x.r===g.r}).length>=corta[g.r])return;var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng)),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
@@ -434,7 +456,7 @@ function riallinea(rosa,sq,rng,cambi,giovani){
   /* il resto della distanza, un po' a tutti: +/-1 su alcune caratteristiche a caso */
   for(i=0;i<3;i++){
     e=errori(migliore(neutra(R)),sq);if(Math.abs(e[0])+Math.abs(e[1])<3)break;
-    R.g.forEach(function(g){if(giovani&&g.eta<=GIOV)return;var q=quota(g.r,e[0],e[1])/5;for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"&&rng()<Math.abs(q)%1)g.a[j]=lim(g.a[j]+(q>0?1:-1)*Math.ceil(Math.abs(q)),1,20)});
+    R.g.forEach(function(g){if(giovani&&g.eta<=GIOV)return;var q=quota(g.r,e[0],e[1])/5;if(giovani&&g.eta>30&&q>0)return;for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"&&rng()<Math.abs(q)%1)g.a[j]=lim(g.a[j]+(q>0?1:-1)*Math.ceil(Math.abs(q)),1,20)});
   }
   R.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)}); /* prima dei ritocchi: a pari valore gli undici dipendono dall'ordine */
   var err=ritocca(R,sq,rng,giovani);
@@ -573,7 +595,7 @@ function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"
 /* ---- controllo di una rosa letta da file ----
    Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
 function controlla(rosa){
-  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1,z:1,x:1,t:1,vv:1},portieri=0;
+  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1,z:1,x:1,t:1,vv:1,u:1,w:1},portieri=0;
   function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
   function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
   function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
@@ -599,6 +621,7 @@ function controlla(rosa){
     if([["k",6],["h",5]].some(function(y){var z=g[y[0]];return z!==undefined&&!(Array.isArray(z)&&z.length===y[1]&&z.every(function(x){return int(x,0,5000)}))}))er.push(q+"statistiche non valide");
     if(g.e!==undefined&&!(Array.isArray(g.e)&&g.e.length===3&&g.e.every(function(x){return num(x,0,5000)}))||g.o!==undefined&&!num(g.o,-3,6))er.push(q+"andamento non valido");
     if(g.z!==undefined&&g.z!==1)er.push(q+"ritiro non valido");
+    if(g.u!==undefined&&!num(g.u,-60,60)||g.w!==undefined&&!int(g.w,0,120))er.push(q+"crescita non valida");
     if(g.vv!==undefined&&g.vv!==1)er.push(q+"vivaio non valido");
     if(g.p!==undefined&&!(Array.isArray(g.p)&&g.p.length===4&&g.r==="P"&&g.p.every(function(x){return int(x,0,2000)})))er.push(q+"dati del portiere non validi");
     if(g.q!==undefined&&!int(g.q,1,GIORNATE.length))er.push(q+"squalifica non valida");
@@ -758,7 +781,7 @@ function taglio(g,p){var s=0;for(var j=0;j<7;j++)s+=(OFF[p][j]-DFE[p][j])*g.a[j]
 function settimaneFuori(g){return g.i?Math.max(1,Math.floor(g.i/2)):0}
 
 return {pescaModulo:pescaModulo,POSTI:POSTI,INDOLE:INDOLE,NORMA:NORMA,assegna:assegna,fuoriLato:fuoriLato,PAESI:Object.keys(QUOTE),NAZIONI:function(p){var q=quote(p);return [q.loc].concat(Object.keys(q.altri))},CAR:CAR,TIPO:TIPO,MODULI:MODULI,seme:seme,genera:genera,stanchezza:stanchezza,LIV:LIV,INV:INV,PEN:PEN,AMPV:AMPV,migliorFormazione:migliorFormazione,forzaDa:forzaDa,forzaPiena:forzaPiena,valore:valore,completo:completo,
-  invecchia:invecchia,primavera:primavera,CORTA:CORTA,riallinea:riallinea,arrivo:arrivo,bisogno:bisogno,sorte:sorte,annuncia:annuncia,logorio:logorio,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
+  tappa:tappa,invecchia:invecchia,primavera:primavera,CORTA:CORTA,riallinea:riallinea,arrivo:arrivo,bisogno:bisogno,sorte:sorte,annuncia:annuncia,logorio:logorio,aggiornaVecchia:aggiornaVecchia,aggiornaMorale:aggiornaMorale,puntiAttesi:puntiAttesi,marcatori:marcatori,assist:assist,papera:papera,segnaPorta:segnaPorta,daiVoti:daiVoti,votoOra:votoOra,migliorInCampo:migliore1,premia:premia,segnaVoti:segnaVoti,gauss:gauss,mediaVoto:mediaVoto,controlla:controlla,espulsioni:espulsioni,scatta:scatta,espulsioniDopo:espulsioniDopo,effettoRossi:effettoRossi,squalifiche:squalifiche,ammonizioni:ammonizioni,ammonizioniDopo:ammonizioniDopo,perGialli:perGialli,diffidato:diffidato,riposo:riposo,fatica:fatica,infortuni:infortuni,sforzo:sforzo,oggi:oggi,rende:valEsatto,calo:calo,taglio:taglio,PA:PA,PD:PD,rischio:rischio,condizione:cond,settimaneFuori:settimaneFuori,parolaMorale:parolaMorale,
   config:function(o){if("VIVAIO" in o)VIVAIO=o.VIVAIO;if("LOGORIO" in o)LOGORIO=o.LOGORIO;if("MOR_MAX" in o)MOR_MAX=o.MOR_MAX;}};
 })();
 if(typeof module!=="undefined")module.exports=Rosa;

@@ -41,7 +41,7 @@ Misure del 24 dicembre 2026, giocatori reali. Una sola storia per club: indicano
 All'Inter la società ha chiesto il 4º posto in tutte e sei le stagioni. La fiducia guarda anche i punti attesi, quindi non è tutto facile, ma l'obiettivo di oggi **non basta** a tenere alta la difficoltà.
 
 ## Disegno proposto
-Due scelte separate all'inizio: **dove** si parte (Libera, Intermedia, Gavetta) e **quanto** si gestisce (Allenatore, Manager). Tutte le combinazioni valgono. Un motore solo: in Allenatore le stesse funzioni vengono chiamate dal club invece che dall'utente.
+Due scelte separate all'inizio: **dove** si parte (Rookie, Semi-Pro, Pro, Elite) e **quanto** si gestisce (Allenatore, Manager). Tutte le combinazioni valgono. Un motore solo: in Allenatore le stesse funzioni vengono chiamate dal club invece che dall'utente.
 
 | Tema | Decide l'allenatore | Decide il club |
 |---|---|---|
@@ -59,6 +59,7 @@ Due scelte separate all'inizio: **dove** si parte (Libera, Intermedia, Gavetta) 
 - Se l'allenatore non risponde, all'ultima settimana di mercato decide il direttore.
 - Alla prima settimana di ogni finestra il club non vende: l'allenatore deve poter segnare i punti fermi. Per le riserve che valgono quasi come un titolare chiede lo stesso.
 - **Cessioni**: un punto fermo non si vende mai. Se chiede lui la cessione resta scontento, con il morale basso: è il prezzo della scelta. Un titolare si vende solo con il sì dell'allenatore. Nessuna cessione che lasci scoperto un ruolo.
+- **Non rientra nei piani** (25 dicembre 2026, chiesto dall'utente): dalla scheda del giocatore l'allenatore ne segnala al massimo tre per finestra (venduti compresi), in qualsiasi momento, anche a mercato chiuso. Il club li vende da sé dalla prima settimana di mercato: subito con un'offerta da almeno 0,85 volte il valore, a qualsiasi cifra nella seconda metà della finestra. Mai sotto il minimo del reparto. Finché restano, morale al massimo a 40. L'allenatore non tratta il prezzo: quello resta di Manager.
 - Ogni titolare venduto dà diritto a un acquisto in più: così dopo una retrocessione si può ricostruire.
 
 ### Perché l'automatico non rende più di Manager

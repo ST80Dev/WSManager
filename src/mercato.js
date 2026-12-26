@@ -75,7 +75,8 @@ var ANNO=[[.25,.65,.96],[.15,.5,.88],[.08,.35,.77]],ESITO=[-1,0,.95,3.6],MEDIA=.
 function stagione(g){var r=riuscita(g.id),p=ANNO[r<.5?0:r>1.4?2:1],u=sorte(g.id+"s"+g.eta),i=0;while(i<3&&u>=p[i])i++;return ESITO[i]}
 function dote(g){return 1+stagione(g)-MEDIA} /* media 1: per le squadre del computer */
 /* giocare aiuta sempre: fa crescere di più e limita il regresso */
-function sboccio(g){var s=g.s||[0,0,0,0,0],q=Math.min(1,s[0]/25);var x=stagione(g);return x<0?x*(1.35-.55*q):x*(.35+.95*q)*lim(1+.25*resa(g.r,s[0],s[1],s[4]||0,8),.6,1.5)}
+/* f = parte della stagione già passata (crescita a tappe), 1 = tutta */
+function sboccio(g,f){var s=g.s||[0,0,0,0,0],q=Math.min(1,s[0]/25);if(f===undefined)f=1;var x=stagione(g);return x<0?x*Math.max(0,1.35*f-.55*q):x*(.35*f+.95*q)*lim(1+.25*resa(g.r,s[0],s[1],s[4]||0,8),.6,1.5)}
 /* ---- mercato tra le squadre del computer, a inizio stagione e a metà anno (inverno: da 0 a 2 cambi per club, 3 per chi va molto peggio o molto meglio del previsto; gli infortunati restano) ----
    C = [{n, t: squadra con la forza nuova, R: rosa già invecchiata, id: lega}], senza la squadra dell'utente e le squadre B. Cambia le rose e restituisce i passaggi [{g, da, a}].
    Ogni club lascia andare da 2 a 5 giocatori e per ognuno cerca un sostituto nello stesso ruolo tra quelli lasciati dagli altri: nessuno viene inventato e nessuno sparisce.
@@ -86,7 +87,7 @@ function paese(id){return id.slice(0,3)}
 function scambi(C,rng,inverno){
   var posti={P:[],D:[],C:[],A:[]},libero={P:[],D:[],C:[],A:[]},mosse=[];
   C.forEach(function(c){
-    var b=Rosa.bisogno(c.R,c.t),ti={},k=inverno?Math.floor(2.6*rng())+(Math.abs(c.t.sor||0)>1.3?1:0):Math.min(5,2+Math.floor(2*rng())+Math.round(Math.abs(b.e)/5));Rosa.migliorFormazione(c.R).t.forEach(function(x){ti[x.g.id]=1});
+    var b=Rosa.bisogno(c.R,c.t),ti={},k=inverno?Math.floor(2.6*rng())+(Math.abs(c.t.sor||0)>1.3?1:0):Math.min(6,2+Math.floor(2*rng())+Math.round(Math.abs(b.e)/2.5));Rosa.migliorFormazione(c.R).t.forEach(function(x){ti[x.g.id]=1});
     var l=c.R.g.filter(function(g){return !g.z&&(!inverno||!g.i)}).map(function(g){
       var x=(g.v-b.base)/b.amp,e=g.r==="P"?g.eta-3:g.eta,s=4*rng();
       if(ti[g.id])s-=lim(b.q[g.r]/b.amp*2,-2,2)*x;else s+=1.5+(e>31?2:0);          /* deve crescere: via i titolari deboli; deve scendere: via i forti */
