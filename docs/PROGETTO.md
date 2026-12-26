@@ -241,7 +241,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Chi vince** parte dai playoff di Conference, se non è già lì o in una coppa migliore. In quel caso la quinta federazione comincia dal 2° turno di Conference, perché i posti ai playoff restano cinque.
 - **2026-27**: schema pieno già dalla prima stagione. Le 33 nuove sono la più forte della prima serie rimasta fuori in ogni federazione oltre il 20° posto, perché non c'è una classifica d'arrivo.
 - **Ranking**: nazioni 0,5 a vittoria e 0,25 a pareggio, metà nei preliminari, nessun premio; le nuove (`ed.nu`) non aumentano il divisore. Club: stessi punti senza preliminari, al massimo 2,5 e mai sommati al minimo garantito. Nel traino delle piccole un turno superato vale un quarto. Dopo 8 stagioni (9 carriere, prima / dopo): le nazioni medie guadagnano 5-11 punti sul totale di cinque anni, le posizioni si muovono di 0-2 posti, al massimo 4 (campione piccolo).
-- **Soldi**: ingresso 60 mila, vittoria 30 mila, vincerla tutta circa 0,9 milioni oltre alle vittorie nei gironi; preliminare superato 10 mila. Nei preliminari la trasferta costa in proporzione al club. **Stadio**: basta essere in regola per il proprio campionato, se no i lavori rovinavano i club di San Marino.
+- **Soldi**: ingresso 60 mila, vittoria 30 mila, vincerla tutta circa 0,9 milioni oltre alle vittorie nei gironi; preliminare superato 10 mila. Nei preliminari la trasferta costa in proporzione al club. **Stadio**: nessun requisito, si gioca sempre nel proprio (deciso dall'utente).
 - Fama: vinta 50, finale 42, semifinale 36, quarti 30, ottavi 22. Le carriere cominciate prima si aprono e la trovano dalla stagione dopo.
 - Peso: salvataggio +11 KB su 6,1 MB, nessun rallentamento misurabile della stagione.
 

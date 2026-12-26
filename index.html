@@ -4450,7 +4450,7 @@ function pari(F,L,g){var A=fasce(F),z=0;ORF.forEach(function(b){z+=A.p[b]*F.pr[b
 /* ---- requisiti ---- */
 function grado(L){return L.level<30?0:L.level<52?1:L.level<66?2:3}
 /* requisiti che la gara x (Agenda.partite, o {eu}) chiede: lega, preliminari o fase finale delle coppe internazionali. Le coppe nazionali non chiedono nulla */
-function gradoGara(L,x){var m=x.eu;return !m?grado(L):m.c==="C4"?grado(L):EU[m.c]?TPREL.indexOf(m.t)>=0?2:3:0} /* nella quarta coppa basta lo stadio in regola per il proprio campionato: i lavori per le altre coppe rovinerebbero i club piccoli */
+function gradoGara(L,x){var m=x.eu;return !m?grado(L):m.c==="C4"?0:EU[m.c]?TPREL.indexOf(m.t)>=0?2:3:0} /* nella Discovery League nessun requisito: è fatta per le squadre piccole (deciso dall'utente, 26 dicembre 2026) */
 /* che cosa manca per il grado g: [testo] vuoto = in regola */
 function manca(F,g){
   var R=REQ[g],o=[];if(posti(F)<R.p)o.push({k:"posti",v:R.p});if(R.cop&&!F.l.t.c)o.push({k:"cop",v:1});
