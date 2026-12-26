@@ -100,7 +100,7 @@ function manutenzione(F){return cura(F)+postiMan(F)}
 /* posti: quanto costa ogni posto dipende dalla categoria (F.kp, tabella MANL sul livello della lega), non da quanti ce ne sono: ampliare non fa rincarare quelli già costruiti (26 dicembre 2026: tra 1.000 e 3.000 posti uno nuovo costava il doppio) */
 var MANX=[-26,16,27,37,45,55,65,75,85],MANL=[.045,.09,.22,.31,.41,.57,.75,.95,1.07];
 function postiMan(F){var A=fasce(F,1),n=posti(F),u=0;ORF.forEach(function(b){u+=A.p[b]*FASCE[b].man*A.q[b]});return (F.kp||.5)*Math.max(0,u-lim(n-1.2*F.T,0,F.er||0)*FASCE.c.man*FIN[0])}
-function listino(W,LEGHE){var L=LEGHE[squadra(W).id],F=W.mio.fin;F.kp=+log(L.level,MANX,MANL).toFixed(4);F.kc=+lim(p3(L)/14,.55,1).toFixed(3)}
+function listino(W,LEGHE){var L=LEGHE[squadra(W).id],F=W.mio.fin;F.kp=+log(L.level,MANX,MANL).toFixed(4);F.kc=+lim(.11+.027*p3(L),.28,.8).toFixed(3)}
 /* quanto deve essere pieno lo stadio, in media, per pagarsi la manutenzione in g gare in casa; più di 1 = in perdita anche se pieno */
 function pari(F,L,g){var A=fasce(F),z=0;ORF.forEach(function(b){z+=A.p[b]*F.pr[b]});z=(z+posti(F)*(F.x.neg*.05+RISTORO[F.x.bar||0])*p3(L))*g;return z>0?manutenzione(F)/z:9}
 /* ---- requisiti ---- */
@@ -171,8 +171,8 @@ function aspetto(F,n,L){
   F.rif0=posti(F);return F}
 var EFF={bar:"Più incasso per ogni spettatore",luc:"Serve per salire di categoria e per le coppe",cam:"Serve per salire di categoria e per le coppe",spg:"Serve per salire di categoria e per le coppe",tab:"Sponsor +3%",neg:"Più incasso per ogni spettatore",sui:SUITE+" posti di lusso",tet:"Un anello unico sopra tutte le tribune, il campo resta aperto: ogni posto vale di più"};
 /* costo per passare dal livello n al successivo, con lo stadio di oggi */
-/* il tabellone porta sponsor in percentuale: costa almeno due anni di quello che rende, se no nei club con sponsor ricchi si ripagherebbe in pochi mesi */
-function costoEl(F,j,n){var X=EXTRA[j];return Math.max(1000,j==="tab"?2*.03*F.spb:0,X.c*vale(F)*(X.p?1+.6*(n-X.min):1))}
+/* il tabellone porta sponsor in percentuale: costa almeno 1,2 anni di quello che rende, se no nei club con sponsor ricchi si ripagherebbe in pochi mesi */
+function costoEl(F,j,n){var X=EXTRA[j];return Math.max(500,j==="tab"?1.2*.03*F.spb:0,X.c*vale(F)*(X.p?1+.6*(n-X.min):1))}
 /* tutti i livelli di un elemento: {n, t: nome, c: costo per arrivarci dal precedente, e: che cosa dà}. Non dipende dalla cassa */
 function livelli(F,L,j){
   var X=EXTRA[j],o=[],P=p3(L),gp=-1;function eur(x){return x.toFixed(2).replace(".",",")+" € a spettatore"}
@@ -346,7 +346,7 @@ function controlla(W){
   function voci(m){return !!m&&typeof m==="object"&&Object.keys(m).every(function(k){return VOCI.some(function(v){return v[0]===k})&&soldi(m[k])})}
   try{var ok=F.ver===2&&F.n===W.mio.n&&soldi(F.spb)&&F.spb>=0&&int(F.sce,0,2)&&!!F.tp&&int(F.tp.p,1,60)&&int(F.tp.n,1,60)&&(F.gia===undefined||soldi(F.gia.spo)&&soldi(F.gia.tv))&&int(F.s,0,World.SETT)&&soldi(F.cassa)&&soldi(F.ap)&&int(F.T,0,1e8)&&(F.ps===undefined||int(F.ps.n,1,99)&&ORF.every(function(b){return int(F.ps.v[b],0,1e9)&&int(F.ps.p[b],0,1e9)}))&&(F.og===undefined||typeof F.og.k==="string"&&F.og.k.length<80&&F.og.m>0&&F.og.m<9)&&(F.er===undefined||int(F.er,0,1e5))&&typeof F.f==="number"&&Math.abs(F.f)<=1&&voci(F.mov)&&(F.prec===null||voci(F.prec))
     &&ORD.every(function(k){var l=F.l[k],m=0;for(var i=0;i<l.r;i++)m+=LATI[k].m[i];return int(l.r,1,LATI[k].m.length)&&int(l.p,0,m)&&int(l.s,0,1)&&int(l.c,0,1)})&&Object.keys(EXTRA).every(function(k){return int(F.x[k],EXTRA[k].min,EXTRA[k].max)})
-    &&ORF.every(function(b){return int(F.pr[b],1,2000)})&&F.lav.length<=12&&int(F.der,0,1)&&int(F.ng,0,20)&&(F.da===undefined||int(F.da,0,World.SETT))&&(F.sr===undefined||int(F.sr,0,50))&&(F.kc===undefined||typeof F.kc==="number"&&F.kc>=.5&&F.kc<=1)&&(F.kp===undefined||typeof F.kp==="number"&&F.kp>0&&F.kp<=2)&&(F.sa===undefined||int(F.sa,0,1))&&F.lav.every(function(x){return int(x.r,1,16)&&int(x.q,1,9000)&&(x.k==="x"?!!EXTRA[x.v]:!!LATI[x.k]&&/^[pscr]$/.test(x.v))})
+    &&ORF.every(function(b){return int(F.pr[b],1,2000)})&&F.lav.length<=12&&int(F.der,0,1)&&int(F.ng,0,20)&&(F.da===undefined||int(F.da,0,World.SETT))&&(F.sr===undefined||int(F.sr,0,50))&&(F.kc===undefined||typeof F.kc==="number"&&F.kc>=.1&&F.kc<=1)&&(F.kp===undefined||typeof F.kp==="number"&&F.kp>0&&F.kp<=2)&&(F.sa===undefined||int(F.sa,0,1))&&F.lav.every(function(x){return int(x.r,1,16)&&int(x.q,1,9000)&&(x.k==="x"?!!EXTRA[x.v]:!!LATI[x.k]&&/^[pscr]$/.test(x.v))})
     &&(F.pre===null||int(F.pre.r,1,1e12)&&int(F.pre.n,1,100)&&(F.pre.c===undefined||int(F.pre.c,1,1e12)&&int(F.pre.t,F.pre.n,100)))&&(F.ult===null||["sp","big","neg","s"].every(function(k){return int(F.ult[k],0,1e10)})&&typeof F.ult.av==="string"&&F.ult.av.length<60&&(F.ult.af===undefined||F.ult.af===1)&&(F.ult.v===undefined||ORF.every(function(b){return int(F.ult.v[b],0,1e6)&&int(F.ult.p[b],0,1e6)})));
     return ok?null:"finanze non valide"}catch(e){return "finanze non valide"}
 }

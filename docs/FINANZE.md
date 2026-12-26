@@ -56,8 +56,8 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - **Biglietti** (`vendi`): 2 x tifosi persone con disponibilità diverse confrontano qualità e prezzo di ogni fascia e scelgono, o restano a casa. Prezzo giusto = prezzo della lega (A 20 euro) x qualità: suite 7, poltronissime 2,2, distinti e angoli 1,25, curve 0,8, 2° anello 0,75, 3° 0,55; nel primo anello x 0,5 sui gradoni scoperti, +0,2 con i sedili, +0,3 con la copertura.
 - **Prezzi e tifosi**: più cari del giusto, i tifosi calano (fino a -1,2% a gara in casa); popolari e stadio pieno oltre l'80%, crescono (fino a +0,4%).
 - **Manutenzione**: tutta fissa, pieno o vuoto, **mai legata agli incassi** (ribadito dall'utente il 24 dicembre 2026: pulizia, apertura e sicurezza si pagano per il pienone). È il conto da fare prima di ampliare. Euro l'anno per posto finito in un campionato come la Serie A: suite 1.300, poltronissime 400, distinti 200, curve 120, 2° anello 75, 3° 55, per un fattore che dipende dalla categoria (`MANL`: San Marino 0,045, Serie C 0,39, B 0,57, A 0,95). Ogni posto costa uguale, vecchio o nuovo (26 dicembre 2026): prima dipendeva dalla grandezza, e tra mille e tremila posti uno aggiunto costava il doppio perché faceva rincarare anche gli altri. In più una spesa fissa per livello di campo, spogliatoi e luci (`CURA`), almeno 2.000 euro l'anno anche nel campetto più piccolo (chiesto dall'utente): campo 1.400, 5.000, 60 mila; spogliatoi 400, 1.000, 6.000, 25 mila; luci 200, 800, 6.000, 20 mila. I posti di troppo ereditati all'inizio (Bari) non si pagano finché restano di troppo.
-- **Rientro misurato** (26 dicembre 2026, chiesto dall'utente; prezzi normali, tifosi pari al 140% dei posti): posti nuovi 1-3,5 anni a San Marino, 4-5 in Serie C con uno stadio da 20 mila, 1,5-4 in B, 1,5-3,5 in A; terzo anello all'Inter 3. Con meno tifosi che posti ampliare non si ripaga, mentre sedili, copertura, bar e negozi sì.
-- I lavori costano meno nelle categorie basse (`kc`, da 0,55 a 1 secondo il prezzo del biglietto). Il tabellone costa almeno due anni di quello che porta.
+- **Costi dei lavori** abbassati due volte il 26 dicembre 2026 (`kc`, da 0,28 nelle categorie basse a 0,8 in cima): l'utente fa notare che chi resta uno o due anni in un club, o gioca dove c'è una sola serie, con rientri di 2-5 anni non costruirebbe mai. Con lo stadio pieno (tifosi al 140% dei posti) quasi tutto rientra in circa un anno in basso e in 1-2,5 in alto. Con meno tifosi che posti ampliare non si ripaga; sedili, copertura, bar e negozi sì.
+- Il freno non è il costo ma il pubblico: finiti i tifosi, altri posti non rendono. Il tabellone costa almeno 1,2 anni di quello che porta.
 - Limite noto: con pochi posti rispetto ai tifosi conviene alzare i prezzi più che ampliare; il freno è il calo dei tifosi.
 - Prestito: uno alla volta, rata settimanale fissa. 10 settimane (+2%, fino al 20% di un quinto dei ricavi annui), 25 (+4%, 40%), 50 (+8%, 80%). Si può rimborsare tutto in ogni momento pagando solo il capitale che resta, e chiederne subito un altro.
 - Cassa sotto zero: niente acquisti né lavori finché non risale; il prestito si può chiedere.
@@ -94,7 +94,7 @@ Quattro lati (tribuna, distinti, due curve) e quattro angoli. Ogni lato ha posti
 | Suite (10 per volta) | 10% | 6 | tribuna coperta, 10 mila posti |
 | Copertura totale | 18% | 12 | tutti i settori coperti, angoli compresi |
 
-Bar, luci, campo e spogliatoi: +60% per ogni livello oltre il primo salto, almeno 1.000 euro. Elementi diversi si possono fare insieme.
+Bar, luci, campo e spogliatoi: +60% per ogni livello oltre il primo salto, almeno 500 euro. Elementi diversi si possono fare insieme.
 
 **Copertura totale** (chiesta dall'utente il 23 dicembre 2026): un anello unico sopra tutte le tribune, campo aperto. Ogni posto vale il 12% in più, suite escluse, e la manutenzione cresce uguale. Rientro misurato a stadio pieno: 3,5-5,5 anni.
 
