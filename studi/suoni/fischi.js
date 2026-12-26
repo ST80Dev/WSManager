@@ -1,0 +1,23 @@
+/* Quante azioni raccontate cominciano con un fischio udibile nei primi 3 secondi, con orologio accelerato e audio simulato (volumi e dissolvenze veri, suono no).
+   Uso: NODE_PATH=$(npm root -g) node studi/suoni/fischi.js <cartella di copia_prova.py> <fischi.json> [partite, 20]
+   Udibile = oltre -36 dB nella banda dei fischi, dopo il volume del file e la capienza dello stadio, prima della manopola del volume */
+const {chromium}=require("playwright"),fs=require("fs");(async()=>{const b=await chromium.launch(),p=await b.newPage(),E=[];p.on("pageerror",e=>E.push(e.message));
+await p.addInitScript(T=>{window.TF=0;Date.now=()=>1.7e12+TF;const q=[];let tm=[],id=1e6;window.requestAnimationFrame=f=>{q.push(f);return 1};
+const st=window.setTimeout,ct=window.clearTimeout;window.setTimeout=(f,ms)=>{if(!window.VIRT)return st(f,ms);tm.push({f,t:TF+(ms||0),id:++id});return id};window.clearTimeout=i=>{tm=tm.filter(x=>x.id!==i);ct(i)};
+window.GIRA=()=>{let n=0;while(q.length&&n++<60000){TF+=33;const d=tm.filter(x=>x.t<=TF);tm=tm.filter(x=>x.t>TF);d.forEach(x=>x.f());const l=q.splice(0);l.forEach(f=>f(TF))}};
+const ora=()=>TF/1000;class P{constructor(v){this.e=[];this.b=v}get value(){return this.a(ora())}set value(v){this.e=[];this.b=v}
+cancelScheduledValues(t){const v=this.a(t);this.e=this.e.filter(x=>x.t<t);this.e.push({k:"s",v,t});return this}setValueAtTime(v,t){this.e.push({k:"s",v,t})}linearRampToValueAtTime(v,t){this.e.push({k:"l",v,t})}setTargetAtTime(v,t,c){this.e.push({k:"t",v,t,c})}
+a(t){let v=this.b,t0=0,g=null;const at=x=>g?g.v+(v-g.v)*Math.exp(-(x-g.t)/g.c):v;for(const x of this.e){if(x.t>t){if(x.k==="l"){v=at(t);return v+(x.v-v)*(t-t0)/(x.t-t0)}break}if(x.k==="t"){v=at(x.t);g=x}else{v=x.v;g=null}t0=x.t}return at(t)}}
+const nodo=()=>({gain:new P(1),frequency:{},Q:{},threshold:{},knee:{},ratio:{},attack:{},release:{},connect(d){this.g=d}});window.SUONA=[];let ultimo="";
+const f0=window.fetch;window.addEventListener("DOMContentLoaded",()=>{window.fetch=u=>{const m=/^suoni\/(\w+)\.mp3$/.exec(u);return Promise.resolve({ok:true,arrayBuffer:()=>Promise.resolve(m[1])})}});
+window.AudioContext=window.webkitAudioContext=class{constructor(){this.state="running";this.destination={}}get currentTime(){return ora()}resume(){}suspend(){}createGain(){return nodo()}createDynamicsCompressor(){return nodo()}createBiquadFilter(){const n=nodo();n.filtro=1;return n}decodeAudioData(a,s){s({n:a,duration:T[a].d})}
+createBufferSource(){const s={connect(d){this.g=d},start(t,o){this.t=t;this.o=o||0;this.f=t+this.buffer.duration-this.o;SUONA.push(this)},stop(t){this.f=Math.min(this.f,t===undefined?ora():t)}};return s}};
+window.FISCHI=t=>SUONA.filter(s=>s.t<=t&&s.f>t).map(s=>{let g=1,n=s.g,k=0;while(n&&n.gain&&k++<6){g*=n.filtro?.15:n===window.USC?1:n.gain.a(t);n=n.g}const x=T[s.buffer.n].f[Math.floor((t-s.t+s.o)*4)];return [s.buffer.n,(x===undefined?-99:x)+20*Math.log10(g/.7+1e-6)]}).filter(x=>x[1]>-36)},JSON.parse(fs.readFileSync(process.argv[3])));
+await p.goto("file://"+process.argv[2]+"/wsm_dbg.html");await p.waitForTimeout(400);
+const r=await p.evaluate(async N=>{await EV(`(async()=>{localStorage.setItem("simcamp_suoni","si");W=World.nuovo(LEAGUES,FUORI,7);Carriera.scegli(W,LEAGUES,"Bologna");setView("car")})()`);
+ return EV(`(async()=>{const C={h:0,a:0},K={h:{},a:{}},Q={h:0,a:0},AT=[];let nuova=0,cor=[];const fe=Telecronaca.fermo;Telecronaca.fermo=t=>{nuova=1;return fe(t)};
+ const raf=window.requestAnimationFrame;window.requestAnimationFrame=f=>raf(t=>{f(t);if(nuova){nuova=0;const e=document.querySelector(".tele");if(e){const c=/ h /.test(e.className+" ")?"h":"a";C[c]++;cor.push({c,t:TF/1000,v:{}})}}
+  cor=cor.filter(x=>{FISCHI(TF/1000).forEach(y=>x.v[y[0]]=1);if(TF/1000<x.t+3)return true;const l=Object.keys(x.v),p=l.filter(n=>!/corto|lungo/.test(n));if(p.length)Q[x.c]++;l.forEach(n=>K[x.c][n]=(K[x.c][n]||0)+1);return false})});
+ let casa=0,n=0;for(let i=0;i<${N};i++){while(!Carriera.prossimaPartita(W)&&!W.fine)Carriera.settimana(W,LEAGUES);if(W.fine)break;Carriera.inizia(W,LEAGUES);if(W.live.casa)casa++;n++;renderCar();await new Promise(r=>{const m=new MessageChannel();m.port1.onmessage=r;m.port2.postMessage(0)});await Promise.resolve();window.VIRT=1;let g=0;while(W.live&&g++<60){const x=document.querySelector('[data-z="riprendi"]');if(!x)break;TF+=500;x.click();GIRA()}window.VIRT=0;SUONA=SUONA.filter(s=>s.f>TF/1000);if(W.live){Carriera.finoAllaFine(W);Carriera.chiudi(W,LEAGUES)}const d=document.querySelector("dialog[open]");if(d)d.remove()}
+ return {partite:n,utenteInCasa:casa,azioni:C,conFischiDelPubblico:Q,file:K,stato:Suoni.stato()}})()`)},+process.argv[4]||20);
+console.log(JSON.stringify(r),E);await b.close()})()
