@@ -24,7 +24,7 @@ function budget(W,LEGHE){return Math.max(0,Finanze.margine(W,LEGHE)-.06*Finanze.
 var FUORI=["ces","acq","lav","cap","pst","rat"];
 function avanzo(m){var s=0;for(var k in m)if(FUORI.indexOf(k)<0)s+=m[k];return s}
 function reggibile(W,LEGHE){var P=W.mio.fin.prec,a=avanzo(Finanze.annoTipo(W,LEGHE));if(P)a=Math.max(a,avanzo(P));return Math.max(.03*Finanze.stipendi(W,LEGHE),a)+.25*budget(W,LEGHE)}
-function prezzi(W,LEGHE,L){var F=W.mio.fin,A=Finanze.fasce(F,1);Finanze.ORF.forEach(function(b){if(A.p[b])Finanze.prezzo(W,b,Finanze.giusto(F,L,b,A))})}
+function prezzi(W,LEGHE,L){var F=W.mio.fin,A=Finanze.fasce(F,1);Finanze.ORF.forEach(function(b){if(A.p[b])Finanze.prezzo(W,b,Finanze.giusto(F,L,b,A),1)})}
 /* osservatori: il livello più alto che costa al massimo l'1,5% dei ricavi. Si sceglie a inizio stagione */
 function osservatori(W,LEGHE){
   var a=Finanze.annoTipo(W,LEGHE),r=a.tv+a.spo+a.big+a.neg,l=Finanze.OSS.length-1,o;while(l>0&&Finanze.OSS[l]>.015*r)l--;
@@ -33,7 +33,7 @@ function osservatori(W,LEGHE){
 /* lavori per restare in regola con campionato e coppe, e nessun altro. Se la cassa non basta li paga la proprietà: chi allena non deve finire in affitto per scelte non sue */
 function lavori(W,LEGHE,L){
   var F=W.mio.fin,g=Finanze.grado(L);Agenda.partite(W,W.mio.n).forEach(function(x){if(x.casa&&!x.fatta&&!x.neutro)g=Math.max(g,Finanze.gradoGara(L,x))});
-  function fai(k,v){var x=Finanze.lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no&&x.no!=="Cassa insufficiente")return false;if(F.cassa<x.c)Finanze.muovi(F,"cap",x.c-F.cassa);return Finanze.costruisci(W,k,v)}
+  function fai(k,v){var x=Finanze.lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no&&x.no!=="Cassa insufficiente")return false;if(F.cassa<x.c)Finanze.muovi(F,"cap",x.c-F.cassa);return Finanze.costruisci(W,k,v,1)}
   Finanze.manca(F,g).forEach(function(m){
     if(m.k==="cop")return fai("t",F.l.t.s?"c":"s");
     if(m.k!=="posti")return fai("x",m.k);

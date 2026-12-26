@@ -236,9 +236,11 @@ function lavori(W,k){
   o.forEach(function(x){x.c=Math.round(x.c);if(k!=="x"||x.v==="sui"||(x.v==="tet"||CURA[x.v])&&F.x[x.v]<EXTRA[x.v].max){var m=manutenzione(F),z=F.x,l0;if(k==="x"){z[x.v]+=x.q;x.m=Math.max(0,manutenzione(F)-m);z[x.v]-=x.q}else{l0=F.l;F.l=JSON.parse(JSON.stringify(l0));fatto(F,k,x.v,x.q);x.m=Math.max(0,manutenzione(F)-m);F.l=l0}} /* manutenzione in più all'anno */
     if(!x.no)x.no=(k==="x"?F.lav.some(function(y){return y.k==="x"&&y.v===x.v}):incorso(F,k))?"Lavoro già in corso":F.cassa<x.c?"Cassa insufficiente":""});return o;
 }
-function costruisci(W,k,v){var F=W.mio.fin,x=lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no)return false;muovi(F,"lav",-x.c);F.lav.push({k:k,v:v,q:x.q,r:x.w});return true}
+/* modalità Allenatore: lavori e prezzi li decide solo il club (direttore.js, club = 1), prestiti mai */
+function bloccato(W,club){return !club&&!!(W.mio.man&&W.mio.man.gest==="all")}
+function costruisci(W,k,v,club){if(bloccato(W,club))return false;var F=W.mio.fin,x=lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no)return false;muovi(F,"lav",-x.c);F.lav.push({k:k,v:v,q:x.q,r:x.w});return true}
 function finito(F,x){if(x.k==="x"){F.x[x.v]+=x.q;return}var P=pol(F);fatto(F,x.k,x.v,x.q);if(!P&&pol(F))F.pr.p=Math.max(1,Math.round(FASCE.p.q/FASCE.t.q/RESTO*F.pr.t))}
-function prezzo(W,b,p){if(FASCE[b])W.mio.fin.pr[b]=lim(Math.round(p),1,2000)}
+function prezzo(W,b,p,club){if(FASCE[b]&&!bloccato(W,club))W.mio.fin.pr[b]=lim(Math.round(p),1,2000)}
 
 /* ---- cassa ---- */
 function muovi(F,v,x){x=Math.round(x);if(!x)return;F.cassa+=x;F.mov[v]=(F.mov[v]||0)+x}
@@ -287,10 +289,10 @@ var OSS=[0,1e4,1e5,7e5,4e6,15e6,5e7];
 function budget(W,LEGHE){var a=annoTipo(W,LEGHE);return .2*(a.tv+a.spo+a.big+a.neg)}
 function massimo(W,LEGHE,n){return !PREST[n]||W.mio.fin.pre?0:Math.round(budget(W,LEGHE)*PREST[n][1]/100)*100}
 /* pre = {r: rata, n: settimane che mancano, c: somma ricevuta, t: durata} */
-function prestito(W,LEGHE,x,n){var F=W.mio.fin;x=Math.round(x);if(!PREST[n]||!(x>0)||x>massimo(W,LEGHE,n))return false;F.pre={r:Math.ceil(x*(1+PREST[n][0])/n),n:n,c:x,t:n};muovi(F,"pst",x);return true}
+function prestito(W,LEGHE,x,n){if(bloccato(W))return false;var F=W.mio.fin;x=Math.round(x);if(!PREST[n]||!(x>0)||x>massimo(W,LEGHE,n))return false;F.pre={r:Math.ceil(x*(1+PREST[n][0])/n),n:n,c:x,t:n};muovi(F,"pst",x);return true}
 /* quanto serve per chiudere subito il prestito: il capitale che resta, senza gli interessi futuri */
 function residuo(F){var p=F.pre;return !p?0:p.c?Math.ceil(p.c*p.n/p.t):p.r*p.n}
-function estingui(W){var F=W.mio.fin,x=residuo(F);if(!x||F.cassa<x)return false;muovi(F,"rat",-x);F.pre=null;return true}
+function estingui(W){if(bloccato(W))return false;var F=W.mio.fin,x=residuo(F);if(!x||F.cassa<x)return false;muovi(F,"rat",-x);F.pre=null;return true}
 
 /* si può andare sotto zero durante l'anno: conta come si chiude. Dopo una chiusura in rosso la proprietà mette fino a CAPIT degli stipendi; alla ROSSI-esima di fila il club ti esonera (F.sr) */
 var CAPIT=.1,ROSSI=3;

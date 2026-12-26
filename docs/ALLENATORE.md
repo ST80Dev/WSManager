@@ -49,7 +49,7 @@ Due scelte separate all'inizio: **dove** si parte (Rookie, Semi-Pro, Pro, Elite)
 | Acquisti | uno o due ruoli per finestra, poi un nome su tre | prezzo, stipendio, trattativa |
 | Cessioni | fino a cinque punti fermi; sì o no sui titolari, anche scontenti | riserve in età o scontente |
 | Soldi | – | biglietti, sponsor, stipendi, osservatori; mai prestiti |
-| Stadio | – | solo i lavori necessari per restare in regola |
+| Stadio | si guarda, senza comandi | solo i lavori necessari per restare in regola |
 | Carriera | offerte di panchina | obiettivo, fiducia, esonero per i risultati |
 
 ### Mercato
@@ -72,8 +72,12 @@ Il club compra alla cifra richiesta, che nel codice è il 4-14% sopra il minimo 
 
 ### Partite e velocità
 - **La partita non si tocca** (deciso dall'utente, 24 dicembre 2026): stessi tempi, stesse soste, stesse scelte. «Il gioco è bello per quello». Il ritmo rapido proposto all'inizio è scartato.
-- Si risparmia **tra** una partita e l'altra: niente Stadio e Finanze, mercato in una schermata per finestra, dalla fine di una partita direttamente alla preparazione della successiva.
+- Si risparmia **tra** una partita e l'altra: niente Finanze e nessuna decisione sullo stadio, mercato in una schermata per finestra, dalla fine di una partita direttamente alla preparazione della successiva.
 - **Vai alla prossima partita**: salta le settimane vuote, ma si ferma per infortuni, mercato, ultimatum e offerte di panchina.
+
+### Scheda Stadio in sola lettura (26 dicembre 2026, chiesta dall'utente: «solo per bellezza di vederlo»)
+- `carStadioVista`: disegno, nome, posti, settori ed elementi da toccare, tabella Pubblico, lavori in corso del club. Niente lavori da ordinare, prezzi o cifre in euro. «Finanze» resta nascosta.
+- Blocco anche nel codice: in Allenatore `Finanze.costruisci` e `Finanze.prezzo` funzionano solo se li chiama `direttore.js`; `prestito` ed `estingui` mai.
 
 ### Obiettivi
 In Allenatore i club di vertice chiedono di più: proposta, soglia di probabilità dal 50% al 36% (il progetto «puntare in alto», che esiste già) per i club più forti di ogni campionato. Approvato. Tra i traguardi si aggiunge «almeno secondi» nelle prime serie. «Più forti» = circa il 15% di ogni campionato, tre squadre su venti.

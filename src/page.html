@@ -810,7 +810,7 @@ function testataCar(){
     +'<div class="csett"><b>Settimana '+ora+'</b><span>di '+World.SETT+' · '+(W.fine?"stagione finita":ora<World.PRIMA?"pausa estiva":ora>World.ULTIMA&&W.leghe[x.id].played>=W.leghe[x.id].cal.length?"playoff e spareggi":"giornata "+Math.min(W.leghe[x.id].played+1,W.leghe[x.id].cal.length)+" di "+W.leghe[x.id].cal.length)+'</span></div></div>'
     +'<div class="wprog" aria-hidden="true"><i style="width:'+Math.round(100*W.sett/World.SETT)+'%"></i></div>'
     +'<div class="wstrip" tabindex="0" role="region" aria-label="Le settimane vicine">'+st+'</div>'
-    +'<div class="tabs" role="tablist" aria-label="Schede della carriera">'+SCHEDE.filter(function(t){return !Direttore.si(W)||t[0]!=="sta"&&t[0]!=="fin"}).map(function(t){return '<button role="tab" data-sc="'+t[0]+'" aria-selected="'+(t[0]===schedaCar)+'"><span>'+t[1]+'</span></button>'}).join("")+'</div>';
+    +'<div class="tabs" role="tablist" aria-label="Schede della carriera">'+SCHEDE.filter(function(t){return !Direttore.si(W)||t[0]!=="fin"}).map(function(t){return '<button role="tab" data-sc="'+t[0]+'" aria-selected="'+(t[0]===schedaCar)+'"><span>'+t[1]+'</span></button>'}).join("")+'</div>';
 }
 /* ultima variazione della fiducia, accanto al numero */
 function varF(){var A=W.mio.man,v=A&&A.ver[A.ver.length-1];return v&&v.d?' ('+segno(v.d)+')':''}
@@ -894,7 +894,7 @@ function renderCar(){
   if(M.fine)return renderFine(box);
   if(M.eso)return renderEso(box);
   if(!W.rose){Campo.assicura(W,LEAGUES);salva()} /* carriere cominciate prima delle rose */
-  if(Direttore.si(W)&&(schedaCar==="sta"||schedaCar==="fin"))schedaCar="sett";
+  if(Direttore.si(W)&&schedaCar==="fin")schedaCar="sett";
   box.innerHTML=testataCar()+'<div id="carCorpo"></div>';su("sMon",function(){schedaCar="mon";monP=monF=null;renderCar()});
   var st=box.querySelector(".wstrip"),oggi=box.querySelector(".wk.ora");if(oggi)st.scrollLeft=oggi.offsetLeft-st.offsetLeft-(st.clientWidth-oggi.offsetWidth)/2;
   var tb=box.querySelector(".tabs"),ts=tb.querySelector('[aria-selected="true"]');if(ts)tb.scrollLeft=ts.offsetLeft-tb.offsetLeft-(tb.clientWidth-ts.offsetWidth)/2; /* la scheda aperta resta in vista */
@@ -1315,7 +1315,21 @@ function schedaPub(F){
   return '<section class="card"><h2>Pubblico</h2><div class="tablebox"><table class="pubt"><thead><tr><th class="l">Settore</th><th>Ultima'+(u?'<small>'+esc(u.av)+'</small>':'')+'</th><th>Media'+(s?'<small>'+s.n+(s.n===1?' gara':' gare')+' in casa</small>':'')+'</th></tr></thead><tbody>'
     +riga('<b>Totale</b>',Finanze.aperti)+B.map(function(b){return riga(Finanze.FASCE[b].n,function(o){return o[b]||0})}).join("")+'</tbody></table></div></section>';
 }
+/* modalità Allenatore: lo stadio si guarda e basta. Nessun comando, nessuna cifra in euro */
+function carStadioVista(c){
+  var F=finDi(),n=W.mio.n,L=LEAGUES[Carriera.trova(W,n).id],k=Finanze.CURVE.indexOf(latoSt)>=0?"c":latoSt,u=F.ult,X=Finanze.EXTRA,l=k==="x"?null:Finanze.settore(F,k);
+  function righe(a){return '<dl class="dlm">'+a.map(function(y){return '<dt>'+y[0]+'</dt><dd>'+y[1]+'</dd>'}).join("")+'</dl>'}
+  var h=!l?'<h2>Elementi dello stadio</h2>'+righe(Object.keys(X).filter(function(j){return F.x[j]||["sui","tet"].indexOf(j)<0}).map(function(j){return [X[j].n,livN(j,F.x[j])]}))
+    :'<h2>'+Finanze.LATI[k].n+'</h2>'+(l.p?righe([["Posti",nInt(l.p)],["Sedili",l.s?"sì":"no, gradoni"],["Copertura",l.c?"sì":"no"],["Anelli",l.r]].concat(l.a?[["Angoli","compresi"]]:[])):'<p>Non ancora costruito.</p>')+(Finanze.chiuso(F,k)?'<p><b>Chiuso per lavori.</b></p>':'');
+  c.innerHTML='<h2 class="stt2">'+esc(Finanze.nome(n))+'</h2><div class="stp">'+StadioVista.disegna(F,L,Colori.di(n),l?k:"",Finanze.nome(n),null,{n:n,c:Coppe.indice(W)[n].c})+'</div>'
+    +'<div class="stn">'+[[nInt(Finanze.posti(F)),"posti"],[u?u.af?"in affitto":nInt(u.sp):"–","spettatori all'ultima in casa"]].map(function(y){return '<div><b>'+y[0]+'</b><span>'+y[1]+'</span></div>'}).join("")+'</div>'
+    +(F.lav.length?'<p><b>Lavori in corso:</b> '+F.lav.map(function(y){return nomeLav(y)+' ('+settim(y.r)+')'}).join("; ")+'.</p>':'')
+    +'<div class="cols"><section class="card"><div class="stl" role="group" aria-label="Settori">'+Finanze.SETT.concat("x").map(function(j){return '<button data-lato="'+j+'" aria-pressed="'+(j===k)+'">'+(j==="x"?"Elementi":Finanze.LATI[j].n)+'</button>'}).join("")+'</div>'+h+'</section>'+schedaPub(F)+'</div>';
+  function mostra(j){latoSt=j;carStadioVista(c);var b=c.querySelector('[data-lato="'+(Finanze.CURVE.indexOf(j)>=0?"c":j)+'"]');if(b)b.focus({preventScroll:true})}
+  ["data-l","data-lato","data-e"].forEach(function(a){Array.prototype.forEach.call(c.querySelectorAll("["+a+"]"),function(b){b.onclick=function(){mostra(a==="data-e"?"x":b.getAttribute(a))}})});
+}
 function carStadio(c){
+  if(Direttore.si(W))return carStadioVista(c);
   var F=finDi(),n=W.mio.n,L=LEAGUES[Carriera.trova(W,n).id],g=Finanze.gara(F,L,1),FA=Finanze.fasce(F,1),k=Finanze.CURVE.indexOf(latoSt)>=0?"c":latoSt,x=k==="x",V=Finanze.lavori(W,k).filter(function(v){return Finanze.posti(F)>=8000||F.x[v.v]||["sui","tet","r"].indexOf(v.v)<0}) /* suite, copertura totale e anelli compaiono quando lo stadio è abbastanza grande */,u=F.ult,h,q=Finanze.ORF.filter(function(b){return FA.p[b]>0}),ca=Finanze.caro(F,L),pg=Finanze.pari(F,L,W.leghe[Carriera.trova(W,n).id].cal.length/2),T=Finanze.forbice(W);
   if(x)h='<h2>Elementi dello stadio</h2><p>'+Object.keys(Finanze.EXTRA).filter(function(j){return F.x[j]||["sui","tet"].indexOf(j)<0}).map(function(j){return Finanze.EXTRA[j].n+': <b>'+livN(j,F.x[j]).toLowerCase().replace("tv","TV")+'</b>'}).join(" · ")+'</p>';
   else{var l=Finanze.settore(F,k);h='<h2>'+Finanze.LATI[k].n+'</h2><p>'+(l.p?nInt(l.p)+' posti '+(l.s?"con sedili":"su gradoni")+', '+(l.c?"coperti":"scoperti")+(l.r>1?', '+l.r+' anelli':'')+(l.a?', angoli compresi':'')+'. '+(Finanze.chiuso(F,k)?'<b>Chiuso per lavori.</b>':''):'Non ancora costruito.')+'</p>'}
