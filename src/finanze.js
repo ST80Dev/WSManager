@@ -83,6 +83,8 @@ function gestione(W,LEGHE){var q=squadra(W),L=LEGHE[q.id];return gestBase(L)*Mat
 /* ogni gara di coppa internazionale costa, vinta o persa, in casa o fuori. Le gare della prima fase insieme costano quanto il premio d'ingresso, più una parte che cresce con la grandezza del club: chi non fa punti non si arricchisce (chiesto dall'utente) */
 var GARE={CL:8,EL:8},QUOTAG=.015;
 /* quarta coppa: trasferte in proporzione al club nei preliminari, dove non c'è un premio d'ingresso, e metà della parte che cresce col club */
+/* Discovery League (deciso dall'utente, 26 dicembre 2026): i premi sono uguali per tutti e per un club minuscolo una vittoria valeva più di un quarto dei ricavi di un anno. PARTITA = quota dei premi per vittorie e turni che va a giocatori e staff (il premio d'ingresso è già pari ai costi delle sei gare); CASA = quota dei biglietti che va nell'organizzazione */
+var PARTITA=.7,CASA=.5;
 function costoCoppa(m,ges){return !m||!EU[m.c]?0:m.c==="C4"?TPREL.indexOf(m.t)>=0?Math.min(.2*PREL,.1*ges):EU.C4.FC/6+QUOTAG/2*ges:TPREL.indexOf(m.t)>=0?.2*PREL:EU[m.c].FC/(GARE[m.c]||6)+QUOTAG*ges}
 
 /* ---- stadio ---- */
@@ -276,10 +278,10 @@ function annoTipo(W,LEGHE){
 }
 /* stima di fine stagione, rifatta ogni settimana: quello che è già successo più il resto. Costi, TV e sponsor sono noti; gli incassi delle gare in casa che mancano partono dalla stima dei tifosi (forbice) e si correggono con la media vera di quelle giocate; il premio di campionato e le rate degli sponsor sono quelli del posto di oggi. Delle coppe solo le gare già in calendario: costi, incassi in casa e premio d'ingresso, non le vittorie. Mercato e lavori futuri no */
 function stimaAnno(W,LEGHE){
-  var q=squadra(W),L=LEGHE[q.id],F=W.mio.fin,o={},r=(World.SETT-F.s)/World.SETT,k=0,n=0,fc=0,x=posto(W,LEGHE),f=forbice(W),T=F.T,g;
+  var q=squadra(W),L=LEGHE[q.id],F=W.mio.fin,o={},c4=0,r=(World.SETT-F.s)/World.SETT,k=0,n=0,fc=0,x=posto(W,LEGHE),f=forbice(W),T=F.T,g;
   VOCI.forEach(function(v){o[v[0]]=F.mov[v[0]]||0});if(W.fine)return o;
-  Agenda.partite(W,W.mio.n).forEach(function(p){if(p.eu&&EU[p.eu.c]&&(p.eu.t==="FC"||p.eu.t==="G1")&&!fc++&&!p.fatta)o.pre+=EU[p.eu.c].FC;if(!p.fatta)o.ges-=costoCoppa(p.eu,gestione(W,LEGHE));if(p.casa&&!p.neutro){if(!p.fatta)n++;else if(!affitto(W,LEGHE,p)&&p.sett>(F.da||0))k++}});
-  F.T=(f[0]+f[1])/2;g=gara(F,L,1);F.T=T;if(affitto(W,LEGHE,{}))n=0;
+  Agenda.partite(W,W.mio.n).forEach(function(p){if(p.eu&&EU[p.eu.c]&&(p.eu.t==="FC"||p.eu.t==="G1")&&!fc++&&!p.fatta)o.pre+=EU[p.eu.c].FC;if(!p.fatta)o.ges-=costoCoppa(p.eu,gestione(W,LEGHE));if(p.casa&&!p.neutro){if(!p.fatta){n++;if(p.eu&&p.eu.c==="C4")c4++}else if(!affitto(W,LEGHE,p)&&p.sett>(F.da||0))k++}});
+  F.T=(f[0]+f[1])/2;g=gara(F,L,1);F.T=T;if(affitto(W,LEGHE,{}))n=c4=0;o.ges-=CASA*c4*g.big;
   o.tv+=Math.max(0,tv(L,F.tp)-preso(F,"tv"));o.spo+=(RATE.filter(function(s){return s>F.s}).length+1)*rata(L,F,ora(W,LEGHE));
   ["big","neg"].forEach(function(v){o[v]+=n*((F.mov[v]||0)+3*g[v])/(k+3)});
   o.sti-=stipendi(W,LEGHE)*r;o.ges-=gestione(W,LEGHE)*r;o.man-=manutenzione(F)*r;o.pre+=quotaPremio(x.p,x.n)*log(L.level,LIV,SCUD);
@@ -371,11 +373,13 @@ function aggiorna(W,LEGHE){
     muovi(F,"ges",-gestione(W,LEGHE)/World.SETT);muovi(F,"man",-manutenzione(F)/World.SETT);
     if(F.pre){muovi(F,"rat",-F.pre.r);if(--F.pre.n<=0)F.pre=null}
     P.filter(function(x){return x.sett===s}).forEach(function(x){
+      var pr0=F.mov.pre||0,bi0=F.mov.big||0;
       if(x.casa&&!x.neutro&&affitto(W,LEGHE,x))F.ult={sp:0,big:0,neg:0,s:s,av:x.a,af:1}; /* in affitto: nessun incasso */
       else if(x.casa&&!x.neutro){var g=pubblico(W,LEGHE,x),Z=F.ps=F.ps||{n:0,v:{},p:{}};delete F.og;Z.n++;ORF.forEach(function(b){Z.v[b]=(Z.v[b]||0)+g.v[b];Z.p[b]=(Z.p[b]||0)+g.p[b]});
         muovi(F,"big",g.big);muovi(F,"neg",g.neg);F.ult={sp:g.sp,big:g.big,neg:g.neg,s:s,av:x.a,v:g.v,p:g.p};F.ng=Math.min(20,(F.ng||0)+1);F.T=Math.max(60,Math.round(F.T*(1+lim(.012*(1-caro(F,L)),-.012,.004*(g.sp>.8*posti(F)?1:0)))))}
       F.f=Math.round(1000*(.85*F.f+.15*(x.e==="v"?1:x.e==="p"?-1:0)))/1000;F.T=Math.max(60,Math.round(F.T*(x.e==="v"?1.003:x.e==="p"?.9975:1)));
-      coppa(F,x,P,L);muovi(F,"ges",-costoCoppa(x.eu,gestione(W,LEGHE)))});
+      coppa(F,x,P,L);muovi(F,"ges",-costoCoppa(x.eu,gestione(W,LEGHE)));
+      if(x.eu&&x.eu.c==="C4")muovi(F,"ges",-PARTITA*((F.mov.pre||0)-pr0-(x.eu.t==="G1"?EU.C4.FC:0))-CASA*((F.mov.big||0)-bi0))});
     F.lav.forEach(function(x){if(--x.r<=0)finito(F,x)});F.lav=F.lav.filter(function(x){return x.r>0});
   }
 }
