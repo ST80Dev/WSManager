@@ -129,6 +129,8 @@ Valore dello stadio = c x posti. Posti per anello: tribuna e distinti 12, 7 e 9 
 
 Bozza giocabile: `studi/stadio/bozza.html`. Le funzioni del disegno stanno tra `/* disegno` e `const T0` e non dipendono dal resto della pagina, tranne lo stato `S`.
 
+**Stadi degli altri club** (26 dicembre 2026): regole in `docs/PROGETTO.md`. Da ampliati hanno almeno illuminazione, terreno e spogliatoi della loro categoria o del loro livello (`livello`). Chi prende un club cresciuto trova lo stadio cresciuto; la cassa e gli sponsor si ricalcolano come sempre all'arrivo.
+
 ## Nel gioco
 - `src/finanze.js`: tutto il calcolo, stato in `W.mio.fin`. `Carriera` lo chiama dopo ogni settimana (`aggiorna`), a fine stagione (`chiudi`) e all'annata nuova (`annata`). Non cambia i risultati delle partite.
 - `src/stadio_vista.js`: il disegno. Schede Stadio e Finanze in `src/page.html`.

@@ -259,7 +259,7 @@ function accetta(W,LEGHE,n){
   if(!M.eso)lascia(W,LEGHE,"via");
   Campo.imposta(W,M.n,null);A.no.push(M.n);delete M.eso;delete M.nov;M.n=n;M.fid=FID_NUOVA;Campo.cambiata(W);
   A.da=A.v=W.sett;A.ult=0;A.viva=0;Manager.rifai(W);A.ver=[];A.off=[];A.gia=[];A.gia=cammini(W).filter(function(x){return x&&x.v&&x.t==="FI"}).map(function(x){return x.c});
-  M.ob=obiettivo(W,LEGHE,n,undefined,Direttore.si(W));M.fin=null;Finanze.assicura(W,LEGHE);Direttore.settimana(W,LEGHE);return true;
+  M.ob=obiettivo(W,LEGHE,n,undefined,Direttore.si(W));Finanze.deposita(W);M.fin=null;Finanze.assicura(W,LEGHE);Direttore.settimana(W,LEGHE);return true;
 }
 function rifiuta(W,n){var A=W.mio.man,i=A.off.indexOf(n);if(i<0)return false;A.off.splice(i,1);A.no.push(n);return true}
 
@@ -304,7 +304,7 @@ function prossima(W,LEGHE){
   Campo.estate(W);var M=W.mio,pro=M&&M.fine?promessa(W,LEGHE,M.fine.scelta||M.n):null;var el=M?Elo.chiudi(W,LEGHE):null,sco=M?ricordi(W):null;if(!World.prossima(W,LEGHE))return false;if(M)M.sco=sco;
   var mosse=Campo.annata(W,LEGHE);if(el)Elo.apri(W,el);
   if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;var A=M.man;A.da=A.v=A.ult=0;A.ver=[];A.off=[];A.no=[];A.gia=[];M.ob=obiettivo(W,LEGHE,M.n);M.ob.pos=pro.pos;M.ob.testo=pro.testo;M.ob.prog=pro.prog;Finanze.annata(W,LEGHE);if(pro.cassa!==undefined){M.fin.cassa+=pro.cassa-M.fin.ap;M.fin.ap=pro.cassa}Affari.annata(W,mosse,LEGHE);Direttore.settimana(W,LEGHE)}
-  return true;
+  Finanze.crescita(W,LEGHE);return true;
 }
 
 /* controllo dei dati letti da file */

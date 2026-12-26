@@ -1441,7 +1441,7 @@ function renderLive(box){
   var v=W.live,st=v.st,l=W.leghe[v.id],e=v.eu,da=daMin;daMin=null;
   var g=e?Coppe.stessoTurno(W,e,e.sett):l.cal[v.g].map(function(x){return {h:l.teams[x.h].n,a:l.teams[x.a].n}}),m=g[v.k];
   var k=Carriera.manca(W),tot=Carriera.totale(v),fine=!k,sup=!!v.sup;
-  var posti=(Stadi[m.h]||[0,12000])[1]||12000,comp=e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno=e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length;
+  var posti=Finanze.capienza(W,m.h)||12000,comp=e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno=e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length;
   var Az={salva:salva,att:function(a){v.att=a;if(Carriera.daIniziare(W))W.mio.att=a;salva()},indietro:function(){Carriera.annulla(W);schedaCar="for";salva();renderCar();scrollTo(0,0)},sigle:Formazione.sigle,candidati:function(id){return Carriera.candidati(W,id)},proposta:function(a){return Carriera.proposta(W,a)},sostituisci:function(a){Carriera.sostituisci(W,a);salva();renderCar()},distinta:function(){return Carriera.campo(W)},cambio:function(e,n){var x=Carriera.cambio(W,e,n);if(!x){salva();renderCar()}return x},riprendi:function(){vaiAvanti(v.att)},continua:finita,
     finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a,true));salva();renderCar()}};
   if(Carriera.daIniziare(W)){var pr=Agenda.partite(W,W.mio.n).filter(function(x){return !x.fatta&&x.h===m.h&&x.a===m.a&&x.sett===W.sett+1})[0];if(pr)return Prepartita.mostra(box,W,LEAGUES,{x:pr,v:v,comp:comp,turno:turno,posti:posti,forza:confronto(pr)},Az)}
