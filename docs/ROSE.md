@@ -354,3 +354,5 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 - **Annuncio** alla settimana 20 (`annuncia`, `g.z`), prima del mercato di gennaio, per tutte le squadre. Chi ha annunciato vale il 35% e nessuno lo compra.
 - Misure, giocatori reali: dei 114 da 75 in su con almeno 34 anni ne restano in campo 79 dopo il primo anno (erano 60). Età media invariata il primo anno. Gli over 36 dopo sei anni sono circa 640 su 16 mila (erano 300).
 - `LOGORIO` della squadra dell'utente da 1 a 0,8: una rosa lasciata a sé cala di circa 2 punti in 5 anni in Serie A.
+
+**Proposte per attaccare e valori a video** (26 dicembre 2026, dall'utente): passando a Offensivo si va solo verso moduli con una punta in più o un difensore in meno, mai con una punta in meno o un difensore in più (`avanza` in `campo.js`, anche in dieci e per le squadre del computer); il cambio di modulo passa davanti a quello uomo per uomo, come già per l'equilibrio. Nella finestra dei cambi il valore è la qualità in quel posto **senza stanchezza**; la freschezza si legge dalla condizione. Le scelte dello staff tengono conto di entrambe.
