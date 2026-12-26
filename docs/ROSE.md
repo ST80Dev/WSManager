@@ -136,7 +136,7 @@ Il voto (`comune` + parti personali, pesi in `PESI_VOTO`) somma:
 | vince di 4 | 7,5 | 99% | 0% | 48% |
 
 - Media dell'anno 6,30 ± 0,38; il migliore del campionato 7,4. Correlazione con il valore 0,78.
-- Il voto **racconta** la partita, non la decide: il motore non simula le azioni dei singoli. Agisce sul futuro solo attraverso il morale.
+- Il voto **racconta** la partita: il motore non simula le azioni dei singoli. Nella partita seguita contiene in parte la giornata vera del giocatore, che agisce in campo (`docs/STAFF.md`).
 - **Espulsioni**: gli id vanno in `espulsi` (§6 bis).
 - Capocannoniere 28 gol: alto, perché nella prova i titolari giocano tutte le 38 partite.
 
@@ -201,19 +201,29 @@ Richieste dall'utente (dicembre 2026): automatiche, con criteri coerenti; quando
 
 - **Quanti**: 5 cambi, uno in più nei supplementari, in qualunque momento: nessun limite di interruzioni (decisione dell'utente). Medie nella partita seguita: circa 4,5 a squadra.
 - **Chi riposa riposa** (22 dicembre 2026, segnalato dall'utente): nei cambi dello staff entra solo chi ha Condizione almeno 95 (`FRESCO`), salvo infortuni ed espulsioni. Prima un titolare messo in panchina per riposare entrava nel 91% dei casi, per mezz'ora; ora nell'1%. Vale per tutte le squadre: cambi 4,3 a gara invece di 4,5, gol e infortuni invariati. Le proposte all'utente e i cambi a mano non hanno il limite, ma mostrano la Condizione.
-- **Stanchezza in partita**: oltre 11 punti di Condizione spesi, ognuno toglie 0,5 punti di livello. Per un giocatore medio pesa da metà gara. È misurata rispetto a una squadra normale che fa i suoi cambi, così la media gol non cambia.
+- **Stanchezza in partita**: oltre 11 punti di Condizione spesi, ognuno toglie punti di livello (`STANCO`). Per un giocatore medio pesa da metà gara. È misurata rispetto a una squadra normale che fa i suoi cambi, così la media gol non cambia.
 - **Ordinari** (circa 46'-63', 65'-76', 78'-88', momenti sorteggiati): uomo per uomo nello stesso ruolo, al massimo due per volta, dove il guadagno è maggiore. Escono prima gli stanchi, gli ammoniti e, con più di due gol di scarto, un po' tutti. A parità, chi entra è più offensivo o difensivo secondo l'atteggiamento.
 - **Obbligati**: infortunio; portiere espulso (entra il secondo, esce una punta); meno di tre difensori dopo un rosso. Finiti i cambi si resta in meno.
 - **Tattici** (22 dicembre 2026, richiesta dell'utente): ogni mossa, anche dell'avversaria, porta da un modulo di `Rosa.MODULI` a un altro. Offensivo = più offensivo, difensivo = più difensivo, equilibrato = verso quello di partenza. Almeno 3 difensori, 2 centrocampisti, 1 attaccante; in dieci gli uomini devono stare dentro il modulo.
   - **Soglie**: chi entra può valere fino a 5 punti in meno; all'utente si propone anche fino a 10, e fino a 15 per tornare verso il modulo di partenza, perché vede i valori e decide lui. Prima di arrivare lì si prova a spostare di reparto chi è in campo e lo sa fare, senza usare un cambio. Se l'assetto va già bene, un cambio uomo per uomo (al massimo 5 punti peggiore).
-  - **Squadra dell'utente**: `Carriera.proposta(W, att)` dà il cambio suggerito senza farlo, `Carriera.sostituisci(W, att)` lo fa. Fino al terzo momento i cambi ordinari gli lasciano almeno un cambio.
+  - **Squadra dell'utente**: `Carriera.proposta(W, att)` dà il cambio suggerito senza farlo, `Carriera.sostituisci(W, att)` lo fa.
   - **Senza seguire la partita** o con «Fino alla fine»: si fa da solo. Così anche l'avversaria.
-- **A mano**: `Carriera.campo(W)` dà chi è in campo e in panchina, `Carriera.cambio(W, esce, entra, reparto?)` fa il cambio e restituisce `null` o il motivo del rifiuto. Chi entra prende il reparto di chi esce se è anche il suo, altrimenti il proprio, e l'assetto cambia (almeno 3 difensori, 2 centrocampisti, 1 attaccante). Finché `W.mio.regole.cambi` è vero (predefinito) i cambi ordinari li fa il gioco; con `false` li decide solo l'utente, tranne infortuni e portiere espulso. L'utente lo cambia con una spunta nelle istruzioni della carriera.
-- **Effetto misurato** (950-2.280 partite per squadra, errore circa ±1-1,5 punti): adattare l'atteggiamento vale da +1 a +5 punti a stagione; accettare anche i cambi ne aggiunge da 1 a 3. Attaccare sempre non rende.
+- **A mano**: `Carriera.campo(W)` dà chi è in campo e in panchina, `Carriera.cambio(W, esce, entra, reparto?)` fa il cambio e restituisce `null` o il motivo del rifiuto. Chi entra prende il reparto di chi esce se è anche il suo, altrimenti il proprio, e l'assetto cambia (almeno 3 difensori, 2 centrocampisti, 1 attaccante). Finché `W.mio.regole.cambi` è vero (predefinito) i cambi ordinari li fa il gioco; con `false` li decide solo l'utente, tranne infortuni e portiere espulso. L'utente lo sceglie nelle opzioni del prepartita.
 - **Rossi e gialli** di chi è già uscito toccano a chi è entrato per lui: le frequenze totali non cambiano.
 - **Stagioni intere** con tutto attivo (42 contro 200 senza rose): Serie A dispersione 18,0 contro 17,8, campione 85,3 contro 84,5, gol 2,74 contro 2,72; differenze dentro l'errore anche in Serie B, Premier, Brasile e San Marino. Per squadra: 19 giocatori con almeno un voto; capocannoniere di squadra 15 gol; al massimo 42 presenze.
 - **Coppe**: chi le gioca perde in media 0,2 punti interni in più degli altri e fa 0,4 punti in meno in campionato, dentro l'errore (±0,4). La stanchezza da coppe esiste ma pesa poco.
 - I **club esteri senza rosa** ricevono lo scarto medio delle squadre con rosa (circa −2,6), altrimenti nelle coppe partirebbero avvantaggiati.
+
+### Lo staff dell'utente e le opzioni della partita (25 dicembre 2026, chiesto dall'utente)
+
+File `src/staff.js` (decisioni) e `src/effetti.js` (effetti delle scelte). **Effetti, pesi e misure sono segreti per l'utente**, per sua richiesta: stanno solo in `docs/STAFF.md` e non si riportano qui, nelle schermate, nei messaggi o nei commit.
+
+- **Un solo giudizio** per cambi automatici e proposte della squadra dell'utente: ogni mossa vale i punti attesi secondo il modello gol. Le squadre del computer usano ancora i cambi ordinari e tattici descritti sopra.
+- **Opzioni** nel prepartita (`prepartita.js`, `opzioni`), non più in Settimana. Stanno in `W.mio.regole` (`sotto`, `avanti`, `pochi`, `male`, `giovani`, `riposo`, `tieni`, `fisso`, `posto`, `cambi`) e `W.mio.pausaGol`; restano da una partita all'altra e valgono anche senza seguire la gara.
+- **Precedenze**: infortuni ed espulsioni; «Pochi cambi» sulle altre, tranne rimonta e chi gioca male; «Non cambiare modulo» lascia rimonta e vantaggio uomo per uomo; il resto si somma. Nel pannello «Pochi cambi» esclude «Risparmia i titolari» e i giovani oltre «A risultato sicuro». `sotto` e `avanti` sono le vecchie regole dopo il 60'.
+- **Giovani** (26 dicembre 2026, chiesto dall'utente: avanti di 2 capita poche volte): `regole.giovani` = `sicuro` (predefinito, avanti di due), `puo` (non sotto, dal 60' circa, se non è troppo lontano da chi esce) o `punta` (uno quasi sempre, anche sotto); `regole.cresci` = fino a due giocatori scelti per nome, con la precedenza e protetti dai cambi se già in campo. Fino a 23 anni, come `Mercato.sboccio`; entrano solo in tempo per avere un voto. «Tutto per rimontare» prevale quando si è sotto nel finale.
+- **Motivi** delle proposte: solo fatti visibili (stanco, voto, punteggio), mai un effetto previsto.
+- **Stato nuovo della partita in corso**: `v.umo` (atteggiamenti presi), `S.mm` e `S.m0` (moduli presi).
 
 ## 6 quinquies. Squadre vicine e lontane (23 dicembre 2026, chiesto dall'utente)
 

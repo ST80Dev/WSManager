@@ -769,8 +769,6 @@ function cambiaAnno(){
   if(Carriera.deveScegliere(W)){setView("car");return}
   if(Carriera.prossima(W,LEAGUES)){vista={};collega();if(W.mio)cur=Carriera.trova(W,W.mio.n).id;salva();rinfresca()}
 }
-function bottoniAtt(a){return '<div class="att" role="group" aria-label="Atteggiamento">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===a)+'">'+ATTT[k][0]+'<small>'+ATTT[k][1]+'</small></button>'}).join("")+'</div>'}
-function legaAtt(f){Array.prototype.forEach.call($("viewCar").querySelectorAll("[data-att]"),function(b){b.onclick=function(){f(b.getAttribute("data-att"))}})}
 function su(id,f){var e=$(id);if(e)e.onclick=f}
 function posizione(id,n){var t=World.classifica(W,LEAGUES,id),T=W.leghe[id].teams;for(var i=0;i<t.length;i++)if(T[t[i].i].n===n)return {p:i+1,r:t[i]};}
 /* ---------- la carriera a settimane: testata, schede e contenuti. I dati vengono da agenda.js ---------- */
@@ -1388,9 +1386,7 @@ function carSettimana(c){
     h+=presenta(x,[x.eu&&x.eu.and?'Andata: '+x.eu.and[1]+'–'+x.eu.and[0]+' in casa di '+esc(x.a)+'.':'',x.eu&&x.eu.pz?'A parità'+(x.eu.dir?'':' dopo i supplementari')+' passa chi gioca in casa.':'',
       prec.length&&!(x.eu&&x.eu.and)?'Già affrontata quest\'anno: '+prec.map(function(p){return esc(p.h)+' '+ris(p)+' '+esc(p.a)}).join("; ")+'.':'',
       altra?'Settimana piena: '+(altra.slot%2?'nel fine settimana':'poi')+' anche '+esc(altra.h)+'–'+esc(altra.a)+' ('+esc(garaBreve(altra))+').':''])
-      +squadraOggi()
-      +'<details class="scat"><summary>Opzioni della partita</summary><div class="inner"><label class="check"><input type="checkbox" id="cGol"'+(M.pausaGol?" checked":"")+'> Fermati dopo ogni gol</label><label class="check"><input type="checkbox" id="cCam"'+(M.regole.cambi===false?"":" checked")+'> I cambi ordinari li fa lo staff (se no li decidi tu; infortuni esclusi)</label><label class="check"><input type="checkbox" id="cSuo"'+(Suoni.acceso()?" checked":"")+'> Suoni dello stadio</label><label class="check">Volume <input type="range" id="cVol" min="0" max="100" step="5" value="'+Suoni.volume()+'"></label><details><summary>Autori dei suoni</summary><p style="font-size:12.5px;color:var(--muted)">'+Suoni.autori()+'</p></details><p><b>Quando non segui la partita</b>: atteggiamento di partenza e regole dello staff.</p>'
-      +bottoniAtt(M.att)+'<label class="check"><input type="checkbox" id="cAva"'+(M.regole.avanti?" checked":"")+'> Se siamo avanti dopo il 60\', difendi</label><label class="check"><input type="checkbox" id="cSot"'+(M.regole.sotto?" checked":"")+'> Se siamo sotto dopo il 60\', attacca</label></div></details>';
+      +squadraOggi();
   }else h+='<section class="card"><h2>Settimana '+ora+'</h2>'+(s.mezza.length?s.mezza:[null]).map(function(p){return riga("Metà settimana",p,"Nessun impegno")}).join("")+riga("Fine settimana",s.fine,ora<World.PRIMA?"Pausa estiva: si parte alla settimana "+World.PRIMA:ora>World.ULTIMA?"Campionato finito":"Sosta del campionato")
     +'<p style="margin-top:12px">'+(s.mezza.length?"Gli impegni della settimana sono finiti.":"Questa settimana la squadra riposa.")+(x?' Si torna in campo nella settimana '+x.sett+': '+esc(x.h)+'–'+esc(x.a)+'.':'')+'</p><div class="rowact" style="margin-top:12px">'+(x&&x.sett===ora+1?'':'<button id="cAvaP" class="primary">'+(x?'Vai alla prossima partita':'Vai a fine stagione')+'</button>')+'<button id="cAva1"'+(x&&x.sett===ora+1?' class="primary"':'')+'>Vai alla settimana successiva</button></div></section>';
   var N=Agenda.notizie(W,LEAGUES,M.n,M.ob);Agenda.sorteggi(W).slice(0,2).forEach(function(e){N.push({k:"info",t:"Sorteggio di "+Coppe.NOMI[e.c]+" alla settimana "+(e.s-Agenda.ANTICIPO)+"."})});var pr=A.filter(function(p){return !p.fatta&&p!==(gioca?x:null)}).slice(0,5),ul=A.filter(function(p){return p.fatta}).slice(-5).reverse();
@@ -1399,10 +1395,7 @@ function carSettimana(c){
     +(ul.length?'<section class="card"><h2>Ultime partite</h2>'+ul.map(function(p){return rigaP(p)}).join("")+'</section>':'')
     +'<section class="card"><h2>'+esc(LEAGUES[pos.id].name)+'</h2><div class="tablebox"><table class="mini">'+testaCls().replace(/<th class="opt"[^>]*>[^<]*<\/th>/g,"")+'<tbody>'+righe(LEAGUES[pos.id],pos.tab,da,da+5).replace(/<td class="opt[^"]*">.*?<\/td>/g,"")+'</tbody></table></div><div class="rowact" style="margin-top:10px"><button data-vai="cls">Classifica e risultati</button></div></section></div></div>';
   c.innerHTML=h;
-  legaAtt(function(a){M.att=a;salva();Array.prototype.forEach.call(c.querySelectorAll("[data-att]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-att")===a)})});
   vai(c);
-  function opz(id,f){var e=$(id);if(e)e.onchange=function(){f(this.checked);salva()}}
-  opz("cSuo",function(v){Suoni.commuta(v)});if($("cVol"))$("cVol").oninput=function(){Suoni.regola(this.value)};opz("cGol",function(v){M.pausaGol=v});opz("cAva",function(v){M.regole.avanti=v});opz("cSot",function(v){M.regole.sotto=v});opz("cCam",function(v){M.regole.cambi=v});
   su("cGio",function(){if(Carriera.inizia(W,LEAGUES)){daMin=null;salva();renderCar();scrollTo(0,0)}});
   su("cSim",function(){Carriera.inizia(W,LEAGUES);Carriera.finoAllaFine(W);finita()});
   su("cAvaP",function(){Carriera.avanti(W,LEAGUES);dopo();renderCar();scrollTo(0,0)});
@@ -1427,7 +1420,7 @@ function renderLive(box){
   var g=e?Coppe.stessoTurno(W,e,e.sett):l.cal[v.g].map(function(x){return {h:l.teams[x.h].n,a:l.teams[x.a].n}}),m=g[v.k];
   var k=Carriera.manca(W),tot=Carriera.totale(v),fine=!k,sup=!!v.sup;
   var posti=(Stadi[m.h]||[0,12000])[1]||12000,comp=e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno=e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length;
-  var Az={att:function(a){v.att=a;if(Carriera.daIniziare(W))W.mio.att=a;salva()},indietro:function(){Carriera.annulla(W);schedaCar="for";salva();renderCar();scrollTo(0,0)},sigle:Formazione.sigle,candidati:function(id){return Carriera.candidati(W,id)},proposta:function(a){return Carriera.proposta(W,a)},sostituisci:function(a){Carriera.sostituisci(W,a);salva();renderCar()},distinta:function(){return Carriera.campo(W)},cambio:function(e,n){var x=Carriera.cambio(W,e,n);if(!x){salva();renderCar()}return x},riprendi:function(){vaiAvanti(v.att)},continua:finita,
+  var Az={salva:salva,att:function(a){v.att=a;if(Carriera.daIniziare(W))W.mio.att=a;salva()},indietro:function(){Carriera.annulla(W);schedaCar="for";salva();renderCar();scrollTo(0,0)},sigle:Formazione.sigle,candidati:function(id){return Carriera.candidati(W,id)},proposta:function(a){return Carriera.proposta(W,a)},sostituisci:function(a){Carriera.sostituisci(W,a);salva();renderCar()},distinta:function(){return Carriera.campo(W)},cambio:function(e,n){var x=Carriera.cambio(W,e,n);if(!x){salva();renderCar()}return x},riprendi:function(){vaiAvanti(v.att)},continua:finita,
     finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a,true));salva();renderCar()}};
   if(Carriera.daIniziare(W)){var pr=Agenda.partite(W,W.mio.n).filter(function(x){return !x.fatta&&x.h===m.h&&x.a===m.a&&x.sett===W.sett+1})[0];if(pr)return Prepartita.mostra(box,W,LEAGUES,{x:pr,v:v,comp:comp,turno:turno,posti:posti},Az)}
   PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:Carriera.adesso(W),da:da,fine:fine,gh:tot[0],ga:tot[1],mia:v.casa?"h":"a",att:v.att,
