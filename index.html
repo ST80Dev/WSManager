@@ -1807,10 +1807,26 @@ function onde(W){
   return o;
 }
 var DER={SPINTA:.4,TORNA:.25,SD:1.8,MAX:8};
-function deriva(W,ond){
+/* ---- traino (chiesto dall'utente il 26 dicembre 2026) ---- nelle nazioni oltre il posto DA del ranking i turni superati in Europa alzano piano tutto il campionato; chi ne supera meno di quanto ci si aspetta dalla forza del suo campionato scende.
+   Attesa = retta dei turni superati quell'anno secondo la forza media del campionato, tra le sole piccole. Provate e scartate: la media semplice (premia chi è già forte) e il posto nel ranking (il traino si spegne appena la nazione sale).
+   La somma tra tutte resta zero: se no salirebbero tutte insieme. W.tra[c] = di quanto si è spostato il livello a cui il paese tende; ogni anno se ne perde una parte (TIENE), quindi per restare su bisogna continuare a vincere. Restituisce {d: spostamento dell'anno, g: le piccole di quest'anno} */
+var TRA={DA:33,K:1.8,TIENE:.9,MAX:20,MIN:.5};
+function traino(W){
+  var T=W.tra=W.tra||{},ed=W.eu&&W.eu.ed,o={},R={d:o,g:[]},x={},g=[],m=0,z=0,a=0,b=0;if(!ed)return R;
+  Coppe.ranking(W).naz.forEach(function(y,i){if(i>=TRA.DA&&y.c!=="RUS"&&y.c!=="LIE"){g.push(y.c);x[y.c]=0}});
+  ed.turni.forEach(function(b){if(b.t!=="SP")b.g.forEach(function(q){var c=q.v&&ed.naz[q.v];if(x[c]!==undefined)x[c]++})});
+  g.forEach(function(c){m+=x[c]/g.length});var f={},h;Object.keys(PIRAMIDI).forEach(function(p){f[PIRAMIDI[p].c]=media(W.leghe[PIRAMIDI[p].serie[0]].teams.map(E.forza))});g.forEach(function(c){if(f[c]===undefined)f[c]=media(W.eu.est[c].map(E.forza))});
+  h=media(g.map(function(c){return f[c]}));g.forEach(function(c){a+=(f[c]-h)*x[c];b+=(f[c]-h)*(f[c]-h)});var su=0,giu=0;
+  g.forEach(function(c){x[c]-=Math.max(TRA.MIN,m+(b?a/b:0)*(f[c]-h));if(x[c]>0)su+=x[c];else giu-=x[c]}); /* attesa minima MIN: chi non supera turni non guadagna mai, e un turno ogni tanto non basta */
+  g.forEach(function(c){x[c]*=su&&giu?(su+giu)/2/(x[c]>0?su:giu):0}); /* tanto sale chi sale, tanto scende chi scende */ /* turni in più o in meno dell'attesa: somma zero */
+  Object.keys(T).concat(g).forEach(function(c){if(o[c]===undefined){o[c]=-(T[c]||0);T[c]=Math.max(-TRA.MAX,Math.min(TRA.MAX,TRA.TIENE*(T[c]||0)+(x[c]===undefined?0:TRA.K*x[c])));z+=T[c]}});
+  for(var c in o){if(x[c]!==undefined)T[c]-=z/g.length;T[c]=Math.round(1000*T[c])/1000;o[c]+=T[c]}
+  R.g=g;return R;
+}
+function deriva(W,ond,tra){
   var D=W.der=W.der||{},c=Object.keys(PIRAMIDI).map(function(p){return PIRAMIDI[p].c}).concat(W.eu?Object.keys(W.eu.est):[]),o={},m=0;
   c.forEach(function(k){var d=D[k]||[0,0],r=gen(W,k,"deriva"),z=W.eu&&W.eu.naz[k],x=E.gauss(r),y=E.gauss(r);
-    if(z&&W.anno>=4){var a=media(z.slice(0,4));if(a>0)y=Math.max(-2,Math.min(2,(z[4]-a)/Math.max(3,.3*a)))}
+    if(z&&W.anno>=4&&!(tra&&tra.g.indexOf(k)>=0)){ /* per le piccole i risultati contano già nel traino */var a=media(z.slice(0,4));if(a>0)y=Math.max(-2,Math.min(2,(z[4]-a)/Math.max(3,.3*a)))}
     var v=DER.SPINTA*d[1]+DER.SD*Math.SQRT1_2*(x+y);D[k]=[d[0],v];o[k]=v-DER.TORNA*d[0]+(ond&&ond.paese[k]||0);m+=o[k]/c.length});
   c.forEach(function(k){var u=Math.max(-DER.MAX,Math.min(DER.MAX,D[k][0]+o[k]-m));o[k]=u-D[k][0];D[k]=[Math.round(1000*u)/1000,Math.round(1000*D[k][1])/1000]});
   return o;
@@ -1822,7 +1838,7 @@ function tetto(t){var f=E.forza(t),b=t.blas;if(f>TETTO[0])E.sposta(t,sotto(f)-f)
 /* passa all'annata successiva: scambi tra le serie, evoluzione delle forze, livello dei paesi che si sposta piano */
 function prossima(W,LEGHE){
   if(!W.fine)return false;
-  var F=W.fine,A=Coppe.fine(W,LEGHE),ond=onde(W),der=deriva(W,ond);
+  var F=W.fine,A=Coppe.fine(W,LEGHE),ond=onde(W),tra=traino(W),der=deriva(W,ond,tra);Object.keys(tra.d).forEach(function(c){der[c]=(der[c]||0)+tra.d[c]});
   if(W.eu)Object.keys(W.eu.est).forEach(function(c){W.eu.est[c].forEach(function(t){E.sposta(t,der[c])})});
   var sor={};Object.keys(W.leghe).forEach(function(id){var T=W.leghe[id].teams,P=[],z;classifica(W,LEGHE,id).forEach(function(x){P[x.i]=x.pt});z=E.sorpresa(T.map(E.forza),P);T.forEach(function(t,i){sor[t.n]=z[i]})});
   Object.keys(PIRAMIDI).forEach(function(p){
@@ -1857,7 +1873,7 @@ function controlla(W,LEGHE){
     for(var i=0;i<ids.length;i++){var l=W.leghe[ids[i]],n=LEGHE[ids[i]].teams.length;
       if(l.teams.length!==n||!l.teams.every(sq)||!int(l.played)||l.cal.length!==E.giornate(n,LEGHE[ids[i]].formula)||(l.gr!==undefined&&(l.gr.length!==n||!l.gr.every(function(x){return int(x)&&x<4})))||l.played>l.cal.length||l.sett.length!==l.cal.length||!l.sett.every(int))return "lega "+ids[i]+" non valida";
       for(var g=0;g<l.cal.length;g++)if((l.cal[g].length!==n/2&&(!LEGHE[ids[i]].formula||l.cal[g].length>n/2||!l.cal[g].length&&g<=l.played))||!l.cal[g].every(function(m){return int(m.h)&&int(m.a)&&m.h<n&&m.a<n&&(g>=l.played||int(m.gh)&&int(m.ga))}))return "calendario "+ids[i]+" non valido";}
-    if(W.der!==undefined&&!(W.der&&Object.keys(W.der).every(function(c){return Array.isArray(W.der[c])&&W.der[c].length===2&&W.der[c].every(num)}))||W.reali!==undefined&&W.reali!==1)return "dati generali non validi";
+    if(W.der!==undefined&&!(W.der&&Object.keys(W.der).every(function(c){return Array.isArray(W.der[c])&&W.der[c].length===2&&W.der[c].every(num)}))||W.tra!==undefined&&!(W.tra&&typeof W.tra==="object"&&Object.keys(W.tra).every(function(c){return num(W.tra[c])&&Math.abs(W.tra[c])<40}))||W.reali!==undefined&&W.reali!==1)return "dati generali non validi";
     for(var p in PIRAMIDI)if(!num(W.rif[p])||!W.fuori[p].every(sq))return "squadre fuori dalle serie non valide";
     if(!W.albo.every(function(a){return int(a.anno)&&ids.every(function(id){var c=a.c[id];return c===undefined||typeof c[0]==="string"&&int(c[1])&&typeof c[2]==="string"&&int(c[3])})}))return "albo d'oro non valido";
     if(W.sp!==undefined){var spe=Sp.controlla(W,Coppe.indice(W));if(spe)return spe}
