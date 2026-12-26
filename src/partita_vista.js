@@ -282,7 +282,9 @@ function nomeCorto(n,tutti){var i=n.indexOf(" "),k=n.slice(i);return i<1?esc(n):
 /* schieramento di chi è in campo al minuto m, per reparti: "4-4-2" */
 function schieramento(P,m){var k={D:0,C:0,A:0};P.g.forEach(function(x){if(x.da<=m+1e-6&&(x.a===null||x.a>m+1e-6)&&k[x.r]!==undefined)k[x.r]++});return k}
 function mod(k){return k.D+"-"+k.C+"-"+k.A}
-var LATI={S:"sinistra",C:"centro",D:"destra",s:"centro-sinistra",d:"centro-destra"},RUO={P:["G","portiere"],D:["D","difensore"],C:["M","centrocampista"],A:["A","attaccante"]};
+/* nome del modulo al minuto m; in dieci, o senza un modulo che corrisponda, gli uomini per reparto */
+function nomeModulo(P,m){var q=mod(schieramento(P,m)),l=(P.moduli||[]).filter(function(x){return x[0]<=m+1e-6}).pop();return l&&l[2]===q?l[1]:q}
+var LATI={S:"sinistra",C:"centro",D:"destra",s:"centro-sinistra",d:"centro-destra"},TIPO={t:"trequartista",m:"mediano",q:"quinto a sinistra",Q:"quinto a destra",e:"esterno alto a sinistra",E:"esterno alto a destra"},RUO={P:["G","portiere"],D:["D","difensore"],C:["M","centrocampista"],A:["A","attaccante"]};
 function squadra(D,c,m){
   var P=D.pag[c];if(!P)return '<h3>'+Stemmi.di(nomeDi(D,c),"p")+esc(nomeDi(D,c))+'</h3><p class="nota">Di questo club non si conoscono i giocatori.</p>';
   var h="",dentro=P.g.filter(function(x){return !x.per||x.da<=m+1e-6}),usati={},tutti=P.g.concat(P.p).map(function(x){return x.n});
@@ -305,7 +307,7 @@ function squadra(D,c,m){
   }
   "PDCA".split("").forEach(function(r){dentro.forEach(function(x){if(!x.per&&x.r===r)riga(x,false)})});dentro.forEach(function(x){riga(x,!!x.per)});
   var pan=P.g.filter(function(x){return x.per&&x.da>m+1e-6}).concat(P.p).sort(function(a,b){return "PDCA".indexOf(a.r)-"PDCA".indexOf(b.r)});
-  return '<h3>'+Stemmi.di(nomeDi(D,c),"p")+'<span>'+esc(nomeDi(D,c))+'</span><small>'+(c===D.mia&&D.restano!==undefined?D.restano+(D.restano===1?" cambio · ":" cambi · "):"")+mod(schieramento(P,m))+'</small></h3><div role="list" aria-label="Giocatori di '+esc(nomeDi(D,c))+'">'+h+'</div>'
+  return '<h3>'+Stemmi.di(nomeDi(D,c),"p")+'<span>'+esc(nomeDi(D,c))+'</span><small>'+(c===D.mia&&D.restano!==undefined?D.restano+(D.restano===1?" cambio · ":" cambi · "):"")+nomeModulo(P,m)+'</small></h3><div role="list" aria-label="Giocatori di '+esc(nomeDi(D,c))+'">'+h+'</div>'
     +(pan.length?'<details class="pnc"'+(panAperta?" open":"")+'><summary>Panchina ('+pan.length+')</summary>'+pan.map(function(x){return esc(x.n)+" ("+RUO[x.r][0]+")"}).join(", ")+'</details>':"");
 }
 function pagelle(D,m){var s=sqVista||D.mia;return ["h","a"].map(function(c){return '<div data-lato="'+c+'" class="'+c+(c===s?" vista":"")+'">'+squadra(D,c,m)+'</div>'}).join("")}
@@ -443,8 +445,8 @@ function mostra(box,D,Az){
     if(fuoco){var b=P.scelte.querySelector(".primary,.salta");if(b)b.focus({preventScroll:true})}
   }
   /* un giocatore nella finestra dei cambi: ruoli e lati suoi, posto in cui gioca, avviso se non è il suo, valore in quel posto */
-  function posto(x){return x.p==="P"?"in porta":"da "+RUO[x.p][1]+", "+LATI[x.lp]}
-  function avviso(x){var t={due:["me","2º ruolo"],lato:["me","fuori lato"],fuori:["no","fuori ruolo"]}[x.come];return t?'<em class="'+t[0]+'">'+t[1]+(x.meno?", perde "+x.meno:"")+'</em>':'<em>nel suo ruolo</em>'}
+  function posto(x){return x.p==="P"?"in porta":"da "+(TIPO[x.lp]||RUO[x.p][1]+", "+LATI[x.lp])}
+  function avviso(x){var t={due:["me","2º ruolo"],lato:["me","fuori lato"],adatta:["me","adattato"],fuori:["no","fuori ruolo"]}[x.come];return t?'<em class="'+t[0]+'">'+t[1]+(x.meno?", perde "+x.meno:"")+'</em>':'<em>nel suo ruolo</em>'}
   function uomo(k,x){var t={entra:["su","Entra","Giocherà "],esce:["giu","Esce","Gioca "],resta:["cambio","Si sposta","Giocherà "]}[k];
     return '<div class="uomo '+k+'"><span class="tit">'+ico(t[0])+t[1]+'</span><b class="nu">'+esc(x.n)+'</b><span class="si">'+Az.sigle(x)+'</span><span class="do">'+t[2]+posto(x)+'</span>'+avviso(x)+(x.cond===undefined?"":'<span class="do">Condizione '+x.cond+'</span>')+'<span class="va">Valore<strong>'+x.v+'</strong></span></div>'}
   function scarto(d,con){return d?'<b class="'+(d>0?"piu":"men")+'">'+Math.abs(d)+(Math.abs(d)===1?" punto":" punti")+(d>0?" in più":" in meno")+'</b>'+con:"Stesso valore"+con}

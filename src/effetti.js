@@ -21,11 +21,11 @@ function lista(q){
   function tir(k,m,s){return tira(G&&G(k),m,s)}
   function on(t,su,tiene,cala,resta,a,d){if(a||d)o.push({t:t,su:su,tiene:tiene,cala:cala,resta:resta,a:a,d:d})}
   /* chi entra, e chi lascia il campo */
-  var E=S.u.filter(function(x){return x[4]}).map(function(x){return {e:x[0],p:x[1],t:x[3],g:x[4]}}).sort(function(x,y){return x.t-y.t}),posto={};
-  S.t.concat(S.u).forEach(function(x){posto[x[0]]=x[1]});
+  var E=S.u.filter(function(x){return x[4]}).map(function(x){return {e:x[0],p:x[1],t:x[3],g:x[4]}}).sort(function(x,y){return x.t-y.t}),posto={},bene={};
+  S.t.concat(S.u).forEach(function(x){posto[x[0]]=x[1]});S.t.forEach(function(x){if(Rosa.tipo(x[1],x[3])&&Rosa.come(I[x[0]],x[1],x[3])==="")bene[x[0]]=1}); /* perfetto in un posto specializzato: non è fuori ruolo */
   E.forEach(function(x){
     var g=I[x.g],e=I[x.e],p=posto[x.g]||x.p,d=q.scarto(x.t),k=x.g+"/"+x.e+"/"+x.t;if(p==="P")return;
-    var m=.018*(g.a[CRT]-11)+(x.t<.44?-.16:0)+(q.fine-x.t<.1?-.1:0)+(d<0?.07:d>=2?.03:0)+(Rosa.condizione(g)<85?-.1:0)+(g.r!==p?-.1:0)+(L.tieni&&x.t>=.78?.05:0)-((L.cresci||[]).indexOf(x.g)>=0?.05:0),
+    var m=.018*(g.a[CRT]-11)+(x.t<.44?-.16:0)+(q.fine-x.t<.1?-.1:0)+(d<0?.07:d>=2?.03:0)+(Rosa.condizione(g)<85?-.1:0)+(g.r!==p&&!bene[x.g]?-.1:0)+(L.tieni&&x.t>=.78?.05:0)-((L.cresci||[]).indexOf(x.g)>=0?.05:0),
       v=tir("entra"+k,m,2.8*(g.eta<=21?1.6:g.eta<=23?1.3:g.eta>=31?.7:1)*((L.cresci||[]).indexOf(x.g)>=0?1.2:1));
     on(x.t,.01,.18,.15,.3,v*Rosa.PA[p]/11/.3,v*Rosa.PD[p]/11/.3);
     if(e.a[CRT]>=15&&q.fine-x.t>.1){v=tir("guida"+k,-.13,.8);on(x.t,.03,.2,.2,.4,.4*v,v)}

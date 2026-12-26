@@ -81,13 +81,14 @@ function dopo(g,c,n){var q={},k;for(k in g)q[k]=g[k];delete q.i;q.c=Math.max(0,M
 /* ---- mosse possibili ----
    {l: [{i, g, p, m}], S: squadra dopo}: i = posto di chi esce, g = chi entra (assente: si sposta chi c'è), p = reparto, m = modulo nuovo */
 function conti(S){var k={D:0,C:0,A:0};S.t.forEach(function(x){if(x[1]!=="P")k[x[1]]++});return k}
-function sa(o,g,p){return g.r===p||g.r2===p&&o.linee.posto!=="mai"||o.linee.posto==="si"&&g.r!=="P"}
+/* l = codice del posto, se si sa: nei posti specializzati chi è perfetto conta come nel suo ruolo */
+function sa(o,g,p,l){if(l&&Rosa.tipo(p,l)){var c=Rosa.come(g,p,l);if(c===""||c==="lato"||c==="adatta"&&o.linee.posto!=="mai")return true}return g.r===p||g.r2===p&&o.linee.posto!=="mai"||o.linee.posto==="si"&&g.r!=="P"}
 function puo(o,S,x){return x[1]!=="P"&&!(x[2]>0)} /* chi è entrato non esce, il portiere solo per infortunio o rosso */
 /* livello di oggi di g in quel posto */
 function lv(o,g,p,l){return Rosa.oggi(g,p,l)}
 function uomoPerUomo(o){
   var c=[];o.S.t.forEach(function(x,i){if(!puo(o,o.S,x))return;var g=o.I[x[0]],v=lv(o,g,x[1],x[3])-o.fiato(g,x[2],o.fine);
-    o.B.forEach(function(b){if(sa(o,b,x[1])&&lv(o,b,x[1],x[3])>v-Math.max(o.linee.posto==="si"?4:1,(giovane(o,b)||{p:0}).p))c.push([{i:i,g:b,p:x[1]}])})}); /* chi resterebbe sotto anche al 90' non si guarda */
+    o.B.forEach(function(b){if(sa(o,b,x[1],x[3])&&lv(o,b,x[1],x[3])>v-Math.max(o.linee.posto==="si"?4:1,(giovane(o,b)||{p:0}).p))c.push([{i:i,g:b,p:x[1]}])})}); /* chi resterebbe sotto anche al 90' non si guarda */
   return c;
 }
 /* passaggi a un altro modulo con uno o due uomini, nel verso dell'atteggiamento */
@@ -96,15 +97,16 @@ function diModulo(o){
   o.mete.forEach(function(m){
     var su=[],giu=[];["D","C","A"].forEach(function(r){for(var j=K[r];j<M[m][r];j++)su.push(r);for(j=M[m][r];j<K[r];j++)giu.push(r)});
     if(!giu.length||giu.length>2)return;if(o.att==="o"){su.reverse();giu.reverse()}if(n<10)su=su.slice(0,giu.length);if(su.length!==giu.length||S.r<0)return;if(o.att==="o"&&(su.indexOf("D")>=0||giu.indexOf("A")>=0))return; /* per attaccare: mai un difensore in più o una punta in meno, nemmeno in dieci */
-    var passi=giu.map(function(da,j){return uno(da,su[j])});
+    var passi=giu.map(function(da,j){return uno(da,su[j],m)});
     if(passi.length===1)passi[0].forEach(function(x){c.push([con(x,m)])});
     else passi[0].slice(0,4).forEach(function(x){passi[1].slice(0,4).forEach(function(y){if(x.i===y.i||x.g&&x.g===y.g)return;if(x.g||y.g)c.push([con(x),con(y,m)])})});
   });
   function con(x,m){var y={i:x.i,p:x.p};if(x.g)y.g=x.g;if(m)y.m=m;return y}
+  function nel(g,m,p){return Rosa.POSTI[m].reduce(function(b,x){return x.p===p?Math.max(b,lv(o,g,p,x.l)):b},-1e9)}
   /* chi passa il posto da un reparto all'altro: i migliori scambi */
-  function uno(da,a){var l=[];S.t.forEach(function(x,i){if(x[1]!==da)return;var g=o.I[x[0]],q=lv(o,g,da,x[3])-o.fiato(g,x[2],o.t);
-      if(puo(o,S,x)&&S.r>0)o.B.forEach(function(b){if(sa(o,b,a))l.push({i:i,g:b,p:a,v:lv(o,b,a,x[3])-q})});
-      if(sa(o,g,a))l.push({i:i,p:a,v:lv(o,g,a,x[3])-o.fiato(g,x[2],o.t)-q})});
+  function uno(da,a,m){var l=[];S.t.forEach(function(x,i){if(x[1]!==da)return;var g=o.I[x[0]],q=lv(o,g,da,x[3])-o.fiato(g,x[2],o.t);
+      if(puo(o,S,x)&&S.r>0)o.B.forEach(function(b){if(sa(o,b,a))l.push({i:i,g:b,p:a,v:nel(b,m,a)-q})});
+      if(sa(o,g,a))l.push({i:i,p:a,v:nel(g,m,a)-o.fiato(g,x[2],o.t)-q})});
     return l.sort(function(x,y){return y.v-x.v}).slice(0,8)}
   return c;
 }
@@ -135,7 +137,7 @@ function linee(o,l){
     if((L.cresci||[]).indexOf(g.id)>=0&&!rim)b-=PESI.cresci; /* chi deve crescere resta in campo */
     if(L.riposo&&Math.abs(D)>=2&&tardi)b+=PESI.scarto*(1+Math.max(0,Math.min(2,(g.v-o.medio)/5)))+.6*Rosa.rischio(g);
     if((rim||tie)&&x.p===y[1])b+=PESI.finale*Math.max(-1,Math.min(1,(rim?1:-1)*(Rosa.taglio(x.g,x.p)-Rosa.taglio(g,x.p))/12));
-    if(L.posto==="si"&&x.p!==x.g.r&&x.p!==x.g.r2&&o.fiato(g,y[2],o.t)>=2)b+=PESI.adatta;
+    if(L.posto==="si"&&x.p!==x.g.r&&x.p!==x.g.r2&&!Rosa.sa(x.g,x.p,y[3])&&o.fiato(g,y[2],o.t)>=2)b+=PESI.adatta;
     if(rim)b+=.003}
   return b;
 }

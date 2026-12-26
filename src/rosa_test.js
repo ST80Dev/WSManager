@@ -75,7 +75,7 @@ if(vuoi("4")){console.log("== 3 bis. Secondo reparto, lati e moduli, 322 squadre
  esito(Math.max(...due)<-.99&&Math.min(...due)>-4.01&&Math.max(...no)<=-7.99,`fuori reparto: ${mean(due).toFixed(1)} punti con il secondo reparto, ${mean(no).toFixed(1)} senza`);
  let peggio=0,mis=0,tot=0;const gu=[];for(const r of rs){const f0=R.forzaDa(R.migliorFormazione(r)),v0=(f0.attAbs+f0.difAbs)/2;for(const m of M){const f=R.migliorFormazione(r,m);tot+=11;mis+=f.t.filter(x=>x.p!==x.g.r&&x.p!==x.g.r2).length;if(f.t.length!==11)peggio++;if(m!==r.modulo){const x=R.forzaDa(f);gu.push((x.attAbs+x.difAbs)/2-v0)}}}
  console.log(`      altro modulo, ad affiatamento pieno: ${mean(gu).toFixed(2)} punti interni in media (dev. ${sd(gu).toFixed(1)}); uomini in un reparto non loro ${(100*mis/tot).toFixed(1)}%`);
- esito(!peggio&&mis/tot<.02&&Math.abs(mean(gu))<1,"ogni squadra può giocare tutti e sei i moduli con uomini del reparto");
+ esito(!peggio&&mis/tot<.02&&Math.abs(mean(gu))<1,"ogni squadra può giocare tutti i moduli con uomini del reparto");
 console.log("== 4. Assenze, turnover, modulo e fuori ruolo (perdita di forza complessiva in punti interni, Serie A)");
 {const best=[],ris=[],deb=[],mod=[],fr=[],crossGain=[],maxG=[];const rng=E.mulberry32(5);
  for(let s=0;s<20;s++)for(const t of A.teams){const r=rosaDi(t,A,s),F0=E.forza(R.forzaDa(R.migliorFormazione(r))),xi=R.migliorFormazione(r).t.map(x=>x.g);

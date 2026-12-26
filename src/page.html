@@ -1141,7 +1141,7 @@ function merTras(b,rifai){
 }
 /* che cosa manca all'affiatamento pieno */
 function perche(a){
-  var l=[];if(a.modulo)l.push("modulo poco provato, migliora giocandolo");if(a.ruolo)l.push(a.ruolo+" fuori ruolo");if(a.secondo)l.push(a.secondo+" nel secondo ruolo");if(a.lato)l.push(a.lato+" sul lato sbagliato");
+  var l=[];if(a.modulo)l.push("modulo poco provato, migliora giocandolo");if(a.ruolo)l.push(a.ruolo+" fuori ruolo");if(a.secondo)l.push(a.secondo+" nel secondo ruolo");if(a.lato)l.push(a.lato+" sul lato sbagliato");if(a.adatta)l.push(a.adatta+(a.adatta===1?" adattato":" adattati"));
   return l.length?'<p style="font-size:13.5px;color:var(--muted)">Cosa toglie affiatamento: '+l.join(", ")+'.</p>':"";
 }
 function carFormazione(c){
@@ -1155,7 +1155,7 @@ function carFormazione(c){
   function puo(g){return g.abile&&(!ps||(g.r==="P")===(ps==="P"))}
   var fuori=Q.g.filter(function(g){return !t.some(function(x){return x.id===g.id})}).sort(function(a,b){var x=puo(a),y=puo(b);return x!==y?(x?-1:1):ps?vale(b,ps,pl)-vale(a,ps,pl):"PDCA".indexOf(a.r)-"PDCA".indexOf(b.r)||b.v-a.v});
   var manca=(Q.scelta||[]).filter(function(id){return I[id]&&!I[id].abile}).map(function(id){return I[id].n});
-  var guida=panSel?"Scelto "+esc(I[panSel].n)+": tocca chi esce.":ps?"Scelto "+esc(I[t[postoSel].id].n)+": tocca chi entra.":"";
+  var guida=panSel?"Scelto "+esc(I[panSel].n)+": tocca chi esce.":ps?"Scelto "+esc(I[t[postoSel].id].n)+(Formazione.TIPO[pl]?", "+Formazione.TIPO[pl]:"")+": tocca chi entra.":"";
   /* riga dell'elenco: x = posto nell'undici, assente per le riserve; i = indice del posto */
   function rigaF(g,x,i){
     var sel=x?i===postoSel:g.id===panSel,si=x?!panSel||(I[panSel].r==="P")===(x.p==="P"):puo(g),v=x?x.v:vale(g,ps,pl),q=g.porta;
@@ -1164,8 +1164,8 @@ function carFormazione(c){
   function gru(n){return '<tr class="gru"><th colspan="9" scope="colgroup">'+n+'</th></tr>'}
   c.innerHTML='<div class="fcols" style="margin-top:14px"><section class="card"><h2>Formazione'+(P?" · "+(P.eu?P.eu.slot?"spareggi":"coppa":"campionato")+", settimana "+P.sett:"")+'</h2><p>'+(mia?"Undici tuo":Q.mano?"Modulo tuo, uomini dello staff":"Undici dello staff")+' · valore medio <b>'+fmt(mediaUndici(Q))+'</b> · affiatamento <b>'+Q.aff.v+'%</b></p>'+perche(Q.aff)
     +(manca.length?'<p style="color:var(--rel)">Indisponibili: '+manca.map(esc).join(", ")+'.</p>':'')
-    +'<div class="moduli" role="group" aria-label="Modulo">'+Q.moduli.map(function(m){return '<button data-mo="'+m+'" aria-pressed="'+(m===Q.modulo)+'">'+m+'</button>'}).join("")+'</div>'
-    +Formazione.campo(t,I,postoSel,S)
+    +'<div class="moduli" role="group" aria-label="Modulo">'+Q.moduli.slice().sort().map(function(m){return '<button data-mo="'+m+'" aria-pressed="'+(m===Q.modulo)+'">'+m+'</button>'}).join("")+'</div>'
+    +Formazione.campo(t,I,postoSel,S,Q.modulo)
     +'<p role="status" style="font-size:13px;color:var(--muted);min-height:1.5em">'+(erroreF?'<b style="color:var(--rel)">'+esc(erroreF.charAt(0).toUpperCase()+erroreF.slice(1))+'.</b> ':'')+guida+'</p>'
     +(Q.mano?'<div class="rowact"><button id="fStaff">Lascia decidere allo staff</button></div>':'')+'</section>'
     +'<section class="card"><h2>Tutti i giocatori</h2>'+(guida?'<p class="fguida">'+guida+'</p>':'')+'<div class="tablebox"><table class="ros fros"><thead><tr><th title="Ruoli e lati">Ruolo</th><th class="l">Giocatore</th><th title="Valore di oggi'+(ps?" nel posto scelto":"")+'">Val</th><th title="Condizione">Co<span class="lu">nd</span></th><th>Età</th><th title="Presenze con voto in questa stagione">Pr<span class="lu">es</span></th><th title="Media voto">Voto</th><th title="Gol; per i portieri i gol subiti">Gol</th><th title="Assist">As<span class="lu">s</span></th></tr></thead><tbody>'
