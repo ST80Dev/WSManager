@@ -1,6 +1,6 @@
 # Posti specializzati e moduli nuovi: studio (26 dicembre 2026)
 
-> **Fatti i primi quattro** (scelta dell'utente, 26 dicembre 2026): 3-4-1-2, 4-2-3-1, 4-3-1-2, 3-4-2-1. Gli altri no; niente quinti nei moduli classici; il computer sceglie secondo la rosa. Regole in vigore in `docs/ROSE.md` § 3 bis; il resto di questo file, dopo l'esito, è lo studio di partenza.
+> **Fatti i primi quattro** (scelta dell'utente, 26 dicembre 2026): 3-4-1-2, 4-2-3-1, 4-3-1-2, 3-4-2-1. Gli altri no; quinti anche nel 3-5-2 (chiesto subito dopo), non in 3-4-3 e 5-3-2; il computer sceglie secondo la rosa. Regole in vigore in `docs/ROSE.md` § 3 bis; il resto di questo file, dopo l'esito, è lo studio di partenza.
 > Contiene misure di equilibrio: all'utente si parla di posti e moduli, non di quanto pesano sulla partita.
 
 ## Esito nel gioco
@@ -9,10 +9,10 @@ Perdite di chi si adatta: trequartista C 2, A 3; mediano C 1, D 3; quinto 1,2; e
 
 | | 4-4-2 | 4-3-3 | 3-5-2 | 4-5-1 | 5-3-2 | 3-4-3 | 4-2-3-1 | 4-3-1-2 | 3-4-1-2 | 3-4-2-1 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| inventate | 3,5% | 8% | 11% | 23% | 15,5% | 18,5% | 9% | 2% | 0,5% | 9% |
-| reali | 0,6% | 31% | 2,5% | 11% | 20% | 7% | 6% | 2,5% | 2% | 18% |
+| inventate | 4% | 9% | 2% | 28% | 15% | 22% | 9% | 3% | 0,6% | 7,5% |
+| reali | 0,6% | 30% | 4% | 11% | 20% | 7,5% | 6% | 2,5% | 0% | 18% |
 
-Nessuno domina. 3-4-1-2 e 4-3-1-2 convengono di rado: servono gli uomini giusti in più posti insieme. Restano da fare: moduli veri dei club reali (tutti ancora sui sei classici) e, se servirà, i mediani veri senza il doppio reparto.
+Misure con i quinti anche nel 3-5-2. Nessuno domina. Con i quinti il 3-5-2 è il migliore più di rado nelle rose inventate (prima 10,5%) e un po' più spesso nelle reali (prima 2,5%); le undici squadre reali che lo giocano restano in media alla forza di prima (+0,1 punti interni). 3-4-1-2 e 4-3-1-2 convengono di rado: servono gli uomini giusti in più posti insieme. Restano da fare: moduli veri dei club reali (tutti ancora sui sei classici) e, se servirà, i mediani veri senza il doppio reparto.
 
 ## Idea
 

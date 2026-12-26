@@ -63,7 +63,7 @@ var MODULI={"4-4-2":{P:1,D:4,C:4,A:2},"4-3-3":{P:1,D:4,C:3,A:3},"3-5-2":{P:1,D:3
   "4-2-3-1":{P:1,D:4,C:3,A:3},"4-3-1-2":{P:1,D:4,C:4,A:2},"3-4-1-2":{P:1,D:3,C:5,A:2},"3-4-2-1":{P:1,D:3,C:4,A:3}}; /* le varianti hanno gli stessi reparti di un modulo classico (BASE) */
 var BASE={"4-2-3-1":"4-3-3","4-3-1-2":"4-4-2","3-4-1-2":"3-5-2","3-4-2-1":"3-4-3"};
 /* posti di ogni modulo, da sinistra a destra: lati S, C, D per reparto */
-var LATI={"4-4-2":{D:"SCCD",C:"SCCD",A:"CC"},"4-3-3":{D:"SCCD",C:"CCC",A:"SCD"},"3-5-2":{D:"CCC",C:"SCCCD",A:"CC"},"4-5-1":{D:"SCCD",C:"SCCCD",A:"C"},"5-3-2":{D:"SCCCD",C:"CCC",A:"CC"},"3-4-3":{D:"CCC",C:"SCCD",A:"SCD"},
+var LATI={"4-4-2":{D:"SCCD",C:"SCCD",A:"CC"},"4-3-3":{D:"SCCD",C:"CCC",A:"SCD"},"3-5-2":{D:"CCC",C:"qCCCQ",A:"CC"},"4-5-1":{D:"SCCD",C:"SCCCD",A:"C"},"5-3-2":{D:"SCCCD",C:"CCC",A:"CC"},"3-4-3":{D:"CCC",C:"SCCD",A:"SCD"},
   "4-2-3-1":{D:"SCCD",C:"mmt",A:"eCE"},"4-3-1-2":{D:"SCCD",C:"CmCt",A:"CC"},"3-4-1-2":{D:"CCC",C:"qCCQt",A:"CC"},"3-4-2-1":{D:"CCC",C:"qCCQ",A:"tCt"}};
 /* posti specializzati (26 dicembre 2026, chiesti dall'utente; docs/MODULI.md): t trequartista, m mediano, q e Q quinto a sinistra e a destra, e ed E esterno alto.
    p = reparti in cui il posto esiste, r = i due reparti che servono: chi li ha tutti e due è perfetto e non perde nulla. x = punti persi da chi ne ha uno solo. l = lato */
@@ -90,7 +90,7 @@ var MISTI=.26, DUE_LATI=.33, TRE_LATI=.035; /* quanti hanno un secondo reparto; 
 var FUORI={due:[4,1],vicino:8,lontano:16,lato:1.5}; /* secondo reparto: tra -4 e -1; reparto vicino: almeno -8; lontano: almeno -16; ogni lato di distanza: -1,5 */
 /* indole del modulo: punti interni in più in attacco e in meno in difesa. NORMA toglie l'effetto del solo conteggio degli uomini sulla media (misurato su 2.958 rose con la curva dei valori, facendo giocare a ognuna tutti i moduli) */
 var INDOLE={"4-4-2":0,"4-3-3":1.5,"3-5-2":.5,"4-5-1":-1.5,"5-3-2":-2,"3-4-3":2.5,"4-2-3-1":1,"4-3-1-2":.25,"3-4-1-2":.75,"3-4-2-1":2};
-var NORMA={"4-4-2":[.30,-.19],"4-3-3":[-.70,.96],"3-5-2":[.23,-.37],"4-5-1":[.74,-1.18],"5-3-2":[.04,0],"3-4-3":[-.61,.77],
+var NORMA={"4-4-2":[.30,-.19],"4-3-3":[-.70,.96],"3-5-2":[-1.20,1.47],"4-5-1":[.74,-1.18],"5-3-2":[.04,0],"3-4-3":[-.61,.77],
   "4-2-3-1":[-.83,1.18],"4-3-1-2":[.03,.25],"3-4-1-2":[-.90,1.24],"3-4-2-1":[-2.27,2.68]};
 
 /* ---- utilità ---- */
