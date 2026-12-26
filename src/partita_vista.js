@@ -512,11 +512,11 @@ function mostra(box,D,Az){
   /* tempo minimo di lettura di una riga di passaggio (chiesto dall'utente): finché non è passato niente la sostituisce, e se serve l'orologio aspetta */
   function lettura(t){return Math.max(2200,1000+50*t.replace(/<[^>]*>/g,"").length)}
   letto=detto?lettura(detto.t):0; /* ai rigori finali la barra è vuota */
-  /* tempo di una battuta: lettura comoda (50 ms a lettera), un respiro in più prima dell'esito; l'esito resta quasi due secondi più delle altre battute, e ancora di più se subito dopo c'è un'altra azione: i suoni non si accavallano */
+  /* tempo di una battuta: lettura comoda (50 ms a lettera), un respiro in più prima dell'esito; l'esito resta circa 4 secondi (chiesto dall'utente), contando il tempo che passa prima della riga nuova; un po' di più se subito dopo c'è un'altra azione */
   function durataB(x,i){
     if(lungo)return 2000;var l=50*x.passi[i].replace(/<[^>]*>/g,"").length,n=x.passi.length;
     if(i<n-1)return 900+l+(i===n-2?700:0);
-    return 3700+l+(coda.some(function(y){return y.passi&&y.m-x.m<7})?2000:0);
+    return Math.max(2800,Math.min(3700,1300+.8*l))+(coda.some(function(y){return y.passi&&y.m-x.m<7})?300:0);
   }
   function battuta(){
     /* nei rigori prima il fallo, poi il fischio, e l'attesa del pubblico comincia dopo il fischio */
