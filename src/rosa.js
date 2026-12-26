@@ -71,9 +71,9 @@ var VICINO={D:["C"],C:["D","A"],A:["C"]};
 var MISTI=.26, DUE_LATI=.33, TRE_LATI=.035; /* quanti hanno un secondo reparto; quanti coprono un lato vicino, o tutti e tre */
 /* fuori posizione, in punti di livello rispetto al proprio ruolo */
 var FUORI={due:[4,1],vicino:8,lontano:16,lato:1.5}; /* secondo reparto: tra -4 e -1; reparto vicino: almeno -8; lontano: almeno -16; ogni lato di distanza: -1,5 */
-/* indole del modulo: punti interni in più in attacco e in meno in difesa. NORMA toglie l'effetto del solo conteggio degli uomini sulla media (misurato su 1.248 rose con la curva dei valori, facendo giocare a ognuna tutti i moduli) */
+/* indole del modulo: punti interni in più in attacco e in meno in difesa. NORMA toglie l'effetto del solo conteggio degli uomini sulla media (misurato su 2.958 rose con la curva dei valori, facendo giocare a ognuna tutti i moduli) */
 var INDOLE={"4-4-2":0,"4-3-3":1.5,"3-5-2":.5,"4-5-1":-1.5,"5-3-2":-2,"3-4-3":2.5};
-var NORMA={"4-4-2":[.37,-.23],"4-3-3":[-.70,.98],"3-5-2":[.24,-.36],"4-5-1":[.57,-1.16],"5-3-2":[.22,-.08],"3-4-3":[-.70,.84]};
+var NORMA={"4-4-2":[.30,-.19],"4-3-3":[-.70,.96],"3-5-2":[.23,-.37],"4-5-1":[.74,-1.18],"5-3-2":[.04,0],"3-4-3":[-.61,.77]};
 
 /* ---- utilità ---- */
 function gauss(rng){var u=1-rng(),v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
@@ -100,8 +100,9 @@ function fuoriRuolo(g,p,x,v){
   return (p===g.r2?lim(x-1,v-FUORI.due[0]*z,v-FUORI.due[1]*z):Math.min(x,v-(VICINO[g.r].indexOf(p)>=0?FUORI.vicino:FUORI.lontano)*z))-x;
 }
 /* lati coperti: g.l, il primo è quello naturale. Punti persi a giocare sul lato l.
-   Nei posti di centro-sinistra e centro-destra (s, d) perde solo chi tende dalla parte opposta: 1 punto se copre anche il centro, 2 se no */
-function fuoriLato(g,l,v){var x=lato0(g,l);return x&&x*SC(v===undefined?grezzo(g,g.r):v)}
+   Nei posti di centro-sinistra e centro-destra (s, d) perde solo chi tende dalla parte opposta: 1 punto se copre anche il centro, 2 se no.
+   In attacco (p = "A") s e d dicono solo dove sta l'uomo: le due punte sono tutte e due centrali (dall'utente, 26 dicembre 2026) */
+function fuoriLato(g,l,p,v){var x=lato0(g,p==="A"&&(l==="s"||l==="d")?"C":l);return x&&x*SC(v===undefined?grezzo(g,g.r):v)}
 function lato0(g,l){
   if(!l||!g.l||g.r==="P"||g.l.indexOf(l)>=0)return 0;
   if(l==="s"||l==="d"){var qui=l==="s"?"S":"D",la=l==="s"?"D":"S";return g.l.indexOf(qui)>=0||g.l.indexOf(la)<0?0:g.l.indexOf("C")>=0?1:2}
@@ -109,7 +110,7 @@ function lato0(g,l){
 }
 /* rendimento nel reparto p e, se indicato, sul lato l */
 /* v (facoltativo) = grezzo(g,g.r) già calcolato */
-function valEsatto(g,p,l,v){p=p||g.r;if(v===undefined)v=grezzo(g,g.r);var x=p===g.r?v:grezzo(g,p);return x+fuoriRuolo(g,p,x,v)-fuoriLato(g,l,v)}
+function valEsatto(g,p,l,v){p=p||g.r;if(v===undefined)v=grezzo(g,g.r);var x=p===g.r?v:grezzo(g,p);return x+fuoriRuolo(g,p,x,v)-fuoriLato(g,l,p,v)}
 function valore(g,p){return Math.round(valEsatto(g,p))}
 function aggiorna(g){g.v=valore(g);return g}
 /* giocatore completo: almeno una caratteristica estranea sopra la soglia; a centrocampo, dove non ce ne sono, tutto da 14 in su tranne il Carattere */
@@ -155,7 +156,7 @@ function migliorFormazione(rosa,modulo,assenti,eu){ /* eu = coppa: le squalifich
 function forzaDa(f){
   var ma=0,md=0,sa=0,sd=0,wa=0,wd=0,c=0,n=f.t.length;
   for(var i=0;i<n;i++){
-    var g=f.t[i].g,p=f.t[i].p,o=0,d=0,a=g.a,k=resa(g,p),q=MOR_MAX*((g.m===undefined?50:g.m)-50)/50-calo(g)-(f.t[i].k||0),b=extra(a,p)-fuoriLato(g,f.t[i].l);
+    var g=f.t[i].g,p=f.t[i].p,o=0,d=0,a=g.a,k=resa(g,p),q=MOR_MAX*((g.m===undefined?50:g.m)-50)/50-calo(g)-(f.t[i].k||0),b=extra(a,p)-fuoriLato(g,f.t[i].l,p);
     if(p!==g.r)b+=fuoriRuolo(g,p,grezzo(g,p),grezzo(g,g.r));
     var O=off(p,a);for(var j=0;j<7;j++){o+=O[j]*a[j];d+=DFE[p][j]*a[j]}
     ma+=PA[p]*q;md+=PD[p]*q;sa+=PA[p]*(5*o*k+b);sd+=PD[p]*(5*d*k+b);wa+=PA[p];wd+=PD[p];c+=a[CRT];

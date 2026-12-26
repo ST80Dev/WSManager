@@ -39,7 +39,7 @@ function indice(rosa){
 /* rendimento di oggi nel reparto p sul lato l, spostato un po' verso attacco (v = 1) o difesa (v = -1) */
 function adatto(I,g,p,v,l){
   var x=I[FUORI_ROSA][g.id][p];if(!x)return Rosa.oggi(g,p,l)+(v?.12*v*Rosa.taglio(g,p):0);
-  return x[0]-Rosa.stanchezza(g)-Rosa.fuoriLato(g,l)+.12*v*x[1];
+  return x[0]-Rosa.stanchezza(g)-Rosa.fuoriLato(g,l,p)+.12*v*x[1];
 }
 /* le squalifiche valgono solo in campionato: in coppa (eu = 1) resta fuori solo chi è infortunato */
 function abile(g,eu){return !(g.q>0&&!eu||g.i>0)}
@@ -66,7 +66,7 @@ function affiatamento(rosa,m){return m===rosa.o?100:rosa.k&&rosa.k[m]!==undefine
 /* affiatamento dell'undici f: {v, modulo: punti persi per l'abitudine, ruolo, secondo, lato: quanti uomini fuori posto} */
 function insieme(rosa,f){
   var o={v:0,modulo:Math.round(100-affiatamento(rosa,f.modulo)),ruolo:0,secondo:0,lato:0},g=0;
-  f.t.forEach(function(x){if(x.p!==x.g.r)o[x.p===x.g.r2?"secondo":"ruolo"]++;else if(x.p!=="P"&&x.l&&Rosa.fuoriLato(x.g,x.l)>0)o.lato++});
+  f.t.forEach(function(x){if(x.p!==x.g.r)o[x.p===x.g.r2?"secondo":"ruolo"]++;else if(x.p!=="P"&&x.l&&Rosa.fuoriLato(x.g,x.l,x.p)>0)o.lato++});
   for(var k in FUORI)g+=FUORI[k]*o[k];o.v=Math.max(0,100-o.modulo-g);return o;
 }
 function abitua(rosa,m){
@@ -105,7 +105,7 @@ function squadra(W,n,k,lega,pg,prova,eu){
   if(eu===undefined)eu=k%2?0:1;var vera=rosaGara(W,n),r,i,f;if(!vera)return null;r=JSON.parse(JSON.stringify(vera));for(i=W.pr;i<k;i++)Rosa.riposo(r);if(prova){if(prova.m)r.f={m:prova.m,t:posti(prova.m).map(function(p,i){return prova.t&&prova.t[i]||""})};else delete r.f}
   var y=calcola(r,eu);f=y.f;
   return {n:n,modulo:f.modulo,suo:r.modulo,aff:insieme(r,f),mano:!!r.f,scelta:r.f?r.f.t.slice():null,moduli:Object.keys(Rosa.MODULI),att:Math.round(10*y.x.attAbs)/10,dif:Math.round(10*y.x.difAbs)/10,
-    undici:f.t.map(function(x){return {id:x.g.id,p:x.p,l:x.l,v:Math.round(Rosa.oggi(x.g,x.p,x.l))+scosta(W,x.g),lato:x.p!=="P"&&Rosa.fuoriLato(x.g,x.l)>0,meno:Math.max(0,Math.round(Rosa.oggi(x.g,x.g.r))-Math.round(Rosa.oggi(x.g,x.p,x.l)))}}),
+    undici:f.t.map(function(x){return {id:x.g.id,p:x.p,l:x.l,v:Math.round(Rosa.oggi(x.g,x.p,x.l))+scosta(W,x.g),lato:x.p!=="P"&&Rosa.fuoriLato(x.g,x.l,x.p)>0,meno:Math.max(0,Math.round(Rosa.oggi(x.g,x.g.r))-Math.round(Rosa.oggi(x.g,x.p,x.l)))}}),
     g:r.g.map(function(g){return vista(W,g,eu,lega,pg)})};
 }
 /* quanto dubbio resta sul valore di un giocatore rispetto alla stima pubblica (deciso dall'utente): dipende solo da quanto si spende in osservatori. W.mio.mer.os = {l: livello pagato per questa stagione, d: livello per la prossima}.
@@ -422,7 +422,7 @@ function parati(v,c){return (v.stat?v.stat.ti:[]).filter(function(x){return x.e=
 function uomo(W,I,S,y,t){
   var g=I[y[0]],o=Rosa.oggi(g,y[1],y[3]),m=y[1]==="P";
   return {id:g.id,n:g.n,r:g.r,r2:g.r2||"",l:g.l||"",p:y[1],lp:y[3],v:Math.round(Rosa.rende(g,y[1],y[3]))+scosta(W,g), /* qualità in quel posto, senza stanchezza: quella la dice la condizione (dall'utente, 26 dicembre 2026) */
-    come:y[1]===g.r?!m&&Rosa.fuoriLato(g,y[3])>0?"lato":"":y[1]===g.r2?"due":"fuori",cond:Math.round(Math.max(0,Rosa.condizione(g)-(y[2]<t?Rosa.sforzo(g)*(min(t)-min(y[2]))/Stat.DUR:0))),meno:Math.max(0,Math.round(Rosa.oggi(g,g.r)-o))};
+    come:y[1]===g.r?!m&&Rosa.fuoriLato(g,y[3],y[1])>0?"lato":"":y[1]===g.r2?"due":"fuori",cond:Math.round(Math.max(0,Rosa.condizione(g)-(y[2]<t?Rosa.sforzo(g)*(min(t)-min(y[2]))/Stat.DUR:0))),meno:Math.max(0,Math.round(Rosa.oggi(g,g.r)-o))};
 }
 function copia(S){return JSON.parse(JSON.stringify(S))}
 function trovaPosto(S,id){return S.t.filter(function(y){return y[0]===id})[0]}
