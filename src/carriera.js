@@ -25,11 +25,11 @@ function piazzamenti(W,LEGHE,id,i){
     E.stagione({teams:T,formula:L.formula,est:L.est,rule:L.rule},r,function(h,a){var e=E.expected(f[h],f[a],{mu:L.mu,homeRatio:L.homeRatio});return E.sampleScore(e[0],e[1],r,undefined,undefined,E.edge(f[h],f[a]))}).forEach(function(x,p){if(x.i===i)d[p]+=1/N});}
   return d.map(function(x){return +x.toFixed(3)});
 }
-function traguardi(L,R,n,due){
+function traguardi(L,R,n,due,Z){
   var o=[{p:1,t:R.titolo?"Chiudere in testa alla classifica":"Vincere il campionato"}];
   if(due&&!R.su)o.push({p:2,t:"Arrivare almeno secondi"});
   if(R.su){o.push({p:R.su,t:"Promozione diretta"});o.push({p:L.zones[1].to,t:R.sfida==="terza"?"Arrivare almeno allo spareggio promozione":"Arrivare ai playoff"})}
-  else L.zones.forEach(function(z){if(z.to>1)o.push({p:z.to,t:"Qualificarsi per: "+z.label})});
+  else Z.forEach(function(z){if(z.to>1)o.push({p:z.to,t:"Qualificarsi per: "+z.label})});
   if(!R.su&&!R.giu)o.push({p:4,t:"Finire tra le prime quattro"});
   o.push({p:Math.floor(n/2),t:"Finire nella prima metà della classifica"});
   if(R.giu)o.push({p:n-R.giu-(R.pout?2:R.spar?1:0),t:R.pout?"Salvarsi senza passare dai playout":R.spar?"Salvarsi senza passare dallo spareggio":"Salvarsi",salvezza:true});
@@ -38,7 +38,7 @@ function traguardi(L,R,n,due){
 }
 /* sal: salute dei conti già nota, facoltativa. all = modalità Allenatore: ai club più forti di ogni campionato (circa il 15%) si chiede di puntare in alto, qualunque siano i conti */
 function obiettivo(W,LEGHE,n,sal,all){
-  var q=trova(W,n),L=LEGHE[q.id],d=piazzamenti(W,LEGHE,q.id,q.i),T=W.leghe[q.id].teams,big=!!all&&T.filter(function(t){return E.forza(t)>E.forza(T[q.i])}).length<Math.max(1,Math.round(.15*T.length)),o=traguardi(L,World.REGOLE[q.id],d.length,big),g=Manager.progetto(W,LEGHE,n,sal),min=big?Manager.PROG[g.k="alto"].p:Manager.PROG[g.k].p,i;
+  var q=trova(W,n),L=LEGHE[q.id],d=piazzamenti(W,LEGHE,q.id,q.i),T=W.leghe[q.id].teams,big=!!all&&T.filter(function(t){return E.forza(t)>E.forza(T[q.i])}).length<Math.max(1,Math.round(.15*T.length)),o=traguardi(L,World.REGOLE[q.id],d.length,big,Coppe.zone(W,q.id,L)),g=Manager.progetto(W,LEGHE,n,sal),min=big?Manager.PROG[g.k="alto"].p:Manager.PROG[g.k].p,i;
   function pr(p){var s=0;for(var k=0;k<p;k++)s+=d[k];return s}
   for(i=0;i<o.length;i++)if(pr(o[i].p)>=min||(o[i].salvezza&&pr(o[i].p)>=(W.leghe[q.id].played&&!W.fine?.08:.2)))break;
   if(i===o.length)i--;

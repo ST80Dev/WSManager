@@ -581,8 +581,11 @@ function legaCarriere(box){
 }
 /* dove va una carriera nuova: il posto scelto, quello aperto se è vuoto, il primo libero, se no quello aperto */
 function postoNuovo(){if(!DB)return posto;if(nuovoPosto!==null)return nuovoPosto;if(!IND[posto])return posto;var i=IND.indexOf(null);return i<0?posto:i}
+/* posti nelle coppe: cambiano di anno in anno con il ranking delle nazioni (coppe.js) */
+var ZN={};
+function zone(L){var id=ORDER.filter(function(k){return LEAGUES[k]===L})[0],q=ZN[id];if(!id||!W)return L.zones;if(q&&q.w===W&&q.a===W.anno)return q.z;q=ZN[id]={w:W,a:W.anno,z:Coppe.zone(W,id,L)};return q.z}
 function zoneOf(L,pos){
-  for(var z=0;z<L.zones.length;z++)if(pos<=L.zones[z].to)return L.zones[z].cls;
+  var Z=zone(L);for(var z=0;z<Z.length;z++)if(pos<=Z[z].to)return Z[z].cls;
   if(L.playout&&pos>=L.playout[0]&&pos<=L.playout[1])return"po";
   if(pos>=L.relFrom)return"rel";return"";
 }
@@ -697,7 +700,7 @@ function render(){
   h=righe(L,t,0,0,st.gr,gruppi(L,st));
   $("tbody").innerHTML=h;
   $("clsTitle").textContent="Classifica · "+lgName(L)+" "+anno(cur);
-  var leg=L.zones.map(function(z,k){var from=k?L.zones[k-1].to+1:1;return'<span><i style="background:var(--'+z.cls+')"></i>'+z.label+' ('+from+(z.to>from?"-"+z.to:"")+')</span>'});
+  var Z=zone(L),leg=Z.map(function(z,k){var from=k?Z[k-1].to+1:1;return'<span><i style="background:var(--'+z.cls+')"></i>'+z.label+' ('+from+(z.to>from?"-"+z.to:"")+')</span>'});
   if(L.playout)leg.push('<span><i style="background:var(--po)"></i>'+(L.playoutNome||"Playout")+' ('+L.playout[0]+(L.playout[1]>L.playout[0]?'-'+L.playout[1]:'')+')</span>');
   if(L.relFrom<=n)leg.push('<span><i style="background:var(--rel)"></i>Retrocessione ('+L.relFrom+'-'+n+')</span>');
   leg.push('<span>Spareggi: '+({ITA:"scontri diretti, poi differenza reti",ENG:"differenza reti, poi gol fatti",BRA:"vittorie, poi differenza reti"}[L.rule])+'</span>');
@@ -711,7 +714,7 @@ function render(){
     var Fi=W.fine.leghe[cur],R=World.REGOLE[cur],c=Fi.camp?t.filter(function(x){return L.teams[x.i].n===Fi.camp})[0]:t[0],sqC=L.teams[c.i];
     var riga=function(a,b){return '<div><span>'+a+': '+esc(b.join(", "))+'</span></div>'};
     box.innerHTML='<div><b>'+esc(sqC.n)+' campione</b><span>'+c.pt+' punti · '+c.v+'V '+c.x+'N '+c.p+'P · '+c.gf+':'+c.gs+'</span></div>'
-      +'<div>'+(R.su?'':'<span>'+esc(L.zones[0].label)+': '+esc(t.slice(0,L.zones[0].to).map(function(x){return L.teams[x.i].n}).join(", "))+'</span>')
+      +'<div>'+(R.su?'':'<span>'+esc(zone(L)[0].label)+': '+esc(t.slice(0,zone(L)[0].to).map(function(x){return L.teams[x.i].n}).join(", "))+'</span>')
       +(Fi.su.length?riga("Promosse",Fi.su):"")+(Fi.giu.length?riga("Retrocesse",Fi.giu):"")+'</div>'
       +(Fi.gare.length?'<div class="gare">'+Fi.gare.map(function(g){return '<span>'+esc(g.nome)+': '+esc(g.a)+'–'+esc(g.b)+' <strong>'+esc(g.ris)+'</strong>'+(g.nota?' '+esc(g.nota):'')+' → '+esc(g.v)+'</span>'}).join("")+'</div>':'');
     box.hidden=false;
