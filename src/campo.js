@@ -132,9 +132,12 @@ function schiera(rosa,r,eu){
   if(eu)S.eu=1;return S;
 }
 /* punti di livello persi fin qui da chi gioca dal tempo da */
-function fiato(g,da,t){var q=(min(t)-min(da))/Stat.DUR;return STANCO*Math.max(0,Rosa.sforzo(g)*q-RITARDO)}
+/* nelle serie più basse i valori sono stretti (San Marino 8-15): lì la stanchezza toglie meno punti, come già fa Rosa.stanchezza prima della partita. Da 30 in su pesa intera */
+var PESI_ST=null;
+function pesoSt(g){if(!PESI_ST){PESI_ST=[];for(var i=0;i<=100;i++)PESI_ST.push(Math.min(1,Rosa.PEN(i)/.44))}var v=g.v===undefined?Rosa.valore(g):g.v;return PESI_ST[Math.max(0,Math.min(100,Math.round(v)||0))]}
+function fiato(g,da,t){var q=(min(t)-min(da))/Stat.DUR;return pesoSt(g)*STANCO*Math.max(0,Rosa.sforzo(g)*q-RITARDO)}
 function tipico(t){return TIPICO*STANCO*Math.max(0,22*min(t)/Stat.DUR-RITARDO)}
-function formazione(I,S,t){var k=tipico(t);return {modulo:S.m,t:S.t.map(function(x){return {g:I[x[0]],p:x[1],l:x[3],k:x[1]==="P"?0:fiato(I[x[0]],x[2],t)-k}})}}
+function formazione(I,S,t){var k=tipico(t);return {modulo:S.m,t:S.t.map(function(x){return {g:I[x[0]],p:x[1],l:x[3],k:x[1]==="P"?0:fiato(I[x[0]],x[2],t)-k*pesoSt(I[x[0]])}})}}
 /* di quanto sono cambiati attacco e difesa rispetto all'inizio, in punti interni. In dieci è già dentro Rosa.forzaDa */
 function scarti(I,S,t){
   if(!S)return [0,0];var x=Rosa.forzaDa(formazione(I,S,t)),z=S.k||0;
@@ -231,11 +234,11 @@ function mete(rosa,S,att){var v=verso(att),M=Rosa.MODULI,casa=M[partenza(rosa)],
   return Object.keys(M).filter(function(m){return m===S.m?!v&&(S.s[0]||S.s[1]):v?(Rosa.INDOLE[m]-qui)*v>0:lontano(M[m],casa)<lontano(M[S.m],casa)})}
 /* il quadro della partita per Staff.decidi. x = {ATT, cpu(d,t), poi, voto(id), linee} da Carriera */
 function quadro(W,v,c,t,att,x){
-  var S=v.campo[c],A=v.campo[c==="h"?"a":"h"],rosa=rosaGara(W,S.n),I=indice(rosa),io=c==="h",u=v.sup,m=u||v.st,k=u?3:1,s=io?1:-1,e=v.eu,an=e&&e.and||[0,0];
+  var S=v.campo[c],A=v.campo[c==="h"?"a":"h"],rosa=rosaGara(W,S.n),I=indice(rosa),io=c==="h",u=v.sup,m=u||v.st,k=u?3:1,s=io?1:-1,e=v.eu,an=e&&e.and||[0,0],pq=S.t.reduce(function(a,x){return a+pesoSt(I[x[0]])},0)/Math.max(1,S.t.length);
   return {S:S,I:I,B:panchina(rosa,S).filter(function(g){return g.r!=="P"}),t:t,fine:u?4/3:1,META:FINE[2],d:s*(m.gh-m.ga),prima:s*(an[0]-an[1]+(u?v.st.gh-v.st.ga:0)),
     coppa:!e||/^(FC|G\d)$/.test(e.t)?"":e.leg===1?"andata":"secca",pari:e&&e.pz?(io?3:0):1.5,lm:k*(io?m.lh:m.la),ls:k*(io?m.la:m.lh),q:u?0:s*v.st.q,
     avv:A?scarti(indice(rosaGara(W,A.n)),A,t):[0,0],att:att,ATT:x.ATT,cpu:x.cpu,poi:x.poi||0,voto:x.voto,linee:x.linee||{},attese:function(T,a){var l=((v.umo&&v.umo[c])||[]).slice(),b=l[l.length-1];if(a&&(b?b[1]!==a:a!=="e"))l.push([t,a]);var L=Effetti.lista(scelte(W,v,c,1,T,l));return function(z){return Effetti.somma(L,z)}},am:ammoniti(v,c),
-    scontro:function(q){return A?scontro(q,A.m):0},fiato:fiato,tipico:tipico,min:min,
+    scontro:function(q){return A?scontro(q,A.m):0},fiato:fiato,tipico:function(t){return pq*tipico(t)},min:min,
     forza:function(T){var y=Rosa.forzaDa({modulo:T.m,t:T.t.map(function(z){return {g:I[z[0]],p:z[1],l:z[3]}})}),z=T.k||0;return [y.attAbs-z-S.f0[0]+PESO_FORMA*40*T.s[0]/11,y.difAbs-z-S.f0[1]+PESO_FORMA*40*T.s[1]/11]},
     fai:function(l,t){var T=ricalca(S);l.forEach(function(y){esegui(I,T,y,t)});return T}};
 }
@@ -416,7 +419,7 @@ function parati(v,c){return (v.stat?v.stat.ti:[]).filter(function(x){return x.e=
    come = "" nel suo ruolo, "due" nel secondo reparto, "lato" dal lato sbagliato, "fuori" fuori ruolo; meno = punti persi rispetto al suo posto */
 function uomo(W,I,S,y,t){
   var g=I[y[0]],o=Rosa.oggi(g,y[1],y[3]),m=y[1]==="P";
-  return {id:g.id,n:g.n,r:g.r,r2:g.r2||"",l:g.l||"",p:y[1],lp:y[3],v:Math.round(o-(y[2]<t&&!m?fiato(g,y[2],t):0))+scosta(W,g),
+  return {id:g.id,n:g.n,r:g.r,r2:g.r2||"",l:g.l||"",p:y[1],lp:y[3],st:y[2]<t&&!m?Math.round(o)-Math.round(o-fiato(g,y[2],t)):0,v:Math.round(o-(y[2]<t&&!m?fiato(g,y[2],t):0))+scosta(W,g),
     come:y[1]===g.r?!m&&Rosa.fuoriLato(g,y[3])>0?"lato":"":y[1]===g.r2?"due":"fuori",cond:Math.round(Math.max(0,Rosa.condizione(g)-(y[2]<t?Rosa.sforzo(g)*(min(t)-min(y[2]))/Stat.DUR:0))),meno:Math.max(0,Math.round(Rosa.oggi(g,g.r)-o))};
 }
 function copia(S){return JSON.parse(JSON.stringify(S))}

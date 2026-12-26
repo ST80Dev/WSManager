@@ -446,7 +446,7 @@ function mostra(box,D,Az){
   function posto(x){return x.p==="P"?"in porta":"da "+RUO[x.p][1]+", "+LATI[x.lp]}
   function avviso(x){var t={due:["me","2º ruolo"],lato:["me","fuori lato"],fuori:["no","fuori ruolo"]}[x.come];return t?'<em class="'+t[0]+'">'+t[1]+(x.meno?", perde "+x.meno:"")+'</em>':'<em>nel suo ruolo</em>'}
   function uomo(k,x){var t={entra:["su","Entra","Giocherà "],esce:["giu","Esce","Gioca "],resta:["cambio","Si sposta","Giocherà "]}[k];
-    return '<div class="uomo '+k+'"><span class="tit">'+ico(t[0])+t[1]+'</span><b class="nu">'+esc(x.n)+'</b><span class="si">'+Az.sigle(x)+'</span><span class="do">'+t[2]+posto(x)+'</span>'+avviso(x)+(x.cond===undefined?"":'<span class="do">Condizione '+x.cond+'</span>')+'<span class="va">Valore lì<strong>'+x.v+'</strong></span></div>'}
+    return '<div class="uomo '+k+'"><span class="tit">'+ico(t[0])+t[1]+'</span><b class="nu">'+esc(x.n)+'</b><span class="si">'+Az.sigle(x)+'</span><span class="do">'+t[2]+posto(x)+'</span>'+avviso(x)+(x.cond===undefined?"":'<span class="do">Condizione '+x.cond+(x.st>0?', la stanchezza toglie '+x.st:'')+'</span>')+'<span class="va">Valore lì<strong>'+x.v+'</strong></span></div>'}
   function scarto(d,con){return d?'<b class="'+(d>0?"piu":"men")+'">'+Math.abs(d)+(Math.abs(d)===1?" punto":" punti")+(d>0?" in più":" in meno")+'</b>'+con:"Stesso valore"+con}
   function finestra(h,nome){
     var d=P.scelte.querySelector(".dcam");if(d)d.remove();d=document.createElement("dialog");d.className="dcam";d.setAttribute("aria-label",nome);d.innerHTML=h;P.scelte.appendChild(d);
