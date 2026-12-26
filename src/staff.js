@@ -16,8 +16,9 @@ var N=8;            /* scarto massimo considerato */
 
 /* ---- linee dell'utente (W.mio.regole) ----
    Sono pesi o vincoli della stessa valutazione, quindi si sommano. In che ordine prevalgono: infortuni ed espulsioni; pochi (cede solo a rimonta e a chi gioca male); fisso (rimonta e vantaggio restano uomo per uomo, lo applica Campo); le altre si sommano.
-   pochi, male, giovani, riposo, sotto, avanti, tieni (Campo), fisso (Campo), posto: "mai" | "secondo" | "si" */
-var PESI={pochi:4, male:.03, giovani:.05, riposo:5, scarto:.012, finale:.012, adatta:.012};
+   giovani: "sicuro" (predefinito: avanti di due) | "puo" (non sotto, se non è lontano da chi esce) | "punta" (uno quasi sempre); cresci: fino a due id, hanno la precedenza. Un giovane entra solo in tempo per avere un voto.
+   pochi, male, riposo, sotto, avanti, tieni (Campo), fisso (Campo), posto: "mai" | "secondo" | "si" */
+var PESI={pochi:4, male:.03, giovani:.05, puo:.03, punta:.12, cresci:.05, riposo:5, scarto:.012, finale:.012, adatta:.012};
 var FINALE=.605; /* 60' */
 
 function min(o,t){return o.min(t)}
@@ -86,7 +87,7 @@ function puo(o,S,x){return x[1]!=="P"&&!(x[2]>0)} /* chi è entrato non esce, il
 function lv(o,g,p,l){return Rosa.oggi(g,p,l)}
 function uomoPerUomo(o){
   var c=[];o.S.t.forEach(function(x,i){if(!puo(o,o.S,x))return;var g=o.I[x[0]],v=lv(o,g,x[1],x[3])-o.fiato(g,x[2],o.fine);
-    o.B.forEach(function(b){if(sa(o,b,x[1])&&lv(o,b,x[1],x[3])>v-(o.linee.posto==="si"?4:1))c.push([{i:i,g:b,p:x[1]}])})}); /* chi resterebbe sotto anche al 90' non si guarda */
+    o.B.forEach(function(b){if(sa(o,b,x[1])&&lv(o,b,x[1],x[3])>v-Math.max(o.linee.posto==="si"?4:1,(giovane(o,b)||{p:0}).p))c.push([{i:i,g:b,p:x[1]}])})}); /* chi resterebbe sotto anche al 90' non si guarda */
   return c;
 }
 /* passaggi a un altro modulo con uno o due uomini, nel verso dell'atteggiamento */
@@ -113,6 +114,16 @@ function lettura(o,id){
   if(o.V[id]===undefined){var v=o.voto(id);o.V[id]=v===null?0:Math.max(-2,Math.min(2,LEGGE*(v-o.Vm)*Math.min(1,.4+o.t)))}return o.V[id];
 }
 function male(o,id){var v=o.voto?o.voto(id):null;return !!o.linee.male&&v!==null&&(v<=4||v<=5&&lettura(o,id)<=-LEGGE)}
+/* giovani: quanto vale far entrare g, e quanti punti di livello si accetta di perdere. null = non è il momento */
+var GIOV=23, VOTO=19; /* età massima; minuti che servono per il voto */
+function giovane(o,g){
+  var L=o.linee,D=o.d+(o.prima||0),k=L.giovani||"sicuro",mio=(L.cresci||[]).indexOf(g.id)>=0,b=0,p=0;
+  if(g.eta>GIOV||g.r==="P"||o.t<.5||o.min(o.fine)-o.min(o.t)<VOTO||L.sotto&&D<0&&o.t>=FINALE-1e-9)return null;
+  if(D>=2){b=PESI.giovani;p=12}
+  else if(k==="punta"&&o.t>.54){var gia=o.S.t.some(function(x){return x[2]>0&&o.I[x[0]].eta<=GIOV});b=gia&&!mio?PESI.puo/2:PESI.punta;p=gia&&!mio?5:12}
+  else if(k==="puo"&&D>=0&&o.t>.59){b=PESI.puo;p=6}else return null;
+  return {b:b+(mio?PESI.cresci:0),p:p+(mio?4:0),mio:mio};
+}
 /* bonus (+) o costo (-) delle linee per una mossa; null = vietata */
 function linee(o,l){
   var L=o.linee,b=0,i,x,g,y,modulo=l.some(function(z){return z.m}),D=o.d+(o.prima||0),tardi=o.t>=FINALE-1e-9,rim=L.sotto&&tardi&&D<0,tie=L.avanti&&tardi&&D>0;
@@ -120,7 +131,8 @@ function linee(o,l){
     if(o.t<o.META&&!m&&o.S.t.length===11&&!o.chiesto)return null;
     if(L.pochi&&!modulo&&!m&&!rim&&o.fiato(g,y[2],o.t)<PESI.pochi)return null;
     if(m)b+=PESI.male;
-    if(L.giovani&&D>=2&&x.g.eta<=21)b+=PESI.giovani;
+    var G=giovane(o,x.g);if(G)b+=G.b;
+    if((L.cresci||[]).indexOf(g.id)>=0&&!rim)b-=PESI.cresci; /* chi deve crescere resta in campo */
     if(L.riposo&&Math.abs(D)>=2&&tardi)b+=PESI.scarto*(1+Math.max(0,Math.min(2,(g.v-o.medio)/5)))+.6*Rosa.rischio(g);
     if((rim||tie)&&x.p===y[1])b+=PESI.finale*Math.max(-1,Math.min(1,(rim?1:-1)*(Rosa.taglio(x.g,x.p)-Rosa.taglio(g,x.p))/12));
     if(L.posto==="si"&&x.p!==x.g.r&&x.p!==x.g.r2&&o.fiato(g,y[2],o.t)>=2)b+=PESI.adatta;
@@ -176,7 +188,7 @@ function perche(o,b){
   if(b.l.some(function(z){return z.m}))return ris;
   if(male(o,g.id))return "voto "+o.voto(g.id);
   if(o.fiato(g,y[2],o.t)>=1.5)return "stanco";if(Rosa.condizione(g)<85)return "poco riposato";
-  if(L.giovani&&D>=2&&x.g.eta<=21||L.riposo&&Math.abs(D)>=2)return ris;
+  var G=giovane(o,x.g);if(G)return G.mio?"giovane da far crescere":"spazio a un giovane";if(L.riposo&&Math.abs(D)>=2)return ris;
   if(lettura(o,g.id)<=-LEGGE)return "voto "+o.voto(g.id);
   return lv(o,x.g,x.p,y[3])>lv(o,g,y[1],y[3])?"valore più alto":ris;
 }

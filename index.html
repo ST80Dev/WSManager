@@ -3098,22 +3098,29 @@ function audioB(){var si=Suoni.acceso();return '<button class="muto" data-audio 
 
 /* ---- opzioni della partita ----
    Stanno in W.mio.regole e W.mio.pausaGol, valgono anche per le partite non seguite. Qui solo i nomi: che cosa comportano è in docs/STAFF.md e non si dice nella pagina */
-var LINEE=[["pochi","Pochi cambi"],["male","Fuori chi gioca male"],["giovani","Giovani se avanti di 2"],["riposo","Risparmia i titolari"],["sotto","Tutto per rimontare"],["avanti","Proteggi il vantaggio"],["tieni","Tieni un cambio fino all'80'"],["fisso","Non cambiare modulo"]],
-  POSTO=[["mai","Solo il suo ruolo"],["secondo","Anche il secondo"],["si","Anche fuori posto"]],CONTRO={pochi:["giovani","riposo"],giovani:["pochi"],riposo:["pochi"]},CHI=[["1","Lo staff"],["0","Io"]],aperte=false;
-function attive(R){var l=LINEE.filter(function(x){return R[x[0]]}).map(function(x){return x[1]});if(R.cambi===false)l.unshift("Cambi a mano");return l.length?l.join(" · "):"Nessuna linea scelta"}
-function opzioni(M){
-  var R=M.regole;
+var LINEE=[["pochi","Pochi cambi"],["male","Fuori chi gioca male"],["riposo","Risparmia i titolari"],["sotto","Tutto per rimontare"],["avanti","Proteggi il vantaggio"],["tieni","Tieni un cambio fino all'80'"],["fisso","Non cambiare modulo"]],
+  POSTO=[["mai","Solo il suo ruolo"],["secondo","Anche il secondo"],["si","Anche fuori posto"]],GIOVANI=[["sicuro","A risultato sicuro"],["puo","Quando si può"],["punta","Punta su di loro"]],ETA=23,CONTRO={pochi:["riposo"],riposo:["pochi"]},CHI=[["1","Lo staff"],["0","Io"]],aperte=false;
+/* i giovani scelti che sono ancora in rosa e in età */
+function scelti(R,G){return (R.cresci||[]).map(function(id){return G.filter(function(g){return g.id===id&&g.eta<=ETA})[0]}).filter(Boolean)}
+function attive(R,G){var l=LINEE.filter(function(x){return R[x[0]]}).map(function(x){return x[1]});if(R.cambi===false)l.unshift("Cambi a mano");if(R.giovani==="puo")l.push("Giovani quando si può");if(R.giovani==="punta")l.push("Punta sui giovani");var c=scelti(R,G);if(c.length)l.push("Fai crescere "+c.map(function(g){return cognome(g.n)}).join(" e "));return l.length?l.join(" · "):"Nessuna linea scelta"}
+function opzioni(M,Q){
+  var R=M.regole,G=Q.g,campo={};Q.u.forEach(function(y){campo[y.g.id]=1});
+  var gio=G.filter(function(g){return g.eta<=ETA&&g.r!=="P"}).sort(function(a,b){return a.eta-b.eta||b.v-a.v}),mie=scelti(R,G);
+  function menu(i){return '<select data-c="'+i+'" aria-label="Fai crescere, '+(i?"secondo":"primo")+' giovane"><option value="">Nessuno</option>'+gio.map(function(g){return '<option value="'+esc(g.id)+'"'+(mie[i]&&mie[i].id===g.id?" selected":"")+(mie[1-i]&&mie[1-i].id===g.id?" disabled":"")+'>'+esc(cognome(g.n)+", "+g.eta+" anni, "+Formazione.SIGLA[g.r]+" "+g.v+(campo[g.id]?", titolare":g.abile?"":", fuori"))+'</option>'}).join("")+'</select>'}
   function sp(k,t,si){return '<label><input type="checkbox" role="switch" data-l="'+k+'"'+(si?" checked":"")+'><i aria-hidden="true"></i><span>'+t+'</span></label>'}
   function scelta(k,t,l,q){return '<div class="pp-tre"><span id="pp-'+k+'">'+t+'</span><div role="group" aria-labelledby="pp-'+k+'">'+l.map(function(x){return '<button data-s="'+k+'" data-v="'+x[0]+'" aria-pressed="'+(x[0]===q)+'">'+x[1]+'</button>'}).join("")+'</div></div>'}
-  return '<details class="pp-op"'+(aperte?" open":"")+'><summary><b>Opzioni della partita</b><span data-att-l>'+esc(attive(R))+'</span></summary><div class="pp-opz"><section><h3>Cambi</h3>'
-    +scelta("cambi","Chi li decide",CHI,R.cambi===false?"0":"1")+scelta("posto","Chi entra gioca",POSTO,R.posto||"secondo")+'</section><section class="pp-lin"><h3>Linea dello staff</h3><div>'+LINEE.map(function(x){return sp(x[0],x[1],R[x[0]])}).join("")+'</div></section><section><h3>Partita</h3>'
+  return '<details class="pp-op"'+(aperte?" open":"")+'><summary><b>Opzioni della partita</b><span data-att-l>'+esc(attive(R,G))+'</span></summary><div class="pp-opz"><section><h3>Cambi</h3>'
+    +scelta("cambi","Chi li decide",CHI,R.cambi===false?"0":"1")+scelta("posto","Chi entra gioca",POSTO,R.posto||"secondo")+'</section><section><h3>Giovani</h3>'+scelta("giovani","Quando entrano",GIOVANI,R.giovani||"sicuro")+'<div class="pp-tre pp-cre"><span>Fai crescere</span>'+(gio.length?menu(0)+(gio.length>1?menu(1):""):'<p>Nessun giocatore di movimento fino a '+ETA+' anni in rosa.</p>')+'</div></section><section class="pp-lin"><h3>Linea dello staff</h3><div>'+LINEE.map(function(x){return sp(x[0],x[1],R[x[0]])}).join("")+'</div></section><section><h3>Partita</h3>'
     +sp("gol","Fermati dopo ogni gol",M.pausaGol)+'<label class="pp-vol"><span>Volume</span><input type="range" data-vol min="0" max="100" step="5" value="'+Suoni.volume()+'"></label><details class="pp-aut"><summary>Autori dei suoni</summary><p>'+Suoni.autori()+'</p></details></section></div></details>'}
-function legaOpzioni(S,M,salva){
+function legaOpzioni(S,M,Q,salva){
   var d=S.querySelector(".pp-op"),R=M.regole;function tutti(q,f){Array.prototype.forEach.call(d.querySelectorAll(q),f)}
-  function fatto(){d.querySelector("[data-att-l]").textContent=attive(R);salva()}
+  function fatto(){d.querySelector("[data-att-l]").textContent=attive(R,Q.g);salva()}
+  function premi(k,x){R[k]=x;tutti('[data-s="'+k+'"]',function(q){q.setAttribute("aria-pressed",q.getAttribute("data-v")===x)})}
+  function spegni(z){R[z]=false;d.querySelector('[data-l="'+z+'"]').checked=false}
   d.addEventListener("toggle",function(){aperte=d.open});
-  tutti("[data-l]",function(e){e.onchange=function(){var k=e.getAttribute("data-l");if(k==="gol")M.pausaGol=e.checked;else{R[k]=e.checked;if(e.checked)(CONTRO[k]||[]).forEach(function(z){R[z]=false;d.querySelector('[data-l="'+z+'"]').checked=false})} /* le linee in contrasto si escludono */fatto()}});
-  tutti("[data-s]",function(b){b.onclick=function(){var k=b.getAttribute("data-s"),x=b.getAttribute("data-v");R[k]=k==="cambi"?x==="1":x;tutti('[data-s="'+k+'"]',function(q){q.setAttribute("aria-pressed",q===b)});fatto()}});
+  tutti("[data-l]",function(e){e.onchange=function(){var k=e.getAttribute("data-l");if(k==="gol")M.pausaGol=e.checked;else{R[k]=e.checked;if(e.checked)(CONTRO[k]||[]).forEach(spegni);if(k==="pochi"&&e.checked&&R.giovani)premi("giovani","sicuro")} /* le linee in contrasto si escludono */fatto()}});
+  tutti("[data-s]",function(b){b.onclick=function(){var k=b.getAttribute("data-s"),x=b.getAttribute("data-v");R[k]=k==="cambi"?x==="1":x;if(k==="giovani"&&x!=="sicuro")spegni("pochi");tutti('[data-s="'+k+'"]',function(q){q.setAttribute("aria-pressed",q===b)});fatto()}});
+  tutti("[data-c]",function(e){e.onchange=function(){var l=[];tutti("[data-c]",function(q){if(q.value)l.push(q.value)});R.cresci=l;tutti("[data-c]",function(q){Array.prototype.forEach.call(q.options,function(o){o.disabled=!!o.value&&o.value!==q.value&&l.indexOf(o.value)>=0})});fatto()}});
   d.querySelector("[data-vol]").oninput=function(){Suoni.regola(this.value)};
 }
 
@@ -3127,13 +3134,13 @@ function mostra(box,W,LEGHE,o,Az){
   box.innerHTML='<section class="tv pp'+(anima?" anima":"")+'" style="--c1:'+C[0]+';--c2:'+C[1]+'" aria-label="Presentazione della partita"><div class="tv-n"><b>'+esc(o.comp)+'</b><span>'+esc(o.turno)+'</span><span>'+T.giorno.slice(0,3)+'<u>'+T.giorno.slice(3)+'</u>, <u>ore </u>'+T.ora+'</span></div>'
     +'<div class="pp-t">'+lato(H,"h")+'<div class="tv-v">VS</div>'+lato(A,"a")
       +'<div class="pp-st'+(T.notte?" notte":"")+' c-'+T.cielo+'" inert>'+StadioVista.disegna(IM.F,IM.L,Colori.di(IM.di),"",IM.nome,0,{n:IM.di,c:Coppe.indice(W)[IM.di].c})+tempo(T.cielo)+'<p><b>'+esc(IM.nome)+'</b><span>'+sole(T.cielo,T.notte)+CIELO[T.cielo]+', '+String(T.gradi).replace("-","−")+' °C</span></p></div></div>'
-    +'<div class="pp-c"><div class="att" role="group" aria-label="Come vuoi cominciare">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===v.att)+'" title="'+PartitaVista.ATTT[k][1]+'">'+ico(k)+PartitaVista.ATTT[k][0]+'</button>'}).join("")+'</div><button class="vai" data-z="riprendi">'+ico("fischio")+'Calcio d\'inizio</button><div class="al"><button data-z="indietro">Cambia formazione</button><button data-z="finoAllaFine">Fino alla fine</button>'+audioB()+'</div></div>'+opzioni(W.mio)
+    +'<div class="pp-c"><div class="att" role="group" aria-label="Come vuoi cominciare">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===v.att)+'" title="'+PartitaVista.ATTT[k][1]+'">'+ico(k)+PartitaVista.ATTT[k][0]+'</button>'}).join("")+'</div><button class="vai" data-z="riprendi">'+ico("fischio")+'Calcio d\'inizio</button><div class="al"><button data-z="indietro">Cambia formazione</button><button data-z="finoAllaFine">Fino alla fine</button>'+audioB()+'</div></div>'+opzioni(W.mio,x.h===W.mio.n?H:A)
     +'<div class="pp-l"><button class="salta" data-salta>Salta la presentazione</button>'+elenco(H,"h",SH,pan("h"))+'<div class="pp-k">'+campo()+carte(H,"h",SH)+carte(A,"a",SA)+'</div>'+elenco(A,"a",SA,pan("a"))+'</div>'
     +'<div class="pp-x"><section><h3>La partita</h3><dl class="pp-i">'+info("Stadio",esc(IM.nome)+(x.neutro?"<small>campo neutro</small>":IM.af?"<small>il tuo non è in regola: si gioca in affitto</small>":""))+info("Capienza",(Stadi[IM.di]&&Stadi[IM.di][2]?"circa ":"")+num(IM.posti)+" posti")+info("Spettatori attesi","circa "+num(IM.sp))+info("Calcio d'inizio",T.giorno+", ore "+T.ora)+info("Meteo",CIELO[T.cielo]+", "+String(T.gradi).replace("-","−")+" °C")+info("Arbitro",Bandiere.svg(R.naz)+" "+esc(R.n))+(x.eu&&x.eu.and?info("Andata",x.eu.and[1]+"–"+x.eu.and[0]+" in casa di "+esc(x.a)):"")+'</dl></section>'
       +'<section><h3>Ultime partite</h3>'+ultime(H)+ultime(A)+'</section><section><h3>Scontri diretti</h3>'+scontri(LEGHE,diretti(W,x),x,W.anno)+'</section>'
       +'<section class="pp-d"><h3>Da tenere d\'occhio</h3><div><div><h4>'+Stemmi.di(x.h,"p")+'<span>'+esc(x.h)+'</span></h4>'+voci(H,x.h===W.mio.n)+'</div><div><h4>'+Stemmi.di(x.a,"p")+'<span>'+esc(x.a)+'</span></h4>'+voci(A,x.a===W.mio.n)+'</div></div></section></div></section>';
   var S=box.firstChild;function tutti(q,f){Array.prototype.forEach.call(S.querySelectorAll(q),f)}
-  function audio(){var b=S.querySelector("[data-audio]");b.onclick=function(){Suoni.commuta(!Suoni.acceso());b.outerHTML=audioB();audio();S.querySelector("[data-audio]").focus()}}audio();legaOpzioni(S,W.mio,Az.salva);
+  function audio(){var b=S.querySelector("[data-audio]");b.onclick=function(){Suoni.commuta(!Suoni.acceso());b.outerHTML=audioB();audio();S.querySelector("[data-audio]").focus()}}audio();legaOpzioni(S,W.mio,x.h===W.mio.n?H:A,Az.salva);
   tutti("[data-att]",function(b){b.onclick=function(){Az.att(b.getAttribute("data-att"));tutti("[data-att]",function(q){q.setAttribute("aria-pressed",q===b)})}});
   tutti("[data-z]",function(b){b.onclick=function(){Az[b.getAttribute("data-z")]()}});
   S.addEventListener("click",function(e){if(e.target.closest("button")&&!e.target.closest("[data-salta]"))return;S.classList.remove("anima")});
@@ -3154,8 +3161,8 @@ function stile(){
   +'.pp details.pp-op{background:#121913;border:0;border-bottom:1px solid #29312A;border-radius:0;margin:0;padding:0}.pp-op>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;min-height:44px;padding:11px 40px 11px 14px;cursor:pointer;list-style:none;position:relative}.pp-op>summary::-webkit-details-marker{display:none}.pp-op>summary:after{content:"";position:absolute;right:18px;top:17px;width:8px;height:8px;border:solid #E4EAE1;border-width:0 2px 2px 0;transform:rotate(45deg)}.pp-op[open]>summary:after{transform:rotate(225deg);top:21px}.pp-op>summary b{font:600 17px/1.3 var(--font-display);letter-spacing:.02em;color:#F3F6F1}.pp-op>summary span{font:400 13.5px/1.35 var(--font-body);letter-spacing:0;text-transform:none;line-height:1.35;color:#A9B5A8;min-width:0}'
   +'.pp-opz{display:grid;gap:18px;padding:4px 14px 18px}.pp-opz section{min-width:0}.pp .pp-opz h3{font-size:15px;color:var(--oro);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}.pp-lin>div{display:grid;gap:0 24px}'
   +'.pp-opz label{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid #232B24;font-size:14.5px;color:#E4EAE1;cursor:pointer}.pp-opz label input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}.pp-opz label i{flex:none;width:40px;height:24px;border-radius:12px;background:#3A443B;position:relative;transition:background .15s}.pp-opz label i:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#E4EAE1;transition:translate .15s}.pp-opz input:checked+i{background:var(--oro)}.pp-opz input:checked+i:after{translate:16px 0;background:#14180F}.pp-opz input:focus-visible+i{outline:2px solid #F3F6F1;outline-offset:2px}.pp-opz .pp-vol{flex-direction:row}.pp-vol input{flex:0 1 180px;min-width:0;accent-color:var(--oro)}'
-  +'.pp-tre{padding:8px 0}.pp-tre>span{display:block;font-size:13px;color:#A9B5A8;margin-bottom:5px}.pp-tre>div{display:flex;border:1px solid #566156;border-radius:8px;overflow:hidden}.pp-tre button{flex:1 1 0;min-height:44px;padding:6px 5px;border:0;border-radius:0;background:transparent;color:#E4EAE1;font-size:13px;line-height:1.2}.pp-tre button+button{border-left:1px solid #566156}.pp-tre button[aria-pressed="true"]{background:color-mix(in srgb,var(--oro) 22%,#0C110E);color:#fff;font-weight:600}.pp details.pp-aut{margin:6px 0 0;padding:0;background:none;border:0;font-size:13px;color:#A9B5A8}.pp-aut summary{cursor:pointer;min-height:44px;padding:12px 0;font:400 13px/20px var(--font-body);letter-spacing:0;text-transform:none;color:#A9B5A8}.pp-aut a{color:inherit}'
-  +'@media(min-width:900px){.pp-opz{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,.8fr);gap:28px}.pp-lin>div{grid-template-columns:1fr 1fr}}'
+  +'.pp-tre{padding:8px 0}.pp-tre>span{display:block;font-size:13px;color:#A9B5A8;margin-bottom:5px}.pp-tre>div{display:flex;border:1px solid #566156;border-radius:8px;overflow:hidden}.pp-tre button{flex:1 1 0;min-height:44px;padding:6px 5px;border:0;border-radius:0;background:transparent;color:#E4EAE1;font-size:13px;line-height:1.2}.pp-tre button+button{border-left:1px solid #566156}.pp-tre button[aria-pressed="true"]{background:color-mix(in srgb,var(--oro) 22%,#0C110E);color:#fff;font-weight:600}.pp details.pp-aut{margin:6px 0 0;padding:0;background:none;border:0;font-size:13px;color:#A9B5A8}.pp-aut summary{cursor:pointer;min-height:44px;padding:12px 0;font:400 13px/20px var(--font-body);letter-spacing:0;text-transform:none;color:#A9B5A8}.pp-aut a{color:inherit}.pp-cre select{display:block;width:100%;min-height:44px;margin:0 0 8px;padding:8px 10px;border:1px solid #566156;border-radius:8px;background:#0C110E;color:#E4EAE1;font:400 14.5px var(--font-body)}.pp-cre p{margin:0;font-size:13.5px;color:#A9B5A8}'
+  +'@media(min-width:900px){.pp-opz{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}.pp-opz .pp-lin{grid-column:1/-1;grid-row:2}.pp-lin>div{grid-template-columns:1fr 1fr}}'
   /* formazioni */
   +'.pp-l{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:14px 10px}.pp-k,.pp .salta{display:none}.pp-e{min-width:0;--c:var(--c1)}.pp-e.a{--c:var(--c2)}.pp h3,.pp h4{margin:0;font-family:var(--font-display);font-weight:600;line-height:1.15;color:#F3F6F1}.pp-e h3{display:flex;align-items:center;gap:7px;font-size:16px;padding-bottom:7px;border-bottom:3px solid var(--c)}.pp-e h3 span{min-width:0;overflow-wrap:anywhere}.pp-e h3 small{display:block;font:400 12px/1.3 var(--font-body);color:#B8C3B7}'
   +'.pp-e ol{list-style:none;margin:0;padding:0}.pp-e li{display:grid;grid-template-columns:17px minmax(0,1fr) 13px 22px;gap:5px;align-items:center;min-height:27px;border-bottom:1px solid #232B24;font-size:13.5px}.pp-e li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pp-e li b{font-family:var(--font-display);font-size:15.5px;text-align:right}.pp em{font:700 10.500px/16px var(--font-body);text-align:center;border-radius:3px;color:#fff}.pp .rP{background:#8A5C00}.pp .rD{background:#2A6473}.pp .rC{background:#0B6E4F}.pp .rA{background:#A13A26}.pp-p{margin:8px 0 0;font-size:12px;line-height:1.4;color:#A9B5A8}.pp-p b{display:block;color:#E4EAE1}'
@@ -6499,8 +6506,9 @@ var N=8;            /* scarto massimo considerato */
 
 /* ---- linee dell'utente (W.mio.regole) ----
    Sono pesi o vincoli della stessa valutazione, quindi si sommano. In che ordine prevalgono: infortuni ed espulsioni; pochi (cede solo a rimonta e a chi gioca male); fisso (rimonta e vantaggio restano uomo per uomo, lo applica Campo); le altre si sommano.
-   pochi, male, giovani, riposo, sotto, avanti, tieni (Campo), fisso (Campo), posto: "mai" | "secondo" | "si" */
-var PESI={pochi:4, male:.03, giovani:.05, riposo:5, scarto:.012, finale:.012, adatta:.012};
+   giovani: "sicuro" (predefinito: avanti di due) | "puo" (non sotto, se non è lontano da chi esce) | "punta" (uno quasi sempre); cresci: fino a due id, hanno la precedenza. Un giovane entra solo in tempo per avere un voto.
+   pochi, male, riposo, sotto, avanti, tieni (Campo), fisso (Campo), posto: "mai" | "secondo" | "si" */
+var PESI={pochi:4, male:.03, giovani:.05, puo:.03, punta:.12, cresci:.05, riposo:5, scarto:.012, finale:.012, adatta:.012};
 var FINALE=.605; /* 60' */
 
 function min(o,t){return o.min(t)}
@@ -6569,7 +6577,7 @@ function puo(o,S,x){return x[1]!=="P"&&!(x[2]>0)} /* chi è entrato non esce, il
 function lv(o,g,p,l){return Rosa.oggi(g,p,l)}
 function uomoPerUomo(o){
   var c=[];o.S.t.forEach(function(x,i){if(!puo(o,o.S,x))return;var g=o.I[x[0]],v=lv(o,g,x[1],x[3])-o.fiato(g,x[2],o.fine);
-    o.B.forEach(function(b){if(sa(o,b,x[1])&&lv(o,b,x[1],x[3])>v-(o.linee.posto==="si"?4:1))c.push([{i:i,g:b,p:x[1]}])})}); /* chi resterebbe sotto anche al 90' non si guarda */
+    o.B.forEach(function(b){if(sa(o,b,x[1])&&lv(o,b,x[1],x[3])>v-Math.max(o.linee.posto==="si"?4:1,(giovane(o,b)||{p:0}).p))c.push([{i:i,g:b,p:x[1]}])})}); /* chi resterebbe sotto anche al 90' non si guarda */
   return c;
 }
 /* passaggi a un altro modulo con uno o due uomini, nel verso dell'atteggiamento */
@@ -6596,6 +6604,16 @@ function lettura(o,id){
   if(o.V[id]===undefined){var v=o.voto(id);o.V[id]=v===null?0:Math.max(-2,Math.min(2,LEGGE*(v-o.Vm)*Math.min(1,.4+o.t)))}return o.V[id];
 }
 function male(o,id){var v=o.voto?o.voto(id):null;return !!o.linee.male&&v!==null&&(v<=4||v<=5&&lettura(o,id)<=-LEGGE)}
+/* giovani: quanto vale far entrare g, e quanti punti di livello si accetta di perdere. null = non è il momento */
+var GIOV=23, VOTO=19; /* età massima; minuti che servono per il voto */
+function giovane(o,g){
+  var L=o.linee,D=o.d+(o.prima||0),k=L.giovani||"sicuro",mio=(L.cresci||[]).indexOf(g.id)>=0,b=0,p=0;
+  if(g.eta>GIOV||g.r==="P"||o.t<.5||o.min(o.fine)-o.min(o.t)<VOTO||L.sotto&&D<0&&o.t>=FINALE-1e-9)return null;
+  if(D>=2){b=PESI.giovani;p=12}
+  else if(k==="punta"&&o.t>.54){var gia=o.S.t.some(function(x){return x[2]>0&&o.I[x[0]].eta<=GIOV});b=gia&&!mio?PESI.puo/2:PESI.punta;p=gia&&!mio?5:12}
+  else if(k==="puo"&&D>=0&&o.t>.59){b=PESI.puo;p=6}else return null;
+  return {b:b+(mio?PESI.cresci:0),p:p+(mio?4:0),mio:mio};
+}
 /* bonus (+) o costo (-) delle linee per una mossa; null = vietata */
 function linee(o,l){
   var L=o.linee,b=0,i,x,g,y,modulo=l.some(function(z){return z.m}),D=o.d+(o.prima||0),tardi=o.t>=FINALE-1e-9,rim=L.sotto&&tardi&&D<0,tie=L.avanti&&tardi&&D>0;
@@ -6603,7 +6621,8 @@ function linee(o,l){
     if(o.t<o.META&&!m&&o.S.t.length===11&&!o.chiesto)return null;
     if(L.pochi&&!modulo&&!m&&!rim&&o.fiato(g,y[2],o.t)<PESI.pochi)return null;
     if(m)b+=PESI.male;
-    if(L.giovani&&D>=2&&x.g.eta<=21)b+=PESI.giovani;
+    var G=giovane(o,x.g);if(G)b+=G.b;
+    if((L.cresci||[]).indexOf(g.id)>=0&&!rim)b-=PESI.cresci; /* chi deve crescere resta in campo */
     if(L.riposo&&Math.abs(D)>=2&&tardi)b+=PESI.scarto*(1+Math.max(0,Math.min(2,(g.v-o.medio)/5)))+.6*Rosa.rischio(g);
     if((rim||tie)&&x.p===y[1])b+=PESI.finale*Math.max(-1,Math.min(1,(rim?1:-1)*(Rosa.taglio(x.g,x.p)-Rosa.taglio(g,x.p))/12));
     if(L.posto==="si"&&x.p!==x.g.r&&x.p!==x.g.r2&&o.fiato(g,y[2],o.t)>=2)b+=PESI.adatta;
@@ -6659,7 +6678,7 @@ function perche(o,b){
   if(b.l.some(function(z){return z.m}))return ris;
   if(male(o,g.id))return "voto "+o.voto(g.id);
   if(o.fiato(g,y[2],o.t)>=1.5)return "stanco";if(Rosa.condizione(g)<85)return "poco riposato";
-  if(L.giovani&&D>=2&&x.g.eta<=21||L.riposo&&Math.abs(D)>=2)return ris;
+  var G=giovane(o,x.g);if(G)return G.mio?"giovane da far crescere":"spazio a un giovane";if(L.riposo&&Math.abs(D)>=2)return ris;
   if(lettura(o,g.id)<=-LEGGE)return "voto "+o.voto(g.id);
   return lv(o,x.g,x.p,y[3])>lv(o,g,y[1],y[3])?"valore più alto":ris;
 }
@@ -6692,8 +6711,8 @@ function lista(q){
   S.t.concat(S.u).forEach(function(x){posto[x[0]]=x[1]});
   E.forEach(function(x){
     var g=I[x.g],e=I[x.e],p=posto[x.g]||x.p,d=q.scarto(x.t),k=x.g+"/"+x.e+"/"+x.t;if(p==="P")return;
-    var m=.018*(g.a[CRT]-11)+(x.t<.44?-.16:0)+(q.fine-x.t<.1?-.1:0)+(d<0?.07:d>=2?.03:0)+(Rosa.condizione(g)<85?-.1:0)+(g.r!==p?-.1:0)+(L.tieni&&x.t>=.78?.05:0),
-      v=tir("entra"+k,m,2.8*(g.eta<=21?1.6:g.eta>=31?.7:1));
+    var m=.018*(g.a[CRT]-11)+(x.t<.44?-.16:0)+(q.fine-x.t<.1?-.1:0)+(d<0?.07:d>=2?.03:0)+(Rosa.condizione(g)<85?-.1:0)+(g.r!==p?-.1:0)+(L.tieni&&x.t>=.78?.05:0)-((L.cresci||[]).indexOf(x.g)>=0?.05:0),
+      v=tir("entra"+k,m,2.8*(g.eta<=21?1.6:g.eta<=23?1.3:g.eta>=31?.7:1)*((L.cresci||[]).indexOf(x.g)>=0?1.2:1));
     on(x.t,.01,.18,.15,.3,v*Rosa.PA[p]/11/.3,v*Rosa.PD[p]/11/.3);
     if(e.a[CRT]>=15&&q.fine-x.t>.1){v=tir("guida"+k,-.13,.8);on(x.t,.03,.2,.2,.4,.4*v,v)}
   });
@@ -6720,14 +6739,15 @@ function lista(q){
   var T=.66;if((!E.length||E[0].t>T)&&!(A.length>1&&A[1][0]<T)&&!(S.mm&&S.mm.length&&S.mm[0][0]<T)){d=q.scarto(T);x=tir("fermi",d<0?-.14:d>0?.09:-.01,1.1);on(T,.05,E.length?Math.max(0,E[0].t-T-.05):1,.05,.2,x,x)}
   /* il clima che creano le linee date allo staff */
   var c=0,h=0;S.t.concat(S.u).forEach(function(x){if(x[2]===0){c+=I[x[0]].a[CRT];h++}});c=h?c/h:11;
-  d=q.scarto(.6);
+  d=q.scarto(.6);var ragazzi=E.some(function(x){return I[x.g].eta<=23&&q.due!==null&&x.t>=q.due});
+  if(L.giovani==="punta"||L.giovani==="puo"){x=tir("nido",-.05+.03*(c-12)+(d<0?-.05:.02),L.giovani==="punta"?3:1.8);on(.55,.1,1,.1,1,.7*x,x)}
   if(L.male){x=tir("severi",.06*(c-12),3);on(.1,.1,1,.1,1,x,.8*x)}
   if(L.pochi){x=tir("fiducia",.05,2.4);on(.05,.1,.4,.1,0,.5*x,x);x=tir("panchina",-.05+(d>0?.09:d<0?-.09:0),2.8);on(.6,.1,1,.1,1,x,.5*x)}
   if(L.fisso){x=tir("automatismi",.06,2.2);on(.05,.1,.45,.1,.2,x,.7*x);x=tir("prevedibili",-.06+(d>0?.1:d<0?-.08:0),2.8);on(.6,.1,1,.1,1,x,.4*x)}
   if(L.tieni){x=tir("attesa",-.04+(d>0?.05:d<0?-.08:.02),2.2);on(.6,.05,.2,.1,0,x,.6*x)}
   if(L.posto==="mai"){x=tir("ruoli",.05,1.8);on(.05,.1,.5,.1,0,.6*x,x);x=tir("rigidi",-.06+(d>0?.06:0),2.2);on(.62,.1,1,.1,1,x,.5*x)}
   if(L.posto==="si"){x=tir("duttili",-.05,1.8);on(.05,.1,.5,.1,0,.6*x,x);x=tir("imprevedibili",.03+(d<0?.06:d>0?-.08:0),2.4);on(.62,.1,1,.1,1,x,.5*x)}
-  if(q.due!==null&&q.due!==undefined&&(L.giovani||L.riposo)){x=tir("cali"+q.due,-.06*((L.giovani?1:0)+(L.riposo?1:0))+.03*(c-12),6);on(q.due,.1,1,.1,1,.4*x,x)}
+  if(q.due!==null&&q.due!==undefined&&(ragazzi||L.riposo)){x=tir("cali"+q.due,-.06*((ragazzi?1:0)+(L.riposo?1:0))+.03*(c-12),6);on(q.due,.1,1,.1,1,.4*x,x)}
   return o;
 }
 return {lista:lista,somma:somma,giornata:giornata,config:function(o){if("FORZA" in o)FORZA=o.FORZA}};
@@ -8678,7 +8698,7 @@ function controlla(W,LEGHE){
   try{
     var M=W.mio,v=W.live;if(!M){W.mio=null;W.live=null;return null}
     var q=trova(W,M.n);
-    if(!q||!num(M.fid)||M.fid<0||M.fid>100||!ATT[M.att]||!M.regole||typeof M.regole!=="object"||!Object.keys(M.regole).every(function(k){return k==="posto"?/^(mai|secondo|si)$/.test(M.regole[k]):typeof M.regole[k]==="boolean"})||!M.ob||!int(M.ob.pos)||!str(M.ob.testo)||M.ob.dist.length!==W.leghe[q.id].teams.length||!M.ob.dist.every(num)||M.sor!==undefined&&!(Array.isArray(M.sor)&&M.sor.length<20&&M.sor.every(str))||M.sco!==undefined&&!(Array.isArray(M.sco)&&M.sco.length<=RICORDI&&M.sco.every(function(y){return Array.isArray(y)&&y.length===6&&int(y[0])&&str(y[1])&&str(y[2])&&int(y[3])&&int(y[4])&&str(y[5])})))return "carriera non valida";
+    if(!q||!num(M.fid)||M.fid<0||M.fid>100||!ATT[M.att]||!M.regole||typeof M.regole!=="object"||!Object.keys(M.regole).every(function(k){var x=M.regole[k];return k==="posto"?/^(mai|secondo|si)$/.test(x):k==="giovani"?/^(sicuro|puo|punta)$/.test(x):k==="cresci"?Array.isArray(x)&&x.length<=2&&x.every(function(y){return typeof y==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(y)}):typeof M.regole[k]==="boolean"})||!M.ob||!int(M.ob.pos)||!str(M.ob.testo)||M.ob.dist.length!==W.leghe[q.id].teams.length||!M.ob.dist.every(num)||M.sor!==undefined&&!(Array.isArray(M.sor)&&M.sor.length<20&&M.sor.every(str))||M.sco!==undefined&&!(Array.isArray(M.sco)&&M.sco.length<=RICORDI&&M.sco.every(function(y){return Array.isArray(y)&&y.length===6&&int(y[0])&&str(y[1])&&str(y[2])&&int(y[3])&&int(y[4])&&str(y[5])})))return "carriera non valida";
     if(!M.storia.every(function(s){return int(s.anno)&&str(s.n)&&LEGHE[s.id]&&int(s.pos)&&int(s.pt)&&str(s.ob)&&europa(s.eu)&&europa(s.cn)}))return "storia della carriera non valida";
     if(!!M.fine!==!!W.fine)return "carriera non valida";
     if(M.fine&&!(europa(M.fine.eu)&&europa(M.fine.cn)&&int(M.fine.pos)&&int(M.fine.pt)&&num(M.fine.delta)&&M.fine.off.every(function(n){return !!trova(W,n)})&&(M.fine.scelta===null||M.fine.off.indexOf(M.fine.scelta)>=0)))return "carriera non valida";

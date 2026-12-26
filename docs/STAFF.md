@@ -26,7 +26,9 @@ Sostituzioni e opzioni più incisive; ogni scelta ha un lato buono e uno cattivo
 | Pochi cambi | intesa | panchina scontenta nella ripresa |
 | Fuori chi gioca male | undici di Carattere alto | undici di Carattere basso |
 | Non cambiare modulo | primo tempo | ultima mezz'ora |
-| Giovani, Risparmia i titolari | crescita e riposo; undici di Carattere alto | calo di attenzione dal secondo gol di vantaggio |
+| Giovani entrati a risultato sicuro, Risparmia i titolari | crescita e riposo; undici di Carattere alto | calo di attenzione dal secondo gol di vantaggio |
+| Giovani: quando si può, punta su di loro | crescita; undici di Carattere alto | ripresa fragile, soprattutto se si insegue; più ampio con «punta» |
+| Fai crescere | crescita concentrata, ingressi più ampi nel bene | ingressi più ampi nel male, un po' di pressione |
 | Tieni un cambio | si è avanti | si insegue: la squadra aspetta forze che non arrivano |
 | Solo il suo ruolo | primo tempo | ripresa, soprattutto se non si è avanti |
 | Anche fuori posto | ripresa, se si insegue | primo tempo e in vantaggio |
@@ -51,6 +53,9 @@ Punti a stagione, ± un errore standard, gare accoppiate, due gruppi di carriere
 | Tutto per rimontare | +0,8 ± 0,2 in media; per squadra da −0,3 a +2,3 |
 | Proteggi il vantaggio | +0,5 ± 0,2 in media; per squadra da −0,7 a +1,3 |
 | Linee rese più incisive (ultima taratura): Pochi −0,3 ± 0,4; Fuori chi gioca male +0,2 ± 0,4; Non cambiare modulo +0,3 ± 0,3; Tieni 0,0 ± 0,1; Solo il suo ruolo +0,3 ± 0,2; Anche fuori posto +0,2 ± 0,3; Giovani e Risparmia 0,0 (prima di raddoppiarne il calo di attenzione) | per squadra da −1,8 a +1,0 |
+| Giovani quando si può / punta su di loro | −0,6 ± 0,3 / 0,0 ± 0,4; con due nomi −0,4 ± 0,3 / −0,2 ± 0,4 |
+
+Ingressi di under 23 in tempo per il voto, a gara: 1,8 a risultato sicuro, 2,4 quando si può, 2,9 puntando su di loro; i due scelti insieme 1,5 e 1,9 (squadre con pochi giovani in panchina, prima ottava parte di stagione). Il guadagno di crescita non è stato misurato su stagioni intere.
 
 **Limite aperto**: rimonta e vantaggio in media restano un po' favorevoli rispetto a non fare nulla; diventano neutre o negative secondo squadra e avversaria.
 

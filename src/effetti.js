@@ -25,8 +25,8 @@ function lista(q){
   S.t.concat(S.u).forEach(function(x){posto[x[0]]=x[1]});
   E.forEach(function(x){
     var g=I[x.g],e=I[x.e],p=posto[x.g]||x.p,d=q.scarto(x.t),k=x.g+"/"+x.e+"/"+x.t;if(p==="P")return;
-    var m=.018*(g.a[CRT]-11)+(x.t<.44?-.16:0)+(q.fine-x.t<.1?-.1:0)+(d<0?.07:d>=2?.03:0)+(Rosa.condizione(g)<85?-.1:0)+(g.r!==p?-.1:0)+(L.tieni&&x.t>=.78?.05:0),
-      v=tir("entra"+k,m,2.8*(g.eta<=21?1.6:g.eta>=31?.7:1));
+    var m=.018*(g.a[CRT]-11)+(x.t<.44?-.16:0)+(q.fine-x.t<.1?-.1:0)+(d<0?.07:d>=2?.03:0)+(Rosa.condizione(g)<85?-.1:0)+(g.r!==p?-.1:0)+(L.tieni&&x.t>=.78?.05:0)-((L.cresci||[]).indexOf(x.g)>=0?.05:0),
+      v=tir("entra"+k,m,2.8*(g.eta<=21?1.6:g.eta<=23?1.3:g.eta>=31?.7:1)*((L.cresci||[]).indexOf(x.g)>=0?1.2:1));
     on(x.t,.01,.18,.15,.3,v*Rosa.PA[p]/11/.3,v*Rosa.PD[p]/11/.3);
     if(e.a[CRT]>=15&&q.fine-x.t>.1){v=tir("guida"+k,-.13,.8);on(x.t,.03,.2,.2,.4,.4*v,v)}
   });
@@ -53,14 +53,15 @@ function lista(q){
   var T=.66;if((!E.length||E[0].t>T)&&!(A.length>1&&A[1][0]<T)&&!(S.mm&&S.mm.length&&S.mm[0][0]<T)){d=q.scarto(T);x=tir("fermi",d<0?-.14:d>0?.09:-.01,1.1);on(T,.05,E.length?Math.max(0,E[0].t-T-.05):1,.05,.2,x,x)}
   /* il clima che creano le linee date allo staff */
   var c=0,h=0;S.t.concat(S.u).forEach(function(x){if(x[2]===0){c+=I[x[0]].a[CRT];h++}});c=h?c/h:11;
-  d=q.scarto(.6);
+  d=q.scarto(.6);var ragazzi=E.some(function(x){return I[x.g].eta<=23&&q.due!==null&&x.t>=q.due});
+  if(L.giovani==="punta"||L.giovani==="puo"){x=tir("nido",-.05+.03*(c-12)+(d<0?-.05:.02),L.giovani==="punta"?3:1.8);on(.55,.1,1,.1,1,.7*x,x)}
   if(L.male){x=tir("severi",.06*(c-12),3);on(.1,.1,1,.1,1,x,.8*x)}
   if(L.pochi){x=tir("fiducia",.05,2.4);on(.05,.1,.4,.1,0,.5*x,x);x=tir("panchina",-.05+(d>0?.09:d<0?-.09:0),2.8);on(.6,.1,1,.1,1,x,.5*x)}
   if(L.fisso){x=tir("automatismi",.06,2.2);on(.05,.1,.45,.1,.2,x,.7*x);x=tir("prevedibili",-.06+(d>0?.1:d<0?-.08:0),2.8);on(.6,.1,1,.1,1,x,.4*x)}
   if(L.tieni){x=tir("attesa",-.04+(d>0?.05:d<0?-.08:.02),2.2);on(.6,.05,.2,.1,0,x,.6*x)}
   if(L.posto==="mai"){x=tir("ruoli",.05,1.8);on(.05,.1,.5,.1,0,.6*x,x);x=tir("rigidi",-.06+(d>0?.06:0),2.2);on(.62,.1,1,.1,1,x,.5*x)}
   if(L.posto==="si"){x=tir("duttili",-.05,1.8);on(.05,.1,.5,.1,0,.6*x,x);x=tir("imprevedibili",.03+(d<0?.06:d>0?-.08:0),2.4);on(.62,.1,1,.1,1,x,.5*x)}
-  if(q.due!==null&&q.due!==undefined&&(L.giovani||L.riposo)){x=tir("cali"+q.due,-.06*((L.giovani?1:0)+(L.riposo?1:0))+.03*(c-12),6);on(q.due,.1,1,.1,1,.4*x,x)}
+  if(q.due!==null&&q.due!==undefined&&(ragazzi||L.riposo)){x=tir("cali"+q.due,-.06*((ragazzi?1:0)+(L.riposo?1:0))+.03*(c-12),6);on(q.due,.1,1,.1,1,.4*x,x)}
   return o;
 }
 return {lista:lista,somma:somma,giornata:giornata,config:function(o){if("FORZA" in o)FORZA=o.FORZA}};
