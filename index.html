@@ -838,7 +838,8 @@ function sorteggia(W,c,t){
   if(c==="ITA"){
     var B=senza(serie(W,c,1),e).sort(forza),A=senza(serie(W,c,0),e),nb=28-A.length;
     if(t==="PR"){q=B.slice(nb);g=q.concat(daC(W,c,8-q.length,r));g=mesc(g.slice(0,4),r).map(function(n,i,a){return {h:n,a:g[4+i]}})}
-    else if(t==="T1"){var o=mesc(A,r).concat(mesc(B.slice(0,nb),r),mesc(v,r));ed.o=e.concat(o);g=[];SEMI.forEach(function(s){var p=9-s;g.push([o[p-1],o[32-p]],[o[16-p],o[15+p]])})}
+    else if(t==="T1"){ed.turni[0].g.forEach(function(m){B=senza(B,[m.h,m.a])}); /* le forze cambiano col mercato: chi ha giocato il preliminare non rientra tra le qualificate dirette */
+      var o=mesc(A,r).concat(mesc(B.slice(0,nb),r),mesc(v,r));ed.o=e.concat(o);g=[];SEMI.forEach(function(s){var p=9-s;g.push([o[p-1],o[32-p]],[o[16-p],o[15+p]])})}
     else g=t==="OT"?v.map(function(n,i){return [e[SEMI[i]-1],n]}):coppie(v);
     if(t!=="PR")g=t==="SF"?casa(I,g.map(function(x){return mesc(x,r)})):g.map(function(x){return ed.o.indexOf(x[0])<ed.o.indexOf(x[1])?{h:x[0],a:x[1]}:{h:x[1],a:x[0]}}); /* in casa il numero di tabellone più basso */
   }else if(c==="ENG"){
