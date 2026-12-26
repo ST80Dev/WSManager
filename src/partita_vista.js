@@ -523,7 +523,8 @@ function mostra(box,D,Az){
   function battuta(){
     /* nei rigori prima il fallo, poi il fischio, e l'attesa del pubblico comincia dopo il fischio */
     var x=scena,t=x.passi[x.i],ultima=x.i===x.passi.length-1,f=x.passi.findIndex(Telecronaca.rigore),fischia=x.i===f&&!ultima;
-    if(x.i===f+1&&!ultima&&(x.k==="gol"||x.k==="occasione"))Suoni.attesa(x.passi.slice(x.i,-1).reduce(function(a,b,i){return a+durataB(x,x.i+i)},0)/1000);
+    if(!x.i&&!ultima)Suoni.calma(); /* anche nei rigori, dove l'attesa comincia più tardi */
+    if(x.i===f+1&&!ultima&&(x.k==="gol"||x.k==="occasione"))Suoni.attesa(x.passi.slice(x.i,-1).reduce(function(a,b,i){return a+durataB(x,x.i+i)},0)/1000,x.e.c==="h");
     if(fischia)Suoni.evento("rigore",x.e.c==="h");
     if(!x.i&&!ultima&&(x.k==="gol"||x.k==="occasione")&&Telecronaca.fermo(t))Suoni.evento(Telecronaca.fermo(t),x.e.c==="h");x.i++;
     fermi=durataB(x,x.i-1);
