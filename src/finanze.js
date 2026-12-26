@@ -82,10 +82,10 @@ function gestBase(L){return log(L.level,LIV,GEST)}
 function gestione(W,LEGHE){var q=squadra(W),L=LEGHE[q.id];return gestBase(L)*Math.min(GMAX,Math.exp(GRANDE*lim((L.level-35)/25,0,1)*Math.max(0,Math.max(E.forza(q.t),blas(q.t))-L.level)))}
 /* ogni gara di coppa internazionale costa, vinta o persa, in casa o fuori. Le gare della prima fase insieme costano quanto il premio d'ingresso, più una parte che cresce con la grandezza del club: chi non fa punti non si arricchisce (chiesto dall'utente) */
 var GARE={CL:8,EL:8},QUOTAG=.015;
-/* quarta coppa: trasferte in proporzione al club nei preliminari, dove non c'è un premio d'ingresso, e metà della parte che cresce col club */
+/* preliminari di tutte le coppe, senza premio d'ingresso: trasferte in proporzione al club, al massimo un quinto del premio di un turno. Quarta coppa: metà della parte che cresce col club */
 /* Discovery League (deciso dall'utente, 26 dicembre 2026): i premi sono uguali per tutti e per un club minuscolo una vittoria valeva più di un quarto dei ricavi di un anno. PARTITA = quota dei premi per vittorie e turni che va a giocatori e staff (il premio d'ingresso è già pari ai costi delle sei gare); CASA = quota dei biglietti che va nell'organizzazione */
 var PARTITA=.7,CASA=.5;
-function costoCoppa(m,ges){return !m||!EU[m.c]?0:m.c==="C4"?TPREL.indexOf(m.t)>=0?Math.min(.2*PREL,.1*ges):EU.C4.FC/6+QUOTAG/2*ges:TPREL.indexOf(m.t)>=0?.2*PREL:EU[m.c].FC/(GARE[m.c]||6)+QUOTAG*ges}
+function costoCoppa(m,ges){return !m||!EU[m.c]?0:TPREL.indexOf(m.t)>=0?Math.min(.2*PREL,.1*ges):m.c==="C4"?EU.C4.FC/6+QUOTAG/2*ges:EU[m.c].FC/(GARE[m.c]||6)+QUOTAG*ges}
 
 /* ---- stadio ---- */
 function posti(F){return ORD.reduce(function(a,k){return a+F.l[k].p},0)}

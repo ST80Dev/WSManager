@@ -1,0 +1,1215 @@
+{
+"CL": [
+[
+"Paris Saint-Germain",
+"FRA",
+null
+],
+[
+"Aston Villa",
+"ENG",
+null
+],
+[
+"Arsenal",
+"ENG",
+null
+],
+[
+"Manchester City",
+"ENG",
+null
+],
+[
+"Manchester United",
+"ENG",
+null
+],
+[
+"Liverpool",
+"ENG",
+null
+],
+[
+"Inter Milan",
+"ITA",
+null
+],
+[
+"Napoli",
+"ITA",
+null
+],
+[
+"Roma",
+"ITA",
+null
+],
+[
+"Como",
+"ITA",
+null
+],
+[
+"Barcelona",
+"ESP",
+null
+],
+[
+"Real Madrid",
+"ESP",
+null
+],
+[
+"Villarreal",
+"ESP",
+null
+],
+[
+"Atlético Madrid",
+"ESP",
+null
+],
+[
+"Real Betis",
+"ESP",
+null
+],
+[
+"Bayern Munich",
+"GER",
+null
+],
+[
+"Borussia Dortmund",
+"GER",
+null
+],
+[
+"RB Leipzig",
+"GER",
+null
+],
+[
+"VfB Stuttgart",
+"GER",
+null
+],
+[
+"Lens",
+"FRA",
+null
+],
+[
+"Lille",
+"FRA",
+null
+],
+[
+"PSV Eindhoven",
+"NED",
+null
+],
+[
+"Feyenoord",
+"NED",
+null
+],
+[
+"Porto",
+"POR",
+null
+],
+[
+"Sporting CP",
+"POR",
+null
+],
+[
+"Club Brugge",
+"BEL",
+null
+],
+[
+"Slavia Prague",
+"CZE",
+null
+],
+[
+"Galatasaray",
+"TUR",
+null
+],
+[
+"Shakhtar Donetsk",
+"UKR",
+null
+]
+],
+"CPO": [
+[
+"Viking",
+"NOR",
+8.247
+],
+[
+"AEK Athens",
+"GRE",
+24.0
+],
+[
+"LASK",
+"AUT",
+21.0
+],
+[
+"Celtic",
+"SCO",
+44.0
+]
+],
+"PQ3": [
+[
+"Lyon",
+"FRA",
+65.75
+],
+[
+"NEC",
+"NED",
+13.585
+],
+[
+"Union Saint-Gilloise",
+"BEL",
+48.0
+],
+[
+"Sparta Prague",
+"CZE",
+38.25
+],
+[
+"Bodø/Glimt",
+"NOR",
+64.0
+],
+[
+"Olympiacos",
+"GRE",
+62.25
+]
+],
+"CQ2": [
+[
+"Lech Poznań",
+"POL",
+27.25
+],
+[
+"AGF",
+"DEN",
+8.421
+],
+[
+"Thun",
+"SUI",
+6.94
+],
+[
+"Hapoel Be'er Sheva",
+"ISR",
+14.0
+],
+[
+"Omonia",
+"CYP",
+21.25
+],
+[
+"Mjällby AIF",
+"SWE",
+5.925
+],
+[
+"Dinamo Zagreb",
+"CRO",
+46.5
+],
+[
+"Red Star Belgrade",
+"SRB",
+46.5
+],
+[
+"Slovan Bratislava",
+"SVK",
+36.0
+],
+[
+"Celje",
+"SVN",
+23.0
+]
+],
+"PQ2": [
+[
+"Fenerbahçe",
+"TUR",
+57.75
+],
+[
+"Sturm Graz",
+"AUT",
+28.0
+],
+[
+"Heart of Midlothian",
+"SCO",
+11.5
+],
+[
+"Górnik Zabrze",
+"POL",
+9.35
+]
+],
+"CQ1": [
+[
+"ETO Győr",
+"HUN",
+5.437
+],
+[
+"Universitatea Craiova",
+"ROU",
+10.5
+],
+[
+"Levski Sofia",
+"BUL",
+7.0
+],
+[
+"Sabah",
+"AZE",
+6.0
+],
+[
+"Shamrock Rovers",
+"IRL",
+19.375
+],
+[
+"Petrocub Hîncești",
+"MDA",
+9.0
+],
+[
+"Víkingur Reykjavík",
+"ISL",
+11.75
+],
+[
+"Borac Banja Luka",
+"BIH",
+13.125
+],
+[
+"Ararat-Armenia",
+"ARM",
+7.0
+],
+[
+"Riga",
+"LVA",
+10.5
+],
+[
+"Drita",
+"KOS",
+13.625
+],
+[
+"KuPS",
+"FIN",
+14.0
+],
+[
+"Kairat",
+"KAZ",
+11.0
+],
+[
+"KÍ",
+"FRO",
+10.5
+],
+[
+"Floriana",
+"MLT",
+4.0
+],
+[
+"Larne",
+"NIR",
+9.0
+],
+[
+"Kauno Žalgiris",
+"LTU",
+6.0
+],
+[
+"Flora",
+"EST",
+10.0
+],
+[
+"Egnatia",
+"ALB",
+4.5
+],
+[
+"Sutjeska",
+"MNE",
+6.0
+],
+[
+"Atert Bissen",
+"LUX",
+1.325
+],
+[
+"The New Saints",
+"WAL",
+9.0
+],
+[
+"Iberia 1999",
+"GEO",
+5.0
+],
+[
+"Vardar",
+"MKD",
+1.551
+],
+[
+"ML Vitebsk",
+"BLR",
+1.325
+],
+[
+"Inter Club d'Escaldes",
+"AND",
+7.5
+],
+[
+"Lincoln Red Imps",
+"GIB",
+13.5
+],
+[
+"Tre Fiori",
+"SMR",
+2.5
+]
+],
+"EL": [
+[
+"Crystal Palace",
+"ENG",
+null
+],
+[
+"Bournemouth",
+"ENG",
+null
+],
+[
+"Sunderland",
+"ENG",
+null
+],
+[
+"Milan",
+"ITA",
+null
+],
+[
+"Juventus",
+"ITA",
+null
+],
+[
+"Real Sociedad",
+"ESP",
+null
+],
+[
+"Celta Vigo",
+"ESP",
+null
+],
+[
+"TSG Hoffenheim",
+"GER",
+null
+],
+[
+"Bayer Leverkusen",
+"GER",
+null
+],
+[
+"Marseille",
+"FRA",
+null
+],
+[
+"Rennes",
+"FRA",
+null
+],
+[
+"AZ",
+"NED",
+null
+],
+[
+"Torreense",
+"POR",
+null
+]
+],
+"EPO": [
+[
+"Sint-Truiden",
+"BEL",
+12.45
+],
+[
+"Viktoria Plzeň",
+"CZE",
+50.5
+],
+[
+"Trabzonspor",
+"TUR",
+11.0
+],
+[
+"Lillestrøm",
+"NOR",
+8.247
+],
+[
+"OFI",
+"GRE",
+9.682
+]
+],
+"EQ3": [
+[
+"Red Bull Salzburg",
+"AUT",
+45.0
+],
+[
+"Rangers",
+"SCO",
+59.25
+],
+[
+"Jagiellonia Białystok",
+"POL",
+22.0
+]
+],
+"EQ2": [
+[
+"Twente",
+"NED",
+13.585
+],
+[
+"Benfica",
+"POR",
+90.0
+],
+[
+"Anderlecht",
+"BEL",
+30.75
+],
+[
+"Hradec Králové",
+"CZE",
+9.705
+],
+[
+"Beşiktaş",
+"TUR",
+15.5
+],
+[
+"Tromsø",
+"NOR",
+8.247
+],
+[
+"PAOK",
+"GRE",
+48.25
+],
+[
+"Midtjylland",
+"DEN",
+48.25
+],
+[
+"St. Gallen",
+"SUI",
+6.94
+],
+[
+"Maccabi Tel Aviv",
+"ISR",
+32.5
+],
+[
+"Pafos",
+"CYP",
+24.125
+],
+[
+"Hammarby IF",
+"SWE",
+6.0
+]
+],
+"EQ1": [
+[
+"Hajduk Split",
+"CRO",
+10.0
+],
+[
+"Vojvodina",
+"SRB",
+5.5
+],
+[
+"Dynamo Kyiv",
+"UKR",
+17.5
+],
+[
+"Ferencváros",
+"HUN",
+51.25
+],
+[
+"Universitatea Cluj",
+"ROU",
+5.05
+],
+[
+"Žilina",
+"SVK",
+5.5
+],
+[
+"Aluminij",
+"SVN",
+4.893
+],
+[
+"CSKA Sofia",
+"BUL",
+6.5
+],
+[
+"Qarabağ",
+"AZE",
+42.75
+],
+[
+"Derry City",
+"IRL",
+4.0
+],
+[
+"Sheriff Tiraspol",
+"MDA",
+20.0
+],
+[
+"Vestri",
+"ISL",
+3.304
+]
+],
+"KPO": [
+[
+"Brighton & Hove Albion",
+"ENG",
+23.903
+],
+[
+"Atalanta",
+"ITA",
+84.0
+],
+[
+"Getafe",
+"ESP",
+19.409
+],
+[
+"SC Freiburg",
+"GER",
+56.5
+],
+[
+"Monaco",
+"FRA",
+56.0
+]
+],
+"KQ2": [
+[
+"Ajax",
+"NED",
+58.25
+],
+[
+"Braga",
+"POR",
+63.75
+],
+[
+"Gent",
+"BEL",
+39.0
+],
+[
+"Jablonec",
+"CZE",
+9.705
+],
+[
+"İstanbul Başakşehir",
+"TUR",
+19.5
+],
+[
+"Brann",
+"NOR",
+12.25
+],
+[
+"Panathinaikos",
+"GRE",
+29.25
+],
+[
+"Austria Wien",
+"AUT",
+9.5
+],
+[
+"Rapid Wien",
+"AUT",
+29.75
+],
+[
+"Motherwell",
+"SCO",
+6.41
+],
+[
+"Hibernian",
+"SCO",
+7.0
+],
+[
+"Raków Częstochowa",
+"POL",
+22.25
+],
+[
+"GKS Katowice",
+"POL",
+9.35
+],
+[
+"Nordsjælland",
+"DEN",
+8.421
+],
+[
+"Copenhagen",
+"DEN",
+54.375
+],
+[
+"Lugano",
+"SUI",
+21.25
+],
+[
+"Sion",
+"SUI",
+6.94
+],
+[
+"Beitar Jerusalem",
+"ISR",
+5.5
+],
+[
+"Hapoel Tel Aviv",
+"ISR",
+5.5
+],
+[
+"AEK Larnaca",
+"CYP",
+20.25
+],
+[
+"Apollon Limassol",
+"CYP",
+7.138
+],
+[
+"GAIS",
+"SWE",
+5.925
+],
+[
+"IFK Göteborg",
+"SWE",
+5.925
+],
+[
+"Varaždin",
+"CRO",
+5.631
+],
+[
+"Rijeka",
+"CRO",
+18.625
+],
+[
+"Partizan",
+"SRB",
+22.0
+],
+[
+"Železničar Pančevo",
+"SRB",
+5.15
+],
+[
+"LNZ Cherkasy",
+"UKR",
+5.182
+],
+[
+"Polissya Zhytomyr",
+"UKR",
+5.182
+],
+[
+"Paks",
+"HUN",
+5.437
+],
+[
+"Debrecen",
+"HUN",
+5.437
+],
+[
+"CFR Cluj",
+"ROU",
+17.5
+],
+[
+"FCSB",
+"ROU",
+25.5
+],
+[
+"DAC Dunajská Streda",
+"SVK",
+6.0
+],
+[
+"Spartak Trnava",
+"SVK",
+10.5
+],
+[
+"Koper",
+"SVN",
+4.893
+],
+[
+"Bravo",
+"SVN",
+4.893
+],
+[
+"CSKA 1948",
+"BUL",
+4.212
+],
+[
+"Ludogorets Razgrad",
+"BUL",
+28.75
+],
+[
+"Neftçi",
+"AZE",
+6.5
+],
+[
+"Shelbourne",
+"IRL",
+4.0
+],
+[
+"Zimbru Chișinău",
+"MDA",
+4.5
+],
+[
+"Valur",
+"ISL",
+4.5
+],
+[
+"Zrinjski Mostar",
+"BIH",
+13.25
+],
+[
+"Noah",
+"ARM",
+10.75
+],
+[
+"Auda",
+"LVA",
+4.5
+],
+[
+"Dukagjini",
+"KOS",
+2.797
+],
+[
+"HJK",
+"FIN",
+14.0
+],
+[
+"Tobol",
+"KAZ",
+8.0
+],
+[
+"HB",
+"FRO",
+7.0
+],
+[
+"Valletta",
+"MLT",
+1.8
+],
+[
+"Coleraine",
+"NIR",
+1.45
+],
+[
+"Panevėžys",
+"LTU",
+6.5
+],
+[
+"Vaduz",
+"LIE",
+8.5
+]
+],
+"KQ1": [
+[
+"Zira",
+"AZE",
+5.5
+],
+[
+"Bohemians",
+"IRL",
+3.468
+],
+[
+"Milsami Orhei",
+"MDA",
+7.5
+],
+[
+"Stjarnan",
+"ISL",
+3.304
+],
+[
+"Sarajevo",
+"BIH",
+5.0
+],
+[
+"Velež Mostar",
+"BIH",
+4.5
+],
+[
+"Pyunik",
+"ARM",
+10.0
+],
+[
+"Alashkert",
+"ARM",
+5.0
+],
+[
+"RFS",
+"LVA",
+12.5
+],
+[
+"Liepāja",
+"LVA",
+4.0
+],
+[
+"Malisheva",
+"KOS",
+2.797
+],
+[
+"Ballkani",
+"KOS",
+10.0
+],
+[
+"Inter Turku",
+"FIN",
+2.8
+],
+[
+"Ilves",
+"FIN",
+3.5
+],
+[
+"Astana",
+"KAZ",
+12.5
+],
+[
+"Yelimay",
+"KAZ",
+2.75
+],
+[
+"NSÍ",
+"FRO",
+2.0
+],
+[
+"Víkingur Gøta",
+"FRO",
+6.0
+],
+[
+"Marsaxlokk",
+"MLT",
+1.8
+],
+[
+"Hamrun Spartans",
+"MLT",
+8.5
+],
+[
+"Glentoran",
+"NIR",
+2.0
+],
+[
+"Linfield",
+"NIR",
+9.5
+],
+[
+"Hegelmann",
+"LTU",
+2.0
+],
+[
+"Žalgiris",
+"LTU",
+12.0
+],
+[
+"FCI Levadia",
+"EST",
+7.5
+],
+[
+"Nõmme Kalju",
+"EST",
+1.641
+],
+[
+"Paide Linnameeskond",
+"EST",
+7.5
+],
+[
+"Dinamo City",
+"ALB",
+2.5
+],
+[
+"Elbasani",
+"ALB",
+1.625
+],
+[
+"Vllaznia",
+"ALB",
+6.5
+],
+[
+"Mornar",
+"MNE",
+2.0
+],
+[
+"Petrovac",
+"MNE",
+1.316
+],
+[
+"Dečić",
+"MNE",
+5.5
+],
+[
+"Differdange 03",
+"LUX",
+6.5
+],
+[
+"Mondorf-les-Bains",
+"LUX",
+1.325
+],
+[
+"UNA Strassen",
+"LUX",
+2.5
+],
+[
+"Caernarfon Town",
+"WAL",
+1.5
+],
+[
+"Connah's Quay Nomads",
+"WAL",
+3.5
+],
+[
+"Penybont",
+"WAL",
+2.0
+],
+[
+"Dila Gori",
+"GEO",
+5.5
+],
+[
+"Torpedo Kutaisi",
+"GEO",
+4.5
+],
+[
+"Dinamo Tbilisi",
+"GEO",
+5.0
+],
+[
+"Sileks",
+"MKD",
+2.0
+],
+[
+"Shkëndija",
+"MKD",
+10.875
+],
+[
+"BATE Borisov",
+"BLR",
+5.5
+],
+[
+"Dinamo Minsk",
+"BLR",
+6.5
+],
+[
+"Atlètic Club d'Escaldes",
+"AND",
+5.0
+],
+[
+"FC Santa Coloma",
+"AND",
+5.0
+],
+[
+"St Joseph's",
+"GIB",
+5.0
+],
+[
+"Europa",
+"GIB",
+3.0
+],
+[
+"La Fiorita",
+"SMR",
+6.0
+],
+[
+"Virtus",
+"SMR",
+4.0
+]
+]
+}

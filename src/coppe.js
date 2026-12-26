@@ -2,7 +2,7 @@
    Coppe europee, formato 2026-27: preliminari, fase campionato a 36 con fasce, spareggi, ottavi, quarti, semifinali, finale.
    Stato in W.eu: {sett, naz:{cod:[5 stagioni]}, club:{nome:[5 stagioni]}, est:{cod:[squadre]}, vinc:{CL,EL,CO}, ed:edizione in corso, albo}.
    Quarta coppa (codice C4, dalla stagione 2026-27 del gioco, non esiste nella realtà): due preliminari per chi esce dalla Conference e per una squadra in più delle federazioni oltre il 20° posto, 24 gironi da 4 (ed.fase.C4 = {sq: quattro per girone in ordine di fascia, r: campi di ogni girone, ris}), poi eliminazione diretta tra le 24 prime. ed.nu = squadre che giocano solo quella.
-   Posti delle federazioni dal ranking su cinque stagioni, con un anno di ritardo (ordine); per il primo anno la lista d'accesso 2026-27 con Portogallo e Olanda scambiati (ordine vero dal 2027-28). Posti extra in Champions alle due federazioni migliori della stagione prima. */
+   Posti delle federazioni dal ranking su cinque stagioni, con un anno di ritardo (ordine); il primo anno giocano le iscritte vere, preliminari compresi (D.vere); per il secondo vale la lista d'accesso 2026-27 con Portogallo e Olanda scambiati (ordine vero dal 2027-28). Posti extra in Champions alle due federazioni migliori della stagione prima. */
 var Coppe=(function(E,D,Naz,Sp,Ct){
 "use strict";
 var X=null; /* funzioni di World: gen, inForma, PIRAMIDI, classifica */
@@ -15,7 +15,7 @@ var MU=1.45,CAMPO=1.25;
 /* le nostre forze, ricavate dai campionati, schiacciano o allargano le grandi rispetto a ClubElo: correzione della distanza dalla media della lega, solo in Europa (si calcola con studi/europa/allungo.js 4). FRA = 1 perché il PSG è già corretto in leagues.js (AGGIUNTE). POR, NED, TUR e BEL ritoccati il 26 dicembre 2026 sui punti UEFA veri a stagione: Belgio e Turchia rendevano troppo, il Portogallo troppo poco */
 var ALLUNGO={ENG:0.91,ITA:0.95,ESP:1.14,GER:1.05,FRA:1,POR:1.2,NED:1.08,TUR:0.8,BEL:1.1,POL:1.68,NOR:1.28};
 var SIM={ENG:"Inghilterra",ITA:"Italia",ESP:"Spagna",GER:"Germania",FRA:"Francia",POR:"Portogallo",NED:"Olanda",TUR:"Turchia",BEL:"Belgio",POL:"Polonia",NOR:"Norvegia",CZE:"Rep. Ceca",GRE:"Grecia",AUT:"Austria",SCO:"Scozia",DEN:"Danimarca",CRO:"Croazia",SRB:"Serbia",SUI:"Svizzera",SWE:"Svezia",EST:"Estonia",LTU:"Lituania",LVA:"Lettonia",CYP:"Cipro",UKR:"Ucraina",SVK:"Slovacchia",BUL:"Bulgaria",ROU:"Romania",HUN:"Ungheria",BIH:"Bosnia ed Erzegovina",ISL:"Islanda",FIN:"Finlandia",SVN:"Slovenia",KOS:"Kosovo",MKD:"Macedonia del Nord",IRL:"Irlanda",ALB:"Albania",MNE:"Montenegro",LUX:"Lussemburgo",MDA:"Moldavia",WAL:"Galles",MLT:"Malta",NIR:"Irlanda del Nord",FRO:"Fær Øer",AND:"Andorra",GIB:"Gibilterra",SMR:"San Marino"};
-/* squadre iscritte davvero nel 2026-27, dove non coincidono con i posti usati dalla stagione dopo */
+/* squadre iscritte davvero nel 2026-27, dove non coincidono con i posti usati dalla stagione dopo. Serve solo alle carriere cominciate quando il 2026-27 partiva dalla fase campionato (ed.vera): lì contano anche i punti veri dei preliminari */
 var VERE={NED:6,POR:5};
 var RANGO={},NAZ={};D.naz.forEach(function(x,i){RANGO[x[0]]=i+1;NAZ[x[0]]=x[1]});for(var cn0 in Naz.F)if(!NAZ[cn0])NAZ[cn0]=Naz.F[cn0].p;for(cn0 in Ct.NAZ)NAZ[cn0]=Ct.NAZ[cn0];
 /* coppe nazionali (nazionali.js): stessi nomi, stesse funzioni, il codice della coppa è quello del paese */
@@ -50,10 +50,11 @@ function nuovo(W,subito){
   Object.keys(D.club).forEach(function(n){eu.club[n]=D.club[n].slice()});
   Object.keys(D.est).forEach(function(c){eu.est[c]=D.est[c].map(function(x){var f=74.8+(x[1]-1739)/10;return {n:x[0],tag:"",attAbs:f,difAbs:f,qualAbs:f,qr:0,blas:f,fa:0,fd:0}})});
   forma(W);
-  if(subito){ /* 2026-27: partecipanti e fasce vere, preliminari già giocati nella realtà */
-    var I=indice(W);eu.ed={naz:{},turni:[],fase:{},liste:null,vera:true};
-    COPPE.forEach(function(c){if(c==="C4")return;D.fasce[c].forEach(function(n){eu.ed.naz[n]=I[n].c});sorteggia(W,c,D.fasce[c])});
-    eu.ed.nu={};prime(I,eu.ed.naz).forEach(function(n){eu.ed.naz[n]=I[n].c;eu.ed.nu[n]=1});gruppi(W,Object.keys(eu.ed.nu));
+  if(subito){ /* 2026-27: iscritte vere, ognuna dal turno in cui è entrata nella realtà; i preliminari si giocano. In più le nuove della quarta coppa */
+    var I=indice(W),z={},nu={},l={};
+    for(var k in D.vere)l[k]=D.vere[k].slice().map(function(n){z[n]=D.ospiti[n]||I[n].c;return n});
+    l.NU=nuove(W,I,z);l.NU.forEach(function(n){z[n]=I[n].c;nu[n]=1});
+    eu.ed={naz:z,nu:nu,extra:[],turni:[],fase:{},liste:l,vera:false};primi(W);
   }
   recupera(W);
 }
@@ -63,12 +64,10 @@ function recupera(W){
   for(var s=1;s<=W.eu.sett;s++){gare(W,Naz.partite(W,s).concat(Ct.partite(W,s)).filter(function(m){return o.indexOf(m.c)>=0}),s);Naz.dopo(W,s,scrivi);Ct.dopo(W,s,scrivi)}
 }
 
-/* prima edizione della quarta coppa: la più forte rimasta fuori di ogni federazione oltre il 20° posto, poi le migliori, al massimo tre per paese. Solo prime serie */
-function prime(I,z){
-  var l=Object.keys(I).filter(function(n){var c=I[n].c;return RANGO[c]&&c!=="RUS"&&!GRANDI[c]&&!z[n]&&!(I[n].liv>1)}).sort(function(a,b){return E.forza(I[b].t)-E.forza(I[a].t)||(a<b?-1:1)}),k={},o=[];
-  l.forEach(function(n){var c=I[n].c;if(RANGO[c]>PICCOLE&&!k[c]){k[c]=1;o.push(n)}});
-  l.forEach(function(n){var c=I[n].c;if(o.length<4*GIR&&o.indexOf(n)<0&&(k[c]||0)<3){k[c]=(k[c]||0)+1;o.push(n)}});
-  return o;
+/* prima stagione, quando non c'è una classifica d'arrivo: per ogni federazione che ha un posto la più forte della prima serie rimasta fuori */
+function nuove(W,I,z){
+  var o={};Object.keys(I).forEach(function(n){var q=I[n],c=q.c;if(z[n]||D.ospiti[n]||q.liv>1||!RANGO[c]||!quarta(W,c))return;var f=E.forza(q.t),m=o[c]&&E.forza(I[o[c]].t);if(!o[c]||f>m||f===m&&n<o[c])o[c]=n});
+  return Object.keys(o).map(function(c){return o[c]});
 }
 
 /* ---- accesso ---- */
@@ -160,8 +159,9 @@ function avvia(W,A){
   x=2*(P.length-8);l.PQ2=P.splice(P.length-x,x);l.PQ3=P;
   l.EPO=EE.splice(0,5);l.EQ3=EE.splice(0,5-x/2);x=2*(EE.length-18);l.EQ1=EE.splice(EE.length-x,x);l.EQ2=EE;
   l.KPO=K.splice(0,5);x=2*(K.length+x/2-86);l.KQ1=K.splice(K.length-x,x);l.KQ2=K;
-  blocco(W,"CL","Q1","C",l.CQ1);blocco(W,"EL","Q1","",l.EQ1);blocco(W,"CO","Q1","P",l.KQ1);
+  primi(W);
 }
+function primi(W){var l=W.eu.ed.liste;blocco(W,"CL","Q1","C",l.CQ1);blocco(W,"EL","Q1","",l.EQ1);blocco(W,"CO","Q1","P",l.KQ1)}
 /* teste di serie per coefficiente contro le altre, mai due della stessa federazione (se possibile) */
 function blocco(W,c,t,p,nomi){
   var eu=W.eu,z=eu.ed.naz,r=X.gen(W,"eu","sorteggio",c,t,p);

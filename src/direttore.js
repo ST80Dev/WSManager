@@ -30,9 +30,9 @@ function osservatori(W,LEGHE){
   var a=Finanze.annoTipo(W,LEGHE),r=a.tv+a.spo+a.big+a.neg,l=Finanze.OSS.length-1,o;while(l>0&&Finanze.OSS[l]>.015*r)l--;
   o=Affari.stato(W).os;if(!o||o.d!==l)Affari.osserva(W,l);
 }
-/* lavori per restare in regola con campionato e coppe, e nessun altro. Se la cassa non basta li paga la proprietà: chi allena non deve finire in affitto per scelte non sue */
+/* lavori per restare in regola con campionato e coppe, e nessun altro. Le gare di coppa delle prossime tre settimane non contano: nessun lavoro finirebbe in tempo. Se la cassa non basta li paga la proprietà: chi allena non deve finire in affitto per scelte non sue */
 function lavori(W,LEGHE,L){
-  var F=W.mio.fin,g=Finanze.grado(L);Agenda.partite(W,W.mio.n).forEach(function(x){if(x.casa&&!x.fatta&&!x.neutro)g=Math.max(g,Finanze.gradoGara(L,x))});
+  var F=W.mio.fin,g=Finanze.grado(L);Agenda.partite(W,W.mio.n).forEach(function(x){if(x.casa&&!x.fatta&&!x.neutro&&(!x.eu||x.sett>W.sett+3))g=Math.max(g,Finanze.gradoGara(L,x))});
   function fai(k,v){var x=Finanze.lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no&&x.no!=="Cassa insufficiente")return false;if(F.cassa<x.c)Finanze.muovi(F,"cap",x.c-F.cassa);return Finanze.costruisci(W,k,v,1)}
   Finanze.manca(F,g).forEach(function(m){
     if(m.k==="cop")return fai("t",F.l.t.s?"c":"s");
