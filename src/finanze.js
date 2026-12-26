@@ -207,6 +207,8 @@ function livelli(F,L,j){
 function folla(F,k){var u=F.ult,b=DI[k],q=u&&u.p&&u.p[b]?u.v[b]/u.p[b]:-1;return q<0?"":q>.95?". All'ultima in casa era esaurito":q<.75?". All'ultima in casa c'erano posti liberi: ampliare non conviene":""}
 function passo(p){return p<500?100:p<2000?250:p<5000?1000:2000}
 /* lavori possibili in un lato, o tra gli extra con k = "x": {v, q, t: titolo, e: effetto, c: costo, w: settimane, no: perché non si può} */
+/* prezzi al posto in quote di base(): LATI.pr per i posti nuovi, sedili e copertura. Abbassati il 26 dicembre 2026: un lavoro adatto al momento deve rientrare in circa un anno, se no l'utente compra solo giocatori */
+var COSTO={s:.35,c:.5};LATI.t.pr=1.8;LATI.d.pr=1.1;LATI.o.pr=LATI.e.pr=LATI.c.pr=LATI.a.pr=.7;
 function lavori(W,k){
   var F=W.mio.fin,c=base(F),o=[],l=F.l[k],d=LATI[k];
   if(k==="x")for(var j in EXTRA){var X=EXTRA[j],n=F.x[j],su=X.l&&X.l[n+1];o.push({v:j,q:1,t:j==="sui"?"10 suite":X.n+(n>=X.max?"":su?": "+su.toLowerCase().replace("tv","TV"):(j==="neg"?", livello ":" ")+(n+1)),e:EFF[j],c:costoEl(F,j,n),w:X.w,
@@ -216,19 +218,19 @@ function lavori(W,k){
     function manca_(v){return CURVE.reduce(function(z,j){var y=F.l[j];return z+(y.p&&!y[v]?y.p:0)},0)}
     var due=oe[0].p+oe[1].p,qp=Math.min(sp,2*passo(due/2)),ms=manca_("s"),mc=manca_("c"),alza=oe.filter(function(y){return y.p&&y.r===R}),qr=alza.length*(LATI.o.m[R]||0);
     /* gli angoli non sono un lavoro a parte (dell'utente, 26 dicembre 2026): appena i quattro lati li reggono, il prossimo aumento di posti delle curve li chiude */
-    var an=LATI.a.m[0]-A.p,reg=QUATTRO.every(function(j){return F.l[j].p>=.4*LATI[j].m[0]}),qz=function(x){return x*c*((R>1?1.2:1)+l.s*.5+l.c*.8)};
+    var an=LATI.a.m[0]-A.p,reg=QUATTRO.every(function(j){return F.l[j].p>=.4*LATI[j].m[0]}),qz=function(x){return x*c*((R>1?1:d.pr)+l.s*COSTO.s+l.c*COSTO.c)};
     if(an>0&&(reg||sp<=0))o.push({v:"a",q:an,t:"posti",e:"Le curve si allargano e chiudono gli angoli"+folla(F,k),c:qz(an),w:6,no:reg?"":"Per allargarsi agli angoli servono tribuna e distinti almeno al 40%"});
     else if(sp>0)o.push({v:"p",q:qp,t:"posti",e:(due?"Stessa qualità del settore":"Settore nuovo")+folla(F,k),c:qz(qp),w:4,no:""});
-    if(ms)o.push({v:"s",q:1,t:"Sedili",e:"Il posto vale di più. Settore chiuso",c:ms*c*.5,w:2,no:""});
-    if(mc)o.push({v:"c",q:1,t:"Copertura",e:"Il posto vale di più",c:mc*c*.8,w:6,no:l.s?"":"Prima servono i sedili"});
-    if(due&&R<3)o.push({v:"r",q:qr,t:(R+1)+"° anello",e:"Settore chiuso durante i lavori"+folla(F,k),c:qr*c*1.2,w:R===1?12:16,no:sp>0||an>0?"Prima il settore va portato al massimo":l.s?"":"Prima servono i sedili"});
+    if(ms)o.push({v:"s",q:1,t:"Sedili",e:"Si sta meglio: viene più gente e puoi alzare il biglietto. Settore chiuso",c:ms*c*COSTO.s,w:2,no:""});
+    if(mc)o.push({v:"c",q:1,t:"Copertura",e:"Si sta meglio: viene più gente e puoi alzare il biglietto",c:mc*c*COSTO.c,w:6,no:l.s?"":"Prima servono i sedili"});
+    if(due&&R<3)o.push({v:"r",q:qr,t:(R+1)+"° anello",e:"Settore chiuso durante i lavori"+folla(F,k),c:qr*c,w:R===1?12:16,no:sp>0||an>0?"Prima il settore va portato al massimo":l.s?"":"Prima servono i sedili"});
   }
   else{
     var pieni=0;for(var i=0;i<l.r;i++)pieni+=d.m[i];var r=pieni-l.p,q=Math.min(r,k==="a"?r:passo(l.p));
-    if(r>0)o.push({v:"p",q:q,t:"posti",e:(l.p?"Stessa qualità del settore":"Settore nuovo")+folla(F,k),c:q*c*((l.r>1?1.2:d.k)+l.s*.5+l.c*.8),w:d.w,no:k==="a"&&!QUATTRO.every(function(j){return F.l[j].p>=.4*LATI[j].m[0]})?"Servono i quattro lati almeno al 40%":""});
-    if(l.p&&!l.s)o.push({v:"s",q:1,t:"Sedili",e:"Il posto vale di più. Settore chiuso",c:l.p*c*.5,w:2,no:""});
-    if(l.p&&!l.c)o.push({v:"c",q:1,t:"Copertura",e:"Il posto vale di più",c:l.p*c*.8,w:6,no:l.s?"":"Prima servono i sedili"});
-    if(l.p&&k!=="a"&&l.r<3)o.push({v:"r",q:d.m[l.r],t:(l.r+1)+"° anello",e:"Settore chiuso durante i lavori"+folla(F,k),c:d.m[l.r]*c*1.2,w:l.r===1?12:16,no:l.p<pieni?"Prima il settore va portato al massimo":l.s?"":"Prima servono i sedili"});
+    if(r>0)o.push({v:"p",q:q,t:"posti",e:(l.p?"Stessa qualità del settore":"Settore nuovo")+folla(F,k),c:q*c*((l.r>1?1:d.pr)+l.s*COSTO.s+l.c*COSTO.c),w:d.w,no:k==="a"&&!QUATTRO.every(function(j){return F.l[j].p>=.4*LATI[j].m[0]})?"Servono i quattro lati almeno al 40%":""});
+    if(l.p&&!l.s)o.push({v:"s",q:1,t:"Sedili",e:"Si sta meglio: viene più gente e puoi alzare il biglietto. Settore chiuso",c:l.p*c*COSTO.s,w:2,no:""});
+    if(l.p&&!l.c)o.push({v:"c",q:1,t:"Copertura",e:"Si sta meglio: viene più gente e puoi alzare il biglietto",c:l.p*c*COSTO.c,w:6,no:l.s?"":"Prima servono i sedili"});
+    if(l.p&&k!=="a"&&l.r<3)o.push({v:"r",q:d.m[l.r],t:(l.r+1)+"° anello",e:"Settore chiuso durante i lavori"+folla(F,k),c:d.m[l.r]*c,w:l.r===1?12:16,no:l.p<pieni?"Prima il settore va portato al massimo":l.s?"":"Prima servono i sedili"});
   }
   o.forEach(function(x){x.c=Math.round(x.c);if(k!=="x"||x.v==="sui"||(x.v==="tet"||CURA[x.v])&&F.x[x.v]<EXTRA[x.v].max){var m=manutenzione(F),z=F.x,l0;if(k==="x"){z[x.v]+=x.q;x.m=Math.max(0,manutenzione(F)-m);z[x.v]-=x.q}else{l0=F.l;F.l=JSON.parse(JSON.stringify(l0));fatto(F,k,x.v,x.q);x.m=Math.max(0,manutenzione(F)-m);F.l=l0}} /* manutenzione in più all'anno */
     if(!x.no)x.no=(k==="x"?F.lav.some(function(y){return y.k==="x"&&y.v===x.v}):incorso(F,k))?"Lavoro già in corso":F.cassa<x.c?"Cassa insufficiente":""});return o;

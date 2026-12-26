@@ -57,6 +57,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 - **Prezzi e tifosi**: più cari del giusto, i tifosi calano (fino a -1,2% a gara in casa); popolari e stadio pieno oltre l'80%, crescono (fino a +0,4%).
 - **Manutenzione**: tutta fissa, pieno o vuoto, **mai legata agli incassi** (ribadito dall'utente il 24 dicembre 2026: pulizia, apertura e sicurezza si pagano per il pienone). È il conto da fare prima di ampliare. Euro l'anno per posto finito in un campionato come la Serie A: suite 1.300, poltronissime 400, distinti 200, curve 120, 2° anello 75, 3° 55, per un fattore che dipende dalla categoria (`MANL`: San Marino 0,045, Serie C 0,39, B 0,57, A 0,95). Ogni posto costa uguale, vecchio o nuovo (26 dicembre 2026): prima dipendeva dalla grandezza, e tra mille e tremila posti uno aggiunto costava il doppio perché faceva rincarare anche gli altri. In più una spesa fissa per livello di campo, spogliatoi e luci (`CURA`), almeno 2.000 euro l'anno anche nel campetto più piccolo (chiesto dall'utente): campo 1.400, 5.000, 60 mila; spogliatoi 400, 1.000, 6.000, 25 mila; luci 200, 800, 6.000, 20 mila. I posti di troppo ereditati all'inizio (Bari) non si pagano finché restano di troppo.
 - **Costi dei lavori** abbassati due volte il 26 dicembre 2026 (`kc`, da 0,28 nelle categorie basse a 0,8 in cima): l'utente fa notare che chi resta uno o due anni in un club, o gioca dove c'è una sola serie, con rientri di 2-5 anni non costruirebbe mai. Con lo stadio pieno (tifosi al 140% dei posti) quasi tutto rientra in circa un anno in basso e in 1-2,5 in alto. Con meno tifosi che posti ampliare non si ripaga; sedili, copertura, bar e negozi sì.
+- **Il lavoro adatto al momento rientra in circa un anno** (dell'utente, 26 dicembre 2026: con due anni «non vale la candela» e la scelta tra giocatori e stadio sarebbe finta). Misurato coi prezzi dei biglietti ritoccati dopo il lavoro: a stadio pieno 0,2-1,3 anni (solo gli angoli nelle serie medie 1,8); a stadio mezzo vuoto i posti nuovi non rientrano mai. A comandare il riempimento restano i risultati.
 - Il freno non è il costo ma il pubblico: finiti i tifosi, altri posti non rendono. Il tabellone costa almeno 1,2 anni di quello che porta.
 - Limite noto: con pochi posti rispetto ai tifosi conviene alzare i prezzi più che ampliare; il freno è il calo dei tifosi.
 - Prestito: uno alla volta, rata settimanale fissa. 10 settimane (+2%, fino al 20% di un quinto dei ricavi annui), 25 (+4%, 40%), 50 (+8%, 80%). Si può rimborsare tutto in ogni momento pagando solo il capitale che resta, e chiederne subito un altro.
@@ -77,14 +78,14 @@ Per l'utente tre settori: tribuna centrale, distinti, curve. Nei dati restano qu
 
 | Pezzo | Costo | Settimane | Condizione |
 |---|---|---|---|
-| Curve | 1 c a posto | 4 | le due insieme |
-| Distinti | 1,5 c | 6 | |
-| Tribuna centrale | 2,2 c | 8 | |
-| Angoli (dentro l'aumento delle curve) | 1 c | 6 | quattro lati almeno al 40% |
-| Sedili | 0,5 c | 2 | lato chiuso |
-| Copertura | 0,8 c | 6 | sedili |
-| Secondo anello | 1,2 c | 12, lato chiuso | sedili, lato al massimo |
-| Terzo anello | 1,2 c | 16, lato chiuso | secondo anello |
+| Curve | 0,7 c a posto | 4 | le due insieme |
+| Distinti | 1,1 c | 6 | |
+| Tribuna centrale | 1,8 c | 8 | |
+| Angoli (dentro l'aumento delle curve) | 0,7 c | 6 | quattro lati almeno al 40% |
+| Sedili | 0,35 c | 2 | lato chiuso |
+| Copertura | 0,5 c | 6 | sedili |
+| Secondo anello | 1 c | 12, lato chiuso | sedili, lato al massimo |
+| Terzo anello | 1 c | 16, lato chiuso | secondo anello |
 | Tabellone (3 livelli) | 5% del valore dello stadio | 2 | |
 | Negozi (5 livelli) | 10% | 4 | |
 | Bar (chiosco, bar, tavola calda, ristorante) | 5% | 3 | |
