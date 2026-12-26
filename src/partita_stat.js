@@ -15,7 +15,16 @@ function orologio(t,FINE){
   if(t>1)return DUR+(t-1)*90;
   var i=0;while(i<5&&t>FINE[i])i++;var a=i?FINE[i-1]:0;return i*15+(t-a)/(FINE[i]-a)*(i===5?19:15);
 }
-function etichetta(m){m=Math.max(1,Math.ceil(m-1e-9));return m<=90?String(m):m<=DUR?"90+"+(m-90):String(Math.min(120,m-4))}
+/* recupero mostrato, da 2 a 9 minuti (chiesto dall'utente). Il motore ne gioca sempre 4: cambia solo il numero scritto, i minuti interni 90-94 si allungano o si accorciano.
+   Dipende da ciò che è successo nel secondo tempo fino al 90', quindi quando si legge non cambia più */
+var REC=4;
+function recupero(chiave,ev,gialli){
+  var h=0,i,n=.3,f={};for(i=0;i<chiave.length;i++)h=(h*31+chiave.charCodeAt(i))%100003;
+  function qui(e){return e.m>45&&e.m<=90+1e-6}
+  ev.filter(qui).forEach(function(e){if(e.k==="cambio"){var k=e.c+e.m;if(!f[k]){f[k]=1;n+=.35}}else n+={gol:.35,infortunio:1,rosso:.8}[e.k]||0});
+  n+=.15*gialli.filter(qui).length+3.4*(h%997)/997;return REC=stringi(Math.round(n),2,9);
+}
+function etichetta(m){var q=m-90;m=Math.max(1,Math.ceil(m-1e-9));return m<=90?String(m):m<=DUR?"90+"+Math.max(1,Math.ceil(q*REC/4-1e-9)):String(Math.min(120,m-4))}
 
 /* regressioni su 8.049 partite vere (studi/partita/tara.js): ln media = a + b ln(gol attesi propri) + c ln(gol attesi avversari) */
 var TIRI=[2.409,.531,-.126], ANGOLI=[1.489,.496,-.202], FALLI=[2.630,-.332,-.219], PORTA=.26, GIALLO=.17;
@@ -123,6 +132,6 @@ function controlla(v){
     return null;
   }catch(e){return "statistiche non valide"}
 }
-return {parate:parate,pois:pois,DUR:DUR,orologio:orologio,etichetta:etichetta,tratto:tratto,ricostruisci:ricostruisci,riassunto:riassunto,intervallo:intervallo,controlla:controlla};
+return {parate:parate,pois:pois,DUR:DUR,orologio:orologio,etichetta:etichetta,recupero:recupero,tratto:tratto,ricostruisci:ricostruisci,riassunto:riassunto,intervallo:intervallo,controlla:controlla};
 })();
 if(typeof module!=="undefined")module.exports=PartitaStat;

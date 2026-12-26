@@ -365,7 +365,7 @@ function rigoriVista(pv,D,fine){
 /* ---- montaggio ---- */
 var detto=null; /* ultima battuta mostrata; g = partita */
 function mostra(box,D,Az){
-  preparaPagina();Telecronaca.partita([D.casa,D.ospiti,D.comp,D.turno].join("|"));tiratori(D);var C=Colori.coppia(D.casa,D.ospiti),id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
+  preparaPagina();Telecronaca.partita([D.casa,D.ospiti,D.comp,D.turno].join("|"));tiratori(D);var REC=Stat.recupero([D.casa,D.ospiti,D.comp,D.turno].join("|"),D.ev,D.S.gi),C=Colori.coppia(D.casa,D.ospiti),id=++corsa,S=D.S,fuoco=box.contains(document.activeElement);
   var corre=D.da!==null&&D.da!==undefined&&(D.da<D.m-.01||!!D.rigori)&&animato()&&!fermo(),ora=corre?D.da:D.m;
   box.innerHTML='<div class="pv" style="--hc:'+C.chiaro[0]+';--ac:'+C.chiaro[1]+';--hs:'+C.scuro[0]+';--as:'+C.scuro[1]+'"><section class="card" data-p="tab" aria-label="Punteggio"></section><section class="card ctl" data-p="scelte" aria-label="Comandi"></section>'+'<div data-p="tele"></div>'
     +'<div class="quadro'+(D.pag&&(D.pag.h||D.pag.a)?"":" senza")+'">'
@@ -406,6 +406,7 @@ function mostra(box,D,Az){
       ["h","a"].forEach(function(c,k){function metti(q,g){var e={c:c,m:da+(t.m-da)*(.1+.8*Math.random())};coda.push({m:e.m,k:q,e:e,riga:Telecronaca.riga(g,dati(D,e))})}
         if(t.fa[k]>S.gi.filter(function(y){return y.c===c&&y.m>da&&y.m<=t.m}).length&&Math.random()<.4)metti("fallo","fal");
         if(t.an[k]>0&&Math.random()<.35)metti("angolo","ang")})});
+    if(!lungo&&D.da<90&&D.m>90)coda.push({m:90,k:"recupero",e:{c:""},riga:"L'arbitro concede "+REC+" minuti di recupero"});
     coda.sort(function(a,b){return a.m-b.m||(a.passi?0:1)-(b.passi?0:1)});
   }
   /* che aria tira, quando non succede altro */
@@ -505,10 +506,12 @@ function mostra(box,D,Az){
   Suoni.ambiente("gioco",pv,D.posti);if(!D.da)Suoni.evento("inizio");
   prepara();var A0=aria(D.da);detto={g:chi,m:Math.max(D.da,.5),t:!D.da?"Si comincia!":Math.abs(D.da-45)<1e-6?"Via al secondo tempo":A0.t,c:!D.da||Math.abs(D.da-45)<1e-6?"":A0.c,cl:""};
   disegna(D.da,true);scelte(true);
-  var passo=lungo?8000/(D.m-D.da):VEL,m=D.da,prima=null,ultimo=Math.floor(m),fermi=0,letto=0,scena=null;
+  /* quando il minuto scritto cambia: nel recupero i minuti mostrati non coincidono con quelli interni */
+  function scatto(m){return m>90&&m<=Stat.DUR?Stat.etichetta(m):Math.floor(m)}
+  var passo=lungo?8000/(D.m-D.da):VEL,m=D.da,prima=null,ultimo=scatto(m),fermi=0,letto=0,scena=null;
   /* tempo minimo di lettura di una riga di passaggio (chiesto dall'utente): finché non è passato niente la sostituisce, e se serve l'orologio aspetta */
   function lettura(t){return Math.max(2200,1000+50*t.replace(/<[^>]*>/g,"").length)}
-  letto=lettura(detto.t);
+  letto=detto?lettura(detto.t):0; /* ai rigori finali la barra è vuota */
   /* tempo di una battuta: lettura comoda (50 ms a lettera), un respiro in più prima dell'esito; l'esito resta quasi due secondi più delle altre battute, e ancora di più se subito dopo c'è un'altra azione: i suoni non si accavallano */
   function durataB(x,i){
     if(lungo)return 2000;var l=50*x.passi[i].replace(/<[^>]*>/g,"").length,n=x.passi.length;
@@ -534,12 +537,12 @@ function mostra(box,D,Az){
     else if(scena&&scena.i<scena.passi.length)battuta();
     else{
       if(scena){scena=null;letto=0}
-      var pross=coda.length?coda[0].m:D.m,avanti=m+dt/passo;
+      var pross=coda.length?coda[0].m:D.m,avanti=m+dt/passo*(m>90&&m<Stat.DUR&&!lungo?4/REC:1);
       if(lungo||letto<=0||avanti<pross)m=avanti; /* se no l'orologio aspetta che la riga sia letta */
       if(coda.length&&m>=coda[0].m){var x=coda.shift();fatte.push(x);m=x.m;if(x.passi){scena=x;x.i=0;battuta()}
         else if(!lungo||letto<=0){tele(m,x.riga,x.e.c);letto=lettura(x.riga);Suoni.evento(x.k,x.k==="fallo"?x.e.c==="a":x.e.c==="h")}}
       else if(m>=D.m)return D.rigori?tiri():arrivo();
-      else if(Math.floor(m)!==ultimo){ultimo=Math.floor(m);Suoni.livello(Math.abs(S.mo[ultimo]||0));disegna(m,true);
+      else if(scatto(m)!==ultimo){ultimo=scatto(m);Suoni.livello(Math.abs(S.mo[Math.floor(m)]||0));disegna(m,true);
         /* niente riga nuova se sta per succedere qualcosa: farebbe solo aspettare */
         if(letto<=0&&(lungo||pross-m>2.5)){var y=aria(m);tele(m,y.t,y.c);letto=lettura(y.t)}}}
     requestAnimationFrame(quadro);

@@ -1371,21 +1371,26 @@ function carSocieta(c){
   c.innerHTML='<div class="cols"><div class="colonna">'+schedaClub()+'<section class="card"><h2>Bilancio in campionato</h2><div class="tablebox"><table><thead><tr><th></th><th>PG</th><th>V</th><th>N</th><th>P</th><th>GF</th><th>GS</th><th>Pt</th></tr></thead><tbody>'+r("In casa",b.casa)+r("Fuori",b.fuori)+r("Totale",t)+'</tbody></table></div></section>'+(Direttore.si(W)?schedaGest():schedaOss())+'</div></div>';
   Array.prototype.forEach.call(c.querySelectorAll("[data-oss]"),function(x){x.onclick=function(){var l=+x.getAttribute("data-oss");var o=Affari.stato(W).os;if(l>(o?o.l:0)&&ossC!==l)ossC=l;else{ossC=null;if(Affari.osserva(W,l))salva()}carSocieta(c);c.querySelector('[data-oss="'+l+'"]').focus({preventScroll:true})}});
 }
-/* presentazione della partita x: solo dati che il gioco ha davvero. note = righe sotto il confronto */
-function presenta(x,note){
-  function dati(n){
-    var q=Agenda.trova(W,n),o={n:n,ovr:Math.round(ovr(q?W.leghe[q.id].teams[q.i]:Coppe.indice(W)[n].t)),f:"",s:""},Q=n===W.mio.n?Carriera.rosa(W):Campo.squadra(W,n,x.slot,q&&q.id,q&&W.leghe[q.id].played,undefined,x.eu?1:0);
-    if(Q)o.un=mediaUndici(Q); /* undici che andrebbe in campo oggi: assenti, condizione e posti compresi */
-    if(x.eu)o.s=esc(Coppe.nazionali[x.eu.c]||x.eu.slot?serieDi(n):Coppe.NAZ[Coppe.indice(W)[n].c]);
-    if(q){var p=Agenda.posto(W,LEAGUES,n),r=p.r;if(r.pg){o.s=p.p+"ª, "+r.pt+(r.pt===1?" punto":" punti")+(x.eu?" in "+esc(LEAGUES[q.id].name):"");o.f=r.f.slice(-5).map(pill).join("");o.gf=r.gf/r.pg;o.gs=r.gs/r.pg}}
-    return o}
-  function lato(d){return '<div class="tv-q">'+Stemmi.di(d.n,"g")+'<strong>'+esc(d.n)+'</strong>'+(d.s?'<small>'+d.s+'</small>':'')+(d.f?'<span class="ul" aria-label="Ultime partite">'+d.f+'</span>':'')+(d.n===W.mio.n?'<span class="mia">La tua squadra</span>':'')+'</div>'}
+/* le due squadre della partita x: solo dati che il gioco ha davvero */
+function datiGara(x,n){
+  var q=Agenda.trova(W,n),o={n:n,ovr:Math.round(ovr(q?W.leghe[q.id].teams[q.i]:Coppe.indice(W)[n].t)),f:"",s:""},Q=n===W.mio.n?Carriera.rosa(W):Campo.squadra(W,n,x.slot,q&&q.id,q&&W.leghe[q.id].played,undefined,x.eu?1:0);
+  if(Q)o.un=mediaUndici(Q); /* undici che andrebbe in campo oggi: assenti, condizione e posti compresi */
+  if(x.eu)o.s=esc(Coppe.nazionali[x.eu.c]||x.eu.slot?serieDi(n):Coppe.NAZ[Coppe.indice(W)[n].c]);
+  if(q){var p=Agenda.posto(W,LEAGUES,n),r=p.r;if(r.pg){o.s=p.p+"ª, "+r.pt+(r.pt===1?" punto":" punti")+(x.eu?" in "+esc(LEAGUES[q.id].name):"");o.f=r.f.slice(-5).map(pill).join("");o.gf=r.gf/r.pg;o.gs=r.gs/r.pg}}
+  return o}
+/* confronto della forza: sta nella presentazione prepartita, sotto gli stemmi (scelta dell'utente, 26 dicembre 2026; prima era in Settimana) */
+function confronto(x){
   /* da, a = estremi della barra; meno = vince il valore più basso */
   function riga(t,h,a,da,max,f,meno){if(h===undefined||a===undefined)return"";function w(v){return Math.max(4,Math.min(100,100*(v-da)/(max-da))).toFixed(0)+"%"}var d=(f(h)===f(a)?0:h-a)*(meno?-1:1);
     return '<div class="tv-r"><em>'+t+'</em><b'+(d>0?' class="su"':'')+'>'+f(h)+'</b><i aria-hidden="true"><u><s style="--w:'+w(h)+'"></s></u><u><s style="--w:'+w(a)+'"></s></u></i><b'+(d<0?' class="su"':'')+'>'+f(a)+'</b></div>'}
-  var h=dati(x.h),a=dati(x.a),C=Colori.coppia(x.h,x.a).scuro,t=gara(x).split(" · ");
+  var h=datiGara(x,x.h),a=datiGara(x,x.a);
+  return '<div class="tv-c">'+riga("Undici di oggi, valore medio",h.un,a.un,10,95,fmt)+riga("Overall a inizio stagione",h.ovr,a.ovr,30,100,String)+riga("Gol fatti a partita",h.gf,a.gf,0,3,fmt)+riga("Gol subiti a partita",h.gs,a.gs,0,3,fmt,true)+'</div>'}
+/* presentazione della partita x nella scheda Settimana. note = righe sotto gli stemmi */
+function presenta(x,note){
+  function lato(d){return '<div class="tv-q">'+Stemmi.di(d.n,"g")+'<strong>'+esc(d.n)+'</strong>'+(d.s?'<small>'+d.s+'</small>':'')+(d.f?'<span class="ul" aria-label="Ultime partite">'+d.f+'</span>':'')+(d.n===W.mio.n?'<span class="mia">La tua squadra</span>':'')+'</div>'}
+  var C=Colori.coppia(x.h,x.a).scuro,t=gara(x).split(" · ");
   return '<section class="tv" style="--c1:'+C[0]+';--c2:'+C[1]+'" aria-label="Prossima partita"><div class="tv-n"><b>'+esc(t[0])+'</b><span>'+esc(t.slice(1).join(" · "))+'</span><span>Settimana '+x.sett+' · '+luogoL(x)+'</span></div>'
-    +'<div class="tv-s">'+lato(h)+'<div class="tv-v">VS</div>'+lato(a)+'</div><div class="tv-c">'+riga("Undici di oggi, valore medio",h.un,a.un,10,95,fmt)+riga("Overall a inizio stagione",h.ovr,a.ovr,30,100,String)+riga("Gol fatti a partita",h.gf,a.gf,0,3,fmt)+riga("Gol subiti a partita",h.gs,a.gs,0,3,fmt,true)+'</div>'
+    +'<div class="tv-s">'+lato(datiGara(x,x.h))+'<div class="tv-v">VS</div>'+lato(datiGara(x,x.a))+'</div>'
     +note.filter(Boolean).map(function(y){return '<p class="tv-i">'+y+'</p>'}).join("")
     +'<div class="tv-a"><button id="cGio" class="vai">Vai alla partita</button><button id="cSim">Solo il risultato</button></div></section>';
 }
@@ -1439,7 +1444,7 @@ function renderLive(box){
   var posti=(Stadi[m.h]||[0,12000])[1]||12000,comp=e?Coppe.NOMI[e.c]:LEAGUES[v.id].name,turno=e?turnoEu(e).split(" · ")[1]:"Giornata "+(v.g+1)+" di "+l.cal.length;
   var Az={salva:salva,att:function(a){v.att=a;if(Carriera.daIniziare(W))W.mio.att=a;salva()},indietro:function(){Carriera.annulla(W);schedaCar="for";salva();renderCar();scrollTo(0,0)},sigle:Formazione.sigle,candidati:function(id){return Carriera.candidati(W,id)},proposta:function(a){return Carriera.proposta(W,a)},sostituisci:function(a){Carriera.sostituisci(W,a);salva();renderCar()},distinta:function(){return Carriera.campo(W)},cambio:function(e,n){var x=Carriera.cambio(W,e,n);if(!x){salva();renderCar()}return x},riprendi:function(){vaiAvanti(v.att)},continua:finita,
     finoAllaFine:function(){var base=v.att,a;daMin=Carriera.adesso(W);do{a=Carriera.auto(W)}while(!Carriera.passo(W,a===W.mio.att?base:a,true));salva();renderCar()}};
-  if(Carriera.daIniziare(W)){var pr=Agenda.partite(W,W.mio.n).filter(function(x){return !x.fatta&&x.h===m.h&&x.a===m.a&&x.sett===W.sett+1})[0];if(pr)return Prepartita.mostra(box,W,LEAGUES,{x:pr,v:v,comp:comp,turno:turno,posti:posti},Az)}
+  if(Carriera.daIniziare(W)){var pr=Agenda.partite(W,W.mio.n).filter(function(x){return !x.fatta&&x.h===m.h&&x.a===m.a&&x.sett===W.sett+1})[0];if(pr)return Prepartita.mostra(box,W,LEAGUES,{x:pr,v:v,comp:comp,turno:turno,posti:posti,forza:confronto(pr)},Az)}
   var gx=Agenda.partite(W,W.mio.n).filter(function(x){return x.h===m.h&&x.a===m.a&&x.sett===W.sett+1})[0],SP=gx?Prepartita.spettatori(W,LEAGUES,gx,W.mio.n):{nome:Finanze.nome(m.h)};
   PartitaVista.mostra(box,{S:Carriera.statistiche(W),m:Carriera.adesso(W),da:da,fine:fine,gh:tot[0],ga:tot[1],mia:v.casa?"h":"a",att:v.att,
     posti:posti,casa:m.h,ospiti:m.a,stadio:SP.nome,sp:SP.sp,capienza:SP.posti,comp:comp,turno:turno,

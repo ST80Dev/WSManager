@@ -131,7 +131,7 @@ function legaOpzioni(S,M,Q,salva){
   d.querySelector("[data-vol]").oninput=function(){Suoni.regola(this.value)};
 }
 
-/* o = {x: la partita, v: W.live, comp, turno, posti} */
+/* o = {x: la partita, v: W.live, comp, turno, posti, forza: confronto della forza già scritto (confronto in page.html)} */
 function mostra(box,W,LEGHE,o,Az){
   PartitaVista.prepara();stile();var x=o.x,v=o.v,ico=PartitaVista.ico,E=Elo.classifica(W,LEGHE),H=squadra(W,LEGHE,x,v,"h",E),A=squadra(W,LEGHE,x,v,"a",E),IM=impianto(W,LEGHE,x,W.mio.n),dove=Coppe.indice(W)[IM.di].c,T=scena(W,x,dove,x.eu?70:LEGHE[x.id].level),R=arbitro(W,x,[H.c,A.c]),C=Colori.coppia(x.h,x.a).scuro,SH=corti(H.g),SA=corti(A.g),pag=Carriera.pagelle(W)||{};
   function pan(c){return ((pag[c]&&pag[c].p)||[]).map(function(g){return cognome(g.n)})}
@@ -139,7 +139,7 @@ function mostra(box,W,LEGHE,o,Az){
   function info(t,d){return '<div><dt>'+t+'</dt><dd>'+d+'</dd></div>'}
   var chiave=[W.seed,W.anno,x.slot,x.h,x.a].join("|"),anima=visti.k!==chiave;visti.k=chiave;
   box.innerHTML='<section class="tv pp'+(anima?" anima":"")+'" style="--c1:'+C[0]+';--c2:'+C[1]+'" aria-label="Presentazione della partita"><div class="tv-n"><b>'+esc(o.comp)+'</b><span>'+esc(o.turno)+'</span><span>'+T.giorno.slice(0,3)+'<u>'+T.giorno.slice(3)+'</u>, <u>ore </u>'+T.ora+'</span></div>'
-    +'<div class="pp-t">'+lato(H,"h")+'<div class="tv-v">VS</div>'+lato(A,"a")
+    +'<div class="pp-t">'+lato(H,"h")+'<div class="tv-v">VS</div>'+lato(A,"a")+(o.forza||"")
       +'<div class="pp-st'+(T.notte?" notte":"")+' c-'+T.cielo+'" inert>'+StadioVista.disegna(IM.F,IM.L,Colori.di(IM.di),"",IM.nome,0,{n:IM.di,c:Coppe.indice(W)[IM.di].c})+tempo(T.cielo)+'<p><b>'+esc(IM.nome)+'</b><span>'+sole(T.cielo,T.notte)+CIELO[T.cielo]+', '+String(T.gradi).replace("-","−")+' °C</span></p></div></div>'
     +'<div class="pp-c"><div class="att" role="group" aria-label="Come vuoi cominciare">'+["d","e","o"].map(function(k){return '<button data-att="'+k+'" aria-pressed="'+(k===v.att)+'" title="'+PartitaVista.ATTT[k][1]+'">'+ico(k)+PartitaVista.ATTT[k][0]+'</button>'}).join("")+'</div><button class="vai" data-z="riprendi">'+ico("fischio")+'Calcio d\'inizio</button><div class="al"><button data-z="indietro">Cambia formazione</button><button data-z="finoAllaFine">Fino alla fine</button>'+audioB()+'</div></div>'+opzioni(W.mio,x.h===W.mio.n?H:A)
     +'<div class="pp-l"><button class="salta" data-salta>Salta la presentazione</button>'+elenco(H,"h",SH,pan("h"))+'<div class="pp-k">'+campo()+carte(H,"h",SH)+carte(A,"a",SA)+'</div>'+elenco(A,"a",SA,pan("a"))+'</div>'
@@ -157,6 +157,8 @@ function stile(){
   if(document.getElementById("ppcss"))return;var s=document.createElement("style");s.id="ppcss";s.textContent=
   '.pp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pp{--su:#4FD08F;--giu:#FF6B5A}.pp .stemma.p{flex:none;margin:0}.pp-f{font-style:normal;font-size:.8em;display:inline-block;width:1.1em;text-align:center}.pp-f.su{color:var(--su)}.pp-f.giu{color:var(--giu)}'
   +'.pp-t{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px 6px;padding:18px 10px 0;background:linear-gradient(105deg,color-mix(in srgb,var(--c1) 48%,#0C110E),#0C110E 50%,color-mix(in srgb,var(--c2) 48%,#0C110E))}.pp-o{font-size:13px;color:#E4EAE1}'
+  /* confronto della forza: sotto gli stemmi, nello stesso riquadro */
+  +'.pp-t .tv-c{grid-column:1/-1;padding:12px 6px 4px}@media(min-width:700px){.pp-t .tv-c{grid-row:2;grid-template-columns:1fr 1fr;gap:8px 32px;padding:12px 14px 14px}}'
   +'.pp-st{position:relative;grid-column:1/-1;overflow:hidden;margin:10px -10px 0;height:240px;background:linear-gradient(#4E93C8,#A9CFE4 75%)}.pp-st .stv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pp-st.c-nubi{background:linear-gradient(#6C9CC0,#C0D3DD 75%)}.pp-st.c-grigio,.pp-st.c-pioggia,.pp-st.c-neve{background:linear-gradient(#66737C,#A5AFB4 75%)}'
   +'.pp-st.notte{background:linear-gradient(#070D1C,#1B2A44 80%)}'
   +'.pp-m{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pp-m.pioggia i{position:absolute;width:1.5px;height:17px;background:rgba(215,232,245,.6);transform:rotate(12deg)}.pp-m.neve i{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.9)}'
