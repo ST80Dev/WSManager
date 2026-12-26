@@ -56,7 +56,11 @@ glont:["Il tiro di {n} si infila all'incrocio","Bomba di {n}, {p} non la vede ne
 gpun:["{n} la toglie dalle ragnatele","Barriera superata, {p} immobile: segna {n}","{n} la mette all'incrocio su punizione","{n} beffa {p} sul suo palo","Il pallone sbatte sul palo ed entra, magia di {n}"],
 grig:["{n} spiazza {p} dal dischetto","{n} la mette sotto la traversa","{p} intuisce ma non ci arriva, segna {n}","{n} la tocca al centro, {p} era già a terra","Rigore perfetto di {n}, rasoterra all'angolo"],
 gmisc:["{n} la butta dentro, conta solo questo","Tocco sporco di {n}, il pallone rotola in rete","{n} la spinge oltre la linea","{n} trova il corridoio in mezzo a un bosco di gambe","{n} risolve la mischia","Zampata di {n}"],
-papera:["{p} se la lascia sfuggire! Ringrazia {n}","Il pallone passa tra le gambe di {p}, segna {n}","{p} la tocca male e se la butta dentro, il gol è di {n}","Errore di {p}, il tiro di {n} finisce in rete","{p} esce a vuoto, {n} segna","Presa sbagliata di {p}, gol di {n}"],
+papera:["{p} se la lascia sfuggire! Ringrazia {n}","Il pallone passa tra le gambe di {p}, segna {n}","{p} la tocca male e se la butta dentro, il gol è di {n}","Errore di {p}, il tiro di {n} finisce in rete","Presa sbagliata di {p}, gol di {n}"],
+/* papera in uscita: solo su cross e mischie, mai da lontano */
+paperusc:["{p} esce a vuoto, {n} segna","{p} esce male e la manca, segna {n}"],
+/* papera su rigore: il portiere è sulla linea, quindi niente uscite (segnalato dall'utente) */
+paperig:["{p} indovina l'angolo, ma il pallone gli sfugge: segna {n}","Il rigore di {n} passa in mezzo alle gambe di {p}","{p} ci arriva, ma la palla gli scivola sotto il corpo","{p} la tocca e se la trascina dentro, rigore di {n} a segno","Rigore centrale di {n}, {p} se lo lascia sfuggire dalle mani","{p} respinge male, il pallone gli carambola addosso ed entra"],
 /* ---- esiti: parata ---- */
 ppiede:["{p} si distende e devia","{p} esce basso e chiude lo specchio a {n}","{p} ci mette il piede, che riflesso","{p} blocca a terra","{p} resta in piedi fino all'ultimo e dice no a {n}","{p} respinge con i pugni","Tiro di {n} troppo centrale, {p} la fa sua","{p} vola e la toglie dall'angolo","Mano aperta di {p}, palla lontana","{n} gli calcia addosso, {p} respinge","{p} ipnotizza {n}","{p} con la punta delle dita"],
 ptesta:["{p} la alza sopra la traversa","{p} salva sulla linea di porta","{n} la schiaccia, {p} ci arriva d'istinto","Colpo di testa centrale, {p} blocca","{p} vola a togliere il pallone dall'angolo","Miracolo di {p} su {n} da due passi","{p} la inchioda sulla linea"],
@@ -170,7 +174,7 @@ function azione(x){return tieni("t"+x.m+x.c,function(){
   /* occasione sfumata: se un difensore in quel quarto d'ora sale di voto, di norma è merito suo */
   if(x.e==="f"&&fam!=="pun"&&fam!=="rig"){var su=(x.loro||[]).filter(function(y){return (y.r==="D"||y.r==="C")&&salto(y,x.m)>0}),eroe=scelto(su,x.m,{D:4,C:1},[],1);
     if(eroe&&Math.random()<.7){N.d=cognome(eroe);k="d"+fam;ur="fud"}}
-  if(x.e==="g"&&x.pn)k="papera";if(!F[k])k=k.charAt(0)+({misc:"piede",pun:"lont"}[fam]||"piede");
+  if(x.e==="g"&&x.pn)k=fam==="rig"?"paperig":(fam==="testa"||fam==="misc")&&Math.random()<.3?"paperusc":"papera";if(!F[k])k=k.charAt(0)+({misc:"piede",pun:"lont"}[fam]||"piede");
   o.push(grido(ur,frase(k,N),N)+(x.dopo?". "+x.dopo:""));return o;
 })}
 /* l'azione comincia da fermo? Si guarda la prima battuta: "angolo", "fallo" o "" */
