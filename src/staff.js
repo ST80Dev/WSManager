@@ -95,7 +95,7 @@ function diModulo(o){
   var S=o.S,K=conti(S),M=Rosa.MODULI,c=[],n=K.D+K.C+K.A;if(n<8)return c;
   o.mete.forEach(function(m){
     var su=[],giu=[];["D","C","A"].forEach(function(r){for(var j=K[r];j<M[m][r];j++)su.push(r);for(j=M[m][r];j<K[r];j++)giu.push(r)});
-    if(!giu.length||giu.length>2)return;if(n<10)su=su.slice(0,giu.length);if(su.length!==giu.length||S.r<0)return;
+    if(!giu.length||giu.length>2)return;if(o.att==="o"){su.reverse();giu.reverse()}if(n<10)su=su.slice(0,giu.length);if(su.length!==giu.length||S.r<0)return;if(o.att==="o"&&(su.indexOf("D")>=0||giu.indexOf("A")>=0))return; /* per attaccare: mai un difensore in più o una punta in meno, nemmeno in dieci */
     var passi=giu.map(function(da,j){return uno(da,su[j])});
     if(passi.length===1)passi[0].forEach(function(x){c.push([con(x,m)])});
     else passi[0].slice(0,4).forEach(function(x){passi[1].slice(0,4).forEach(function(y){if(x.i===y.i||x.g&&x.g===y.g)return;if(x.g||y.g)c.push([con(x),con(y,m)])})});
@@ -174,7 +174,8 @@ function decidi(o){
   var posti={},n=0,b=null;
   z.forEach(function(x){var i=x.l[0].i;if(!x.l[0].m&&!posti[i]){posti[i]=1;n++}x.n=x.l[0].m||x.l.length>1?0:n;});
   z.forEach(function(x){if(x.n>Math.max(1,r)||x.v<MINIMO||!o.chiesto&&x.v<=x.dopo+ATTESA)return;if(!b||x.v>b.v)b=x});
-  if(o.chiesto&&o.att==="e"&&o.mete&&o.mete.length){var u=z.filter(function(x){return x.l[x.l.length-1].m}).sort(function(x,y){return y.v-x.v})[0];if(u&&u.v>-TORNA)b=u}
+  /* chi torna all'equilibrio o passa all'attacco vuole prima di tutto l'assetto: il modulo passa davanti al cambio uomo per uomo, se non costa troppo */
+  if(o.chiesto&&(o.att==="e"||o.att==="o")&&o.mete&&o.mete.length){var u=z.filter(function(x){return x.l[x.l.length-1].m}).sort(function(x,y){return y.v-x.v})[0];if(u&&u.v>-TORNA)b=u}
   if(!b)return null;
   /* il doppio cambio: il secondo si valuta insieme al primo */
   if(o.chiesto&&b.l.length===1&&b.l[0].g&&r>1){
