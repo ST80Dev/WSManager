@@ -37,6 +37,12 @@ function impianto(W,LEGHE,x,mio){
   o.sp=o.posti*(x.neutro?.97:.7);if(q&&!x.neutro)o.sp=Finanze.gara(F,L,n===mio?Finanze.richiamo(W,x,F,Engine.forza(W.leghe[q.id].teams[q.i])):1.05).sp;
   o.sp=Math.min(o.posti,o.sp);o.sp=o.sp<1000?Math.round(o.sp/10)*10:Math.round(o.sp/100)*100;return o;
 }
+/* spettatori della gara seguita x: {nome, sp, posti}. In casa propria sono quelli veri, che contano per l'incasso; altrove solo scenografia. In affitto niente numero */
+function spettatori(W,LEGHE,x,mio){
+  var o=impianto(W,LEGHE,x,mio),g;if(o.af)return {nome:o.nome+" · in affitto"};
+  if(x.h===mio&&!x.neutro){g=Finanze.pubblico(W,LEGHE,x,true);return {nome:o.nome,sp:g.sp,posti:Finanze.aperti(g.p)}}
+  return {nome:o.nome,sp:Math.min(o.posti,Math.round(o.sp*(.96+.08*World.gen(W,"pubblico",x.slot)()))),posti:o.posti};
+}
 /* una squadra: undici in campo, forma, ultime partite. Freccia del giocatore: voti recenti migliori o peggiori della sua media, oppure molto alti o molto bassi (circa uno su cinque per parte) */
 function squadra(W,LEGHE,x,v,c,E){
   var n=x[c],q=Agenda.trova(W,n),t=v.campo&&v.campo[c],pg=q?W.leghe[q.id].played:0,Q=n===W.mio.n?Carriera.rosa(W):Campo.squadra(W,n,W.pr,q&&q.id,pg,undefined,x.eu?1:0),o={n:n,c:Coppe.indice(W)[n].c,u:[],g:[],ult:Agenda.ultime(W,n,5)},G={},V={};
@@ -185,5 +191,5 @@ function stile(){
   +'@keyframes pp-st{from{opacity:0}}@keyframes pp-zo{from{transform:scale(1.5)}}@keyframes pp-sx{from{opacity:0;transform:translateX(-70px)}}@keyframes pp-dx{from{opacity:0;transform:translateX(70px)}}@keyframes pp-gi{from{opacity:0;scale:.4}}@keyframes pp-li{from{opacity:0;transform:translateY(8px)}}@keyframes pp-via{to{opacity:0;visibility:hidden}}';
   document.head.appendChild(s);
 }
-return {mostra:mostra,impianto:impianto};
+return {mostra:mostra,impianto:impianto,spettatori:spettatori};
 })();

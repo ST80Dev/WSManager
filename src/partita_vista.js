@@ -156,7 +156,7 @@ function tabellone(D,m,corre,nr){
   function somma(a){return (a||[]).reduce(function(x,y){return x+(y?1:0)},0)}
   function lato(c){return '<div class="tab-s '+c+'">'+Stemmi.di(nomeDi(D,c),"g")+'<div class="tab-n">'+esc(nomeDi(D,c))+marc(c)+(R&&(!corre||nr!==undefined)?rig(c):"")+'</div></div>'}
   return '<div class="tab-r">'+lato("h")+'<div class="tab-x"><div class="tab-p">'+p[0]+"–"+p[1]+'</div><div class="tab-m">'+quando+(R&&(!corre||nr!==undefined)?" "+somma(R.h)+"–"+somma(R.a):"")+'</div><div class="tab-c">'+esc(D.comp||"")+(D.turno?" · "+esc(D.turno):"")
-    +(D.andata?'<br>andata '+(+D.andata.ga)+"–"+(+D.andata.gh)+', totale <b>'+(p[0]+ +D.andata.gh)+"–"+(p[1]+ +D.andata.ga)+'</b>':"")+'</div>'+(D.stadio?'<div class="tab-l">'+ico("stadio")+esc(D.stadio)+'</div>':"")+'</div>'+lato("a")+'</div>';
+    +(D.andata?'<br>andata '+(+D.andata.ga)+"–"+(+D.andata.gh)+', totale <b>'+(p[0]+ +D.andata.gh)+"–"+(p[1]+ +D.andata.ga)+'</b>':"")+'</div>'+(D.stadio?'<div class="tab-l">'+ico("stadio")+esc(D.stadio)+(D.sp?'<br><b>'+D.sp.toLocaleString("it-IT")+'</b> spettatori, '+Math.floor(100*D.sp/D.capienza)+'%':"")+'</div>':"")+'</div>'+lato("a")+'</div>';
 }
 
 /* ---- cambi di atteggiamento, letti dai tratti ---- */
