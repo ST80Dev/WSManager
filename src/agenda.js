@@ -73,10 +73,10 @@ function notizie(W,LEGHE,n,ob){ /* le gare ancora da sorteggiare non si nominano
   function metti(k,t){o.push({k:k,t:t})}
   function gior(k){return k===1?"1 giornata":k+" giornate"}
   function pti(k){return k===1?"1 punto":k+" punti"}
+  var c=Coppe.cammino(W,n);
   if(u&&u.passa!==undefined&&u.sett>=W.sett)
     metti(u.passa?"su":"giu",u.eu.t==="FI"?(u.passa?"Avete vinto la "+Coppe.NOMI[u.eu.c]+"!":"Finale di "+Coppe.NOMI[u.eu.c]+" persa.")
-      :(u.passa?"Turno superato in ":"Eliminati in ")+Coppe.NOMI[u.eu.c]+": "+Coppe.TURNI[u.eu.t].toLowerCase()+".");
-  var c=Coppe.cammino(W,n);
+      :(u.passa?"Turno superato in ":"Eliminati in ")+Coppe.NOMI[u.eu.c]+": "+Coppe.TURNI[u.eu.t].toLowerCase()+"."+(!u.passa&&c&&c.c==="C4"&&!c.fuori&&u.eu.t!=="FI"?" Si continua in "+Coppe.NOMI.C4+".":""));
   if(c&&c.t==="FC"&&W.eu.sett>=31&&W.eu.sett<=33)metti(c.fuori?"giu":"su",Coppe.NOMI[c.c]+": fase campionato chiusa al "+c.pos+"º posto"+(c.pos<=8?", agli ottavi senza spareggio.":c.fuori?", eliminati.":", si va agli spareggi."));
   if(c&&c.t==="GI"&&W.eu.sett>=26&&W.eu.sett<=28)metti(c.fuori?"giu":"su",Coppe.NOMI[c.c]+": girone chiuso al "+c.pos+"º posto"+(c.fuori?", eliminati.":", turno superato."));
   if(l.played){
@@ -104,7 +104,7 @@ function notizie(W,LEGHE,n,ob){ /* le gare ancora da sorteggiare non si nominano
    (coppa nazionale, preliminari europei), le tre del girone (altri continenti), le otto o sei della fase campionato. Si vede ANTICIPO settimane prima della prima gara, o appena si conosce; fino ad allora la pagina nasconde quelle gare.
    Evento = {k: chiave, c: coppa, t: turno, tipo: "uno" | "girone" | "fase", s: settimana della prima gara, x: le gare}. W.mio.sor = chiavi "annata|club|k" già viste */
 var ANTICIPO=2;
-function tipoDi(x){var m=x.eu;return Coppe.nazionali[m.c]?"uno":Coppe.continentali[m.c]?/^G\d$/.test(m.t)?"girone":"":m.t==="FC"?"fase":/^(Q\d|PO)$/.test(m.t)?"uno":""}
+function tipoDi(x){var m=x.eu;return Coppe.nazionali[m.c]?"uno":Coppe.continentali[m.c]?/^G\d$/.test(m.t)?"girone":"":m.t==="FC"?"fase":/^(Q\d|PO|P\d)$/.test(m.t)?"uno":/^G\d$/.test(m.t)?"girone":""}
 function eventi(W){
   var M=W.mio,o={},l=[],prel=0;if(!M||W.fine)return l;
   europee(W,M.n).forEach(function(x){
@@ -126,6 +126,10 @@ function estrazioni(W,e){
     var F=ed.fase[e.c],q=e.c==="CO"?6:9,fuori={}; /* F.sq va per fasce */
     o.forEach(function(y){y.f=Math.floor(F.sq.indexOf(y.n)/q)});o.sort(function(a,b){return a.f-b.f||a.x[0].sett-b.x[0].sett});
     o.forEach(function(y){y.vaso="Fascia "+(y.f+1);y.urna=F.sq.slice(y.f*q,y.f*q+q).filter(function(m){return m!==n&&!fuori[m]&&(m===y.n||ed.naz[m]!==ed.naz[n])});fuori[y.n]=1});
+  }else if(e.tipo==="girone"&&e.c==="C4"){
+    var F4=ed.fase.C4.sq,io=F4.indexOf(n);function fa(m){return F4.indexOf(m)%4} /* le squadre di ogni girone sono in ordine di fascia */
+    o.sort(function(a,b){return fa(a.n)-fa(b.n)});
+    o.forEach(function(y,i){y.vaso="Fascia "+(fa(y.n)+1);y.urna=F4.filter(function(m){return m===y.n||fa(m)===fa(y.n)&&Math.floor(F4.indexOf(m)/4)!==io>>2&&ed.naz[m]!==ed.naz[n]})});
   }else if(e.tipo==="girone"){
     var sq=W.ct.ed[e.c].sq,mt=Coppe.continentali[e.c].meta,g=Math.floor(sq.indexOf(n)/4),mia=mt&&mt.indexOf(I[n].c)>=0,via={};
     o.forEach(function(y,i){y.vaso=(i+1)+"ª avversaria";y.urna=sq.filter(function(m){return m!==n&&!via[m]&&(m===y.n||I[m].c!==I[n].c&&Math.floor(sq.indexOf(m)/4)!==g&&(!mt||mt.indexOf(I[m].c)>=0===mia))});via[y.n]=1});

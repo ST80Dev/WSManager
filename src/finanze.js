@@ -31,17 +31,18 @@ var LIV=[-26,39.7,55.1,74.8,84.7],TV=[5e3,.9e6,7.5e6,52e6,105e6],GEST=[7e3,.8e6,
 /* tifosi di partenza dal blasone */
 var BX=[-60,-26,0,20,40,47,60,71,80,90,100],BY=[180,380,1100,2100,4500,7500,14000,25000,40000,68000,88000];
 var PREST={10:[.02,.2],25:[.04,.4],50:[.08,.8]},TETTO=70000;
-var EU={CL:{FC:3e6,vit:.5e6,OT:2e6,QF:3e6,SF:4e6,FI:4e6,v:5e6},EL:{FC:1e6,vit:.2e6,OT:.8e6,QF:1.2e6,SF:1.6e6,FI:1.6e6,v:2.2e6},CO:{FC:.4e6,vit:.1e6,OT:.3e6,QF:.5e6,SF:.6e6,FI:.7e6,v:.9e6}};
+var EU={CL:{FC:3e6,vit:.5e6,OT:2e6,QF:3e6,SF:4e6,FI:4e6,v:5e6},EL:{FC:1e6,vit:.2e6,OT:.8e6,QF:1.2e6,SF:1.6e6,FI:1.6e6,v:2.2e6},CO:{FC:.4e6,vit:.1e6,OT:.3e6,QF:.5e6,SF:.6e6,FI:.7e6,v:.9e6},C4:{FC:6e4,vit:3e4,OT:9e4,QF:15e4,SF:18e4,FI:21e4,v:27e4}};
 /* coppe degli altri continenti: premi in proporzione a quelli europei (stima) */
 [["LIB","EL",1.2],["SUD","CO",1.3],["ACL","EL",1.2],["AC2","CO",1],["CNC","CO",1.3]].forEach(function(x){var o=EU[x[0]]={};for(var k in EU[x[1]])o[k]=Math.round(EU[x[1]][k]*x[2])});
-var PREL=2e4,TPREL=["Q1","Q2","Q3","PO"];
+var PREL=2e4,TPREL=["Q1","Q2","Q3","PO","P1","P2"];
+function prel(c){return c==="C4"?PREL/2:PREL} /* premio per un preliminare superato */
 var VOCI=[["tv","Diritti TV"],["spo","Sponsor e proprietà"],["big","Biglietti e suite"],["neg","Negozi e bar"],["pre","Premi"],["sti","Stipendi"],["ges","Costi di gestione"],["oss","Osservatori"],["man","Manutenzione dello stadio"],["ces","Cessioni"],["acq","Acquisti"],["lav","Lavori allo stadio"],["cap","Apporto della proprietà"],["pst","Prestito ricevuto"],["rat","Rate e rimborsi"]];
 function lim(x,a,b){return x<a?a:x>b?b:x}
 function log(x,X,Y){var n=X.length-1,i=0;if(x<=X[0])return Y[0];if(x>=X[n])return Y[n];while(x>X[i+1])i++;return Y[i]*Math.pow(Y[i+1]/Y[i],(x-X[i])/(X[i+1]-X[i]))}
 function squadra(W){var q=World&&Agenda.trova(W,W.mio.n);return q&&{id:q.id,t:W.leghe[q.id].teams[q.i]}}
 function blas(t){return t.blas===undefined?E.forza(t):t.blas}
 function p3(L){return log(L.level,LIV,P3)}
-function inEuropa(W){return !!(W.eu&&W.eu.ed&&W.eu.ed.naz&&W.eu.ed.naz[W.mio.n])}
+function inEuropa(W){return !!(W.eu&&W.eu.ed&&W.eu.ed.naz&&W.eu.ed.naz[W.mio.n]&&!(W.eu.ed.nu&&W.eu.ed.nu[W.mio.n]))} /* la quarta coppa porta poco: per gli sponsor non conta */
 /* posto in classifica: quello di oggi, o quello previsto dalle forze prima che si giochi */
 function posto(W,LEGHE){var q=squadra(W),l=W.leghe[q.id],n=l.teams.length,p;if(l.played>2)p=Agenda.posto(W,LEGHE,W.mio.n).p;else{p=1;l.teams.forEach(function(t){if(E.forza(t)>E.forza(q.t))p++})}return {p:p,n:n}}
 /* diritti TV di un anno: metà uguale per tutti, metà secondo il posto dell'anno prima (F.tp = {p, n}; il primo anno quello previsto dalle forze; ultimo per le promosse, primo per le retrocesse) */
@@ -81,7 +82,8 @@ function gestBase(L){return log(L.level,LIV,GEST)}
 function gestione(W,LEGHE){var q=squadra(W),L=LEGHE[q.id];return gestBase(L)*Math.min(GMAX,Math.exp(GRANDE*lim((L.level-35)/25,0,1)*Math.max(0,Math.max(E.forza(q.t),blas(q.t))-L.level)))}
 /* ogni gara di coppa internazionale costa, vinta o persa, in casa o fuori. Le gare della prima fase insieme costano quanto il premio d'ingresso, più una parte che cresce con la grandezza del club: chi non fa punti non si arricchisce (chiesto dall'utente) */
 var GARE={CL:8,EL:8},QUOTAG=.015;
-function costoCoppa(m,ges){return !m||!EU[m.c]?0:TPREL.indexOf(m.t)>=0?.2*PREL:EU[m.c].FC/(GARE[m.c]||6)+QUOTAG*ges}
+/* quarta coppa: trasferte in proporzione al club nei preliminari, dove non c'è un premio d'ingresso, e metà della parte che cresce col club */
+function costoCoppa(m,ges){return !m||!EU[m.c]?0:m.c==="C4"?TPREL.indexOf(m.t)>=0?Math.min(.2*PREL,.1*ges):EU.C4.FC/6+QUOTAG/2*ges:TPREL.indexOf(m.t)>=0?.2*PREL:EU[m.c].FC/(GARE[m.c]||6)+QUOTAG*ges}
 
 /* ---- stadio ---- */
 function posti(F){return ORD.reduce(function(a,k){return a+F.l[k].p},0)}
@@ -113,7 +115,7 @@ function pari(F,L,g){var A=fasce(F),z=0;ORF.forEach(function(b){z+=A.p[b]*F.pr[b
 /* ---- requisiti ---- */
 function grado(L){return L.level<30?0:L.level<52?1:L.level<66?2:3}
 /* requisiti che la gara x (Agenda.partite, o {eu}) chiede: lega, preliminari o fase finale delle coppe internazionali. Le coppe nazionali non chiedono nulla */
-function gradoGara(L,x){var m=x.eu;return !m?grado(L):EU[m.c]?TPREL.indexOf(m.t)>=0?2:3:0}
+function gradoGara(L,x){var m=x.eu;return !m?grado(L):m.c==="C4"?grado(L):EU[m.c]?TPREL.indexOf(m.t)>=0?2:3:0} /* nella quarta coppa basta lo stadio in regola per il proprio campionato: i lavori per le altre coppe rovinerebbero i club piccoli */
 /* che cosa manca per il grado g: [testo] vuoto = in regola */
 function manca(F,g){
   var R=REQ[g],o=[];if(posti(F)<R.p)o.push({k:"posti",v:R.p});if(R.cop&&!F.l.t.c)o.push({k:"cop",v:1});
@@ -276,7 +278,7 @@ function annoTipo(W,LEGHE){
 function stimaAnno(W,LEGHE){
   var q=squadra(W),L=LEGHE[q.id],F=W.mio.fin,o={},r=(World.SETT-F.s)/World.SETT,k=0,n=0,fc=0,x=posto(W,LEGHE),f=forbice(W),T=F.T,g;
   VOCI.forEach(function(v){o[v[0]]=F.mov[v[0]]||0});if(W.fine)return o;
-  Agenda.partite(W,W.mio.n).forEach(function(p){if(p.eu&&EU[p.eu.c]&&p.eu.t==="FC"&&!fc++&&!p.fatta)o.pre+=EU[p.eu.c].FC;if(!p.fatta)o.ges-=costoCoppa(p.eu,gestione(W,LEGHE));if(p.casa&&!p.neutro){if(!p.fatta)n++;else if(!affitto(W,LEGHE,p)&&p.sett>(F.da||0))k++}});
+  Agenda.partite(W,W.mio.n).forEach(function(p){if(p.eu&&EU[p.eu.c]&&(p.eu.t==="FC"||p.eu.t==="G1")&&!fc++&&!p.fatta)o.pre+=EU[p.eu.c].FC;if(!p.fatta)o.ges-=costoCoppa(p.eu,gestione(W,LEGHE));if(p.casa&&!p.neutro){if(!p.fatta)n++;else if(!affitto(W,LEGHE,p)&&p.sett>(F.da||0))k++}});
   F.T=(f[0]+f[1])/2;g=gara(F,L,1);F.T=T;if(affitto(W,LEGHE,{}))n=0;
   o.tv+=Math.max(0,tv(L,F.tp)-preso(F,"tv"));o.spo+=(RATE.filter(function(s){return s>F.s}).length+1)*rata(L,F,ora(W,LEGHE));
   ["big","neg"].forEach(function(v){o[v]+=n*((F.mov[v]||0)+3*g[v])/(k+3)});
@@ -382,8 +384,8 @@ function coppa(F,x,P,L){
   if(!p){if(/^[A-Z]{3}$/.test(m.c)){z=log(L.level,LIV,SCUD);if(m.leg!==2&&{SF:1,FI:1}[m.t])muovi(F,"pre",{SF:.05,FI:.07}[m.t]*z);if(m.t==="FI"&&x.passa)muovi(F,"pre",.18*z)}return} /* coppa nazionale: si incassa al turno raggiunto */
   if(m.t==="FC"){if(x.e==="v")muovi(F,"pre",p.vit);if(!P.some(function(y){return y.eu&&y.eu.c===m.c&&y.eu.t==="FC"&&y.slot<x.slot}))muovi(F,"pre",p.FC);return}
   if(/^G\d$/.test(m.t)){if(x.e==="v")muovi(F,"pre",p.vit);if(m.t==="G1")muovi(F,"pre",p.FC);return}
-  if(m.leg===2){if(x.passa&&TPREL.indexOf(m.t)>=0)muovi(F,"pre",PREL);return}
-  if(TPREL.indexOf(m.t)>=0){if(x.passa)muovi(F,"pre",PREL);return}
+  if(m.leg===2){if(x.passa&&TPREL.indexOf(m.t)>=0)muovi(F,"pre",prel(m.c));return}
+  if(TPREL.indexOf(m.t)>=0){if(x.passa)muovi(F,"pre",prel(m.c));return}
   if(p[m.t])muovi(F,"pre",p[m.t]);if(m.t==="FI"&&x.passa)muovi(F,"pre",p.v);
 }
 function quotaPremio(p,n){return p===1?1:p===2?.7:p===3?.5:p===4?.4:p<=n/2?.2:0}

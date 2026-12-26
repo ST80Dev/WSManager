@@ -124,7 +124,7 @@ var SU=.25,GIU=.1,SU0=.4,NOTO=30,PESI=[1,.6,.3,.1],TETTO=20,ESO=-12;
 /* sotto NOTO punti di fama tutto si muove più in fretta e fa meno male: il primo risultato pesa di più (SU0) e una delusione o un esonero tolgono da metà in su */
 function sale(b){return tra(b,[0,NOTO],[SU0,SU])}
 function male(e,b){return e<0?+(e*tra(b,[0,NOTO],[.4,1])).toFixed(1):e}
-var PUNTI={CL:[100,90,82,74,64],EL:[80,70,60,52,40],CO:[68,58,50,42,32],LIB:[78,68,60,50,40],SUD:[62,52,44,36,28],ACL:[62,52,44,36,28],AC2:[45,38,30,24,18],CNC:[56,46,38,30,22]};
+var PUNTI={CL:[100,90,82,74,64],EL:[80,70,60,52,40],CO:[68,58,50,42,32],C4:[50,42,36,30,22],LIB:[78,68,60,50,40],SUD:[62,52,44,36,28],ACL:[62,52,44,36,28],AC2:[45,38,30,24,18],CNC:[56,46,38,30,22]};
 /* punti di chi vince un campionato: Premier 86, Serie A 80, B 50, C 36, San Marino 25. Le prime serie sotto quota 70 hanno 5 punti in più.
    I campionati piccoli pesano più di quanto direbbe la loro forza (deciso dall'utente il 23 dicembre 2026): chi comincia lì deve poterne uscire */
 function titolo(LEGHE,id){var l=LEGHE[id].level,p=World.PIRAMIDI[LEGHE[id].country].serie[0]===id;return tra(l,[-30,20,35,42,55,62,70,75,85],[20,25,30,36,50,57,72,80,86])+(p&&l<70?5:0)}
@@ -141,7 +141,7 @@ function voto(LEGHE,st,s,n,att,scende){
     {k:"E",v:coppaP(LEGHE,s.id,s.eu),t:vinta(s.eu)},{k:"N",v:coppaP(LEGHE,s.id,s.cn,1),t:vinta(s.cn)}];
   function gia(x){return st.filter(function(y){return y!==s&&y.n===s.n&&(x.k==="L"?y.camp&&y.id===s.id:x.k==="E"?vinta(y.eu)&&y.eu.c===s.eu.c:vinta(y.cn)&&y.cn.c===s.cn.c)}).length}
   var e=10*(att-.5)+(s.ok?1.5:-3)+(s.sale&&!s.camp?3:0);
-  l.forEach(function(x){x.r=x.t?gia(x):0;if(x.t)e+=(x.k==="L"?3:x.k==="N"?2:s.eu.c==="CL"?7:4)/Math.pow(2,x.r)});
+  l.forEach(function(x){x.r=x.t?gia(x):0;if(x.t)e+=(x.k==="L"?3:x.k==="N"?2:s.eu.c==="CL"?7:s.eu.c==="C4"?3:4)/Math.pow(2,x.r)});
   l.sort(function(a,b){return b.v/Math.pow(1.15,b.r)-a.v/Math.pow(1.15,a.r)}); /* a parità quasi piena conta il risultato nuovo */
   return {v:+l[0].v.toFixed(1),r:l[0].r,t:!!l[0].t,e:+lim(s.es?Math.min(e,0)+ESO:e,-16,12).toFixed(1)};
 }

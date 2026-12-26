@@ -319,7 +319,7 @@ var TRA={DA:33,K:1.8,TIENE:.9,MAX:20,MIN:.5};
 function traino(W){
   var T=W.tra=W.tra||{},ed=W.eu&&W.eu.ed,o={},R={d:o,g:[]},x={},g=[],m=0,z=0,a=0,b=0;if(!ed)return R;
   Coppe.ranking(W).naz.forEach(function(y,i){if(i>=TRA.DA&&y.c!=="RUS"&&y.c!=="LIE"){g.push(y.c);x[y.c]=0}});
-  ed.turni.forEach(function(b){if(b.t!=="SP")b.g.forEach(function(q){var c=q.v&&ed.naz[q.v];if(x[c]!==undefined)x[c]++})});
+  ed.turni.forEach(function(b){if(b.t!=="SP")b.g.forEach(function(q){var c=q.v&&ed.naz[q.v];if(x[c]!==undefined)x[c]+=b.c==="C4"?.25:1})}); /* un turno della quarta coppa vale un quarto, come i suoi punti nel ranking */
   g.forEach(function(c){m+=x[c]/g.length});var f={},h;Object.keys(PIRAMIDI).forEach(function(p){f[PIRAMIDI[p].c]=media(W.leghe[PIRAMIDI[p].serie[0]].teams.map(E.forza))});g.forEach(function(c){if(f[c]===undefined)f[c]=media(W.eu.est[c].map(E.forza))});
   h=media(g.map(function(c){return f[c]}));g.forEach(function(c){a+=(f[c]-h)*x[c];b+=(f[c]-h)*(f[c]-h)});var su=0,giu=0;
   g.forEach(function(c){x[c]-=Math.max(TRA.MIN,m+(b?a/b:0)*(f[c]-h));if(x[c]>0)su+=x[c];else giu-=x[c]}); /* attesa minima MIN: chi non supera turni non guadagna mai, e un turno ogni tanto non basta */
