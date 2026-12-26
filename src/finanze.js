@@ -96,9 +96,10 @@ function fasce(F,chiusi){
 var CURA={cam:[0,1400,5000,6e4],spg:[400,1000,6000,25e3],luc:[0,200,800,6000,2e4]};
 function cura(F){var s=0;for(var k in CURA)s+=CURA[k][F.x[k]]||0;return s}
 function manutenzione(F){return cura(F)+postiMan(F)}
+/* i posti di troppo ereditati (er) si tolgono al costo di un gradone semplice: così aggiungerne altri non cambia nulla per quelli che ci sono */
 /* posti: quanto costa ogni posto dipende dalla categoria (F.kp, tabella MANL sul livello della lega), non da quanti ce ne sono: ampliare non fa rincarare quelli già costruiti (26 dicembre 2026: tra 1.000 e 3.000 posti uno nuovo costava il doppio) */
-var MANX=[-26,16,27,37,45,55,65,75,85],MANL=[.045,.09,.25,.35,.44,.57,.75,.95,1.07];
-function postiMan(F){var A=fasce(F,1),n=posti(F),u=0;ORF.forEach(function(b){u+=A.p[b]*FASCE[b].man*A.q[b]});return n?u*(F.kp||.5)*(1-lim(n-1.2*F.T,0,F.er||0)/n):0}
+var MANX=[-26,16,27,37,45,55,65,75,85],MANL=[.045,.09,.22,.31,.41,.57,.75,.95,1.07];
+function postiMan(F){var A=fasce(F,1),n=posti(F),u=0;ORF.forEach(function(b){u+=A.p[b]*FASCE[b].man*A.q[b]});return (F.kp||.5)*Math.max(0,u-lim(n-1.2*F.T,0,F.er||0)*FASCE.c.man*FIN[0])}
 function listino(W,LEGHE){W.mio.fin.kp=+log(LEGHE[squadra(W).id].level,MANX,MANL).toFixed(4)}
 /* quanto deve essere pieno lo stadio, in media, per pagarsi la manutenzione in g gare in casa; più di 1 = in perdita anche se pieno */
 function pari(F,L,g){var A=fasce(F),z=0;ORF.forEach(function(b){z+=A.p[b]*F.pr[b]});z=(z+posti(F)*(F.x.neg*.05+RISTORO[F.x.bar||0])*p3(L))*g;return z>0?manutenzione(F)/z:9}
