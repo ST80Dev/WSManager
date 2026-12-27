@@ -2,7 +2,7 @@
    Spento finché l'utente non lo accende: solo allora si scaricano i file di suoni/. Quando suonare lo decide partita_vista.js; qui come. */
 var Suoni=(function(){
 "use strict";
-var FILE={letto:["S2","S3","S5","S6","S7"],coro:["C1","C2","C4","C5","C6","C7","C8","C9","C10"],inizio:["I2"],gol:["G1","G2","G4"],golo:["T1","T2","T3"],rosso:["E1","P1","P2"],occasione:["M1","M3","M8"],protesta:["P1","P2"],spinta:["N1","N2"],applauso:["F1","F5","F6"],vinta:["F2","F4"],persa:["F3"],attesa:["A1","A2","A3","A4"],corto:["corto"],lungo:["lungo"]};
+var FILE={letto:["S2","S3","S5","S6","S7"],coro:["C1","C2","C4","C5","C6","C7","C8","C9","C10"],inizio:["I2"],gol:["G1","G2","G4"],golo:["T1","T2","T3"],rosso:["E1","P1","P2"],occasione:["M1","M3","M8"],protesta:["P1","P2"],spinta:["N1","N2"],sollievo:["F1","F5","F6","N2"],applauso:["F1","F5","F6"],vinta:["F2","F4"],persa:["F3"],attesa:["A1","A2","A3","A4"],corto:["corto"],lungo:["lungo"]};
 /* fondi e cori sono i file più pesanti: a ogni partita se ne scaricano solo alcuni, a caso, così le partite sono anche diverse tra loro */
 var QUANTI={letto:3,coro:6};
 /* volume del sottofondo: basso, perché le reazioni devono stare 8-10 dB sopra (chiesto dall'utente). In più respira: vedi livello */
@@ -98,6 +98,7 @@ var sospeso="";
 function ferma(){
   if(!X||!stato)return;molla(.5);stato="";giro++;clearTimeout(tCoro);clearTimeout(tFiato);clearTimeout(tFine);clearInterval(guardia);verso(letto.gain,0,.8);vivi.forEach(function(x){verso(x.v.gain,0,.8);try{x.s.stop(X.currentTime+1.5)}catch(e){}});vivi=[];occupato=0;
 }
+/* occasione o tiro falliti: «ohh» di delusione solo se attaccava la squadra di casa; se attaccavano gli ospiti il pubblico è sollevato e applaude (segnalato dall'utente) */
 /* fatto della partita. casa = riguarda la squadra di casa (nei falli: li ha subiti): il pubblico è suo.
    Fallo, angolo, tiro, cambio e giallo sono fatti di passaggio: non interrompono l'attesa e non coprono una reazione in corso */
 function evento(k,casa){
@@ -105,13 +106,13 @@ function evento(k,casa){
   if(k==="fallo"){suona("corto",.75,0,true);largo(3,.6);return suona(casa?"spinta":"protesta",casa?.4:.6,.35,false,2.8)}
   if(k==="giallo"){suona("corto",.85,0,true);largo(3,.6);return suona(casa?"protesta":"spinta",casa?.85:.5,.4,false,3.5)}
   if(k==="angolo"){if(casa){largo(3,.6);suona("spinta",.6,0,false,3.5)}return}
-  if(k==="tiro"){if(libero){largo(2.5,.5);suona("occasione",casa?.55:.35,0,false,2)}return}
+  if(k==="tiro"){if(libero){largo(2.5,.5);casa?suona("occasione",.55,0,false,2):suona("sollievo",.45,0,false,2)}return}
   if(k==="cambio"){if(libero&&casa)suona("applauso",.6,0,false,3.5);return}
   molla(.35);
   if(k==="inizio"){suona("lungo",.9,0,true);suona("inizio",1.1,.3)}
   else if(k==="gol"){if(casa){largo(6);suona("gol",1.35,0)}else gela()}
   else if(k==="rosso"){largo(5);suona("corto",1.1,0,true);casa?suona("rosso",1.1,.5):suona("spinta",1.3,.5)}
-  else if(k==="occasione"){largo(4);suona("occasione",casa?1.5:.75,0)}
+  else if(k==="occasione"){largo(4);casa?suona("occasione",1.5,0):suona("sollievo",1.1,0,false,4.5)}
   else if(k==="rigore"){fischi(1,1.1,.95);largo(4);suona(casa?"spinta":"protesta",1.2,.7)}
   else if(k==="infortunio"){suona("corto",.75,0,true);largo(3);suona("applauso",.8,1)}
   else if(k==="intervallo"){suona("applauso",1.1,fischi(2,1.1)+.2)}
