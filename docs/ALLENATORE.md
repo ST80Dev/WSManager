@@ -46,7 +46,7 @@ Due scelte separate all'inizio: **dove** si parte (Rookie, Semi-Pro, Pro, Elite)
 | Tema | Decide l'allenatore | Decide il club |
 |---|---|---|
 | Campo | formazione, modulo, atteggiamento, cambi: la partita resta com'è oggi | – |
-| Acquisti | fino a cinque per finestra: il ruolo, poi un nome su tre | prezzo, stipendio, trattativa |
+| Acquisti | fino a nove per finestra: il ruolo, poi un nome su tre | prezzo, stipendio, trattativa |
 | Cessioni | fino a cinque punti fermi; sì o no sui titolari, anche scontenti | riserve in età o scontente |
 | Soldi | – | biglietti, sponsor, stipendi, osservatori; mai prestiti |
 | Stadio | si guarda, senza comandi | solo i lavori necessari per restare in regola |
@@ -59,11 +59,11 @@ Due scelte separate all'inizio: **dove** si parte (Rookie, Semi-Pro, Pro, Elite)
 - Se l'allenatore non risponde, all'ultima settimana di mercato decide il direttore.
 - Alla prima settimana di ogni finestra il club non vende: l'allenatore deve poter segnare i punti fermi. Per le riserve che valgono quasi come un titolare chiede lo stesso.
 - **Cessioni**: un punto fermo non si vende mai. Se chiede lui la cessione resta scontento, con il morale basso: è il prezzo della scelta. Un titolare si vende solo con il sì dell'allenatore. Nessuna cessione che lasci scoperto un ruolo.
-- **Non rientra nei piani** (25 dicembre 2026, chiesto dall'utente): dalla scheda del giocatore l'allenatore ne segnala al massimo cinque per finestra (erano tre fino al 29 dicembre 2026) (venduti compresi), in qualsiasi momento, anche a mercato chiuso. Il club li vende da sé dalla prima settimana di mercato: subito con un'offerta da almeno 0,85 volte il valore, a qualsiasi cifra nella seconda metà della finestra. Mai sotto il minimo del reparto. Finché restano, morale al massimo a 40. L'allenatore non tratta il prezzo: quello resta di Manager.
+- **Non rientra nei piani** (25 dicembre 2026, chiesto dall'utente): dalla scheda del giocatore l'allenatore ne segnala al massimo nove per finestra (erano tre fino al 29 dicembre 2026) (venduti compresi), in qualsiasi momento, anche a mercato chiuso. Il club li vende da sé dalla prima settimana di mercato: subito con un'offerta da almeno 0,85 volte il valore, a qualsiasi cifra nella seconda metà della finestra. Mai sotto il minimo del reparto. Finché restano, morale al massimo a 40. L'allenatore non tratta il prezzo: quello resta di Manager.
 - Ogni titolare venduto dà diritto a un acquisto in più: così dopo una retrocessione si può ricostruire.
 
 ### Perché l'automatico non rende più di Manager
-Il club compra alla cifra richiesta, che nel codice è il 4-14% sopra il minimo del venditore, e vende alla prima offerta, l'88-97% del massimo del compratore. Chi tratta a mano fa meglio. Inoltre ci sono al massimo cinque rinforzi per finestra, pagati con lo stesso budget, niente compravendita per guadagno e niente ampliamenti dello stadio. Non serve un malus artificiale.
+Il club compra alla cifra richiesta, che nel codice è il 4-14% sopra il minimo del venditore, e vende alla prima offerta, l'88-97% del massimo del compratore. Chi tratta a mano fa meglio. Inoltre ci sono al massimo nove rinforzi per finestra, pagati con lo stesso budget, niente compravendita per guadagno e niente ampliamenti dello stadio. Non serve un malus artificiale.
 
 ### Perché non punisce l'allenatore
 - Nessuna vendita forzata e nessun esonero per i conti (`Finanze.ROSSI`): valgono solo i risultati.
@@ -82,8 +82,9 @@ Il club compra alla cifra richiesta, che nel codice è il 4-14% sopra il minimo 
 - Una ricerca senza nomi si rifà ogni volta. Chi non rientra nei piani parte anche con il reparto al minimo, nella seconda metà della finestra: sale un ragazzo.
 - Misura, tre stagioni con un allenatore che chiede sempre due rinforzi, acquisti prima / dopo: Palermo 0 / 10, Lecce 3 / 8, Inter 4 / 8, Murata 3 / 5. Indicando solo il ruolo: Palermo 5, Lecce 4.
 
-- **Cinque e cinque** (chiesto dall'utente lo stesso giorno): per finestra fino a 5 acquisti e 5 fuori dai piani; anche più d'uno nello stesso ruolo. Prima erano 2 e 3: vendendo tutti i posti la rosa si accorciava. Il freno resta il budget, che non cambia. Appena l'allenatore ha indicato qualcosa, il mercato non lo ferma più ogni settimana. Se non risponde, il direttore cerca in due ruoli.
-- Misura, tre stagioni usando tutti i posti, acquisti / cessioni e forza dalla prima all'ultima stagione: Palermo 21 / 25, 65,4 → 68,8; Lecce 16 / 24, 61,9 → 61,3; Inter 16 / 25, 88,0 → 85,4. Rosa tra 21 e 25. Una sola storia per club.
+- **Quanti movimenti** (dell'utente, lo stesso giorno): in media 5, ma 7-9 quando servono o si vuole rifare la rosa, come dopo una promozione o una retrocessione. Per finestra fino a 9 acquisti e 9 fuori dai piani, anche più d'uno nello stesso ruolo. Il freno è il budget.
+- Appena l'allenatore ha indicato qualcosa, il mercato non lo ferma più ogni settimana. Se non dice nulla, il direttore cerca 2 rinforzi, di più con la rosa corta, 2 in più dopo un cambio di serie; prende solo chi serve, quindi spesso meno.
+- Misura, una storia per club, acquisti / cessioni per stagione (la prima ha solo il mercato di gennaio). Rifacendo la rosa ogni volta: Palermo 7/9, 13/18, 10/16; Lecce 6/8, 11/17, 12/16; forza a fine stagione 66,4 → 67,3 e 62,5 → 64,0, rosa tra 22 e 25. Allenatore muto: 1-3 acquisti a stagione.
 
 ### Scheda Stadio in sola lettura (26 dicembre 2026, chiesta dall'utente: «solo per bellezza di vederlo»)
 - `carStadioVista`: disegno, nome, posti, settori ed elementi da toccare, tabella Pubblico, lavori in corso del club. Niente lavori da ordinare, prezzi o cifre in euro. «Finanze» resta nascosta.

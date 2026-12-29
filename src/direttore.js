@@ -4,8 +4,8 @@
    nomi: {ruolo: [{id, t: tipo}]}, via: [ruoli già sistemati o scartati], u: riserve vendute, fv: venduti tra chi non rientra nei piani} */
 var Direttore=(function(World,Mercato,Finanze,Affari,Agenda){
 "use strict";
-/* per finestra, chiesti dall'utente il 29 dicembre 2026: fino a 5 acquisti e 5 fuori dai piani. CESSIONI = tetto delle vendite decise dal club, contando i fuori dai piani. Se nessuno risponde il direttore compra in DA_SOLO ruoli */
-var ACQUISTI=5,CESSIONI=5,DA_SOLO=2,FERMI=5,FUORI_MAX=5,ROSA_MIN=23,RUOLI=["P","D","C","A"],TIPI={pronto:"Pronto",giovane:"Giovane",economico:"Economico"};
+/* per finestra (dell'utente, 29 dicembre 2026: in media 5 movimenti, ma 7-9 quando servono o si vuole rifare la rosa, come dopo una promozione o una retrocessione): fino a 9 acquisti e 9 fuori dai piani. CESSIONI = riserve che il club vende di sua iniziativa. Il freno vero è il budget */
+var ACQUISTI=9,CESSIONI=3,FERMI=5,FUORI_MAX=9,ROSA_MIN=23,RUOLI=["P","D","C","A"],TIPI={pronto:"Pronto",giovane:"Giovane",economico:"Economico"};
 function si(W){return !!(W.mio&&W.mio.man&&W.mio.man.gest==="all")}
 function stato(W){
   var M=W.mio,q=Affari.quale(W),S=M.ds;if(!S||S.n!==M.n||S.q!==q)S=M.ds={n:M.n,q:q,max:ACQUISTI,f:0,x:0,no:[],nomi:{},via:[],u:0};return S;
@@ -125,8 +125,13 @@ function riserve(W,LEGHE){
   var S=stato(W),A=Affari.stato(W),c=Affari.club(W),rosso=Finanze.margine(W,LEGHE)<0,n={},O;c.R.g.forEach(function(g){n[g.r]=(n[g.r]||0)+1});
   var l=c.R.g.filter(function(g){return !conta(c,g)&&!fuori(W,g.id)&&!g.z&&!fermo(W,g.id)&&!Affari.resta(W,g)&&(Affari.chiede(W,g.id)||g.eta>21&&(c.tit(c.R.g.filter(function(x){return x.r===g.r&&c.ger[x.id]===c.ger[g.id]-1})[0]||g)?rosso:g.eta>=(g.r==="P"?31:28)))}).sort(function(a,b){return b.eta-a.eta});
   A.ven=l.map(function(g){return g.id});if(!l.length)return;O=Affari.offerte(W);
-  l.forEach(function(g){var o=O[g.id],R=W.rose[W.mio.n].g;if(!o||S.u+(S.fv||0)>=CESSIONI||R.length<=ROSA_MIN||n[g.r]<=Affari.MINR[g.r]+1||o[0].e<.85*Mercato.valore(g)&&!Affari.chiede(W,g.id)&&!rosso)return;if(Affari.vendi(W,g.id,o[0].a)){S.u++;n[g.r]--}});
+  l.forEach(function(g){var o=O[g.id],R=W.rose[W.mio.n].g;if(!o||S.u>=CESSIONI||R.length<=ROSA_MIN||n[g.r]<=Affari.MINR[g.r]+1||o[0].e<.85*Mercato.valore(g)&&!Affari.chiede(W,g.id)&&!rosso)return;if(Affari.vendi(W,g.id,o[0].a)){S.u++;n[g.r]--}});
 }
+
+/* il club ha appena cambiato serie: è il momento di rifare la rosa */
+function cambiata(W){var s=W.mio.storia[W.mio.storia.length-1],q=Agenda.trova(W,W.mio.n);return !!(s&&q&&s.n===W.mio.n&&s.anno===W.anno-1&&s.id!==q.id)}
+/* quanti acquisti fa il direttore se l'allenatore non dice nulla: 2, di più con la rosa corta o dopo un cambio di serie */
+function daSolo(W){return Math.min(6,Math.max(2,24-W.rose[W.mio.n].g.length)+(cambiata(W)?2:0))}
 
 /* ---- ogni settimana, e appena si arriva in un club ---- */
 function settimana(W,LEGHE){
@@ -135,8 +140,9 @@ function settimana(W,LEGHE){
   var i=Affari.finestra(W);if(i<0){Affari.stato(W).ven=[];return}
   /* le due metà della settimana: l'allenatore vede le offerte della seconda. Alla prima settimana non si vende: deve poter scegliere i punti fermi */
   var prima=Affari.passo(W)<2;function giro(){if(!prima)riserve(W,LEGHE);vendiFuori(W)}giro();if(Affari.avanza(W))giro();
-  /* all'ultima settimana il direttore cerca nei ruoli indicati e non ancora coperti; se l'allenatore non ha risposto affatto, sceglie lui i ruoli */
-  var S=stato(W),ric=(S.ric||[]).filter(function(r){return S.via.indexOf(r)<0});if(!ric.length&&!S.f&&!S.via.length)ric=ruoli(W).slice(0,DA_SOLO);if(Affari.passo(W)>=6&&!S.x)ric.forEach(function(r){if(aperto(W))scegliTu(W,LEGHE,r)});
+  /* all'ultima settimana il direttore cerca nei ruoli indicati e non ancora coperti; se l'allenatore non ha risposto affatto, sceglie lui i ruoli, uno alla volta dal più urgente */
+  var S=stato(W),ric=(S.ric||[]).filter(function(r){return S.via.indexOf(r)<0});if(Affari.passo(W)<6||S.x)return;if(ric.length||risposto(W))return ric.forEach(function(r){if(aperto(W))scegliTu(W,LEGHE,r)});
+  for(var k=daSolo(W),r;k>0&&aperto(W)&&(r=liberi(W)[0]);)if(scegliTu(W,LEGHE,r))k--;
 }
 /* l'allenatore ha già detto qualcosa sul mercato in entrata: non lo si ferma più ogni settimana */
 function risposto(W){var S=stato(W);return S.f>0||S.via.length>0||(S.ric||[]).length>0}
