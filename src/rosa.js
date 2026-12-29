@@ -343,26 +343,30 @@ function lar(r,modulo,Q,rng){
 
 /* ---- generazione della rosa ---- */
 /* o = {giovani:true} per le squadre B; tetto = valore massimo di un giocatore alla nascita della rosa (carriere con i giocatori reali); limite = vedi in fondo */
+var RISPINTA=.3;
 function genera(sq,paese,rng,o){
   var B=!!(o&&o.giovani),TT=o&&o.tetto||99;
   var modulo=pescaModulo(rng);
   var F=forza(sq),base=livella(sq),usati={},g=[],M=MODULI[modulo],piu=M.C===5&&rng()<.5?"C":"DCA"[Math.floor(3*rng())],i;
   var uni=rng()<pUni(base)?'DDCCCAAAAP'[Math.floor(10*rng())]:'';
+  var riserve=[],spinta={P:0,D:0,C:0,A:0};
   RUOLI.forEach(function(r){
     var z=[];for(i=0;i<M[r];i++)z.push(SD_TIT*lim(gauss(rng),-2.3,2.3));
     var peggio=Math.min.apply(null,z);
     /* riserve: sotto la media dei titolari, ma non sopra il titolare più debole del reparto */
     var Q=ROSTER[r]+(r===piu?1:0),lati=lar(r,modulo,Q,rng);
-    for(i=M[r];i<Q;i++)z.push(Math.min(-RIS+4.5*S1*gauss(rng),peggio-(0.5+2.5*rng())*S1)-(r==="P"&&i===2?4*S1:0)); /* il terzo portiere vale ancora meno */
+    for(i=M[r];i<Q;i++)z.push(Math.min(-RIS+4.5*S1*gauss(rng),r==="P"?z[i-1]-(.5+1.2*rng())*SD_TIT:peggio-(0.5+2.5*rng())*S1)); /* ogni portiere sta ben sotto quello che lo precede */
     if(uni===r)z[0]=stacco(base,rng);
-    z.forEach(function(x,i){g.push(giocatore(r,nazionalita(paese,F,rng),Math.max(eta0(rng,B),x>3?(B?19:21):17),Math.min(TT,base+x),rng,usati,lati[i]));if(uni===r&&i===0)unico(g[g.length-1],rng)});
+    z.forEach(function(x,i){if(i>=M[r])riserve.push(g.length);g.push(giocatore(r,nazionalita(paese,F,rng),Math.max(eta0(rng,B),x>3?(B?19:21):17),Math.min(TT,base+x),rng,usati,lati[i]));if(uni===r&&i===0)unico(g[g.length-1],rng)});
   });
   var rosa={n:sq.n,paese:paese,modulo:modulo,g:g};if(B)rosa.b=1;
   for(var va in BASE)if(BASE[va]===modulo&&forzaCon(rosa,va)>forzaCon(rosa,modulo))rosa.modulo=va; /* la variante, se la rosa ha gli uomini per farla */
   for(i=0;i<14;i++){ /* tutto continuo: si spostano i livelli finché attacco e difesa tornano */
     var e=errori(migliore(rosa),sq);if(Math.abs(e[0])+Math.abs(e[1])<0.3)break;
-    var giu=Math.max(9,base-4*SD_TIT);g.forEach(function(x){x._l=lim(x._l+(i<7?1.1:.6)*quota(x.r,e[0]+0.5*(e[0]-e[1]),e[1]+0.5*(e[1]-e[0])),giu,TT);caratteristiche(x,x._l)});
+    var giu=Math.max(9,base-4*SD_TIT),passo=i<7?1.1:.6;RUOLI.forEach(function(r){spinta[r]+=passo*(quota(r,e[0]+0.5*(e[0]-e[1]),e[1]+0.5*(e[1]-e[0]))-COMP*(e[0]+e[1])/2)});g.forEach(function(x){x._l=lim(x._l+passo*quota(x.r,e[0]+0.5*(e[0]-e[1]),e[1]+0.5*(e[1]-e[0])),giu,TT);caratteristiche(x,x._l)});
   }
+  /* un reparto più forte degli altri lo è per i titolari: le riserve seguono solo in parte (RISPINTA), se no tre portieri o sette difensori starebbero tutti sopra il miglior attaccante (segnalato dall'utente) */
+  riserve.forEach(function(k){var x=g[k],q=(1-RISPINTA)*Math.max(0,spinta[x.r]);if(q){x._l=Math.max(Math.max(9,base-4*SD_TIT),x._l-q);caratteristiche(x,x._l)}});
   g.forEach(function(x){chiudi(x,rng);
     for(var n=0;TT<99&&n<60&&valEsatto(x)>=TT+.5;n++){var j=n%7;if(TIPO[x.r][j]!=="e"&&x.a[j]>1)x.a[j]--}aggiorna(x)});
   ritocca(rosa,sq,rng,false,TT<99?TT:0);
@@ -441,7 +445,7 @@ function invecchia(rosa,rng,sboccio,vivaio,dote,corta,seme,fatto){var extra=0;fa
     var g=copia(g0);g.eta++;g.m=Math.round(50+(g.m-50)*0.5);
     var e=logorio(g);
     if(B?rng()<(g.eta>=25?1:g.eta>=23?.6:0):rosa.z?g.z:rng()<ritiro(e,g0.v)){via.push(g0);return} /* nelle squadre B chi cresce va altrove */
-    var u=g0.u||0,v0=valEsatto(g0)-u,caso=seme===undefined?2.2*gauss(rng):casoAnno(g0,seme),suo=dote&&g.eta<=GIOV,d=matura(g0,v0,1,sboccio,dote,caso)+(sboccio||suo?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-10.5*S1-v0,-10,10)); /* le riserve restano a distanza costante */
+    var u=g0.u||0,v0=valEsatto(g0)-u,caso=seme===undefined?2.2*gauss(rng):casoAnno(g0,seme),suo=dote&&g.eta<=GIOV,d=matura(g0,v0,1,sboccio,dote,caso)+(sboccio||suo?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-(g0.r==="P"?15:10.5)*S1-v0,-10,10)); /* le riserve restano a distanza costante */
     if(suo&&ti[g0.id])extra+=(1-fatto)*SC(v0)*(curva(e)*(dote(g0)*lim((SAZIO-v0)/20,.1,1)-1)+caso)/11/COMP;
     g.eta--;sposta(g,u,d);g.eta++;
     if(rng()<0.15)g.a[CRT]=lim(g.a[CRT]+(g.eta<30||rng()<.5?1:-1),1,20); /* il Carattere matura piano */
@@ -454,7 +458,7 @@ function invecchia(rosa,rng,sboccio,vivaio,dote,corta,seme,fatto){var extra=0;fa
     delete g.c;delete g.k;delete g.s;delete g.p;delete g.y;delete g.x;delete g.t;delete g.e;delete g.z;delete g.u;delete g.w;if(g.o){g.o=Math.round(70*g.o)/100;if(!g.o)delete g.o} /* la forma resta, attenuata, per il mercato estivo: poi si spegne da sé */ /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
     out.g.push(aggiorna(g));
   });
-  via.forEach(function(g){if(corta&&out.g.length>=corta.n&&out.g.filter(function(x){return x.r===g.r}).length>=corta[g.r])return;var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng)),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
+  via.forEach(function(g){if(corta&&out.g.length>=corta.n&&out.g.filter(function(x){return x.r===g.r}).length>=corta[g.r])return;var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng))-(g.r==="P"?6*S1:0),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
   out.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)});
   return {rosa:out,ritirati:via,giovani:nuovi,extra:extra};
 }
