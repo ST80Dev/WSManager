@@ -5,7 +5,7 @@
 var Direttore=(function(World,Mercato,Finanze,Affari,Agenda){
 "use strict";
 /* per finestra (dell'utente, 29 dicembre 2026: in media 5 movimenti, ma 7-9 quando servono o si vuole rifare la rosa, come dopo una promozione o una retrocessione): fino a 9 acquisti e 9 fuori dai piani. CESSIONI = riserve che il club vende di sua iniziativa. Il freno vero è il budget */
-var ACQUISTI=9,CESSIONI=3,FERMI=5,FUORI_MAX=9,ROSA_MIN=23,RUOLI=["P","D","C","A"],TIPI={pronto:"Pronto",giovane:"Giovane",economico:"Economico"};
+var ACQUISTI=9,CESSIONI=3,FERMI=5,FUORI_MAX=9,ROSA_MIN=23,ROSA_VEN=20,RUOLI=["P","D","C","A"],TIPI={pronto:"Pronto",giovane:"Giovane",economico:"Economico"};
 function si(W){return !!(W.mio&&W.mio.man&&W.mio.man.gest==="all")}
 function stato(W){
   var M=W.mio,q=Affari.quale(W),S=M.ds;if(!S||S.n!==M.n||S.q!==q)S=M.ds={n:M.n,q:q,max:ACQUISTI,f:0,x:0,no:[],nomi:{},via:[],u:0};return S;
@@ -19,8 +19,8 @@ function imposta(W,LEGHE,all){
 }
 
 /* ---- come sta il club ---- (dell'utente, 29 dicembre 2026) si decide quando la finestra si apre, dai conti veri, e vale fino alla chiusura; fuori finestra si ricalcola ogni volta. k: 0 in crescita, 1 in equilibrio, 2 attenta, 3 in risanamento; t: perché.
-   PAGHE = quanto il monte stipendi può superare quello che la proprietà sostiene (F.mon in finanze.js), REINV = quota delle cessioni che torna sul mercato quando i conti non danno altro, OSSQ = quota dei ricavi per gli osservatori */
-var SITUA=["In crescita","In equilibrio","Attenta alle spese","In risanamento"],PAGHE=[.1,.04,0,-.08],REINV=[1,.9,.7,.5],OSSQ=[.025,.015,.007,0];
+   PAGHE = quanto il monte stipendi può superare quello che la proprietà sostiene (F.mon in finanze.js), SPESA = quota del margine per il mercato, REINV = quota delle cessioni che torna comunque sul mercato, OSSQ = quota dei ricavi per gli osservatori */
+var SITUA=["In crescita","In equilibrio","Attenta alle spese","In risanamento"],PAGHE=[.1,.04,0,-.08],REINV=[1,.9,.7,.5],SPESA=[1,.85,.5,0],OSSQ=[.025,.015,.007,0];
 function conti(W,LEGHE){
   var F=W.mio.fin,w=Math.max(1,Finanze.stipendi(W,LEGHE)),q=Finanze.finale(W,LEGHE)/w,r=(F.sr||0)-(W.fine&&F.cassa<0?1:0);
   if(q<-.1)return {k:3,t:"I ricavi non bastano per questi stipendi."};if(r&&q<0)return {k:3,t:"Un'altra chiusura in rosso è in vista."};
@@ -31,9 +31,9 @@ function situazione(W,LEGHE){
   var S;if(Affari.finestra(W)<0)return conti(W,LEGHE);S=stato(W);return S.st||(S.st=conti(W,LEGHE));
 }
 /* ---- soldi ---- */
-/* quanto il club mette sul mercato: il margine meno una riserva, e comunque una parte di quello che ha incassato vendendo. Chi è attento o in risanamento compra solo così. Mai più della cassa */
+/* quanto il club mette sul mercato: una quota del margine, e comunque una parte di quello che ha incassato vendendo. Chi è in risanamento compra solo così. Mai più della cassa */
 function budget(W,LEGHE){
-  var F=W.mio.fin,m=F.mov,k=situazione(W,LEGHE).k,a=k<2?Finanze.margine(W,LEGHE)-(k?.04*Finanze.stipendi(W,LEGHE):0):0;
+  var F=W.mio.fin,m=F.mov,k=situazione(W,LEGHE).k,a=SPESA[k]*Finanze.margine(W,LEGHE);
   return Math.max(0,Math.min(F.cassa,Math.max(a,REINV[k]*(m.ces||0)+(m.acq||0))));
 }
 /* risultato di un conto senza mercato, lavori, apporti e prestiti */
@@ -142,7 +142,7 @@ function riserve(W,LEGHE){
   var S=stato(W),A=Affari.stato(W),c=Affari.club(W),rosso=situazione(W,LEGHE).k>1,n={},O;c.R.g.forEach(function(g){n[g.r]=(n[g.r]||0)+1});
   var l=c.R.g.filter(function(g){return !conta(c,g)&&!fuori(W,g.id)&&!g.z&&!fermo(W,g.id)&&!Affari.resta(W,g)&&(Affari.chiede(W,g.id)||g.eta>21&&(c.tit(c.R.g.filter(function(x){return x.r===g.r&&c.ger[x.id]===c.ger[g.id]-1})[0]||g)?rosso:g.eta>=(g.r==="P"?31:28)))}).sort(function(a,b){return b.eta-a.eta});
   A.ven=l.map(function(g){return g.id});if(!l.length)return;O=Affari.offerte(W);
-  l.forEach(function(g){var o=O[g.id],R=W.rose[W.mio.n].g;if(!o||S.u>=CESSIONI||R.length<=ROSA_MIN||n[g.r]<=Affari.MINR[g.r]+1||o[0].e<.85*Mercato.valore(g)&&!Affari.chiede(W,g.id)&&!rosso)return;if(Affari.vendi(W,g.id,o[0].a)){S.u++;n[g.r]--}});
+  l.forEach(function(g){var o=O[g.id],R=W.rose[W.mio.n].g;if(!o||S.u>=CESSIONI||R.length<=ROSA_VEN||n[g.r]<=Affari.MINR[g.r]+1||o[0].e<.85*Mercato.valore(g)&&!Affari.chiede(W,g.id)&&!rosso)return;if(Affari.vendi(W,g.id,o[0].a)){S.u++;n[g.r]--}});
 }
 
 /* ---- risanamento ---- la società può cedere chiunque, titolari compresi; i punti fermi per ultimi. Al massimo TAGLIO per finestra, dalla terza settimana, finché la stagione non è avviata a chiudersi in pari. Parte il giocatore meno caro che basta a coprire il buco, contando prezzo e stipendio; se nessuno basta, quello che copre di più */

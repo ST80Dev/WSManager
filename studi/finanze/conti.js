@@ -1,6 +1,6 @@
 // Prova dei conti: qualche stagione per club, voce per voce.
 // Uso: node conti.js Palermo,Modena semi=11,12 modo=all|man|rifa|spende stagioni=5 k=1 fisso=1 > righe JSON (una per stagione)
-// all = Allenatore muto; rifa = Allenatore che chiede ogni ruolo e segna fuori dai piani tutti quelli che può; man = Manager che non tocca nulla;
+// all = Allenatore muto; chiede = Allenatore che vuole due rinforzi a finestra; rifa = Allenatore che chiede ogni ruolo e segna fuori dai piani tutti quelli che può; man = Manager che non tocca nulla;
 // spende = Manager che a ogni finestra compra i migliori rinforzi finché ha soldi. k = quota del budget concessa (riserva + utile stimato, più le cessioni), "cassa" = fino alla cassa. fisso = 1: nessun esonero (la fiducia vera si segna in fid)
 "use strict";
 const S=__dirname+"/../../src/",L=require(S+"leagues.js")(),B=require(S+"blasone.json").fuori,World=require(S+"world.js"),C=require(S+"carriera.js"),F=require(S+"finanze.js"),D=require(S+"direttore.js"),A=require(S+"affari.js"),E=require(S+"engine.js"),M_=require(S+"mercato.js");
@@ -25,13 +25,14 @@ for(const n of process.argv[2].split(","))for(const seme of o.semi.split(",")){
       if(o.fisso==="1"){M.man.ult=0;const f0=M.fid;M.fid=70;C_(W);fv=Math.max(0,Math.min(100,fv+M.fid-70))}else C_(W);
       function C_(W){if(A.finestra(W)>=0){
         if(o.modo==="rifa"){W.rose[n].g.slice().sort((a,b)=>a.v-b.v).forEach(g=>{if(!D.fuori(W,g.id)&&D.postiFuori(W)>0)D.segnaFuori(W,g.id)});["P","D","C","A"].forEach(z=>{for(let k=0;k<3;k++)if(!D.scegliTu(W,L,z))break});D.stato(W).via=[]}
+        if(o.modo==="chiede")D.liberi(W).slice(0,2).forEach(z=>{const S=D.stato(W),n0=S.f;if(!S.due)S.due=0;if(S.due<2&&D.scegliTu(W,L,z))S.due++;S.via=[]});
         if(o.modo==="spende"){vendiRiserve(W,n);spendi(W,n)}
         if(D.si(W)&&D.stato(W).st&&!r.st.endsWith(D.stato(W).st.k)&&W.sett%24<5)r.st+=D.stato(W).st.k}
       C.settimana(W,L)}}
     if(M.eso||M.n!==n){console.log(JSON.stringify({...r,fine:"cacciato in corso"}));break}
     const dopo=new Set(W.rose[n].g.map(g=>g.id));r.via=[...prima].filter(x=>!dopo.has(x)).length;r.nuovi=[...dopo].filter(x=>!prima.has(x)).length;
     r.pos=M.fine.pos;r.sale=!!M.fine.sale;r.scende=!!M.fine.scende;r.camp=!!M.fine.camp;r.cassa=M.fin.cassa;r.f1=+E.forza(q.t).toFixed(1);r.sti1=Math.round(F.stipendi(W,L));r.sr=M.fin.sr;r.mov={...M.fin.mov};r.mon=M.fin.mon;
-    if(o.fisso==="1"){fv=Math.max(0,Math.min(100,fv+M.fine.delta));M.fine.es=false}r.fid=o.fisso==="1"?fv:M.fid;r.con=M.fine.con||0;r.soc=F.societa(W,L).k;r.riv=+md(W.leghe[q.id].teams.filter(t=>t.n!==n).map(E.forza)).toFixed(1);r.nl=W.leghe[q.id].teams.length;r.nf=(M.mer.tra||[]).filter(x=>x.f).length;
+    if(o.fisso==="1"){fv=Math.max(0,Math.min(100,fv+M.fine.delta));M.fine.es=false}r.fid=o.fisso==="1"?fv:M.fid;r.con=M.fine.con||0;r.soc=F.societa(W,L).k;r.riv=+md(W.leghe[q.id].teams.filter(t=>t.n!==n).map(E.forza)).toFixed(1);r.nl=W.leghe[q.id].teams.length;r.rosa=W.rose[n].g.length;r.nf=(M.mer.tra||[]).filter(x=>x.f).length;
     console.log(JSON.stringify(r));
     if(C.deveScegliere(W))break;if(y<+o.stagioni){const e=C.controlla(JSON.parse(JSON.stringify(W)),L);if(e)console.error(n,seme,o.modo,y,e);if(o.fisso==="1")M.fid=70;C.prossima(W,L)}if(M.n!==n)break;
   }}

@@ -81,8 +81,8 @@ Si decide dai conti veri quando la finestra si apre e vale fino alla chiusura (`
 | Stato | Quando (cassa stimata a fine anno, in quote degli stipendi) | Stipendi, rispetto a quelli sostenuti | Mercato |
 |---|---|---|---|
 | In crescita | oltre 15% e anno normale in utile | fino a +10% | tutto il margine; osservatori migliori; amplia lo stadio se è quasi pieno |
-| In equilibrio | da 2% | fino a +4% | margine meno una riserva, o il 90% delle cessioni |
-| Attenta | sotto 2%, o ultima stagione in rosso | nessun aumento | 70% delle cessioni |
+| In equilibrio | da 2% | fino a +4% | 85% del margine, o il 90% delle cessioni |
+| Attenta | sotto 2%, o ultima stagione in rosso | nessun aumento | metà del margine, o il 70% delle cessioni |
 | In risanamento | sotto -10%, o secondo rosso in vista | -8% | 50% delle cessioni; può cedere chiunque |
 
 - **Risanamento**: dalla terza settimana, fino a tre cessioni decise dal club, finché la stagione non torna in pari. Parte il giocatore meno caro che basta a coprire il buco, i punti fermi per ultimi; la pagina dice chi è il primo a rischio. Ogni cessione dà un acquisto in più.
