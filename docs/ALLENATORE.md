@@ -75,6 +75,13 @@ Il club compra alla cifra richiesta, che nel codice è il 4-14% sopra il minimo 
 - Si risparmia **tra** una partita e l'altra: niente Finanze e nessuna decisione sullo stadio, mercato in una schermata per finestra, dalla fine di una partita direttamente alla preparazione della successiva.
 - **Vai alla prossima partita**: salta le settimane vuote, ma si ferma per infortuni, mercato, ultimatum e offerte di panchina.
 
+### Mercato bloccato, corretto il 29 dicembre 2026 (segnalato dall'utente: tre stagioni senza movimenti)
+- **Causa**: con i conti stimati in rosso il budget era zero, quindi nessun nome; vendendo senza comprare i reparti arrivavano al minimo e si fermavano anche le cessioni. Dimezzata la riserva iniziale, succedeva a molti club.
+- **Budget minimo**: il 75% della spesa che in Manager la società autorizza (`Finanze.autorizzato`, cessioni comprese), e almeno 4.000 euro a stagione. Se in cassa non bastano, anticipa la proprietà, che a fine anno copre anche il rosso.
+- **Basta indicare il ruolo**: se l'allenatore non sceglie un nome, all'ultima settimana lo sceglie il direttore, se trova qualcuno che serve.
+- Una ricerca senza nomi si rifà ogni volta. Chi non rientra nei piani parte anche con il reparto al minimo, nella seconda metà della finestra: sale un ragazzo.
+- Misura, tre stagioni con un allenatore che chiede sempre due rinforzi, acquisti prima / dopo: Palermo 0 / 10, Lecce 3 / 8, Inter 4 / 8, Murata 3 / 5. Indicando solo il ruolo: Palermo 5, Lecce 4.
+
 ### Scheda Stadio in sola lettura (26 dicembre 2026, chiesta dall'utente: «solo per bellezza di vederlo»)
 - `carStadioVista`: disegno, nome, posti, settori ed elementi da toccare, tabella Pubblico, lavori in corso del club. Niente lavori da ordinare, prezzi o cifre in euro. «Finanze» resta nascosta.
 - Blocco anche nel codice: in Allenatore `Finanze.costruisci` e `Finanze.prezzo` funzionano solo se li chiama `direttore.js`; `prestito` ed `estingui` mai.
