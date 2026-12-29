@@ -66,18 +66,32 @@ Due scelte separate all'inizio: **dove** si parte (Rookie, Semi-Pro, Pro, Elite)
 Il club compra alla cifra richiesta, che nel codice è il 4-14% sopra il minimo del venditore, e vende alla prima offerta, l'88-97% del massimo del compratore. Chi tratta a mano fa meglio. Inoltre ci sono al massimo nove rinforzi per finestra, pagati con lo stesso budget, niente compravendita per guadagno e niente ampliamenti dello stadio. Non serve un malus artificiale.
 
 ### Perché non punisce l'allenatore
-- Nessuna vendita forzata e nessun esonero per i conti (`Finanze.ROSSI`): valgono solo i risultati.
+- Nessun esonero per i conti: valgono solo i risultati. Dal 29 dicembre 2026 un club in risanamento può però cedere anche titolari (vedi «Come sta il club»).
 - Il club spende entro `Finanze.margine` e tiene una riserva, così resta in salute.
-- Requisiti dello stadio sistemati durante la stagione di deroga; se la cassa non basta paga la proprietà.
+- Requisiti dello stadio sistemati durante la stagione di deroga, anche se la cassa va sotto zero.
 
 ### Partite e velocità
 - **La partita non si tocca** (deciso dall'utente, 24 dicembre 2026): stessi tempi, stesse soste, stesse scelte. «Il gioco è bello per quello». Il ritmo rapido proposto all'inizio è scartato.
 - Si risparmia **tra** una partita e l'altra: niente Finanze e nessuna decisione sullo stadio, mercato in una schermata per finestra, dalla fine di una partita direttamente alla preparazione della successiva.
 - **Vai alla prossima partita**: salta le settimane vuote, ma si ferma per infortuni, mercato, ultimatum e offerte di panchina.
 
+### Come sta il club (dell'utente, 29 dicembre 2026)
+Si decide dai conti veri quando la finestra si apre e vale fino alla chiusura (`Direttore.situazione`); si legge in Mercato e Società con il motivo.
+
+| Stato | Quando (cassa stimata a fine anno, in quote degli stipendi) | Stipendi, rispetto a quelli sostenuti | Mercato |
+|---|---|---|---|
+| In crescita | oltre 15% e anno normale in utile | fino a +10% | tutto il margine; osservatori migliori; amplia lo stadio se è quasi pieno |
+| In equilibrio | da 2% | fino a +4% | margine meno una riserva, o il 90% delle cessioni |
+| Attenta | sotto 2%, o ultima stagione in rosso | nessun aumento | 70% delle cessioni |
+| In risanamento | sotto -10%, o secondo rosso in vista | -8% | 50% delle cessioni; può cedere chiunque |
+
+- **Risanamento**: dalla terza settimana, fino a tre cessioni decise dal club, finché la stagione non torna in pari. Parte il giocatore meno caro che basta a coprire il buco, i punti fermi per ultimi; la pagina dice chi è il primo a rischio. Ogni cessione dà un acquisto in più.
+- **Il mercato non si ferma**: una parte delle cessioni torna sempre in acquisti e con meno di 23 in rosa un sostituto economico è sempre permesso.
+- La proprietà non copre più tutto il rosso: apporto come in Manager.
+
 ### Mercato bloccato, corretto il 29 dicembre 2026 (segnalato dall'utente: tre stagioni senza movimenti)
 - **Causa**: con i conti stimati in rosso il budget era zero, quindi nessun nome; vendendo senza comprare i reparti arrivavano al minimo e si fermavano anche le cessioni. Dimezzata la riserva iniziale, succedeva a molti club.
-- **Budget minimo**: il 75% della spesa che in Manager la società autorizza (`Finanze.autorizzato`, cessioni comprese), e almeno 4.000 euro a stagione. Se in cassa non bastano, anticipa la proprietà, che a fine anno copre anche il rosso.
+- **Budget minimo**: tolto lo stesso giorno, con il motore dei conti nuovo. Al suo posto «Come sta il club».
 - **Basta indicare il ruolo**: se l'allenatore non sceglie un nome, all'ultima settimana lo sceglie il direttore, se trova qualcuno che serve.
 - Una ricerca senza nomi si rifà ogni volta. Chi non rientra nei piani parte anche con il reparto al minimo, nella seconda metà della finestra: sale un ragazzo.
 - Misura, tre stagioni con un allenatore che chiede sempre due rinforzi, acquisti prima / dopo: Palermo 0 / 10, Lecce 3 / 8, Inter 4 / 8, Murata 3 / 5. Indicando solo il ruolo: Palermo 5, Lecce 4.

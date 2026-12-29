@@ -17,7 +17,7 @@ function spendi(W,n){
 }
 function vendiRiserve(W,n){const c=A.club(W),R=W.rose[n].g;if(R.length<=23)return;const O=A.offerte(W);R.filter(g=>!c.tit(g)&&!g.z&&!A.resta(W,g)&&g.eta>22).sort((a,b)=>b.eta-a.eta).slice(0,4).forEach(g=>{if(A.stato(W).ven.indexOf(g.id)<0)A.vendita(W,g.id);const x=O[g.id];if(x&&W.rose[n].g.length>22)A.vendi(W,g.id,x[0].a)})}
 for(const n of process.argv[2].split(","))for(const seme of o.semi.split(",")){
-  const W=World.nuovo(L,B,+seme);C.scegli(W,L,n,o.modo==="man"||o.modo==="spende"?undefined:{gest:"all"});let fv=60;
+  const W=World.nuovo(L,B,+seme);if(o.reali)W.reali=1;C.scegli(W,L,n,o.modo==="man"||o.modo==="spende"?undefined:{gest:"all"});let fv=60;
   for(let y=1;y<=+o.stagioni;y++){
     const q=dove(W,n),M=W.mio,ri=M.fin,r={n,seme:+seme,modo:o.modo+(o.modo==="spende"?" "+o.k:""),y,id:q.id,liv:+L[q.id].level.toFixed(1),f:+E.forza(q.t).toFixed(1),b:+(q.t.blas||0).toFixed(1),ob:M.ob.pos,ap:ri.ap,sti0:Math.round(F.stipendi(W,L)),spb:ri.spb};
     const T=F.annoTipo(W,L);r.tipo=Math.round(Object.values(T).reduce((a,b)=>a+b,0));r.ric=Math.round(T.tv+T.spo+T.big+T.neg+T.pre);const prima=new Set(W.rose[n].g.map(g=>g.id));r.st="";

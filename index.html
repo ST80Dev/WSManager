@@ -8289,8 +8289,8 @@ function imposta(W,LEGHE,all){
 }
 
 /* ---- come sta il club ---- (dell'utente, 29 dicembre 2026) si decide quando la finestra si apre, dai conti veri, e vale fino alla chiusura; fuori finestra si ricalcola ogni volta. k: 0 in crescita, 1 in equilibrio, 2 attenta, 3 in risanamento; t: perché.
-   PAGHE = quanto può crescere il monte stipendi in una finestra rispetto a quando si è aperta, REINV = quota delle cessioni che torna sul mercato quando i conti non danno altro, OSSQ = quota dei ricavi per gli osservatori */
-var SITUA=["In crescita","In equilibrio","Attenta alle spese","In risanamento"],PAGHE=[.1,.03,0,-.08],REINV=[1,.9,.7,.5],OSSQ=[.025,.015,.007,0];
+   PAGHE = quanto il monte stipendi può superare quello che la proprietà sostiene (F.mon in finanze.js), REINV = quota delle cessioni che torna sul mercato quando i conti non danno altro, OSSQ = quota dei ricavi per gli osservatori */
+var SITUA=["In crescita","In equilibrio","Attenta alle spese","In risanamento"],PAGHE=[.1,.04,0,-.08],REINV=[1,.9,.7,.5],OSSQ=[.025,.015,.007,0];
 function conti(W,LEGHE){
   var F=W.mio.fin,w=Math.max(1,Finanze.stipendi(W,LEGHE)),q=Finanze.finale(W,LEGHE)/w,r=(F.sr||0)-(W.fine&&F.cassa<0?1:0);
   if(q<-.1)return {k:3,t:"I ricavi non bastano per questi stipendi."};if(r&&q<0)return {k:3,t:"Un'altra chiusura in rosso è in vista."};
@@ -8298,7 +8298,7 @@ function conti(W,LEGHE){
   return q>.15&&avanzo(Finanze.annoTipo(W,LEGHE))>0?{k:0,t:"I ricavi superano i costi e c'è una buona riserva."}:{k:1,t:"I ricavi coprono i costi."};
 }
 function situazione(W,LEGHE){
-  var S;if(Affari.finestra(W)<0)return conti(W,LEGHE);S=stato(W);if(!S.st){S.st=conti(W,LEGHE);S.w0=Math.round(Finanze.stipendi(W,LEGHE))}return S.st;
+  var S;if(Affari.finestra(W)<0)return conti(W,LEGHE);S=stato(W);return S.st||(S.st=conti(W,LEGHE));
 }
 /* ---- soldi ---- */
 /* quanto il club mette sul mercato: il margine meno una riserva, e comunque una parte di quello che ha incassato vendendo. Chi è attento o in risanamento compra solo così. Mai più della cassa */
@@ -8310,7 +8310,7 @@ function budget(W,LEGHE){
 var FUORI=["ces","acq","lav","cap","pst","rat"];
 function avanzo(m){var s=0;for(var k in m)if(FUORI.indexOf(k)<0)s+=m[k];return s}
 /* stipendio annuo in più che il club accetta ancora in questa finestra: così rifare la rosa ogni anno non gonfia gli stipendi. Con la rosa corta un sostituto economico è sempre permesso */
-function reggibile(W,LEGHE){var S=stato(W),k=situazione(W,LEGHE).k,w=Finanze.stipendi(W,LEGHE);return Math.max(W.rose[W.mio.n].g.length<ROSA_MIN?.03*w:0,(S.w0||w)*(1+PAGHE[k])-w)}
+function reggibile(W,LEGHE){var k=situazione(W,LEGHE).k,w=Finanze.stipendi(W,LEGHE);return Math.max(W.rose[W.mio.n].g.length<ROSA_MIN?.03*w:0,(W.mio.fin.mon||w)*(1+PAGHE[k])-w)}
 function prezzi(W,LEGHE,L){var F=W.mio.fin,A=Finanze.fasce(F,1);Finanze.ORF.forEach(function(b){if(A.p[b])Finanze.prezzo(W,b,Finanze.giusto(F,L,b,A),1)})}
 /* osservatori: il livello più alto che sta nella quota dei ricavi. Si sceglie a inizio stagione */
 function osservatori(W,LEGHE){
@@ -8449,7 +8449,7 @@ function aspetta(W){return si(W)&&!W.live&&!W.fine&&!W.mio.eso&&(aperto(W)&&!ris
 function controlla(W){
   var M=W.mio,A=M&&M.man,S=M&&M.ds;function ids(l){return Array.isArray(l)&&l.length<=60&&l.every(function(x){return typeof x==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(x)})}function int(x){return typeof x==="number"&&x>=0&&x<1e6&&x===Math.floor(x)}
   if(A&&A.gest!==undefined&&A.gest!=="all")return "gestione non valida";if(!S)return null;
-  return typeof S.n==="string"&&[S.q,S.max,S.f,S.x,S.u,S.fv||0,S.tg||0].every(int)&&(S.w0===undefined||typeof S.w0==="number"&&S.w0>=0&&S.w0<1e12)&&(S.st===undefined||!!S.st&&!!SITUA[S.st.k]&&typeof S.st.t==="string"&&S.st.t.length<90&&!/[<>]/.test(S.st.t))&&ids(S.no)&&Array.isArray(S.via)&&S.via.every(function(r){return RUOLI.indexOf(r)>=0})&&(S.ric===undefined||Array.isArray(S.ric)&&S.ric.every(function(r){return RUOLI.indexOf(r)>=0}))&&!!S.nomi&&Object.keys(S.nomi).every(function(r){return RUOLI.indexOf(r)>=0&&Array.isArray(S.nomi[r])&&ids(S.nomi[r].map(function(y){return y&&y.id}))&&S.nomi[r].every(function(y){return Object.prototype.hasOwnProperty.call(TIPI,y.t)})})?null:"mercato del club non valido";
+  return typeof S.n==="string"&&[S.q,S.max,S.f,S.x,S.u,S.fv||0,S.tg||0].every(int)&&(S.st===undefined||!!S.st&&!!SITUA[S.st.k]&&typeof S.st.t==="string"&&S.st.t.length<90&&!/[<>]/.test(S.st.t))&&ids(S.no)&&Array.isArray(S.via)&&S.via.every(function(r){return RUOLI.indexOf(r)>=0})&&(S.ric===undefined||Array.isArray(S.ric)&&S.ric.every(function(r){return RUOLI.indexOf(r)>=0}))&&!!S.nomi&&Object.keys(S.nomi).every(function(r){return RUOLI.indexOf(r)>=0&&Array.isArray(S.nomi[r])&&ids(S.nomi[r].map(function(y){return y&&y.id}))&&S.nomi[r].every(function(y){return Object.prototype.hasOwnProperty.call(TIPI,y.t)})})?null:"mercato del club non valido";
 }
 return {SITUA:SITUA,situazione:situazione,arischio:arischio,FUORI_MAX:FUORI_MAX,fuori:fuori,postiFuori:postiFuori,segnaFuori:segnaFuori,minimo:minimo,FERMI:FERMI,TIPI:TIPI,si:si,stato:stato,cambiabile:cambiabile,imposta:imposta,ruoli:ruoli,liberi:liberi,nomi:nomi,guadagno:guadagno,aperto:aperto,compra:compra,scarta:scarta,indica:indica,scegliTu:scegliTu,chiudi:chiudi,domande:domande,rispondi:rispondi,settimana:settimana,aspetta:aspetta,controlla:controlla};
 })(World,Mercato,Finanze,Affari,Agenda);
