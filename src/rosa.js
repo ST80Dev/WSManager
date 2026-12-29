@@ -432,12 +432,13 @@ function matura(g,v0,f,sboccio,dote,caso,seme){
 function casoAnno(g,seme){var i=0,t=g.id+"c"+g.eta+"/"+seme+"/";return 2.2*gauss(function(){return sorte(t+i++)})}
 /* porta il giocatore da u a x punti ricevuti. L'arrotondamento è fissato per giocatore e anno: tante tappe danno lo stesso risultato di una sola */
 function sposta(g,u,x){for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"){var s=sorte(g.id+"q"+j+g.eta),q=Math.floor(x/5*(x<0?USURA[j]:1)+s)-Math.floor(u/5*(u<0?USURA[j]:1)+s);if(q)g.a[j]=lim(g.a[j]+q,1,20)}}
-/* f, f0 = parte dell'anno passata adesso e alla tappa prima. Cambia i giocatori sul posto; restituisce quanto guadagna la squadra per i titolari giovani, come extra in invecchia */
-function tappa(rosa,f,f0,seme,sboccio,dote){
+/* suoi = regola di crescita per chi è in prestito dall'utente (g.pp): conta quanto gioca, come se fosse rimasto a casa.
+   f, f0 = parte dell'anno passata adesso e alla tappa prima. Cambia i giocatori sul posto; restituisce quanto guadagna la squadra per i titolari giovani, come extra in invecchia */
+function tappa(rosa,f,f0,seme,sboccio,dote,suoi){
   var extra=0,M=MODULI[rosa.modulo],n={},l=rosa.g.slice().sort(function(a,b){return b.v-a.v}),ti={};l.forEach(function(g){n[g.r]=(n[g.r]||0)+1;if(n[g.r]<=(g.r==="P"?1:M[g.r]))ti[g.id]=1});
   rosa.g.forEach(function(g){
-    var u=g.u||0,v0=valEsatto(g)-u,c=casoAnno(g,seme),s=SC(v0),x=u+lim(matura(g,v0,f,sboccio,dote,c,seme)-u,-PASSO_T*s,PASSO_T*s);
-    if(dote&&g.eta<GIOV&&ti[g.id])extra+=(f-f0)*s*(curva(logorio(g,g.eta+1))*(dote(g)*lim((SAZIO-v0)/20,.1,1)-1)+c)/11/PEN(valEsatto(g));
+    var u=g.u||0,v0=valEsatto(g)-u,c=casoAnno(g,seme),s=SC(v0),x=u+lim(matura(g,v0,f,g.pp&&suoi||sboccio,g.pp?null:dote,c,seme)-u,-PASSO_T*s,PASSO_T*s);
+    if(dote&&!g.pp&&g.eta<GIOV&&ti[g.id])extra+=(f-f0)*s*(curva(logorio(g,g.eta+1))*(dote(g)*lim((SAZIO-v0)/20,.1,1)-1)+c)/11/PEN(valEsatto(g));
     if(sboccio&&g.w===undefined)g.w=g.v;
     x=Math.round(100*x)/100;sposta(g,u,x);if(x)g.u=x;else delete g.u;aggiorna(g)});
   return extra;
@@ -633,7 +634,7 @@ function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"
 /* ---- controllo di una rosa letta da file ----
    Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
 function controlla(rosa){
-  var er=[],ids={},ch={ri:1,id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1,z:1,x:1,t:1,vv:1,u:1,w:1},portieri=0;
+  var er=[],ids={},ch={ri:1,pp:1,id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1,z:1,x:1,t:1,vv:1,u:1,w:1},portieri=0;
   function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
   function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
   function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
@@ -657,7 +658,7 @@ function controlla(rosa){
     if(!num(g.m,0,100))er.push(q+"morale non valido");
     if(g.s!==undefined&&!(Array.isArray(g.s)&&(g.s.length===3||(g.s.length===4||g.s.length===5&&int(g.s[4],0,g.s[0]))&&int(g.s[3],0,1000))&&int(g.s[0],0,200)&&int(g.s[1],g.s[0],10*g.s[0])&&int(g.s[2],0,1000)))er.push(q+"voti non validi");
     if([["k",6],["h",5]].some(function(y){var z=g[y[0]];return z!==undefined&&!(Array.isArray(z)&&z.length===y[1]&&z.every(function(x){return int(x,0,5000)}))}))er.push(q+"statistiche non valide");
-    if(g.e!==undefined&&!(Array.isArray(g.e)&&g.e.length===3&&g.e.every(function(x){return num(x,0,5000)}))||g.o!==undefined&&!num(g.o,-3,6)||g.ri!==undefined&&!int(g.ri,1,6))er.push(q+"andamento non valido");
+    if(g.e!==undefined&&!(Array.isArray(g.e)&&g.e.length===3&&g.e.every(function(x){return num(x,0,5000)}))||g.o!==undefined&&!num(g.o,-3,6)||g.ri!==undefined&&!int(g.ri,1,6)||g.pp!==undefined&&g.pp!==1)er.push(q+"andamento non valido");
     if(g.z!==undefined&&g.z!==1)er.push(q+"ritiro non valido");
     if(g.u!==undefined&&!num(g.u,-60,60)||g.w!==undefined&&!int(g.w,0,120))er.push(q+"crescita non valida");
     if(g.vv!==undefined&&g.vv!==1)er.push(q+"vivaio non valido");

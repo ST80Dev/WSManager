@@ -257,7 +257,7 @@ function verifica(W,LEGHE){
 function accetta(W,LEGHE,n){
   var M=W.mio,A=M&&M.man;if(!A||W.live||W.fine||(M.eso?M.eso.off:A.off).indexOf(n)<0)return false;
   if(!M.eso){lascia(W,LEGHE,"via");Manager.strascico(W,LEGHE,M.storia[M.storia.length-1])}
-  Campo.imposta(W,M.n,null);A.no.push(M.n);delete M.eso;delete M.nov;M.n=n;M.fid=FID_NUOVA;Campo.cambiata(W);
+  Affari.rientri(W);Campo.imposta(W,M.n,null);A.no.push(M.n);delete M.eso;delete M.nov;M.n=n;M.fid=FID_NUOVA;Campo.cambiata(W);
   A.da=A.v=W.sett;A.ult=0;A.viva=0;Manager.rifai(W);A.ver=[];A.off=[];A.gia=[];A.gia=cammini(W).filter(function(x){return x&&x.v&&x.t==="FI"}).map(function(x){return x.c});
   M.ob=obiettivo(W,LEGHE,n,undefined,Direttore.si(W));Finanze.deposita(W);M.fin=null;Finanze.assicura(W,LEGHE);Direttore.settimana(W,LEGHE);return true;
 }
@@ -301,7 +301,7 @@ function promessa(W,LEGHE,n){
 var RICORDI=600;
 function ricordi(W){return (W.mio.sco||[]).concat(Agenda.partite(W,W.mio.n).filter(function(x){return x.fatta}).map(function(x){return [W.anno,x.h,x.a,x.gh,x.ga,x.eu?x.eu.c:x.id]})).slice(-RICORDI)}
 function prossima(W,LEGHE){
-  if(!W.fine||deveScegliere(W))return false;
+  if(!W.fine||deveScegliere(W))return false;if(W.mio&&W.rose)Affari.rientri(W); /* prima di tutto: i calcoli dell'estate vogliono ognuno nella sua rosa */
   if(W.mio&&W.mio.fine&&W.mio.fine.scelta&&W.mio.fine.scelta!==W.mio.n)Manager.strascico(W,LEGHE,W.mio.storia[W.mio.storia.length-1]);
   Campo.estate(W);var M=W.mio,pro=M&&M.fine?promessa(W,LEGHE,M.fine.scelta||M.n):null;var el=M?Elo.chiudi(W,LEGHE):null,sco=M?ricordi(W):null;if(!World.prossima(W,LEGHE))return false;if(M)M.sco=sco;
   var mosse=Campo.annata(W,LEGHE);if(el)Elo.apri(W,el);

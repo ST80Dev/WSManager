@@ -757,7 +757,7 @@ function tappa(W){
   var io=W.mio&&W.mio.n,V=vicine(W),f=W.sett/World.SETT,f0=f-Mercato.OGNI/World.SETT;
   for(var id in W.leghe){var L=[],ma=0,md=0;W.leghe[id].teams.forEach(function(t){var R=rosaDi(W,t.n),q,x,y;if(!R)return;
       if(t.n===io){Rosa.tappa(R,f,f0,W.seed,Mercato.sboccio);indici.delete(R);misura(W,io);if(V[io])giorno(R,t,diCoppa(W,id,W.pr));return}
-      x=Rosa.forzaPiena(R);q=QUOTA_GIOV*Rosa.tappa(R,f,f0,W.seed,null,R.b===1?null:Mercato.dote);indici.delete(R);y=Rosa.forzaPiena(R);
+      x=Rosa.forzaPiena(R);q=QUOTA_GIOV*Rosa.tappa(R,f,f0,W.seed,null,R.b===1?null:Mercato.dote,Mercato.sboccio);indici.delete(R);y=Rosa.forzaPiena(R);
       L.push({t:t,R:R,q:q,a:y.attAbs-x.attAbs,d:y.difAbs-x.difAbs});ma+=y.attAbs-x.attAbs-q;md+=y.difAbs-x.difAbs-q});
     L.forEach(function(z){var t=z.t,a=z.a-ma/L.length,d=z.d-md/L.length,p=t.tp||[0,0];t.attAbs+=a;t.difAbs+=d;t.qualAbs+=(a+d)/2;
       t.tp=[Math.round(1e3*(p[0]+a-z.q))/1e3,Math.round(1e3*(p[1]+d-z.q))/1e3];if(V[t.n])giorno(z.R,t,diCoppa(W,id,W.pr))})}
@@ -777,7 +777,7 @@ function passa(W,id,da,a,vivaio){
   for(l in W.leghe)W.leghe[l].teams.forEach(function(t){if(t.n===da||t.n===a)T[t.n]={t:t,id:l}});var y=null;
   function nuova_(R,n,f){var o={};for(var k in R)o[k]=R[k];o.g=f(R.g.slice());if(o.f)o.f={m:o.f.m,t:o.f.t.map(function(x){return x&&o.g.some(function(y){return y.id===x})?x:""})};o.g.sort(function(x,y){return "PDCA".indexOf(x.r)-"PDCA".indexOf(y.r)});W.rose[n]=o;return o}
   nuova_(D,da,function(G){G=G.filter(function(x){return x!==g});if(da!==io||vivaio){var b=Mercato.livello(T[da].t,D),s=Rosa.AMPV(b),r=World.gen(W,"promosso",id);y=Rosa.arrivo({g:G,paese:D.paese},g.r,Math.max(9,b-(da!==io?2:vivaio===2?4:2.4)*s+.6*s*Rosa.gauss(r)),true,r,g.l&&g.l[0]);if(da===io)y.vv=1;G.push(y)}return G});
-  nuova_(A,a,function(G){if(a!==io){var w=G.filter(function(x){return x.r===g.r}).sort(function(x,y){return x.v-y.v})[0];if(w)G=G.filter(function(x){return x!==w})}G.push(g);return G});
+  nuova_(A,a,function(G){if(a!==io){var w=G.filter(function(x){return x.r===g.r&&!x.pp}).sort(function(x,y){return x.v-y.v})[0];if(w)G=G.filter(function(x){return x!==w})}G.push(g);return G});
   if(a!==io)delete g.vv;if(io===da||io===a)misura(W,io);var V=vicine(W);if(!V[a])sana(g);[da,a].forEach(function(n){if(V[n])giorno(W.rose[n],T[n].t,diCoppa(W,T[n].id,W.pr))});return y&&da===io?y.id:true;
 }
 /* un ragazzo del vivaio entra nella rosa n */
