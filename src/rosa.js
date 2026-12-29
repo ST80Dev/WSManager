@@ -418,9 +418,16 @@ function primavera(rosa,vivaio,quanti,rng){
    g.u = punti di valore già ricevuti in questa stagione, assente se nessuno; g.w = valore a inizio stagione, solo per la squadra dell'utente.
    matura = punti dell'anno maturati quando ne è passata la parte f (1 = tutto). seme lega il caso dell'anno alla carriera */
 var PASSO_T=2; /* massimo a tappa: chi cambia squadra segue regole diverse e non deve fare salti */
-function matura(g,v0,f,sboccio,dote,caso){
+/* esplosione tardiva (chiesta dall'utente il 29 dicembre 2026: ogni tanto succede anche a chi non è più un ragazzo): da 25 a 29 anni, portieri fino a 32, TARDI è la probabilità in un anno di salire di altri 5-9 punti.
+   Chi gioca 25 partite la esprime tutta, chi non gioca mai il 40%; meno ampia per chi è già tra i migliori. Viene da giocatore, età e seme: nessun segnale prima e niente nel salvataggio */
+var TARDI=.02;
+function tardiva(g,v0,f,seme){
+  var e=g.eta+1,t=g.id+"x"+g.eta+"/"+seme;if(e<=GIOV||e>(g.r==="P"?32:29)||sorte(t)>=TARDI)return 0;
+  var q=g.s?Math.min(1,(g.s[0]||0)/(25*f)):0;return (5+4*sorte(t+"+"))*(.4+.6*q)*lim((SAZIO-v0)/14,.2,1);
+}
+function matura(g,v0,f,sboccio,dote,caso,seme){
   var k=g.eta+1>GIOV?f:(sboccio?sboccio(g,f):dote?dote(g)*f:f)*(sboccio||dote?lim((SAZIO-v0)/20,.1,1):1);
-  return SC(v0)*(curva(logorio(g,g.eta+1))*k+f*(caso-(sboccio?LOGORIO:0)));
+  return SC(v0)*(curva(logorio(g,g.eta+1))*k+f*(caso-(sboccio?LOGORIO:0)+tardiva(g,v0,f,seme)));
 }
 function casoAnno(g,seme){var i=0,t=g.id+"c"+g.eta+"/"+seme+"/";return 2.2*gauss(function(){return sorte(t+i++)})}
 /* porta il giocatore da u a x punti ricevuti. L'arrotondamento è fissato per giocatore e anno: tante tappe danno lo stesso risultato di una sola */
@@ -429,7 +436,7 @@ function sposta(g,u,x){for(var j=0;j<7;j++)if(TIPO[g.r][j]!=="e"){var s=sorte(g.
 function tappa(rosa,f,f0,seme,sboccio,dote){
   var extra=0,M=MODULI[rosa.modulo],n={},l=rosa.g.slice().sort(function(a,b){return b.v-a.v}),ti={};l.forEach(function(g){n[g.r]=(n[g.r]||0)+1;if(n[g.r]<=(g.r==="P"?1:M[g.r]))ti[g.id]=1});
   rosa.g.forEach(function(g){
-    var u=g.u||0,v0=valEsatto(g)-u,c=casoAnno(g,seme),s=SC(v0),x=u+lim(matura(g,v0,f,sboccio,dote,c)-u,-PASSO_T*s,PASSO_T*s);
+    var u=g.u||0,v0=valEsatto(g)-u,c=casoAnno(g,seme),s=SC(v0),x=u+lim(matura(g,v0,f,sboccio,dote,c,seme)-u,-PASSO_T*s,PASSO_T*s);
     if(dote&&g.eta<GIOV&&ti[g.id])extra+=(f-f0)*s*(curva(logorio(g,g.eta+1))*(dote(g)*lim((SAZIO-v0)/20,.1,1)-1)+c)/11/PEN(valEsatto(g));
     if(sboccio&&g.w===undefined)g.w=g.v;
     x=Math.round(100*x)/100;sposta(g,u,x);if(x)g.u=x;else delete g.u;aggiorna(g)});
@@ -445,7 +452,7 @@ function invecchia(rosa,rng,sboccio,vivaio,dote,corta,seme,fatto){var extra=0;fa
     var g=copia(g0);g.eta++;g.m=Math.round(50+(g.m-50)*0.5);
     var e=logorio(g);
     if(B?rng()<(g.eta>=25?1:g.eta>=23?.6:0):rosa.z?g.z:rng()<ritiro(e,g0.v)){via.push(g0);return} /* nelle squadre B chi cresce va altrove */
-    var u=g0.u||0,v0=valEsatto(g0)-u,caso=seme===undefined?2.2*gauss(rng):casoAnno(g0,seme),suo=dote&&g.eta<=GIOV,d=matura(g0,v0,1,sboccio,dote,caso)+(sboccio||suo?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-(g0.r==="P"?15:10.5)*S1-v0,-10,10)); /* le riserve restano a distanza costante */
+    var u=g0.u||0,v0=valEsatto(g0)-u,caso=seme===undefined?2.2*gauss(rng):casoAnno(g0,seme),suo=dote&&g.eta<=GIOV,d=matura(g0,v0,1,sboccio,dote,caso,seme)+(sboccio||suo?0:ti[g0.id]?(v0-tm>3*SD_TIT?0:apre*lim(v0-tm,-12,12)):0.2*lim(tm-(g0.r==="P"?15:10.5)*S1-v0,-10,10)); /* le riserve restano a distanza costante */
     if(suo&&ti[g0.id])extra+=(1-fatto)*SC(v0)*(curva(e)*(dote(g0)*lim((SAZIO-v0)/20,.1,1)-1)+caso)/11/COMP;
     g.eta--;sposta(g,u,d);g.eta++;
     if(rng()<0.15)g.a[CRT]=lim(g.a[CRT]+(g.eta<30||rng()<.5?1:-1),1,20); /* il Carattere matura piano */
