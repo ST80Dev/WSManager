@@ -403,7 +403,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 var LEAGUES=/*DATA*/;
 var FUORI=/*FUORI*/;
 var IMPRONTA="/*IMPRONTA*/"; /* cambia quando cambiano squadre, rose vere o generatore dei giocatori */
-var ORDER=["ITA_A","ITA_B","ITA_C","ENG_1","ENG_2","ENG_3","ENG_4","ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2","POR_1","POR_2","NED_1","NED_2","TUR_1","BEL_1","POL_1","NOR_1","CZE_1","GRE_1","AUT_1","SUI_1","SCO_1","DEN_1","SWE_1","CRO_1","SRB_1","EST_1","LTU_1","LVA_1","CYP_1","UKR_1","SVK_1","BUL_1","ROU_1","HUN_1","BIH_1","ISL_1","FIN_1","SVN_1","KOS_1","MKD_1","IRL_1","ALB_1","MNE_1","LUX_1","MDA_1","WAL_1","MLT_1","NIR_1","FRO_1","AND_1","GIB_1","ARG_1","USA_1","KSA_1","BRA_A","BRA_B","SMR"];
+var ORDER=["ITA_A","ITA_B","ITA_C","ENG_1","ENG_2","ENG_3","ENG_4","ESP_1","ESP_2","GER_1","GER_2","GER_3","FRA_1","FRA_2","POR_1","POR_2","NED_1","NED_2","TUR_1","BEL_1","POL_1","NOR_1","CZE_1","GRE_1","AUT_1","SUI_1","SCO_1","DEN_1","SWE_1","CRO_1","SRB_1","EST_1","LTU_1","LVA_1","JPN_1","JPN_2","AUS_1","AUS_2","AUS_3","CYP_1","UKR_1","SVK_1","BUL_1","ROU_1","HUN_1","BIH_1","ISL_1","FIN_1","SVN_1","KOS_1","MKD_1","IRL_1","ALB_1","MNE_1","LUX_1","MDA_1","WAL_1","MLT_1","NIR_1","FRO_1","AND_1","GIB_1","ARG_1","USA_1","KSA_1","BRA_A","BRA_B","SMR"];
 /* indice 0-100: 0 = livello teorico sotto qualunque campionato reale (l'ultima di San Marino vale circa 15), 100 = migliore squadra al mondo (stima). Lineare sulla scala interna */
 var IDX_LO=-88.2, IDX_HI=110, IDX_K=(IDX_HI-IDX_LO)/100;
 function idx(R){return Math.max(0,Math.min(100,(R-IDX_LO)/IDX_K))}
@@ -596,7 +596,7 @@ function zoneOf(L,pos){
 var FLAGS=/*FLAGS*/;
 /*MAPPA*/
 /* ---- scelta della nazione: due elenchi collegati, continente e nazione. Di partenza quelli del paese in cui si allena ---- */
-var CONTINENTI={"Argentina":"Sud America","Brasile":"Sud America","Stati Uniti":"Nord America","Arabia Saudita":"Asia"};
+var CONTINENTI={"Argentina":"Sud America","Brasile":"Sud America","Stati Uniti":"Nord America","Arabia Saudita":"Asia e Oceania","Giappone":"Asia e Oceania","Australia":"Asia e Oceania"};
 function continente(p){return CONTINENTI[p]||"Europa"}
 function paeseMio(){var q=W&&W.mio&&Carriera.trova(W,W.mio.n);return q?LEAGUES[q.id].country:null}
 function primaLega(p){return ORDER.filter(function(id){return LEAGUES[id].country===p})[0]}
@@ -616,7 +616,7 @@ function forma(){return formaF||LARGO.matches?formaF||{W:640,H:256,k:1,x:0,y:-20
 function postoB(p,F){var q=Mappa.paesi[p];return q.e?[q.b[0]*F.zk+F.zx,q.b[1]*F.zk+F.zy]:[q.b[0]*F.k+F.x,q.b[1]*F.k+F.y]}
 function largaB(p,F){return Mappa.paesi[p].e?F.fe:F.f}
 /* paesi senza campionato nel gioco ma con club nelle coppe: posto della bandiera, sulla scala di mappa.js. e = 1 nello zoom, 0 longitudine e latitudine nel mondo */
-(function(A){for(var p in A){var a=A[p],me=function(x){return Math.log(Math.tan(Math.PI/4+x*Math.PI/360))};Mappa.paesi[p]={d:"",e:a[2],b:a[2]?[a[0],a[1]]:[(a[0]+170)*640/360,(me(72)-me(a[1]))*640/360*180/Math.PI]}}})(
+(function(A){for(var p in A){if(Mappa.paesi[p])continue;var a=A[p],me=function(x){return Math.log(Math.tan(Math.PI/4+x*Math.PI/360))};Mappa.paesi[p]={d:"",e:a[2],b:a[2]?[a[0],a[1]]:[(a[0]+170)*640/360,(me(72)-me(a[1]))*640/360*180/Math.PI]}}})(
   {Israele:[200,203,1],Georgia:[236,146,1],Armenia:[240,157,1],Azerbaigian:[251,152,1],Kazakistan:[249,107,1],Uruguay:[-46,-39,0],Colombia:[-74,5,0],Cile:[-80,-32,0],Ecuador:[-84,-2,0],Paraguay:[-60,-22,0],"Perù":[-77,-11,0],Bolivia:[-65,-14,0],Venezuela:[-63,9,0],Messico:[-102,23,0],Giappone:[141,38,0],"Corea del Sud":[126,34,0],Australia:[134,-25,0],Cina:[104,35,0],Qatar:[47,17,0],Iran:[56,33,0],"Emirati Arabi":[61,20,0],Uzbekistan:[70,42,0],Malesia:[103,4,0]});
 /* bandiera di un paese del gioco o, se non c'è, quella delle nazionalità dei giocatori */
 var CODP=null,BAN2={Azerbaigian:'<path fill="#0092bc" d="M0 0h24v6H0z"/><path fill="#e4002b" d="M0 6h24v6H0z"/><path fill="#00ae65" d="M0 12h24v6H0z"/><circle cx="11.5" cy="9" r="2.2" fill="#fff"/><circle cx="12.3" cy="9" r="1.8" fill="#e4002b"/>',Kazakistan:'<path fill="#00abc2" d="M0 0h24v18H0z"/><circle cx="12" cy="8" r="3.4" fill="#ffec2d"/><path fill="#ffec2d" d="M6 11q6 5 12 0-2 4.500-6 4.500T6 11z"/>'};
@@ -746,7 +746,8 @@ function renderStoria(){
       +'<div class="tablebox"><table><thead><tr><th class="l" style="padding-left:7px">Stagione</th><th class="l">Campione</th><th>Pt</th><th class="l">Seconda</th><th>Pt</th></tr></thead><tbody>'
       +a.slice().reverse().map(function(x){var c=x.c[cur];return '<tr><td class="club">'+annoDi(cur,x.anno)+'</td><td class="l">'+esc(c[0])+'</td><td class="pt">'+c[1]+'</td><td class="l">'+esc(c[2])+'</td><td>'+c[3]+'</td></tr>'}).join("")+'</tbody></table></div>';}
   if(W.fine){var P=World.PIRAMIDI[LEAGUES[cur].country],e=W.fine.entrate[LEAGUES[cur].country];
-    if(P.serie[P.serie.length-1]===cur&&e.length)h+='<p><b>Salgono dalle serie non simulate:</b> '+esc(e.join(", "))+'</p>';}
+    if(P.pari&&P.pari.indexOf(cur)>=0)e=e.filter(function(n){return World.regione(P,n)===cur});
+    if(!World.inferiore(cur)&&e.length)h+='<p><b>Salgono dalle serie non simulate:</b> '+esc(e.join(", "))+'</p>';}
   $("stoOut").innerHTML=h;
 }
 function renderRound(){
@@ -1226,7 +1227,7 @@ function carClassifica(c){
 }
 /* ---- classifica mondiale ---- (elo.js) tutti i club per Elo o per forza, con il posto dell'utente nel mondo, nel continente e nel paese */
 var monV="club",monK="elo",monF=null,monP=null,MONN=50,FASO={elo:[[2000,9999,"Da 2.000"],[1800,2000,"1.800-1.999"],[1600,1800,"1.600-1.799"],[1400,1600,"1.400-1.599"],[1200,1400,"1.200-1.399"],[-9999,1200,"Sotto 1.200"]],f:[[90,999,"Da 90"],[80,90,"80-89"],[70,80,"70-79"],[60,70,"60-69"],[50,60,"50-59"],[-9,50,"Sotto 50"]]},
-CONT={"Sud America":"ARG BRA URU COL CHI ECU PAR PER BOL VEN","Nord America":"USA MEX",Asia:"KSA JPN KOR AUS CHN QAT IRN UAE UZB MAS"};
+CONT={"Sud America":"ARG BRA URU COL CHI ECU PAR PER BOL VEN","Nord America":"USA MEX","Asia e Oceania":"KSA JPN KOR AUS CHN QAT IRN UAE UZB MAS"};
 function contin(c){for(var k in CONT)if(CONT[k].split(" ").indexOf(c)>=0)return k;return "Europa"}
 function postoN(n){return nInt(n)+"º"}
 function carMondo(c){
@@ -1239,7 +1240,7 @@ function carMondo(c){
   var AV=partiteV().map(avv),ex=W.mio.storia.map(function(x){return x.n}).filter(function(n,j,a){return n!==io.n&&a.indexOf(n)===j}),CO=[];
   if(W.eu&&W.eu.ed)Object.keys(W.eu.ed.fase).forEach(function(k){if(W.eu.ed.fase[k])CO.push([k,W.eu.ed.fase[k].sq])});if(W.ct)Object.keys(W.ct.ed).forEach(function(k){if(W.ct.ed[k].sq)CO.push([k,W.ct.ed[k].sq])});
   if(F.c&&!CO.some(function(x){return x[0]===F.c}))F.c="";
-  function liv(x){return x.id?World.PIRAMIDI[LEAGUES[x.id].country].serie.indexOf(x.id)+1:0} /* 1 = prima serie, 0 = gioca solo le coppe */
+  function liv(x){return x.id?World.livello(x.id):0} /* 1 = prima serie, 0 = gioca solo le coppe */
   function sel(k,t,l){return '<label><span>'+t+'</span><select data-mf="'+k+'">'+l.map(function(x){return '<option value="'+x[0]+'"'+(String(x[0])===F[k]?" selected":"")+'>'+esc(x[1])+'</option>'}).join("")+'</select></label>'}
   function fasce(k){return [["","Tutte"]].concat(FASO[k].map(function(x,j){return [j,x[2]]}))}
   function serie(){var q=T.filter(function(x){return !F.z||x.c===F.z||contin(x.c)===F.z}),n=[["1","Prime serie"],["2","Seconde serie"],["3","Terze serie"],["4","Quarte serie"],["0","Solo nelle coppe"]].filter(function(y){return q.some(function(x){return String(liv(x))===y[0]})}),uno=Coppe.NAZ[F.z];
@@ -1761,6 +1762,8 @@ var REGOLE_NAZ={
   EST:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   LTU:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   LVA:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
+  JPN:"Dai sedicesimi, con 32 squadre: la prima serie e le più forti delle altre. Gara unica.",
+  AUS:"Dai sedicesimi, con 32 squadre: la prima serie e le più forti delle altre. Gara unica.",
   CYP:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   UKR:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",
   SVK:"Dagli ottavi, con 16 squadre: la prima serie e le più forti delle altre. Gara unica, semifinali in due gare.",

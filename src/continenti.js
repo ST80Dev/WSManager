@@ -15,8 +15,8 @@ var F={
   AC2:{nome:"Champions League Two asiatica",gir:8,dopo:"ACL",t:S1,meta:["KSA","QAT","IRN","UAE","UZB"],posti:{KSA:2,QAT:4,UAE:4,IRN:3,UZB:3,JPN:4,KOR:4,AUS:4,CHN:3,MAS:1},mu:1.4,campo:1.25},
   CNC:{nome:"Champions Cup nordamericana",gir:4,t:{G1:[11],G2:[14],G3:[17],G4:[20],G5:[23],G6:[26],QF:[36,37],SF:[39,40],FI:[44]},posti:{USA:8,MEX:8},mu:1.4,campo:1.35}};
 var COPPE=Object.keys(F);
-var NOSTRI={BRA:"Brasile",ARG:"Argentina",KSA:"Arabia Saudita",USA:"Stati Uniti"};
-var NAZ={URU:"Uruguay",COL:"Colombia",CHI:"Cile",ECU:"Ecuador",PAR:"Paraguay",PER:"Perù",BOL:"Bolivia",VEN:"Venezuela",MEX:"Messico",JPN:"Giappone",KOR:"Corea del Sud",AUS:"Australia",CHN:"Cina",QAT:"Qatar",IRN:"Iran",UAE:"Emirati Arabi",UZB:"Uzbekistan",MAS:"Malesia"};
+var NOSTRI={BRA:"Brasile",ARG:"Argentina",KSA:"Arabia Saudita",USA:"Stati Uniti",JPN:"Giappone",AUS:"Australia"};
+var NAZ={URU:"Uruguay",COL:"Colombia",CHI:"Cile",ECU:"Ecuador",PAR:"Paraguay",PER:"Perù",BOL:"Bolivia",VEN:"Venezuela",MEX:"Messico",KOR:"Corea del Sud",CHN:"Cina",QAT:"Qatar",IRN:"Iran",UAE:"Emirati Arabi",UZB:"Uzbekistan",MAS:"Malesia"};
 /* nome, Elo. Stimati: gli ultimi due di Iran ed Emirati, gli ultimi quattro dell'Uzbekistan, gli ultimi due della Malesia */
 var EST={
   URU:[["Peñarol",1698],["Nacional Montevideo",1642],["Montevideo City Torque",1597],["Liverpool Montevideo",1591],["Racing Montevideo",1579],["Deportivo Maldonado",1563],["Albion Montevideo",1535],["Defensor Sporting",1531]],
@@ -28,9 +28,7 @@ var EST={
   BOL:[["Bolívar",1687],["Always Ready",1644],["The Strongest",1589],["Real Potosí",1534],["Nacional Potosí",1501],["Aurora",1476]],
   VEN:[["Deportivo Táchira",1570],["Carabobo",1557],["Metropolitanos",1487],["Deportivo La Guaira",1483],["Universidad Central",1464]],
   MEX:[["Cruz Azul",1732],["Toluca",1703],["Club América",1691],["Chivas Guadalajara",1677],["Monterrey",1661],["Pachuca",1660],["Tigres UANL",1655],["Pumas UNAM",1619],["Tijuana",1611],["Club León",1574],["Atlas",1573],["Atlético San Luis",1550],["Querétaro",1543],["Necaxa",1530],["Santos Laguna",1518],["Juárez",1513],["Puebla",1490],["Atlante",1480]],
-  JPN:[["Sanfrecce Hiroshima",1698],["Kashima Antlers",1697],["Machida Zelvia",1693],["Vissel Kobe",1679],["FC Tokyo",1668],["Kashiwa Reysol",1645],["Yokohama F. Marinos",1625],["Kawasaki Frontale",1615],["Gamba Osaka",1586],["Urawa Red Diamonds",1579]],
   KOR:[["FC Seoul",1602],["Jeonbuk Hyundai Motors",1601],["Daejeon Hana Citizen",1580],["Gangwon",1559],["Gimcheon Sangmu",1538],["Ulsan HD",1537],["Incheon United",1536],["Jeju SK",1520],["Pohang Steelers",1491]],
-  AUS:[["Auckland FC",1508],["Melbourne City",1491],["Sydney FC",1472],["Melbourne Victory",1469],["Wellington Phoenix",1423],["Western Sydney Wanderers",1412],["Macarthur",1406],["Newcastle Jets",1401],["Adelaide United",1390]],
   CHN:[["Shanghai Port",1562],["Beijing Guoan",1554],["Shanghai Shenhua",1527],["Chengdu Rongcheng",1523],["Shandong Taishan",1506],["Dalian Yingbo",1452],["Zhejiang",1439]],
   QAT:[["Al-Sadd",1522],["Al-Rayyan",1487],["Al-Duhail",1471],["Al-Shamal",1388],["Lusail City",1366],["Al-Arabi Doha",1350],["Al-Gharafa",1345],["Al-Wakrah",1341]],
   IRN:[["Esteghlal",1547],["Persepolis",1540],["Tractor",1488],["Sepahan",1462],["Foolad",1410],["Gol Gohar",1400]],
@@ -39,7 +37,9 @@ var EST={
   MAS:[["Johor Darul Ta'zim",1592],["Selangor",1400],["Kuching City",1370]]};
 /* prima edizione: classifiche vere dell'ultima stagione completa (Brasile, Argentina e Stati Uniti 2026; per l'Arabia Saudita la classifica del 21 dicembre 2026) */
 var VERI={
-  BRA:["Flamengo","Palmeiras","Cruzeiro","Fluminense","Bahia","Athletico Paranaense","Santos","Red Bull Bragantino","Vasco da Gama","Atlético Mineiro","São Paulo","Corinthians","Coritiba"]};
+  BRA:["Flamengo","Palmeiras","Cruzeiro","Fluminense","Bahia","Athletico Paranaense","Santos","Red Bull Bragantino","Vasco da Gama","Atlético Mineiro","São Paulo","Corinthians","Coritiba"],
+  JPN:["Kashima Antlers","Kashiwa Reysol","Kyoto Sanga","Sanfrecce Hiroshima","Vissel Kobe","Machida Zelvia","Urawa Red Diamonds","Gamba Osaka"],
+  AUS:["Newcastle Jets","Adelaide United","Auckland FC","Melbourne Victory","Sydney FC","Melbourne City","Macarthur"]};
 var PARI=[[[0,3],[1,2]],[[2,0],[3,1]],[[0,1],[2,3]]]; /* tre giornate del girone, poi a campi invertiti */
 
 function mesc(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}

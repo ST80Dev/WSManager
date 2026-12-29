@@ -32,7 +32,7 @@ function traguardi(L,R,n,due,Z){
   else Z.forEach(function(z){if(z.to>1)o.push({p:z.to,t:"Qualificarsi per: "+z.label})});
   if(!R.su&&!R.giu)o.push({p:4,t:"Finire tra le prime quattro"});
   o.push({p:Math.floor(n/2),t:"Finire nella prima metà della classifica"});
-  if(R.giu)o.push({p:n-R.giu-(R.pout?2:R.spar?1:0),t:R.pout?"Salvarsi senza passare dai playout":R.spar?"Salvarsi senza passare dallo spareggio":"Salvarsi",salvezza:true});
+  if(R.giu||R.spar)o.push({p:n-R.giu-(R.pout?2:R.spar?1:0),t:R.pout?"Salvarsi senza passare dai playout":R.spar?"Salvarsi senza passare dallo spareggio":"Salvarsi",salvezza:true});
   o.push({p:n-1,t:"Non arrivare ultimi"});
   return o.sort(function(a,b){return a.p-b.p}).filter(function(x,i,a){return !i||x.p>a[i-1].p});
 }
@@ -284,7 +284,7 @@ function giudizio(W,LEGHE){
   Manager.bilancio(W,LEGHE,att,M.fine);M.man.off=[];M.storia[M.storia.length-1].f=Math.round(M.man.fama);
   M.fine.off=es||via?Manager.ripieghi(W,LEGHE,false):Manager.estate(W,peggio,ok,LEGHE);
 }
-function sotto(id){for(var p in World.PIRAMIDI){var s=World.PIRAMIDI[p].serie,i=s.indexOf(id);if(i>=0)return s[i+1]||""}}
+function sotto(id){return World.inferiore(id)}
 function deveScegliere(W){var f=W.mio&&W.mio.fine;return !!(W.mio&&W.mio.eso||f&&(f.es||f.via)&&!f.scelta)}
 /* a stagione finita: il mondo come sarà alla prima settimana della prossima (serie, forze e calendari sono già decisi). Serve solo a guardare */
 var DOM={f:null,d:null};

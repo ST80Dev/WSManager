@@ -110,7 +110,7 @@ function ripieghi(W,LEGHE,crisi){
 /* tutti i club che l'anno prossimo saranno ancora nel gioco */
 function tutti(W,mia){
   var o=[];Object.keys(W.leghe).forEach(function(k){
-    var ultima=Object.keys(World.PIRAMIDI).some(function(p){var s=World.PIRAMIDI[p].serie;return s[s.length-1]===k}),fuori=ultima&&W.fine?W.fine.leghe[k].giu:[];
+    var ultima=!World.inferiore(k),fuori=ultima&&W.fine?W.fine.leghe[k].giu:[];
     W.leghe[k].teams.forEach(function(t){if(t.n!==mia&&fuori.indexOf(t.n)<0&&!World.RISERVE[t.n])o.push({n:t.n,id:k,p:presti(t)})})});return o;
 }
 /* fine stagione: chi ha fatto molto bene, o è ormai più famoso del suo club, viene cercato da club più grandi */

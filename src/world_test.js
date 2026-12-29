@@ -12,7 +12,7 @@ let salgonoB=false,postoEu=true,giusti=true,unici=true,catena=true;const visti=n
 for(let y=0;y<30;y++){for(let i=0;i<23;i++)W.settimana(b,L);const c=cl(b);fine(a);fine(c);fine(b);
   if(JSON.stringify(a)!==JSON.stringify(c)||JSON.stringify(a)!==JSON.stringify(b))catena=false;
   if(W.controlla(cl(a),L)){giusti=false;console.log(W.controlla(cl(a),L))}
-  const f=a.fine.leghe;Object.values(W.PIRAMIDI).flatMap(p=>p.serie.slice(1).map((g,i)=>[p.serie[i],g])).forEach(([s,g])=>{if(f[s].giu.length!==f[g].su.length||new Set(f[g].su).size!==f[g].su.length)giusti=false});
+  const f=a.fine.leghe;Object.values(W.PIRAMIDI).filter(p=>!p.pari).flatMap(p=>p.serie.slice(1).map((g,i)=>[p.serie[i],g])).forEach(([s,g])=>{if(f[s].giu.length!==f[g].su.length||new Set(f[g].su).size!==f[g].su.length)giusti=false});
   for(const l of Object.values(a.leghe)){const s=new Set(l.teams.map(t=>t.n));for(const n of s)if(W.RISERVE[n]&&s.has(W.RISERVE[n]))unici=false}
   Object.values(a.fine.entrate).flat().forEach(n=>visti.add(n));
   for(const p of Object.values(W.PIRAMIDI))if(a.leghe[p.serie[0]].teams.some(t=>W.RISERVE[t.n]))salgonoB=true;
