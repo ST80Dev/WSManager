@@ -458,7 +458,7 @@ function invecchia(rosa,rng,sboccio,vivaio,dote,corta,seme,fatto){var extra=0;fa
     delete g.c;delete g.k;delete g.s;delete g.p;delete g.y;delete g.x;delete g.t;delete g.e;delete g.z;delete g.u;delete g.w;if(g.o){g.o=Math.round(70*g.o)/100;if(!g.o)delete g.o} /* la forma resta, attenuata, per il mercato estivo: poi si spegne da sé */ /* presenze, voti, gol e gialli ripartono da zero; le giornate di squalifica no */
     out.g.push(aggiorna(g));
   });
-  via.forEach(function(g){if(corta&&out.g.length>=corta.n&&out.g.filter(function(x){return x.r===g.r}).length>=corta[g.r])return;var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng))-(g.r==="P"?6*S1:0),true,rng,g.l&&g.l[0]);nuovi.push(y);out.g.push(y)});
+  via.forEach(function(g){if(corta&&out.g.length>=corta.n&&out.g.filter(function(x){return x.r===g.r}).length>=corta[g.r])return;var u=rng()<pUni(rm)/8,y=arrivo(out,g.r,u?rm+stacco(rm,rng):sboccio?lim(LIV(vivaio)+S1*(-VIVAIO+6*gauss(rng)),9,97):rm+S1*(-6+6*gauss(rng))-(g.r==="P"?6*S1:0),true,rng,g.l&&g.l[0]);if(sboccio)y.vv=1; /* squadra dell'utente: ragazzo del vivaio, prezzo pieno solo quando gioca (mercato.js) */ nuovi.push(y);out.g.push(y)});
   out.g.sort(function(a,b){return RUOLI.indexOf(a.r)-RUOLI.indexOf(b.r)});
   return {rosa:out,ritirati:via,giovani:nuovi,extra:extra};
 }

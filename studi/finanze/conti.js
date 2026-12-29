@@ -24,7 +24,7 @@ for(const n of process.argv[2].split(","))for(const seme of o.semi.split(",")){
     while(!W.fine&&!M.eso){
       if(o.fisso==="1"){M.man.ult=0;const f0=M.fid;M.fid=70;C_(W);fv=Math.max(0,Math.min(100,fv+M.fid-70))}else C_(W);
       function C_(W){if(A.finestra(W)>=0){
-        if(o.modo==="rifa"){W.rose[n].g.slice().sort((a,b)=>a.v-b.v).forEach(g=>{if(!D.fuori(W,g.id)&&D.postiFuori(W)>0)D.segnaFuori(W,g.id)});["P","D","C","A"].forEach(z=>{for(let k=0;k<3;k++)if(!D.scegliTu(W,L,z))break});D.stato(W).via=[]}
+        if(o.modo==="rifa"){W.rose[n].g.slice().sort((a,b)=>a.v-b.v).forEach(g=>{if(!D.fuori(W,g.id)&&!A.resta(W,g)&&D.postiFuori(W)>0)D.segnaFuori(W,g.id)});["P","D","C","A"].forEach(z=>{for(let k=0;k<3;k++)if(!D.scegliTu(W,L,z))break});D.stato(W).via=[]}
         if(o.modo==="chiede")D.liberi(W).slice(0,2).forEach(z=>{const S=D.stato(W),n0=S.f;if(!S.due)S.due=0;if(S.due<2&&D.scegliTu(W,L,z))S.due++;S.via=[]});
         if(o.modo==="spende"){vendiRiserve(W,n);spendi(W,n)}
         if(D.si(W)&&D.stato(W).st&&!r.st.endsWith(D.stato(W).st.k)&&W.sett%24<5)r.st+=D.stato(W).st.k}
