@@ -88,6 +88,9 @@ Si decide dai conti veri quando la finestra si apre e vale fino alla chiusura (`
 - **Risanamento**: dalla terza settimana, fino a tre cessioni decise dal club, finché la stagione non torna in pari. Parte il giocatore meno caro che basta a coprire il buco, i punti fermi per ultimi; la pagina dice chi è il primo a rischio. Ogni cessione dà un acquisto in più.
 - **Il mercato non si ferma**: una parte delle cessioni torna sempre in acquisti e con meno di 23 in rosa un sostituto economico è sempre permesso.
 - La proprietà non copre più tutto il rosso: apporto come in Manager.
+- **Misura** (6 club, 3 storie, 3 stagioni, allenatore che non dice nulla; milioni, Murata in migliaia; prima / dopo): risultato di gestione medio Palermo -3,8 / +1,6, Stoke -5,5 / +1,2, Modena -0,4 / +1,7, Lecce +6,2 / +4,1, Carrarese -0,7 / +0,2, Murata -1,1 / +0,2. Peggior cassa Palermo -16,9 / -1,2, Stoke -25,8 / -2,8. Apporti della proprietà Palermo 16,3 / 1,7, Stoke 23,8 / 0,8.
+- **Rifare la rosa a ogni finestra** non è più pagato dalla proprietà (Palermo, tre storie: apporti 31,2 / 0) e gli stipendi restano entro quelli sostenuti. Limite noto: la squadra si rinforza lo stesso, perché le riserve si vendono quasi a valore pieno. È una questione di mercato, non di conti.
+- **Rosa corta**: per finanziare gli acquisti il club può scendere a 18-20 giocatori.
 
 ### Mercato bloccato, corretto il 29 dicembre 2026 (segnalato dall'utente: tre stagioni senza movimenti)
 - **Causa**: con i conti stimati in rosso il budget era zero, quindi nessun nome; vendendo senza comprare i reparti arrivavano al minimo e si fermavano anche le cessioni. Dimezzata la riserva iniziale, succedeva a molti club.
