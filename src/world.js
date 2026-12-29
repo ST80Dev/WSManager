@@ -13,6 +13,7 @@ var VERSIONE=1, SETT=50, PRIMA=5, ULTIMA=46, SOSTE=[10,14,19,38,25,26,30,41];
    della squadra di serie superiore, "bassa": ritorno in casa della sfidante); sfida = come si sceglie la sfidante; riserve = le squadre B non salgono;
    eu = playoff per l'ultimo posto europeo tra le quattro squadre che partono da quel posto;
    titolo = playoff scudetto a 16 con le prime otto di ogni girone ("incrocio": primo turno contro l'altro girone);
+   pari = campionati regionali affiancati, tutti di secondo livello: le due vincitrici (escluse le squadre B) si sfidano e chi passa affronta l'ultima della prima serie; chi scende prende il posto di chi sale;
    entranoB = serie chiusa: un posto si libera solo se una squadra B deve uscire, e da fuori entrano per prime altre squadre B */
 var PIRAMIDI={
   "Italia":{c:"ITA",serie:["ITA_A","ITA_B","ITA_C"]},
@@ -60,6 +61,8 @@ var PIRAMIDI={
   "Ungheria":{c:"HUN",serie:["HUN_1"]},
   "Cipro":{c:"CYP",serie:["CYP_1"]},
   "Ucraina":{c:"UKR",serie:["UKR_1"]},
+  "Giappone":{c:"JPN",serie:["JPN_1","JPN_2"]},
+  "Australia":{c:"AUS",serie:["AUS_1","AUS_2","AUS_3"],pari:["AUS_2","AUS_3"]},
   "Andorra":{c:"AND",serie:["AND_1"]},
   "Gibilterra":{c:"GIB",serie:["GIB_1"]},
   "Argentina":{c:"ARG",serie:["ARG_1"]},
@@ -75,20 +78,28 @@ var REGOLE={
   POR_1:{giu:2,spar:"bassa"}, POR_2:{su:2,sfida:"terza",giu:2,spar:"bassa",riserve:true},
   NED_1:{giu:2,spar:"alta",eu:true}, NED_2:{su:2,sfida:"NED",giu:0,riserve:true,entranoB:true},
   TUR_1:{giu:3}, BEL_1:{giu:2}, POL_1:{giu:3}, NOR_1:{giu:2,spar:"alta"}, KSA_1:{giu:3},
-  CZE_1:{giu:1,spar:"alta"}, GRE_1:{giu:2}, AUT_1:{giu:1}, SCO_1:{giu:1,spar:"alta"}, DEN_1:{giu:2}, CRO_1:{giu:1,spar:"alta"}, SRB_1:{giu:2}, SUI_1:{giu:1,spar:"alta"}, SWE_1:{giu:2,spar:"alta"}, EST_1:{giu:1,spar:"alta"}, LTU_1:{giu:1,spar:"alta"}, LVA_1:{giu:1,spar:"alta"}, CYP_1:{giu:3}, UKR_1:{giu:2,spar:"alta"}, SVK_1:{giu:1,spar:"alta"}, BUL_1:{giu:1,spar:"alta"}, ROU_1:{giu:2,spar:"alta"}, HUN_1:{giu:1,spar:"alta"}, BIH_1:{giu:2}, ISL_1:{giu:2}, FIN_1:{giu:1,spar:"alta"}, SVN_1:{giu:1,spar:"alta"}, KOS_1:{giu:2}, MKD_1:{giu:2}, IRL_1:{giu:1,spar:"alta"}, ALB_1:{giu:2}, MNE_1:{giu:1,spar:"alta"}, LUX_1:{giu:2,spar:"alta"}, MDA_1:{giu:1,spar:"alta"}, WAL_1:{giu:2}, MLT_1:{giu:2}, NIR_1:{giu:1,spar:"alta"}, FRO_1:{giu:2}, AND_1:{giu:1,spar:"alta"}, GIB_1:{giu:0}, ARG_1:{giu:2,titolo:"incrocio"}, USA_1:{giu:0,titolo:"gironi"},
+  CZE_1:{giu:1,spar:"alta"}, GRE_1:{giu:2}, AUT_1:{giu:1}, SCO_1:{giu:1,spar:"alta"}, DEN_1:{giu:2}, CRO_1:{giu:1,spar:"alta"}, SRB_1:{giu:2}, SUI_1:{giu:1,spar:"alta"}, SWE_1:{giu:2,spar:"alta"}, EST_1:{giu:1,spar:"alta"}, LTU_1:{giu:1,spar:"alta"}, LVA_1:{giu:1,spar:"alta"}, JPN_1:{giu:3}, JPN_2:{su:2,po:"ENG4",giu:3}, AUS_1:{giu:0,spar:"alta"}, AUS_2:{giu:2,riserve:true}, AUS_3:{giu:3,riserve:true}, CYP_1:{giu:3}, UKR_1:{giu:2,spar:"alta"}, SVK_1:{giu:1,spar:"alta"}, BUL_1:{giu:1,spar:"alta"}, ROU_1:{giu:2,spar:"alta"}, HUN_1:{giu:1,spar:"alta"}, BIH_1:{giu:2}, ISL_1:{giu:2}, FIN_1:{giu:1,spar:"alta"}, SVN_1:{giu:1,spar:"alta"}, KOS_1:{giu:2}, MKD_1:{giu:2}, IRL_1:{giu:1,spar:"alta"}, ALB_1:{giu:2}, MNE_1:{giu:1,spar:"alta"}, LUX_1:{giu:2,spar:"alta"}, MDA_1:{giu:1,spar:"alta"}, WAL_1:{giu:2}, MLT_1:{giu:2}, NIR_1:{giu:1,spar:"alta"}, FRO_1:{giu:2}, AND_1:{giu:1,spar:"alta"}, GIB_1:{giu:0}, ARG_1:{giu:2,titolo:"incrocio"}, USA_1:{giu:0,titolo:"gironi"},
   BRA_A:{giu:4}, BRA_B:{su:2,po:"BRA",giu:4}, SMR:{}};
 /* squadre B e loro prima squadra: non possono stare nella stessa serie, e non salgono nelle serie simulate */
 var RISERVE={"Real Sociedad B":"Real Sociedad","Celta Fortuna":"Celta Vigo","Barcelona B":"Barcelona","Real Madrid Castilla":"Real Madrid","Bilbao Athletic":"Athletic Bilbao","Sevilla Atlético":"Sevilla","Villarreal B":"Villarreal","Málaga B":"Málaga",
   "Bayern München II":"Bayern München","Borussia Dortmund II":"Borussia Dortmund","Hannover 96 II":"Hannover 96","Mainz 05 II":"Mainz 05","SC Freiburg II":"SC Freiburg","TSG Hoffenheim II":"TSG Hoffenheim","VfB Stuttgart II":"VfB Stuttgart","Werder Bremen II":"Werder Bremen",
   "Benfica B":"Benfica","Porto B":"Porto","Sporting CP B":"Sporting CP","Braga B":"Braga","Vitória Guimarães B":"Vitória Guimarães","Marítimo B":"Marítimo",
-  "Jong Ajax":"Ajax","Jong PSV":"PSV Eindhoven","Jong AZ":"AZ","Jong FC Utrecht":"Utrecht","Jong FC Twente":"Twente","Jong Sparta":"Sparta Rotterdam","Jong Almere City":"Almere City"};
+  "Jong Ajax":"Ajax","Jong PSV":"PSV Eindhoven","Jong AZ":"AZ","Jong FC Utrecht":"Utrecht","Jong FC Twente":"Twente","Jong Sparta":"Sparta Rotterdam","Jong Almere City":"Almere City",
+  "Sydney FC Youth":"Sydney FC","Western Sydney Wanderers Youth":"Western Sydney Wanderers","Central Coast Mariners Academy":"Central Coast Mariners","Macarthur Academy":"Macarthur","Melbourne City Youth":"Melbourne City","Melbourne Victory Youth":"Melbourne Victory"};
+/* Australia: le neozelandesi non possono scendere in un campionato regionale australiano; club dello Stato di Victoria, gli altri vanno nel Nuovo Galles del Sud */
+var FERME=["Auckland FC","Wellington Phoenix"],VICTORIA=["Altona Magic","Avondale","Bentleigh Greens","Bulleen Lions","Caroline Springs George Cross","Dandenong City","Dandenong Thunder","Frankston Pines","Green Gully","Heidelberg United","Hume City","Kingston City","Manningham United","Melbourne City Youth","Melbourne Knights","Melbourne Victory Youth","Moreland City","Moreland Zebras","Northcote City","Oakleigh Cannons","Pascoe Vale","Port Melbourne","Preston Lions","Richmond","South Melbourne","Southern Stars","Springvale White Eagles","St Albans Saints","Western Suburbs","Melbourne City","Melbourne Victory"];
+function regione(P,n){return P.pari[VICTORIA.indexOf(n)>=0?1:0]}
+function piramide(id){for(var p in PIRAMIDI)if(PIRAMIDI[p].serie.indexOf(id)>=0)return PIRAMIDI[p]}
+/* livello della lega (1 = prima serie) e serie in cui finisce chi retrocede: "" = fuori dal gioco */
+function livello(id){var P=piramide(id);return P.pari&&P.pari.indexOf(id)>=0?2:P.serie.indexOf(id)+1}
+function inferiore(id){var P=piramide(id),i=P.serie.indexOf(id);return P.pari&&i?"":P.serie[i+1]||""}
 /* club dello storico che non esistono più con quella società o quel nome: non risalgono */
 var SCOMPARSE=["Chievo","Pordenone","Portogruaro","Gallipoli","Virtus Lanciano","Feralpisalò","Bury","Rushden & Diamonds","Hereford United","Chester City","Grêmio Barueri","Guaratinguetá",
   "Ciudad de Murcia","Granada 74","Alicante","Lorca Deportiva","Lorca FC","Poli Ejido","Salamanca","Reus","Extremadura","Lleida","Xerez","Vecindario","Evian","Libourne-Saint-Seurin","Gazélec Ajaccio","CA Bastia","Arles-Avignon",
   "Boavista","B-SAD","Naval 1º de Maio","Desportivo das Aves","União da Madeira","Maia","Marco","Vilafranquense","Cova da Piedade","Haarlem","Veendam",
   "Gaziantepspor","Karabükspor","Bucaspor","Hacettepe","Kayseri Erciyesspor","Mersin İdman Yurdu","Orduspor","Manisaspor","Diyarbakırspor","Lokeren","Oostende","Mouscron","Roeselare","Brussels","Mons","Lierse","Amica Wronki","Dyskobolia",
   "Blšany","Most","Bohemians Střížkov","Akratitos","AEL Kalloni","Panthrakikos","Thrasyvoulos","Gretna","Austria Kärnten","Pasching","Mattersburg","Kamen Ingrad","RNK Split","Međimurje","Croatia Sesvete","Hajduk Kula","Banat Zrenjanin","Proleter Novi Sad","Chivas USA","Assyriska","Infonet Tallinn","TVMK Tallinn","Maag","Warrior","Merkuur","Dünamo Tallinn","Lootus","Sillamäe Kalev",
-  "Ekranas","FBK Kaunas","Atletas","Interas-AE","Vėtra","FK Vilnius","REO","Kruoja","Stumbras","LKKA ir Teledema","Utenis","Skonto","Ventspils","Liepājas Metalurgs","Daugava Daugavpils","Daugava Rīga","Dinaburg","Ditton","Dižvanagi","FK Rīga","Olimps Rīga","Jaunība Rīga","Blāzma Rēzekne","Tranzīts Ventspils","Valmiera","Venta","Spartaks Jūrmala","Jūrmala-VV","Noah Jurmala","AEK Kouklia","AEP Paphos","APOP Kinyras","Alki Larnaca","Alki Oroklini","Atromitos Yeroskipou","THOI Lakatamia","FC Kharkiv 2005","Arsenal Kyiv","Desna Chernihiv","Dnipro","Dnipro-1","Mariupol","Hoverla Uzhhorod","Metalurh Donetsk","Olimpik Donetsk","Stal Kamianske","Stal Alchevsk","Sevastopol","Lviv","Mynai","Senica","Sereď","Senec","Naftex Burgas","Rodopa Smolyan","Kaliakra","Lyubimets","Tsarsko Selo","Vereya","Vitosha Bistritsa","Krumovgrad","Astra Giurgiu","ACS Poli Timișoara","Academica Clinceni","Unirea Urziceni","Vaslui","Victoria Brănești","Național București","Otopeni","Internațional Curtea de Argeș","Juventus București","Turnu Severin","Săgeata Năvodari","Voința Sibiu","Pandurii Târgu Jiu","Târgu Mureș","FCU 1948 Craiova","Corona Brașov","Pápa","Sopron","Rákospalota","Balmazújváros","Dunaújváros","Metalleghe-BSI","Olimpic Sarajevo","Mladost Velika Obarska","Vitez","Žepče","Mladost Doboj Kakanj","Zvijezda Gradačac","AC Allianssi","FC KooTeePee","FC Viikingit","TP-47","Honka","PK-35 Vantaa","PS Kemi Kings","Interblock","Livar","Zavrč","Ankaran","Domžale","Besiana","Hysi","2 Korriku","Shqiponja","Lepenci","Cementarnica 55","Metalurg","Napredok","Milano","Pobeda","Euromilk Gorno Lisiche","Sporting Fingal","Limerick","Pogradeci","Gramozi","Zora","Bar","Mogren","SC Steinfort","Academia Chișinău","Rapid Ghidighici","Dacia Chișinău","Tiraspol","Iskra-Stal Rîbnița","Tiligul-Tiras","Politehnica Chișinău","Veris Chișinău","Viitorul Orhei","Costuleni","Zaria Bălți","Dinamo Bender","Neath","Cardiff Grange Quins","Rhyl","Donegal Celtic","Lisburn Distillery","GÍ Gøta","VB Vágur"];
+  "Ekranas","FBK Kaunas","Atletas","Interas-AE","Vėtra","FK Vilnius","REO","Kruoja","Stumbras","LKKA ir Teledema","Utenis","Skonto","Ventspils","Liepājas Metalurgs","Daugava Daugavpils","Daugava Rīga","Dinaburg","Ditton","Dižvanagi","FK Rīga","Olimps Rīga","Jaunība Rīga","Blāzma Rēzekne","Tranzīts Ventspils","Valmiera","Venta","Spartaks Jūrmala","Jūrmala-VV","Noah Jurmala","New Zealand Knights","North Queensland Fury","Gold Coast United","Western United","Australian Institute of Sport","VTC Football","AEK Kouklia","AEP Paphos","APOP Kinyras","Alki Larnaca","Alki Oroklini","Atromitos Yeroskipou","THOI Lakatamia","FC Kharkiv 2005","Arsenal Kyiv","Desna Chernihiv","Dnipro","Dnipro-1","Mariupol","Hoverla Uzhhorod","Metalurh Donetsk","Olimpik Donetsk","Stal Kamianske","Stal Alchevsk","Sevastopol","Lviv","Mynai","Senica","Sereď","Senec","Naftex Burgas","Rodopa Smolyan","Kaliakra","Lyubimets","Tsarsko Selo","Vereya","Vitosha Bistritsa","Krumovgrad","Astra Giurgiu","ACS Poli Timișoara","Academica Clinceni","Unirea Urziceni","Vaslui","Victoria Brănești","Național București","Otopeni","Internațional Curtea de Argeș","Juventus București","Turnu Severin","Săgeata Năvodari","Voința Sibiu","Pandurii Târgu Jiu","Târgu Mureș","FCU 1948 Craiova","Corona Brașov","Pápa","Sopron","Rákospalota","Balmazújváros","Dunaújváros","Metalleghe-BSI","Olimpic Sarajevo","Mladost Velika Obarska","Vitez","Žepče","Mladost Doboj Kakanj","Zvijezda Gradačac","AC Allianssi","FC KooTeePee","FC Viikingit","TP-47","Honka","PK-35 Vantaa","PS Kemi Kings","Interblock","Livar","Zavrč","Ankaran","Domžale","Besiana","Hysi","2 Korriku","Shqiponja","Lepenci","Cementarnica 55","Metalurg","Napredok","Milano","Pobeda","Euromilk Gorno Lisiche","Sporting Fingal","Limerick","Pogradeci","Gramozi","Zora","Bar","Mogren","SC Steinfort","Academia Chișinău","Rapid Ghidighici","Dacia Chișinău","Tiraspol","Iskra-Stal Rîbnița","Tiligul-Tiras","Politehnica Chișinău","Veris Chișinău","Viitorul Orhei","Costuleni","Zaria Bălți","Dinamo Bender","Neath","Cardiff Grange Quins","Rhyl","Donegal Celtic","Lisburn Distillery","GÍ Gøta","VB Vágur"];
 
 function seme(){var s=Array.prototype.join.call(arguments,"|"),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1540483477);return (h^h>>>15)>>>0}
 function gen(W){return E.mulberry32(seme.apply(null,[W.seed,W.anno].concat(Array.prototype.slice.call(arguments,1))))}
@@ -273,13 +284,27 @@ function regole(W,LEGHE,p,ultima_,F,alb){
     if(g.vince===sfida){x.giu=[alta].concat(x.giu);if(sotto)sotto.su=sotto.su.concat([sfida]);return true}
     return false;
   }
-  s.forEach(function(id,i){if(X[id].R.spar&&s[i+1])spareggio(X[id],X[s[i+1]].sfida,X[s[i+1]])});
+  var pari=PIRAMIDI[p].pari,cima=X[s[0]],meta=null; /* meta = campionato regionale in cui va la retrocessa */
+  if(pari){
+    var vr=pari.map(function(id){return X[id].ord.filter(function(t){return !RISERVE[t.n]})[0]}),fr=secca(c,pari[0],"Finale regionale",vr[0],vr[1],true,"rigori"),lo=cima.ord.filter(function(t){return FERME.indexOf(t.n)<0});
+    pari.forEach(function(id){X[id].gare.push(fr)});
+    if(fr.vince){var xr=X[pari[vr.indexOf(fr.vince)]],gs=doppia(c,s[0],"Spareggio tra le serie",lo[lo.length-1],fr.vince,"piazzata");
+      if(gs.vince){cima.gare.push(gs);xr.gare.push(gs);if(gs.vince===fr.vince){cima.giu=[lo[lo.length-1]];xr.su=[fr.vince];meta=xr.id}}}
+  }else s.forEach(function(id,i){if(X[id].R.spar&&s[i+1])spareggio(X[id],X[s[i+1]].sfida,X[s[i+1]])});
   /* se la prima squadra arriva nella serie della sua squadra B, questa retrocede al posto della meno peggio tra le retrocesse */
   function cedi(x,arrivi){arrivi.forEach(function(t){x.ord.forEach(function(b){if(RISERVE[b.n]===t.n&&x.giu.indexOf(b)<0){
     var li=x.ord.filter(function(y){return x.giu.indexOf(y)>=0&&x.ceduta.indexOf(y)<0}),via=li.filter(function(y){return !RISERVE[y.n]})[0]||li[0];x.ceduta.push(b);
     x.giu=x.giu.filter(function(y){return y!==via}).concat([b])}})})} /* ceduta = squadre B già costrette a uscire: non si salvano al posto di un'altra */
-  s.forEach(function(id,i){if(X[id].R.riserve&&i)cedi(X[id],X[s[i-1]].giu)});
+  s.forEach(function(id,i){if(X[id].R.riserve&&i)cedi(X[id],pari?id===meta?cima.giu:[]:X[s[i-1]].giu)});
   if(c.attesa)return; /* il resto dipende da gare ancora da giocare */
+  if(pari){if(F)regionali();return}
+  function regionali(){
+    var E1=[];pari.forEach(function(id){var x=X[id],r=gen(W,p,"fuori",id),qui={};
+      x.ord.forEach(function(t){if(x.su.indexOf(t)<0)qui[t.n]=1});if(id===meta)cima.giu.forEach(function(t){qui[t.n]=1});
+      E1=E1.concat(W.fuori[p].filter(function(t){return regione(PIRAMIDI[p],t.n)===id&&!qui[RISERVE[t.n]]}).map(function(t){return {t:t,z:E.forza(t)+5*(r()+r()-1)}}).sort(function(a,b){return b.z-a.z}).slice(0,x.giu.length).map(function(c){return c.t.n}))});
+    scrivi();F.entrate[p]=E1;
+  }
+  function scrivi(){s.forEach(function(id){var x=X[id];F.leghe[id]={su:x.su.map(nome),giu:x.giu.map(nome),gare:x.gare.map(function(g){return {nome:g.nome,a:g.a,b:g.b,ris:g.ris,nota:g.nota,v:g.v}})};if(x.eu)F.leghe[id].eu=x.eu.n;if(x.camp)F.leghe[id].camp=x.camp[0].n})}
   /* chi sale dalle serie non simulate: le più forti, con un po' di sorte; le squadre B solo se la prima squadra non gioca lì */
   var u=X[ult],r=gen(W,p,"fuori"),ultima={};
   u.ord.forEach(function(t){if(u.su.indexOf(t)<0)ultima[t.n]=1});if(s.length>1)X[s[s.length-2]].giu.forEach(function(t){ultima[t.n]=1});
@@ -289,7 +314,7 @@ function regole(W,LEGHE,p,ultima_,F,alb){
   if(u.R.spar){var k=u.R.giu,terza=cand[k];if(spareggio(u,terza,null))cand=cand.slice(0,k).concat([terza])}
   if(c.attesa||!F)return;
   if(u.R.riserve)cedi(u,cand.slice(0,u.giu.length));
-  s.forEach(function(id){var x=X[id];F.leghe[id]={su:x.su.map(nome),giu:x.giu.map(nome),gare:x.gare.map(function(g){return {nome:g.nome,a:g.a,b:g.b,ris:g.ris,nota:g.nota,v:g.v}})};if(x.eu)F.leghe[id].eu=x.eu.n;if(x.camp)F.leghe[id].camp=x.camp[0].n});
+  scrivi();
   F.entrate[p]=cand.slice(0,u.giu.length).map(nome);
 }
 function nome(t){return t.n}
@@ -350,8 +375,9 @@ function prossima(W,LEGHE){
     var s=PIRAMIDI[p].serie,tutte={},r=gen(W,p,"evoluzione"),dove={};
     s.forEach(function(id){W.leghe[id].teams.forEach(function(t){tutte[t.n]=t;dove[t.n]=id})});
     W.fuori[p].forEach(function(t){tutte[t.n]=t;dove[t.n]=""});
-    s.forEach(function(id,i){if(i)F.leghe[id].su.forEach(function(n){dove[n]=s[i-1]});F.leghe[id].giu.forEach(function(n){dove[n]=s[i+1]||""})});
-    F.entrate[p].forEach(function(n){dove[n]=s[s.length-1]});
+    var P=PIRAMIDI[p],giuA=P.pari&&P.pari.filter(function(id){return F.leghe[id].su.length})[0]; /* regionali: la retrocessa prende il posto della promossa */
+    s.forEach(function(id,i){if(i)F.leghe[id].su.forEach(function(n){dove[n]=P.pari?s[0]:s[i-1]});F.leghe[id].giu.forEach(function(n){dove[n]=P.pari?i?"":giuA:s[i+1]||""})});
+    F.entrate[p].forEach(function(n){dove[n]=P.pari?regione(P,n):s[s.length-1]});
     var nuove={};Object.keys(tutte).sort().forEach(function(n){var x=sor[n],k=LEGHE[s[0]].scossa;nuove[n]=E.evolve(tutte[n],r,{SHOCK:x===undefined?k:k*Math.sqrt(1-RISULTATI*RISULTATI)});if(x!==undefined){var b=nuove[n].blas;E.sposta(nuove[n],k*RISULTATI*x);nuove[n].blas=b;nuove[n].sor=Math.round(100*x)/100}else delete nuove[n].sor;if(ond.club[n]){var bo=nuove[n].blas;E.sposta(nuove[n],ond.club[n]);nuove[n].blas=bo}});
     function in_(id){return Object.keys(nuove).filter(function(n){return dove[n]===id}).map(function(n){return nuove[n]})}
     s.forEach(function(id){W.leghe[id].teams=in_(id)});W.fuori[p]=in_("");
@@ -388,7 +414,7 @@ function controlla(W,LEGHE){
     return Coppe.controlla(W);
   }catch(e){return "file incompleto o danneggiato"}
 }
-Coppe.usa({gen:gen,inForma:inForma,PIRAMIDI:PIRAMIDI,RISERVE:RISERVE,classifica:classifica});
-return {SETT:SETT,PRIMA:PRIMA,ULTIMA:ULTIMA,mezza:mezza,quando:quando,inData:inData,SOSTE:SOSTE,gen:gen,turno:turno,PIRAMIDI:PIRAMIDI,REGOLE:REGOLE,settimane:settimane,nuovo:nuovo,aggiorna:aggiorna,RISERVE:RISERVE,settimana:settimana,classifica:classifica,prossima:prossima,controlla:controlla,inForma:inForma};
+Coppe.usa({livello:livello,gen:gen,inForma:inForma,PIRAMIDI:PIRAMIDI,RISERVE:RISERVE,classifica:classifica});
+return {livello:livello,regione:regione,inferiore:inferiore,SETT:SETT,PRIMA:PRIMA,ULTIMA:ULTIMA,mezza:mezza,quando:quando,inData:inData,SOSTE:SOSTE,gen:gen,turno:turno,PIRAMIDI:PIRAMIDI,REGOLE:REGOLE,settimane:settimane,nuovo:nuovo,aggiorna:aggiorna,RISERVE:RISERVE,settimana:settimana,classifica:classifica,prossima:prossima,controlla:controlla,inForma:inForma};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./spareggi.js"):Spareggi);
 if(typeof module!=="undefined")module.exports=World;

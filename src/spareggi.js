@@ -6,7 +6,7 @@
 var Spareggi=(function(){
 "use strict";
 var INIZIO=47,DATE=8,LG={};
-var NOMI=["Turno preliminare","Primo turno","Ottavo di finale","Quarto di finale","Semifinale","Finale","Finale scudetto","Playoff","Playout","Spareggio promozione","Spareggio tra le serie","Playoff Conference League","Finale playoff Conference League"];
+var NOMI=["Turno preliminare","Primo turno","Ottavo di finale","Quarto di finale","Semifinale","Finale","Finale scudetto","Playoff","Playout","Spareggio promozione","Spareggio tra le serie","Playoff Conference League","Finale playoff Conference League","Finale regionale"];
 function data(k){return k-2*INIZIO}
 function slot(t){return 2*INIZIO+t}
 /* nomi, gol e fattore campo di ogni lega: servono alle coppe e alla pagina */

@@ -3106,6 +3106,321 @@ Veres Rivne,30,6,10,14,31,46
 Obolon Kyiv,30,5,11,14,18,41
 Mynai,30,5,10,15,27,50
 Kharkiv,30,5,8,17,32,57`,
+JPN_1_27:`FC Tokyo,20,13,6,1,43,12
+Sanfrecce Hiroshima,20,11,5,4,44,19
+Kashiwa Reysol,20,12,2,6,35,27
+Machida Zelvia,20,10,7,3,37,15
+Vissel Kobe,19,11,3,5,32,21
+Kawasaki Frontale,20,10,4,6,39,28
+Yokohama F. Marinos,20,7,10,3,28,21
+Kashima Antlers,20,9,4,7,37,33
+Fagiano Okayama,20,7,5,8,22,29
+Kyoto Sanga,19,7,4,8,31,30
+Gamba Osaka,20,6,7,7,21,26
+JEF United Chiba,20,7,4,9,26,32
+Urawa Red Diamonds,20,7,4,9,27,38
+Nagoya Grampus,20,6,5,9,19,29
+Shimizu S-Pulse,20,6,5,9,18,31
+Mito HollyHock,20,5,6,9,18,29
+Cerezo Osaka,20,4,7,9,21,38
+Tokyo Verdy,20,4,6,10,15,30
+V-Varen Nagasaki,20,3,7,10,21,29
+Avispa Fukuoka,20,2,3,15,17,34`,
+JPN_1_26:`Kashima Antlers,38,23,7,8,58,31
+Kashiwa Reysol,38,21,12,5,60,34
+Kyoto Sanga,38,19,11,8,62,40
+Sanfrecce Hiroshima,38,20,8,10,46,28
+Vissel Kobe,38,18,10,10,46,33
+Machida Zelvia,38,17,9,12,52,38
+Urawa Red Diamonds,38,16,11,11,45,39
+Kawasaki Frontale,38,15,12,11,66,56
+Gamba Osaka,38,17,6,15,53,55
+Cerezo Osaka,38,14,10,14,60,57
+FC Tokyo,38,13,11,14,41,48
+Avispa Fukuoka,38,12,12,14,34,38
+Fagiano Okayama,38,12,9,17,33,42
+Shimizu S-Pulse,38,11,11,16,41,51
+Yokohama F. Marinos,38,12,7,19,46,47
+Nagoya Grampus,38,11,10,17,44,56
+Tokyo Verdy,38,11,10,17,23,41
+Yokohama FC,38,9,8,21,27,45
+Shonan Bellmare,38,8,8,22,36,63
+Albirex Niigata,38,4,12,22,36,67`,
+JPN_1_25:`Vissel Kobe,38,21,9,8,61,36
+Sanfrecce Hiroshima,38,19,11,8,72,43
+Machida Zelvia,38,19,9,10,54,34
+Gamba Osaka,38,18,12,8,49,35
+Kashima Antlers,38,18,11,9,60,41
+Tokyo Verdy,38,14,14,10,51,51
+FC Tokyo,38,15,9,14,53,51
+Kawasaki Frontale,38,13,13,12,66,57
+Yokohama F. Marinos,38,15,7,16,61,62
+Cerezo Osaka,38,13,13,12,43,48
+Nagoya Grampus,38,15,5,18,44,47
+Avispa Fukuoka,38,12,14,12,33,38
+Urawa Red Diamonds,38,12,12,14,49,45
+Kyoto Sanga,38,12,11,15,43,55
+Shonan Bellmare,38,12,9,17,53,58
+Albirex Niigata,38,10,12,16,44,59
+Kashiwa Reysol,38,9,14,15,39,51
+Júbilo Iwata,38,10,8,20,47,68
+Consadole Sapporo,38,9,10,19,43,66
+Sagan Tosu,38,10,5,23,48,68`,
+JPN_1_24:`Vissel Kobe,34,21,8,5,60,29
+Yokohama F. Marinos,34,19,7,8,63,40
+Sanfrecce Hiroshima,34,17,7,10,42,28
+Urawa Red Diamonds,34,15,12,7,42,27
+Kashima Antlers,34,14,10,10,43,34
+Nagoya Grampus,34,14,10,10,41,36
+Avispa Fukuoka,34,15,6,13,37,43
+Kawasaki Frontale,34,14,8,12,51,45
+Cerezo Osaka,34,15,4,15,39,34
+Albirex Niigata,34,11,12,11,36,40
+FC Tokyo,34,12,7,15,42,46
+Consadole Sapporo,34,10,10,14,56,61
+Kyoto Sanga,34,12,4,18,40,45
+Sagan Tosu,34,9,11,14,43,47
+Shonan Bellmare,34,8,10,16,40,56
+Gamba Osaka,34,9,7,18,38,61
+Kashiwa Reysol,34,6,15,13,33,47
+Yokohama FC,34,7,8,19,31,58`,
+JPN_2_27:`Albirex Niigata,22,15,2,5,40,30
+Vegalta Sendai,22,12,5,5,42,21
+Kataller Toyama,22,11,6,5,37,23
+Yokohama FC,22,11,5,6,39,27
+Omiya Ardija,22,10,8,4,41,30
+Tegevajaro Miyazaki,22,10,7,5,34,24
+Sagan Tosu,22,11,3,8,31,24
+Consadole Sapporo,22,11,2,9,29,26
+Shonan Bellmare,22,9,8,5,24,21
+Júbilo Iwata,22,9,6,7,25,25
+Iwaki FC,22,8,6,8,35,30
+Tokushima Vortis,22,8,4,10,21,24
+Blaublitz Akita,22,6,8,8,25,28
+Oita Trinita,21,5,9,7,23,28
+Vanraure Hachinohe,22,7,3,12,18,32
+Montedio Yamagata,22,7,2,13,20,28
+Fujieda MYFC,22,5,7,10,20,26
+Tochigi City,22,5,4,13,28,37
+FC Imabari,21,5,3,13,22,40
+Ventforet Kofu,22,3,4,15,19,49`,
+JPN_2_26:`Mito HollyHock,38,20,10,8,55,34
+V-Varen Nagasaki,38,19,13,6,63,44
+JEF United Chiba,38,20,9,9,56,34
+Tokushima Vortis,38,18,11,9,45,24
+Júbilo Iwata,38,19,7,12,59,51
+Omiya Ardija,38,18,9,11,60,39
+Vegalta Sendai,38,16,14,8,47,36
+Sagan Tosu,38,16,10,12,46,43
+Iwaki FC,38,15,11,12,55,44
+Montedio Yamagata,38,15,8,15,58,54
+FC Imabari,38,13,14,11,46,46
+Consadole Sapporo,38,16,5,17,50,63
+Ventforet Kofu,38,11,11,16,37,45
+Blaublitz Akita,38,11,10,17,43,59
+Fujieda MYFC,38,9,12,17,41,50
+Oita Trinita,38,8,14,16,27,44
+Kataller Toyama,38,9,10,19,34,49
+Roasso Kumamoto,38,9,10,19,41,57
+Renofa Yamaguchi,38,7,15,16,36,47
+Ehime FC,38,3,13,22,35,71`,
+JPN_2_25:`Shimizu S-Pulse,38,26,4,8,68,38
+Yokohama FC,38,22,10,6,60,27
+V-Varen Nagasaki,38,21,12,5,74,39
+Montedio Yamagata,38,20,6,12,55,36
+Fagiano Okayama,38,17,14,7,48,29
+Vegalta Sendai,38,18,10,10,50,44
+JEF United Chiba,38,19,4,15,67,48
+Tokushima Vortis,38,16,7,15,42,44
+Iwaki FC,38,15,9,14,53,41
+Blaublitz Akita,38,15,9,14,36,35
+Renofa Yamaguchi,38,15,8,15,43,44
+Roasso Kumamoto,38,13,7,18,53,62
+Fujieda MYFC,38,14,4,20,38,57
+Ventforet Kofu,38,12,9,17,54,57
+Mito HollyHock,38,11,11,16,39,51
+Oita Trinita,38,10,13,15,33,47
+Ehime FC,38,10,10,18,41,69
+Tochigi SC,38,7,13,18,33,57
+Kagoshima United,38,7,9,22,35,59
+Thespa Gunma,38,3,9,26,24,62`,
+JPN_2_24:`Machida Zelvia,42,26,9,7,79,35
+Júbilo Iwata,42,21,12,9,74,44
+Tokyo Verdy,42,21,12,9,57,31
+Shimizu S-Pulse,42,20,14,8,78,34
+Montedio Yamagata,42,21,4,17,64,54
+JEF United Chiba,42,19,10,13,61,53
+V-Varen Nagasaki,42,18,11,13,70,56
+Ventforet Kofu,42,18,10,14,60,50
+Oita Trinita,42,17,11,14,54,56
+Fagiano Okayama,42,13,19,10,49,49
+Thespa Gunma,42,14,15,13,44,44
+Fujieda MYFC,42,14,10,18,61,72
+Blaublitz Akita,42,12,15,15,37,44
+Roasso Kumamoto,42,13,10,19,52,53
+Tokushima Vortis,42,10,19,13,43,53
+Vegalta Sendai,42,12,12,18,48,61
+Mito HollyHock,42,11,14,17,49,66
+Iwaki FC,42,12,11,19,45,69
+Tochigi SC,42,10,14,18,39,47
+Renofa Yamaguchi,42,10,14,18,37,67
+Omiya Ardija,42,11,6,25,37,71
+Zweigen Kanazawa,42,9,8,25,41,70`,
+AUS_1_27:`Wellington Phoenix,7,6,0,1,18,6
+Western Sydney Wanderers,7,5,0,2,19,14
+Sydney FC,7,4,2,1,11,6
+Macarthur,8,4,2,2,12,9
+Brisbane Roar,7,4,2,1,7,6
+Melbourne City,6,4,0,2,9,7
+Auckland FC,7,2,2,3,10,14
+Perth Glory,8,2,1,5,9,9
+Melbourne Victory,5,1,2,2,6,7
+Central Coast Mariners,8,1,2,5,7,16
+Adelaide United,8,1,1,6,8,15
+Newcastle Jets,6,0,2,4,6,13`,
+AUS_1_26:`Newcastle Jets,26,15,3,8,55,39
+Adelaide United,26,12,7,7,46,36
+Auckland FC,26,11,9,6,42,29
+Melbourne Victory,26,11,7,8,44,33
+Sydney FC,26,11,6,9,33,25
+Melbourne City,26,10,8,8,33,33
+Macarthur,26,9,7,10,37,44
+Wellington Phoenix,26,9,6,11,36,48
+Central Coast Mariners,26,8,8,10,35,42
+Perth Glory,26,8,7,11,32,39
+Brisbane Roar,26,6,8,12,27,36
+Western Sydney Wanderers,26,5,6,15,27,43`,
+AUS_1_25:`Auckland FC,26,15,8,3,49,27
+Melbourne City,26,14,6,6,41,25
+Western United,26,14,5,7,55,37
+Western Sydney Wanderers,26,13,7,6,58,40
+Melbourne Victory,26,12,7,7,44,36
+Adelaide United,26,10,8,8,53,55
+Sydney FC,26,10,7,9,53,46
+Macarthur,26,9,6,11,50,45
+Newcastle Jets,26,8,6,12,43,44
+Central Coast Mariners,26,5,11,10,29,51
+Wellington Phoenix,26,6,6,14,27,43
+Brisbane Roar,26,5,6,15,32,51
+Perth Glory,26,4,5,17,22,56`,
+AUS_1_24:`Central Coast Mariners,27,17,4,6,49,27
+Wellington Phoenix,27,15,8,4,42,26
+Melbourne Victory,27,10,12,5,43,33
+Sydney FC,27,12,5,10,52,41
+Macarthur,27,11,8,8,45,48
+Melbourne City,27,11,6,10,50,38
+Western Sydney Wanderers,27,11,4,12,44,48
+Adelaide United,27,9,5,13,52,53
+Brisbane Roar,27,8,6,13,42,55
+Newcastle Jets,27,6,10,11,39,47
+Western United,27,7,5,15,36,55
+Perth Glory,27,5,7,15,46,69`,
+AUS_2_27:`APIA Leichhardt,30,21,5,4,66,35
+Sydney United 58,30,20,4,6,47,20
+Marconi Stallions,30,19,5,6,50,22
+Sutherland Sharks,30,14,4,12,46,38
+Manly United,30,12,8,10,39,35
+NWS Spirit,30,12,5,13,37,38
+SD Raiders,30,12,5,13,44,49
+Sydney FC Youth,30,11,8,11,38,43
+Rockdale Ilinden,30,12,4,14,46,44
+Western Sydney Wanderers Youth,30,11,5,14,55,49
+Wollongong Wolves,30,11,5,14,35,43
+St George City,30,10,7,13,30,46
+Blacktown City,30,9,8,13,43,46
+UNSW FC,30,9,5,16,38,49
+St George FC,30,8,3,19,28,55
+Sydney Olympic,30,6,5,19,32,62`,
+AUS_2_26:`NWS Spirit,30,20,6,4,67,30
+APIA Leichhardt,30,20,4,6,75,35
+Marconi Stallions,30,19,5,6,48,29
+Rockdale Ilinden,30,15,10,5,68,41
+Blacktown City,30,15,5,10,50,50
+Sydney United 58,30,14,7,9,41,39
+Sydney Olympic,30,12,7,11,50,38
+Wollongong Wolves,30,10,10,10,42,38
+St George City,30,10,7,13,37,42
+Sydney FC Youth,30,9,7,14,43,46
+Manly United,30,9,7,14,40,46
+St George FC,30,8,8,14,44,55
+Western Sydney Wanderers Youth,30,7,7,16,29,51
+Sutherland Sharks,30,7,5,18,28,53
+Central Coast Mariners Academy,30,5,8,17,29,62
+Mount Druitt Town Rangers,30,5,7,18,24,60`,
+AUS_2_25:`Rockdale Ilinden,30,23,3,4,76,40
+Marconi Stallions,30,21,2,7,70,35
+APIA Leichhardt,30,18,3,9,78,48
+Blacktown City,30,17,6,7,66,37
+St George City,30,16,3,11,46,40
+Sydney United 58,30,15,5,10,45,40
+Wollongong Wolves,30,13,5,12,55,41
+Sydney Olympic,30,13,3,14,51,42
+Western Sydney Wanderers Youth,30,12,2,16,62,68
+Manly United,30,10,5,15,33,50
+NWS Spirit,30,10,4,16,39,53
+St George FC,30,8,8,14,37,58
+Sutherland Sharks,30,7,8,15,32,49
+Sydney FC Youth,30,8,5,17,39,67
+Central Coast Mariners Academy,30,8,4,18,42,67
+Hills United,30,8,0,22,35,71`,
+AUS_2_24:`APIA Leichhardt,30,20,5,5,64,35
+Rockdale Ilinden,30,18,5,7,60,45
+Blacktown City,30,17,6,7,59,33
+Marconi Stallions,30,17,5,8,64,35
+St George City,30,14,9,7,62,40
+Sydney FC Youth,30,14,4,12,49,52
+Wollongong Wolves,30,11,10,9,57,43
+Manly United,30,12,6,12,41,43
+Sydney Olympic,30,10,9,11,51,53
+Sydney United 58,30,11,6,13,42,48
+NWS Spirit,30,11,6,13,40,53
+Central Coast Mariners Academy,30,9,6,15,42,57
+Western Sydney Wanderers Youth,30,8,7,15,52,61
+Sutherland Sharks,30,8,7,15,21,35
+Mount Druitt Town Rangers,30,6,5,19,31,61
+Macarthur Academy,30,3,6,21,24,65`,
+AUS_3_27:`Oakleigh Cannons,26,16,6,4,56,24
+Preston Lions,26,15,6,5,41,19
+Hume City,26,15,4,7,51,36
+Avondale,26,15,2,9,65,34
+South Melbourne,26,13,2,11,39,36
+Heidelberg United,26,11,7,8,42,34
+Dandenong City,26,11,6,9,35,31
+Caroline Springs George Cross,26,9,11,6,35,34
+St Albans Saints,26,9,7,10,36,43
+Melbourne City Youth,26,8,6,12,42,42
+Altona Magic,26,7,7,12,28,42
+Bentleigh Greens,26,6,6,14,27,51
+Green Gully,26,4,5,17,23,52
+Dandenong Thunder,26,4,3,19,23,65`,
+AUS_3_26:`Avondale,26,19,4,3,66,27
+Heidelberg United,26,17,6,3,55,25
+Dandenong Thunder,26,16,5,5,60,32
+Oakleigh Cannons,26,15,4,7,58,33
+Preston Lions,26,14,5,7,40,28
+Dandenong City,26,10,10,6,51,38
+Hume City,26,11,5,10,42,40
+Green Gully,26,8,7,11,39,42
+South Melbourne,26,7,7,12,29,46
+Altona Magic,26,7,6,13,28,38
+St Albans Saints,26,7,6,13,45,56
+Melbourne Victory Youth,26,5,3,18,36,60
+Port Melbourne,26,4,5,17,24,64
+Melbourne Knights,26,4,3,19,28,72`,
+AUS_3_25:`South Melbourne,26,19,3,4,53,20
+Avondale,26,16,6,4,65,29
+Oakleigh Cannons,26,16,5,5,53,28
+Heidelberg United,26,14,9,3,46,21
+Hume City,26,15,5,6,50,29
+Dandenong City,26,11,4,11,50,51
+Melbourne Knights,26,10,5,11,43,37
+Altona Magic,26,10,3,13,43,50
+Port Melbourne,26,9,6,11,41,52
+Dandenong Thunder,26,8,4,14,29,51
+St Albans Saints,26,8,1,17,30,54
+Green Gully,26,6,6,14,34,53
+Manningham United,26,5,3,18,42,72
+Moreland City,26,4,2,20,36,68`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};

@@ -69,6 +69,14 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Giappone e Australia: scelte, stime, semplificazioni
+- **Livello**: J1 e A-League medie ClubElo (1589 e 1426). J2 da tre club soli (le retrocesse): 40. Campionati regionali australiani **stimati**, senza fonte: 6 e 10, con le migliori a 21-26. Fattore campo e gol dai risultati di Wikipedia (due stagioni).
+- **Formule**: J1 e J2 vere (38 giornate; J2: due promosse, spareggi dal 3º al 6º posto, tre retrocesse). A-League `tregiri` invece di 26 giornate; niente finali: vince la prima. NPL `poule` e `seiotto` invece di 30 e 26 giornate.
+- **Campionati affiancati** (`pari` in `world.js`): finale regionale in gara unica, poi andata e ritorno con l'ultima di A-League; a parità resta su la A-League. La retrocessa va nel campionato lasciato libero, anche se è di un altro Stato (semplificazione). Auckland e Wellington non retrocedono (`FERME`). Le squadre B (`RISERVE`) non salgono. Dal basso ogni Stato riceve i suoi club (`VICTORIA`). Nelle prove la sfidante sale circa due volte su cinque, compresi i ritorni di chi era appena sceso.
+- **Blasone**: di J2 e NPL mancano stagioni intere: un club conta solo negli anni in cui la sua serie è nota e, in Australia, da quando compare.
+- **Coppe**: Coppa dell'Imperatore e Australia Cup con 32 squadre (prima serie e le più forti delle altre). I posti nelle due coppe asiatiche restano quelli di prima, ora dalla classifica.
+- Colori, `SOTTO`, forma e scossa stimati. Mancano J2 2020 e 2021, NPL NSW prima del 2023 (salvo il 2010) e parecchie stagioni di Victoria.
+
 ## Cipro e Ucraina: scelte, stime, semplificazioni
 - **Livello** (`ELO_CIMA`): media ClubElo delle prime otto. Medie di lega: 40 e 42. Fattore campo e gol dalle partite di Wikipedia delle ultime due stagioni (in Ucraina si gioca spesso in campo neutro: 1,11).
 - **Formule**: Cipro `seiotto` (vera: 26, poi gruppi da 6 e 8), tre retrocesse. Ucraina `poule` (vera: 30 giornate), due retrocesse e la 14ª allo spareggio (vera: anche la 13ª).
