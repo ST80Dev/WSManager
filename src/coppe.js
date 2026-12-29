@@ -407,7 +407,7 @@ function fine(W,LEGHE){
 }
 /* salvataggi di quando un paese aveva solo club esteri: ora le stesse squadre, con lo stesso nome, stanno nelle leghe simulate */
 function aggiorna(W){if(W.eu)recupera(W);
-  if(W.eu&&W.eu.est)Object.keys(W.eu.est).forEach(function(c){if(SIM[c]&&!D.est[c])delete W.eu.est[c]})}
+  if(W.eu&&W.eu.est)Object.keys(W.eu.est).forEach(function(c){if(!D.est[c])delete W.eu.est[c]})}
 function poi(W,A){if(!A)return;forma(W);avvia(W,A);Naz.poi(W,A.cn);Ct.poi(W,A.ct)}
 
 /* ---- controllo dei dati letti da file ---- */
