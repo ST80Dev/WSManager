@@ -1,9 +1,9 @@
 # Giovani promesse aggiunte su richiesta dell'utente (29 dicembre 2026), in più rispetto alla rosa: squadra|nome|naz|nato|ruolo|2° ruolo|lati|8 caratteristiche. Se la squadra ha la rosa vera gioco.js li mette lì, altrimenti entrano nella rosa inventata (Campo.nuova). Caratteristiche stimate.
-Real Madrid|Jesús Fortea|ESP|2007-03-26|D||D|1 12 13 13 8 16 12 12
+Real Madrid|Jesús Fortea|ESP|2007-03-26|D||D|1 13 13 13 8 16 13 12
 Paris Saint-Germain|David Boly|FRA|2009-01-22|D||D|1 12 11 12 7 16 13 11
 Valencia|Raúl Jiménez|ESP|2006-02-16|P|||14 12 11 1 1 1 13 13
 Braga|Romário Cunha|POR|2008-03-21|P|||13 11 11 1 1 1 12 11
-Wigan Athletic|Reggie Walsh|ENG|2008-10-20|C||C|1 12 15 15 10 12 11 13
+Wigan Athletic|Reggie Walsh|ENG|2008-10-20|C||C|1 13 16 16 10 13 12 13
 Swansea City|Jeremy Monga|ENG|2009-07-10|A||SC|1 5 12 15 12 17 11 11
-Avellino|Tommaso Martinelli|ITA|2006-01-06|P|||14 12 12 1 1 1 13 12
+Avellino|Tommaso Martinelli|ITA|2006-01-06|P|||15 12 12 1 1 1 13 12
 Montpellier|Laciné Megnan-Pavé|FRA|2010-03-07|A||C|1 4 10 13 14 15 13 12

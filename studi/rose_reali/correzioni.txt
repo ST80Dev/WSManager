@@ -229,7 +229,6 @@ Al-Hilal|Ollie Watkins|1 8 14 15 17 18 17 16
 Paris Saint-Germain|Khvicha Kvaratskhelia|1 11 17 20 16 18 14 17
 RB Leipzig|Antonio Nusa|1 8 13 19 18 18 11 13
 Milan|Christian Pulisic|1 8 17 17 18 18 11 13
-Real Madrid|Yan Diomande|1 9 14 20 14 20 14 13
 Brighton & Hove Albion|Ferdi Kadıoğlu|1 17 15 16 11 18 14 12
 Juventus|Kenan Yıldız|1 8 17 20 16 15 12 15
 Bayern München|Kim Min-jae|1 19 9 10 7 16 16 12
@@ -395,3 +394,13 @@ Lecce|Tiago Gabriel|1 16 12 10 7 13 17 14
 Monza|Patrick Cutrone|1 7 12 13 13 15 14 15
 Monza|Dany Mota|1 7 12 11 14 16 13 14
 Monza|Michael Folorunsho|1 15 13 12 15 14 18 14
+Ajax|Abdellah Ouazane|1 12 14 18 12 17 12 10
+AZ|Elijah Dijkstra|1 13 12 10 6 16 14 11
+Chelsea|Jorrel Hato|1 17 16 14 7 15 14 12
+Chelsea|Mahdi Nicoll-Jazuli|1 14 13 17 12 16 13 11
+Cruzeiro|Zé Lucas|1 17 17 16 9 13 14 13
+Cruzeiro|Kauã Moraes Silva|1 15 11 13 9 17 14 12
+Borussia Mönchengladbach|Wael Mohya|1 10 17 19 15 17 8 11
+Real Madrid|Yan Diomande|1 9 15 20 15 20 14 13
+São Paulo|Ryan Francisco|1 5 11 15 17 16 14 10
+Tottenham Hotspur|Luca Williams-Barnett|1 10 19 17 16 17 9 10
