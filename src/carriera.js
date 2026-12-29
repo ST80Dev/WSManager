@@ -41,8 +41,8 @@ function obiettivo(W,LEGHE,n,sal,all){
   var q=trova(W,n),L=LEGHE[q.id],d=piazzamenti(W,LEGHE,q.id,q.i),T=W.leghe[q.id].teams,big=!!all&&T.filter(function(t){return E.forza(t)>E.forza(T[q.i])}).length<Math.max(1,Math.round(.15*T.length)),o=traguardi(L,World.REGOLE[q.id],d.length,big,Coppe.zone(W,q.id,L)),g=Manager.progetto(W,LEGHE,n,sal),min=big?Manager.PROG[g.k="alto"].p:Manager.PROG[g.k].p,i;
   function pr(p){var s=0;for(var k=0;k<p;k++)s+=d[k];return s}
   for(i=0;i<o.length;i++)if(pr(o[i].p)>=min||(o[i].salvezza&&pr(o[i].p)>=(W.leghe[q.id].played&&!W.fine?.08:.2)))break;
-  if(i===o.length)i--;
-  return {pos:o[i].p,testo:o[i].t,dist:d,prog:g};
+  if(i===o.length)i--;var x={pos:o[i].p,testo:o[i].t,dist:d,prog:g};if(big)x.pn=obiettivo(W,LEGHE,n,sal).pos;
+  return x;
 }
 /* chi = {nome, naz} del manager, facoltativo */
 function scegli(W,LEGHE,n,chi){
@@ -251,12 +251,12 @@ function lascia(W,LEGHE,come){
 }
 function verifica(W,LEGHE){
   if(W.fine||Manager.settimana(W,LEGHE)!=="via")return;
-  var M=W.mio,x=lascia(W,LEGHE,"es"),s=M.storia[M.storia.length-1];Manager.cacciato(W,s);s.f=Math.round(M.man.fama);M.eso={n:M.n,pos:x.p,off:Manager.ripieghi(W,LEGHE,true)};M.man.off=[];
+  var M=W.mio,x=lascia(W,LEGHE,"es"),s=M.storia[M.storia.length-1];Manager.cacciato(W,s);Manager.strascico(W,LEGHE,s);s.f=Math.round(M.man.fama);M.eso={n:M.n,pos:x.p,off:Manager.ripieghi(W,LEGHE,true)};M.man.off=[];
 }
 /* passa subito al club n, dopo un esonero o accettando un'offerta */
 function accetta(W,LEGHE,n){
   var M=W.mio,A=M&&M.man;if(!A||W.live||W.fine||(M.eso?M.eso.off:A.off).indexOf(n)<0)return false;
-  if(!M.eso)lascia(W,LEGHE,"via");
+  if(!M.eso){lascia(W,LEGHE,"via");Manager.strascico(W,LEGHE,M.storia[M.storia.length-1])}
   Campo.imposta(W,M.n,null);A.no.push(M.n);delete M.eso;delete M.nov;M.n=n;M.fid=FID_NUOVA;Campo.cambiata(W);
   A.da=A.v=W.sett;A.ult=0;A.viva=0;Manager.rifai(W);A.ver=[];A.off=[];A.gia=[];A.gia=cammini(W).filter(function(x){return x&&x.v&&x.t==="FI"}).map(function(x){return x.c});
   M.ob=obiettivo(W,LEGHE,n,undefined,Direttore.si(W));Finanze.deposita(W);M.fin=null;Finanze.assicura(W,LEGHE);Direttore.settimana(W,LEGHE);return true;
@@ -277,11 +277,12 @@ function giudizio(W,LEGHE){
   var via=scende&&W.leghe[q.id].teams.length&&!sotto(q.id),es=fid<FID_MIN;
   M.storia.push({anno:W.anno,n:M.n,id:q.id,pos:p+1,pt:tab[p].pt,ob:M.ob.testo,ok:ok,ge:Direttore.si(W)?1:0,es:es,camp:vince,sale:sale,da:M.man?M.man.da:0,eu:breve(eu),cn:breve(cn)});
   M.fine={pos:p+1,pt:tab[p].pt,ok:ok,sale:sale,scende:scende,camp:vince,delta:fid-M.fid,eu:breve(eu),cn:breve(cn),es:es,via:!!via,off:[],scelta:null};M.fid=fid;
-  Finanze.chiudi(W,LEGHE,M.fine,peggio);if(M.fin&&M.fin.sr>=Finanze.ROSSI&&!Direttore.si(W)){es=true;M.fine.es=true;M.fine.fal=1;M.storia[M.storia.length-1].es=true} /* terza stagione di fila chiusa in rosso */
+  Finanze.chiudi(W,LEGHE,M.fine,peggio);var rosso=Manager.chiusura(W,LEGHE,ok); /* i conti entrano nella fiducia, solo in modalità Manager */
+  if(rosso){var f0=fid;fid=Math.max(0,fid-rosso);M.fine.delta+=fid-f0;M.fine.con=f0-fid;M.fid=fid;if(fid<FID_MIN&&!es){es=true;M.fine.es=true;M.fine.fal=1;M.storia[M.storia.length-1].es=true}}
   Affari.bilancioVoglia(W,M.fine,sotto(q.id));
   if(!M.man)M.man=Manager.nuovo(W,M.n);
   Manager.bilancio(W,LEGHE,att,M.fine);M.man.off=[];M.storia[M.storia.length-1].f=Math.round(M.man.fama);
-  M.fine.off=es||via?Manager.ripieghi(W,LEGHE,false):Manager.estate(W,peggio,ok);
+  M.fine.off=es||via?Manager.ripieghi(W,LEGHE,false):Manager.estate(W,peggio,ok,LEGHE);
 }
 function sotto(id){for(var p in World.PIRAMIDI){var s=World.PIRAMIDI[p].serie,i=s.indexOf(id);if(i>=0)return s[i+1]||""}}
 function deveScegliere(W){var f=W.mio&&W.mio.fine;return !!(W.mio&&W.mio.eso||f&&(f.es||f.via)&&!f.scelta)}
@@ -301,9 +302,10 @@ var RICORDI=600;
 function ricordi(W){return (W.mio.sco||[]).concat(Agenda.partite(W,W.mio.n).filter(function(x){return x.fatta}).map(function(x){return [W.anno,x.h,x.a,x.gh,x.ga,x.eu?x.eu.c:x.id]})).slice(-RICORDI)}
 function prossima(W,LEGHE){
   if(!W.fine||deveScegliere(W))return false;
+  if(W.mio&&W.mio.fine&&W.mio.fine.scelta&&W.mio.fine.scelta!==W.mio.n)Manager.strascico(W,LEGHE,W.mio.storia[W.mio.storia.length-1]);
   Campo.estate(W);var M=W.mio,pro=M&&M.fine?promessa(W,LEGHE,M.fine.scelta||M.n):null;var el=M?Elo.chiudi(W,LEGHE):null,sco=M?ricordi(W):null;if(!World.prossima(W,LEGHE))return false;if(M)M.sco=sco;
   var mosse=Campo.annata(W,LEGHE);if(el)Elo.apri(W,el);
-  if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;var A=M.man;A.da=A.v=A.ult=0;A.ver=[];A.off=[];A.no=[];A.gia=[];M.ob=obiettivo(W,LEGHE,M.n);M.ob.pos=pro.pos;M.ob.testo=pro.testo;M.ob.prog=pro.prog;Finanze.annata(W,LEGHE);if(pro.cassa!==undefined){M.fin.cassa+=pro.cassa-M.fin.ap;M.fin.ap=pro.cassa}Affari.annata(W,mosse,LEGHE);Direttore.settimana(W,LEGHE)}
+  if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;var A=M.man;A.da=A.v=A.ult=0;A.ver=[];A.off=[];A.no=[];A.gia=[];M.ob=obiettivo(W,LEGHE,M.n);M.ob.pn=M.ob.pos;M.ob.pos=pro.pos;M.ob.testo=pro.testo;M.ob.prog=pro.prog;Finanze.annata(W,LEGHE);if(pro.cassa!==undefined){M.fin.cassa+=pro.cassa-M.fin.ap;M.fin.ap=pro.cassa}Affari.annata(W,mosse,LEGHE);Direttore.settimana(W,LEGHE)}
   Finanze.crescita(W,LEGHE);return true;
 }
 

@@ -4381,6 +4381,7 @@ function prel(c){return c==="C4"?PREL/2:PREL} /* premio per un preliminare super
 var VOCI=[["tv","Diritti TV"],["spo","Sponsor e proprietà"],["big","Biglietti e suite"],["neg","Negozi e bar"],["pre","Premi"],["sti","Stipendi"],["ges","Costi di gestione"],["oss","Osservatori"],["man","Manutenzione dello stadio"],["ces","Cessioni"],["acq","Acquisti"],["lav","Lavori allo stadio"],["cap","Apporto della proprietà"],["pst","Prestito ricevuto"],["rat","Rate e rimborsi"]];
 function lim(x,a,b){return x<a?a:x>b?b:x}
 function log(x,X,Y){var n=X.length-1,i=0;if(x<=X[0])return Y[0];if(x>=X[n])return Y[n];while(x>X[i+1])i++;return Y[i]*Math.pow(Y[i+1]/Y[i],(x-X[i])/(X[i+1]-X[i]))}
+var LG=null; /* i campionati, tenuti da assicura: servono a chi chiede il budget senza averli */
 function squadra(W){var q=World&&Agenda.trova(W,W.mio.n);return q&&{id:q.id,t:W.leghe[q.id].teams[q.i]}}
 function blas(t){return t.blas===undefined?E.forza(t):t.blas}
 function p3(L){return log(L.level,LIV,P3)}
@@ -4404,8 +4405,14 @@ var ETAX=[19,21,23,25,27,29,32,34,36,38],ETAY=[.75,.81,.86,.92,.98,1.05,1.05,.94
 /* oltre i 32 anni i più forti (campione in mercato.js: per intero da 80 in su) non calano, anzi chiedono un po' di più (chiesto dall'utente). v = bravura come la vede l'utente, se il giocatore è di altri */
 var ANZX=[32,35],ANZY=[1.05,1.13];
 function eta(g,v){if(g.eta===undefined)return 1;var e=g.r==="P"?g.eta-3:g.eta,x=log(e,ETAX,ETAY);return e<=32?x:x+(log(e,ANZX,ANZY)-x)*mercato().campione(v===undefined?g.v:v)}
-/* per sola bravura */
-function stipendio(g,L,sce){var x=paga(mercato().base(g.v));if(!sce)return x;var t=paga(mercato().base(LEV(L)));return sce===2?Math.max(x,Math.min(AUMENTO*x,t)):Math.max(.6*x,Math.min(x,1.5*t))}
+/* ---- contratti (dell'utente, 29 dicembre 2026) ---- F.con = {id giocatore: euro l'anno per la sua bravura quando è stato firmato}. Si rivedono solo in estate, di RINNOVO[1] al massimo in su e RINNOVO[0] in giù: chi cresce a metà stagione non costa di più fino a luglio */
+var RINNOVO=[.8,1.25];
+function firma(W,estate){
+  var F=W.mio.fin,R=W.rose&&W.rose[W.mio.n],c=F.con||{},o={};if(!R)return;
+  R.g.forEach(function(g){var x=paga(mercato().base(g.v)),y=c[g.id];o[g.id]=Math.round(y===undefined?x:estate?lim(x,RINNOVO[0]*y,RINNOVO[1]*y):y)});F.con=o;
+}
+/* per sola bravura; k = contratto già firmato */
+function stipendio(g,L,sce,k){var x=k===undefined?paga(mercato().base(g.v)):k;if(!sce)return x;var t=paga(mercato().base(LEV(L)));return sce===2?Math.max(x,Math.min(AUMENTO*x,t)):Math.max(.6*x,Math.min(x,1.5*t))}
 var AUMENTO=1.2;
 function LEV(L){return ROSA().LIV(L.level)}
 function MAN(){return Manager}
@@ -4415,8 +4422,8 @@ function ROSA(){return Rosa}
 var GERARCHIA=[[3,1.45],[11,1.2],[16,.75],[20,.4],[99,.2]];
 /* bravura = 1: senza l'età, serve a ricavare lo stipendio di un nuovo arrivo (ingaggio in affari.js) */
 function stipendi(W,LEGHE,bravura){
-  var R=W.rose&&W.rose[W.mio.n],q=squadra(W);if(!R)return 0;
-  return R.g.map(function(g){return [stipendio(g,LEGHE[q.id],W.mio.fin&&W.mio.fin.sce),bravura?1:eta(g)]}).sort(function(a,b){return b[0]-a[0]}).reduce(function(s,x,i){var k=0;while(i>=GERARCHIA[k][0])k++;return s+x[0]*x[1]*GERARCHIA[k][1]},0);
+  var R=W.rose&&W.rose[W.mio.n],q=squadra(W),c=W.mio.fin&&W.mio.fin.con||{};if(!R)return 0;
+  return R.g.map(function(g){return [stipendio(g,LEGHE[q.id],W.mio.fin&&W.mio.fin.sce,c[g.id]),bravura?1:eta(g)]}).sort(function(a,b){return b[0]-a[0]}).reduce(function(s,x,i){var k=0;while(i>=GERARCHIA[k][0])k++;return s+x[0]*x[1]*GERARCHIA[k][1]},0);
 }
 /* costi di gestione: fissi dal livello della lega (GEST), poi più alti per i club sopra la media di una lega medio-alta (personale, trasferte, organizzazione). Conta il più alto tra forza e blasone: chi cresce spende di più, non solo chi è grande da sempre */
 var GRANDE=.05,GMAX=2.6;
@@ -4584,7 +4591,8 @@ function lavori(W,k){
 }
 /* modalità Allenatore: lavori e prezzi li decide solo il club (direttore.js, club = 1), prestiti mai */
 function bloccato(W,club){return !club&&!!(W.mio.man&&W.mio.man.gest==="all")}
-function costruisci(W,k,v,club){if(bloccato(W,club))return false;var F=W.mio.fin,x=lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no)return false;muovi(F,"lav",-x.c);F.lav.push({k:k,v:v,q:x.q,r:x.w});return true}
+/* club = 1: lo decide la società in modalità Allenatore; 2: lavoro obbligatorio, si fa anche senza soldi in cassa */
+function costruisci(W,k,v,club){if(bloccato(W,club))return false;var F=W.mio.fin,x=lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no&&!(club===2&&x.no==="Cassa insufficiente"))return false;muovi(F,"lav",-x.c);F.lav.push({k:k,v:v,q:x.q,r:x.w});return true}
 function finito(F,x){if(x.k==="x"){F.x[x.v]+=x.q;return}var P=pol(F);fatto(F,x.k,x.v,x.q);if(!P&&pol(F))F.pr.p=Math.max(1,Math.round(FASCE.p.q/FASCE.t.q/RESTO*F.pr.t))}
 function prezzo(W,b,p,club){if(FASCE[b]&&!bloccato(W,club))W.mio.fin.pr[b]=lim(Math.round(p),1,2000)}
 
@@ -4598,7 +4606,8 @@ var RATE=[15,25,35];
 function alto(L){return lim((L.level-35)/25,0,1)}
 function subito(L){return .7-.1*alto(L)}
 /* rendimento rispetto all'obiettivo: 1 = centrato, fino a 1,25 se si fa molto meglio, 0 un quarto di classifica più giù */
-function merito(W,p,n){var o=W.mio.ob;return o&&o.pos?lim(1-(p-o.pos)/Math.max(2,n/4)*(p>o.pos?1:.25),0,1.25):1}
+/* pn = obiettivo normale: in modalità Allenatore ai club più forti se ne chiede uno più alto, che non deve costare soldi */
+function merito(W,p,n){var o=W.mio.ob,z=o&&(o.pn||o.pos);return z?lim(1-(p-z)/Math.max(2,n/4)*(p>z?1:.25),0,1.25):1}
 function rata(L,F,m){return (1-subito(L))/4*sponsor(F)*(1-.75*alto(L)*(1-m))}
 function ora(W,LEGHE){var q=squadra(W),x;if(W.leghe[q.id].played<5)return 1;x=posto(W,LEGHE);return merito(W,x.p,x.n)}
 function preso(F,v){return (F.mov[v]||0)+(F.gia&&F.gia[v]||0)}
@@ -4609,11 +4618,16 @@ function finale(W,LEGHE){var F=W.mio.fin,o,s;if(W.fine)return F.cassa;o=stimaAnn
 function margine(W,LEGHE){var x=finale(W,LEGHE);return x>0?Math.min(x,Math.max(0,W.mio.fin.cassa)):x}
 /* prezzo di un giocatore che migliora il club n: 2 punti sopra la media dei suoi undici più forti */
 function colpo(W,n){var R=W.rose&&W.rose[n],v;if(!R)return 0;v=R.g.map(function(g){return g.v}).sort(function(a,b){return b-a}).slice(0,11);return mercato().base(v.reduce(function(a,b){return a+b},0)/v.length+2)}
-/* quanto la società lascia spendere per comprare in una stagione (deciso dall'utente, 24 dicembre 2026): dai conti al massimo QUOTA_ACQ del prezzo di un giocatore che migliora la squadra, più tutto quello che si incassa vendendo. La cassa non ha limiti: il resto serve per stadio, stipendi e prestiti.
-   In modalità Allenatore decide il club e il limite non c'è */
-var QUOTA_ACQ=.4;
-function autorizzato(W){var M=W.mio,m=M.fin.mov;return Math.max(0,Math.round(QUOTA_ACQ*colpo(W,M.n)+(m.ces||0)+(m.acq||0)))}
-function tetto(W){return bloccato(W)?Infinity:autorizzato(W)}
+/* un solo budget per il mercato (dell'utente, 29 dicembre 2026): il margine, cioè riserva più utile stimato, cessioni comprese. In modalità Allenatore decide il club (direttore.js) */
+function tetto(W){return bloccato(W)?Infinity:Math.max(0,margine(W,LG))}
+/* ---- che cosa pensa la società dei conti ---- {k: 0 soddisfatta, 1 prudente, 2 preoccupata, 3 sfiducia, t: perché}. Conta come si chiuderà la stagione, in quote degli stipendi, e quante di fila si sono già chiuse in rosso (F.sr). A stagione finita F.sr la comprende già */
+var UMORE=["Soddisfatta","Prudente","Preoccupata","Sfiducia"];
+function societa(W,LEGHE){
+  var F=W.mio.fin,q=finale(W,LEGHE)/Math.max(1,stipendi(W,LEGHE)),r=(F.sr||0)-(W.fine&&F.cassa<0?1:0);
+  if(q<0&&r>=2)return {k:3,t:"Sarebbe la terza stagione di fila in rosso."};if(q<-.3)return {k:3,t:"Il rosso previsto è troppo grande per il club."};
+  if(q<0&&r)return {k:2,t:"Sarebbe la seconda stagione di fila in rosso."};if(q<-.1)return {k:2,t:"La stagione è avviata a un forte rosso."};
+  return q<0?{k:1,t:"La stagione è avviata a un piccolo rosso."}:r?{k:1,t:"L'ultima stagione era in rosso, ora i conti tornano."}:{k:0,t:"La stagione è avviata a chiudersi in attivo."};
+}
 /* conto di un anno normale con i giocatori e i prezzi di oggi, voce per voce, senza coppe */
 function annoTipo(W,LEGHE){
   var q=squadra(W),L=LEGHE[q.id],F=W.mio.fin,g=gara(F,L,1),n=W.leghe[q.id].cal.length/2,x=posto(W,LEGHE);if(affitto(W,LEGHE,{}))g={big:0,neg:0,tot:0};
@@ -4641,9 +4655,9 @@ function prestito(W,LEGHE,x,n){if(bloccato(W))return false;var F=W.mio.fin;x=Mat
 function residuo(F){var p=F.pre;return !p?0:p.c?Math.ceil(p.c*p.n/p.t):p.r*p.n}
 function estingui(W){if(bloccato(W))return false;var F=W.mio.fin,x=residuo(F);if(!x||F.cassa<x)return false;muovi(F,"rat",-x);F.pre=null;return true}
 
-/* si può andare sotto zero durante l'anno: conta come si chiude. Dopo una chiusura in rosso la proprietà mette fino a CAPIT degli stipendi; alla ROSSI-esima di fila il club ti esonera (F.sr) */
-var CAPIT=.1,ROSSI=3;
-var UTILE=.05,PROP=.12,TIRO=[.05,.02]; /* UTILE = risultato tipico di un anno normale in quote degli stipendi, PROP = quanto può spostarsi in su o in giù (24 dicembre 2026: l'utente non vuole un gioco sempre in perdita); quanto lo sponsor si avvicina ogni anno a quello di campionato e blasone, in su e in giù: in giù piano, gli sponsor non scappano di colpo */
+/* si può andare sotto zero durante l'anno: conta come si chiude. Dopo una chiusura in rosso la proprietà mette fino a CAPIT degli stipendi, nelle due modalità; il resto del debito passa all'anno dopo. F.sr = chiusure in rosso di fila */
+var CAPIT=.1;
+var UTILE=.08,PROP=.06; /* UTILE = risultato tipico di un anno normale in quote degli stipendi, PROP = quanto può spostarsi in su o in giù (24 dicembre 2026: l'utente non vuole un gioco sempre in perdita) */
 /* riserva di partenza in "colpi" [club in pari, quanto pesa la salute, massimo]. Nella prima stagione è la metà: i soldi dell'estate sono già nella rosa vera */
 function quota(W){return W.anno?[.55,.8,1.4]:[.28,.4,.7]}
 var PARI=.15;
@@ -4674,14 +4688,15 @@ function crescita(W,LEGHE){
   for(var k in W.leghe)W.leghe[k].teams.forEach(function(t){uno(t,LEGHE[k])});
   if(W.eu&&W.eu.est)for(k in W.eu.est)W.eu.est[k].forEach(function(t){uno(t,null)});
 }
-function nuovo(W,LEGHE){
+/* mon = stipendi che la proprietà sostiene, al posto di quelli di oggi, e tp = posto per i diritti TV (sostegno) */
+function nuovo(W,LEGHE,mon,tp){
   var q=squadra(W),L=LEGHE[q.id],r=World.gen(W,"stadio",W.mio.n),V=capienza(W,W.mio.n),sv=W.sta&&W.sta.v[W.mio.n],T=log(blas(q.t),BX,BY),I;T=Math.round(V?Math.pow(T,.75)*Math.pow(V,.25):T);I=sv?JSON.parse(JSON.stringify(sv)):impianto(V||T*(.8+.3*r()));
-  var F=W.mio.fin={ver:2,n:W.mio.n,s:W.sett,da:W.sett,cassa:0,T:T,f:0,l:I.l,x:I.x,pr:{},lav:[],pre:null,spb:0,sce:0,mov:{},prec:null,ult:null,ap:0,der:1,ng:0,tp:posto(W,LEGHE)};listino(W,LEGHE);dota(F,W.sta&&W.sta.c[W.mio.n]&&!sv?livello(L,q.t):L);if(sv){["rif0","fam","rif"].forEach(function(k){if(I[k]!==undefined)F[k]=I[k]})}else{aspetto(F,W.mio.n,L);if(F.fam&&W.sta&&W.sta.c[F.n]){var o=vero(F.n);if(o)F.rif=aspetto({l:impianto(o[1]).l,x:{}},F.n,L).rif}} /* stadio famoso ampliato: il disegno mostra che cosa si è aggiunto a quello vero */
+  var F=W.mio.fin={ver:2,n:W.mio.n,s:W.sett,da:W.sett,cassa:0,T:T,f:0,l:I.l,x:I.x,pr:{},lav:[],pre:null,spb:0,sce:0,mov:{},prec:null,ult:null,ap:0,der:1,ng:0,tp:tp||posto(W,LEGHE)};listino(W,LEGHE);dota(F,W.sta&&W.sta.c[W.mio.n]&&!sv?livello(L,q.t):L);if(sv){["rif0","fam","rif"].forEach(function(k){if(I[k]!==undefined)F[k]=I[k]})}else{aspetto(F,W.mio.n,L);if(F.fam&&W.sta&&W.sta.c[F.n]){var o=vero(F.n);if(o)F.rif=aspetto({l:impianto(o[1]).l,x:{}},F.n,L).rif}} /* stadio famoso ampliato: il disegno mostra che cosa si è aggiunto a quello vero */
   F.er=Math.round(Math.max(0,posti(F)-1.2*T));var A=fasce(F,1);ORF.forEach(function(b){F.pr[b]=Math.max(1,Math.round(giusto(F,L,b,A)))});
-  /* sponsor: secondo campionato e blasone (mercatoSpo). u = utile o perdita di un anno normale, in quote degli stipendi: la proprietà attenua gli estremi, il segno resta quello del club (rosa cara per il suo blasone = rosso). L'utile resta sotto i tre quarti degli incassi dello stadio: senza spettatori si chiude in rosso (chiesto dall'utente) */
-  var a=annoTipo(W,LEGHE),x=posto(W,LEGHE),w=-a.sti,sal=MAN().salute(W,W.mio.n),eu=!inEuropa(W)?0:L.level>70&&x.p<=4?8e6:L.level>55?4e6:0;
-  var al=-gestBase(L)+a.man+a.tv+a.big+a.neg+a.pre+eu,tb=1+.03*F.x.tab,u=Math.min(.66*(a.big+a.neg)/w,UTILE+PROP*Math.tanh((mercatoSpo(L,q.t)*tb+al-w)/w/.35));
-  F.spb=Math.round(Math.max(.12*w,(1+u)*w-al)/tb);
+  /* sponsor: secondo campionato e blasone (mercatoSpo). u = utile o di un anno normale, in quote degli stipendi: la proprietà copre la rosa di partenza, chi ha una rosa cara per il suo blasone parte in pari. L'utile resta sotto i tre quarti degli incassi dello stadio: senza spettatori si chiude in rosso (chiesto dall'utente) */
+  var a=annoTipo(W,LEGHE),x=posto(W,LEGHE),w=mon||-a.sti,sal=MAN().salute(W,W.mio.n),eu=!inEuropa(W)?0:L.level>70&&x.p<=4?8e6:L.level>55?4e6:0;
+  var al=a.ges+a.man+a.tv+a.big+a.neg+a.pre+eu,tb=1+.03*F.x.tab,u=Math.min(.66*(a.big+a.neg)/w,UTILE+PROP*Math.tanh((mercatoSpo(L,q.t)*tb+al-w)/w/.35));
+  F.spb=Math.round(Math.max(.12*w,(1+u)*w-al)/tb);if(mon)return F;F.mon=Math.round(w);firma(W);
   /* riserva: l'avanzo dell'anno prima, secondo i conti del club: in salute circa un giocatore che migliora la squadra, in pari mezzo, in difficoltà quasi nulla */
   var Q=quota(W);F.cassa=Math.round(lim(Q[0]+Q[1]*sal,0,Q[2])*colpo(W,W.mio.n));F.ap=F.cassa;
   if(!F.s)anticipo(W,LEGHE);else{var u=F.s/World.SETT;F.gia={spo:Math.round(subito(L)*sponsor(F)+RATE.filter(function(s){return s<=F.s}).length*rata(L,F,1)),tv:Math.round(a.tv)};F.cassa+=Math.round(F.gia.spo-sponsor(F)*u+F.gia.tv-a.tv*u);F.ap=F.cassa}
@@ -4694,7 +4709,7 @@ function sagoma(N,L,n){var I=impianto(N),F={l:I.l,x:I.x,lav:[],pr:{},T:N};dota(F
 /* finanze che l'utente troverebbe arrivando adesso nel club n. Non modifica nulla */
 function stima(W,LEGHE,n){var V={};for(var k in W)V[k]=W[k];V.mio={n:n};return nuovo(V,LEGHE)}
 function assicura(W,LEGHE){
-  if(!W.mio||!squadra(W))return;stadi(W);var V=W.mio.fin;if(V&&V.ver===2&&V.n===W.mio.n&&V.x.luc){V.x.tet=V.x.tet||0;if(!V.kp||!V.kc)listino(W,LEGHE);if(V.pr.p===undefined)V.pr.p=Math.max(1,Math.round(FASCE.p.q/FASCE.t.q/RESTO*V.pr.t));return}nuovo(W,LEGHE);
+  LG=LEGHE;if(!W.mio||!squadra(W))return;stadi(W);var V=W.mio.fin,F0=V;if(V&&V.ver===2&&V.n===W.mio.n&&V.x.luc){V.x.tet=V.x.tet||0;if(!V.kp||!V.kc)listino(W,LEGHE);if(V.pr.p===undefined)V.pr.p=Math.max(1,Math.round(FASCE.p.q/FASCE.t.q/RESTO*V.pr.t));if(!F0.mon){firma(W);F0.mon=Math.round(stipendi(W,LEGHE))}return}nuovo(W,LEGHE);
   if(V&&V.ver!==2&&V.n===W.mio.n){var F=W.mio.fin;["cassa","T","lav","er","ap"].forEach(function(k){if(V[k]!==undefined)F[k]=V[k]})} /* prima versione: restano cassa, stadio e tifosi */
 }
 /* richiamo della partita x: avversaria forte o coppa europea portano più gente, un momento buono anche */
@@ -4708,7 +4723,7 @@ function pubblico(W,LEGHE,x,fissa){
 function aperti(p){return ORF.reduce(function(a,b){return a+(p[b]||0)},0)}
 /* conta le settimane passate dall'ultima volta: quota, gestione, rata, lavori, gare in casa e premi di coppa */
 function aggiorna(W,LEGHE){
-  if(!W.mio||!squadra(W))return;assicura(W,LEGHE);var F=W.mio.fin;if(F.s>=W.sett)return;
+  if(!W.mio||!squadra(W))return;assicura(W,LEGHE);var F=W.mio.fin;if(F.s>=W.sett)return;firma(W);
   var q=squadra(W),L=LEGHE[q.id],P=Agenda.partite(W,W.mio.n).filter(function(x){return x.fatta});
   while(F.s<W.sett){var s=++F.s;
     if(RATE.indexOf(s)>=0)muovi(F,"spo",rata(L,F,ora(W,LEGHE)));
@@ -4737,8 +4752,6 @@ function coppa(F,x,P,L){
 }
 function quotaPremio(p,n){return p===1?1:p===2?.7:p===3?.5:p===4?.4:p<=n/2?.2:0}
 /* niente doppio malus (chiesto dall'utente): dove le rate dipendono dalla classifica una cattiva stagione non abbassa anche lo sponsor dell'anno dopo; il calo, fino all'8%, resta solo dove le rate sono fisse */
-/* crescita dello sponsor per i risultati: al massimo +5% l'anno fino al valore di campionato e blasone (m), poi sempre meno, nulla dal 25% in più. Vincere sempre un campionato piccolo non arricchisce all'infinito */
-function cresce(F,m,x){return x>0?.5*x*lim(1-(F.spb/m-1)/.25,0,1):x}
 /* fine stagione: premi di classifica e di coppa nazionale, tifosi. fine = W.mio.fine, meglio = quota di stagioni in cui sarebbe andata peggio */
 function chiudi(W,LEGHE,fine,meglio){
   aggiorna(W,LEGHE);var F=W.mio.fin,q=squadra(W);if(!F||!q)return;
@@ -4746,12 +4759,19 @@ function chiudi(W,LEGHE,fine,meglio){
   var x=fine.camp?1:quotaPremio(p,n);if(fine.sale)x=Math.max(x,.8);
   muovi(F,"pre",x*Z);muovi(F,"spo",rata(L,F,fine.scende?0:fine.camp||fine.sale?Math.max(1,merito(W,p,n)):merito(W,p,n)));F.sr=F.cassa<0?(F.sr||0)+1:0;F.tp={p:fine.sale?n:fine.scende?1:p,n:n};
   var t=.2*(meglio-.5)+(fine.sale?.2:0)-(fine.scende?.12:0)+(p===1?.06:0)+(v?.03:0),e=fine.eu;if(e)t+=e.v&&e.t==="FI"?.12:{FI:.08,SF:.06,QF:.04,OT:.03,FC:.02,GI:.02}[e.t]||0;
-  F.T=Math.max(60,Math.round(F.T*(1+Math.min(fine.sale?.2:.12,t))));F.spb=Math.round(F.spb*(1+cresce(F,mercatoSpo(L,q.t,1),lim(.5*t,-.08*(1-alto(L)),.1)))*(fine.scende?.75:fine.sale?1.2:1));if(fine.sale||fine.scende)F.sce=fine.scende?1:2;F.sa=fine.sale?1:0;
+  F.T=Math.max(60,Math.round(F.T*(1+Math.min(fine.sale?.2:.12,t))));F.wf=Math.round(stipendi(W,LEGHE));F.pro=fine.sale||fine.camp?2:fine.ok?1:0;if(fine.sale||fine.scende)F.sce=fine.scende?1:2;F.sa=fine.sale?1:0;
+}
+/* ---- quanto mette la proprietà (dell'utente, 29 dicembre 2026) ---- F.mon = monte stipendi che sostiene. Ogni estate segue per intero crescita, età e cambi di serie della rosa; degli stipendi aggiunti o tolti sul mercato solo una parte, secondo i risultati (SOST: obiettivo mancato, centrato, promozione o titolo; tagli).
+   Lo sponsor si rifà poi come per un club appena preso, con lo stadio che il club avrebbe di suo: quello che l'utente ha costruito resta un guadagno in più. Prima restava quasi fermo mentre gli stipendi correvano, e dal secondo anno i conti andavano alla deriva in su o in giù */
+var SOST=[.1,.35,.6],TAGLI=.35;
+function sostegno(W,LEGHE){
+  var F=W.mio.fin,w=stipendi(W,LEGHE),wf=F.wf||w,d=wf-(F.mon||wf),V={},k;F.mon=Math.round(Math.max(.3*w,(F.mon||wf)+(w-wf)+d*(d>0?SOST[F.pro||0]:TAGLI)));delete F.wf;delete F.pro;
+  for(k in W)V[k]=W[k];V.mio={n:W.mio.n};F.spb=nuovo(V,LEGHE,F.mon,F.tp).spb;
 }
 /* annata nuova, dopo World.prossima */
 function annata(W,LEGHE){
   if(!W.mio)return;var F=W.mio.fin;if(!F||F.n!==W.mio.n){deposita(W);W.mio.fin=null;assicura(W,LEGHE);return}
-  F.s=0;delete F.da;F.prec=F.mov;F.mov={};F.ap=F.cassa;F.ult=null;delete F.ps;delete F.og;F.der=F.sa?1:0;delete F.sa;F.ng=Math.floor((F.ng||0)/2);delete F.gia;listino(W,LEGHE);var q=squadra(W),z;z=lim(mercatoSpo(LEGHE[q.id],q.t,1),.5*F.spb,1.3*F.spb)-F.spb;F.spb=Math.round(F.spb+TIRO[z>0?0:1]*z);if(F.cassa<0)muovi(F,"cap",bloccato(W)?-F.cassa:Math.min(-F.cassa,CAPIT*stipendi(W,LEGHE)));anticipo(W,LEGHE);
+  F.s=0;delete F.da;F.prec=F.mov;F.mov={};F.ap=F.cassa;F.ult=null;delete F.ps;delete F.og;F.der=F.sa?1:0;delete F.sa;F.ng=Math.floor((F.ng||0)/2);delete F.gia;listino(W,LEGHE);firma(W,1);sostegno(W,LEGHE);if(F.cassa<0)muovi(F,"cap",Math.min(-F.cassa,CAPIT*stipendi(W,LEGHE)));anticipo(W,LEGHE);
 }
 /* controllo dei dati letti da file: null se va bene */
 function controlla(W){
@@ -4762,13 +4782,13 @@ function controlla(W){
   function voci(m){return !!m&&typeof m==="object"&&Object.keys(m).every(function(k){return VOCI.some(function(v){return v[0]===k})&&soldi(m[k])})}
   try{var ok=F.ver===2&&F.n===W.mio.n&&soldi(F.spb)&&F.spb>=0&&int(F.sce,0,2)&&!!F.tp&&int(F.tp.p,1,60)&&int(F.tp.n,1,60)&&(F.gia===undefined||soldi(F.gia.spo)&&soldi(F.gia.tv))&&int(F.s,0,World.SETT)&&soldi(F.cassa)&&soldi(F.ap)&&int(F.T,0,1e8)&&(F.ps===undefined||int(F.ps.n,1,99)&&ORF.every(function(b){return int(F.ps.v[b]||0,0,1e9)&&int(F.ps.p[b]||0,0,1e9)}))&&(F.og===undefined||typeof F.og.k==="string"&&F.og.k.length<80&&F.og.m>0&&F.og.m<9)&&(F.er===undefined||int(F.er,0,1e5))&&typeof F.f==="number"&&Math.abs(F.f)<=1&&voci(F.mov)&&(F.prec===null||voci(F.prec))
     &&ORD.every(function(k){var l=F.l[k],m=0;for(var i=0;i<l.r;i++)m+=LATI[k].m[i];return int(l.r,1,LATI[k].m.length)&&int(l.p,0,m)&&int(l.s,0,1)&&int(l.c,0,1)})&&Object.keys(EXTRA).every(function(k){return int(F.x[k],EXTRA[k].min,EXTRA[k].max)})
-    &&ORF.every(function(b){return b==="p"&&F.pr[b]===undefined||int(F.pr[b],1,2000)})&&F.lav.length<=12&&int(F.der,0,1)&&int(F.ng,0,20)&&(F.da===undefined||int(F.da,0,World.SETT))&&(F.sr===undefined||int(F.sr,0,50))&&(F.kc===undefined||typeof F.kc==="number"&&F.kc>=.1&&F.kc<=1)&&(F.kp===undefined||typeof F.kp==="number"&&F.kp>0&&F.kp<=2)&&(F.sa===undefined||int(F.sa,0,1))&&F.lav.every(function(x){return int(x.r,1,16)&&int(x.q,1,12000)&&(x.k==="x"?!!EXTRA[x.v]:!!LATI[x.k]&&/^[pscra]$/.test(x.v))})
+    &&ORF.every(function(b){return b==="p"&&F.pr[b]===undefined||int(F.pr[b],1,2000)})&&F.lav.length<=12&&int(F.der,0,1)&&int(F.ng,0,20)&&(F.da===undefined||int(F.da,0,World.SETT))&&(F.sr===undefined||int(F.sr,0,50))&&(F.mon===undefined||int(F.mon,0,1e12))&&(F.wf===undefined||int(F.wf,0,1e12))&&(F.pro===undefined||int(F.pro,0,2))&&(F.con===undefined||!!F.con&&Object.keys(F.con).length<=60&&Object.keys(F.con).every(function(k){return /^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(k)&&int(F.con[k],0,1e12)}))&&(F.kc===undefined||typeof F.kc==="number"&&F.kc>=.1&&F.kc<=1)&&(F.kp===undefined||typeof F.kp==="number"&&F.kp>0&&F.kp<=2)&&(F.sa===undefined||int(F.sa,0,1))&&F.lav.every(function(x){return int(x.r,1,16)&&int(x.q,1,12000)&&(x.k==="x"?!!EXTRA[x.v]:!!LATI[x.k]&&/^[pscra]$/.test(x.v))})
     &&(F.pre===null||int(F.pre.r,1,1e12)&&int(F.pre.n,1,100)&&(F.pre.c===undefined||int(F.pre.c,1,1e12)&&int(F.pre.t,F.pre.n,100)))&&(F.ult===null||["sp","big","neg","s"].every(function(k){return int(F.ult[k],0,1e10)})&&typeof F.ult.av==="string"&&F.ult.av.length<60&&(F.ult.af===undefined||F.ult.af===1)&&(F.ult.v===undefined||ORF.every(function(b){return int(F.ult.v[b]||0,0,1e6)&&int(F.ult.p[b]||0,0,1e6)})));
     return ok?null:"finanze non valide"}catch(e){return "finanze non valide"}
 }
 /* 1,2 mln €; 850 mila €; 2.500 € */
 function scrivi(x){var a=Math.abs(x),s=x<0?"−":"";return s+(a>=999500?(a/1e6).toFixed(a<1e8?1:0).replace(".",",").replace(",0","")+" mln €":a>=1e4?Math.round(a/1e3)+" mila €":String(Math.round(a)).replace(/(\d)(\d{3})$/,"$1.$2")+" €")}
-return {capienza:capienza,deposita:deposita,crescita:crescita,fatto:fatto,SETT:SETT,CURVE:CURVE,settore:settore,tetto:tetto,autorizzato:autorizzato,quota:quota,alto:alto,subito:subito,eta:eta,stimaAnno:stimaAnno,livelli:livelli,ROSSI:ROSSI,finale:finale,colpo:colpo,margine:margine,RATE:RATE,preso:preso,REQ:REQ,grado:grado,gradoGara:gradoGara,manca:manca,affitto:affitto,forbice:forbice,vero:vero,nome:nome,stima:stima,sagoma:sagoma,richiamo:richiamo,pubblico:pubblico,aperti:aperti,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
+return {capienza:capienza,deposita:deposita,crescita:crescita,fatto:fatto,SETT:SETT,CURVE:CURVE,settore:settore,tetto:tetto,societa:societa,UMORE:UMORE,quota:quota,alto:alto,subito:subito,eta:eta,stimaAnno:stimaAnno,livelli:livelli,finale:finale,colpo:colpo,margine:margine,RATE:RATE,preso:preso,REQ:REQ,grado:grado,gradoGara:gradoGara,manca:manca,affitto:affitto,forbice:forbice,vero:vero,nome:nome,stima:stima,sagoma:sagoma,richiamo:richiamo,pubblico:pubblico,aperti:aperti,OSS:OSS,muovi:muovi,LATI:LATI,ORD:ORD,FASCE:FASCE,ORF:ORF,EXTRA:EXTRA,VOCI:VOCI,PREST:PREST,residuo:residuo,estingui:estingui,posti:posti,fasce:fasce,incorso:incorso,chiuso:chiuso,pieno:pieno,gara:gara,giusto:giusto,caro:caro,manutenzione:manutenzione,pari:pari,lavori:lavori,costruisci:costruisci,prezzo:prezzo,stipendio:stipendio,stipendi:stipendi,gestione:gestione,annoTipo:annoTipo,budget:budget,massimo:massimo,prestito:prestito,assicura:assicura,aggiorna:aggiorna,chiudi:chiudi,annata:annata,controlla:controlla,scrivi:scrivi};
 })(Engine,World,Agenda,Stadi,StadiFamosi);
 
 /* Disegno dello stadio in assonometria, a pezzi: rustico in piccolo, arena con gli anelli. Aspetto deciso in docs/FINANZE.md, prova in studi/stadio/bozza.html.
@@ -8014,7 +8034,7 @@ return {aggiungi:aggiungi,mezza:mezza,inverno:inverno,passa:passa,noto:noto,prec
    ricaricare non cambia le risposte. Si salvano solo le mosse già fatte, in S.tr: {q: finestra, id, a: club che compra o "" se compra l'utente, p: passo dell'ultima mossa, n: mosse, e: cifra sul tavolo o 0, f: chiusa fino a questo passo, g: giro}
    Stato in W.mio.mer: {des: [{id, n, sq, e: valore quando è stato fissato}], ven: [id in vendita], fer: [id dei punti fermi: solo un promemoria per l'utente, le offerte arrivano lo stesso; restano negli anni], tra: [passaggi dell'utente], est: [passaggi dell'estate tra le altre],
    fuo: [id di chi non rientra nei piani, solo in modalità Allenatore: il club li vende da sé, vedi direttore.js],
-   ros: 1 se a fine finestra la cassa era sotto zero}. Un passaggio = {id, n, r, v, eta, da, a, e: prezzo, f: 1 se vendita forzata, k: finestra (chi arriva non si rivende nella stessa)} */
+   }. Un passaggio = {id, n, r, v, eta, da, a, e: prezzo, f: 1 se deciso dalla società (Allenatore, club in risanamento), k: finestra (chi arriva non si rivende nella stessa)} */
 var Affari=(function(World,Rosa,Mercato,Campo,Finanze){
 "use strict";
 var APERTO=[[1,4],[25,28]],MIN=Rosa.CORTA.n,MAX=30,MINR=Rosa.CORTA,FISSI=60;
@@ -8068,7 +8088,7 @@ function richiesta(W,g,c,mio){
 /* perché l'utente non può comprare adesso, "" se può */
 function blocco(W,x){
   var F=W.mio.fin,R=W.rose[W.mio.n];
-  return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane "+(W.anno?"1-4 e 25-28":"25-28"):W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":Finanze.tetto(W)<.75*x.e?"La società non autorizza la spesa: per comprarlo devi prima vendere":"";
+  return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane "+(W.anno?"1-4 e 25-28":"25-28"):W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":Finanze.tetto(W)<.75*x.e?"Oltre il budget: per comprarlo devi prima vendere":"";
 }
 /* stipendio di un anno di g se arriva, visto con la stima: comprende chi nella gerarchia gli lascia il posto, per sola bravura, poi conta la sua età. base = Finanze.stipendi(W,LEGHE,1) già calcolato */
 function ingaggio(W,LEGHE,g,q,base){
@@ -8206,17 +8226,16 @@ function bilancioVoglia(W,fine,sotto){
   if(T){T.forEach(function(t){b+=Mercato.medio(t)/T.length});c.R.g.filter(function(g){return g.v>b&&!chiede(W,g.id)}).sort(function(x,y){return y.v-x.v}).slice(0,Math.max(2,5+Math.floor(3*World.gen(W,"retrocessi")())-stato(W).via.length)).forEach(function(g){via_[g.id]=1})}
   c.R.g.forEach(function(g){if(via_[g.id])cambiaVoglia(W,g,-100);else cambiaVoglia(W,g,(fine.ok?4:-6)+(fine.sale?12:0)-(fine.scende?5:0));if(via_[g.id])stato(W).vo[g.id]=20});
 }
-/* dopo ogni settimana: a fine finestra, se l'ultima stagione si è chiusa in rosso e anche questa è avviata a chiudersi così, la società vende un giocatore a 0,8 volte il valore */
 /* a metà della finestra di metà anno si muovono anche le altre squadre */
 var INVERNO=26;
 function settimana(W,LEGHE){
   if(W.mio&&W.rose&&W.sett===INVERNO&&LEGHE){var via_={},mosse=Campo.inverno(W,LEGHE);mosse.forEach(function(m){via_[m.g.id]=1});var S0=stato(W);S0.tr=S0.tr.filter(function(x){return x.a||!via_[x.id]});elenco(W,mosse);S0.pe=1}
   if(W.mio&&W.rose&&W.sett%4===0&&!W.fine)umori(W);if(W.mio&&W.rose)concorrenza(W);
-  if(!W.mio||!W.mio.fin||!W.anno||W.sett!==APERTO[0][1]&&W.sett!==APERTO[1][1])return;var S=stato(W),F=W.mio.fin;
-  delete S.ros;if(W.mio.man&&W.mio.man.gest==="all")return; /* modalità Allenatore: nessuna vendita forzata, ci pensa direttore.js */
-  var buco=F.sr&&LEGHE?-Finanze.margine(W,LEGHE):0;if(!(buco>0))return;
-  var C=mondo(W),r=caso(W,"forzata",""),l=W.rose[W.mio.n].g.filter(function(g){return !resta(W,g)}).map(function(g){return {g:g,e:Mercato.tondo(.8*Mercato.valore(g))}}).sort(function(a,b){return a.e-b.e});
-  var x=l.filter(function(y){return y.e>=buco})[0]||l[l.length-1];if(!x)return;var a=interessati(W,C,x.g,r)[0];if(!a)return;via(W,x.g,a,x.e,true);
+}
+/* solo modalità Allenatore, club in risanamento: g parte all'offerta migliore o, se nessuno si è fatto avanti, a 0,8 volte il valore. Il Manager vende solo di sua mano */
+function cedi(W,id){
+  var x=trova(W,id),o,a;if(!x||x.sq!==W.mio.n||x.g.z||W.live||finestra(W)<0||resta(W,x.g))return false;o=(offerte(W)[id]||[])[0];if(o){via(W,x.g,o.a,o.e,true);return true}
+  a=interessati(W,mondo(W),x.g,caso(W,"forzata",id))[0];if(!a)return false;via(W,x.g,a,Mercato.tondo(.8*Mercato.valore(x.g)),true);return true;
 }
 /* mosse = passaggi tra le altre squadre (Campo.annata, Campo.inverno); S.pe = 1 se sono quelli di metà anno. Restano i più cari, quelli dei giocatori fissati e quelli della lega dell'utente */
 function elenco(W,mosse){
@@ -8245,7 +8264,7 @@ function controlla(W){
   function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
   return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.d)&&S.os.d<=6&&S.os.d===Math.floor(S.os.d))&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.fer===undefined||Array.isArray(S.fer)&&S.fer.length<=60&&S.fer.every(id))&&(S.fuo===undefined||Array.isArray(S.fuo)&&S.fuo.length<=9&&S.fuo.every(id))&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&(S.pe===undefined||S.pe===1)&&(S.pr===undefined||!!S.pr&&typeof S.pr==="object"&&Object.keys(S.pr).every(function(k){return id(k)&&num(S.pr[k])}))&&(S.viv===undefined||!!S.viv&&num(S.viv.a)&&num(S.viv.n)&&S.viv.n<=PROMOSSI&&Array.isArray(S.viv.g)&&S.viv.g.length<=GIOVANI&&(function(R){return !R||!Rosa.controlla({n:R.n,paese:R.paese,modulo:R.modulo,g:R.g.concat(S.viv.g)}).length})(W.rose&&W.rose[W.mio.n]))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
-return {fuori:fuori,vivaio:vivaio,promuovi:promuovi,promessa:promessa,club:mioClub,quale:quale,MINR:MINR,legame:legame,motivo:motivo,passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,fermo:fermo,vendi:vendi,settimana:settimana,annata:annata,controlla:controlla};
+return {fuori:fuori,vivaio:vivaio,promuovi:promuovi,promessa:promessa,club:mioClub,quale:quale,MINR:MINR,legame:legame,motivo:motivo,passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,fermo:fermo,vendi:vendi,cedi:cedi,settimana:settimana,annata:annata,controlla:controlla};
 })(World,Rosa,Mercato,Campo,Finanze);
 /* Modalità Allenatore: quello che fa il club al posto dell'utente. Direttore sportivo, biglietti, osservatori, lavori obbligatori. Disegno in docs/ALLENATORE.md. Nessun accesso alla pagina.
    Un motore solo: qui si chiamano le stesse funzioni che in Manager chiama l'utente (affari.js, finanze.js). Il club compra alla cifra richiesta e vende alla prima offerta: per questo rende meno di chi tratta a mano.
@@ -8267,30 +8286,47 @@ function imposta(W,LEGHE,all){
   if(W.mio.fine)delete W.mio.fine.ob;else settimana(W,LEGHE);return true;
 }
 
+/* ---- come sta il club ---- (dell'utente, 29 dicembre 2026) si decide quando la finestra si apre, dai conti veri, e vale fino alla chiusura; fuori finestra si ricalcola ogni volta. k: 0 in crescita, 1 in equilibrio, 2 attenta, 3 in risanamento; t: perché.
+   PAGHE = quanto può crescere il monte stipendi in una finestra rispetto a quando si è aperta, REINV = quota delle cessioni che torna sul mercato quando i conti non danno altro, OSSQ = quota dei ricavi per gli osservatori */
+var SITUA=["In crescita","In equilibrio","Attenta alle spese","In risanamento"],PAGHE=[.1,.03,0,-.08],REINV=[1,.9,.7,.5],OSSQ=[.025,.015,.007,0];
+function conti(W,LEGHE){
+  var F=W.mio.fin,w=Math.max(1,Finanze.stipendi(W,LEGHE)),q=Finanze.finale(W,LEGHE)/w,r=(F.sr||0)-(W.fine&&F.cassa<0?1:0);
+  if(q<-.1)return {k:3,t:"I ricavi non bastano per questi stipendi."};if(r&&q<0)return {k:3,t:"Un'altra chiusura in rosso è in vista."};
+  if(r)return {k:2,t:"L'ultima stagione si è chiusa in rosso."};if(q<.02)return {k:2,t:"La stagione chiuderà con poco o niente in cassa."};
+  return q>.15&&avanzo(Finanze.annoTipo(W,LEGHE))>0?{k:0,t:"I ricavi superano i costi e c'è una buona riserva."}:{k:1,t:"I ricavi coprono i costi."};
+}
+function situazione(W,LEGHE){
+  var S;if(Affari.finestra(W)<0)return conti(W,LEGHE);S=stato(W);if(!S.st){S.st=conti(W,LEGHE);S.w0=Math.round(Finanze.stipendi(W,LEGHE))}return S.st;
+}
 /* ---- soldi ---- */
-/* quanto il club mette sul mercato: il margine meno una riserva, ma almeno QUOTA della spesa che in Manager la società autorizza anche con i conti in rosso (cessioni comprese). Senza questo minimo un club in perdita non comprava mai e la rosa si svuotava (segnalato dall'utente, 29 dicembre 2026).
-   MINIMA = euro a stagione che bastano per un giocatore dei più economici, per i club piccolissimi */
-var QUOTA=.75,MINIMA=4000;
-function budget(W,LEGHE){var m=W.mio.fin.mov;return Math.max(0,Finanze.margine(W,LEGHE)-.06*Finanze.stipendi(W,LEGHE),QUOTA*Finanze.autorizzato(W),MINIMA+(m.ces||0)+(m.acq||0))}
-/* stipendio annuo in più che i conti reggono: l'avanzo di un anno, il migliore tra quello normale (senza coppe) e quello vero dell'anno prima, più una parte della riserva */
+/* quanto il club mette sul mercato: il margine meno una riserva, e comunque una parte di quello che ha incassato vendendo. Chi è attento o in risanamento compra solo così. Mai più della cassa */
+function budget(W,LEGHE){
+  var F=W.mio.fin,m=F.mov,k=situazione(W,LEGHE).k,a=k<2?Finanze.margine(W,LEGHE)-(k?.04*Finanze.stipendi(W,LEGHE):0):0;
+  return Math.max(0,Math.min(F.cassa,Math.max(a,REINV[k]*(m.ces||0)+(m.acq||0))));
+}
+/* risultato di un conto senza mercato, lavori, apporti e prestiti */
 var FUORI=["ces","acq","lav","cap","pst","rat"];
 function avanzo(m){var s=0;for(var k in m)if(FUORI.indexOf(k)<0)s+=m[k];return s}
-function reggibile(W,LEGHE){var P=W.mio.fin.prec,a=avanzo(Finanze.annoTipo(W,LEGHE));if(P)a=Math.max(a,avanzo(P));return Math.max(.05*Finanze.stipendi(W,LEGHE),a)+.25*budget(W,LEGHE)}
+/* stipendio annuo in più che il club accetta ancora in questa finestra: così rifare la rosa ogni anno non gonfia gli stipendi. Con la rosa corta un sostituto economico è sempre permesso */
+function reggibile(W,LEGHE){var S=stato(W),k=situazione(W,LEGHE).k,w=Finanze.stipendi(W,LEGHE);return Math.max(W.rose[W.mio.n].g.length<ROSA_MIN?.03*w:0,(S.w0||w)*(1+PAGHE[k])-w)}
 function prezzi(W,LEGHE,L){var F=W.mio.fin,A=Finanze.fasce(F,1);Finanze.ORF.forEach(function(b){if(A.p[b])Finanze.prezzo(W,b,Finanze.giusto(F,L,b,A),1)})}
-/* osservatori: il livello più alto che costa al massimo l'1,5% dei ricavi. Si sceglie a inizio stagione */
+/* osservatori: il livello più alto che sta nella quota dei ricavi. Si sceglie a inizio stagione */
 function osservatori(W,LEGHE){
-  var a=Finanze.annoTipo(W,LEGHE),r=a.tv+a.spo+a.big+a.neg,l=Finanze.OSS.length-1,o;while(l>0&&Finanze.OSS[l]>.015*r)l--;
+  var a=Finanze.annoTipo(W,LEGHE),r=a.tv+a.spo+a.big+a.neg,l=Finanze.OSS.length-1,o;while(l>0&&Finanze.OSS[l]>OSSQ[situazione(W,LEGHE).k]*r)l--;
   o=Affari.stato(W).os;if(!o||o.d!==l)Affari.osserva(W,l);
 }
-/* lavori per restare in regola con campionato e coppe, e nessun altro. Le gare di coppa delle prossime tre settimane non contano: nessun lavoro finirebbe in tempo. Se la cassa non basta li paga la proprietà: chi allena non deve finire in affitto per scelte non sue */
+/* lavori per restare in regola con campionato e coppe, e nessun altro. Le gare di coppa delle prossime tre settimane non contano: nessun lavoro finirebbe in tempo. Si fanno anche se la cassa va sotto zero: chi allena non deve finire in affitto per scelte non sue. Un club in crescita con lo stadio quasi pieno ne aggiunge uno all'estate, tra quelli che costano al massimo un terzo del margine */
 function lavori(W,LEGHE,L){
   var F=W.mio.fin,g=Finanze.grado(L);Agenda.partite(W,W.mio.n).forEach(function(x){if(x.casa&&!x.fatta&&!x.neutro&&(!x.eu||x.sett>W.sett+3))g=Math.max(g,Finanze.gradoGara(L,x))});
-  function fai(k,v){var x=Finanze.lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no&&x.no!=="Cassa insufficiente")return false;if(F.cassa<x.c)Finanze.muovi(F,"cap",x.c-F.cassa);return Finanze.costruisci(W,k,v,1)}
+  function fai(k,v){var x=Finanze.lavori(W,k).filter(function(y){return y.v===v})[0];if(!x||x.no&&x.no!=="Cassa insufficiente")return false;return Finanze.costruisci(W,k,v,2)}
   Finanze.manca(F,g).forEach(function(m){
     if(m.k==="cop")return fai("t",F.l.t.s?"c":"s");
     if(m.k!=="posti")return fai("x",m.k);
     var n=Finanze.posti(F);F.lav.forEach(function(y){if(y.v==="p")n+=y.q});
     ["c","d","t"].forEach(function(k){if(n<m.v){var p=F.lav.length;if(fai(k,"p")&&F.lav.length>p)n+=F.lav[p].q}})});
+  if(W.anno&&W.sett===4&&!F.lav.length&&situazione(W,LEGHE).k===0&&Finanze.gara(F,L,1).sp>.92*Finanze.posti(F)){
+    var mx=Finanze.margine(W,LEGHE)/3,o=[];Finanze.SETT.forEach(function(k){Finanze.lavori(W,k).forEach(function(x){if((x.v==="p"||x.v==="a")&&!x.no&&x.c<=mx)o.push({k:k,v:x.v,c:x.c/x.q})})});
+    o.sort(function(a,b){return a.c-b.c});if(o[0])Finanze.costruisci(W,o[0].k,o[0].v,1)}
 }
 
 /* ---- ruoli e nomi ---- */
@@ -8323,7 +8359,7 @@ function utile(W,LEGHE,x){var c=Affari.club(W),p=c.perno(x.g.r),v=Affari.occhio(
 function guadagno(W,x){var c=Affari.club(W);return Affari.occhio(W,x.g).v-c.perno(x.g.r)[0]}
 function aperto(W){var S=stato(W);return Affari.finestra(W)>=0&&!S.x&&S.f<S.max&&W.rose[W.mio.n].g.length<Affari.MAX}
 function compra(W,LEGHE,r,id){
-  var S=stato(W),x=aperto(W)&&nomi(W,LEGHE,r).filter(function(y){return y.id===id})[0],F=W.mio.fin;if(!x)return false;if(F.cassa<x.x.e)Finanze.muovi(F,"cap",x.x.e-F.cassa); /* i soldi ci sono nel budget ma non ancora in cassa: li anticipa la proprietà */
+  var S=stato(W),x=aperto(W)&&nomi(W,LEGHE,r).filter(function(y){return y.id===id})[0];if(!x)return false;
   if(Affari.offri(W,id,x.x.e).r!=="si")return false;
   S.f++;S.nomi={};S.ric=(S.ric||[]).filter(function(y){return y!==r});return true; /* nello stesso ruolo se ne può prendere un altro */ /* il budget è cambiato: gli altri nomi si rifanno */
 }
@@ -8371,10 +8407,21 @@ function rispondi(W,id,vende){
 }
 /* riserve: si vendono quelle in età tranne la prima di ogni ruolo, o tutte se i conti sono in rosso, e chi vuole andarsene. Mai i ragazzi fino a 21 anni, i punti fermi e l'ultimo di un reparto */
 function riserve(W,LEGHE){
-  var S=stato(W),A=Affari.stato(W),c=Affari.club(W),rosso=Finanze.margine(W,LEGHE)<0,n={},O;c.R.g.forEach(function(g){n[g.r]=(n[g.r]||0)+1});
+  var S=stato(W),A=Affari.stato(W),c=Affari.club(W),rosso=situazione(W,LEGHE).k>1,n={},O;c.R.g.forEach(function(g){n[g.r]=(n[g.r]||0)+1});
   var l=c.R.g.filter(function(g){return !conta(c,g)&&!fuori(W,g.id)&&!g.z&&!fermo(W,g.id)&&!Affari.resta(W,g)&&(Affari.chiede(W,g.id)||g.eta>21&&(c.tit(c.R.g.filter(function(x){return x.r===g.r&&c.ger[x.id]===c.ger[g.id]-1})[0]||g)?rosso:g.eta>=(g.r==="P"?31:28)))}).sort(function(a,b){return b.eta-a.eta});
   A.ven=l.map(function(g){return g.id});if(!l.length)return;O=Affari.offerte(W);
   l.forEach(function(g){var o=O[g.id],R=W.rose[W.mio.n].g;if(!o||S.u>=CESSIONI||R.length<=ROSA_MIN||n[g.r]<=Affari.MINR[g.r]+1||o[0].e<.85*Mercato.valore(g)&&!Affari.chiede(W,g.id)&&!rosso)return;if(Affari.vendi(W,g.id,o[0].a)){S.u++;n[g.r]--}});
+}
+
+/* ---- risanamento ---- la società può cedere chiunque, titolari compresi; i punti fermi per ultimi. Al massimo TAGLIO per finestra, dalla terza settimana, finché la stagione non è avviata a chiudersi in pari. Parte il giocatore meno caro che basta a coprire il buco, contando prezzo e stipendio; se nessuno basta, quello che copre di più */
+var TAGLIO=3;
+function arischio(W,LEGHE){
+  if(!si(W)||W.fine||W.live||Affari.finestra(W)<0||situazione(W,LEGHE).k<3)return null;var S=stato(W),b=-Finanze.finale(W,LEGHE),r=1-W.sett/World.SETT,c=Affari.club(W),w=Finanze.stipendi(W,LEGHE),l;if(b<=0||(S.tg||0)>=TAGLIO||!c)return null;
+  l=c.R.g.filter(function(g){return !g.z&&!Affari.resta(W,g)}).map(function(g){var i=c.R.g.indexOf(g),n;c.R.g.splice(i,1);try{n=Finanze.stipendi(W,LEGHE)}finally{c.R.g.splice(i,0,g)}return {g:g,x:.85*Mercato.valore(g)+r*(w-n),f:fermo(W,g.id)?1:0}}).sort(function(a,z){return a.f-z.f||a.x-z.x});
+  return (l.filter(function(y){return y.x>=b&&!y.f})[0]||l.filter(function(y){return !y.f}).pop()||l[l.length-1]||{}).g||null;
+}
+function risana(W,LEGHE){
+  var g=Affari.passo(W)>=4?arischio(W,LEGHE):null,S=stato(W),r=g&&g.r;if(!g||!Affari.cedi(W,g.id))return;S.tg=(S.tg||0)+1;S.max++;S.nomi={};S.x=0;S.via=S.via.filter(function(z){return z!==r});
 }
 
 /* il club ha appena cambiato serie: è il momento di rifare la rosa */
@@ -8388,7 +8435,7 @@ function settimana(W,LEGHE){
   prezzi(W,LEGHE,L);if(W.sett===0)osservatori(W,LEGHE);lavori(W,LEGHE,L);
   var i=Affari.finestra(W);if(i<0){Affari.stato(W).ven=[];return}
   /* le due metà della settimana: l'allenatore vede le offerte della seconda. Alla prima settimana non si vende: deve poter scegliere i punti fermi */
-  var prima=Affari.passo(W)<2;function giro(){if(!prima)riserve(W,LEGHE);vendiFuori(W)}giro();if(Affari.avanza(W))giro();
+  var prima=Affari.passo(W)<2;function giro(){if(!prima)riserve(W,LEGHE);vendiFuori(W);risana(W,LEGHE)}situazione(W,LEGHE);giro();if(Affari.avanza(W))giro();
   /* all'ultima settimana il direttore cerca nei ruoli indicati e non ancora coperti; se l'allenatore non ha risposto affatto, sceglie lui i ruoli, uno alla volta dal più urgente */
   var S=stato(W),ric=(S.ric||[]).filter(function(r){return S.via.indexOf(r)<0});if(Affari.passo(W)<6||S.x)return;if(ric.length||risposto(W))return ric.forEach(function(r){if(aperto(W))scegliTu(W,LEGHE,r)});
   for(var k=daSolo(W),r;k>0&&aperto(W)&&(r=liberi(W)[0]);)if(scegliTu(W,LEGHE,r))k--;
@@ -8400,9 +8447,9 @@ function aspetta(W){return si(W)&&!W.live&&!W.fine&&!W.mio.eso&&(aperto(W)&&!ris
 function controlla(W){
   var M=W.mio,A=M&&M.man,S=M&&M.ds;function ids(l){return Array.isArray(l)&&l.length<=60&&l.every(function(x){return typeof x==="string"&&/^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(x)})}function int(x){return typeof x==="number"&&x>=0&&x<1e6&&x===Math.floor(x)}
   if(A&&A.gest!==undefined&&A.gest!=="all")return "gestione non valida";if(!S)return null;
-  return typeof S.n==="string"&&[S.q,S.max,S.f,S.x,S.u,S.fv||0].every(int)&&ids(S.no)&&Array.isArray(S.via)&&S.via.every(function(r){return RUOLI.indexOf(r)>=0})&&(S.ric===undefined||Array.isArray(S.ric)&&S.ric.every(function(r){return RUOLI.indexOf(r)>=0}))&&!!S.nomi&&Object.keys(S.nomi).every(function(r){return RUOLI.indexOf(r)>=0&&Array.isArray(S.nomi[r])&&ids(S.nomi[r].map(function(y){return y&&y.id}))&&S.nomi[r].every(function(y){return Object.prototype.hasOwnProperty.call(TIPI,y.t)})})?null:"mercato del club non valido";
+  return typeof S.n==="string"&&[S.q,S.max,S.f,S.x,S.u,S.fv||0,S.tg||0].every(int)&&(S.w0===undefined||typeof S.w0==="number"&&S.w0>=0&&S.w0<1e12)&&(S.st===undefined||!!S.st&&!!SITUA[S.st.k]&&typeof S.st.t==="string"&&S.st.t.length<90&&!/[<>]/.test(S.st.t))&&ids(S.no)&&Array.isArray(S.via)&&S.via.every(function(r){return RUOLI.indexOf(r)>=0})&&(S.ric===undefined||Array.isArray(S.ric)&&S.ric.every(function(r){return RUOLI.indexOf(r)>=0}))&&!!S.nomi&&Object.keys(S.nomi).every(function(r){return RUOLI.indexOf(r)>=0&&Array.isArray(S.nomi[r])&&ids(S.nomi[r].map(function(y){return y&&y.id}))&&S.nomi[r].every(function(y){return Object.prototype.hasOwnProperty.call(TIPI,y.t)})})?null:"mercato del club non valido";
 }
-return {FUORI_MAX:FUORI_MAX,fuori:fuori,postiFuori:postiFuori,segnaFuori:segnaFuori,minimo:minimo,FERMI:FERMI,TIPI:TIPI,si:si,stato:stato,cambiabile:cambiabile,imposta:imposta,ruoli:ruoli,liberi:liberi,nomi:nomi,guadagno:guadagno,aperto:aperto,compra:compra,scarta:scarta,indica:indica,scegliTu:scegliTu,chiudi:chiudi,domande:domande,rispondi:rispondi,settimana:settimana,aspetta:aspetta,controlla:controlla};
+return {SITUA:SITUA,situazione:situazione,arischio:arischio,FUORI_MAX:FUORI_MAX,fuori:fuori,postiFuori:postiFuori,segnaFuori:segnaFuori,minimo:minimo,FERMI:FERMI,TIPI:TIPI,si:si,stato:stato,cambiabile:cambiabile,imposta:imposta,ruoli:ruoli,liberi:liberi,nomi:nomi,guadagno:guadagno,aperto:aperto,compra:compra,scarta:scarta,indica:indica,scegliTu:scegliTu,chiudi:chiudi,domande:domande,rispondi:rispondi,settimana:settimana,aspetta:aspetta,controlla:controlla};
 })(World,Mercato,Finanze,Affari,Agenda);
 /* Il manager e il suo mercato: progetto dei club, verifica della fiducia ogni 4 settimane, ultimatum, fama, offerte, albo d'oro.
    Stato in W.mio.man: {nome, naz, fama: 0-100, da: settimana di arrivo nel club, v: settimana dell'ultima verifica, ult: settimana dell'ultimatum o 0,
@@ -8463,12 +8510,21 @@ function decide(fid,d,ult,s,da){
 
 /* ---- verifica ogni 4 settimane ---- */
 function nuovoMan(W,n,chi){var mod=chi&&MODI[chi.mod]?chi.mod:"lib",b=mod==="lib"?Math.round(Math.min(60,presti(squadra(W,n)))):MODI[mod].f;var A={nome:chi&&chi.nome||"Allenatore",naz:chi&&chi.naz||"ITA",mod:mod,base:b,forma:0,viva:0,fama:b,max:b,da:0,v:0,ult:0,ver:[],off:[],no:[],gia:[]};if(chi&&chi.gest==="all")A.gest="all";return A}
+/* ---- i conti nel giudizio ---- (dell'utente, 29 dicembre 2026) solo in modalità Manager. A ogni verifica: con risultati sopra le attese pesano la metà, sotto le attese il doppio */
+var PESO=[0,0,-1,-2],MALUS=[0,0,3,6];
+function libero_(W){return !(W.mio.man&&W.mio.man.gest==="all")}
+function pesoConti(W,LEGHE,z){var p=libero_(W)&&W.mio.fin?PESO[Finanze.societa(W,LEGHE).k]:0;return z>.5?Math.ceil(p/2):z<-.5?2*p:p}
+/* a stagione finita: punti di fiducia persi per una chiusura in rosso, di più se si ripete */
+function chiusura(W,LEGHE,ok){var F=W.mio.fin,n;if(!libero_(W)||!F||!(F.cassa<0))return 0;n=6*F.sr+(F.cassa<-.1*Finanze.stipendi(W,LEGHE)?6:0);return Math.round(Math.min(40,ok?n/2:1.5*n))}
+/* chi lascia un club in rosso: punti di fama persi e club meno interessati */
+function malus(W,LEGHE){return libero_(W)&&W.mio.fin?MALUS[Finanze.societa(W,LEGHE).k]:0}
+function strascico(W,LEGHE,s){var m=malus(W,LEGHE);if(m){s.e=+((s.e||0)-m).toFixed(1);s.co=1;rifai(W)}}
 /* dopo ogni settimana. Restituisce "via" se la società esonera: il resto lo fa Carriera */
 function settimana(W,LEGHE){
   var M=W.mio,A=M&&M.man,s=W.sett;if(!A||W.fine||s%OGNI||s<=A.v)return"";
   var q=Agenda.trova(W,M.n),rec=rendimento(W,LEGHE,q.id,A.v,s)[q.i],tot=rendimento(W,LEGHE,q.id,A.da,s)[q.i],a=PROG[M.ob.prog?M.ob.prog.k:"cresce"].a,v0=A.v;A.v=s;A.off=[];
   if(tot.g){
-    var co=Agenda.partite(W,M.n).filter(function(x){return x.eu&&x.passa&&x.sett>v0&&x.sett<=s}).length,d=lim((rec.g?variazione(rec,tot,a):0)+Math.min(2,co),-8,8),f=lim(M.fid+d,0,100); /* i turni superati possono solo aiutare */
+    var co=Agenda.partite(W,M.n).filter(function(x){return x.eu&&x.passa&&x.sett>v0&&x.sett<=s}).length,d=lim((rec.g?variazione(rec,tot,a):0)+Math.min(2,co)+pesoConti(W,LEGHE,zeta(tot,a)),-8,8),f=lim(M.fid+d,0,100); /* i turni superati possono solo aiutare */
     d=f-M.fid;M.fid=f;A.ver.push({s:s,d:d,f:f,pt:+tot.d.toFixed(1)});A.viva=+lim(.12*A.ver.reduce(function(a,v){return a+v.d},0),-4,4).toFixed(1);rifai(W);
     var x=decide(f,d,A.ult,s,A.da);if(x==="ult")A.ult=s;else if(x==="ok")A.ult=0;else if(x==="via")return x;
   }
@@ -8485,10 +8541,10 @@ function incrisi(W,LEGHE){
 var BASSO=24;function salto(mio){return tra(mio,[8,BASSO],[15,11])}
 function interessi(W,LEGHE,q,z){
   var M=W.mio,A=M.man,s=W.sett;if(s<12||s>ULTIMA_OFF||s-A.da<FERMO)return[];
-  var r=World.gen(W,"interessi",s,M.n),mio=presti(W.leghe[q.id].teams[q.i]);if(r()>lim(.27+.15*z+.012*(A.fama-mio),.03,.7))return[];
+  var r=World.gen(W,"interessi",s,M.n),mio=presti(W.leghe[q.id].teams[q.i]),fa=A.fama-malus(W,LEGHE);if(r()>lim(.27+.15*z+.012*(fa-mio),.03,.7))return[];
   /* quanto in alto si guarda dipende dai risultati di questa stagione (chiesto dall'utente il 25 dicembre 2026): chi va peggio del previsto non fa salti, quello pieno arriva solo con un andamento molto sopra le attese */
-  var su=tra(z,[-1,0,1,2],[-6,0,6,11]),tetto=Math.max(A.fama+su,mio+Math.min(0,su),mio<BASSO&&z>0?mio+Math.min(1,z)*salto(mio):0);
-  return scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&A.no.indexOf(c.n)<0&&c.p>=Math.min(A.fama,mio)-7&&c.p<=tetto}),q.id,mio,r,r()<.2?2:1,mio<BASSO);
+  var su=tra(z,[-1,0,1,2],[-6,0,6,11]),tetto=Math.max(fa+su,mio+Math.min(0,su),mio<BASSO&&z>0?mio+Math.min(1,z)*salto(mio):0);
+  return scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&A.no.indexOf(c.n)<0&&c.p>=Math.min(fa,mio)-7&&c.p<=tetto}),q.id,mio,r,r()<.2?2:1,mio<BASSO);
 }
 /* fuori = vero: prima i club di altri campionati */
 function scelti(l,id,mio,r,n,fuori){
@@ -8511,15 +8567,15 @@ function tutti(W,mia){
     W.leghe[k].teams.forEach(function(t){if(t.n!==mia&&fuori.indexOf(t.n)<0&&!World.RISERVE[t.n])o.push({n:t.n,id:k,p:presti(t)})})});return o;
 }
 /* fine stagione: chi ha fatto molto bene, o è ormai più famoso del suo club, viene cercato da club più grandi */
-function estate(W,peggio,ok){
-  var M=W.mio,A=M.man,q=Agenda.trova(W,M.n),mio=presti(W.leghe[q.id].teams[q.i]),r=World.gen(W,"offerte"),p=ok&&peggio>.8?.85:ok&&A.fama>mio+4?.5:.08;
+function estate(W,peggio,ok,LEGHE){
+  var M=W.mio,A=M.man,q=Agenda.trova(W,M.n),mio=presti(W.leghe[q.id].teams[q.i]),r=World.gen(W,"offerte"),fa=A.fama-malus(W,LEGHE),p=ok&&peggio>.8?.85:ok&&fa>mio+4?.5:.08;
   if(mio<BASSO){ /* una buona stagione basta quasi sempre, una così così spesso, una cattiva di rado */
     if(r()>(ok&&peggio>.6?.95:ok||peggio>.45?.7:.25))return[];
-    var l=tutti(W,M.n),su=scelti(l.filter(function(c){return c.p>mio&&c.p<=Math.max(A.fama+7,mio+salto(mio)*(ok?1:.5))}),q.id,101,r,ok&&peggio>.6?2:1,1),giu=scelti(l.filter(function(c){return c.p<=mio&&c.p>=mio-10}),q.id,101,r,1,1);
+    var l=tutti(W,M.n),su=scelti(l.filter(function(c){return c.p>mio&&c.p<=Math.max(fa+7,mio+salto(mio)*(ok?1:.5))}),q.id,101,r,ok&&peggio>.6?2:1,1),giu=scelti(l.filter(function(c){return c.p<=mio&&c.p>=mio-10}),q.id,101,r,1,1);
     return su.concat(giu.filter(function(){return !su.length||r()<.5}));
   }
   if(r()>p)return[];
-  return scelti(tutti(W,M.n).filter(function(c){return c.p>mio+2&&c.p<=Math.max(A.fama+7,mio+5)&&c.p>=A.fama-10}),q.id,101,r,2);
+  return scelti(tutti(W,M.n).filter(function(c){return c.p>mio+2&&c.p<=Math.max(fa+7,mio+5)&&c.p>=fa-10}),q.id,101,r,2);
 }
 /* ---- fama: voto di ogni stagione, senza accumulo ----
    A.base = valore costruito in carriera: si avvicina al voto della stagione, di un quarto se il voto è più alto, di un decimo se è più basso.
@@ -8586,7 +8642,7 @@ function dettagli(W,LEGHE,n){
 function panchina(W,LEGHE,n){var q=Agenda.trova(W,n);if(!q)return 0;var z=zeta(rendimento(W,LEGHE,q.id,0,W.sett)[q.i]);return z<-.7?1:z>.8?-1:0}
 /* probabilità che il club dica sì: fama del manager contro prestigio del club, e quanto è libera la panchina */
 function possibile(W,LEGHE,D,n){
-  var t=squadra(D,n);if(!t)return 0;var g=W.mio.man.fama-presti(t),b=panchina(W,LEGHE,n);return 1/(1+Math.exp(-(g+(b>0?4:b<0?-7:-1))/4));
+  var t=squadra(D,n);if(!t)return 0;var g=W.mio.man.fama-malus(W,LEGHE)-presti(t),b=panchina(W,LEGHE,n);return 1/(1+Math.exp(-(g+(b>0?4:b<0?-7:-1))/4));
 }
 function speranza(p){return p>.6?"buone":p>.3?"discrete":p>.1?"scarse":"quasi nulle"}
 function libero(W,D,n){var f=W.mio.fine;return n!==W.mio.n&&!World.RISERVE[n]&&!!Agenda.trova(W,n)&&!!Agenda.trova(D,n)&&f.off.indexOf(n)<0&&!(f.cand||[]).some(function(x){return x.n===n})}
@@ -8622,7 +8678,7 @@ function controlla(W){
   if(M.eso&&!(M.eso.n===M.n&&num(M.eso.pos)&&Array.isArray(M.eso.off)&&M.eso.off.length&&M.eso.off.every(c)&&!W.live&&!W.fine))return "esonero non valido";
   return null;
 }
-return {PROG:PROG,CAND:CAND,ANNUNCIO:ANNUNCIO,conti:conti,panchina:panchina,possibile:possibile,speranza:speranza,libero:libero,candida:candida,annuncia:annuncia,OGNI:OGNI,auto:{si:false},salute:salute,progetto:progetto,parola:parola,frase:frase,rendimento:rendimento,zeta:zeta,variazione:variazione,decide:decide,nuovo:nuovoMan,settimana:settimana,rifai:rifai,cacciato:cacciato,voto:voto,titolo:titolo,migliori:migliori,MODI:MODI,permesso:permesso,ripieghi:ripieghi,estate:estate,bilancio:bilancio,dettagli:dettagli,albo:albo,club:club,controlla:controlla,presti:presti,incrisi:incrisi};
+return {chiusura:chiusura,strascico:strascico,PROG:PROG,CAND:CAND,ANNUNCIO:ANNUNCIO,conti:conti,panchina:panchina,possibile:possibile,speranza:speranza,libero:libero,candida:candida,annuncia:annuncia,OGNI:OGNI,auto:{si:false},salute:salute,progetto:progetto,parola:parola,frase:frase,rendimento:rendimento,zeta:zeta,variazione:variazione,decide:decide,nuovo:nuovoMan,settimana:settimana,rifai:rifai,cacciato:cacciato,voto:voto,titolo:titolo,migliori:migliori,MODI:MODI,permesso:permesso,ripieghi:ripieghi,estate:estate,bilancio:bilancio,dettagli:dettagli,albo:albo,club:club,controlla:controlla,presti:presti,incrisi:incrisi};
 })(Engine,World,Agenda,Finanze);
 /* Grafica della formazione: campo dalla propria porta alla trequarti avversaria, tessere dei giocatori e righe dei panchinari.
    Solo disegno: scelte e controlli restano in page.html (carFormazione). Ogni giocatore mostra bandiera, reparti che può coprire,
@@ -8732,8 +8788,8 @@ function obiettivo(W,LEGHE,n,sal,all){
   var q=trova(W,n),L=LEGHE[q.id],d=piazzamenti(W,LEGHE,q.id,q.i),T=W.leghe[q.id].teams,big=!!all&&T.filter(function(t){return E.forza(t)>E.forza(T[q.i])}).length<Math.max(1,Math.round(.15*T.length)),o=traguardi(L,World.REGOLE[q.id],d.length,big,Coppe.zone(W,q.id,L)),g=Manager.progetto(W,LEGHE,n,sal),min=big?Manager.PROG[g.k="alto"].p:Manager.PROG[g.k].p,i;
   function pr(p){var s=0;for(var k=0;k<p;k++)s+=d[k];return s}
   for(i=0;i<o.length;i++)if(pr(o[i].p)>=min||(o[i].salvezza&&pr(o[i].p)>=(W.leghe[q.id].played&&!W.fine?.08:.2)))break;
-  if(i===o.length)i--;
-  return {pos:o[i].p,testo:o[i].t,dist:d,prog:g};
+  if(i===o.length)i--;var x={pos:o[i].p,testo:o[i].t,dist:d,prog:g};if(big)x.pn=obiettivo(W,LEGHE,n,sal).pos;
+  return x;
 }
 /* chi = {nome, naz} del manager, facoltativo */
 function scegli(W,LEGHE,n,chi){
@@ -8942,12 +8998,12 @@ function lascia(W,LEGHE,come){
 }
 function verifica(W,LEGHE){
   if(W.fine||Manager.settimana(W,LEGHE)!=="via")return;
-  var M=W.mio,x=lascia(W,LEGHE,"es"),s=M.storia[M.storia.length-1];Manager.cacciato(W,s);s.f=Math.round(M.man.fama);M.eso={n:M.n,pos:x.p,off:Manager.ripieghi(W,LEGHE,true)};M.man.off=[];
+  var M=W.mio,x=lascia(W,LEGHE,"es"),s=M.storia[M.storia.length-1];Manager.cacciato(W,s);Manager.strascico(W,LEGHE,s);s.f=Math.round(M.man.fama);M.eso={n:M.n,pos:x.p,off:Manager.ripieghi(W,LEGHE,true)};M.man.off=[];
 }
 /* passa subito al club n, dopo un esonero o accettando un'offerta */
 function accetta(W,LEGHE,n){
   var M=W.mio,A=M&&M.man;if(!A||W.live||W.fine||(M.eso?M.eso.off:A.off).indexOf(n)<0)return false;
-  if(!M.eso)lascia(W,LEGHE,"via");
+  if(!M.eso){lascia(W,LEGHE,"via");Manager.strascico(W,LEGHE,M.storia[M.storia.length-1])}
   Campo.imposta(W,M.n,null);A.no.push(M.n);delete M.eso;delete M.nov;M.n=n;M.fid=FID_NUOVA;Campo.cambiata(W);
   A.da=A.v=W.sett;A.ult=0;A.viva=0;Manager.rifai(W);A.ver=[];A.off=[];A.gia=[];A.gia=cammini(W).filter(function(x){return x&&x.v&&x.t==="FI"}).map(function(x){return x.c});
   M.ob=obiettivo(W,LEGHE,n,undefined,Direttore.si(W));Finanze.deposita(W);M.fin=null;Finanze.assicura(W,LEGHE);Direttore.settimana(W,LEGHE);return true;
@@ -8968,11 +9024,12 @@ function giudizio(W,LEGHE){
   var via=scende&&W.leghe[q.id].teams.length&&!sotto(q.id),es=fid<FID_MIN;
   M.storia.push({anno:W.anno,n:M.n,id:q.id,pos:p+1,pt:tab[p].pt,ob:M.ob.testo,ok:ok,ge:Direttore.si(W)?1:0,es:es,camp:vince,sale:sale,da:M.man?M.man.da:0,eu:breve(eu),cn:breve(cn)});
   M.fine={pos:p+1,pt:tab[p].pt,ok:ok,sale:sale,scende:scende,camp:vince,delta:fid-M.fid,eu:breve(eu),cn:breve(cn),es:es,via:!!via,off:[],scelta:null};M.fid=fid;
-  Finanze.chiudi(W,LEGHE,M.fine,peggio);if(M.fin&&M.fin.sr>=Finanze.ROSSI&&!Direttore.si(W)){es=true;M.fine.es=true;M.fine.fal=1;M.storia[M.storia.length-1].es=true} /* terza stagione di fila chiusa in rosso */
+  Finanze.chiudi(W,LEGHE,M.fine,peggio);var rosso=Manager.chiusura(W,LEGHE,ok); /* i conti entrano nella fiducia, solo in modalità Manager */
+  if(rosso){var f0=fid;fid=Math.max(0,fid-rosso);M.fine.delta+=fid-f0;M.fine.con=f0-fid;M.fid=fid;if(fid<FID_MIN&&!es){es=true;M.fine.es=true;M.fine.fal=1;M.storia[M.storia.length-1].es=true}}
   Affari.bilancioVoglia(W,M.fine,sotto(q.id));
   if(!M.man)M.man=Manager.nuovo(W,M.n);
   Manager.bilancio(W,LEGHE,att,M.fine);M.man.off=[];M.storia[M.storia.length-1].f=Math.round(M.man.fama);
-  M.fine.off=es||via?Manager.ripieghi(W,LEGHE,false):Manager.estate(W,peggio,ok);
+  M.fine.off=es||via?Manager.ripieghi(W,LEGHE,false):Manager.estate(W,peggio,ok,LEGHE);
 }
 function sotto(id){for(var p in World.PIRAMIDI){var s=World.PIRAMIDI[p].serie,i=s.indexOf(id);if(i>=0)return s[i+1]||""}}
 function deveScegliere(W){var f=W.mio&&W.mio.fine;return !!(W.mio&&W.mio.eso||f&&(f.es||f.via)&&!f.scelta)}
@@ -8992,9 +9049,10 @@ var RICORDI=600;
 function ricordi(W){return (W.mio.sco||[]).concat(Agenda.partite(W,W.mio.n).filter(function(x){return x.fatta}).map(function(x){return [W.anno,x.h,x.a,x.gh,x.ga,x.eu?x.eu.c:x.id]})).slice(-RICORDI)}
 function prossima(W,LEGHE){
   if(!W.fine||deveScegliere(W))return false;
+  if(W.mio&&W.mio.fine&&W.mio.fine.scelta&&W.mio.fine.scelta!==W.mio.n)Manager.strascico(W,LEGHE,W.mio.storia[W.mio.storia.length-1]);
   Campo.estate(W);var M=W.mio,pro=M&&M.fine?promessa(W,LEGHE,M.fine.scelta||M.n):null;var el=M?Elo.chiudi(W,LEGHE):null,sco=M?ricordi(W):null;if(!World.prossima(W,LEGHE))return false;if(M)M.sco=sco;
   var mosse=Campo.annata(W,LEGHE);if(el)Elo.apri(W,el);
-  if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;var A=M.man;A.da=A.v=A.ult=0;A.ver=[];A.off=[];A.no=[];A.gia=[];M.ob=obiettivo(W,LEGHE,M.n);M.ob.pos=pro.pos;M.ob.testo=pro.testo;M.ob.prog=pro.prog;Finanze.annata(W,LEGHE);if(pro.cassa!==undefined){M.fin.cassa+=pro.cassa-M.fin.ap;M.fin.ap=pro.cassa}Affari.annata(W,mosse,LEGHE);Direttore.settimana(W,LEGHE)}
+  if(M){if(M.fine&&M.fine.scelta&&M.fine.scelta!==M.n){M.n=M.fine.scelta;M.fid=FID_NUOVA}M.fine=null;var A=M.man;A.da=A.v=A.ult=0;A.ver=[];A.off=[];A.no=[];A.gia=[];M.ob=obiettivo(W,LEGHE,M.n);M.ob.pn=M.ob.pos;M.ob.pos=pro.pos;M.ob.testo=pro.testo;M.ob.prog=pro.prog;Finanze.annata(W,LEGHE);if(pro.cassa!==undefined){M.fin.cassa+=pro.cassa-M.fin.ap;M.fin.ap=pro.cassa}Affari.annata(W,mosse,LEGHE);Direttore.settimana(W,LEGHE)}
   Finanze.crescita(W,LEGHE);return true;
 }
 
@@ -9449,9 +9507,15 @@ function testataCar(){
 /* ultima variazione della fiducia, accanto al numero */
 function varF(){var A=W.mio.man,v=A&&A.ver[A.ver.length-1];return v&&v.d?' ('+segno(v.d)+')':''}
 function barraF(n,v,b){return '<div class="fid'+(b?' bassa':'')+'" role="img" aria-label="'+n+' '+v+' su 100"><i style="width:'+v+'%"></i></div>'}
+/* i conti visti dalla società: giudizio in Manager, stato del club in Allenatore, con il motivo in una riga */
+function contiT(){
+  finDi();if(Direttore.si(W)){var x=Direttore.situazione(W,LEAGUES),g=Direttore.arischio(W,LEAGUES);
+    return '<p><b>Conti del club:</b> <b'+(x.k>2?' style="color:var(--rel)"':'')+'>'+Direttore.SITUA[x.k].toLowerCase()+'</b>. '+esc(x.t)+(x.k>2&&!W.fine?' Può cedere anche titolari, i punti fermi per ultimi.'+(g?' Il primo a rischio è <b>'+esc(g.n)+'</b>.':''):'')+'</p>'}
+  var y=Finanze.societa(W,LEAGUES);return '<p><b>Conti:</b> società <b'+(y.k>1?' style="color:var(--rel)"':'')+'>'+Finanze.UMORE[y.k].toLowerCase()+'</b>. '+esc(y.t)+'</p>';
+}
 function schedaClub(){
   var M=W.mio,A=M.man,v=A&&A.ver[A.ver.length-1],b=M.fid<35,p=M.ob.prog;
-  return '<section class="card"><h2>La società</h2><p><b>Obiettivo:</b> '+esc(M.ob.testo)+'</p>'+(p?'<p><b>Progetto:</b> '+esc(Manager.PROG[p.k].n)+'. '+esc(Manager.frase(p,M.ob))+'</p>':'')
+  return '<section class="card"><h2>La società</h2><p><b>Obiettivo:</b> '+esc(M.ob.testo)+'</p>'+(p?'<p><b>Progetto:</b> '+esc(Manager.PROG[p.k].n)+'. '+esc(Manager.frase(p,M.ob))+'</p>':'')+contiT()
     +'<p>Fiducia <b>'+M.fid+'</b>'+varF()+(A&&!W.fine&&!M.fine?' · prossima verifica: settimana '+(A.v+Manager.OGNI):'')+'</p>'+barraF("Fiducia",M.fid,b)
     +(A&&A.ult?'<p class="ultim"><b>Ultimatum.</b> Senza segni di ripresa alla prossima verifica arriva l\'esonero.</p>':'')
     +'</section>';
@@ -9644,7 +9708,7 @@ function apriG(id,dopo){
       g=x&&x.mio?Carriera.rosa(W).g.filter(function(z){return z.id===id})[0]:Campo.vista(W,y.g,1);if(!x||!x.mio){var q=x?Affari.occhio(W,y.g):Mercato.stima(y.g,W.mio?1:0);if(!W.mio)q.k=0;g.a=Mercato.carte(y.g,q,q.k);g.v=q.v}
       h='<div class="gsq">'+Stemmi.di(y.sq,"p")+'<b>'+esc(y.sq)+'</b>'+' · '+esc(LEAGUES[x?x.lega:Carriera.trova(W,y.sq).id].name)+(x?'<button class="fis" data-fis aria-pressed="'+Affari.fissato(W,id)+'"><span aria-hidden="true">'+(Affari.fissato(W,id)?"★":"☆")+'</span> '+(Affari.fissato(W,id)?"Fissato":"Fissa")+'</button>':'')+'</div>'+schedaG(g,!x||!x.mio)
         +(g.pres?'<p>Stagione: <b>'+(g.gare||g.pres)+'</b> presenze, <b>'+g.min+'</b> minuti, media <b>'+fmt(g.media,2)+'</b>, <b>'+g.gol+'</b> gol, <b>'+g.ass+'</b> assist, <b>'+g.mom+'</b> MoM, <b>'+g.gialli+'</b> gialli, <b>'+g.rossi+'</b> rossi'+(g.porta?'':', <b>'+g.rec+'</b> palloni recuperati')+(g.porta?'<br>In porta: <b>'+g.porta[1]+'</b> gol subiti, <b>'+g.porta[0]+'</b> partite inviolate, <b>'+g.porta[2]+'</b> parate, <b>'+g.porta[3]+'</b> papere':'')+'</p>':'<p style="color:var(--muted)">Nessuna presenza in questa stagione.</p>');
-      if(x&&!x.mio&&!Direttore.si(W)){var ing=Affari.ingaggio(W,LEAGUES,x.g),re=Math.round(Finanze.margine(W,LEAGUES)-x.e-ing*(1-W.sett/World.SETT));h+='<div class="aff"><p>Il club chiede <b>'+Finanze.scrivi(x.e)+'</b>'+(x.tit?' · titolare':' · riserva')+'<br>Stipendio: circa <b>'+Finanze.scrivi(Mercato.scalino(ing))+'</b> l\'anno<br><small>'+(re>=0?'Pagando la richiesta, a fine stagione ti resterebbero ancora '+Finanze.scrivi(re)+' da spendere':'Pagando la richiesta chiuderesti la stagione in rosso di '+Finanze.scrivi(-re)+', se non vendi qualcuno')+'.</small></p>'+(esito?'<p class="esi" role="status">'+esito+'</p>':'');
+      if(x&&!x.mio&&!Direttore.si(W)){var ing=Affari.ingaggio(W,LEAGUES,x.g),fi=Finanze.finale(W,LEAGUES),re=Math.round(fi-x.e-ing*(1-W.sett/World.SETT)),at=Finanze.annoTipo(W,LEAGUES),nor=0;for(var kk in at)nor+=at[kk];h+='<div class="aff"><p>Il club chiede <b>'+Finanze.scrivi(x.e)+'</b>'+(x.tit?' · titolare':' · riserva')+'<br>Stipendio: circa <b>'+Finanze.scrivi(Mercato.scalino(ing))+'</b> l\'anno</p><p><small>Cassa a fine stagione, se lo compri: <b'+(re<0?' style="color:var(--rel)"':'')+'>'+Finanze.scrivi(re)+'</b> (oggi '+Finanze.scrivi(fi)+').<br>Un anno normale, con il suo stipendio: <b'+(nor<ing?' style="color:var(--rel)"':'')+'>'+Finanze.scrivi(nor-ing)+'</b> (oggi '+Finanze.scrivi(nor)+').</small></p>'+(esito?'<p class="esi" role="status">'+esito+'</p>':'');
         if(x.perche)h+='<p class="nov">'+esc(x.perche)+'.</p>';
         else{var P=Affari.proposte(W,x),bt=function(e,t){var no=e>finDi().cassa||e>Finanze.tetto(W);return '<button data-offri="'+e+'"'+(no?' disabled':'')+(conf===e?' class="primary"':'')+'>'+(conf===e?"Tocca ancora: ":"")+t+' <b>'+Finanze.scrivi(e)+'</b></button>'};
           h+=(P.contro?bt(P.contro,"Accetta la controproposta,"):'')+(P.attesa?'<p><small>Già trattato: puoi rilanciare al prossimo passo.</small></p>':[["Offri poco,",0],["Offri il giusto,",1],["Paga quanto chiedono,",2]].map(function(y){return bt(P.l[y[1]],y[0])}).join(""))}
@@ -9688,7 +9752,7 @@ var dirR="",dirC="",dirMsg="";
 function carDirettore(c){
   var ap=Affari.finestra(W),S=Direttore.stato(W),ora=W.sett+1,ms=dirMsg,h,D=Direttore.domande(W),li=ap<0?[]:Direttore.liberi(W),si=Direttore.aperto(W);dirMsg="";
   if(li.indexOf(dirR)<0)dirR="";
-  h='<p class="mst"><b>'+(ap<0?"Mercato chiuso":"Mercato aperto")+'</b> · '+(ap<0?(ora<25?(W.anno?"riapre":"nella prima stagione apre")+" alla settimana 25":"riapre in estate"):"fino alla settimana "+(ap?28:4))+'</p>'+(ms?'<p class="esi" role="status">'+esc(ms)+'</p>':'');
+  h='<p class="mst"><b>'+(ap<0?"Mercato chiuso":"Mercato aperto")+'</b> · '+(ap<0?(ora<25?(W.anno?"riapre":"nella prima stagione apre")+" alla settimana 25":"riapre in estate"):"fino alla settimana "+(ap?28:4))+'</p>'+contiT()+(ms?'<p class="esi" role="status">'+esc(ms)+'</p>':'');
   h+=D.map(function(d){var k=d.g.id;return '<section class="card mof"><h2>Vendiamo '+esc(d.g.n)+'?</h2>'+rigaM(k,d.g,"",Mercato.scrivi(Mercato.valore(d.g)),d.vuole?' · <span class="nov">vuole andare via</span>':'')
     +'<p>'+Stemmi.di(d.o.a,"p")+' <b>'+esc(d.o.a)+'</b> offre <b>'+Finanze.scrivi(d.o.e)+'</b>.'+(d.vuole?' Se resta controvoglia, il morale resterà basso.':'')+' Se parte, puoi chiedere un acquisto in più.</p><div class="rowact"><button data-si="'+esc(k)+'"'+(dirC===k?' class="primary"':'')+'>'+(dirC===k?"Conferma la vendita":"Vendi")+'</button><button data-nov="'+esc(k)+'">No, resta</button></div></section>'}).join("");
   if(ap>=0&&si&&li.length){
@@ -9992,7 +10056,7 @@ function carFinanze(c){
   function fila(t,v,cl){return '<tr class="'+cl+'"><td class="l">'+t+'</td>'+v.map(function(x){return '<td>'+S(x).replace(" €","")+'</td>'}).join("")+(P?'<td></td>':'')+'</tr>'}
   var tutte=[],corpo=GRUPPI.map(function(g,i){tutte=tutte.concat(g[1]);return riga(g[0],g[1],"bgr")+g[1].map(function(k){return riga(NV[k],[k],"bvo")}).join("")+(i===1?riga("Ricavi meno costi",tutte.slice(),"bto"):"")}).join("");mg=W.fine?null:Finanze.margine(W,LEAGUES);
   c.innerHTML='<div class="cols"><section class="card"><h2>Bilancio della società</h2><div class="stn">'+[[S(F.ap),F.gia?"in cassa al tuo arrivo":"avanzo dell'anno scorso"],[S(F.cassa),"in cassa oggi, con TV e sponsor già versati"],[mg===null?"–":S(Math.max(0,mg)),"budget a disposizione"]].map(function(y){return '<div><b>'+y[0]+'</b><span>'+y[1]+'</span></div>'}).join("")+'</div>'
-    +(F.sr?'<p><b style="color:var(--rel)">'+(F.sr===1?"L\'ultima stagione si è chiusa":"Le ultime "+F.sr+" stagioni si sono chiuse")+' in rosso.</b> Alla terza di fila la società ti esonera. Finché la stima resta negativa, a fine mercato può vendere un giocatore per te.</p>':'')+(F.cassa<0?'<p><b>Cassa sotto zero.</b> Niente acquisti né lavori.</p>':'')
+    +(F.sr?'<p><b style="color:var(--rel)">'+(F.sr===1?"L\'ultima stagione si è chiusa":"Le ultime "+F.sr+" stagioni si sono chiuse")+' in rosso.</b></p>':'')+contiT()+(F.cassa<0?'<p><b>Cassa sotto zero.</b> Niente acquisti né lavori.</p>':'')
     +(mg===null?'':mg>0?'':'<p><b style="color:var(--rel)">Così chiudi la stagione in rosso</b>: circa <b>'+S(-mg)+'</b></p>')
     +'<div class="tablebox"><table class="bil"><thead><tr><th class="l">In euro</th><th>Finora</th><th>Stima a fine anno</th>'+(P?'<th>Scorsa</th>':'')+'</tr></thead><tbody>'+corpo+riga("Saldo dell'anno",tutte,"bto")+fila(F.gia?"In cassa al tuo arrivo":"Avanzo dell'anno scorso",[F.ap,F.ap],"bvo")+fila("Cassa totale",[F.cassa,F.ap+som(D,tutte)],"bto")+'</tbody></table></div>'
     +'</section>'
@@ -10114,10 +10178,10 @@ function renderFine(box){
   su("cAnno",function(){fineV="ver";fineMsg=fineS="";cambiaAnno();scrollTo(0,0)});su("cCopia",function(){esporta(posto,renderCar)});
 }
 function fineVer(c,f,id){
-  var M=W.mio,tx=f.fal?"Terza stagione di fila chiusa in rosso: la società ti ha esonerato.":f.es?"La società ti ha esonerato.":f.via?"La squadra è uscita dalle serie del gioco: il tuo contratto finisce qui.":f.ok?"Obiettivo centrato.":"Obiettivo mancato.";
+  var M=W.mio,tx=f.fal?"La società ti ha esonerato per i conti in rosso.":f.es?"La società ti ha esonerato.":f.via?"La squadra è uscita dalle serie del gioco: il tuo contratto finisce qui.":f.ok?"Obiettivo centrato.":"Obiettivo mancato.";
   c.innerHTML='<div class="cols"><div class="colonna"><section class="card"><h2>Verdetto</h2><p style="font-size:18px"><b>'+esc(M.n)+': '+f.pos+'ª con '+f.pt+' punti</b>'+(f.camp?" · campione":f.sale?" · promossa":f.scende?" · retrocessa":"")+'</p><p><b>'+tx+'</b> Chiedevano: '+esc(M.ob.testo)+'.</p>'
     +[f.eu,f.cn].map(function(x){return x?'<p>'+coppaT(x)+'</p>':''}).join("")
-    +'<p>Soddisfazione della società: fiducia <b>'+M.fid+'</b> su 100, '+segno(f.delta)+' con il giudizio finale</p>'+barraF("Fiducia",M.fid,M.fid<35)+(function(){var x=Elo.classifica(W,LEAGUES).filter(function(y){return y.n===M.n})[0];return '<p>Nel mondo: <b>'+postoN(x.pe)+'</b> per Elo ('+nInt(x.elo)+'), era '+postoN(x.ve)+' a inizio stagione.</p>'})()+(M.man?'<p>La tua fama: <b>'+Math.round(M.man.fama)+'</b> su 100 · '+famaT(M.man.fama)+'</p>'+barraF("Fama",Math.round(M.man.fama)):'')+'</section></div><div class="colonna">'+storiaCar()+'</div></div>';
+    +'<p>Soddisfazione della società: fiducia <b>'+M.fid+'</b> su 100, '+segno(f.delta)+' con il giudizio finale'+(f.con?', di cui −'+f.con+' per i conti in rosso':'')+'</p>'+barraF("Fiducia",M.fid,M.fid<35)+(function(){var x=Elo.classifica(W,LEAGUES).filter(function(y){return y.n===M.n})[0];return '<p>Nel mondo: <b>'+postoN(x.pe)+'</b> per Elo ('+nInt(x.elo)+'), era '+postoN(x.ve)+' a inizio stagione.</p>'})()+(M.man?'<p>La tua fama: <b>'+Math.round(M.man.fama)+'</b> su 100 · '+famaT(M.man.fama)+'</p>'+barraF("Fama",Math.round(M.man.fama)):'')+'</section></div><div class="colonna">'+storiaCar()+'</div></div>';
 }
 function fineCom(c,f,id){
   var L=LEAGUES[id],F=W.fine.leghe[id],p=World.PIRAMIDI[L.country],al=function(x){var y=x&&x.albo&&x.albo[x.albo.length-1];return y&&y.anno===W.anno?y.c:{}},E1=al(W.eu),N=al(W.cn),T=al(W.ct),st=S[id],CA=W.albo[W.albo.length-1].c;
