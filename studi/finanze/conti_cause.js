@@ -1,0 +1,11 @@
+// Da dove viene lo scarto tra il conto previsto a inizio stagione e quello vero. Uso: node conti_cause.js cartella
+"use strict";
+const fs=require("fs"),D=process.argv[2]+"/",R=[];for(const f of fs.readdirSync(D))if(/jsonl$/.test(f))for(const l of fs.readFileSync(D+f,"utf8").split("\n"))if(l){const r=JSON.parse(l);if(r.mov)R.push(r)}
+const m=x=>(x/1e6).toFixed(1).padStart(6),av=a=>a.reduce((x,y)=>x+y,0)/a.length,FU=["ces","acq","lav","cap","pst","rat"];
+R.forEach(r=>{const v=r.mov;r.g=Object.keys(v).filter(k=>!FU.includes(k)&&!k.startsWith("gia_")).reduce((a,k)=>a+v[k],0);r.dS=-(-v.sti-r.sti0);r.dP=(v.spo||0)-r.merc;r.dO=v.oss||0;r.dR=r.g-r.tipo-r.dS-r.dP-r.dO});
+function riga(n,a){if(a.length)console.log(n.padEnd(34),String(a.length).padStart(3),"previsto",m(av(a.map(r=>r.tipo))),"| stipendi",m(av(a.map(r=>r.dS))),"| rate sponsor",m(av(a.map(r=>r.dP))),"| osservatori",m(av(a.map(r=>r.dO))),"| resto",m(av(a.map(r=>r.dR))),"| vero",m(av(a.map(r=>r.g))))}
+const B=r=>r.id==="ITA_B";
+for(const mo of ["all","man","rifa"]){for(const n of ["Palermo","Modena","Cremonese","Carrarese","Hellas Verona","Cesena","Virtus Entella","Sampdoria"])riga(mo+" B "+n,R.filter(r=>r.modo===mo&&B(r)&&r.n===n));riga(mo+" ITA_A",R.filter(r=>r.modo===mo&&r.id==="ITA_A"));riga(mo+" B anno 1",R.filter(r=>r.modo===mo&&B(r)&&r.y===1));riga(mo+" B anni 2-3",R.filter(r=>r.modo===mo&&B(r)&&r.y>1))}
+riga("B, stipendi < 25 mln",R.filter(r=>r.modo!=="rifa"&&B(r)&&r.sti0<25e6));riga("B, stipendi > 25 mln",R.filter(r=>r.modo!=="rifa"&&B(r)&&r.sti0>25e6));
+for(const [t,f] of [["promosso in B, all+man",r=>r.sale],["non promosso",r=>!r.sale&&!r.scende],["retrocesso",r=>r.scende]])riga("B "+t,R.filter(r=>r.modo!=="rifa"&&B(r)&&f(r)));
+for(const mo of ["all","man","rifa"]){const a=R.filter(r=>r.modo===mo);console.log(mo,"stagioni",a.length,"cassa<0",a.filter(r=>r.cassa<0).length,"due di fila",a.filter(r=>r.sr===2).length,"tre",a.filter(r=>r.sr>=3).length,"apporti totali",m(a.reduce((s,r)=>s+(r.mov.cap||0),0)),"dopo un rosso: recupera",(()=>{let n=0,k=0,v=0;a.forEach(r=>{if(r.cassa<0){const s=a.find(z=>z.n===r.n&&z.seme===r.seme&&z.y===r.y+1);if(s){n++;if(s.cassa>=0)k++;if((s.mov.ces||0)>2e6)v++}}});return k+"/"+n+" (con vendita "+v+")"})())}
