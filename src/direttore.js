@@ -122,7 +122,7 @@ function minimo(W,g){var R=W.rose[W.mio.n].g;return R.length<=Affari.MIN||R.filt
 function vendiFuori(W){
   var S=stato(W),A=Affari.stato(W),c=Affari.club(W),l=c.R.g.filter(function(g){return fuori(W,g.id)&&!g.z&&!Affari.resta(W,g)}),O;if(!l.length)return;
   l.forEach(function(g){if(A.ven.indexOf(g.id)<0)A.ven.push(g.id)});O=Affari.offerte(W);
-  l.forEach(function(g){var o=O[g.id],t=conta(c,g);if(!o||minimo(W,g)&&Affari.passo(W)<4||o[0].e<.85*Mercato.valore(g)&&Affari.passo(W)<4||!Affari.vendi(W,g.id,o[0].a))return;S.fv=(S.fv||0)+1;S.nomi={};if(t){S.max++;S.x=0;S.via=S.via.filter(function(r){return r!==g.r})}});
+  l.forEach(function(g){var o=O[g.id],t=conta(c,g);if(!o||minimo(W,g)&&Affari.passo(W)<4||o[0].e<.85*Affari.equo(W,g,c)&&Affari.passo(W)<4||!Affari.vendi(W,g.id,o[0].a))return;S.fv=(S.fv||0)+1;S.nomi={};if(t){S.max++;S.x=0;S.via=S.via.filter(function(r){return r!==g.r})}});
 }
 function fermo(W,id){return Affari.stato(W).fer.indexOf(id)>=0}
 /* titolari e riserve di pari livello: il club non li vende senza chiedere */
@@ -142,14 +142,14 @@ function riserve(W,LEGHE){
   var S=stato(W),A=Affari.stato(W),c=Affari.club(W),rosso=situazione(W,LEGHE).k>1,n={},O;c.R.g.forEach(function(g){n[g.r]=(n[g.r]||0)+1});
   var l=c.R.g.filter(function(g){return !conta(c,g)&&!fuori(W,g.id)&&!g.z&&!fermo(W,g.id)&&!Affari.resta(W,g)&&(Affari.chiede(W,g.id)||g.eta>21&&(c.tit(c.R.g.filter(function(x){return x.r===g.r&&c.ger[x.id]===c.ger[g.id]-1})[0]||g)?rosso:g.eta>=(g.r==="P"?31:28)))}).sort(function(a,b){return b.eta-a.eta});
   A.ven=l.map(function(g){return g.id});if(!l.length)return;O=Affari.offerte(W);
-  l.forEach(function(g){var o=O[g.id],R=W.rose[W.mio.n].g;if(!o||S.u>=CESSIONI||R.length<=ROSA_VEN||n[g.r]<=Affari.MINR[g.r]+1||o[0].e<.85*Mercato.valore(g)&&!Affari.chiede(W,g.id)&&!rosso)return;if(Affari.vendi(W,g.id,o[0].a)){S.u++;n[g.r]--}});
+  l.forEach(function(g){var o=O[g.id],R=W.rose[W.mio.n].g;if(!o||S.u>=CESSIONI||R.length<=ROSA_VEN||n[g.r]<=Affari.MINR[g.r]+1||o[0].e<.85*Affari.equo(W,g,c)&&!Affari.chiede(W,g.id)&&!rosso)return;if(Affari.vendi(W,g.id,o[0].a)){S.u++;n[g.r]--}});
 }
 
 /* ---- risanamento ---- la società può cedere chiunque, titolari compresi; i punti fermi per ultimi. Al massimo TAGLIO per finestra, dalla terza settimana, finché la stagione non è avviata a chiudersi in pari. Parte il giocatore meno caro che basta a coprire il buco, contando prezzo e stipendio; se nessuno basta, quello che copre di più */
 var TAGLIO=3;
 function arischio(W,LEGHE){
   if(!si(W)||W.fine||W.live||Affari.finestra(W)<0||situazione(W,LEGHE).k<3)return null;var S=stato(W),b=-Finanze.finale(W,LEGHE),r=1-W.sett/World.SETT,c=Affari.club(W),w=Finanze.stipendi(W,LEGHE),l;if(b<=0||(S.tg||0)>=TAGLIO||!c)return null;
-  l=c.R.g.filter(function(g){return !g.z&&!Affari.resta(W,g)}).map(function(g){var i=c.R.g.indexOf(g),n;c.R.g.splice(i,1);try{n=Finanze.stipendi(W,LEGHE)}finally{c.R.g.splice(i,0,g)}return {g:g,x:.85*Mercato.valore(g)+r*(w-n),f:fermo(W,g.id)?1:0}}).sort(function(a,z){return a.f-z.f||a.x-z.x});
+  l=c.R.g.filter(function(g){return !g.z&&!Affari.resta(W,g)}).map(function(g){var i=c.R.g.indexOf(g),n;c.R.g.splice(i,1);try{n=Finanze.stipendi(W,LEGHE)}finally{c.R.g.splice(i,0,g)}return {g:g,x:.85*Affari.equo(W,g,c)+r*(w-n),f:fermo(W,g.id)?1:0}}).sort(function(a,z){return a.f-z.f||a.x-z.x});
   return (l.filter(function(y){return y.x>=b&&!y.f})[0]||l.filter(function(y){return !y.f}).pop()||l[l.length-1]||{}).g||null;
 }
 function risana(W,LEGHE){

@@ -626,7 +626,7 @@ function parolaMorale(m){return m<25?"a terra":m<42?"giù":m<58?"normale":m<75?"
 /* ---- controllo di una rosa letta da file ----
    Restituisce l'elenco dei problemi (vuoto = valida). Non si fida di nulla: tipi, limiti, id doppi, testi che potrebbero contenere codice HTML. */
 function controlla(rosa){
-  var er=[],ids={},ch={id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1,z:1,x:1,t:1,vv:1,u:1,w:1},portieri=0;
+  var er=[],ids={},ch={ri:1,id:1,n:1,naz:1,eta:1,r:1,a:1,v:1,m:1,s:1,k:1,h:1,e:1,o:1,p:1,q:1,y:1,c:1,i:1,r2:1,l:1,fr:1,z:1,x:1,t:1,vv:1,u:1,w:1},portieri=0;
   function ha(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
   function ogg(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
   function num(x,a,b){return typeof x==="number"&&isFinite(x)&&x>=a&&x<=b}
@@ -650,7 +650,7 @@ function controlla(rosa){
     if(!num(g.m,0,100))er.push(q+"morale non valido");
     if(g.s!==undefined&&!(Array.isArray(g.s)&&(g.s.length===3||(g.s.length===4||g.s.length===5&&int(g.s[4],0,g.s[0]))&&int(g.s[3],0,1000))&&int(g.s[0],0,200)&&int(g.s[1],g.s[0],10*g.s[0])&&int(g.s[2],0,1000)))er.push(q+"voti non validi");
     if([["k",6],["h",5]].some(function(y){var z=g[y[0]];return z!==undefined&&!(Array.isArray(z)&&z.length===y[1]&&z.every(function(x){return int(x,0,5000)}))}))er.push(q+"statistiche non valide");
-    if(g.e!==undefined&&!(Array.isArray(g.e)&&g.e.length===3&&g.e.every(function(x){return num(x,0,5000)}))||g.o!==undefined&&!num(g.o,-3,6))er.push(q+"andamento non valido");
+    if(g.e!==undefined&&!(Array.isArray(g.e)&&g.e.length===3&&g.e.every(function(x){return num(x,0,5000)}))||g.o!==undefined&&!num(g.o,-3,6)||g.ri!==undefined&&!int(g.ri,1,6))er.push(q+"andamento non valido");
     if(g.z!==undefined&&g.z!==1)er.push(q+"ritiro non valido");
     if(g.u!==undefined&&!num(g.u,-60,60)||g.w!==undefined&&!int(g.w,0,120))er.push(q+"crescita non valida");
     if(g.vv!==undefined&&g.vv!==1)er.push(q+"vivaio non valido");

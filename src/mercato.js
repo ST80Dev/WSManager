@@ -1,6 +1,6 @@
 /* Valori di mercato in euro. Disegno, decisioni e numeri in docs/MERCATO.md.
    Ogni giocatore ha: g.h = stagioni passate (fama), g.e = [presenze, somma voti, MoM] recenti, che a ogni rivalutazione si riducono a RESTA,
-   g.o = forma in punti, ricalcolata ogni OGNI settimane. Il valore in euro non si salva: si ricava da questi */
+   g.o = forma in punti, ricalcolata ogni OGNI settimane, g.ri = da quanto gioca poco, da 1 a PASSI_RI (assente = gioca). Il valore in euro non si salva: si ricava da questi */
 var Mercato=(function(Rosa){
 "use strict";
 var MIN=2500,OGNI=4,RESTA=.75;
@@ -37,7 +37,16 @@ function carte(g,q,k){return g.a.map(function(x,j){return Math.round(lim(x+(q.v-
 var MODA=.45,LIMITE=Math.log(1.25);
 function euro(g,forma){
   var a=Rosa.AMPV(g.v)/6,e=g.r==="P"&&g.eta>28?Math.max(28,g.eta-3):g.eta,v=stima(g).x+a*linea(g.eta,GIOV[0],GIOV[1]),b=linea(v,VX,VY),m=linea(v+a*punti(g,forma),VX,VY)-b;
-  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*(linea(e,CALO[0],CALO[1])+(linea(e,CALO[0],CALOC)-linea(e,CALO[0],CALO[1]))*campione(v))*RUOLO[g.r]*(g.z?.35:1)*(g.vv?linea((g.h?g.h[0]:0)+(g.s?g.s[0]:0),[0,12],[.35,1]):1)); /* g.vv: promosso dal vivaio dall'utente, prezzo pieno solo dopo 12 presenze, se no converrebbe promuovere per rivendere. g.z: ha annunciato il ritiro */
+  return Math.max(MIN,Math.exp(b+lim(MODA*m,-LIMITE,LIMITE))*(linea(e,CALO[0],CALO[1])+(linea(e,CALO[0],CALOC)-linea(e,CALO[0],CALO[1]))*campione(v))*RUOLO[g.r]*(g.z?.35:1)*(g.vv?linea((g.h?g.h[0]:0)+(g.s?g.s[0]:0),[0,12],[.35,1]):1)*(1-panca(g))); /* g.vv: promosso dal vivaio dall'utente, prezzo pieno solo dopo 12 presenze, se no converrebbe promuovere per rivendere. g.z: ha annunciato il ritiro */
+}
+/* ---- chi gioca poco ---- (chiesto dall'utente, 29 dicembre 2026) a parità di bravura vale fino a PANCA in meno, per tutte le squadre. Arriva un passo ogni OGNI settimane e nello stesso modo se ne va.
+   Niente fino a 21 anni (i minuti pesano già sulla crescita), intero da 24; portieri 0,4, perché il secondo non gioca mai */
+var PANCA=.2,PASSI_RI=6,POCO=[.5,.15];
+function panca(g){return g.ri?PANCA*g.ri/PASSI_RI*lim((g.eta-21)/3,0,1)*(g.r==="P"?.4:1):0}
+/* presenze rispetto a chi gioca di più in squadra: conta la quota migliore tra ultimi mesi e stagione, così chi torna da un infortunio e chi è appena arrivato da titolare non pagano subito */
+function minuti(g,te,ts){
+  if(g.i||te<3)return;var q=Math.max((g.e?g.e[0]:0)/te,ts?(g.s?g.s[0]:0)/ts:0),x=Math.round(PASSI_RI*lim((POCO[0]-q)/(POCO[0]-POCO[1]),0,1)),n=g.ri||0;
+  n+=x>n?1:x<n?-1:0;if(n)g.ri=n;else delete g.ri;
 }
 /* due cifre significative, tre da 100 in su: 5,8 milioni, 120 mila */
 function tondo(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10+1e-9)-1);return Math.round(x/p)*p}
@@ -53,9 +62,9 @@ function medio(t){return Rosa.LIV((t.attAbs+t.difAbs)/2)}
 function livello(t,R){var d=R&&R.d||[0,0];return medio({attAbs:t.attAbs-d[0],difAbs:t.difAbs-d[1]})}
 /* ogni OGNI settimane: conta chi fa meglio del previsto, non chi è forte (quello è già nel valore) */
 function rivaluta(W){
-  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var R=W.rose[t.n],m=livello(t,R);if(R)R.g.forEach(function(g){
-    var e=g.e,o=g.o||0,f=0;if(!e&&!o)return;
-    if(e)f=2*(resa(g.r,e[0],e[1],e[2],8)-ATTESA[0]-ATTESA[1]*stacco(g,m))*Math.min(1,(g.s?g.s[0]:0)/8);
+  for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var R=W.rose[t.n],m=livello(t,R),te=0,ts=0;if(!R)return;R.g.forEach(function(g){if(g.e)te=Math.max(te,g.e[0]);if(g.s)ts=Math.max(ts,g.s[0])});R.g.forEach(function(g){
+    minuti(g,te,ts);var e=g.e,o=g.o||0,f=0;if(!e&&!o)return;
+    if(e)f=2*(resa(g.r,e[0],e[1],e[2],8)-ATTESA[0]-ATTESA[1]*stacco(g,m))*Math.min(1,(g.s?g.s[0]:0)/8);if(f>0&&g.ri)f*=1-g.ri/PASSI_RI; /* chi gioca poco non sale come un titolare */
     f=Math.round(100*lim(lim(f,FORMA[0],FORMA[1]),o-PASSO,o+PASSO))/100;if(f)g.o=f;else delete g.o;
     if(e){e=e.map(function(x){return Math.round(10*RESTA*x)/10});if(e[0]>=.5)g.e=e;else delete g.e}})});
 }
@@ -113,6 +122,6 @@ function scambi(C,rng,inverno){
 function scrivi(x){return x>=1e6?(x/1e6).toFixed(x<1e7&&x%1e6?1:0).replace(".",",")+" mln":x>=1e4?Math.round(x/1e3)+" mila":String(Math.round(x)).replace(/(\d)(\d{3})$/,"$1.$2")}
 /* euro per la sola bravura v, senza età, ruolo, fama e forma: base degli stipendi (finanze.js) */
 function base(v){return Math.exp(linea(v,VX,VY))}
-return {campione:campione,base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,scalino:scalino,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
+return {panca:panca,campione:campione,base:base,MIN:MIN,OGNI:OGNI,ATT:ATT,resa:resa,fama:fama,euro:euro,tondo:tondo,scalino:scalino,valore:valore,spinta:spinta,rivaluta:rivaluta,riuscita:riuscita,stima:stima,carte:carte,sorte:sorte,dote:dote,scambi:scambi,sboccio:sboccio,passato:passato,stacco:stacco,medio:medio,livello:livello,scrivi:scrivi};
 })(typeof module!=="undefined"?require("./rosa.js"):Rosa);
 if(typeof module!=="undefined")module.exports=Mercato;
