@@ -677,7 +677,14 @@ function limite(naz,casa){
   if(!VERI){VERI={};Object.keys(Reali.DATI).forEach(function(n){Reali.leggi(n).g.forEach(function(g){(VERI[g.naz]=VERI[g.naz]||[]).push(Rosa.valore(g))})});for(var k in VERI)VERI[k].sort(function(a,b){return b-a})}
   var l=VERI[naz];return !l||l.length<23?99:casa&&(l.length<40||naz==="KSA")?l[10]:l.length<40?l[22]:l[29];
 }
-function nuova(W,LEGHE,id,t){var x=reale(W,LEGHE,id,t);return x?Mercato.passato(x,meno(t,x.d),World.gen(W,"fama",t.n),true):Mercato.passato(Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),{giovani:!!World.RISERVE[t.n],tetto:W.reali?tetto(t):0,limite:W.reali?limite:null}),t,World.gen(W,"fama",t.n))}
+/* giovani veri in più nelle squadre inventate, solo all'inizio: la forza del club non cambia, la differenza va nello scarto */
+function promesse(W,t,R){
+  var l=W.reali&&W.anno===0?Reali.aggiunti(t.n):[];if(!l.length)return R;var r=World.gen(W,"aggiunti",t.n);
+  l.forEach(function(g){g.id=Math.floor(r()*1048576).toString(36)+"-"+Math.floor(r()*1073741824).toString(36);g.m=50;g.v=Rosa.valore(g);R.g.push(g)});
+  R.g.sort(function(x,y){return "PDCA".indexOf(x.r)-"PDCA".indexOf(y.r)});
+  var f=Rosa.forzaPiena(R);scarto(R,[t.attAbs-f.attAbs,t.difAbs-f.difAbs],1);return R;
+}
+function nuova(W,LEGHE,id,t){var x=reale(W,LEGHE,id,t);return x?Mercato.passato(x,meno(t,x.d),World.gen(W,"fama",t.n),true):Mercato.passato(x=promesse(W,t,Rosa.genera(t,LEGHE[id].country,World.gen(W,"rosa",t.n),{giovani:!!World.RISERVE[t.n],tetto:W.reali?tetto(t):0,limite:W.reali?limite:null})),meno(t,x.d),World.gen(W,"fama",t.n))}
 /* scarto del giorno in due parti: le assenze (undici di oggi contro undici pieno, tutti riposati e col morale neutro) pesano di più, perché con la curva dei valori le riserve sono vicine ai titolari;
    stanchezza, morale e affiatamento restano come sono. Sul livello medio il peso segue ampiezza e pendenza della curva, sulla differenza attacco-difesa è fisso */
 var ASSENZE=2.1;

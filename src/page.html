@@ -1836,7 +1836,7 @@ function renderRe(){var b=$("campRe"),si=soloCampi()&&!(W.sett||W.anno);b.innerH
 var gioF={t:"",p:"",l:"",z:"",r:"",e:"",v:"",x:""},gioO="v",gioV=1,gioN=100,GION=100,gioC=null,gioT=null;
 function gioTutti(){
   var k=[W.seed,W.anno,W.sett].join("|");if(gioC&&gioC.k===k&&gioC.R===W.rose)return gioC.l;
-  var l=[];ORDER.forEach(function(id){W.leghe[id].teams.forEach(function(t){var R=W.rose[t.n],ve=!!(W.reali&&!W.anno&&Reali.DATI[t.n]);if(R)R.g.forEach(function(g){l.push({g:g,sq:t.n,id:id,ve:ve,e:Mercato.valore(g),f:piano(g.n+" "+t.n)})})})});
+  var l=[];ORDER.forEach(function(id){W.leghe[id].teams.forEach(function(t){var R=W.rose[t.n],re=W.reali&&!W.anno;if(R)R.g.forEach(function(g){l.push({g:g,sq:t.n,id:id,ve:!!re&&Reali.vero(t.n,g.n),e:Mercato.valore(g),f:piano(g.n+" "+t.n)})})})});
   gioC={k:k,R:W.rose,l:l};return l;
 }
 function piano(x){return x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
