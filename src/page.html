@@ -841,7 +841,7 @@ var GEST=[["Manager","Squadra, trattative, stadio e bilancio."],["Allenatore","S
 function bottoniG(si){return '<div class="moduli" role="group" aria-label="Gestione">'+[1,0].map(function(i){return '<button data-ge="'+i+'" aria-pressed="'+(i===si)+'">'+GEST[i][0]+'</button>'}).join("")+'</div><p><small>'+GEST[si][1]+'</small></p>'}
 function bottoniGest(){return '<p style="margin-bottom:6px"><b>'+(W.fine?"Gestione della prossima stagione":"Gestione di questa stagione")+'</b></p>'+bottoniG(Direttore.si(W)?1:0)+'<p class="mno">Si cambia solo tra una stagione e l\'altra.</p>'}
 function legaGest(c){Array.prototype.forEach.call(c.querySelectorAll("[data-ge]"),function(b){b.onclick=function(){var i=b.getAttribute("data-ge");if(Direttore.imposta(W,LEAGUES,i==="1")){obiettivi={};salva()}renderCar();var x=$("viewCar").querySelector('[data-ge="'+i+'"]');if(x)x.focus({preventScroll:true})}})}
-function schedaGest(){return '<section class="card"><h2>Che cosa segue il club</h2><p>Biglietti, sponsor, stipendi, osservatori e lavori obbligatori. Contano solo i risultati, non i conti.</p></section>'}
+function schedaGest(){return '<section class="card"><h2>Che cosa segue il club</h2><p>Biglietti, sponsor, stipendi, osservatori e lavori obbligatori. Tu rispondi solo dei risultati.</p></section>'}
 function famaT(f){return f<20?"Sconosciuto ai più":f<35?"Noto nelle serie minori":f<50?"Un nome che comincia a girare":f<65?"Allenatore stimato":f<80?"Tra i più richiesti":"Fama mondiale"}
 /* scheda di un club che offre la panchina. az = pulsanti */
 function cartaOff(n,az){
@@ -1364,7 +1364,7 @@ function carFinanze(c){
   function fila(t,v,cl){return '<tr class="'+cl+'"><td class="l">'+t+'</td>'+v.map(function(x){return '<td>'+S(x).replace(" €","")+'</td>'}).join("")+(P?'<td></td>':'')+'</tr>'}
   var tutte=[],corpo=GRUPPI.map(function(g,i){tutte=tutte.concat(g[1]);return riga(g[0],g[1],"bgr")+g[1].map(function(k){return riga(NV[k],[k],"bvo")}).join("")+(i===1?riga("Ricavi meno costi",tutte.slice(),"bto"):"")}).join("");mg=W.fine?null:Finanze.margine(W,LEAGUES);
   c.innerHTML='<div class="cols"><section class="card"><h2>Bilancio della società</h2><div class="stn">'+[[S(F.ap),F.gia?"in cassa al tuo arrivo":"avanzo dell'anno scorso"],[S(F.cassa),"in cassa oggi, con TV e sponsor già versati"],[mg===null?"–":S(Math.max(0,mg)),"budget a disposizione"]].map(function(y){return '<div><b>'+y[0]+'</b><span>'+y[1]+'</span></div>'}).join("")+'</div>'
-    +(F.sr?'<p><b style="color:var(--rel)">'+(F.sr===1?"L\'ultima stagione si è chiusa":"Le ultime "+F.sr+" stagioni si sono chiuse")+' in rosso.</b></p>':'')+contiT()+(F.cassa<0?'<p><b>Cassa sotto zero.</b> Niente acquisti né lavori.</p>':'')
+    +contiT()+(F.cassa<0?'<p><b>Cassa sotto zero.</b> Niente acquisti né lavori.</p>':'')
     +(mg===null?'':mg>0?'':'<p><b style="color:var(--rel)">Così chiudi la stagione in rosso</b>: circa <b>'+S(-mg)+'</b></p>')
     +'<div class="tablebox"><table class="bil"><thead><tr><th class="l">In euro</th><th>Finora</th><th>Stima a fine anno</th>'+(P?'<th>Scorsa</th>':'')+'</tr></thead><tbody>'+corpo+riga("Saldo dell'anno",tutte,"bto")+fila(F.gia?"In cassa al tuo arrivo":"Avanzo dell'anno scorso",[F.ap,F.ap],"bvo")+fila("Cassa totale",[F.cassa,F.ap+som(D,tutte)],"bto")+'</tbody></table></div>'
     +'</section>'

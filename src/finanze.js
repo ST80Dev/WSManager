@@ -417,19 +417,21 @@ function chiudi(W,LEGHE,fine,meglio){
   var x=fine.camp?1:quotaPremio(p,n);if(fine.sale)x=Math.max(x,.8);
   muovi(F,"pre",x*Z);muovi(F,"spo",rata(L,F,fine.scende?0:fine.camp||fine.sale?Math.max(1,merito(W,p,n)):merito(W,p,n)));F.sr=F.cassa<0?(F.sr||0)+1:0;F.tp={p:fine.sale?n:fine.scende?1:p,n:n};
   var t=.2*(meglio-.5)+(fine.sale?.2:0)-(fine.scende?.12:0)+(p===1?.06:0)+(v?.03:0),e=fine.eu;if(e)t+=e.v&&e.t==="FI"?.12:{FI:.08,SF:.06,QF:.04,OT:.03,FC:.02,GI:.02}[e.t]||0;
-  F.T=Math.max(60,Math.round(F.T*(1+Math.min(fine.sale?.2:.12,t))));F.wf=Math.round(stipendi(W,LEGHE));F.pro=fine.sale||fine.camp?2:fine.ok?1:0;if(fine.sale||fine.scende)F.sce=fine.scende?1:2;F.sa=fine.sale?1:0;
+  F.T=Math.max(60,Math.round(F.T*(1+Math.min(fine.sale?.2:.12,t))));F.sc0=F.sce;F.pro=fine.sale||fine.camp?2:fine.ok?1:0;if(fine.sale||fine.scende)F.sce=fine.scende?1:2;F.sa=fine.sale?1:0;
 }
 /* ---- quanto mette la proprietà (dell'utente, 29 dicembre 2026) ---- F.mon = monte stipendi che sostiene. Ogni estate segue per intero crescita, età e cambi di serie della rosa; degli stipendi aggiunti o tolti sul mercato solo una parte, secondo i risultati (SOST: obiettivo mancato, centrato, promozione o titolo; tagli).
    Lo sponsor si rifà poi come per un club appena preso, con lo stadio che il club avrebbe di suo: quello che l'utente ha costruito resta un guadagno in più. Prima restava quasi fermo mentre gli stipendi correvano, e dal secondo anno i conti andavano alla deriva in su o in giù */
 var SOST=[.1,.35,.6],TAGLI=.35;
-function sostegno(W,LEGHE){
-  var F=W.mio.fin,w=stipendi(W,LEGHE),wf=F.wf||w,d=wf-(F.mon||wf),V={},k;F.mon=Math.round(Math.max(.3*w,(F.mon||wf)+(w-wf)+d*(d>0?SOST[F.pro||0]:TAGLI)));delete F.wf;delete F.pro;
+function sostegno(W,LEGHE,prima){ /* prima = contratti dell'anno finito */
+  var F=W.mio.fin,ora=F.con,sce=F.sce,w=stipendi(W,LEGHE),a,b,m,d,V={},k;
+  F.sce=F.sc0===undefined?sce:F.sc0;a=stipendi(W,LEGHE);F.con=prima||ora;b=stipendi(W,LEGHE);F.con=ora;F.sce=sce; /* a = rosa di oggi senza il cambio di serie, b = la stessa con i contratti di prima */
+  m=((F.mon||b)+a-b)*w/Math.max(1,a);d=w-m;F.mon=Math.round(Math.max(.6*w,m+d*(d>0?SOST[F.pro||0]:TAGLI)));delete F.sc0;delete F.pro;
   for(k in W)V[k]=W[k];V.mio={n:W.mio.n};F.spb=nuovo(V,LEGHE,F.mon,F.tp).spb;
 }
 /* annata nuova, dopo World.prossima */
 function annata(W,LEGHE){
   if(!W.mio)return;var F=W.mio.fin;if(!F||F.n!==W.mio.n){deposita(W);W.mio.fin=null;assicura(W,LEGHE);return}
-  F.s=0;delete F.da;F.prec=F.mov;F.mov={};F.ap=F.cassa;F.ult=null;delete F.ps;delete F.og;F.der=F.sa?1:0;delete F.sa;F.ng=Math.floor((F.ng||0)/2);delete F.gia;listino(W,LEGHE);firma(W,1);sostegno(W,LEGHE);if(F.cassa<0)muovi(F,"cap",Math.min(-F.cassa,CAPIT*stipendi(W,LEGHE)));anticipo(W,LEGHE);
+  F.s=0;delete F.da;F.prec=F.mov;F.mov={};F.ap=F.cassa;F.ult=null;delete F.ps;delete F.og;F.der=F.sa?1:0;delete F.sa;F.ng=Math.floor((F.ng||0)/2);delete F.gia;listino(W,LEGHE);var c0=F.con;firma(W,1);sostegno(W,LEGHE,c0);if(F.cassa<0)muovi(F,"cap",Math.min(-F.cassa,CAPIT*stipendi(W,LEGHE)));anticipo(W,LEGHE);
 }
 /* controllo dei dati letti da file: null se va bene */
 function controlla(W){
@@ -440,7 +442,7 @@ function controlla(W){
   function voci(m){return !!m&&typeof m==="object"&&Object.keys(m).every(function(k){return VOCI.some(function(v){return v[0]===k})&&soldi(m[k])})}
   try{var ok=F.ver===2&&F.n===W.mio.n&&soldi(F.spb)&&F.spb>=0&&int(F.sce,0,2)&&!!F.tp&&int(F.tp.p,1,60)&&int(F.tp.n,1,60)&&(F.gia===undefined||soldi(F.gia.spo)&&soldi(F.gia.tv))&&int(F.s,0,World.SETT)&&soldi(F.cassa)&&soldi(F.ap)&&int(F.T,0,1e8)&&(F.ps===undefined||int(F.ps.n,1,99)&&ORF.every(function(b){return int(F.ps.v[b]||0,0,1e9)&&int(F.ps.p[b]||0,0,1e9)}))&&(F.og===undefined||typeof F.og.k==="string"&&F.og.k.length<80&&F.og.m>0&&F.og.m<9)&&(F.er===undefined||int(F.er,0,1e5))&&typeof F.f==="number"&&Math.abs(F.f)<=1&&voci(F.mov)&&(F.prec===null||voci(F.prec))
     &&ORD.every(function(k){var l=F.l[k],m=0;for(var i=0;i<l.r;i++)m+=LATI[k].m[i];return int(l.r,1,LATI[k].m.length)&&int(l.p,0,m)&&int(l.s,0,1)&&int(l.c,0,1)})&&Object.keys(EXTRA).every(function(k){return int(F.x[k],EXTRA[k].min,EXTRA[k].max)})
-    &&ORF.every(function(b){return b==="p"&&F.pr[b]===undefined||int(F.pr[b],1,2000)})&&F.lav.length<=12&&int(F.der,0,1)&&int(F.ng,0,20)&&(F.da===undefined||int(F.da,0,World.SETT))&&(F.sr===undefined||int(F.sr,0,50))&&(F.mon===undefined||int(F.mon,0,1e12))&&(F.wf===undefined||int(F.wf,0,1e12))&&(F.pro===undefined||int(F.pro,0,2))&&(F.con===undefined||!!F.con&&Object.keys(F.con).length<=60&&Object.keys(F.con).every(function(k){return /^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(k)&&int(F.con[k],0,1e12)}))&&(F.kc===undefined||typeof F.kc==="number"&&F.kc>=.1&&F.kc<=1)&&(F.kp===undefined||typeof F.kp==="number"&&F.kp>0&&F.kp<=2)&&(F.sa===undefined||int(F.sa,0,1))&&F.lav.every(function(x){return int(x.r,1,16)&&int(x.q,1,12000)&&(x.k==="x"?!!EXTRA[x.v]:!!LATI[x.k]&&/^[pscra]$/.test(x.v))})
+    &&ORF.every(function(b){return b==="p"&&F.pr[b]===undefined||int(F.pr[b],1,2000)})&&F.lav.length<=12&&int(F.der,0,1)&&int(F.ng,0,20)&&(F.da===undefined||int(F.da,0,World.SETT))&&(F.sr===undefined||int(F.sr,0,50))&&(F.mon===undefined||int(F.mon,0,1e12))&&(F.sc0===undefined||int(F.sc0,0,2))&&(F.pro===undefined||int(F.pro,0,2))&&(F.con===undefined||!!F.con&&Object.keys(F.con).length<=60&&Object.keys(F.con).every(function(k){return /^[0-9a-z]{1,8}-[0-9a-z]{1,8}$/.test(k)&&int(F.con[k],0,1e12)}))&&(F.kc===undefined||typeof F.kc==="number"&&F.kc>=.1&&F.kc<=1)&&(F.kp===undefined||typeof F.kp==="number"&&F.kp>0&&F.kp<=2)&&(F.sa===undefined||int(F.sa,0,1))&&F.lav.every(function(x){return int(x.r,1,16)&&int(x.q,1,12000)&&(x.k==="x"?!!EXTRA[x.v]:!!LATI[x.k]&&/^[pscra]$/.test(x.v))})
     &&(F.pre===null||int(F.pre.r,1,1e12)&&int(F.pre.n,1,100)&&(F.pre.c===undefined||int(F.pre.c,1,1e12)&&int(F.pre.t,F.pre.n,100)))&&(F.ult===null||["sp","big","neg","s"].every(function(k){return int(F.ult[k],0,1e10)})&&typeof F.ult.av==="string"&&F.ult.av.length<60&&(F.ult.af===undefined||F.ult.af===1)&&(F.ult.v===undefined||ORF.every(function(b){return int(F.ult.v[b]||0,0,1e6)&&int(F.ult.p[b]||0,0,1e6)})));
     return ok?null:"finanze non valide"}catch(e){return "finanze non valide"}
 }
