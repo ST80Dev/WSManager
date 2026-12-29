@@ -160,8 +160,8 @@ function fermo(W,id){var S=stato(W);segna(S.fer,S.ven,id);if(S.fuo&&S.fer.indexO
 function via(W,g,a,e,forzata){
   var S=stato(W),v=voce(g,W.mio.n,a,e);v.k=quale(W);if(forzata)v.f=1;S.tr=S.tr.filter(function(x){return x.id!==g.id});S.tra.unshift(v);S.tra.length=Math.min(60,S.tra.length);S.ven=S.ven.filter(function(x){return x!==g.id});S.fer=S.fer.filter(function(x){return x!==g.id});S.via=S.via.filter(function(x){return x!==g.id});if(S.fuo)S.fuo=S.fuo.filter(function(x){return x!==g.id});delete S.vo[g.id];
   var R=W.rose[W.mio.n],corta=R.g.length<=MIN||R.g.filter(function(x){return x.r===g.r}).length<=MINR[g.r];
-  /* il ragazzo che sale al suo posto segue le regole dei promossi (g.vv, S.pr): se no bastava vendere tutti per ricevere ragazzi gratis da rivendere alla finestra dopo */
-  var y=Campo.passa(W,g.id,W.mio.n,a,corta);if(typeof y==="string")(S.pr=S.pr||{})[y]=W.anno;Finanze.muovi(W.mio.fin,"ces",e);
+  /* il ragazzo che sale al suo posto segue le regole dei promossi (g.vv, S.pr): se no bastava vendere tutti per ricevere ragazzi gratis da rivendere alla finestra dopo: 25-30 in cinque anni, 50 milioni al Palermo. Vale anche il limite di PROMOSSI a stagione: oltre, arrivano solo riempitivi */
+  var y=Campo.passa(W,g.id,W.mio.n,a,corta?Object.keys(S.pr||{}).length<PROMOSSI?1:2:0);if(typeof y==="string")(S.pr=S.pr||{})[y]=W.anno;Finanze.muovi(W.mio.fin,"ces",e);
 }
 function vendi(W,id,a){
   var x=trova(W,id);if(!x||x.sq!==W.mio.n||W.live||resta(W,x.g))return false;var o=(offerte(W)[id]||[]).filter(function(y){return y.a===a})[0];if(!o)return false;via(W,x.g,a,o.e);return true;
