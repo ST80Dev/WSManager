@@ -98,7 +98,9 @@ Object.assign(SRC, require('./eng_data.js'), require('./eur_data.js'));
 
 const LEAGUES = {
   BRA_A: { cur: "BRA_A_26", prev: ["BRA_A_25","BRA_B_25"] },
-  BRA_B: { cur: "BRA_B_26", prev: ["BRA_B_25","BRA_A_25"] },
+  BRA_B: { cur: "BRA_B_26", prev: ["BRA_B_25","BRA_A_25","BRA_C_25"] },
+  BRA_C: { cur: "BRA_C_26", prev: ["BRA_C_25", "BRA_B_25"], older: [["BRA_C_24", 0.25], ["BRA_C_23", 0.125]] },
+  BRA_D: { cur: "BRA_D_26", prev: ["BRA_C_25"], older: [["BRA_C_24", 0.125]] },
   ITA_A: { cur: "ITA_A_27", prev: ["ITA_A_26","ITA_B_26"], older: [["ITA_A_25",0.25],["ITA_A_24",0.125]] },
   ITA_B: { cur: "ITA_B_27", prev: ["ITA_B_26","ITA_A_26"], older: [["ITA_B_25",0.25],["ITA_B_24",0.125]] },
   SMR:   { cur: "SMR_26",   prev: [] },
@@ -120,13 +122,20 @@ const LEAGUES = {
   TUR_1: { cur: "TUR_1_27", prev: ["TUR_1_26"], older: [["TUR_1_25",0.25],["TUR_1_24",0.125]] },
   BEL_1: { cur: "BEL_1_27", prev: ["BEL_1_26"], older: [["BEL_1_25",0.25],["BEL_1_24",0.125]] },
   POL_1: { cur: "POL_1_27", prev: ["POL_1_26"], older: [["POL_1_25",0.25],["POL_1_24",0.125]] },
-  NOR_1: { cur: "NOR_1_27", prev: ["NOR_1_26"], older: [["NOR_1_25",0.25],["NOR_1_24",0.125]] },
+  NOR_1: { cur: "NOR_1_27", prev: ["NOR_1_26", "NOR_2_26"], older: [["NOR_1_25",0.25],["NOR_1_24",0.125]] },
+  NOR_2: { cur: "NOR_2_27", prev: ["NOR_2_26", "NOR_1_26", "NOR_3_26", "NOR_4_26"], older: [["NOR_2_25", 0.25], ["NOR_2_24", 0.125]] },
+  NOR_3: { cur: "NOR_3_27", prev: ["NOR_3_26", "NOR_2_26"], older: [["NOR_3_25", 0.25]] },
+  NOR_4: { cur: "NOR_4_27", prev: ["NOR_4_26", "NOR_2_26"], older: [["NOR_4_25", 0.25]] },
   KSA_1: { cur: "KSA_1_27", prev: ["KSA_1_26"], older: [["KSA_1_25",0.25],["KSA_1_24",0.125]] },
   ARG_1: { cur: "ARG_1_27", prev: ["ARG_1_26"], older: [["ARG_1_25",0.25],["ARG_1_24",0.125]] },
   USA_1: { cur: "USA_1_27", prev: ["USA_1_26"], older: [["USA_1_25",0.25],["USA_1_24",0.125]] },
   SUI_1: { cur: "SUI_1_27", prev: ["SUI_1_26"], older: [["SUI_1_25",0.25],["SUI_1_24",0.125]] },
   SWE_1: { cur: "SWE_1_27", prev: ["SWE_1_26"], older: [["SWE_1_25",0.25],["SWE_1_24",0.125]] },
   EST_1: { cur: "EST_1_27", prev: ["EST_1_26"], older: [["EST_1_25",0.25],["EST_1_24",0.125]] },
+  BOL_1: { cur: "BOL_1_27", prev: ["BOL_1_26"], older: [["BOL_1_25",0.25],["BOL_1_24",0.125]] },
+  CHI_1: { cur: "CHI_1_27", prev: ["CHI_1_26"], older: [["CHI_1_25",0.25],["CHI_1_24",0.125]] },
+  URU_1: { cur: "URU_1_27", prev: ["URU_1_26"], older: [["URU_1_25",0.25],["URU_1_24",0.125]] },
+  PAR_1: { cur: "PAR_1_27", prev: ["PAR_1_26"], older: [["PAR_1_25",0.25],["PAR_1_24",0.125]] },
   SGP_1: { cur: "SGP_1_27", prev: ["SGP_1_26"], older: [["SGP_1_25",0.25],["SGP_1_24",0.125]] },
   JPN_1: { cur: "JPN_1_27", prev: ["JPN_1_26", "JPN_2_26"], older: [["JPN_1_25",0.25],["JPN_1_24",0.125]] },
   JPN_2: { cur: "JPN_2_27", prev: ["JPN_2_26", "JPN_1_26"], older: [["JPN_2_25",0.25],["JPN_2_24",0.125]] },
@@ -150,9 +159,12 @@ const LEAGUES = {
   MNE_1: { cur: "MNE_1_27", prev: ["MNE_1_26"], older: [["MNE_1_25",0.25],["MNE_1_24",0.125]] },
   LUX_1: { cur: "LUX_1_27", prev: ["LUX_1_26"], older: [["LUX_1_25",0.25],["LUX_1_24",0.125]] },
   MDA_1: { cur: "MDA_1_27", prev: ["MDA_1_26"], older: [["MDA_1_25",0.25],["MDA_1_24",0.125]] },
-  WAL_1: { cur: "WAL_1_27", prev: ["WAL_1_26"], older: [["WAL_1_25",0.25],["WAL_1_24",0.125]] },
+  WAL_1: { cur: "WAL_1_27", prev: ["WAL_1_26", "WAL_2_26", "WAL_3_26"], older: [["WAL_1_25",0.25],["WAL_1_24",0.125]] },
+  WAL_2: { cur: "WAL_2_27", prev: ["WAL_1_26"], older: [["WAL_2_25", 0.25]] },
+  WAL_3: { cur: "WAL_3_27", prev: ["WAL_1_26"], older: [["WAL_3_25", 0.25]] },
   MLT_1: { cur: "MLT_1_27", prev: ["MLT_1_26"], older: [["MLT_1_25",0.25],["MLT_1_24",0.125]] },
-  NIR_1: { cur: "NIR_1_27", prev: ["NIR_1_26"], older: [["NIR_1_25",0.25],["NIR_1_24",0.125]] },
+  NIR_1: { cur: "NIR_1_27", prev: ["NIR_1_26", "NIR_2_26"], older: [["NIR_1_25",0.25],["NIR_1_24",0.125]] },
+  NIR_2: { cur: "NIR_2_27", prev: ["NIR_2_26", "NIR_1_26"], older: [["NIR_2_25", 0.25]] },
   FRO_1: { cur: "FRO_1_27", prev: ["FRO_1_26"], older: [["FRO_1_25",0.25],["FRO_1_24",0.125]] },
   LTU_1: { cur: "LTU_1_27", prev: ["LTU_1_26"], older: [["LTU_1_25",0.25],["LTU_1_24",0.125]] },
   LVA_1: { cur: "LVA_1_27", prev: ["LVA_1_26"], older: [["LVA_1_25",0.25],["LVA_1_24",0.125]] },
@@ -169,6 +181,7 @@ const LEAGUES = {
 // passaggi di stagione usati per misurare i divari tra serie adiacenti: [serie superiore, inferiore, stagione nuova, stagione vecchia]
 const TRANSITIONS = {
   "BRA_A|BRA_B": [["26","25"]],
+  "BRA_B|BRA_C": [["26","25"]],
   "ITA_A|ITA_B": [["27","26"],["26","25"],["25","24"]],
   "ENG_1|ENG_2": [["27","26"],["26","25"],["25","24"]],
   "ENG_2|ENG_3": [["27","26"],["26","25"],["25","24"]],
@@ -180,6 +193,12 @@ const TRANSITIONS = {
   "POR_1|POR_2": [["27","26"],["26","25"],["25","24"]],
   "NED_1|NED_2": [["27","26"],["26","25"],["25","24"]],
   "JPN_1|JPN_2": [["27","26"],["26","25"],["25","24"]],
+  "NOR_1|NOR_2": [["27","26"],["26","25"],["25","24"]],
+  "NOR_2|NOR_3": [["27","26"],["26","25"]],
+  "NOR_2|NOR_4": [["27","26"],["26","25"]],
+  "NIR_1|NIR_2": [["27","26"],["26","25"]],
+  "WAL_1|WAL_2": [["27","26"],["26","25"]],
+  "WAL_1|WAL_3": [["27","26"],["26","25"]],
 };
 
 let CAL={}; try{CAL=JSON.parse(fs.readFileSync(__dirname+"/calib.json"))}catch(e){}
@@ -260,6 +279,8 @@ const LEVEL = {
 // cioè 0,25 in scala log per lato. (elofootball.com usa una scala circa 1,6 volte più larga: non è confrontabile.)
 // Championship e Serie B: medie ricalcolate includendo Bolton e le quattro neopromosse in B che il sito elencava in C.
 const ELO = { ITA_A:1739, ITA_B:1542, ENG_1:1838, ENG_2:1606, ENG_3:1493, ENG_4:1388, BRA_A:1718, BRA_B:1611,
+  // Brasile, terza e quarta serie: STIME. Della C ClubElo segue due club (Ferroviária 1560 e Maringá 1548, tra le prime), della D nessuno
+  BRA_C:1490, BRA_D:1320,
   // Spagna, Germania e Francia: clubelo.com/Ranking del 21 dicembre 2026 (studi/europa). GER_3: 1478 su 17 squadre, corretto per le tre neopromosse assenti (stimate 1430)
   ESP_1:1766, ESP_2:1618, GER_1:1751, GER_2:1594, GER_3:1471, FRA_1:1715, FRA_2:1541,
   // Portogallo e Olanda: stessa pagina e stessa data, medie su tutte le squadre della serie
@@ -271,18 +292,23 @@ const ELO = { ITA_A:1739, ITA_B:1542, ENG_1:1838, ENG_2:1606, ENG_3:1493, ENG_4:
   // Svizzera: media delle dodici della prima serie (il sito dà 1532 contandone 14)
   SUI_1:1536, SWE_1:1504,
   // Giappone e Australia: clubelo.com/JPN e /AUS, medie di tutta la prima serie
-  JPN_1:1589, AUS_1:1426 };
+  JPN_1:1589, AUS_1:1426,
+  // Bolivia e Uruguay: clubelo.com/BRA del 30 dicembre 2026, tutte e sedici. Cile e Paraguay: solo le squadre presenti (ELO_CIMA)
+  BOL_1:1465, URU_1:1547 };
 const ELO_SMR_TOP3 = { names:["Virtus","La Fiorita","Tre Fiori"], mean:(1136+1102+966)/3 }; // solo 3 club coperti, dati 2025
 // campionati di cui ClubElo copre solo le prime: il livello è quello che dà alle squadre elencate la loro media. Gibilterra: media stimata (ClubElo non la copre; coefficiente UEFA poco sopra Andorra ed Estonia); in Andorra il sito scrive solo "Santa Coloma", intesa come FC
 // Giappone, seconda serie: ClubElo segue solo le tre retrocesse. Campionati regionali australiani: STIMATI (nessuna fonte), circa 200 Elo sotto la media della A-League per le migliori: nella Australia Cup 2026 hanno eliminato alcune squadre di A-League, ma di solito perdono
-const ELO_CIMA = { JPN_2:{names:["Yokohama FC","Shonan Bellmare","Albirex Niigata"],mean:1484}, AUS_2:{names:["APIA Leichhardt","Marconi Stallions","Sydney United 58"],mean:1230}, AUS_3:{names:["Oakleigh Cannons","Avondale","Heidelberg United","Preston Lions","South Melbourne"],mean:1230}, EST_1:{names:["Levadia Tallinn","Nõmme Kalju","Paide Linnameeskond","Flora Tallinn"],mean:1290}, LTU_1:{names:["Kauno Žalgiris","Žalgiris Vilnius","Panevėžys","Hegelmann","Banga Gargždai"],mean:1303}, LVA_1:{names:["Riga","RFS","Auda","Liepāja","Daugavpils"],mean:1359}, WAL_1:{names:["The New Saints","Connah's Quay Nomads","Penybont","Caernarfon Town","Haverfordwest County"],mean:1151}, MLT_1:{names:["Ħamrun Spartans","Floriana","Marsaxlokk","Birkirkara","Valletta","Hibernians"],mean:1256}, NIR_1:{names:["Linfield","Coleraine","Larne","Glentoran","Cliftonville","Dungannon Swifts"],mean:1248}, FRO_1:{names:["KÍ Klaksvík","NSÍ Runavík","HB Tórshavn","Víkingur"],mean:1334}, MNE_1:{names:["Budućnost","Sutjeska","Mornar","Dečić","Petrovac"],mean:1243}, LUX_1:{names:["Atert Bissen","Differdange 03","UNA Strassen","Mondorf-les-Bains","F91 Dudelange","Racing Union"],mean:1273}, MDA_1:{names:["Sheriff Tiraspol","Petrocub Hîncești","Zimbru Chișinău","Milsami Orhei"],mean:1327}, KOS_1:{names:["Drita","Ballkani","Prishtina","Malisheva","Dukagjini"],mean:1344}, MKD_1:{names:["Shkëndija","Vardar","Sileks"],mean:1379}, IRL_1:{names:["Shamrock Rovers","Derry City","Shelbourne","Bohemians","St Patrick's Athletic"],mean:1377}, ALB_1:{names:["Egnatia","Dinamo City","Elbasani","Vllaznia","Partizani"],mean:1388}, BIH_1:{names:["Zrinjski Mostar","Borac Banja Luka","Sarajevo","Velež Mostar","Željezničar"],mean:1371}, ISL_1:{names:["Víkingur Reykjavík","Valur","Stjarnan","Breiðablik"],mean:1415}, FIN_1:{names:["Inter Turku","KuPS","HJK","Ilves","SJK"],mean:1423}, SVN_1:{names:["Celje","Koper","Olimpija Ljubljana","Maribor","Bravo","Nafta 1903","Aluminij","Mura"],mean:1415}, SVK_1:{names:["Slovan Bratislava","DAC Dunajská Streda","Žilina","Spartak Trnava","Košice","Podbrezová","Zemplín Michalovce","Ružomberok"],mean:1415}, BUL_1:{names:["Levski Sofia","Ludogorets","CSKA Sofia","CSKA 1948","Arda","Cherno More","Botev Plovdiv","Lokomotiv Plovdiv"],mean:1449}, ROU_1:{names:["Universitatea Craiova","Universitatea Cluj","Rapid București","CFR Cluj","Dinamo București","FCSB","Corvinul Hunedoara","Argeș Pitești"],mean:1510}, HUN_1:{names:["Ferencváros","Győr","Vasas","Paks","Debrecen","Puskás Akadémia","Újpest","Zalaegerszeg"],mean:1513}, CYP_1:{names:["Omonia","AEK Larnaca","Pafos","Aris Limassol","APOEL","Apollon Limassol","AEL Limassol","Anorthosis Famagusta"],mean:1518}, UKR_1:{names:["Shakhtar Donetsk","Dynamo Kyiv","Polissya Zhytomyr","LNZ Cherkasy","Karpaty Lviv","Zorya Luhansk","Kharkiv","Bukovyna Chernivtsi"],mean:1530}, SGP_1:{names:["Balestier Khalsa","Geylang International","Hougang United","Young Lions","Tanjong Pagar United"],mean:1040}, AND_1:{names:["Inter Club d'Escaldes","FC Santa Coloma"],mean:1325}, GIB_1:{names:["Lincoln Red Imps","St Joseph's","Europa FC"],mean:1180} };
+const ELO_CIMA = { JPN_2:{names:["Yokohama FC","Shonan Bellmare","Albirex Niigata"],mean:1484}, AUS_2:{names:["APIA Leichhardt","Marconi Stallions","Sydney United 58"],mean:1230}, AUS_3:{names:["Oakleigh Cannons","Avondale","Heidelberg United","Preston Lions","South Melbourne"],mean:1230}, EST_1:{names:["Levadia Tallinn","Nõmme Kalju","Paide Linnameeskond","Flora Tallinn"],mean:1290}, LTU_1:{names:["Kauno Žalgiris","Žalgiris Vilnius","Panevėžys","Hegelmann","Banga Gargždai"],mean:1303}, LVA_1:{names:["Riga","RFS","Auda","Liepāja","Daugavpils"],mean:1359}, WAL_1:{names:["The New Saints","Connah's Quay Nomads","Penybont","Caernarfon Town","Haverfordwest County"],mean:1151}, MLT_1:{names:["Ħamrun Spartans","Floriana","Marsaxlokk","Birkirkara","Valletta","Hibernians"],mean:1256}, NIR_1:{names:["Linfield","Coleraine","Larne","Glentoran","Cliftonville","Dungannon Swifts"],mean:1248}, FRO_1:{names:["KÍ Klaksvík","NSÍ Runavík","HB Tórshavn","Víkingur"],mean:1334}, MNE_1:{names:["Budućnost","Sutjeska","Mornar","Dečić","Petrovac"],mean:1243}, LUX_1:{names:["Atert Bissen","Differdange 03","UNA Strassen","Mondorf-les-Bains","F91 Dudelange","Racing Union"],mean:1273}, MDA_1:{names:["Sheriff Tiraspol","Petrocub Hîncești","Zimbru Chișinău","Milsami Orhei"],mean:1327}, KOS_1:{names:["Drita","Ballkani","Prishtina","Malisheva","Dukagjini"],mean:1344}, MKD_1:{names:["Shkëndija","Vardar","Sileks"],mean:1379}, IRL_1:{names:["Shamrock Rovers","Derry City","Shelbourne","Bohemians","St Patrick's Athletic"],mean:1377}, ALB_1:{names:["Egnatia","Dinamo City","Elbasani","Vllaznia","Partizani"],mean:1388}, BIH_1:{names:["Zrinjski Mostar","Borac Banja Luka","Sarajevo","Velež Mostar","Željezničar"],mean:1371}, ISL_1:{names:["Víkingur Reykjavík","Valur","Stjarnan","Breiðablik"],mean:1415}, FIN_1:{names:["Inter Turku","KuPS","HJK","Ilves","SJK"],mean:1423}, SVN_1:{names:["Celje","Koper","Olimpija Ljubljana","Maribor","Bravo","Nafta 1903","Aluminij","Mura"],mean:1415}, SVK_1:{names:["Slovan Bratislava","DAC Dunajská Streda","Žilina","Spartak Trnava","Košice","Podbrezová","Zemplín Michalovce","Ružomberok"],mean:1415}, BUL_1:{names:["Levski Sofia","Ludogorets","CSKA Sofia","CSKA 1948","Arda","Cherno More","Botev Plovdiv","Lokomotiv Plovdiv"],mean:1449}, ROU_1:{names:["Universitatea Craiova","Universitatea Cluj","Rapid București","CFR Cluj","Dinamo București","FCSB","Corvinul Hunedoara","Argeș Pitești"],mean:1510}, HUN_1:{names:["Ferencváros","Győr","Vasas","Paks","Debrecen","Puskás Akadémia","Újpest","Zalaegerszeg"],mean:1513}, CYP_1:{names:["Omonia","AEK Larnaca","Pafos","Aris Limassol","APOEL","Apollon Limassol","AEL Limassol","Anorthosis Famagusta"],mean:1518}, UKR_1:{names:["Shakhtar Donetsk","Dynamo Kyiv","Polissya Zhytomyr","LNZ Cherkasy","Karpaty Lviv","Zorya Luhansk","Kharkiv","Bukovyna Chernivtsi"],mean:1530}, SGP_1:{names:["Balestier Khalsa","Geylang International","Hougang United","Young Lions","Tanjong Pagar United"],mean:1040}, CHI_1:{names:["Colo-Colo","Universidad de Chile","Universidad Católica","Coquimbo Unido","Audax Italiano","O'Higgins","Ñublense"],mean:1650}, PAR_1:{names:["Olimpia","Cerro Porteño","Nacional Asunción","Club Guaraní","Club Libertad","Sportivo Trinidense","Recoleta","2 de Mayo"],mean:1608}, AND_1:{names:["Inter Club d'Escaldes","FC Santa Coloma"],mean:1325}, GIB_1:{names:["Lincoln Red Imps","St Joseph's","Europa FC"],mean:1180} };
 const ELO_TO_LOG = 0.25/100;
 for (const lg in ELO_CIMA) LEVEL[lg]=LEVEL.ITA_A-1; // provvisorio, sostituito sotto
 for (const lg of Object.keys(ELO)) if (lg!=="ITA_A") LEVEL[lg] = LEVEL.ITA_A + (ELO[lg]-ELO.ITA_A)*ELO_TO_LOG;
+// serie senza dati ClubElo: livello della serie sopra meno il divario per lato, misurato con gapPair sulle squadre salite e scese (2023-2026) prima della tara e poi fissato: ricalcolarlo a ogni giro lo farebbe crescere insieme alle ampiezze
+const DIVARI=[["NOR_1","NOR_2",16],["NOR_2","NOR_3",13.5],["NOR_2","NOR_4",13.5],["NIR_1","NIR_2",18],["WAL_1","WAL_2",18.5],["WAL_1","WAL_3",18.5]];
+const divari=()=>DIVARI.forEach(([a,b,d])=>{LEVEL[b]=LEVEL[a]-d/40;if(out[b])out[b].level=LEVEL[b]});
 
 
 // --- forze squadra ---
-const out = {};
+const out = {};divari();
 for (const lg of Object.keys(LEAGUES)) {
   const L = LEAGUES[lg], cur = TS[L.cur];
   const teams = [];
@@ -323,6 +349,7 @@ for (const lg of Object.keys(LEAGUES)) {
 out.SMR.level=LEVEL.SMR;
 for(const lg in ELO_CIMA){const c=ELO_CIMA[lg],top=out[lg].teams.filter(t=>c.names.includes(t.n));if(top.length!==c.names.length)throw lg+": nomi non trovati";
   out[lg].level=LEVEL[lg]=LEVEL.ITA_A+(c.mean-ELO.ITA_A)*ELO_TO_LOG-top.reduce((x,t)=>x+K(lg)*(t.a+t.d)/2,0)/top.length;console.log("Livello",lg,(70+40*LEVEL[lg]).toFixed(1));}
+divari();
 console.log("Livello San Marino (scala interna):",(70+40*LEVEL.SMR).toFixed(1));
 
 // scala visibile: 70 = squadra media del Brasileirão, 10 punti = gol attesi x1.28

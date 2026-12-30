@@ -27,6 +27,8 @@ const FORMULE=tara();for(const id of [...new Set(Object.keys(X).map(k=>k.slice(0
   TYPICAL[id]=+([26,25,24].reduce((s,y)=>s+sd0(r(y).map(t=>t[4]))*q(y),0)/3).toFixed(1);
   // dal Portogallo in poi: media semplice di quattro stagioni, perché mezza stagione anomala sposta troppo (Eredivisie 2026-27: 3,64 gol contro 3,11 in sei anni)
   const y=/^(ESP|GER|FRA)/.test(id)?[[27,1],[26,.5]]:[[27,1],[26,1],[25,1],[24,1]];GPM[id]=+(y.reduce((s,[a,w])=>s+w*g(a),0)/y.reduce((s,[a,w])=>s+w*p(a),0)).toFixed(2);}}
+TYPICAL.WAL_2=TYPICAL.WAL_3=12.5; // le prime tre del 2025-26, salite, e le ultime non ci sono più: la classifica vera è più larga del campionato di oggi
+TYPICAL.BRA_D=TYPICAL.BRA_C; // della D ci sono solo gironi diversi, non una classifica comune
 {const X=require("./ita_c.js");FULL.ITA_C=X.PUNTI;TYPICAL.ITA_C=X.SD;GPM.ITA_C=X.GOL;}
 const sd=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
 function apply(lg,k,mu){

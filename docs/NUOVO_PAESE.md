@@ -69,6 +69,19 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Sudamerica e serie inferiori (Brasile, Galles, Irlanda del Nord, Norvegia): scelte, stime, semplificazioni
+- **Livelli ClubElo** (30 dicembre 2026): Bolivia 1465 e Uruguay 1547 (tutte le squadre), Cile e Paraguay dalle prime 7 e 8 (`ELO_CIMA`). Interni: 47, 56, 60, 58.
+- **Livelli stimati**: Série C 1490 (ClubElo segue due club; la misura sulle squadre salite e scese dà lo stesso divario, 11), Série D 1320 (nessuna fonte).
+- **Divari misurati** (`DIVARI` in `ratings.js`): Norvegia 1ª-2ª 16 e 2ª-3ª 13,5; Irlanda del Nord 18; Galles 18,5. Misurati con `gapPair` sulle squadre che hanno cambiato serie nel 2023-2026 e poi fissati: ricalcolati a ogni giro crescono con le ampiezze.
+- **Série D**: 96 squadre in 16 gironi nella realtà. Qui le 16 degli ottavi più le quattro migliori dei sedicesimi 2026, con i risultati di gironi ed eliminazione diretta. 38 giornate, come la C (vere: 19 più la fase finale).
+- **Formule**: `poule` per Bolivia, Cile, Uruguay (vere 30, 30, 37), `tregiri` per il Paraguay (vere 44). Niente Apertura e Clausura: classifica annuale. Retrocessioni: Bolivia 1 e spareggio, Cile 2, Uruguay 3, Paraguay 2.
+- **Galles B 2026-27**: classifica non trovata. Partecipanti veri (Wikipedia), risultati 2025-26; per otto squadre appena arrivate poche partite **stimate**. Dispersione dei punti fissata a 12,5.
+- **Terza norvegese**: i gironi cambiano ogni anno; nel gioco le retrocesse vanno in quello con più posto. Fuori le squadre B.
+- **Blasone** (`SCALA` in `blasone.js`): dove le serie basse sono note solo da pochi anni, chi manca vale poco meno della serie più bassa nota quell'anno, mai più della più alta in cui si è visto; le decadute non superano di 12 punti il livello della loro serie.
+- **Coppe**: posti in Libertadores e Sudamericana come prima, ora dalla classifica. Coppa nordirlandese a 32. Al quarto turno della Copa do Brasil entrano club della Série C.
+- **Carriere già iniziate**: `aggiornaPaesi` in `world.js` aggiunge le serie nuove a un paese che c'era già, senza doppioni.
+- Storico: mancano Bolivia 2012-2017, Cile 2005-2009 e 2013-2017, Uruguay prima del 2017 (salvo poco), Paraguay 2005, 2007, 2008. Colori, `SOTTO`, forma e scossa stimati.
+
 ## Singapore: scelte, stime, semplificazioni
 - **Livello stimato** (ClubElo non copre nessun club): 1040 di media per le cinque più deboli. Media di lega 11.
 - **Tre forti abbassate** (`SMORZA`: resta il 40% della distanza dalla media, per forza e blasone): Lion City Sailors, Tampines Rovers, FC Jurong. La tara (`calibrate.js`) lavora sui risultati veri, senza questa correzione. Con il **freno** (`freno:1`) i divari non si riaprono.

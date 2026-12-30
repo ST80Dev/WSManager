@@ -1112,6 +1112,154 @@ Sandefjord,30,8,7,15,47,55
 Vålerenga,30,7,8,15,39,50
 Stabæk,30,7,8,15,30,48
 Aalesund,30,5,3,22,23,73`,
+NOR_2_27:`Strømsgodset,30,20,6,4,82,36
+Haugesund,30,21,2,7,86,51
+Kongsvinger,30,18,5,7,84,50
+Stabæk,30,18,4,8,70,38
+Odd,30,14,7,9,60,48
+Bryne,30,14,4,12,46,42
+Ranheim,30,12,5,13,74,72
+Egersund,30,11,8,11,50,57
+Hødd,30,11,6,13,49,59
+Strømmen,30,11,6,13,52,62
+Lyn,30,10,4,16,46,61
+Sandnes Ulf,30,9,6,15,45,59
+Moss,30,9,5,16,44,63
+Sogndal,30,8,7,15,48,63
+Åsane,30,7,5,18,42,68
+Raufoss,30,6,2,22,31,80`,
+NOR_2_26:`Lillestrøm,30,25,5,0,87,18
+Start,30,16,7,7,58,35
+Kongsvinger,30,15,9,6,61,42
+Aalesund,30,14,10,6,56,35
+Egersund,30,15,7,8,51,38
+Ranheim,30,14,6,10,48,48
+Lyn,30,14,5,11,48,37
+Sogndal,30,12,7,11,49,48
+Odd,30,8,9,13,37,50
+Hødd,30,8,9,13,34,52
+Stabæk,30,7,10,13,45,53
+Åsane,30,7,10,13,38,53
+Raufoss,30,7,9,14,43,56
+Moss,30,7,7,16,41,65
+Mjøndalen,30,6,7,17,36,71
+Skeid,30,2,9,19,35,66`,
+NOR_2_25:`Vålerenga,30,21,6,3,82,31
+Bryne,30,18,4,8,50,29
+Moss,30,16,5,9,54,41
+Egersund,30,14,5,11,57,56
+Lyn,30,12,10,8,56,40
+Kongsvinger,30,11,11,8,47,50
+Stabæk,30,12,6,12,57,59
+Raufoss,30,11,8,11,34,35
+Aalesund,30,12,4,14,45,49
+Ranheim,30,10,9,11,48,46
+Åsane,30,10,7,13,46,52
+Start,30,9,8,13,45,57
+Sogndal,30,9,7,14,34,40
+Mjøndalen,30,8,8,14,38,50
+Levanger,30,6,11,13,47,51
+Sandnes Ulf,30,4,5,21,26,80`,
+NOR_2_24:`Fredrikstad,30,18,10,2,50,23
+KFUM,30,17,7,6,51,31
+Kongsvinger,30,16,4,10,53,39
+Kristiansund,30,14,8,8,56,38
+Start,30,12,10,8,49,36
+Bryne,30,13,5,12,40,36
+Sogndal,30,12,7,11,45,45
+Ranheim,30,12,4,14,36,53
+Raufoss,30,10,8,12,35,36
+Moss,30,10,8,12,37,40
+Mjøndalen,30,10,7,13,39,42
+Sandnes Ulf,30,10,7,13,42,45
+Åsane,30,9,10,11,41,44
+Hødd,30,8,9,13,29,38
+Jerv,30,8,7,15,40,59
+Skeid,30,3,5,22,24,62`,
+NOR_3_27:`Jerv,26,18,5,3,60,30
+Bjarg,26,17,3,6,60,31
+Mjøndalen,26,17,2,7,50,34
+Brattvåg,26,16,3,7,59,39
+Sotra,26,15,3,8,62,32
+Notodden,26,11,5,10,43,35
+Træff,26,10,8,8,45,51
+Kvik Halden,26,11,4,11,37,36
+Arendal,26,8,7,11,36,42
+Pors,26,8,6,12,33,38
+Sandviken,26,7,6,13,34,49
+Lysekloster,26,5,7,14,35,56
+Eik Tønsberg,26,4,1,21,28,63
+Vidar,26,3,4,19,24,70`,
+NOR_3_26:`Sandnes Ulf,26,16,6,4,72,30
+Brattvåg,26,14,6,6,64,46
+Sotra,26,13,6,7,48,26
+Jerv,26,13,5,8,47,42
+Arendal,26,10,11,5,59,36
+Eik Tønsberg,26,9,9,8,36,36
+Lysekloster,26,9,7,10,39,35
+Pors,26,7,10,9,40,48
+Sandviken,26,8,7,11,38,49
+Træff,26,7,9,10,34,41
+Notodden,26,6,10,10,34,50
+Brann 2,26,8,4,14,37,62
+Vard Haugesund,26,5,11,10,37,46
+Fløy,26,3,7,16,29,67`,
+NOR_3_25:`Hødd,26,18,4,4,50,22
+Jerv,26,14,6,6,46,33
+Eik Tønsberg,26,13,6,7,40,34
+Brattvåg,26,13,3,10,57,45
+Lysekloster,26,13,2,11,47,42
+Brann 2,26,11,5,10,52,49
+Sotra,26,9,8,9,32,30
+Notodden,26,9,7,10,29,33
+Vard Haugesund,26,10,4,12,45,49
+Arendal,26,10,3,13,34,41
+Fløy,26,10,3,13,29,41
+Viking 2,26,9,4,13,49,45
+Ørn Horten,26,6,6,14,27,40
+Kvik Halden,26,4,5,17,28,61`,
+NOR_4_27:`Eidsvold Turn,26,19,3,4,63,27
+Kjelsås,26,19,2,5,63,35
+Levanger,26,18,1,7,64,32
+Grorud,26,15,4,7,47,26
+Hønefoss,26,15,4,7,60,40
+Lørenskog,26,12,4,10,45,45
+Stjørdals-Blink,26,12,3,11,45,44
+Tromsdalen,26,12,2,12,48,44
+Junkeren,26,10,4,12,39,47
+Rana,26,10,3,13,40,48
+Skeid,26,8,2,16,40,55
+Follo,26,5,5,16,34,54
+Ullensaker/Kisa,26,4,1,21,30,85
+Trygg/Lade,26,2,4,20,30,66`,
+NOR_4_26:`Strømmen,26,20,2,4,69,24
+Grorud,26,17,3,6,58,36
+Kjelsås,26,15,3,8,57,41
+Tromsdalen,26,14,5,7,54,37
+Ullensaker/Kisa,26,13,5,8,59,51
+Eidsvold Turn,26,13,5,8,50,51
+Hønefoss,26,13,3,10,57,48
+Stjørdals-Blink,26,11,2,13,45,45
+Rana,26,10,3,13,34,42
+Levanger,26,8,7,11,37,44
+Follo,26,8,2,16,33,50
+Strindheim,26,7,1,18,36,65
+Alta,26,5,4,17,49,68
+Asker,26,3,5,18,32,68`,
+NOR_4_25:`Skeid,26,17,7,2,53,20
+Tromsdalen,26,18,3,5,73,44
+Strømmen,26,14,4,8,49,38
+Eidsvold Turn,26,14,4,8,53,45
+Grorud,26,12,9,5,73,45
+Kjelsås,26,13,6,7,50,39
+Stjørdals-Blink,26,13,5,8,57,35
+Ullensaker/Kisa,26,12,5,9,51,41
+Follo,26,10,4,12,46,57
+Alta,26,8,8,10,58,51
+Strindheim,26,9,3,14,44,46
+Junkeren,26,7,2,17,41,70
+Gjøvik-Lyn,26,2,2,22,14,65
+Vålerenga 2,26,2,0,24,27,93`,
 KSA_1_27:`Al-Hilal,16,14,1,1,45,12
 Al-Nassr,16,13,1,2,37,17
 Al-Qadsiah,16,12,1,3,42,15
@@ -2144,6 +2292,102 @@ Barry Town United,32,7,11,14,36,54
 Pontypridd United,32,8,7,17,23,41
 Aberystwyth Town,32,7,6,19,27,57
 Colwyn Bay,32,7,4,21,34,66`,
+WAL_2_27:`Newtown,30,15,3,12,51,49
+Rhyl 1879,30,14,4,12,46,55
+Guilsfield,30,13,4,13,50,48
+Mold Alexandra,30,12,5,13,38,45
+Denbigh Town,30,12,4,14,52,59
+Caersws,30,11,4,15,46,51
+Brickfield Rangers,30,11,4,15,39,49
+Holyhead Hotspur,30,10,6,14,44,49
+Penrhyncoch,30,10,5,15,45,53
+Buckley Town,30,9,3,18,50,77
+Gresford Athletic,30,8,4,18,47,87
+Ruthin Town,30,6,5,19,36,64
+Bala Town,6,4,1,1,12,6
+Bangor City 1876,6,1,2,3,7,11
+Llanuwchllyn,6,1,2,3,7,11
+Porthmadog,6,1,2,3,7,11`,
+WAL_2_26:`Llandudno,30,26,2,2,77,22
+Airbus UK Broughton,30,24,3,3,93,22
+Holywell Town,30,18,6,6,78,40
+Newtown,30,15,3,12,51,49
+Rhyl 1879,30,14,4,12,46,55
+Guilsfield,30,13,4,13,50,48
+Mold Alexandra,30,12,5,13,38,45
+Denbigh Town,30,12,4,14,52,59
+Caersws,30,11,4,15,46,51
+Brickfield Rangers,30,11,4,15,39,49
+Holyhead Hotspur,30,10,6,14,44,49
+Penrhyncoch,30,10,5,15,45,53
+Buckley Town,30,9,3,18,50,77
+Flint Mountain,30,9,2,19,39,61
+Gresford Athletic,30,8,4,18,47,87
+Ruthin Town,30,6,5,19,36,64`,
+WAL_2_25:`Colwyn Bay,30,26,3,1,88,22
+Airbus UK Broughton,30,25,3,2,102,30
+Holywell Town,30,18,3,9,56,41
+Llandudno,30,15,4,11,65,60
+Buckley Town,30,14,5,11,48,47
+Guilsfield,30,13,6,11,59,52
+Flint Mountain,30,13,5,12,68,56
+Mold Alexandra,30,13,5,12,52,48
+Denbigh Town,30,12,7,11,68,62
+Penrhyncoch,30,11,7,12,48,52
+Gresford Athletic,30,11,5,14,44,67
+Caersws,30,10,4,16,47,55
+Ruthin Town,30,8,5,17,40,59
+Bangor City 1876,30,8,4,18,46,64
+Llay Welfare,30,3,5,22,35,84
+Prestatyn Town,30,4,1,25,38,105`,
+WAL_3_27:`Caerau (Ely),30,17,6,7,66,34
+Carmarthen Town,30,11,12,7,45,38
+Aberystwyth Town,30,13,5,12,35,38
+Cardiff Draconians,30,12,4,14,50,48
+Llantwit Major,30,9,10,11,44,47
+Newport City,30,9,10,11,36,48
+Treowen Stars,30,10,7,13,51,63
+Pontypridd United,30,9,7,14,46,51
+Afan Lido,30,9,3,18,32,57
+Trethomas Bluebirds,30,6,11,13,45,62
+Baglan Dragons,30,5,10,15,26,52
+Ynyshir Albions,30,5,8,17,27,56
+Llanelli Town,6,4,1,1,12,6
+Caerphilly Athletic,6,1,2,3,7,11
+Pontardawe Town,6,1,2,3,7,11
+Pure Swansea,6,1,2,3,7,11`,
+WAL_3_26:`Trefelin BGC,30,25,3,2,83,17
+Cambrian United,30,24,4,2,75,20
+Ammanford,30,17,9,4,49,26
+Caerau (Ely),30,17,6,7,66,34
+Carmarthen Town,30,11,12,7,45,38
+Aberystwyth Town,30,13,5,12,35,38
+Cardiff Draconians,30,12,4,14,50,48
+Llantwit Major,30,9,10,11,44,47
+Newport City,30,9,10,11,36,48
+Treowen Stars,30,10,7,13,51,63
+Pontypridd United,30,9,7,14,46,51
+Afan Lido,30,9,3,18,32,57
+Trethomas Bluebirds,30,6,11,13,45,62
+Baglan Dragons,30,5,10,15,26,52
+Ynyshir Albions,30,5,8,17,27,56
+Cwmbran Celtic,30,1,7,22,25,78`,
+WAL_3_25:`Llanelli Town,30,18,10,2,64,25
+Trethomas Bluebirds,30,17,8,5,53,33
+Newport City,30,16,6,8,50,32
+Trefelin BGC,30,15,8,7,54,41
+Pontypridd United,30,16,5,9,54,44
+Cambrian United,30,13,11,6,50,38
+Carmarthen Town,30,12,9,9,55,44
+Baglan Dragons,30,11,10,9,44,34
+Llantwit Major,30,11,10,9,37,34
+Ammanford,30,11,3,16,47,50
+Afan Lido,30,8,10,12,44,51
+Caerau (Ely),30,9,5,16,42,43
+Cwmbran Celtic,30,9,3,18,39,62
+Penrhiwceiber Rangers,30,7,7,16,30,57
+Goytre United,30,6,5,19,41,72
+Taff's Well,30,3,6,21,32,76`,
 MLT_1_27:`Valletta,16,10,2,4,30,14
 Marsaxlokk,16,8,4,4,26,19
 Żabbar St. Patrick,16,8,3,5,27,19
@@ -2242,6 +2486,46 @@ Loughgall,38,13,6,19,60,68
 Glenavon,38,11,4,23,45,70
 Ballymena United,38,8,4,26,29,70
 Newry City,38,4,5,29,26,99`,
+NIR_2_27:`Glenavon,22,17,3,2,58,20
+Newington,22,13,3,6,51,30
+Annagh United,22,11,7,4,48,28
+Newry City,22,11,5,6,34,28
+Institute,21,10,4,7,41,25
+Queen's University,22,9,5,8,38,33
+Harland & Wolff Welders,22,9,3,10,33,33
+Warrenpoint Town,21,8,5,8,31,32
+Loughgall,22,7,7,8,33,43
+Dundela,20,7,5,8,38,41
+Ards,22,6,7,9,25,32
+Ballinamallard United,22,7,4,11,24,33
+Moyola Park,22,6,5,11,28,40
+Rathfriland Rangers,22,6,3,13,22,40
+Strabane Athletic,22,4,6,12,21,45
+Armagh City,22,3,8,11,23,45`,
+NIR_2_26:`Limavady United,33,21,8,4,61,32
+Annagh United,33,22,5,6,54,27
+Harland & Wolff Welders,33,17,8,8,77,41
+Newington,33,15,6,12,69,52
+Loughgall,33,13,12,8,46,34
+Queen's University,33,12,11,10,43,42
+Institute,33,13,7,13,47,43
+Ards,33,12,7,14,50,46
+Warrenpoint Town,33,10,6,17,44,50
+Ballinamallard United,33,8,10,15,36,52
+Dundela,33,3,11,19,37,73
+Armagh City,33,4,5,24,28,100`,
+NIR_2_25:`Bangor,33,21,5,7,72,38
+Harland & Wolff Welders,33,18,6,9,68,42
+Limavady United,33,17,9,7,60,36
+Annagh United,33,17,5,11,58,33
+Ards,33,14,8,11,50,47
+Dundela,33,14,6,13,54,54
+Institute,33,10,11,12,50,54
+Armagh City,33,9,11,13,51,66
+Ballinamallard United,33,11,4,18,49,55
+Ballyclare Comrades,33,10,5,18,42,74
+Newington,33,8,7,18,36,63
+Newry City,33,6,9,18,38,66`,
 FRO_1_27:`NSÍ Runavík,27,17,7,3,54,28
 KÍ Klaksvík,27,14,10,3,51,22
 HB Tórshavn,27,13,6,8,47,35
@@ -3455,6 +3739,347 @@ Hougang United,24,9,2,13,37,57
 DPMM,24,6,5,13,39,43
 Tanjong Pagar United,24,6,3,15,39,62
 Young Lions,24,1,2,21,24,76`,
+BRA_C_26:`Botafogo-PB,19,10,3,6,28,19
+Brusque,19,9,5,5,28,22
+Ferroviária,19,8,6,5,22,15
+Floresta,19,8,6,5,22,20
+Inter de Limeira,19,8,6,5,22,20
+Maringá,19,8,6,5,32,30
+Santa Cruz,19,8,5,6,20,15
+Ypiranga,19,8,5,6,27,24
+Paysandu,19,9,2,8,26,27
+Guarani,19,7,7,5,34,24
+Figueirense,19,7,7,5,19,22
+Maranhão,19,7,6,6,19,18
+Amazonas,19,7,5,7,21,23
+Caxias,19,6,7,6,17,16
+Ituano,19,6,4,9,18,21
+Barra,19,5,6,8,21,21
+Volta Redonda,19,6,3,10,13,25
+Anápolis,19,5,4,10,17,22
+Itabaiana,19,4,5,10,14,27
+Confiança,19,3,4,12,11,20`,
+BRA_C_25:`Caxias,19,12,1,6,26,21
+Náutico,19,10,6,3,25,7
+Ponte Preta,19,11,3,5,20,16
+Londrina,19,8,6,5,27,19
+São Bernardo,19,8,6,5,19,15
+Brusque,19,8,4,7,20,17
+Floresta,19,7,6,6,15,15
+Guarani,19,7,6,6,20,20
+Confiança,19,7,5,7,21,22
+Maringá,19,5,10,4,26,24
+Ypiranga,19,7,4,8,17,21
+Ituano,19,6,6,7,19,24
+Figueirense,19,5,8,6,21,18
+Botafogo-PB,19,6,5,8,22,21
+Anápolis,19,5,8,6,16,19
+CSA,19,5,7,7,21,23
+Itabaiana,19,6,4,9,16,20
+ABC,19,2,12,5,20,25
+Tombense,19,2,8,9,14,23
+Retrô,19,3,5,11,7,22`,
+BRA_C_24:`Botafogo-PB,19,12,5,2,33,21
+Athletic,19,12,4,3,39,21
+Ferroviária,19,9,9,1,22,9
+São Bernardo,19,10,5,4,29,16
+Volta Redonda,19,10,4,5,30,28
+Ypiranga,19,9,4,6,22,18
+Londrina,19,7,8,4,24,21
+Remo,19,8,2,9,21,23
+Náutico,19,6,7,6,34,25
+CSA,19,6,7,6,22,26
+Figueirense,19,6,6,7,19,21
+Tombense,19,5,8,6,22,21
+ABC,19,5,7,7,18,20
+Confiança,19,6,4,9,20,22
+Caxias,19,6,3,10,20,27
+Sampaio Corrêa,19,4,7,8,16,21
+Floresta,19,5,4,10,15,27
+Aparecidense,19,3,7,9,18,28
+Ferroviário,19,3,6,10,19,38
+São José,19,2,5,12,12,22`,
+BRA_C_23:`Operário Ferroviário,19,10,6,3,19,10
+Volta Redonda,19,10,3,6,33,19
+Amazonas,19,9,5,5,23,20
+Brusque,19,9,4,6,25,14
+São José,19,8,7,4,30,21
+Botafogo-PB,19,7,9,3,25,20
+São Bernardo,19,7,8,4,20,17
+Paysandu,19,8,5,6,21,26
+Confiança,19,8,4,7,23,26
+Náutico,19,6,9,4,25,24
+Remo,19,6,7,6,20,18
+CSA,19,5,9,5,15,13
+Ypiranga,19,6,5,8,26,23
+Floresta,19,5,8,6,14,17
+Figueirense,19,5,7,7,19,18
+Aparecidense,19,6,4,9,17,20
+Manaus,19,5,5,9,13,24
+América de Natal,19,4,7,8,12,21
+Altos,19,2,7,10,14,28
+Pouso Alegre,19,3,3,13,11,26`,
+BRA_D_26:`Gama,20,13,4,3,36,15
+Uberlândia,22,12,7,3,29,15
+ABC,20,12,5,3,29,13
+ASA,22,10,9,3,29,14
+Portuguesa,20,10,7,3,26,13
+América de Natal,16,11,3,2,27,8
+Goiatuba,20,9,9,2,23,12
+CSA,20,9,6,5,35,17
+Nacional-AM,20,9,6,5,23,16
+Iguatu,16,8,8,0,24,14
+Capital,14,9,3,2,22,8
+Manauara,14,8,5,1,18,8
+Ferroviário,16,8,5,3,23,14
+Treze,16,8,3,5,25,19
+Guaporé,14,7,5,2,23,13
+São José,20,5,10,5,13,18
+Águia de Marabá,14,7,3,4,25,17
+Luverdense,16,6,6,4,16,16
+Cianorte,16,7,2,7,15,15
+São Luiz,16,5,6,5,17,16`,
+BOL_1_27:`Always Ready,30,21,7,2,80,22
+Bolívar,30,21,5,4,69,30
+The Strongest,30,16,7,7,59,38
+Real Potosí,30,13,10,7,39,24
+Aurora,30,11,13,6,44,38
+Oriente Petrolero,30,13,7,10,48,42
+Nacional Potosí,30,12,7,11,52,37
+Guabirá,30,12,7,11,47,53
+Independiente Petrolero,30,10,8,12,48,54
+Blooming,30,8,10,12,36,41
+Universitario de Vinto,30,9,5,16,39,51
+Real Oruro,30,9,4,17,44,73
+San Antonio Bulo Bulo,30,9,4,17,31,60
+Real Tomayapo,30,8,6,16,23,49
+ABB,30,9,2,19,46,63
+GV San José,30,4,8,18,36,66`,
+BOL_1_26:`Always Ready,30,22,5,3,91,34
+Bolívar,30,21,5,4,82,32
+The Strongest,30,21,1,8,77,48
+San Antonio Bulo Bulo,30,13,7,10,62,54
+Blooming,30,14,4,12,53,56
+Independiente Petrolero,30,13,6,11,56,57
+Nacional Potosí,30,12,7,11,51,41
+Guabirá,30,13,4,13,59,63
+GV San José,30,12,5,13,46,50
+Aurora,30,11,4,15,53,63
+Real Tomayapo,30,9,8,13,40,53
+Oriente Petrolero,30,9,6,15,45,58
+Real Oruro,30,8,7,15,60,66
+Universitario de Vinto,30,6,8,16,32,60
+ABB,30,6,8,16,33,64
+Jorge Wilstermann,30,4,7,19,30,71`,
+BOL_1_25:`Bolívar,38,25,8,5,95,38
+The Strongest,38,23,7,8,79,49
+Aurora,38,16,14,8,63,47
+Nacional Potosí,38,17,9,12,65,58
+GV San José,38,17,8,13,74,54
+Blooming,38,17,8,13,48,55
+Real Tomayapo,38,16,6,16,51,53
+Always Ready,38,14,10,14,54,47
+Jorge Wilstermann,38,12,13,13,47,44
+Universitario de Vinto,38,13,9,16,44,54
+Independiente Petrolero,38,12,11,15,58,69
+San Antonio Bulo Bulo,38,12,9,17,55,65
+Oriente Petrolero,38,13,6,19,53,71
+Guabirá,38,11,7,20,48,64
+Royal Pari,38,9,10,19,37,56
+Real Santa Cruz,38,7,5,26,38,85`,
+BOL_1_24:`The Strongest,32,19,8,5,65,34
+Bolívar,32,17,6,9,84,42
+Always Ready,32,16,9,7,54,36
+Nacional Potosí,32,16,6,10,72,46
+Aurora,32,14,9,9,45,31
+Jorge Wilstermann,32,12,13,7,39,27
+Real Tomayapo,32,13,10,9,36,34
+Real Santa Cruz,32,13,7,12,31,42
+Oriente Petrolero,32,11,10,11,44,42
+Universitario de Vinto,32,9,14,9,30,28
+Independiente Petrolero,32,13,1,18,33,45
+Royal Pari,32,8,11,13,40,53
+Guabirá,32,10,5,17,34,49
+Blooming,32,9,6,17,37,56
+Libertad Gran Mamoré,32,9,6,17,32,65
+Vaca Díez,32,8,8,16,42,61
+Palmaflor del Trópico,32,8,5,19,32,59`,
+CHI_1_27:`Colo-Colo,30,20,5,5,64,33
+Universidad de Chile,30,17,6,7,53,24
+Universidad Católica,30,17,4,9,61,41
+Everton Viña del Mar,30,12,8,10,49,39
+Coquimbo Unido,30,13,5,12,45,40
+Deportes Limache,30,13,4,13,51,45
+Deportes La Serena,30,10,12,8,44,45
+Ñublense,30,11,9,10,37,44
+Deportes Concepción,30,11,6,13,31,36
+Palestino,30,11,5,14,40,44
+Huachipato,30,10,8,12,37,44
+O'Higgins,30,10,5,15,36,46
+Audax Italiano,30,8,10,12,32,40
+Cobresal,30,9,6,15,43,54
+Unión La Calera,30,9,6,15,28,44
+Universidad de Concepción,30,7,5,18,25,57`,
+CHI_1_26:`Coquimbo Unido,30,23,6,1,49,17
+Universidad Católica,30,17,7,6,44,26
+O'Higgins,30,16,8,6,43,34
+Universidad de Chile,30,17,4,9,58,32
+Audax Italiano,30,16,4,10,51,43
+Palestino,30,14,7,9,42,31
+Cobresal,30,14,5,11,38,38
+Colo-Colo,30,12,8,10,46,36
+Huachipato,30,12,7,11,43,42
+Ñublense,30,8,9,13,31,40
+Deportes Limache,30,8,7,15,36,43
+Unión La Calera,30,8,5,17,28,39
+Deportes La Serena,30,7,6,17,32,52
+Everton Viña del Mar,30,6,8,16,27,44
+Deportes Iquique,30,6,6,18,34,60
+Unión Española,30,6,3,21,33,58`,
+CHI_1_25:`Colo-Colo,30,21,4,5,49,21
+Universidad de Chile,30,19,8,3,53,24
+Deportes Iquique,30,14,6,10,53,48
+Palestino,30,13,7,10,46,33
+Universidad Católica,30,13,7,10,44,34
+Unión Española,30,13,6,11,53,45
+Everton Viña del Mar,30,12,9,9,47,41
+Coquimbo Unido,30,12,9,9,37,34
+Ñublense,30,11,7,12,40,34
+Audax Italiano,30,10,4,16,36,39
+Unión La Calera,30,9,7,14,29,40
+Huachipato,30,9,7,14,28,44
+Cobresal,30,8,9,13,42,51
+O'Higgins,30,8,7,15,34,53
+Cobreloa,30,9,4,17,33,62
+Deportes Copiapó,30,7,3,20,40,61`,
+CHI_1_24:`Huachipato,30,17,6,7,48,30
+Cobresal,30,16,8,6,56,39
+Colo-Colo,30,15,9,6,45,29
+Palestino,30,14,7,9,46,40
+Coquimbo Unido,30,14,5,11,43,42
+Everton Viña del Mar,30,13,6,11,42,39
+Universidad Católica,30,11,9,10,48,43
+Unión La Calera,30,10,11,9,42,41
+Universidad de Chile,30,11,7,12,40,42
+Unión Española,30,10,9,11,40,36
+O'Higgins,30,9,8,13,37,39
+Ñublense,30,9,8,13,33,39
+Audax Italiano,30,10,5,15,36,43
+Deportes Copiapó,30,8,10,12,32,45
+Magallanes,30,8,5,17,36,49
+Curicó Unido,30,6,5,19,30,58`,
+URU_1_27:`Peñarol,37,20,10,7,56,29
+Montevideo City Torque,37,19,8,10,62,44
+Racing Montevideo,37,17,13,7,48,33
+Deportivo Maldonado,37,18,9,10,54,34
+Liverpool Montevideo,37,17,11,9,49,34
+Nacional Montevideo,37,19,5,13,54,45
+Montevideo Wanderers,37,16,9,12,46,45
+Albion Montevideo,37,13,10,14,49,46
+Central Español,37,12,8,17,36,49
+Defensor Sporting,37,10,13,14,37,44
+Cerro,37,12,7,18,32,53
+Juventud,37,10,11,16,38,46
+Boston River,37,11,7,19,35,48
+Cerro Largo,37,9,11,17,35,46
+Progreso,37,10,7,20,34,52
+Danubio,37,6,15,16,31,48`,
+URU_1_26:`Nacional Montevideo,37,24,10,3,76,33
+Peñarol,37,24,6,7,66,34
+Liverpool Montevideo,37,18,11,8,51,37
+Juventud,37,18,7,12,45,39
+Defensor Sporting,37,18,7,12,42,38
+Boston River,37,14,13,10,50,39
+Racing Montevideo,37,14,11,12,39,38
+Montevideo City Torque,37,13,10,14,54,51
+Cerro Largo,37,12,13,12,41,41
+Cerro,37,12,11,14,33,42
+Danubio,37,10,13,14,41,41
+Progreso,37,10,9,18,38,60
+Plaza Colonia,37,8,11,18,28,46
+Montevideo Wanderers,37,6,13,18,25,47
+River Plate Montevideo,37,6,11,20,28,48
+Miramar Misiones,37,7,8,22,35,58`,
+URU_1_25:`Peñarol,37,29,6,2,73,17
+Nacional Montevideo,37,26,8,3,86,32
+Boston River,37,18,6,13,46,40
+Defensor Sporting,37,16,11,10,55,39
+Cerro Largo,37,15,9,13,37,34
+Danubio,37,13,14,10,38,37
+Racing Montevideo,37,13,13,11,46,42
+Montevideo Wanderers,37,13,9,15,41,49
+River Plate Montevideo,37,10,10,17,43,54
+Miramar Misiones,37,9,13,15,36,53
+Progreso,37,10,10,17,42,60
+Liverpool Montevideo,37,9,12,16,41,50
+Cerro,37,9,12,16,36,50
+Rampla Juniors,37,10,9,18,35,58
+Fénix,37,10,7,20,35,54
+Deportivo Maldonado,37,7,9,21,31,52`,
+URU_1_24:`Liverpool Montevideo,37,22,8,7,62,35
+Peñarol,37,19,12,6,53,33
+Nacional Montevideo,37,17,13,7,60,36
+Defensor Sporting,37,16,12,9,56,31
+Montevideo Wanderers,37,13,11,13,39,39
+Cerro Largo,37,12,14,11,35,36
+Racing Montevideo,37,13,11,13,41,42
+Danubio,37,12,12,13,41,37
+River Plate Montevideo,37,12,12,13,31,40
+Cerro,37,9,16,12,30,34
+Montevideo City Torque,37,11,10,16,44,52
+Deportivo Maldonado,37,11,10,16,39,55
+Boston River,37,11,8,18,40,46
+Plaza Colonia,37,8,15,14,37,57
+Fénix,37,8,13,16,29,43
+La Luz,37,9,9,19,42,63`,
+PAR_1_27:`Olimpia,44,31,7,6,81,34
+Nacional Asunción,44,22,14,8,64,38
+Club Libertad,44,21,8,15,68,49
+Cerro Porteño,44,20,9,15,58,48
+Sportivo Trinidense,44,18,13,13,64,47
+Club Guaraní,44,16,17,11,53,43
+Sportivo Ameliano,44,13,17,14,49,54
+2 de Mayo,44,13,14,17,39,62
+Recoleta,44,13,9,22,61,71
+Sportivo Luqueño,44,13,6,25,53,70
+Rubio Ñu,44,10,10,24,40,70
+Sportivo San Lorenzo,44,6,12,26,34,78`,
+PAR_1_26:`Cerro Porteño,44,24,13,7,66,36
+Club Guaraní,44,26,5,13,71,44
+Club Libertad,44,18,16,10,61,39
+Sportivo Trinidense,44,16,19,9,52,43
+Nacional Asunción,44,16,12,16,49,45
+Recoleta,44,15,14,15,64,61
+Olimpia,44,14,17,13,60,60
+2 de Mayo,44,11,18,15,43,53
+Sportivo Ameliano,44,12,12,20,45,60
+Sportivo Luqueño,44,11,14,19,40,61
+General Caballero JLM,44,11,13,20,41,59
+Tembetary,44,6,15,23,37,68`,
+PAR_1_25:`Olimpia,44,21,17,6,57,34
+Cerro Porteño,44,21,11,12,66,45
+Club Libertad,44,21,11,12,65,45
+Club Guaraní,44,15,21,8,53,40
+2 de Mayo,44,18,11,15,53,43
+Sportivo Luqueño,44,16,13,15,52,54
+Sportivo Ameliano,44,15,11,18,38,48
+Nacional Asunción,44,14,13,17,46,51
+Sol de América,44,12,11,21,49,65
+General Caballero JLM,44,9,20,15,40,57
+Sportivo Trinidense,44,12,10,22,55,62
+Tacuary,44,9,13,22,43,73`,
+PAR_1_24:`Club Libertad,44,30,9,5,84,29
+Cerro Porteño,44,21,18,5,81,50
+Nacional Asunción,44,17,14,13,56,44
+Sportivo Trinidense,44,18,11,15,68,56
+Club Guaraní,44,17,14,13,49,53
+Olimpia,44,16,14,14,60,52
+Sportivo Ameliano,44,15,12,17,59,62
+Sportivo Luqueño,44,12,15,17,51,56
+General Caballero JLM,44,12,13,19,39,52
+Tacuary,44,11,11,22,40,60
+Guaireña,44,9,14,21,44,72
+Resistencia,44,9,9,26,34,79`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};

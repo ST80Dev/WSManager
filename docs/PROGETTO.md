@@ -18,7 +18,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (69, 1.076 squadre)
+### Leghe (81, 1.272 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|
@@ -123,7 +123,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
 - **Portogallo**: 2 retrocesse + spareggio della 16ª contro la 3ª della serie sotto, in entrambe le serie. **Olanda**: 2 retrocesse + la 16ª contro chi vince la nacompetitie (3ª-8ª di Eerste Divisie); Eerste Divisie senza retrocessioni; playoff per il posto in Conference League. Stime e semplificazioni in `docs/NUOVO_PAESE.md`.
 - **Formule del campionato** (`formula` in `leagues.js`, codice in `engine.js`, richieste dall'utente il 23 dicembre 2026 per avere 34-38 giornate): i punti della prima fase restano interi e dopo la divisione nessuno esce dal suo gruppo.
   - `gironi` (Argentina, Stati Uniti, 30 squadre): 28 gare nel girone, 6 contro l'altro, poi playoff per il titolo a gara secca con le prime otto di ognuno (`titolo` in `REGOLE`). In classifica vengono prima le 16 qualificate. Gironi: Conference vere in MLS, sorteggio ogni anno in Argentina.
-  - `poule` (Rep. Ceca, Norvegia, Svezia, Galles, Lussemburgo, Romania, Ucraina, NPL Nuovo Galles del Sud, 16): 30 giornate, poi quattro gironi da quattro (6). `quattro` (Croazia, Estonia, Lituania, Lettonia, Andorra, Fær Øer, Montenegro, Kosovo, Macedonia del Nord, Irlanda, Albania, Bosnia, Slovenia, 10): 36. `cinque` (Moldavia, Singapore, 8): 35. `tregiri` (Danimarca, Scozia, Austria, Svizzera, Gibilterra, Malta, Irlanda del Nord, Islanda, Finlandia, Slovacchia, Ungheria, Australia, 12): 33 + 5. `seiotto` (Grecia, Serbia, Bulgaria, Cipro, NPL Victoria, 14): 26, poi le prime sei altre 10 e le ultime otto 7.
+  - `poule` (Rep. Ceca, Norvegia, Svezia, Galles, Lussemburgo, Romania, Ucraina, NPL Nuovo Galles del Sud, Bolivia, Cile, Uruguay, OBOS-ligaen, Cymru North e South, Championship nordirlandese, 16): 30 giornate, poi quattro gironi da quattro (6). `quattro` (Croazia, Estonia, Lituania, Lettonia, Andorra, Fær Øer, Montenegro, Kosovo, Macedonia del Nord, Irlanda, Albania, Bosnia, Slovenia, 10): 36. `cinque` (Moldavia, Singapore, 8): 35. `tregiri` (Danimarca, Scozia, Austria, Svizzera, Gibilterra, Malta, Irlanda del Nord, Islanda, Finlandia, Slovacchia, Ungheria, Australia, Paraguay, 12): 33 + 5. `seiotto` (Grecia, Serbia, Bulgaria, Cipro, NPL Victoria, 2. divisjon norvegese, 14): 26, poi le prime sei altre 10 e le ultime otto 7.
   - Le giornate della fase finale sono vuote in `l.cal` finché non si conoscono i gruppi; `l.gr` = gruppo di ogni squadra.
 - **Paesi del 23 dicembre 2026**: retrocesse Rep. Ceca, Scozia e Croazia 1 più lo spareggio, Austria 1, Grecia, Danimarca, Serbia e Argentina 2, MLS nessuna. Le formule e il numero di retrocesse sono in parte scelte di gioco, non i regolamenti veri.
 - **Turchia, Belgio, Polonia, Norvegia, Arabia Saudita**: solo la prima serie. Retrocesse 3, 2, 3, 2 e 3, sostituite dai club più forti fuori dalle serie; in Norvegia la 14ª gioca anche lo spareggio. L'Arabia è fuori dalle coppe europee. Dettagli in `docs/NUOVO_PAESE.md`.
@@ -215,6 +215,7 @@ Forza assoluta = **livello della lega** + **scarto della squadra** nella lega.
      6. Cipro, Ucraina: **FATTE** (prime serie europee complete)
      7. Fuori dall'Europa (piano approvato dall'utente il 29 dicembre 2026): Giappone (J1 e J2) e Australia (A-League più due campionati regionali affiancati, Nuovo Galles del Sud e Victoria): **FATTI**. Promozione dai regionali **inventata**: le due vincitrici si sfidano, chi passa affronta l'ultima di A-League (`pari` in `world.js`).
      8. Singapore: **FATTO**, con le squadre più forti abbassate (`SMORZA` in `leagues.js`, chiesto dall'utente il 30 dicembre 2026). Proposti e non scelti: Bhutan, Mongolia, Maldive, Lesotho.
+     9. Scelte dall'utente il 30 dicembre 2026: Brasile C e D, Bolivia, Cile, Uruguay, Paraguay; seconde serie di Galles (Nord e Sud affiancate) e Irlanda del Nord; seconda e terza norvegese (due gironi affiancati): **FATTE**. `pari` in `world.js` ora vale per qualsiasi ultimo livello diviso in campionati affiancati: salgono le vincitrici, le seconde si giocano lo spareggio; in Australia (`unica`) sale al massimo una.
      - Senza campionato, solo club per le coppe europee (deciso dall'utente il 23 dicembre 2026): Georgia (era stata aggiunta, poi ritirata), Armenia, Azerbaigian, Kazakistan, Israele, Bielorussia. Esclusi anche Russia (fuori dalle coppe) e Liechtenstein (non ha un campionato).
    - Brasile e San Marino restano (Brasile fuori dalle coppe europee).
 5. **Procedura "nuovo paese"** — FATTA: `docs/NUOVO_PAESE.md`, con script in `studi/`.
