@@ -12,10 +12,10 @@ var F={
   LIB:{nome:"Copa Libertadores",gir:8,t:S1,posti:{BRA:7,ARG:6,URU:3,COL:3,ECU:3,PAR:3,CHI:2,PER:2,BOL:2,VEN:1},dir:["OT","QF","SF"],mu:1.25,campo:1.42},
   SUD:{nome:"Copa Sudamericana",gir:8,dopo:"LIB",terze:"LIB",t:{G1:[11],G2:[14],G3:[17],G4:[20],G5:[23],G6:[26],SP:[29,31],OT:[33,34],QF:[36,37],SF:[39,40],FI:[44]},posti:{BRA:6,ARG:6,URU:3,COL:3,CHI:3,PAR:3,ECU:2,PER:2,BOL:2,VEN:2},dir:["SP","OT","QF","SF"],mu:1.2,campo:1.42},
   ACL:{nome:"Champions League asiatica",gir:8,t:S1,meta:["KSA","QAT","IRN","UAE","UZB"],posti:{KSA:5,QAT:3,IRN:3,UAE:3,UZB:2,JPN:4,KOR:4,AUS:3,CHN:3,MAS:2},mu:1.4,campo:1.25},
-  AC2:{nome:"Champions League Two asiatica",gir:8,dopo:"ACL",t:S1,meta:["KSA","QAT","IRN","UAE","UZB"],posti:{KSA:2,QAT:4,UAE:4,IRN:3,UZB:3,JPN:4,KOR:4,AUS:4,CHN:3,MAS:1},mu:1.4,campo:1.25},
+  AC2:{nome:"Champions League Two asiatica",gir:8,dopo:"ACL",t:S1,meta:["KSA","QAT","IRN","UAE","UZB"],posti:{KSA:2,QAT:4,UAE:4,IRN:3,UZB:3,JPN:4,KOR:4,AUS:4,CHN:2,MAS:1,SGP:1},mu:1.4,campo:1.25},
   CNC:{nome:"Champions Cup nordamericana",gir:4,t:{G1:[11],G2:[14],G3:[17],G4:[20],G5:[23],G6:[26],QF:[36,37],SF:[39,40],FI:[44]},posti:{USA:8,MEX:8},mu:1.4,campo:1.35}};
 var COPPE=Object.keys(F);
-var NOSTRI={BRA:"Brasile",ARG:"Argentina",KSA:"Arabia Saudita",USA:"Stati Uniti",JPN:"Giappone",AUS:"Australia"};
+var NOSTRI={BRA:"Brasile",ARG:"Argentina",KSA:"Arabia Saudita",USA:"Stati Uniti",JPN:"Giappone",AUS:"Australia",SGP:"Singapore"};
 var NAZ={URU:"Uruguay",COL:"Colombia",CHI:"Cile",ECU:"Ecuador",PAR:"Paraguay",PER:"Perù",BOL:"Bolivia",VEN:"Venezuela",MEX:"Messico",KOR:"Corea del Sud",CHN:"Cina",QAT:"Qatar",IRN:"Iran",UAE:"Emirati Arabi",UZB:"Uzbekistan",MAS:"Malesia"};
 /* nome, Elo. Stimati: gli ultimi due di Iran ed Emirati, gli ultimi quattro dell'Uzbekistan, gli ultimi due della Malesia */
 var EST={
@@ -39,7 +39,7 @@ var EST={
 var VERI={
   BRA:["Flamengo","Palmeiras","Cruzeiro","Fluminense","Bahia","Athletico Paranaense","Santos","Red Bull Bragantino","Vasco da Gama","Atlético Mineiro","São Paulo","Corinthians","Coritiba"],
   JPN:["Kashima Antlers","Kashiwa Reysol","Kyoto Sanga","Sanfrecce Hiroshima","Vissel Kobe","Machida Zelvia","Urawa Red Diamonds","Gamba Osaka"],
-  AUS:["Newcastle Jets","Adelaide United","Auckland FC","Melbourne Victory","Sydney FC","Melbourne City","Macarthur"]};
+  AUS:["Newcastle Jets","Adelaide United","Auckland FC","Melbourne Victory","Sydney FC","Melbourne City","Macarthur"],SGP:["Lion City Sailors"]};
 var PARI=[[[0,3],[1,2]],[[2,0],[3,1]],[[0,1],[2,3]]]; /* tre giornate del girone, poi a campi invertiti */
 
 function mesc(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}

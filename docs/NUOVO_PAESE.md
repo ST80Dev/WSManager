@@ -69,6 +69,13 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Singapore: scelte, stime, semplificazioni
+- **Livello stimato** (ClubElo non copre nessun club): 1040 di media per le cinque più deboli. Media di lega 11.
+- **Tre forti abbassate** (`SMORZA`: resta il 40% della distanza dalla media, per forza e blasone): Lion City Sailors, Tampines Rovers, FC Jurong. La tara (`calibrate.js`) lavora sui risultati veri, senza questa correzione. Con il **freno** (`freno:1`) i divari non si riaprono.
+- **Formula** `cinque` (35 giornate; vere 21 o più). Nessuna retrocessione, come nella realtà. Fattore campo 1,02: si gioca quasi sempre in stadi condivisi (nei dati 0,97).
+- **FC Jurong** è l'ex Albirex Niigata (S); i Lion City Sailors l'ex Home United. Fuori dal gioco le squadre straniere del passato (DPMM, Étoile, Harimau Muda...).
+- Un posto nella Champions League Two asiatica, tolto alla Cina. Coppa da 16: le otto, quattro club inattivi e quattro della serie inferiore. Nomi dei giocatori creati a mano; colori, `SOTTO`, forma e scossa stimati. Manca il 2009.
+
 ## Giappone e Australia: scelte, stime, semplificazioni
 - **Livello**: J1 e A-League medie ClubElo (1589 e 1426). J2 da tre club soli (le retrocesse): 40. Campionati regionali australiani **stimati**, senza fonte: 6 e 10, con le migliori a 21-26. Fattore campo e gol dai risultati di Wikipedia (due stagioni).
 - **Formule**: J1 e J2 vere (38 giornate; J2: due promosse, spareggi dal 3º al 6º posto, tre retrocesse). A-League `tregiri` invece di 26 giornate; niente finali: vince la prima. NPL `poule` e `seiotto` invece di 30 e 26 giornate.

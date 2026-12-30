@@ -22,7 +22,8 @@ VOCI={ # serie -> nomi possibili della voce, senza la stagione davanti
  "SVK1":["Slovak First Football League","Slovak Superliga"],"BUL1":["First Professional Football League (Bulgaria)","A Group","A PFG"],"ROU1":["Liga I","Divizia A"],"HUN1":["Nemzeti Bajnokság I"],
  "CYP1":["Cypriot First Division"],"UKR1":["Ukrainian Premier League","Vyshcha Liha"],
  "JPN1":["J1 League","J.League Division 1"],"JPN2":["J2 League","J.League Division 2"],"AUS1":["A-League Men","A-League"],
- "AUS2":["National Premier Leagues NSW","NSW Premier League"],"AUS3":["National Premier Leagues Victoria","Victorian Premier League"]}
+ "AUS2":["National Premier Leagues NSW","NSW Premier League"],"AUS3":["National Premier Leagues Victoria","Victorian Premier League"],
+ "SGP1":["Singapore Premier League","S.League","S. League"]}
 SOLARE=("NOR","USA","SWE","EST","LTU","LVA","FRO","GEO","IRL","ISL","FIN","JPN","AUS2","AUS3") # campionati sull'anno solare: la voce si chiama "2026 Eliteserien"
 def api(p):
     u="https://en.wikipedia.org/w/api.php?"+urllib.parse.urlencode(p)
@@ -33,6 +34,7 @@ def api(p):
             time.sleep(max(15,int(e.headers.get("Retry-After") or 0)))
     raise SystemExit("limite di richieste")
 def stagione(y,lg=""):
+    if lg[:3]=="SGP" and y<2024:return str(y)
     if lg[:3] in SOLARE or lg in SOLARE or lg[:3]=="ARG" and y in(2014,2015,*range(2020,2030)):return str(y)
     return f"{y}–{'2000' if y==1999 else '%02d'%((y+1)%100)}"
 def testi(titoli):
@@ -118,7 +120,7 @@ if __name__=="__main__":
         for y in range(DA,A+1):
             t=next((X[k] for k in(f"{stagione(y,lg)} {v}" for v in VOCI[lg]) if k in X),None);r=None
             if t:
-                cand=[modulo(b) for b in moduli(t)]+[modello(t)]+list(tabelle(t));cand.sort(key=lambda x:-len(x));r=next(filter(None,(quadra(x,y,8 if lg[:3] in("AND","GIB","LTU","LVA","FRO","MDA","MNE","GEO","KOS","MKD","IRL","ALB","BIH","ISL","FIN","SVN","AUS") else 10) for x in cand)),None) # prima la tabella con più squadre: i gironi vengono dopo
+                cand=[modulo(b) for b in moduli(t)]+[modello(t)]+list(tabelle(t));cand.sort(key=lambda x:-len(x));r=next(filter(None,(quadra(x,y,8 if lg[:3] in("AND","GIB","LTU","LVA","FRO","MDA","MNE","GEO","KOS","MKD","IRL","ALB","BIH","ISL","FIN","SVN","AUS","SGP") else 10) for x in cand)),None) # prima la tabella con più squadre: i gironi vengono dopo
             if r:r.sort(key=lambda x:-(3*x[2]+x[3])*1000-(x[5]-x[6]));S[f"{lg}_{y}"]=r;print(lg,y,len(r),r[0][0],3*r[0][2]+r[0][3])
             else:male.append((lg,y,"voce assente" if not t else "classifica non letta: "+str([(len(x),sum(q[5]-q[6] for q in x)) for x in cand if x][:4])))
     json.dump(S,open(f,"w",encoding="utf8"),ensure_ascii=False,separators=(",",":"));print("DA SISTEMARE",*male,sep="\n ")

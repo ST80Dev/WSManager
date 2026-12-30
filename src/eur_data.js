@@ -3421,6 +3421,40 @@ St Albans Saints,26,8,1,17,30,54
 Green Gully,26,6,6,14,34,53
 Manningham United,26,5,3,18,42,72
 Moreland City,26,4,2,20,36,68`,
+SGP_1_27:`Lion City Sailors,7,6,1,0,27,4
+Tampines Rovers,7,6,1,0,19,3
+Geylang International,8,5,2,1,17,7
+FC Jurong,8,3,1,4,14,12
+Tanjong Pagar United,8,3,1,4,11,23
+Balestier Khalsa,8,2,2,4,9,15
+Young Lions,8,1,0,7,9,27
+Hougang United,8,0,2,6,4,19`,
+SGP_1_26:`Lion City Sailors,21,16,3,2,70,14
+Tampines Rovers,21,15,4,2,58,21
+FC Jurong,21,15,2,4,47,19
+Balestier Khalsa,21,11,2,8,44,46
+Geylang International,21,7,3,11,29,42
+Hougang United,21,7,0,14,24,41
+Young Lions,21,2,3,16,15,58
+Tanjong Pagar United,21,2,1,18,17,63`,
+SGP_1_25:`Lion City Sailors,32,22,6,4,96,32
+Tampines Rovers,32,19,7,6,84,37
+Geylang International,32,15,9,8,97,64
+Balestier Khalsa,32,14,6,12,84,80
+DPMM,32,12,8,12,54,61
+FC Jurong,32,13,3,16,55,71
+Hougang United,32,7,10,15,61,76
+Young Lions,32,7,8,17,47,89
+Tanjong Pagar United,32,3,7,22,35,103`,
+SGP_1_24:`FC Jurong,24,20,2,2,86,20
+Lion City Sailors,24,17,3,4,79,39
+Tampines Rovers,24,14,6,4,47,32
+Balestier Khalsa,24,12,0,12,60,71
+Geylang International,24,10,3,11,41,52
+Hougang United,24,9,2,13,37,57
+DPMM,24,6,5,13,39,43
+Tanjong Pagar United,24,6,3,15,39,62
+Young Lions,24,1,2,21,24,76`,
 };
 const out={};
 for(const k in T)out[k]={lg:k.slice(0,5),rows:T[k].split("\n").map(l=>{const p=l.split(",");return[p[0],+p[1],+p[5],+p[6],3*p[2]+ +p[3]]})};

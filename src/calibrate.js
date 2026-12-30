@@ -1,4 +1,5 @@
 // Tara per ogni lega: mu (media gol) e ampiezza k degli scarti, sui dati dell'ultima stagione completa
+process.env.TARA="1"; // leagues.js: senza SMORZA
 const E=require("./engine.js"), build=require("./leagues.js"), fs=require("fs");
 if(process.env.SIGMA)E.config({SIGMA:+process.env.SIGMA});
 // formule con fase finale divisa: si tara su andata e ritorno, come i dati veri (nella fase finale le forti giocano tra loro e i punti si avvicinano)

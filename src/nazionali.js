@@ -55,6 +55,7 @@ var F={
   UKR:{p:"Ucraina",nome:"Coppa di Ucraina",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.21,campo:1.11},
   JPN:{p:"Giappone",nome:"Coppa dell'Imperatore",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.24,campo:1.24},
   AUS:{p:"Australia",nome:"Australia Cup",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.38,campo:1.18},
+  SGP:{p:"Singapore",nome:"Singapore Cup",gen:16,t:{OT:[13],QF:[19],SF:[28,38],FI:[46]},mu:1.75,campo:1.02},
   AND:{p:"Andorra",nome:"Copa Constitució",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.3,campo:1.05},
   GIB:{p:"Gibilterra",nome:"Rock Cup",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.7,campo:1.02},
   ARG:{p:"Argentina",nome:"Copa Argentina",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.06,campo:1.31},
@@ -80,6 +81,7 @@ var MINORI={
   FRO:["Hoyvík","Fram Tórshavn","Royn Hvalba"],
   LUX:["Junglinster","Mertert-Wasserbillig","Alisontia Steinsel","Mühlenbach","Berdenia Berbourg"],
   IRL:["Kerry FC","Treaty United"],
+  SGP:["Tiong Bahru","Singapore Khalsa","Yishun Sentek Mariners","Police SA","Eunos Crescent","Jungfrau Punggol","Katong","Project Vaults Oxley"],
   LVA:["Alberts","Mārupe","Rēzekne","Smiltene"],EST:["Elva","Viimsi","Tabasalu","Welco","Pärnu JK"],AND:["Sporting Club d'Escaldes"],GIB:[],
   ARG:["Almirante Brown","Ferro Carril Oeste","All Boys","Deportivo Morón"],USA:["Louisville City","Sacramento Republic","Charleston Battery","Tampa Bay Rowdies","Pittsburgh Riverhounds","Phoenix Rising"]};
 var ESCLUSE={"San Marino Academy U22":1}; /* non ammessa alla coppa vera */
