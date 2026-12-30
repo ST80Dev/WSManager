@@ -18,7 +18,7 @@ Principio guida: il realismo viene dalla **taratura sui dati veri**; la giocabil
 
 ## 2. Stato attuale
 
-### Leghe (81, 1.272 squadre)
+### Leghe (81, 1.268 squadre)
 
 | Lega | Squadre | Livello ClubElo (13/10/2026) | Media indice |
 |---|---|---|---|

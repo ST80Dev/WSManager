@@ -624,7 +624,7 @@ function bandP(p){if(FLAGS[p])return FLAGS[p];if(BAN2[p])return '<svg class="fla
 /* ammessi = paesi da mostrare; senza, tutti */
 function planisfero(paese,ammessi){
   var M=Mappa,F=forma(),t="",e="",bt="",be="";
-  Object.keys(M.paesi).forEach(function(p){if(!primaLega(p))return;if(ammessi&&ammessi.indexOf(p)<0){var no='<path class="no" d="'+M.paesi[p].d+'"/>';if(M.paesi[p].e)e+=no;else t+=no;return}var q=M.paesi[p],si=p===paese,w=q.e?F.fe:F.f,h=w*.75,c=postoB(p,F),x=(c[0]-w/2).toFixed(1),y=(c[1]-h/2).toFixed(1),a='<path d="'+q.d+'"'+(si?' class="si"':'')+'/>',
+  Object.keys(M.paesi).forEach(function(p){if(!primaLega(p))return;if(ammessi&&ammessi.indexOf(p)<0){var no='<path class="no" d="'+M.paesi[p].d+'"/>';if(M.paesi[p].e)e+=no;else t+=no;return}var q=M.paesi[p],si=p===paese,w=q.e?F.fe:F.f*(q.p||1),h=w*.75,c=postoB(p,F),x=(c[0]-w/2).toFixed(1),y=(c[1]-h/2).toFixed(1),a='<path d="'+q.d+'"'+(si?' class="si"':'')+'/>',
     b='<g role="button" tabindex="0" data-mp="'+esc(p)+'" aria-label="'+esc(p)+'" aria-pressed="'+si+'"><title>'+esc(p)+'</title><rect x="'+(x-.8)+'" y="'+(y-.8)+'" width="'+(w+1.6)+'" height="'+(h+1.6)+'" rx="1.6"/>'
       +(FLAGS[p]||"").replace("<svg ",'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ').replace('class="flag" ',"")+'</g>';
     if(q.e){e+=a;be+=b}else{t+=a;bt+=b}});
