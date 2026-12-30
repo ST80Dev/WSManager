@@ -172,8 +172,8 @@ function migliori(M){var l=M.storia.filter(function(s){return typeof s.v==="numb
 
 /* ---- modalità di partenza: cambiano solo i club tra cui scegliere e la fama iniziale ---- */
 /* max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
-/* caso = il club non si sceglie: si sorteggia tra tutti quelli ammessi, di qualunque paese. min = da quale Overall parte il sorteggio facoltativo: sono i club che le modalità più basse non hanno */
-var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i club più deboli del gioco: Overall fino a 42. Nessuno ti conosce: fama 0.",max:42,f:0,caso:1},gav:{n:"Semi-Pro",t:"Club fino a Overall 61: campionati piccoli, quarte serie e fondo delle terze. Nessuno ti conosce: fama 0.",max:61,min:43,f:0},int:{n:"Pro",t:"Club fino a Overall 72: terze serie, metà bassa delle seconde, campionati medi. Fama iniziale 25.",max:72,min:62,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999,min:73}};
+/* caso = il club non si sceglie: si sorteggia tra quelli ammessi; dove un paese ne ha più di pp ne entrano nell'urna pp presi a caso con il seme della storia (l'utente non lo vede: niente scritte). min = da quale Overall parte il sorteggio facoltativo: sono i club che le modalità più basse non hanno */
+var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i club più deboli del gioco: Overall fino a 42. Nessuno ti conosce: fama 0.",max:42,f:0,caso:1,pp:10},gav:{n:"Semi-Pro",t:"Club fino a Overall 61: campionati piccoli, quarte serie e fondo delle terze. Nessuno ti conosce: fama 0.",max:61,min:43,f:0},int:{n:"Pro",t:"Club fino a Overall 72: terze serie, metà bassa delle seconde, campionati medi. Fama iniziale 25.",max:72,min:62,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999,min:73}};
 function permesso(mod,overall){return Math.round(overall)<=MODI[mod].max}
 
 /* ciò che si sa di un club prima di accettare. Conti e budget sono quelli che si trovano davvero arrivando adesso */
