@@ -71,9 +71,9 @@ node src/build.js
 
 ## Sudamerica e serie inferiori (Brasile, Galles, Irlanda del Nord, Norvegia): scelte, stime, semplificazioni
 - **Livelli ClubElo** (30 dicembre 2026): Bolivia 1465 e Uruguay 1547 (tutte le squadre), Cile e Paraguay dalle prime 7 e 8 (`ELO_CIMA`). Interni: 47, 56, 60, 58.
-- **Livelli stimati**: Série C 1490 (ClubElo segue due club; la misura sulle squadre salite e scese dà lo stesso divario, 11), Série D 1320 (nessuna fonte).
+- **Brasile C e D più deboli del vero, per scelta dell'utente** (31 dicembre 2026: la D deve essere una gavetta come le nazioni piccolissime europee e i regionali australiani): 1370 e 1050, cioè 38 e 6 interni. I dati direbbero altro: Copa do Brasil 2023-2026, 360 gare, C 14 e D 32 punti sotto la A (qui 35 e 67); ClubElo segue due club di C, circa 1555. Overall: C 58-68, D 36-56.
 - **Divari misurati** (`DIVARI` in `ratings.js`): Norvegia 1ª-2ª 16 e 2ª-3ª 13,5; Irlanda del Nord 18; Galles 18,5. Misurati con `gapPair` sulle squadre che hanno cambiato serie nel 2023-2026 e poi fissati: ricalcolati a ogni giro crescono con le ampiezze.
-- **Série D**: 96 squadre in 16 gironi nella realtà. Qui le 16 degli ottavi più le quattro migliori dei sedicesimi 2026, con i risultati di gironi ed eliminazione diretta. 38 giornate, come la C (vere: 19 più la fase finale).
+- **Série D**: 96 squadre in 16 gironi nella realtà. Qui le otto dei quarti 2026, Portuguesa e América de Natal, più dieci squadre vere dal centro al fondo delle 96 (le ultime tre: Guarany de Bagé, Laguna, Humaitá), con i risultati di gironi ed eliminazione diretta; dispersione dei punti fissata a 19. 38 giornate, come la C (vere: 19 più la fase finale).
 - **Formule**: `poule` per Bolivia, Cile, Uruguay (vere 30, 30, 37), `tregiri` per il Paraguay (vere 44). Niente Apertura e Clausura: classifica annuale. Retrocessioni: Bolivia 1 e spareggio, Cile 2, Uruguay 3, Paraguay 2.
 - **Galles B 2026-27**: classifica non trovata. Partecipanti veri (Wikipedia), risultati 2025-26; per otto squadre appena arrivate poche partite **stimate**. Dispersione dei punti fissata a 12,5.
 - **Terza norvegese**: i gironi cambiano ogni anno; nel gioco le retrocesse vanno in quello con più posto. Fuori le squadre B.

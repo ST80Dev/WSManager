@@ -10,7 +10,7 @@ const SOTTO={ITA:11,ENG:9,BRA:9,ESP:11,GER:9,FRA:8,POR:9,NED:9,TUR:10,BEL:12,POL
 const DIMEZZA=10,SCALA=new Set(["NOR","WAL","NIR","BRA"]);
 const out={squadre:{},fuori:{}};
 // squadre che possono entrare ma non sono nello storico: partono dal livello "fuori dalle serie" (stima)
-const AGGIUNTE={NED:["Jong Sparta","Jong Almere City"],NIR:["Dergview","Knockbreda","PSNI","Tobermore United","Banbridge Town","Portstewart","Lisburn Rangers"]}; // le due squadre B della Tweede Divisie 2026-27, le sole che possono salire
+const AGGIUNTE={NED:["Jong Sparta","Jong Almere City"],NIR:["Dergview","Knockbreda","PSNI","Tobermore United","Banbridge Town","Portstewart","Lisburn Rangers"],BRA:["Capital","Iguatu","Manauara","Guaporé","Ferroviário","Treze","Águia de Marabá","Luverdense","Cianorte","São Luiz"]}; // le due squadre B della Tweede Divisie 2026-27, le sole che possono salire
 for(const c of Object.keys(SOTTO)){
   const serie=Object.keys(R).filter(k=>k.startsWith(c)), base=Math.min(...serie.filter(k=>k!=="ITA_C").map(k=>R[k].level))-SOTTO[c]; // la C non ha storico: SOTTO resta riferito alla B
   /* Italia: forza di oggi delle squadre di C e di quelle sotto. Gli anni fuori da A e B valgono al massimo quella, altrimenti il blasone di chi in B non c'è mai stato sarebbe quello di una squadra da alta C */

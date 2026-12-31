@@ -3828,17 +3828,17 @@ América de Natal,16,11,3,2,27,8
 Goiatuba,20,9,9,2,23,12
 CSA,20,9,6,5,35,17
 Nacional-AM,20,9,6,5,23,16
-Iguatu,16,8,8,0,24,14
-Capital,14,9,3,2,22,8
-Manauara,14,8,5,1,18,8
-Ferroviário,16,8,5,3,23,14
-Treze,16,8,3,5,25,19
-Guaporé,14,7,5,2,23,13
 São José,20,5,10,5,13,18
-Águia de Marabá,14,7,3,4,25,17
-Luverdense,16,6,6,4,16,16
-Cianorte,16,7,2,7,15,15
-São Luiz,16,5,6,5,17,16`,
+Joinville,10,4,3,3,10,8
+Central,12,3,5,4,9,10
+Mixto,12,2,6,4,11,12
+Brasil de Pelotas,10,2,4,4,9,12
+Manaus,10,2,4,4,8,13
+Moto Club,10,2,3,5,8,15
+CSE,10,2,3,5,10,17
+Guarany de Bagé,10,1,1,8,2,18
+Laguna,10,0,2,8,3,20
+Humaitá,10,0,0,10,4,50`,
 BOL_1_27:`Always Ready,30,21,7,2,80,22
 Bolívar,30,21,5,4,69,30
 The Strongest,30,16,7,7,59,38

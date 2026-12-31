@@ -279,8 +279,9 @@ const LEVEL = {
 // cioè 0,25 in scala log per lato. (elofootball.com usa una scala circa 1,6 volte più larga: non è confrontabile.)
 // Championship e Serie B: medie ricalcolate includendo Bolton e le quattro neopromosse in B che il sito elencava in C.
 const ELO = { ITA_A:1739, ITA_B:1542, ENG_1:1838, ENG_2:1606, ENG_3:1493, ENG_4:1388, BRA_A:1718, BRA_B:1611,
-  // Brasile, terza e quarta serie: STIME. Della C ClubElo segue due club (Ferroviária 1560 e Maringá 1548, tra le prime), della D nessuno
-  BRA_C:1490, BRA_D:1320,
+  // Brasile, terza e quarta serie: STIME. Della C ClubElo segue due club (Ferroviária 1560 e Maringá 1548, tra le prime), della D nessuno.
+  // Valori abbassati dall'utente il 31 dicembre 2026 perché la quarta serie sia una gavetta come le nazioni piccolissime europee e i regionali australiani: la Copa do Brasil 2023-2026 (360 gare) direbbe C 14 e D 32 punti interni sotto la A, qui sono circa 35 e 67
+  BRA_C:1370, BRA_D:1050,
   // Spagna, Germania e Francia: clubelo.com/Ranking del 21 dicembre 2026 (studi/europa). GER_3: 1478 su 17 squadre, corretto per le tre neopromosse assenti (stimate 1430)
   ESP_1:1766, ESP_2:1618, GER_1:1751, GER_2:1594, GER_3:1471, FRA_1:1715, FRA_2:1541,
   // Portogallo e Olanda: stessa pagina e stessa data, medie su tutte le squadre della serie
