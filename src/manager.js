@@ -49,14 +49,79 @@ function zeta(x,a){return x.g?(x.d-(a||0)*x.g)/Math.sqrt(x.v):0}
 /* variazione della fiducia: metà le ultime 4 settimane, metà tutto il cammino. Più di 8 punti per volta mai */
 function variazione(rec,tot,a){return Math.round(lim(2.2*zeta(rec,a)+1.4*zeta(tot,a)+.25,-8,8))}
 /* che cosa decide la società: "" niente, "ult" ultimatum, "via" esonero, "ok" ultimatum ritirato */
-function decide(fid,d,ult,s,da){
-  if(s<Math.max(PRIMA_USCITA,da+FERMO))return"";
+/* pre: settimane di anticipo del primo giudizio */
+function decide(fid,d,ult,s,da,pre){
+  if(s<Math.max(PRIMA_USCITA,da+FERMO)-(pre||0))return"";
   if(ult)return d>=2||fid>=FID_ULT+4?"ok":d<=0?"via":"";
   return fid<FID_ULT&&d<=0?"ult":"";
 }
 
+/* ---- credito ---- come un club accoglie chi è meno famoso di lui e come cambia. Disegno, pesi e misure in docs/CREDITO.md: SEGRETO PER L'UTENTE, che vuole giocarci senza conoscere la soluzione. Non descriverlo altrove.
+   A.cr = {n: club, d: all'arrivo, s, b, p: che cosa resta oggi, ts, tb, tp: tendenza, k: serie, ok: 1 se chiuso}. Senza A.cr, o con d = 0, è tutto normale.
+   Ogni ingresso in un club passa da arriva(W, fiducia di partenza), dopo aver messo W.mio.n, W.mio.man e le rose. Nient'altro da fare per chi la usa */
+var ACC=["Rispettato","Sotto esame","Contestato","Uno sconosciuto"],PARTI=["s","b","p"],TEMPO=.021;
+function distacco(t,fama){var p=presti(t),d=tra(p-fama-.6*Math.max(0,28-p),[16,26,44,70],[0,.35,.65,1]);return d<.15?0:+d.toFixed(3)}
+function grado(d){return d<=0?0:d<.45?1:d<.78?2:3}
+/* accoglienza che il club n (nel mondo V) darebbe a un manager con questa fama: testo */
+function accoglienza(V,n,fama){var t=squadra(V,n);return t?ACC[grado(distacco(t,fama))]:""}
+function credito(W){var M=W.mio,c=M&&M.man&&M.man.cr;return c&&c.n===M.n&&c.d>0&&!c.ok?c:null}
+function resta(W,k){var c=credito(W);return c?c[k]:0}
+function medio(c){return (c.s+c.b+c.p)/3}
+function carattere(W,n){
+  var r=World.gen({seed:W.seed,anno:0},"carattere",n);function uno(l){return l[Math.floor(r()*l.length)]}
+  return {s:uno(["esperti","freschi","reazione"]),b:uno(["posto","ragazzi","ordine"]),p:uno(["gol","casa","grandi"]),v:[.85+.35*r(),.85+.35*r(),.85+.35*r()]};
+}
+/* quanto pesa su ciascuno: [giocatore, peso] */
+function spogliatoio(R){var l=R.g.slice().sort(function(a,b){return b.v-a.v});return l.map(function(g,i){return [g,(1.3-.8*i/Math.max(1,l.length-1))*(g.eta<=21?.65:1)]})}
+function morale(g,x){g.m=Math.round(10*lim(g.m+x,0,100))/10}
+function arriva(W,base){
+  var M=W.mio,A=M.man,d=distacco(squadra(W,M.n),A.fama),r=World.gen(W,"accoglienza",M.n);function p(){return +Math.min(1,d*(.88+.2*r())).toFixed(3)}
+  A.cr={n:M.n,d:d,s:p(),b:p(),p:p(),ts:0,tb:0,tp:0,k:0};M.fid=Math.round(base-24*A.cr.b);
+  if(d&&W.rose&&W.rose[M.n])spogliatoio(W.rose[M.n]).forEach(function(x){if(x[0].m>20)morale(x[0],-Math.min(x[0].m-20,26*A.cr.s*x[1]))});
+  return grado(d);
+}
+/* le partite dell'ultima settimana */
+function giornata(W,LEGHE){
+  var c=credito(W);if(!c)return;var M=W.mio,s=W.sett,n=M.n,q=Agenda.trova(W,n),L=LEGHE[q.id],T=W.leghe[q.id].teams,io=T[q.i],C=carattere(W,n),R=W.rose&&W.rose[n],
+    l=Agenda.partite(W,n).filter(function(x){return x.fatta&&x.sett===s}),x0=Agenda.posto(W,LEGHE,n),f=x0.r.pg>4;
+  l.forEach(function(x){
+    var a=x.casa?x.a:x.h,qa=Agenda.trova(W,a),A=qa&&W.leghe[qa.id].teams[qa.i],gf=x.casa?x.gh:x.ga,gs=x.casa?x.ga:x.gh,pt=gf>gs?3:gf===gs?1:0,at=1.35,N=(M.nov||[]).filter(function(y){return y.avv===a&&y.voti})[0],B={s:0,b:0,p:0};
+    if(A){var e=E.expected(x.casa?io:A,x.casa?A:io,{mu:L.mu,homeRatio:L.homeRatio,neutral:x.neutro}),d=(e[0]-e[1])*(x.casa?1:-1),sd=Math.sqrt(1.12*(e[0]+e[1])),v=phi((d-.5)/sd);at=2*v+1-phi((-d-.5)/sd)}
+    var z=pt-at,g=N&&R?R.g.filter(function(y){return N.voti[y.id]!==undefined}):[],vic=A&&qa.id===q.id&&f&&Math.abs(Agenda.posto(W,LEGHE,a).p-x0.p)<=2,forte=A&&E.forza(A)>E.forza(io)+2;
+    if(C.s==="esperti"&&R){var cap=R.g.filter(function(y){return y.eta>=28}).sort(function(y,w){return w.v-y.v}).slice(0,4);if(g.filter(function(y){return cap.indexOf(y)>=0}).length>=3)B.s=.012}
+    if(C.s==="freschi"&&g.length&&g.reduce(function(y,w){return y+(w.c===undefined?100:w.c)},0)/g.length>84)B.s=.012;
+    if(C.s==="reazione"&&c.k<0&&pt===3)B.s=.05;
+    if(C.b==="posto"&&f)B.b=x0.p<=M.ob.pos?.014:-.004;
+    if(C.b==="ragazzi"&&g.filter(function(y){return y.eta<=21}).length>=2)B.b=.014;
+    if(C.b==="ordine"&&gs<=(z>=0?1:0))B.b=.014;
+    if(C.p==="gol"&&gf>=2)B.p=gf>2?.03:.016;
+    if(C.p==="casa"&&x.casa&&pt===3)B.p=.028;
+    if((vic||forte)&&pt)B.p+=(C.p==="grandi"?.045:.02)*(pt===3?1:.35);
+    if(x.eu&&x.passa)PARTI.forEach(function(k){B[k]+=.02});
+    c.k=pt===3?Math.max(0,c.k)+1:pt?0:Math.min(0,c.k)-1;var serie=c.k>=3?.014:c.k<=-3?-.045:0;
+    var D={s:TEMPO+.085*z*C.v[0]+B.s+serie,b:.95*TEMPO+.07*z*C.v[1]+B.b,p:.85*TEMPO+.088*z*C.v[2]+B.p+serie};
+    if(c.p>.6&&D.b>0)D.b*=.8;if(!c.p&&D.s>0)D.s*=1.15;
+    PARTI.forEach(function(k){var era=c[k];if(!era)return;D[k]=lim(D[k],-.11,.2);c["t"+k]=+(.6*c["t"+k]+D[k]).toFixed(3);c[k]=+lim(era-D[k],0,Math.min(1,c.d+.12)).toFixed(3);
+      if(!c[k]){if(k==="b")M.fid=Math.min(100,M.fid+5);if(k==="s"&&R)R.g.forEach(function(y){morale(y,6)})}})});
+  if(medio(c)<.05){c.ok=1;c.s=c.b=c.p=0;return}
+  if(c.s&&R)spogliatoio(R).forEach(function(x){if(x[0].m>20)morale(x[0],-Math.min(x[0].m-20,2.4*c.s*x[1]*Math.max(.35,l.length?1:.35)))});
+}
+/* parte dei soldi e delle richieste che la società concede */
+function apertura(W){return 1-.45*resta(W,"b")}
+/* parte del merito che va al manager quando il club è molto più grande di lui */
+function merito(t,fama){return tra(presti(t)-fama,[24,60],[1,.35])}
+var VOCI={s:[["I giocatori ti seguono.","I giocatori ti seguono."],["Lo spogliatoio comincia ad ascoltarti.","Nello spogliatoio c'è ancora chi ha dubbi."],["Qualcuno nello spogliatoio inizia a crederci.","I giocatori fanno il minimo e si parlano tra loro."],["Ti guardano ancora da lontano, ma con più curiosità.","Nello spogliatoio nessuno sa bene chi sei."]],
+  b:[["La società è dalla tua parte.","La società è dalla tua parte."],["In società si comincia a parlare bene di te.","La società aspetta conferme."],["Un dirigente ti difende, gli altri osservano.","Più di un dirigente avrebbe scelto un altro."],["In società hanno smesso di pentirsi, per ora.","In società c'è chi conta i giorni."]],
+  p:[["La piazza è con te.","La piazza è con te."],["Allo stadio qualcuno canta il tuo nome.","La piazza non si sbilancia."],["I fischi sono diventati mormorii.","La piazza mugugna."],["I tifosi hanno imparato il tuo nome.","I tifosi si chiedono da dove arrivi."]]};
+/* come il manager è visto oggi: {t: stato, l: reazioni in parole}. Solo segnali: niente numeri né consigli */
+function visto(W){
+  var M=W.mio,A=M.man,c=A&&A.cr;if(!c||c.n!==M.n||!c.d)return {t:ACC[0],l:[]};if(c.ok)return {t:"Conquistato",l:[]};
+  return {t:ACC[Math.max(1,grado(medio(c)))],l:PARTI.map(function(k){return VOCI[k][c[k]?Math.max(1,grado(c[k])):0][c["t"+k]>.075?0:1]})};
+}
+
 /* ---- verifica ogni 4 settimane ---- */
-function nuovoMan(W,n,chi){var mod=chi&&MODI[chi.mod]?chi.mod:"lib",b=mod==="lib"?Math.round(Math.min(60,presti(squadra(W,n)))):MODI[mod].f;var A={nome:chi&&chi.nome||"Allenatore",naz:chi&&chi.naz||"ITA",mod:mod,base:b,forma:0,viva:0,fama:b,max:b,da:0,v:0,ult:0,ver:[],off:[],no:[],gia:[]};if(chi&&chi.gest==="all")A.gest="all";return A}
+function famaIniziale(mod,t){return mod==="lib"?Math.round(Math.min(60,presti(t))):MODI[mod].f}
+function nuovoMan(W,n,chi){var mod=chi&&MODI[chi.mod]?chi.mod:"lib",b=famaIniziale(mod,squadra(W,n));var A={nome:chi&&chi.nome||"Allenatore",naz:chi&&chi.naz||"ITA",mod:mod,base:b,forma:0,viva:0,fama:b,max:b,da:0,v:0,ult:0,ver:[],off:[],no:[],gia:[]};if(chi&&chi.gest==="all")A.gest="all";return A}
 /* ---- i conti nel giudizio ---- (dell'utente, 29 dicembre 2026) solo in modalità Manager. A ogni verifica: con risultati sopra le attese pesano la metà, sotto le attese il doppio */
 var PESO=[0,0,-1,-2],MALUS=[0,0,3,6];
 function libero_(W){return !(W.mio.man&&W.mio.man.gest==="all")}
@@ -68,12 +133,12 @@ function malus(W,LEGHE){return libero_(W)&&W.mio.fin?MALUS[Finanze.societa(W,LEG
 function strascico(W,LEGHE,s){var m=malus(W,LEGHE);if(m){s.e=+((s.e||0)-m).toFixed(1);s.co=1;rifai(W)}}
 /* dopo ogni settimana. Restituisce "via" se la società esonera: il resto lo fa Carriera */
 function settimana(W,LEGHE){
-  var M=W.mio,A=M&&M.man,s=W.sett;if(!A||W.fine||s%OGNI||s<=A.v)return"";
+  var M=W.mio,A=M&&M.man,s=W.sett;if(!A||W.fine)return"";giornata(W,LEGHE);if(s%OGNI||s<=A.v)return"";
   var q=Agenda.trova(W,M.n),rec=rendimento(W,LEGHE,q.id,A.v,s)[q.i],tot=rendimento(W,LEGHE,q.id,A.da,s)[q.i],a=PROG[M.ob.prog?M.ob.prog.k:"cresce"].a,v0=A.v;A.v=s;A.off=[];
   if(tot.g){
-    var co=Agenda.partite(W,M.n).filter(function(x){return x.eu&&x.passa&&x.sett>v0&&x.sett<=s}).length,d=lim((rec.g?variazione(rec,tot,a):0)+Math.min(2,co)+pesoConti(W,LEGHE,zeta(tot,a)),-8,8),f=lim(M.fid+d,0,100); /* i turni superati possono solo aiutare */
-    d=f-M.fid;M.fid=f;A.ver.push({s:s,d:d,f:f,pt:+tot.d.toFixed(1)});A.viva=+lim(.12*A.ver.reduce(function(a,v){return a+v.d},0),-4,4).toFixed(1);rifai(W);
-    var x=decide(f,d,A.ult,s,A.da);if(x==="ult")A.ult=s;else if(x==="ok")A.ult=0;else if(x==="via")return x;
+    var co=Agenda.partite(W,M.n).filter(function(x){return x.eu&&x.passa&&x.sett>v0&&x.sett<=s}).length,d=lim((rec.g?variazione(rec,tot,a):0)+Math.min(2,co)+pesoConti(W,LEGHE,zeta(tot,a)),-8,8),cb=resta(W,"b"),f;d=lim(Math.round(d*(1+(d<0?.4:.2)*cb))-(resta(W,"p")>.7&&d<3?1:0),-9,9);f=lim(M.fid+d,0,100); /* i turni superati possono solo aiutare */
+    d=f-M.fid;M.fid=f;A.ver.push({s:s,d:d,f:f,pt:+tot.d.toFixed(1)});A.viva=lim(.12*A.ver.reduce(function(a,v){return a+v.d},0),-4,4);A.viva=+(A.viva*(A.viva>0?merito(W.leghe[q.id].teams[q.i],A.base):1)).toFixed(1);rifai(W);
+    var x=decide(f,d,A.ult,s,A.da,cb>.5?4:0);if(x==="ult")A.ult=s;else if(x==="ok")A.ult=0;else if(x==="via")return x;
   }
   A.off=interessi(W,LEGHE,q,zeta(tot,0));return"";
 }
@@ -100,7 +165,7 @@ function scelti(l,id,mio,r,n,fuori){
 /* tre club per chi è stato esonerato: prima quelli in crisi, poi gli altri; mai più prestigiosi della sua fama, se si può */
 function ripieghi(W,LEGHE,crisi){
   var M=W.mio,A=M.man,q=Agenda.trova(W,M.n),r=World.gen(W,"ripieghi",W.sett),l=tutti(W,M.n),o=[];
-  var alto=Math.max(A.fama,.8*presti(squadra(W,M.n))); /* un esonero non cancella il livello in cui si lavorava */
+  var cr=credito(W),alto=Math.max(A.fama+(cr?8:0),.8*presti(squadra(W,M.n))*(cr?1-medio(cr):1)); /* un esonero non cancella il livello in cui si lavorava */
   function dentro(c){return c.p<=alto&&c.p>=alto-11}
   if(crisi)o=scelti(incrisi(W,LEGHE).filter(function(c){return c.n!==M.n&&dentro(c)}),q.id,101,r,3);
   if(o.length<3)o=o.concat(scelti(l.filter(function(c){return dentro(c)&&o.indexOf(c.n)<0}),q.id,101,r,3-o.length));
@@ -162,8 +227,8 @@ function rifai(W){
 /* a fine stagione, sull'ultima riga della storia */
 function bilancio(W,LEGHE,att,f){
   var M=W.mio,A=M.man,s=M.storia[M.storia.length-1],x=voto(LEGHE,M.storia,s,W.leghe[s.id].teams.length,att,f.scende),quota=(World.SETT-A.da)/World.SETT; /* chi è arrivato a stagione in corso ne risponde in parte */
-  s.v=x.v;s.e=male(x.e,A.base);A.viva=0;
-  if(x.v>A.base)A.base+=sale(A.base)*quota*(x.v-A.base)/Math.pow(2,x.r);else if(!x.t)A.base-=GIU*quota*(A.base-x.v);A.base=+A.base.toFixed(2);rifai(W);
+  var me=merito(squadra(W,s.n),A.base);s.v=x.v;s.e=male(x.e>0?+(x.e*me).toFixed(1):x.e,A.base);A.viva=0;
+  if(x.v>A.base)A.base+=me*sale(A.base)*quota*(x.v-A.base)/Math.pow(2,x.r);else if(!x.t)A.base-=GIU*quota*(A.base-x.v);A.base=+A.base.toFixed(2);rifai(W);
 }
 /* esonero a stagione in corso */
 function cacciato(W,s){W.mio.man.viva=0;s.e=male(ESO,W.mio.man.base);rifai(W)}
@@ -171,9 +236,9 @@ function cacciato(W,s){W.mio.man.viva=0;s.e=male(ESO,W.mio.man.base);rifai(W)}
 function migliori(M){var l=M.storia.filter(function(s){return typeof s.v==="number"}).map(function(s){return s.v}).sort(function(a,b){return b-a}).slice(0,5);return {n:l.length,m:l.length?l.reduce(function(a,b){return a+b},0)/l.length:0}}
 
 /* ---- modalità di partenza: cambiano solo i club tra cui scegliere e la fama iniziale ---- */
-/* max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
+/* min e smax = fascia del sorteggio facoltativo. max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
 /* caso = il club non si sceglie: si sorteggia tra quelli ammessi; dove un paese ne ha più di pp ne entrano nell'urna pp presi a caso con il seme della storia (l'utente non lo vede: niente scritte). min = da quale Overall parte il sorteggio facoltativo: sono i club che le modalità più basse non hanno */
-var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i club più deboli del gioco: Overall fino a 42. Nessuno ti conosce: fama 0.",max:42,f:0,caso:1,pp:10},gav:{n:"Semi-Pro",t:"Club fino a Overall 61: campionati piccoli, quarte serie e fondo delle terze. Nessuno ti conosce: fama 0.",max:61,min:43,f:0},int:{n:"Pro",t:"Club fino a Overall 72: terze serie, metà bassa delle seconde, campionati medi. Fama iniziale 25.",max:72,min:62,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999,min:73}};
+var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i club più deboli del gioco: Overall fino a 42. Nessuno ti conosce: fama 0.",max:42,f:0,caso:1,pp:10},gav:{n:"Semi-Pro",t:"Tutti i club, ma nessuno ti conosce: fama 0. Più il club è grande, più fredda è l'accoglienza.",max:999,min:43,smax:61,f:0},int:{n:"Pro",t:"Tutti i club, con un nome ancora piccolo: fama iniziale 25. Più il club è grande, più fredda è l'accoglienza.",max:999,min:62,smax:72,f:25},lib:{n:"Elite",t:"Tutti i club, anche i più grandi. La fama iniziale dipende dal club.",max:999,min:73}};
 function permesso(mod,overall){return Math.round(overall)<=MODI[mod].max}
 
 /* ciò che si sa di un club prima di accettare. Conti e budget sono quelli che si trovano davvero arrivando adesso */
@@ -221,10 +286,10 @@ function club(M,anno){
 function controlla(W){
   var M=W.mio,A=M.man;function num(x){return typeof x==="number"&&isFinite(x)}function c(n){return typeof n==="string"&&!!Agenda.trova(W,n)}
   if(!A)return null; /* carriere cominciate prima del manager */
-  if(typeof A.nome!=="string"||!A.nome||A.nome.length>40||!/^[A-Z]{3}$/.test(A.naz)||M.fine&&(M.fine.cand&&!(Array.isArray(M.fine.cand)&&M.fine.cand.every(function(x){return x&&c(x.n)}))||M.fine.ob&&!Object.keys(M.fine.ob).every(function(n){var o=M.fine.ob[n];return o&&num(o.pos)&&(o.cassa===undefined||num(o.cassa))&&typeof o.testo==="string"&&o.testo.length<120&&o.prog&&!!PROG[o.prog.k]}))||!MODI[A.mod]||![A.base,A.forma,A.viva,A.max].every(num)||!M.storia.every(function(s){return [s.v,s.e].every(function(x){return x===undefined||num(x)})})||!num(A.fama)||A.fama<0||A.fama>100||![A.da,A.v,A.ult].every(num)||!Array.isArray(A.off)||!A.off.every(c)||!Array.isArray(A.no)||!Array.isArray(A.gia)||!Array.isArray(A.ver)||!A.ver.every(function(x){return [x.s,x.d,x.f,x.pt].every(num)}))return "manager non valido";
+  if(typeof A.nome!=="string"||!A.nome||A.nome.length>40||!/^[A-Z]{3}$/.test(A.naz)||M.fine&&(M.fine.cand&&!(Array.isArray(M.fine.cand)&&M.fine.cand.every(function(x){return x&&c(x.n)}))||M.fine.ob&&!Object.keys(M.fine.ob).every(function(n){var o=M.fine.ob[n];return o&&num(o.pos)&&(o.cassa===undefined||num(o.cassa))&&typeof o.testo==="string"&&o.testo.length<120&&o.prog&&!!PROG[o.prog.k]}))||!MODI[A.mod]||![A.base,A.forma,A.viva,A.max].every(num)||!M.storia.every(function(s){return [s.v,s.e].every(function(x){return x===undefined||num(x)})})||A.cr!==undefined&&!(A.cr&&typeof A.cr.n==="string"&&["d","s","b","p"].every(function(k){return num(A.cr[k])&&A.cr[k]>=0&&A.cr[k]<=1})&&["ts","tb","tp","k"].every(function(k){return num(A.cr[k])}))||!num(A.fama)||A.fama<0||A.fama>100||![A.da,A.v,A.ult].every(num)||!Array.isArray(A.off)||!A.off.every(c)||!Array.isArray(A.no)||!Array.isArray(A.gia)||!Array.isArray(A.ver)||!A.ver.every(function(x){return [x.s,x.d,x.f,x.pt].every(num)}))return "manager non valido";
   if(M.eso&&!(M.eso.n===M.n&&num(M.eso.pos)&&Array.isArray(M.eso.off)&&M.eso.off.length&&M.eso.off.every(c)&&!W.live&&!W.fine))return "esonero non valido";
   return null;
 }
-return {chiusura:chiusura,strascico:strascico,PROG:PROG,CAND:CAND,ANNUNCIO:ANNUNCIO,conti:conti,panchina:panchina,possibile:possibile,speranza:speranza,libero:libero,candida:candida,annuncia:annuncia,OGNI:OGNI,auto:{si:false},salute:salute,progetto:progetto,parola:parola,frase:frase,rendimento:rendimento,zeta:zeta,variazione:variazione,decide:decide,nuovo:nuovoMan,settimana:settimana,rifai:rifai,cacciato:cacciato,voto:voto,titolo:titolo,migliori:migliori,MODI:MODI,permesso:permesso,ripieghi:ripieghi,estate:estate,bilancio:bilancio,dettagli:dettagli,albo:albo,club:club,controlla:controlla,presti:presti,incrisi:incrisi};
+return {arriva:arriva,accoglienza:accoglienza,visto:visto,resta:resta,apertura:apertura,carattere:carattere,famaIniziale:famaIniziale,distacco:distacco,chiusura:chiusura,strascico:strascico,PROG:PROG,CAND:CAND,ANNUNCIO:ANNUNCIO,conti:conti,panchina:panchina,possibile:possibile,speranza:speranza,libero:libero,candida:candida,annuncia:annuncia,OGNI:OGNI,auto:{si:false},salute:salute,progetto:progetto,parola:parola,frase:frase,rendimento:rendimento,zeta:zeta,variazione:variazione,decide:decide,nuovo:nuovoMan,settimana:settimana,rifai:rifai,cacciato:cacciato,voto:voto,titolo:titolo,migliori:migliori,MODI:MODI,permesso:permesso,ripieghi:ripieghi,estate:estate,bilancio:bilancio,dettagli:dettagli,albo:albo,club:club,controlla:controlla,presti:presti,incrisi:incrisi};
 })(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./agenda.js"):Agenda,typeof module!=="undefined"?require("./finanze.js"):Finanze);
 if(typeof module!=="undefined")module.exports=Manager;

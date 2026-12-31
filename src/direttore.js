@@ -6,6 +6,7 @@ var Direttore=(function(World,Mercato,Finanze,Affari,Agenda){
 "use strict";
 /* per finestra (dell'utente, 29 dicembre 2026: in media 5 movimenti, ma 7-9 quando servono o si vuole rifare la rosa, come dopo una promozione o una retrocessione): fino a 9 acquisti e 9 fuori dai piani. CESSIONI = riserve che il club vende di sua iniziativa. Il freno vero è il budget */
 var ACQUISTI=9,CESSIONI=3,FERMI=5,FUORI_MAX=9,ROSA_MIN=23,ROSA_VEN=20,RUOLI=["P","D","C","A"],TIPI={pronto:"Pronto",giovane:"Giovane",economico:"Economico"};
+function MAN(){return typeof module!=="undefined"?require("./manager.js"):Manager} /* caricato dopo questo file */
 function si(W){return !!(W.mio&&W.mio.man&&W.mio.man.gest==="all")}
 function stato(W){
   var M=W.mio,q=Affari.quale(W),S=M.ds;if(!S||S.n!==M.n||S.q!==q)S=M.ds={n:M.n,q:q,max:ACQUISTI,f:0,x:0,no:[],nomi:{},via:[],u:0};return S;
@@ -34,7 +35,7 @@ function situazione(W,LEGHE){
 /* quanto il club mette sul mercato: una quota del margine, e comunque una parte di quello che ha incassato vendendo. Chi è in risanamento compra solo così. Mai più della cassa */
 function budget(W,LEGHE){
   var F=W.mio.fin,m=F.mov,k=situazione(W,LEGHE).k,a=SPESA[k]*Finanze.margine(W,LEGHE);
-  return Math.max(0,Math.min(F.cassa,Math.max(a,REINV[k]*(m.ces||0)+(m.acq||0))));
+  return MAN().apertura(W)*Math.max(0,Math.min(F.cassa,Math.max(a,REINV[k]*(m.ces||0)+(m.acq||0))));
 }
 /* risultato di un conto senza mercato, lavori, apporti e prestiti */
 var FUORI=["ces","acq","lav","cap","pst","rat"];
@@ -83,7 +84,7 @@ function nomi(W,LEGHE,r){
     primo("economico",function(x){return x.e<=.35*B&&x.g.eta>=23&&x.g.eta<=33+vec});
     S.nomi[r]=o;
   }
-  return S.nomi[r].map(vivo).filter(Boolean);
+  var o2=S.nomi[r].map(vivo).filter(Boolean);if(o2.length>2&&MAN().resta(W,"b")>.5)o2.splice(Math.floor(3*World.gen(W,"ascolto",S.q,r)()),1);return o2;
 }
 /* serve davvero? Migliora un titolare, oppure è un ricambio molto migliore di quello di oggi e costa poco */
 function utile(W,LEGHE,x){var c=Affari.club(W),p=c.perno(x.g.r),v=Affari.occhio(W,x.g).v;return v>=p[0]+1||v>=p[1]+.5*c.amp&&x.e<=.5*budget(W,LEGHE)}
@@ -110,7 +111,7 @@ function chiudi(W){stato(W).x=1}
 /* ---- cessioni ---- */
 /* chi non rientra nei piani (chiesto dall'utente, 25 dicembre 2026): si segna quando si vuole, anche a mercato chiuso, e il club lo vende appena può, senza chiedere. Al massimo FUORI_MAX per finestra, contando i venduti. Intanto il suo morale resta basso (Affari.umori) */
 function fuori(W,id){return Affari.fuori(W).indexOf(id)>=0}
-function postiFuori(W){return Math.max(0,FUORI_MAX-Affari.fuori(W).length-(Affari.finestra(W)>=0&&stato(W).fv||0))} /* a finestra chiusa si segna già per la prossima */
+function postiFuori(W){return Math.max(0,Math.round(FUORI_MAX*MAN().apertura(W))-Affari.fuori(W).length-(Affari.finestra(W)>=0&&stato(W).fv||0))} /* a finestra chiusa si segna già per la prossima */
 function segnaFuori(W,id){
   if(!si(W)||W.live)return false;var A=Affari.stato(W),via=fuori(W,id),g=W.rose[W.mio.n].g.filter(function(x){return x.id===id})[0];if(!via&&(!g||g.z||!postiFuori(W)))return false;
   if(via)A.ven=A.ven.filter(function(x){return x!==id});else A.fer=A.fer.filter(function(x){return x!==id});
