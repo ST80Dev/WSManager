@@ -48,7 +48,7 @@ function obiettivo(W,LEGHE,n,sal,all){
 function scegli(W,LEGHE,n,chi){
   if(!trova(W,n))return false;
   Campo.assicura(W,LEGHE);W.live=null;if(W.mio)Campo.imposta(W,W.mio.n,null);
-  W.mio={n:n,fid:FID0,ob:obiettivo(W,LEGHE,n,undefined,!!chi&&chi.gest==="all"),att:"e",regole:{avanti:false,sotto:false,cambi:true},pausaGol:true,storia:[],fine:null,man:Manager.nuovo(W,n,chi)};Manager.arriva(W,FID0);Finanze.assicura(W,LEGHE);Direttore.settimana(W,LEGHE);return true;
+  W.mio={n:n,fid:FID0,ob:obiettivo(W,LEGHE,n,undefined,!!chi&&chi.gest==="all"),att:"e",regole:{avanti:false,sotto:false,cambi:true},pausaGol:true,storia:[],fine:null,man:Manager.nuovo(W,n,chi)};Manager.arriva(W,FID0,true);Finanze.assicura(W,LEGHE);Direttore.settimana(W,LEGHE);return true;
 }
 
 /* ---- partita ---- */

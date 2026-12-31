@@ -60,10 +60,11 @@ function decide(fid,d,ult,s,da,pre){
    A.cr = {n: club, d: all'arrivo, s, b, p: che cosa resta oggi, ts, tb, tp: tendenza, k: serie, ok: 1 se chiuso}. Senza A.cr, o con d = 0, è tutto normale.
    Ogni ingresso in un club passa da arriva(W, fiducia di partenza), dopo aver messo W.mio.n, W.mio.man e le rose. Nient'altro da fare per chi la usa */
 var ACC=["Rispettato","Sotto esame","Contestato","Uno sconosciuto"],PARTI=["s","b","p"],TEMPO=.021;
-function distacco(t,fama){var p=presti(t),d=tra(p-fama-.6*Math.max(0,28-p),[16,26,44,70],[0,.35,.65,1]);return d<.15?0:+d.toFixed(3)}
+/* mod = modalità con cui si comincia (solo Semi-Pro e Pro, solo primo club): all'esordio basta meno per essere guardati con sospetto */
+function distacco(t,fama,mod){var p=presti(t),x=p-fama-.6*Math.max(0,28-p),d=tra(x,[16,26,44,70],[0,.35,.65,1]);if((mod==="gav"||mod==="int")&&x>=4)d=Math.max(d,tra(x,[4,10],[.15,.35]));return d<.15?0:+d.toFixed(3)}
 function grado(d){return d<=0?0:d<.45?1:d<.78?2:3}
 /* accoglienza che il club n (nel mondo V) darebbe a un manager con questa fama: testo */
-function accoglienza(V,n,fama){var t=squadra(V,n);return t?ACC[grado(distacco(t,fama))]:""}
+function accoglienza(V,n,fama,mod){var t=squadra(V,n);return t?ACC[grado(distacco(t,fama,mod))]:""}
 function credito(W){var M=W.mio,c=M&&M.man&&M.man.cr;return c&&c.n===M.n&&c.d>0&&!c.ok?c:null}
 function resta(W,k){var c=credito(W);return c?c[k]:0}
 function medio(c){return (c.s+c.b+c.p)/3}
@@ -74,8 +75,8 @@ function carattere(W,n){
 /* quanto pesa su ciascuno: [giocatore, peso] */
 function spogliatoio(R){var l=R.g.slice().sort(function(a,b){return b.v-a.v});return l.map(function(g,i){return [g,(1.3-.8*i/Math.max(1,l.length-1))*(g.eta<=21?.65:1)]})}
 function morale(g,x){g.m=Math.round(10*lim(g.m+x,0,100))/10}
-function arriva(W,base){
-  var M=W.mio,A=M.man,d=A.tif?0:distacco(squadra(W,M.n),A.fama),r=World.gen(W,"accoglienza",M.n);function p(){return +Math.min(1,d*(.88+.2*r())).toFixed(3)}
+function arriva(W,base,esordio){
+  var M=W.mio,A=M.man,d=A.tif?0:distacco(squadra(W,M.n),A.fama,esordio?A.mod:""),r=World.gen(W,"accoglienza",M.n);function p(){return +Math.min(1,d*(.88+.2*r())).toFixed(3)}
   A.cr={n:M.n,d:d,s:p(),b:p(),p:p(),ts:0,tb:0,tp:0,k:0};M.fid=Math.round(base-24*A.cr.b);
   if(d&&W.rose&&W.rose[M.n])spogliatoio(W.rose[M.n]).forEach(function(x){if(x[0].m>20)morale(x[0],-Math.min(x[0].m-20,26*A.cr.s*x[1]))});
   return grado(d);
