@@ -149,3 +149,5 @@ Richiesti dall'utente il 22 dicembre 2026: elenco dei giocatori nella schermata 
 **Ferma o in corso** (25 dicembre 2026, dall'utente): mentre si gioca la barra dei comandi dice "Si gioca" e "Salta" è un pulsante neutro tratteggiato; a gioco fermo la barra ha bordo e fondo oro, dice a che minuto è ferma e "Avanti" è oro e pulsa. Per 0,45 secondi dopo la fermata "Avanti" non risponde: un tocco su "Salta" arrivato tardi non fa ripartire la partita.
 
 **Nome dello stadio** (25 dicembre 2026, dall'utente): anche sotto il risultato, mentre si gioca. Viene da `src/stadi.js` (unico elenco dei nomi); in campo neutro è lo stesso scelto dalla presentazione (`Prepartita.impianto`).
+
+**Nomi sul campo del prepartita** (31 dicembre 2026, dall'utente): `distendi` in `prepartita.js` sfalsa in altezza le carte vicine, allarga ognuna quanto chiede il nome e, se non basta, riduce appena il carattere. Il modulo resta leggibile: spostamenti di al massimo un decimo del campo.
