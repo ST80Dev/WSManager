@@ -238,10 +238,11 @@ function migliorFormazione(rosa,modulo,assenti,eu){ /* eu = coppa: le squalifich
 /* attacco, difesa e qualità equivalenti di una formazione {modulo, t:[{g,p,l}]}, nella scala interna del motore.
    Il morale (50 = neutro) e la Condizione (100 = riposato) spostano di poco il livello di ciascuno; k (facoltativo) = punti di livello persi per la stanchezza a partita in corso. */
 /* neutra = vero: tutti col morale a 50 e riposati, qualunque sia il loro stato. È la forza tarata */
+/* neutra: 1 = tutti riposati e col morale neutro; 2 = lo stesso, ma resta il calo dei singoli posti (k) */
 function forzaDa(f,neutra){
   var ma=0,md=0,sa=0,sd=0,wa=0,wd=0,c=0,n=f.t.length;
   for(var i=0;i<n;i++){
-    var g=f.t[i].g,p=f.t[i].p,o=0,d=0,a=g.a,k=resa(g,p),q=neutra?0:MOR_MAX*((g.m===undefined?50:g.m)-50)/50-calo(g)-(f.t[i].k||0),b=extra(a,p)-fuoriLato(g,f.t[i].l,p);
+    var g=f.t[i].g,p=f.t[i].p,o=0,d=0,a=g.a,k=resa(g,p),q=neutra===2?-(f.t[i].k||0):neutra?0:MOR_MAX*((g.m===undefined?50:g.m)-50)/50-calo(g)-(f.t[i].k||0),b=extra(a,p)-fuoriLato(g,f.t[i].l,p);
     if(p!==g.r||TIPI[f.t[i].l])b+=fuoriRuolo(g,p,grezzo(g,p),grezzo(g,g.r),f.t[i].l);
     var O=off(p,a);for(var j=0;j<7;j++){o+=O[j]*a[j];d+=DFE[p][j]*a[j]}
     ma+=PA[p]*q;md+=PD[p]*q;sa+=PA[p]*(5*o*k+b);sd+=PD[p]*(5*d*k+b);wa+=PA[p];wd+=PD[p];c+=a[CRT];

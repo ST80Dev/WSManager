@@ -703,7 +703,7 @@ function nuova(W,LEGHE,id,t){var x=reale(W,LEGHE,id,t);return x?Mercato.passato(
    stanchezza, morale e affiatamento restano come sono. Sul livello medio il peso segue ampiezza e pendenza della curva, sulla differenza attacco-difesa è fisso */
 var ASSENZE=2.1;
 function pesoAssenze(t){var x=Rosa.LIV((t.attAbs+t.difAbs)/2);return [ASSENZE*13*Rosa.PEN(x)/Rosa.AMPV(x),ASSENZE]}
-function giorno(rosa,t,eu){var y=calcola(rosa,eu),f=y.x;oggi_.set(rosa,y);var n=Rosa.forzaDa({modulo:y.f.modulo,t:y.f.t.map(function(q){var g={},k;for(k in q.g)g[k]=q.g[k];g.m=50;delete g.c;var z={};for(k in q)z[k]=q[k];z.g=g;return z})}),D=rosa.d||[0,0],a=n.attAbs-t.attAbs+D[0],d=n.difAbs-t.difAbs+D[1],P=pesoAssenze(t),am=P[0]*(a+d)/2,ad=P[1]*(a-d)/2;t.oa=Math.round(100*(f.attAbs-n.attAbs+am+ad))/100;t.od=Math.round(100*(f.difAbs-n.difAbs+am-ad))/100}
+function giorno(rosa,t,eu){var y=calcola(rosa,eu),f=y.x;oggi_.set(rosa,y);var n=Rosa.forzaDa(y.f,2),D=rosa.d||[0,0],a=n.attAbs-t.attAbs+D[0],d=n.difAbs-t.difAbs+D[1],P=pesoAssenze(t),am=P[0]*(a+d)/2,ad=P[1]*(a-d)/2;t.oa=Math.round(100*(f.attAbs-n.attAbs+am+ad))/100;t.od=Math.round(100*(f.difAbs-n.difAbs+am-ad))/100}
 /* porta nel motore la forza di chi può giocare oggi: t.oa e t.od sono gli scarti dalla forza piena, usati da World.inForma.
    Chi non ha una rosa riceve lo scarto medio, altrimenti nelle coppe sarebbe avvantaggiato */
 /* 1 se nella data k le squadre della lega id giocano semmai in coppa o negli spareggi, dove le squalifiche del campionato non contano; 0 se giocano in campionato */
