@@ -32,6 +32,7 @@ function progetto(W,LEGHE,n,sal){ /* sal: conti già noti, facoltativi */
 function parola(c){return c>.35?"in salute":c<-.35?"in difficoltà":"in pari"}
 function frase(p,ob){
   if(ob&&/^Salvarsi/.test(ob.testo))return p.k==="alto"?"Vogliono salvarsi e poi crescere: i soldi per provarci ci sono.":p.k==="conti"?"Pochi soldi: chiedono solo la salvezza.":"Prima la salvezza, poi si vedrà.";
+  if(ob&&/^Non arrivare/.test(ob.testo)&&p.k==="alto")return "I mezzi per crescere ci sono: per ora basta non arrivare ultimi.";
   return p.k==="alto"?(p.b>.2?"Vogliono tornare dove la loro storia dice che devono stare.":"Hanno mezzi e ambizione: chiedono un salto di qualità."):p.k==="conti"?(p.c<-.35?"Devono sistemare i conti: obiettivi prudenti e poche spese.":"Preferiscono non rischiare: obiettivi prudenti."):p.c>.35?"Conti solidi e nessuna fretta: si cresce un passo alla volta.":"Vogliono migliorare senza fare il passo più lungo della gamba.";
 }
 

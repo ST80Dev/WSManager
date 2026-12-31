@@ -261,6 +261,9 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 .porta span{font-size:14px;color:var(--muted)}.porta.primary span{color:var(--on-accent);opacity:.9}
 .porta em{font-style:normal;font-weight:600;margin-top:4px}
 .sceg{margin-top:16px}
+/* riquadri discorsivi di Società e Manager */
+.vod+*:not(.vod){margin-top:12px}.vod{--c:var(--muted);margin-top:10px;padding:9px 12px 10px;border-left:4px solid var(--c);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--c) 11%,var(--surface))}.vod.v-ob{--c:var(--gold)}.vod.v-pr{--c:var(--z3)}.vod.v-vi{--c:var(--z5)}.vod.v-co{--c:var(--accent)}.vod.v-fi{--c:var(--z2)}.vod.v-fa{--c:var(--po)}
+.card .vod h3{font-family:var(--font-display);font-weight:500;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin:0 0 2px}.card .vod p,.vod ul{margin:0;font-size:14.5px;line-height:1.45}.card .vod p.vot{font-size:17px;font-weight:600;line-height:1.3}.vot.su{color:var(--accent)}.vot.med{color:var(--po)}.vot.giu{color:var(--rel)}.vod ul{padding:0;list-style:none}.vod .fid{margin:6px 0}.card .vod.v-ge .mno{margin-top:6px}
 .scegcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
 .sqlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
 .sqlist button{display:flex;justify-content:space-between;gap:8px;align-items:baseline;text-align:left;padding:9px 11px}
@@ -8644,6 +8647,7 @@ function progetto(W,LEGHE,n,sal){ /* sal: conti già noti, facoltativi */
 function parola(c){return c>.35?"in salute":c<-.35?"in difficoltà":"in pari"}
 function frase(p,ob){
   if(ob&&/^Salvarsi/.test(ob.testo))return p.k==="alto"?"Vogliono salvarsi e poi crescere: i soldi per provarci ci sono.":p.k==="conti"?"Pochi soldi: chiedono solo la salvezza.":"Prima la salvezza, poi si vedrà.";
+  if(ob&&/^Non arrivare/.test(ob.testo)&&p.k==="alto")return "I mezzi per crescere ci sono: per ora basta non arrivare ultimi.";
   return p.k==="alto"?(p.b>.2?"Vogliono tornare dove la loro storia dice che devono stare.":"Hanno mezzi e ambizione: chiedono un salto di qualità."):p.k==="conti"?(p.c<-.35?"Devono sistemare i conti: obiettivi prudenti e poche spese.":"Preferiscono non rischiare: obiettivi prudenti."):p.c>.35?"Conti solidi e nessuna fretta: si cresce un passo alla volta.":"Vogliono migliorare senza fare il passo più lungo della gamba.";
 }
 
@@ -9772,18 +9776,26 @@ function testataCar(){
 /* ultima variazione della fiducia, accanto al numero */
 function varF(){var A=W.mio.man,v=A&&A.ver[A.ver.length-1];return v&&v.d?' ('+segno(v.d)+')':''}
 function barraF(n,v,b){return '<div class="fid'+(b?' bassa':'')+'" role="img" aria-label="'+n+' '+v+' su 100"><i style="width:'+v+'%"></i></div>'}
+/* riquadro discorsivo (dell'utente, 31 dicembre 2026): ogni argomento ha il suo colore, uguale in Società e Manager. tipo: ob, pr, vi, co, fi, fa, ge; tono = colore dello stato: 1 bene, 0 così così, -1 male */
+function voceD(tipo,et,tit,tx,tono){return '<div class="vod v-'+tipo+'"><h3>'+et+'</h3>'+(tit?'<p class="vot'+(tono===undefined?'':tono>0?' su':tono<0?' giu':' med')+'">'+tit+'</p>':'')+(tx||'')+'</div>'}
 /* i conti visti dalla società: giudizio in Manager, stato del club in Allenatore, con il motivo in una riga */
 function contiT(){
   finDi();if(Direttore.si(W)){var x=Direttore.situazione(W,LEAGUES),g=Direttore.arischio(W,LEAGUES);
-    return '<p><b>Conti del club:</b> <b'+(x.k>2?' style="color:var(--rel)"':'')+'>'+Direttore.SITUA[x.k].toLowerCase()+'</b>. '+esc(x.t)+(x.k>2&&!W.fine?' Può cedere anche titolari, i punti fermi per ultimi.'+(g?' Il primo a rischio è <b>'+esc(g.n)+'</b>.':''):'')+'</p>'}
-  var y=Finanze.societa(W,LEAGUES);return '<p><b>Conti:</b> società <b'+(y.k>1?' style="color:var(--rel)"':'')+'>'+Finanze.UMORE[y.k].toLowerCase()+'</b>. '+esc(y.t)+'</p>';
+    return voceD("co","Conti del club",Direttore.SITUA[x.k],'<p>'+esc(x.t)+(x.k>2&&!W.fine?' Può cedere anche titolari, i punti fermi per ultimi.'+(g?' Il primo a rischio è <b>'+esc(g.n)+'</b>.':''):'')+'</p>',x.k>2?-1:x.k>1?0:1)}
+  var y=Finanze.societa(W,LEAGUES);return voceD("co","Conti, il parere della società",Finanze.UMORE[y.k],'<p>'+esc(y.t)+'</p>',y.k>1?-1:y.k?0:1);
 }
 /* come ti vedono nel club: solo stato e reazioni, senza spiegazioni (voluto dall'utente) */
-function vistoT(){var x=Manager.visto(W);return '<p><b>Come sei visto:</b> '+x.t.toLowerCase()+'.'+(x.l.length?' '+x.l.map(esc).join(" "):'')+'</p>'}
+function vistoT(){var x=Manager.visto(W);return voceD("vi","Come sei visto",x.t,x.l.length?'<ul>'+x.l.map(function(y){return '<li>'+esc(y)+'</li>'}).join("")+'</ul>':'',/^(Risp|Conq)/.test(x.t)?1:/^Sotto/.test(x.t)?0:-1)}
+/* progetto della società. Se era nato per rimettere in ordine i conti e ora i conti vanno bene, lo dice */
+function progT(p,ob){
+  finDi();var sano=p.k==="conti"&&(Direttore.si(W)?Direttore.situazione(W,LEAGUES).k<2:!Finanze.societa(W,LEAGUES).k);
+  return voceD("pr","Progetto",sano?"Tenere i conti in ordine":esc(Manager.PROG[p.k].n),'<p>'+(sano?"Adesso reggono: chiedono di non rovinarli.":esc(Manager.frase(p,ob)))+'</p>');
+}
+function fidT(tx){var v=W.mio.fid;return voceD("fi","Fiducia della società",'<b>'+v+'</b>'+varF(),barraF("Fiducia",v,v<35)+(tx||''),v<35?-1:v<50?0:1)}
 function schedaClub(){
-  var M=W.mio,A=M.man,v=A&&A.ver[A.ver.length-1],b=M.fid<35,p=M.ob.prog;
-  return '<section class="card"><h2>La società</h2><p><b>Obiettivo:</b> '+esc(M.ob.testo)+'</p>'+(p?'<p><b>Progetto:</b> '+esc(Manager.PROG[p.k].n)+'. '+esc(Manager.frase(p,M.ob))+'</p>':'')+vistoT()+contiT()
-    +'<p>Fiducia <b>'+M.fid+'</b>'+varF()+(A&&!W.fine&&!M.fine?' · prossima verifica: settimana '+(A.v+Manager.OGNI):'')+'</p>'+barraF("Fiducia",M.fid,b)
+  var M=W.mio,A=M.man,p=M.ob.prog;
+  return '<section class="card"><h2>La società</h2>'+voceD("ob","Obiettivo",esc(M.ob.testo))+(p?progT(p,M.ob):'')+vistoT()+contiT()
+    +fidT(A&&!W.fine&&!M.fine?'<p>Prossima verifica: settimana '+(A.v+Manager.OGNI)+'</p>':'')
     +(A&&A.ult?'<p class="ultim"><b>Ultimatum.</b> Senza segni di ripresa alla prossima verifica arriva l\'esonero.</p>':'')
     +'</section>';
 }
@@ -9831,8 +9843,7 @@ function carManager(c){
   if(tifo()){var AL=Manager.albo(W.mio);c.innerHTML='<div class="cols"><div class="colonna">'+storiaCar()+'</div><div class="colonna"><section class="card"><h2>Titoli visti</h2>'+(AL.length?'<ul class="albo">'+AL.map(voceAlbo).join("")+'</ul>':'<p>Ancora nessuno.</p>')+'</section></div></div>';return}
   var M=W.mio,A=M.man,al=Manager.albo(M),f=Math.round(A.fama),cl=Manager.club(M,W.anno),mg=Manager.migliori(M);
   c.innerHTML='<div class="cols"><div class="colonna"><section class="card"><h2>Manager</h2><p style="font-size:19px;font-weight:600;margin:0">'+esc(A.nome)+'</p><p>'+Bandiere.svg(A.naz)+' '+esc(Nomi.etichetta(A.naz))+' · allena '+esc(M.n)+'</p>'
-    +'<p>Fiducia della società <b>'+M.fid+'</b>'+varF()+'</p>'+barraF("Fiducia",M.fid,M.fid<35)
-    +'<p>Fama <b>'+f+'</b> · '+famaT(f)+'</p>'+barraF("Fama",f)+'<dl class="dlm"><dt>Costruita in carriera</dt><dd>'+Math.round(A.base)+'</dd><dt>Ultime stagioni</dt><dd>'+segno(Math.round(A.forma))+'</dd>'+(A.viva?'<dt>Stagione in corso</dt><dd>'+segno(A.viva).replace(".",",")+'</dd>':'')+'<dt>Fama massima</dt><dd>'+Math.round(A.max)+'</dd><dt>Media '+(mg.n>4?'delle 5 stagioni migliori':'dei voti'+(mg.n?' ('+(mg.n===1?'1 stagione':mg.n+' stagioni')+')':''))+'</dt><dd>'+(mg.n?fmt(mg.m):'–')+'</dd><dt>Partenza</dt><dd>'+Manager.MODI[A.mod].n+'</dd><dt>Gestione</dt><dd>'+GEST[Direttore.si(W)?1:0][0]+'</dd></dl>'+(Direttore.cambiabile(W)?bottoniGest():'')
+    +fidT()+voceD("fa","Fama",'<b>'+f+'</b> · '+famaT(f),barraF("Fama",f)+'<dl class="dlm"><dt>Costruita in carriera</dt><dd>'+Math.round(A.base)+'</dd><dt>Ultime stagioni</dt><dd>'+segno(Math.round(A.forma))+'</dd>'+(A.viva?'<dt>Stagione in corso</dt><dd>'+segno(A.viva).replace(".",",")+'</dd>':'')+'<dt>Fama massima</dt><dd>'+Math.round(A.max)+'</dd><dt>Media '+(mg.n>4?'delle 5 stagioni migliori':'dei voti'+(mg.n?' ('+(mg.n===1?'1 stagione':mg.n+' stagioni')+')':''))+'</dt><dd>'+(mg.n?fmt(mg.m):'–')+'</dd><dt>Partenza</dt><dd>'+Manager.MODI[A.mod].n+'</dd></dl>')+(Direttore.cambiabile(W)?voceD("ge","Gestione","",bottoniGest()):voceD("ge","Gestione",GEST[Direttore.si(W)?1:0][0],'<p>'+GEST[Direttore.si(W)?1:0][1]+'</p>'))
     +'</section>'
     +offerteCar()
     +(A.ver.length?'<section class="card"><h2>Verifiche della stagione</h2><div class="tablebox"><table><thead><tr><th class="l">Settimana</th><th title="Punti fatti meno punti attesi">Punti sulle attese</th><th>Variazione</th><th>Fiducia</th></tr></thead><tbody>'+A.ver.slice().reverse().map(function(v){return '<tr><td class="l">'+v.s+'</td><td>'+(v.pt>0?"+":v.pt<0?"−":"")+fmt(Math.abs(v.pt))+'</td><td>'+segno(v.d)+'</td><td class="pt">'+v.f+'</td></tr>'}).join("")+'</tbody></table></div></section>':'')
