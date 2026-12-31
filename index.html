@@ -8722,7 +8722,7 @@ function settimana(W,LEGHE){
   if(tot.g){
     var co=Agenda.partite(W,M.n).filter(function(x){return x.eu&&x.passa&&x.sett>v0&&x.sett<=s}).length,d=lim((rec.g?variazione(rec,tot,a):0)+Math.min(2,co)+pesoConti(W,LEGHE,zeta(tot,a)),-8,8),cb=resta(W,"b"),f;d=lim(Math.round(d*(1+(d<0?.4:.2)*cb))-(resta(W,"p")>.7&&d<3?1:0),-9,9);f=lim(M.fid+d,0,100); /* i turni superati possono solo aiutare */
     d=f-M.fid;M.fid=f;A.ver.push({s:s,d:d,f:f,pt:+tot.d.toFixed(1)});A.viva=lim(.12*A.ver.reduce(function(a,v){return a+v.d},0),-4,4);A.viva=+(A.viva*(A.viva>0?merito(W.leghe[q.id].teams[q.i],A.base):1)).toFixed(1);rifai(W);
-    var x=decide(f,d,A.ult,s,A.da,cb>.5?4:0);if(x==="ult")A.ult=s;else if(x==="ok")A.ult=0;else if(x==="via"&&s<=World.ULTIMA)return x; /* a campionato finito decide il giudizio di fine stagione */
+    var x=decide(f,d,A.ult,s,A.da,cb>.5?4:0);if(x==="ult")A.ult=s;else if(x==="ok")A.ult=0;else if(x==="via"&&s<=World.ULTIMA&&!vicino(W,LEGHE,q))return x; /* a campionato finito, o poco sotto l'obiettivo, decide il giudizio di fine stagione */
   }
   A.off=interessi(W,LEGHE,q,zeta(tot,0));return"";
 }
@@ -8730,6 +8730,8 @@ function settimana(W,LEGHE){
 /* ---- com'è andata e che cosa ne segue ---- un solo criterio per fine stagione, esonero in corso e offerte. Pesi e misure in docs/CREDITO.md (segreto per l'utente)
    grado: 0 obiettivo centrato, fino a 1 poco sotto, da 1 in su molto sotto */
 function sotto(M,p,n,ok,att,scende){if(ok)return 0;return +Math.max(.1,(p-M.ob.pos)/Math.max(2,.25*n),scende||att<.08?1:0).toFixed(2)}
+/* a stagione in corso: poco sotto l'obiettivo e fuori dall'ultimo quarto della classifica, la società aspetta la fine */
+function vicino(W,LEGHE,q){var n=W.leghe[q.id].teams.length,p=Agenda.posto(W,LEGHE,W.mio.n).p;return p<=.75*n&&sotto(W.mio,p,n,p<=W.mio.ob.pos,1,false)<1}
 /* a stagione mancata: la società conferma? */
 function conferma(W,LEGHE,g,fid){
   if(!g)return true;var c=libero_(W)&&W.mio.fin?Finanze.societa(W,LEGHE).k:0,b=resta(W,"b");
@@ -8840,7 +8842,7 @@ function cacciato(W,s){W.mio.man.viva=0;s.e=male(ESO,W.mio.man.base);rifai(W)}
 function migliori(M){var l=M.storia.filter(function(s){return typeof s.v==="number"}).map(function(s){return s.v}).sort(function(a,b){return b-a}).slice(0,5);return {n:l.length,m:l.length?l.reduce(function(a,b){return a+b},0)/l.length:0}}
 
 /* ---- modalità di partenza: cambiano solo i club tra cui scegliere e la fama iniziale ---- */
-/* Il limite vale solo per il primo club scelto dalla Home (dell'utente, 31 dicembre 2026): poi contano offerte e candidature, e da Tifoso si prende qualunque club. max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
+/* min e smax = fascia del sorteggio facoltativo. max = Overall mostrato (0-100, non la scala interna) più alto che si può scegliere all'inizio */
 /* caso = il club non si sceglie: si sorteggia tra quelli ammessi; dove un paese ne ha più di pp ne entrano nell'urna pp presi a caso con il seme della storia (l'utente non lo vede: niente scritte). min = da quale Overall parte il sorteggio facoltativo: sono i club che le modalità più basse non hanno */
 var MODI={roo:{n:"Rookie",t:"Il club te lo assegna il sorteggio, tra i club più deboli del gioco: Overall fino a 42. Nessuno ti conosce: fama 0.",max:42,f:0,caso:1,pp:10},gav:{n:"Semi-Pro",t:"Club fino a Overall 61: campionati piccoli, quarte serie e fondo delle terze. Nessuno ti conosce: fama 0.",max:61,min:43,f:0},int:{n:"Pro",t:"Club fino a Overall 72: terze serie, metà bassa delle seconde, campionati medi. Fama iniziale 25.",max:72,min:62,f:25},lib:{n:"Elite",t:"Tutti i club, con un nome già avviato: la fama iniziale dipende dal club, fino a 40.",max:999,min:73,f:40}};
 function permesso(mod,overall){return Math.round(overall)<=MODI[mod].max}

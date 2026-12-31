@@ -36,11 +36,10 @@ A ogni partita la diffidenza cala di `TEMPO` (0,021, un po' meno per società e 
 - **Molto sotto**: 0,5 − 0,22 × (grado − 1) + 0,011 × (fiducia − 36) − 0,2 × diffidenza − 0,15; tra 0,04 e 0,75. Fiducia sotto 20: esonero comunque.
 - **Livello delle offerte**: parte dalla panchina attuale. Poco sotto −2/−4 punti di prestigio, molto sotto −12/−18, più 5 per ogni caduta delle ultime tre stagioni; ridotto nei club piccoli. La fama pesa il 5% o il 14%. Fascia da −6 a +3, sempre sotto il proprio club, mai vuota per chi è esonerato.
 - **Candidature e annuncio**: forza = fama + 70% della distanza dalla panchina se l'obiettivo è centrato, 55% poco sotto, 40% molto sotto.
+- **Esonero in corso** solo se si è molto sotto (grado da 1 in su) o nell'ultimo quarto della classifica: poco sotto decide il giudizio finale. Aggiunto dopo la misura qui sotto (Real Madrid esonerato da secondo alla settimana 36).
 - Dopo la fine dei campionati niente esonero in corso: decide il giudizio finale.
 
 ## Misura
-Dal 31 dicembre 2026 il primo club in Semi-Pro e Pro ha di nuovo il limite di Overall: le righe «grande, 0» valgono per chi arriva da Tifoso, quelle «grande, 25» per chi ci arriva cambiando club.
-
 Mondo **senza rose** (niente morale né attenzioni sui giocatori), forza nascosta +3,5 / 0 / −3,5 per gestione buona, normale, scarsa e −7 per pessima. Il manager accetta sempre il club migliore.
 
 **Dopo ogni tipo di stagione**, grande club (prestigio oltre 60) con fama sotto 40:
@@ -75,7 +74,11 @@ Tutti i club: confermati 72% poco sotto (114 casi), 32% molto sotto (68 casi).
 **Con le rose** (12 stagioni vere, campione troppo piccolo per le percentuali; fatto prima di togliere gli esoneri dopo la settimana 46, tranne le quattro di Lecce del secondo gruppo):
 - grandi, sette stagioni (cinque da 0, due da 25): conquistati 5 (settimane 12, 20, 21, 32, 35), esoneri 4, di cui 2 dopo la conquista; morale da 27-35 all'arrivo a circa 50 e oltre dopo la conquista;
 - Lecce da 0: normale conquistato alla settimana 13; buona retrocesso con esonero; scarsa esonerato alla 41; da 25 rispettato da subito.
-- Il morale allunga un po' il recupero ma non lo blocca. **Limite:** quote di esonero con le rose non misurate; medi e piccoli quasi solo Lecce.
+- Il morale allunga un po' il recupero ma non lo blocca. 
+
+**Controllo di MAIN con le rose** (31 dicembre, prima dell'ultima correzione, gestione dello staff, otto stagioni da 0 tra Juventus, Porto, Benfica e Ajax): conquistati 7, esoneri 1. Con Real Madrid, Bayern, Inter e Arsenal da 0: conquistati 3 su 4, un esonero da secondo in classifica, ora escluso. Da 40: quattro stagioni, quattro conquistati, due esoneri.
+
+**Limite:** quote di esonero con le rose non misurate; medi e piccoli quasi solo Lecce.
 
 ## Si può dire
-Il primo club dalla Home resta limitato per forza (Semi-Pro 61, Pro 72, Elite tutti); da Tifoso si prende qualunque club con fama 0. Più il club è grande rispetto alla tua fama, più fredda è l'accoglienza; si può ribaltare, e chi ci riesce in un club non la perde più. Con un grande club la fama cresce più piano. Il rischio di esonero c'è.
+Il blocco sui club resta: Semi-Pro fino a Overall 61, Pro fino a 72; Elite e chi arriva da Tifoso possono prendere tutti. Più il club è grande rispetto alla tua fama, più fredda è l'accoglienza; si può ribaltare, e chi ci riesce in un club non la perde più. Con un grande club la fama cresce più piano. Il rischio di esonero c'è.
