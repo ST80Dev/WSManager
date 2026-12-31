@@ -241,8 +241,8 @@ function avanti(W,LEGHE){
 function corri(W,LEGHE,n,vede,gia){
   var k=0,P;while(!W.fine&&k<n){P=prossimaPartita(W);if((k||gia)&&vede&&vede(W,P&&P.sett===W.sett+1?P:null))break;if(!settimana(W,LEGHE))break;k++}return k;
 }
-/* club che il tifoso può seguire l'anno prossimo: tutti quelli che ci saranno ancora */
-function seguibile(W,LEGHE,n){return !!trova(W,n)&&!!trova(domani(W,LEGHE),n)&&!World.RISERVE[n]}
+/* club che il tifoso può seguire l'anno prossimo: tutti quelli che ci saranno ancora, squadre riserve comprese (dell'utente, 31 dicembre 2026) */
+function seguibile(W,LEGHE,n){return !!trova(W,n)&&!!trova(domani(W,LEGHE),n)}
 function segui(W,LEGHE,n){var M=W.mio;if(!Direttore.tifoso(W)||!M.fine||n!==M.n&&!seguibile(W,LEGHE,n)||n===M.n&&M.fine.via)return false;M.fine.scelta=n===M.n?null:n;return true}
 /* a stagione finita il tifoso comincia ad allenare: sempre da sconosciuto, fama 0, e qualunque club, anche il suo (dell'utente, 31 dicembre 2026). chi = {nome, naz, gest}. L'accoglienza arriva con l'annata nuova (prossima) */
 function allena(W,LEGHE,n,chi){

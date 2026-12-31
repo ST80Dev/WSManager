@@ -1643,10 +1643,10 @@ function finePan(c,f,id,obbligo){
 }
 /* ---- sorteggio della Rookie ---- una ruota di nomi che parte veloce e rallenta, mentre un riquadro segue sulla cartina la nazione della squadra al centro. Il risultato è già deciso (es): qui lo si mostra soltanto.
    sortK = seme della storia per cui il sorteggio è già stato visto */
-/* sortV = {urna, es}: sorteggio facoltativo delle altre modalità, chiesto e non ancora mostrato. Tra i club della fascia propria della modalità (min), cioè quelli che le modalità più basse non hanno, tranne le squadre riserve; per il Tifoso tra tutti i club; sulla ruota ne girano TASSELLI, compreso quello estratto */
+/* sortV = {urna, es}: sorteggio facoltativo delle altre modalità, chiesto e non ancora mostrato. Tra i club della fascia propria della modalità (min), cioè quelli che le modalità più basse non hanno, tranne le squadre riserve; per il Tifoso tra tutti i club, riserve comprese; sulla ruota ne girano TASSELLI, compreso quello estratto */
 var sortV=null,TASSELLI=24;
 function estrai(P){
-  var l=[],o;ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){if(!World.RISERVE[x.n]&&Manager.permesso(modoS,ovr(x))&&(gestS===2||Math.round(ovr(x))>=(Manager.MODI[modoS].min||0)))l.push([id,x.n])})});
+  var l=[],o;ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){if(Manager.permesso(modoS,ovr(x))&&(gestS===2||!World.RISERVE[x.n]&&Math.round(ovr(x))>=(Manager.MODI[modoS].min||0)))l.push([id,x.n])})});
   for(var i=0;i<Math.min(TASSELLI,l.length);i++){var j=i+Math.floor(Math.random()*(l.length-i));o=l[i];l[i]=l[j];l[j]=o}
   return {urna:l.slice(0,TASSELLI),es:l[0]};
 }

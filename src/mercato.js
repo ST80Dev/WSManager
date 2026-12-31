@@ -66,7 +66,7 @@ function rivaluta(W){
     minuti(g,te,ts);var e=g.e,o=g.o||0,f=0;if(!e&&!o)return;
     if(e)f=2*(resa(g.r,e[0],e[1],e[2],8)-ATTESA[0]-ATTESA[1]*stacco(g,m))*Math.min(1,(g.s?g.s[0]:0)/8);if(f>0&&g.ri)f*=1-g.ri/PASSI_RI; /* chi gioca poco non sale come un titolare */
     f=Math.round(100*lim(lim(f,FORMA[0],FORMA[1]),o-PASSO,o+PASSO))/100;if(f)g.o=f;else delete g.o;
-    if(e){for(var i=0;i<e.length;i++)e[i]=Math.round(10*RESTA*e[i])/10;if(!(e[0]>=.5))delete g.e}})});
+    if(e){e=e.map(function(x){return Math.round(10*RESTA*x)/10});if(e[0]>=.5)g.e=e;else delete g.e}})});
 }
 /* rosa appena inventata: chi ha già giocato riceve un passato tipico per quanto si stacca dai compagni, scritto come stagioni finte che si consumano da sé */
 function passato(rosa,t,rng,reale){
@@ -81,7 +81,7 @@ function passato(rosa,t,rng,reale){
    Tutto viene da id ed età, quindi non cambia ricaricando e non occupa posto nel salvataggio */
 function riuscita(id){var u=sorte(id);return u<.25?.15:u<.75?1:1.8}
 var ANNO=[[.25,.65,.96],[.15,.5,.88],[.08,.35,.77]],ESITO=[-1,0,.95,3.6],MEDIA=.656; /* per talento: soglie tra i quattro esiti. MEDIA = crescita media */
-function stagione(g){var r=riuscita(g.id),p=ANNO[r<.5?0:r>1.4?2:1],u=Rosa.sorte2(g.id,"s"+g.eta),i=0;while(i<3&&u>=p[i])i++;return ESITO[i]}
+function stagione(g){var r=riuscita(g.id),p=ANNO[r<.5?0:r>1.4?2:1],u=sorte(g.id+"s"+g.eta),i=0;while(i<3&&u>=p[i])i++;return ESITO[i]}
 function dote(g){return 1+stagione(g)-MEDIA} /* media 1: per le squadre del computer */
 /* giocare aiuta sempre: fa crescere di più e limita il regresso */
 /* f = parte della stagione già passata (crescita a tappe), 1 = tutta */

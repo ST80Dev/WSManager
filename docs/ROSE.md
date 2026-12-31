@@ -364,23 +364,3 @@ Giocatore: `{id, n, naz, eta, r, r2?, l?, a:[8, ordine di Rosa.CAR], v, m, s?, q
 - `LOGORIO` della squadra dell'utente da 1 a 0,8: una rosa lasciata a sé cala di circa 2 punti in 5 anni in Serie A.
 
 **Proposte per attaccare e valori a video** (26 dicembre 2026, dall'utente): passando a Offensivo si va solo verso moduli con una punta in più o un difensore in meno, mai con una punta in meno o un difensore in più (`avanza` in `campo.js`, anche in dieci e per le squadre del computer); il cambio di modulo passa davanti a quello uomo per uomo, come già per l'equilibrio. Nella finestra dei cambi il valore è la qualità in quel posto **senza stanchezza**; la freschezza si legge dalla condizione. Le scelte dello staff tengono conto di entrambe.
-
-## Velocità del calcolo (31 dicembre 2026)
-Stesso seme = stessa storia, identica a prima: nessun numero del gioco è cambiato e nel salvataggio non c'è nulla di nuovo. Le memorie stanno fuori da `W` e si ricreano da sole all'apertura.
-- `noti` in `rosa.js`: per ogni rosa ricorda undici, forza piena e costi; rifà solo chi ha cambiato caratteristiche, ruolo o lato. **Chi aggiunge un campo che pesa sulla scelta dell'undici pieno deve aggiungerlo al confronto in `noti`**, altrimenti la forza resta vecchia.
-- `forzaDa(f, neutra)`: 1 = riposati e col morale neutro, 2 = lo stesso ma con il calo dei posti. Non serve più copiare i giocatori.
-- Conti annuali ricavati dal codice del giocatore (`casoAnno`, `sposta`, `tempra`) e semi (`World.gen`): impronta calcolata un pezzo per volta, senza comporre il testo.
-- Partite lontane (`leggera`), minuti, voti, staff: si aggiornano gli elenchi sul posto. L'ordine delle chiamate al caso e delle somme non va cambiato, altrimenti cambiano le storie.
-- Controllo: impronta di tutto `W` settimana per settimana, 2 stagioni, 3 semi, Manager e Allenatore: 618 confronti uguali. Una carriera iniziata con la versione prima si apre e prosegue uguale.
-
-Browser (Chromium), 50 settimane a velocità piena; tra parentesi CPU rallentata 4 volte:
-
-| | 2d0721e (63 leghe) | prima (81 leghe) | adesso (81 leghe) |
-|---|---|---|---|
-| 50 settimane (24 se rallentata) | 3,1 s (6,7) | 9,2 s (18,8) | 4,5 s (9,3) |
-| settimana normale, mediana | 65 ms (317) | 127 ms (579) | 70 ms (318) |
-| settimana di tappa | 77 ms (372) | 352 ms (1629) | 160 ms (722) |
-| nuova carriera | 2,3 s (12,2) | 2,8 s (12,8) | 2,1 s (8,6) |
-| estate | 1,6 s | 2,1 s | 1,5 s |
-
-Limiti: la tappa di crescita (ogni 4 settimane, circa 28.500 giocatori) costa ancora il doppio di 2d0721e. Salvataggio invariato (5,15 MB in estate, 7,48 a metà stagione): per ridurlo va cambiato il formato. Per saltare intere stagioni conviene salvare una volta sola alla fine.
