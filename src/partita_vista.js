@@ -391,7 +391,7 @@ function mostra(box,D,Az){
   }
   /* azioni del tratto, in ordine: quelle con passi fermano l'orologio e si raccontano una battuta alla volta, le altre sono una riga che passa.
      Nei tratti lunghi ("Fino alla fine": più di 19 minuti, perché l'ultimo quarto d'ora con il recupero ne dura 19) resta solo la battuta finale di gol e rossi. */
-  var coda=[],fatte=[],lungo=D.m-(D.da||0)>19.5,chi=[D.casa,D.ospiti,D.comp,D.turno].join("|");
+  var coda=[],fatte=[],lungo=!D.intero&&D.m-(D.da||0)>19.5,chi=[D.casa,D.ospiti,D.comp,D.turno].join("|");
   function prepara(){
     function dentro(e){return e.m>D.da+1e-9&&e.m<=D.m+1e-9}
     D.ev.forEach(function(e){if(!dentro(e))return;
@@ -436,7 +436,7 @@ function mostra(box,D,Az){
     if(!c&&!(detto&&detto.g===chi&&Math.abs(detto.m-D.m)<1))detto={m:D.m,t:D.fine?"Partita finita":D.m>=45&&D.m<46?"Intervallo":"Gioco fermo: scegli come continuare",c:"",cl:"",pre:""};if(tira)detto=null;barra(!c);
     /* gioco fermo: riga e bordo oro e Avanti oro che pulsa; mentre si gioca Salta è un pulsante neutro. La riga c'è sempre, così la pagina non si sposta */
     var ferma=!c&&!D.fine;P.scelte.classList.toggle("ferma",ferma);if(ferma)fermaDa=Date.now();
-    P.scelte.innerHTML=(D.fine&&!c?"":'<p class="fermo">'+(ferma?ico("intervallo")+"<b>"+(Math.abs(D.m-45)<1e-6?"Intervallo":D.m>=Stat.DUR-.01&&D.poi?"Tempo scaduto":"Partita ferma al"+(/^(8|11$)/.test(Stat.etichetta(D.m))?"l'":" ")+Stat.etichetta(D.m)+"'")+"</b><span>premi "+(rig?"Rigori":"Avanti")+" per continuare</span>":'<i></i><span>Si gioca</span>')+'</p>')+(D.fine&&!c||tira||rig&&!c?"":att)+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'+audioB()
+    P.scelte.innerHTML=(D.fine&&!c?"":'<p class="fermo">'+(ferma?ico("intervallo")+"<b>"+(Math.abs(D.m-45)<1e-6?"Intervallo":D.m>=Stat.DUR-.01&&D.poi?"Tempo scaduto":"Partita ferma al"+(/^(8|11$)/.test(Stat.etichetta(D.m))?"l'":" ")+Stat.etichetta(D.m)+"'")+"</b><span>premi "+(rig?"Rigori":"Avanti")+" per continuare</span>":'<i></i><span>Si gioca</span>')+'</p>')+(D.guarda||D.fine&&!c||tira||rig&&!c?"":att)+(testo?'<p class="txt">'+esc(testo)+'</p>':"")+'<div class="dx">'+audioB()
       +(D.fine&&!c?"":'<button class="muto" data-anim aria-pressed="'+animato()+'" title="Fai scorrere i minuti">'+ico("supplementari")+'<span class="sr">Fai scorrere i minuti</span></button>')
       +(D.fine&&!c?'<button class="primary" data-z="continua">Continua'+ico("avanti")+'</button>':c?'<button class="salta" data-z="salta">Salta'+ico("fine")+'</button>'
         :(rig?"":'<button data-z="finoAllaFine" title="Gioca fino alla fine">'+ico("fine")+'<span class="lungo">Fino alla fine</span></button>')+'<button class="primary" data-z="riprendi">'+(rig?"Rigori":"Avanti")+ico("avanti")+'</button>')+'</div>';

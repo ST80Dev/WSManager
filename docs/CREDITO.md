@@ -26,26 +26,54 @@ A ogni partita la diffidenza cala di `TEMPO` (0,021, un po' meno per società e 
 - Morale: all'arrivo fino a −26 (di più i forti, di meno i ragazzi), poi una spinta in basso ogni settimana. Mai sotto 20.
 - Manager: budget di mercato × (1 − 0,45 × società). Allenatore: stesso taglio al budget del club e ai posti «fuori dai piani»; oltre 0,5 due nomi invece di tre.
 - Società conquistata: +5 di fiducia. Spogliatoio conquistato: +6 di morale.
-- Fama: con il club da 24 a 60 punti sopra la fama costruita, il guadagno scende dal 100% al 35%. I club piccoli non cambiano.
-- Chi viene esonerato prima di essersi fatto accettare riceve offerte più vicine alla sua fama.
+- Fama: con il club da 24 a 60 punti sopra la fama costruita, il guadagno scende dal 100% al 35%; in più, da 16 punti di distacco, stagione in linea circa ×0,65, molto sopra le attese fino a ×1,25 (mai oltre il 100%). I club piccoli non cambiano.
+- Fama iniziale in Elite: quella del club, al massimo 40. Da Tifoso: sempre 0.
+
+## Conferma e offerte (un solo criterio: `sotto`, `conferma`, `livello`, `peso`)
+- **Grado**: 0 obiettivo centrato; altrimenti posti sotto l'obiettivo diviso un quarto della classifica. Da 1 in su è «molto sotto»; retrocessione o stagione tra l'8% delle peggiori valgono almeno 1. Un esonero in corso conta 1.
+- **Centrato**: conferma sicura, la fiducia non resta sotto 25 (i conti in rosso in Manager possono ancora costare il posto).
+- **Poco sotto**: probabilità di conferma 0,98 − 0,25 × grado + 0,009 × (fiducia − 35) − 0,15 × diffidenza della società − 0,2 con i conti preoccupanti; tra 0,15 e 0,97.
+- **Molto sotto**: 0,5 − 0,22 × (grado − 1) + 0,011 × (fiducia − 36) − 0,2 × diffidenza − 0,15; tra 0,04 e 0,75. Fiducia sotto 20: esonero comunque.
+- **Livello delle offerte**: parte dalla panchina attuale. Poco sotto −2/−4 punti di prestigio, molto sotto −12/−18, più 5 per ogni caduta delle ultime tre stagioni; ridotto nei club piccoli. La fama pesa il 5% o il 14%. Fascia da −6 a +3, sempre sotto il proprio club, mai vuota per chi è esonerato.
+- **Candidature e annuncio**: forza = fama + 70% della distanza dalla panchina se l'obiettivo è centrato, 55% poco sotto, 40% molto sotto.
+- Dopo la fine dei campionati niente esonero in corso: decide il giudizio finale.
 
 ## Misura
-Senza rose, quindi senza morale e senza le attenzioni sui giocatori. Bonus o malus nascosto di ±3,5 punti di forza per la gestione buona o scarsa. Prime tre colonne: 24-30 club per riga; fama: 8-10 club, solo chi resta in panchina.
+Mondo **senza rose** (niente morale né attenzioni sui giocatori), forza nascosta +3,5 / 0 / −3,5 per gestione buona, normale, scarsa e −7 per pessima. Il manager accetta sempre il club migliore.
 
-| Club, fama, gestione | Conquistato entro l'anno | Settimana mediana | Esonero 1° anno | Fama dopo 1 / 3 / 5 anni |
+**Dopo ogni tipo di stagione**, grande club (prestigio oltre 60) con fama sotto 40:
+
+| Stagione | Casi | Confermati | Prestigio del club | Offerte da / a |
 |---|---|---|---|---|
-| Grande, 0, buona | 90% | 26 | 17% | 14 / 28 / 43 |
-| Grande, 0, normale | 67% | 25 | 33% | 11 / 28 / 40 |
-| Grande, 0, scarsa | 58% | 30 | 38% | 8 / 18 / – |
-| Grande, 25, buona | 100% | 16 | 0% | 38 / 57 / 65 |
-| Grande, 25, normale | 92% | 20 | 13% | 33 / 46 / 51 |
-| Grande, 25, scarsa | 83% | 20 | 33% | 29 / 50 / 51 |
-| Grande, adeguata, normale | – | – | 0% | 67 / 71 / 72 |
-| Media, 0, buona | 93% | 19 | 3% | 16 / 44 / 55 |
-| Media, 0, normale | 80% | 22 | 27% | 12 / 34 / 39 |
-| Media, 0, scarsa | 50% | 22 | 57% | 12 / 29 / 29 |
-| Media, 25, normale | quasi sempre rispettato | – | 10% | 34 / 40 / 40 |
-| Piccola, 0, normale | rispettato | – | 3% | 11 / 19 / 17 |
+| Obiettivo centrato | 76 | 100% | 71 | 74 / 75 (17% dei casi) |
+| Poco sotto | 39 | 54% | 70 | 60 / 63 |
+| Molto sotto | 6 | 0% | 70 | 49 / 54 |
+| Esonero in corso | 31 | – | 71 | 48 / 53 |
+
+Tutti i club: confermati 72% poco sotto (114 casi), 32% molto sotto (68 casi).
+
+**Chi comincia in un grande club** (8-10 manager per riga, 16 per la pessima). «Conquistato» ed esonero: primo anno.
+
+| Fama, gestione | Conquistato | Esonero 1° anno | Esoneri l'anno | Ancora in un grande dopo 5 / 10 anni | Fama dopo 1 / 3 / 5 / 10 |
+|---|---|---|---|---|---|
+| 0, buona | 100% | 20% | 0,12 | 70% / 80% | 12 / 31 / 45 / 64 |
+| 0, normale | 50% | 38% | 0,19 | 38% / 38% | 8 / 17 / 31 / 42 |
+| 0, scarsa | 38% | 63% | 0,49 | 25% / 13% | 3 / 12 / 12 / 18 |
+| 0, pessima | 44% | 56% | 0,82 | 13% / 0% | 3 / 3 / 4 / 4 |
+| 25, buona | 100% | 0% | 0,05 | 75% / 88% | 38 / 54 / 67 / 72 |
+| 25, normale | 100% | 0% | 0,15 | 63% / 50% | 31 / 39 / 40 / 59 |
+| 25, scarsa | 75% | 25% | 0,33 | 63% / 25% | 29 / 36 / 40 / 35 |
+| 25, pessima | 63% | 63% | 0,76 | 0% / 0% | 20 / 18 / 14 / 7 |
+| Elite, normale | 100% | 13% | 0,09 | 63% / 75% | 43 / 52 / 64 / 67 |
+
+**Fallimenti ripetuti** (pessima, da 0): prestigio della panchina 70 → 56 → 41 → 40 → 28 dopo 5 anni → 14 dopo 10. Non si vive saltando tra grandi club.
+
+**Medi e piccoli** (12 per riga, 5 anni), esonero il primo anno con gestione buona / normale / scarsa: medi da 0: 8 / 33 / 58%; medi da 25: 0 / 17 / 33%; piccoli da 0: 8 / 8 / 42%.
+
+**Con le rose** (12 stagioni vere, campione troppo piccolo per le percentuali; fatto prima di togliere gli esoneri dopo la settimana 46, tranne le quattro di Lecce del secondo gruppo):
+- grandi, sette stagioni (cinque da 0, due da 25): conquistati 5 (settimane 12, 20, 21, 32, 35), esoneri 4, di cui 2 dopo la conquista; morale da 27-35 all'arrivo a circa 50 e oltre dopo la conquista;
+- Lecce da 0: normale conquistato alla settimana 13; buona retrocesso con esonero; scarsa esonerato alla 41; da 25 rispettato da subito.
+- Il morale allunga un po' il recupero ma non lo blocca. **Limite:** quote di esonero con le rose non misurate; medi e piccoli quasi solo Lecce.
 
 ## Si può dire
 Tutti i club sono aperti in Semi-Pro e Pro. Più il club è grande rispetto alla tua fama, più fredda è l'accoglienza; si può ribaltare, e chi ci riesce in un club non la perde più. Con un grande club la fama cresce più piano. Il rischio di esonero c'è.
