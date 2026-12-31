@@ -56,7 +56,7 @@ function decide(fid,d,ult,s,da){
 }
 
 /* ---- verifica ogni 4 settimane ---- */
-function nuovoMan(W,n,chi){var mod=chi&&MODI[chi.mod]?chi.mod:"lib",b=mod==="lib"?Math.round(Math.min(60,presti(squadra(W,n)))):MODI[mod].f;var A={nome:chi&&chi.nome||"Allenatore",naz:chi&&chi.naz||"ITA",mod:mod,base:b,forma:0,viva:0,fama:b,max:b,da:0,v:0,ult:0,ver:[],off:[],no:[],gia:[]};if(chi&&chi.gest==="all")A.gest="all";return A}
+function nuovoMan(W,n,chi){var mod=chi&&MODI[chi.mod]?chi.mod:"lib",b=mod==="lib"?Math.round(Math.min(60,presti(squadra(W,n)))):MODI[mod].f;var A={nome:chi&&chi.nome||"Allenatore",naz:chi&&chi.naz||"ITA",mod:mod,base:b,forma:0,viva:0,fama:b,max:b,da:0,v:0,ult:0,ver:[],off:[],no:[],gia:[]};if(chi&&chi.gest==="all"){A.gest="all";if(chi.tif)A.tif=1}return A}
 /* ---- i conti nel giudizio ---- (dell'utente, 29 dicembre 2026) solo in modalità Manager. A ogni verifica: con risultati sopra le attese pesano la metà, sotto le attese il doppio */
 var PESO=[0,0,-1,-2],MALUS=[0,0,3,6];
 function libero_(W){return !(W.mio.man&&W.mio.man.gest==="all")}
@@ -148,7 +148,7 @@ function coppaP(LEGHE,id,x,naz){
 function voto(LEGHE,st,s,n,att,scende){
   var T=titolo(LEGHE,s.id),l=[{k:"L",id:s.id,v:lim(piazza(LEGHE,s.id,s.pos,n,{camp:s.camp,sale:s.sale,scende:scende})+30*(att-.5)*Math.min(1,T/80),0,100),t:s.camp},
     {k:"E",v:coppaP(LEGHE,s.id,s.eu),t:vinta(s.eu)},{k:"N",v:coppaP(LEGHE,s.id,s.cn,1),t:vinta(s.cn)}];
-  function gia(x){return st.filter(function(y){return y!==s&&y.n===s.n&&(x.k==="L"?y.camp&&y.id===s.id:x.k==="E"?vinta(y.eu)&&y.eu.c===s.eu.c:vinta(y.cn)&&y.cn.c===s.cn.c)}).length}
+  function gia(x){return st.filter(function(y){return y!==s&&!y.tf&&y.n===s.n&&(x.k==="L"?y.camp&&y.id===s.id:x.k==="E"?vinta(y.eu)&&y.eu.c===s.eu.c:vinta(y.cn)&&y.cn.c===s.cn.c)}).length}
   var e=10*(att-.5)+(s.ok?1.5:-3)+(s.sale&&!s.camp?3:0);
   l.forEach(function(x){x.r=x.t?gia(x):0;if(x.t)e+=(x.k==="L"?3:x.k==="N"?2:s.eu.c==="CL"?7:s.eu.c==="C4"?3:4)/Math.pow(2,x.r)});
   l.sort(function(a,b){return b.v/Math.pow(1.15,b.r)-a.v/Math.pow(1.15,a.r)}); /* a parità quasi piena conta il risultato nuovo */
@@ -210,12 +210,12 @@ function annuncia(W,LEGHE,D){
 /* ---- storia ---- */
 /* titoli e promozioni di tutta la carriera: [{t: tipo, c: coppa o lega, n: club, anno}], dal più recente */
 function albo(M){
-  var o=[];M.storia.forEach(function(s){if(s.camp)o.push({t:"camp",c:s.id,n:s.n,anno:s.anno,id:s.id});else if(s.sale)o.push({t:"sale",c:s.id,n:s.n,anno:s.anno,id:s.id});
+  var o=[];M.storia.filter(function(s){return !!s.tf===!!(M.man&&M.man.tif)}).forEach(function(s){if(s.camp)o.push({t:"camp",c:s.id,n:s.n,anno:s.anno,id:s.id});else if(s.sale)o.push({t:"sale",c:s.id,n:s.n,anno:s.anno,id:s.id});
     [s.eu,s.cn].forEach(function(x){if(x&&x.v&&x.t==="FI")o.push({t:"coppa",c:x.c,n:s.n,anno:s.anno,id:s.id})})});return o.reverse();
 }
 /* club allenati, in ordine: [{n, da: anno, a: anno, st: stagioni, ok: obiettivi centrati}] */
 function club(M,anno){
-  var o=[];M.storia.forEach(function(s){var u=o[o.length-1];if(!u||u.n!==s.n)o.push(u={n:s.n,id:s.id,da:s.anno,a:s.anno,st:0,ok:0,es:0});u.a=s.anno;u.st++;if(s.ok)u.ok++;if(s.es)u.es=1});
+  var o=[];M.storia.filter(function(s){return !!s.tf===!!(M.man&&M.man.tif)}).forEach(function(s){var u=o[o.length-1];if(!u||u.n!==s.n)o.push(u={n:s.n,id:s.id,da:s.anno,a:s.anno,st:0,ok:0,es:0});u.a=s.anno;u.st++;if(s.ok)u.ok++;if(s.es)u.es=1});
   var u=o[o.length-1];if(!M.fine&&!M.eso){if(!u||u.n!==M.n||u.es)o.push({n:M.n,da:anno,a:null,st:0,ok:0,es:0});else u.a=null}return o;
 }
 function controlla(W){
