@@ -8644,10 +8644,11 @@ function decide(fid,d,ult,s,da,pre){
    A.cr = {n: club, d: all'arrivo, s, b, p: che cosa resta oggi, ts, tb, tp: tendenza, k: serie, ok: 1 se chiuso}. Senza A.cr, o con d = 0, è tutto normale.
    Ogni ingresso in un club passa da arriva(W, fiducia di partenza), dopo aver messo W.mio.n, W.mio.man e le rose. Nient'altro da fare per chi la usa */
 var ACC=["Rispettato","Sotto esame","Contestato","Uno sconosciuto"],PARTI=["s","b","p"],TEMPO=.021;
-function distacco(t,fama){var p=presti(t),d=tra(p-fama-.6*Math.max(0,28-p),[16,26,44,70],[0,.35,.65,1]);return d<.15?0:+d.toFixed(3)}
+/* mod = modalità con cui si comincia (solo Semi-Pro e Pro, solo primo club): all'esordio basta meno per essere guardati con sospetto */
+function distacco(t,fama,mod){var p=presti(t),x=p-fama-.6*Math.max(0,28-p),d=tra(x,[16,26,44,70],[0,.35,.65,1]);if((mod==="gav"||mod==="int")&&x>=4)d=Math.max(d,tra(x,[4,10],[.15,.35]));return d<.15?0:+d.toFixed(3)}
 function grado(d){return d<=0?0:d<.45?1:d<.78?2:3}
 /* accoglienza che il club n (nel mondo V) darebbe a un manager con questa fama: testo */
-function accoglienza(V,n,fama){var t=squadra(V,n);return t?ACC[grado(distacco(t,fama))]:""}
+function accoglienza(V,n,fama,mod){var t=squadra(V,n);return t?ACC[grado(distacco(t,fama,mod))]:""}
 function credito(W){var M=W.mio,c=M&&M.man&&M.man.cr;return c&&c.n===M.n&&c.d>0&&!c.ok?c:null}
 function resta(W,k){var c=credito(W);return c?c[k]:0}
 function medio(c){return (c.s+c.b+c.p)/3}
@@ -8658,8 +8659,8 @@ function carattere(W,n){
 /* quanto pesa su ciascuno: [giocatore, peso] */
 function spogliatoio(R){var l=R.g.slice().sort(function(a,b){return b.v-a.v});return l.map(function(g,i){return [g,(1.3-.8*i/Math.max(1,l.length-1))*(g.eta<=21?.65:1)]})}
 function morale(g,x){g.m=Math.round(10*lim(g.m+x,0,100))/10}
-function arriva(W,base){
-  var M=W.mio,A=M.man,d=A.tif?0:distacco(squadra(W,M.n),A.fama),r=World.gen(W,"accoglienza",M.n);function p(){return +Math.min(1,d*(.88+.2*r())).toFixed(3)}
+function arriva(W,base,esordio){
+  var M=W.mio,A=M.man,d=A.tif?0:distacco(squadra(W,M.n),A.fama,esordio?A.mod:""),r=World.gen(W,"accoglienza",M.n);function p(){return +Math.min(1,d*(.88+.2*r())).toFixed(3)}
   A.cr={n:M.n,d:d,s:p(),b:p(),p:p(),ts:0,tb:0,tp:0,k:0};M.fid=Math.round(base-24*A.cr.b);
   if(d&&W.rose&&W.rose[M.n])spogliatoio(W.rose[M.n]).forEach(function(x){if(x[0].m>20)morale(x[0],-Math.min(x[0].m-20,26*A.cr.s*x[1]))});
   return grado(d);
@@ -9013,7 +9014,7 @@ function obiettivo(W,LEGHE,n,sal,all){
 function scegli(W,LEGHE,n,chi){
   if(!trova(W,n))return false;
   Campo.assicura(W,LEGHE);W.live=null;if(W.mio)Campo.imposta(W,W.mio.n,null);
-  W.mio={n:n,fid:FID0,ob:obiettivo(W,LEGHE,n,undefined,!!chi&&chi.gest==="all"),att:"e",regole:{avanti:false,sotto:false,cambi:true},pausaGol:true,storia:[],fine:null,man:Manager.nuovo(W,n,chi)};Manager.arriva(W,FID0);Finanze.assicura(W,LEGHE);Direttore.settimana(W,LEGHE);return true;
+  W.mio={n:n,fid:FID0,ob:obiettivo(W,LEGHE,n,undefined,!!chi&&chi.gest==="all"),att:"e",regole:{avanti:false,sotto:false,cambi:true},pausaGol:true,storia:[],fine:null,man:Manager.nuovo(W,n,chi)};Manager.arriva(W,FID0,true);Finanze.assicura(W,LEGHE);Direttore.settimana(W,LEGHE);return true;
 }
 
 /* ---- partita ---- */
@@ -9206,8 +9207,8 @@ function avanti(W,LEGHE){
 function corri(W,LEGHE,n,vede,gia){
   var k=0,P;while(!W.fine&&k<n){P=prossimaPartita(W);if((k||gia)&&vede&&vede(W,P&&P.sett===W.sett+1?P:null))break;if(!settimana(W,LEGHE))break;k++}return k;
 }
-/* club che il tifoso può seguire l'anno prossimo: tutti quelli che ci saranno ancora */
-function seguibile(W,LEGHE,n){return !!trova(W,n)&&!!trova(domani(W,LEGHE),n)&&!World.RISERVE[n]}
+/* club che il tifoso può seguire l'anno prossimo: tutti quelli che ci saranno ancora, squadre riserve comprese (dell'utente, 31 dicembre 2026) */
+function seguibile(W,LEGHE,n){return !!trova(W,n)&&!!trova(domani(W,LEGHE),n)}
 function segui(W,LEGHE,n){var M=W.mio;if(!Direttore.tifoso(W)||!M.fine||n!==M.n&&!seguibile(W,LEGHE,n)||n===M.n&&M.fine.via)return false;M.fine.scelta=n===M.n?null:n;return true}
 /* a stagione finita il tifoso comincia ad allenare: sempre da sconosciuto, fama 0, e qualunque club, anche il suo (dell'utente, 31 dicembre 2026). chi = {nome, naz, gest}. L'accoglienza arriva con l'annata nuova (prossima) */
 function allena(W,LEGHE,n,chi){
@@ -10561,10 +10562,10 @@ function finePan(c,f,id,obbligo){
 }
 /* ---- sorteggio della Rookie ---- una ruota di nomi che parte veloce e rallenta, mentre un riquadro segue sulla cartina la nazione della squadra al centro. Il risultato è già deciso (es): qui lo si mostra soltanto.
    sortK = seme della storia per cui il sorteggio è già stato visto */
-/* sortV = {urna, es}: sorteggio facoltativo delle altre modalità, chiesto e non ancora mostrato. Tra i club della fascia propria della modalità (min), cioè quelli che le modalità più basse non hanno, tranne le squadre riserve; sulla ruota ne girano TASSELLI, compreso quello estratto */
+/* sortV = {urna, es}: sorteggio facoltativo delle altre modalità, chiesto e non ancora mostrato. Tra i club della fascia propria della modalità (min), cioè quelli che le modalità più basse non hanno, tranne le squadre riserve; per il Tifoso tra tutti i club, riserve comprese; sulla ruota ne girano TASSELLI, compreso quello estratto */
 var sortV=null,TASSELLI=24;
 function estrai(P){
-  var l=[],o;ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){if(!World.RISERVE[x.n]&&Manager.permesso(modoS,ovr(x))&&Math.round(ovr(x))>=(Manager.MODI[modoS].min||0))l.push([id,x.n])})});
+  var l=[],o;ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){if(Manager.permesso(modoS,ovr(x))&&(gestS===2||!World.RISERVE[x.n]&&Math.round(ovr(x))>=(Manager.MODI[modoS].min||0)))l.push([id,x.n])})});
   for(var i=0;i<Math.min(TASSELLI,l.length);i++){var j=i+Math.floor(Math.random()*(l.length-i));o=l[i];l[i]=l[j];l[j]=o}
   return {urna:l.slice(0,TASSELLI),es:l[0]};
 }
@@ -10642,7 +10643,7 @@ function renderScelta(box){
   var MD=Manager.MODI[modoS],caso=!!MD.caso;if(caso){var urna=urnaRookie(P);var es=urna[Math.floor(World.gen({seed:P.seed,anno:0},"rookie","")()*urna.length)];sceltaLega=es[0];sceltaSq=es[1]}var gira=caso?null:sortV,daFare=!!gira||caso&&sortK!==P.seed;sortV=null;
   var paese=LEAGUES[sceltaLega].country,amm=function(id){return P.leghe[id].teams.some(function(x){return Manager.permesso(modoS,ovr(x))})},T=P.leghe[sceltaLega].teams.filter(function(x){return Manager.permesso(modoS,ovr(x))}).sort(function(a,b){return ovr(b)-ovr(a)}),t=T.filter(function(x){return x.n===sceltaSq})[0]||null,sch="";
   if(t){var k=P.seed+t.n+gestS,ob=obiettivi[k]=obiettivi[k]||Carriera.obiettivo(P,origini(),t.n,undefined,!!gestS),TT=P.leghe[sceltaLega].teams,pos=TT.filter(function(x){return ovr(x)>ovr(t)}).length+1,q=(pos-1)/(TT.length-1);
-    sch=Stemmi.di(t.n,"g")+'<h2 style="margin-top:8px">'+esc(t.n)+'</h2><p>'+esc(lgName(LEAGUES[sceltaLega]))+(caso?'</p><p>Sorteggiata tra '+urna.length+' squadre.':'')+'</p><p><b>Overall '+n0(ovr(t))+'</b> · '+pos+'ª più forte su '+TT.length+'</p>'+(tf?'':'<p><b>Obiettivo della società:</b> '+esc(ob.testo)+'</p>')+(ob.prog&&!tf?'<p><b>Progetto:</b> '+esc(Manager.PROG[ob.prog.k].n)+', conti '+Manager.parola(ob.prog.c)+'</p>':'')+(tf?'':'<p><b>Accoglienza:</b> '+Manager.accoglienza(P,t.n,Manager.famaIniziale(modoS,t)).toLowerCase()+'</p>')
+    sch=Stemmi.di(t.n,"g")+'<h2 style="margin-top:8px">'+esc(t.n)+'</h2><p>'+esc(lgName(LEAGUES[sceltaLega]))+(caso?'</p><p>Sorteggiata tra '+urna.length+' squadre.':'')+'</p><p><b>Overall '+n0(ovr(t))+'</b> · '+pos+'ª più forte su '+TT.length+'</p>'+(tf?'':'<p><b>Obiettivo della società:</b> '+esc(ob.testo)+'</p>')+(ob.prog&&!tf?'<p><b>Progetto:</b> '+esc(Manager.PROG[ob.prog.k].n)+', conti '+Manager.parola(ob.prog.c)+'</p>':'')+(tf?'':'<p><b>Accoglienza:</b> '+Manager.accoglienza(P,t.n,Manager.famaIniziale(modoS,t),modoS).toLowerCase()+'</p>')
       +(tf?'':'<p>'+(q<=.2?"Ci si aspetta che tu vinca: ogni passo falso pesa.":q<=.6?"Squadra di metà classifica: c'è spazio per sorprendere.":"Si parte da dietro: qui si lotta su ogni punto.")+'</p>')
       +(IND.every(Boolean)&&DB?'<p><label class="fld">I tre posti sono occupati: quale carriera sostituisco?<select id="cPosto">'+IND.map(function(x,i){return '<option value="'+i+'"'+(i===postoNuovo()?" selected":"")+'>'+(i+1)+". "+esc(nomeS(x)+", "+doveS(x))+'</option>'}).join("")+'</select></label><small>Quella sostituita viene messa da parte e si può ripristinare dalla Home.</small></p>':nuova&&!DB?'<p style="color:var(--rel)">La carriera attuale andrà persa.</p>':'')
       +'<p style="margin-bottom:6px"><b>Giocatori</b></p><div class="moduli" role="group" aria-label="Giocatori">'+[[1,"Reali"],[0,"Inventati"]].map(function(y){return '<button data-re="'+y[0]+'" aria-pressed="'+(!!y[0]===conReali)+'">'+y[1]+'</button>'}).join("")+'</div><p><small>'+(conReali?(Reali.DATI[t.n]?"Rosa vera.":"Rosa inventata: quella vera non c'è ancora."):"Tutti inventati.")+' Poi non si cambia.</small></p>'

@@ -6,6 +6,7 @@ Codice: `src/manager.js`, sezione «credito». Stato in `W.mio.man.cr`.
 
 ## Accoglienza
 - Distacco = prestigio del club − fama, meno 0,6 × (28 − prestigio) per i club sotto 28. Valore da 0 a 1: 16 → 0; 26 → 0,35; 44 → 0,65; 70 → 1. Sotto 0,15 conta come 0.
+- **Esordio in Semi-Pro e Pro** (31 dicembre, chiesto dall'utente): solo per il primo club, da 4 punti di distacco si parte già da 0,15, fino a 0,35 a 10. Senza, col blocco sui club, erano tutti «Rispettato». Rookie resta com'era.
 - Rispettato 0; Sotto esame fino a 0,45; Contestato fino a 0,78; Uno sconosciuto oltre.
 - Un solo ingresso: `Manager.arriva(W, fiducia di partenza)`, dopo aver messo `W.mio.n`, `W.mio.man` e le rose. Lo usano inizio carriera, cambio a stagione in corso e cambio estivo. Per il passaggio da Tifoso basta la stessa chiamata.
 
