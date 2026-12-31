@@ -304,6 +304,12 @@ Dal 25 dicembre 2026 stadi ovali, con pista, per paese e famosi disegnati uno pe
 - Elementi dello stadio a livelli toccabili nel disegno, requisiti per serie e coppe (chi non li ha gioca in affitto), tifosi stimati con una forbice, entrate e uscite con i tempi veri (23 dicembre 2026).
 - La cassa serve per il mercato (`src/affari.js`, `docs/MERCATO.md`) e per lo stadio.
 
+### Sezione «Mondo» (31 dicembre 2026, chiesta dall'utente)
+- Voce fissa del menu (Home, Carriera, Mondo), uguale in tutte le modalità e senza club, solo da guardare: è sempre il mondo della carriera in corso. Quattro parti (`MONDO` in `page.html`): **Campionati**, **Coppe**, **Giocatori**, **Classifiche**.
+- **Giocatori**: con un club i valori e le caratteristiche sono le stime dei suoi osservatori (`stimato`, le stesse del mercato); senza club sono esatti.
+- **Classifiche** (`renderCla`): club per Elo, forza, salita, discesa e ranking europeo; nazioni e campionati per forza e ranking europeo, con i posti nelle coppe. Forza di una nazione = media dei suoi cinque club più forti; di un campionato = media di tutte le squadre. Il ranking europeo non sta più nella pagina Coppe.
+- La carriera tiene solo il proprio club: la scheda «Ranking» (era «Mondo») ha il riquadro del club e il collegamento a tutte le classifiche.
+
 ### Modalità Allenatore (24 dicembre 2026, `src/direttore.js`, dettagli in `docs/ALLENATORE.md`)
 - **Deciso dall'utente**: all'inizio si sceglie anche quanto gestire. **Manager** = tutto, come prima; **Allenatore** = solo la squadra, mentre soldi, stadio e trattative li segue il club con le stesse funzioni. Si cambia solo tra una stagione e l'altra.
 - **Non rientra nei piani** (25 dicembre 2026, chiesto dall'utente): in Allenatore si segnalano fino a tre giocatori per finestra, anche da inizio stagione; il club li vende da solo appena apre il mercato.
