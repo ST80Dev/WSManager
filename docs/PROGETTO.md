@@ -311,7 +311,7 @@ Dal 25 dicembre 2026 stadi ovali, con pista, per paese e famosi disegnati uno pe
 - La carriera tiene solo il proprio club: la scheda «Ranking» (era «Mondo») ha il riquadro del club e il collegamento a tutte le classifiche.
 
 ### Modalità Tifoso (31 dicembre 2026, chiesta dall'utente: «il livello ipersemplificato di gioco»; dettagli in `docs/ALLENATORE.md`)
-- Si segue un club qualunque senza decidere nulla. Niente fiducia, fama, esonero e offerte. In estate si cambia club o si comincia ad allenare, con la fama e i club della partenza scelta (Rookie, Semi-Pro, Pro, Elite).
+- Si segue un club qualunque senza decidere nulla. Niente fiducia, fama, esonero e offerte. In estate si cambia club. Il passaggio ad allenatore è spento finché non se ne decidono le regole.
 
 ### Modalità Allenatore (24 dicembre 2026, `src/direttore.js`, dettagli in `docs/ALLENATORE.md`)
 - **Deciso dall'utente**: all'inizio si sceglie anche quanto gestire. **Manager** = tutto, come prima; **Allenatore** = solo la squadra, mentre soldi, stadio e trattative li segue il club con le stesse funzioni. Si cambia solo tra una stagione e l'altra.

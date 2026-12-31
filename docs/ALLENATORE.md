@@ -134,6 +134,6 @@ Chiesta dall'utente: allineare la simulazione senza intervento a una modalità, 
 - **Partite**: «Vai alla partita» la gioca tutta e poi scorre la cronaca intera senza soste (`intero` e `guarda` in `partita_vista.js`), con «Salta»; oppure solo il risultato.
 - **Avanzamento** (`corriT`, `Carriera.corri`): prossima partita, un mese, fine stagione, con il tasto «Ferma». Ci si ferma solo per ciò che si sceglie: sorteggi (acceso), coppe, ultime cinque giornate (`W.mio.fer`).
 - **Schede**: Settimana, Rosa, Mercato (solo i trasferimenti), Calendario, Classifica, Ranking, Stadio, Storia. I valori dei giocatori restano stime, così passando ad allenare non si parte sapendo tutto.
-- **Estate** (`renderFineT`): si resta, si passa a un altro club qualunque, o si comincia ad allenare (`Carriera.allena`): manager nuovo, fama e club della partenza scelta; con Rookie il club è sorteggiato. Se il club esce dai campionati del gioco se ne sceglie un altro.
+- **Estate** (`renderFineT`): si resta, si passa a un altro club qualunque, e basta. Il passaggio ad allenatore c'è nel codice (`Carriera.allena`) ma è **spento** (`PASSA` in `page.html`): l'utente vuole poter allenare anche la grande tifata, con fama molto bassa e uno svantaggio da recuperare; regole in discussione. Se il club esce dai campionati del gioco se ne sceglie un altro.
 - Da Allenatore o Manager non si torna Tifoso: sarebbe un modo per evitare l'esonero.
 - Prova: due stagioni con Murata e Inter, cambio di club e passaggio ad Allenatore; nessun esonero, fama e fiducia ferme, salvataggi validi.

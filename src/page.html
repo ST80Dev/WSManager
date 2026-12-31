@@ -1573,7 +1573,8 @@ function renderFine(box){
   su("cAnno",function(){fineV="ver";fineMsg=fineS="";cambiaAnno();scrollTo(0,0)});su("cCopia",function(){esporta(posto,renderCar)});
 }
 /* fine stagione del tifoso: com'è andata, poi l'anno prossimo: resta, cambia club o comincia ad allenare */
-var finM="gav",finG=1,finP="",finLa="",finA="",finTu=false;
+/* PASSA = 1 mostra «Comincia ad allenare». Spento il 31 dicembre 2026: le regole del passaggio (quali club, fama, svantaggio iniziale) sono in discussione con l'utente. Il resto è in Carriera.allena */
+var PASSA=0,finM="gav",finG=1,finP="",finLa="",finA="",finTu=false;
 function renderFineT(box){
   var M=W.mio,f=M.fine,id=Carriera.trova(W,M.n).id,D=Carriera.domani(W,LEAGUES),nx=f.scelta||(f.via?"":M.n),V=fineV==="com"?"com":fineV==="pan"||f.via&&fineV!=="ver_"?"pan":"ver";
   function libera(n){return Carriera.seguibile(W,LEAGUES,n)}
@@ -1591,13 +1592,13 @@ function renderFineT(box){
     var T=squadre(fineL),mio=finA&&Carriera.trova(D,finA);if(!T.some(function(t){return t.n===finP}))finP="";
     c.innerHTML='<div class="cols"><section class="card"><h2>Che club segui?</h2>'+(f.via?'':'<div class="rowact" style="margin-bottom:10px"><button data-tc="'+esc(M.n)+'"'+(nx===M.n?' class="primary" aria-pressed="true"':' aria-pressed="false"')+'>Resto con '+esc(M.n)+'</button></div>')
       +elenco(ORDER,"s",fineL,T)+(finP?'<div class="rowact"><button data-tc="'+esc(finP)+'"'+(nx===finP?' class="primary" aria-pressed="true"':' aria-pressed="false"')+'>Passo a '+esc(finP)+'</button></div>':'')+'</section>'
-      +'<section class="card"><h2>Comincia ad allenare</h2><div class="moduli" role="group" aria-label="Partenza">'+Object.keys(Manager.MODI).map(function(k){return '<button data-fm="'+k+'" aria-pressed="'+(k===finM)+'">'+Manager.MODI[k].n+'</button>'}).join("")+'</div><p><small>'+MD.t+'</small></p>'+bottoniG(finG)
+      +(!PASSA?'':'<section class="card"><h2>Comincia ad allenare</h2><div class="moduli" role="group" aria-label="Partenza">'+Object.keys(Manager.MODI).map(function(k){return '<button data-fm="'+k+'" aria-pressed="'+(k===finM)+'">'+Manager.MODI[k].n+'</button>'}).join("")+'</div><p><small>'+MD.t+'</small></p>'+bottoniG(finG)
       +(caso?'<p>Ti tocca <b>'+esc(finA||"–")+'</b>'+(mio?', '+esc(lgName(LEAGUES[mio.id])):'')+'.</p>':elenco(LE,"a",finLa,A))
       +'<div class="chim"><label class="fld">Il tuo nome<input id="cNome" maxlength="40" autocomplete="off" value="'+esc(chi().nome)+'"></label><label class="fld">Nazionalità<select id="cNaz">'+opzNaz()+'</select></label></div>'
-      +'<div class="rowact"><button id="fAll"'+(finA?"":" disabled")+(finTu?' class="primary"':'')+'>'+(finTu?"Conferma: alleno ":"Alleno ")+esc(finA||"…")+'</button></div></section></div>';
+      +'<div class="rowact"><button id="fAll"'+(finA?"":" disabled")+(finTu?' class="primary"':'')+'>'+(finTu?"Conferma: alleno ":"Alleno ")+esc(finA||"…")+'</button></div></section>')+'</div>';
     var cambia=function(k,g){if($(k))$(k).onchange=function(){g(this.value);finTu=false;renderCar();if($(k))$(k).focus()}};
     cambia("sL",function(v){fineL=v;finP=""});cambia("sS",function(v){finP=v});cambia("aL",function(v){finLa=v;finA=""});cambia("aS",function(v){finA=v});
-    $("cNome").oninput=function(){chi().nome=this.value};$("cNaz").onchange=function(){chi().naz=this.value};
+    if(PASSA){$("cNome").oninput=function(){chi().nome=this.value};$("cNaz").onchange=function(){chi().naz=this.value}}
     var ogni=function(a,g){Array.prototype.forEach.call(c.querySelectorAll("["+a+"]"),function(b){b.onclick=function(){g(b.getAttribute(a));renderCar()}})};
     ogni("data-tc",function(n){if(Carriera.segui(W,LEAGUES,n))salva()});ogni("data-fm",function(k){finM=k;finA="";finTu=false});ogni("data-ge",function(v){finG=+v;finTu=false});
     su("fAll",function(){if(!finTu){finTu=true;return renderCar()}finTu=false;var io={nome:chi().nome.trim()||"Allenatore",naz:chi().naz,mod:finM};if(finG)io.gest="all";if(!Carriera.allena(W,LEAGUES,finA,io))return;fineV="ver";obiettivi={};schedaCar="sett";cambiaAnno();schede();scrollTo(0,0)});
