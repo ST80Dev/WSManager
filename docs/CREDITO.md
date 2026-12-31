@@ -39,6 +39,8 @@ A ogni partita la diffidenza cala di `TEMPO` (0,021, un po' meno per società e 
 - Dopo la fine dei campionati niente esonero in corso: decide il giudizio finale.
 
 ## Misura
+Dal 31 dicembre 2026 il primo club in Semi-Pro e Pro ha di nuovo il limite di Overall: le righe «grande, 0» valgono per chi arriva da Tifoso, quelle «grande, 25» per chi ci arriva cambiando club.
+
 Mondo **senza rose** (niente morale né attenzioni sui giocatori), forza nascosta +3,5 / 0 / −3,5 per gestione buona, normale, scarsa e −7 per pessima. Il manager accetta sempre il club migliore.
 
 **Dopo ogni tipo di stagione**, grande club (prestigio oltre 60) con fama sotto 40:
@@ -76,4 +78,4 @@ Tutti i club: confermati 72% poco sotto (114 casi), 32% molto sotto (68 casi).
 - Il morale allunga un po' il recupero ma non lo blocca. **Limite:** quote di esonero con le rose non misurate; medi e piccoli quasi solo Lecce.
 
 ## Si può dire
-Tutti i club sono aperti in Semi-Pro e Pro. Più il club è grande rispetto alla tua fama, più fredda è l'accoglienza; si può ribaltare, e chi ci riesce in un club non la perde più. Con un grande club la fama cresce più piano. Il rischio di esonero c'è.
+Il primo club dalla Home resta limitato per forza (Semi-Pro 61, Pro 72, Elite tutti); da Tifoso si prende qualunque club con fama 0. Più il club è grande rispetto alla tua fama, più fredda è l'accoglienza; si può ribaltare, e chi ci riesce in un club non la perde più. Con un grande club la fama cresce più piano. Il rischio di esonero c'è.

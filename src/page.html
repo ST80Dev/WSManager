@@ -1646,7 +1646,7 @@ function finePan(c,f,id,obbligo){
 /* sortV = {urna, es}: sorteggio facoltativo delle altre modalità, chiesto e non ancora mostrato. Tra i club della fascia propria della modalità (min), cioè quelli che le modalità più basse non hanno, tranne le squadre riserve; sulla ruota ne girano TASSELLI, compreso quello estratto */
 var sortV=null,TASSELLI=24;
 function estrai(P){
-  var l=[],o;ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){if(!World.RISERVE[x.n]&&Manager.permesso(modoS,ovr(x))&&Math.round(ovr(x))>=(Manager.MODI[modoS].min||0)&&Math.round(ovr(x))<=(Manager.MODI[modoS].smax||999))l.push([id,x.n])})});
+  var l=[],o;ORDER.forEach(function(id){P.leghe[id].teams.forEach(function(x){if(!World.RISERVE[x.n]&&Manager.permesso(modoS,ovr(x))&&Math.round(ovr(x))>=(Manager.MODI[modoS].min||0))l.push([id,x.n])})});
   for(var i=0;i<Math.min(TASSELLI,l.length);i++){var j=i+Math.floor(Math.random()*(l.length-i));o=l[i];l[i]=l[j];l[j]=o}
   return {urna:l.slice(0,TASSELLI),es:l[0]};
 }
