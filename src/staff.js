@@ -29,17 +29,21 @@ function profilo(o,S){
   S.t.forEach(function(x){if(x[1]!=="P"&&!(x[2]>=o.t)){var q=lettura(o,x[0]);f[0]+=q*Rosa.PA[x[1]]/11/.3;f[1]+=q*Rosa.PD[x[1]]/11/.3}});
   return {a:f[0],d:f[1],m:S.m,e:o.attese?o.attese(S,o.att):null,l:S.t.filter(function(x){return x[1]!=="P"}).map(function(x){return [Rosa.PA[x[1]]/wa/.3,Rosa.PD[x[1]]/wd/.3,o.I[x[0]],x[2]]})};
 }
-function forzaA(o,p,t,k){
-  var a=p.a,d=p.d,i,x,q;for(i=0;i<p.l.length;i++){x=p.l[i];q=(x[3]<t?o.fiato(x[2],x[3],t):0)-k;a-=x[0]*q;d-=x[1]*q}
+/* n = tratto: la stanchezza di un uomo in quel tratto è la stessa per tutte le mosse dello stesso controllo, e si calcola una volta (o.F) */
+function forzaA(o,p,t,k,n){
+  var a=p.a,d=p.d,i,x,q,c,l=p.l;for(i=0;i<l.length;i++){x=l[i];q=0;
+    if(x[3]<t){c=x[4]||(x[4]=stanchezze(o,x[2],x[3]));q=c[n];if(q!==q)q=c[n]=o.fiato(x[2],x[3],t)}
+    q-=k;a-=x[0]*q;d-=x[1]*q}
   if(p.e){i=p.e(t);a+=i[0];d+=i[1]}return [a,d];
 }
+function stanchezze(o,g,da){for(var i=0;i<o.F.length;i++)if(o.F[i].g===g&&o.F[i].da===da)return o.F[i].q;var q=new Float64Array(o.G.length).fill(NaN);o.F.push({g:g,da:da,q:q});return q}
 /* i tratti di tempo che restano, uguali per tutte le mosse dello stesso controllo */
 function griglia(o){
   if(o.G)return o.G;var G=[],n=Math.max(1,Math.ceil((o.fine-o.t)/PASSO)),h=(o.fine-o.t)/n,i;
-  for(i=0;i<n;i++){var t=o.t+(i+.5)*h;G.push({t:t,h:h,k:o.tipico(t)})}
+  for(i=0;i<n;i++){var t=o.t+(i+.5)*h;G.push({t:t,h:h,k:o.tipico(t),c:[]});for(var d=-N;d<=N;d++)G[i].c.push(o.ATT[o.cpu(d+(o.prima||0),t)])} /* c = atteggiamento dell'avversaria per ogni scarto */
   /* ritmi base per scarto: [mio, suo] */
   o.R=[];for(i=-N;i<=N;i++){var r=E.ritmi({lh:o.lm,la:o.ls},Math.max(i,0),Math.max(-i,0),1,1);o.R.push(r)}
-  return o.G=G;
+  o.F=[];return o.G=G;
 }
 /* quanto vale finire con lo scarto d */
 function esito(o,d){
@@ -52,14 +56,14 @@ function esito(o,d){
 function mio(o,att,d){return att==="e"||(d>0)===(o.d>0)&&(d<0)===(o.d<0)?att:"e"}
 /* punti attesi con i profili p (fino al tempo ts) e q (dopo), con l'atteggiamento att */
 function punti(o,att,p,q,ts){
-  var G=griglia(o),V=[],i,d,W,k=0;
-  for(d=-N;d<=N;d++)V.push(esito(o,d));
+  var G=griglia(o),V=[],M=[],i,d,W,k=0,zp=o.scontro(p.m),zq=q?o.scontro(q.m):0;
+  for(d=-N;d<=N;d++){V.push(esito(o,d));M.push(o.ATT[mio(o,att,d)])}
   if(o.q&&o.fine===1){W=V.slice();for(d=-1;d<=1;d++){if(o.q>0&&d<=0)W[d+N]+=o.q*(V[d+N+1]-V[d+N]);if(o.q<0&&d>=0)W[d+N]-=o.q*(V[d+N-1]-V[d+N])}V=W}
   for(i=G.length-1;i>=0;i--){
-    var g=G[i],x=q&&g.t>=ts?q:p,f=forzaA(o,x,g.t,g.k),z=o.scontro(x.m),km=Math.exp((f[0]-o.avv[1]+z)/40),ks=Math.exp((o.avv[0]-f[1]-z)/40);
+    var g=G[i],x=q&&g.t>=ts?q:p,f=forzaA(o,x,g.t,g.k,i),z=x===p?zp:zq,km=Math.exp((f[0]-o.avv[1]+z)/40),ks=Math.exp((o.avv[0]-f[1]-z)/40);
     W=new Array(2*N+1);
     for(d=-N;d<=N;d++){
-      var A=o.ATT[mio(o,att,d)],c=o.ATT[o.cpu(d+(o.prima||0),g.t)],r=o.R[d+N],rm=r[0]*km*A[0]*c[1],rs=r[1]*ks*A[1]*c[0],R=rm+rs,e=(1-Math.exp(-R*g.h))/R;
+      var A=M[d+N],c=g.c[d+N],r=o.R[d+N],rm=r[0]*km*A[0]*c[1],rs=r[1]*ks*A[1]*c[0],R=rm+rs,e=(1-Math.exp(-R*g.h))/R;
       k=V[d+N];W[d+N]=k+(d<N?rm*e*(V[d+N+1]-k):0)+(d>-N?rs*e*(V[d+N-1]-k):0);
     }
     V=W;
