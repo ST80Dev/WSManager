@@ -68,6 +68,15 @@ Misure: titolare comprato al minimo 1,01 volte il valore (mediana), venduto al m
 - **Ragazzi arrivati da soli** (`Affari.via`, `Campo.passa`): chi scende al minimo di rosa riceve un ragazzo al posto del venduto. Ora segue le regole dei promossi (non si vende in quella stagione, prezzo pieno solo quando gioca) e i ragazzi veri sono al massimo 3 a stagione, contando i promossi; oltre arrivano riempitivi deboli. Prima erano 5-6 l'anno, rivenduti per circa 50 milioni in cinque anni: era questa la causa per cui rifare la rosa rendeva sempre, non il prezzo delle riserve.
 - Misure. Prima offerta rispetto a un pari titolare: riserva 0,68-0,72 (prima 0,85), trattando 0,85-0,90 (prima 1,00), titolare 0,93 e 1,09 come prima. Allenatore che rifà la rosa a ogni finestra, forza in 5 anni rispetto a chi sta fermo, media di 3 storie: Palermo +0,1 (prima +6,4), Lecce +0,7 (+4,2), Modena +0,5 (+3,8), Stoke +2,5 (+7,2). Chi sta fermo: anni in rosso 14% come prima (sei club, anche Carrarese e Murata). Comprare riserve scontate e rivenderle: tolti gli stipendi circa zero (-1,9 / +0,3 milioni in 4 anni), come prima. Pochi passaggi osservati.
 
+### Prestiti (approvati dall'utente il 29 dicembre 2026, solo in uscita)
+- Al massimo 4 (`PRESTITI`), a mercato aperto, fino a fine stagione. Nessun richiamo, nessun incasso; lo stipendio lo paga chi lo prende. Decide l'utente, anche in Allenatore.
+- Fino a tre club (`Affari.ospiti`) dove sarebbe titolare: mai nella serie dell'utente, uno solo per club, livello non troppo lontano dal suo, prima lo stesso paese.
+- Il giocatore passa davvero nell'altra rosa, segnato con `g.pp`: gioca, recupera il valore perso in panchina e cresce secondo i minuti come se fosse rimasto a casa (`Rosa.tappa`). Nessuno lo compra né lo sposta. Il più debole del ruolo lascia quel club, come per un acquisto.
+- Rientrano tutti prima di ogni cambio di stagione e quando l'utente cambia club (`Affari.rientri`), anche oltre i 30 in rosa. Il prezzo ridotto dei promossi dal vivaio resta finché non arrivano a 12 presenze.
+- Non partono infortunati, chi si ritira e chi lascerebbe la rosa sotto il minimo. Nei club più deboli (Murata) può non esserci nessuno interessato.
+- Misura: 9 giovani riserve di cinque club, stesso mondo, valore 61 milioni; dopo un anno 59 in prestito, 68 tenuti in rosa (dove però avevano giocato quasi quanto fuori). Nessun guadagno automatico; campione piccolo.
+- Esclusi per ora: prestiti in entrata, richiamo a gennaio, riscatto.
+
 ### Collegamenti con le finanze
 Regole complete in `docs/FINANZE.md` (ramo `claude/finanze`); formula e prezzo chiesto non cambiano.
 - Il giocatore può rifiutare un club di livello troppo più basso, la società può rifiutare qualunque offerta.
