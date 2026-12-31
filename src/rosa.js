@@ -225,7 +225,7 @@ var LOCALI={ARG:[.88,.96],URU:[.90,.97],COL:[.90,.97],CHI:[.86,.95],PAR:[.88,.96
 var FATTE={};
 function quote(paese){
   if(QUOTE[paese])return QUOTE[paese];if(FATTE[paese])return FATTE[paese];
-  var c=N.nazioni().filter(function(k){return k===paese||N.etichetta(k)===paese})[0];if(!c)return QUOTE.Italia; /* anche il codice, per i club esteri incontrati nelle coppe */
+  var c=N.nazioni().filter(function(k){return k===(paese==="Rep. Ceca"?"CZE":paese)||N.etichetta(k)===paese})[0];if(!c)return QUOTE.Italia; /* anche il codice, per i club esteri incontrati nelle coppe */
   var zona={QAT:"KSA",UAE:"KSA",UZB:"KSA",CHN:"JPN",MAS:"JPN"}[c]||c;
   var q={loc:c,min:(LOCALI[c]||[.68])[0],max:(LOCALI[c]||[0,.92])[1],altri:{}},z,k;
   for(z in ZONE)if(ZONE[z][0].indexOf(zona)>=0){ZONE[z][0].forEach(function(v){if(v!==c)q.altri[v]=6});for(k in ZONE[z][1])if(k!==c&&!q.altri[k])q.altri[k]=ZONE[z][1][k]}
