@@ -4699,8 +4699,9 @@ function finale(W,LEGHE){var F=W.mio.fin,o,s;if(W.fine)return F.cassa;o=stimaAnn
 function margine(W,LEGHE){var x=finale(W,LEGHE);return x>0?Math.min(x,Math.max(0,W.mio.fin.cassa)):x}
 /* prezzo di un giocatore che migliora il club n: 2 punti sopra la media dei suoi undici più forti */
 function colpo(W,n){var R=W.rose&&W.rose[n],v;if(!R)return 0;v=R.g.map(function(g){return g.v}).sort(function(a,b){return b-a}).slice(0,11);return mercato().base(v.reduce(function(a,b){return a+b},0)/v.length+2)}
-/* un solo budget per il mercato (dell'utente, 29 dicembre 2026): il margine, cioè riserva più utile stimato, cessioni comprese. In modalità Allenatore decide il club (direttore.js) */
-function tetto(W){return bloccato(W)?Infinity:Math.max(0,margine(W,LG))*MAN().apertura(W)}
+/* il budget (margine: riserva più utile stimato, cessioni comprese) è un consiglio, non un divieto (dell'utente, 29 dicembre 2026, ribadito il 31): in Manager si può comprare in deficit con la cassa del momento, fino a SFORO, sapendo di doverlo coprire entro fine anno con più incassi o vendendo. Chi non rientra ne risponde nella fiducia. In modalità Allenatore decide il club (direttore.js) */
+var SFORO=1;
+function tetto(W){return bloccato(W)?Infinity:Math.max(0,margine(W,LG),SFORO*W.mio.fin.cassa)*MAN().apertura(W)}
 /* ---- che cosa pensa la società dei conti ---- {k: 0 soddisfatta, 1 prudente, 2 preoccupata, 3 sfiducia, t: perché}. Conta come si chiuderà la stagione, in quote degli stipendi, e quante di fila si sono già chiuse in rosso (F.sr). A stagione finita F.sr la comprende già */
 var UMORE=["Soddisfatta","Prudente","Preoccupata","Sfiducia"];
 function societa(W,LEGHE){
@@ -8214,7 +8215,7 @@ function richiesta(W,g,c,mio){
 /* perché l'utente non può comprare adesso, "" se può */
 function blocco(W,x){
   var F=W.mio.fin,R=W.rose[W.mio.n];
-  return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane "+(W.anno?"1-4 e 25-28":"25-28"):W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":Finanze.tetto(W)<.75*x.e?"Oltre il budget: per comprarlo devi prima vendere":"";
+  return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane "+(W.anno?"1-4 e 25-28":"25-28"):W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":Finanze.tetto(W)<.75*x.e?"Più di quanto la società ti lascia spendere: per comprarlo devi prima vendere":"";
 }
 /* stipendio di un anno di g se arriva, visto con la stima: comprende chi nella gerarchia gli lascia il posto, per sola bravura, poi conta la sua età. base = Finanze.stipendi(W,LEGHE,1) già calcolato */
 function ingaggio(W,LEGHE,g,q,base){
@@ -9985,7 +9986,7 @@ function apriG(id,dopo){
       h='<div class="gsq">'+Stemmi.di(y.sq,"p")+'<b>'+esc(y.sq)+'</b>'+' · '+esc(LEAGUES[x?x.lega:Carriera.trova(W,y.sq).id].name)+(x&&!tifo()?'<button class="fis" data-fis aria-pressed="'+Affari.fissato(W,id)+'"><span aria-hidden="true">'+(Affari.fissato(W,id)?"★":"☆")+'</span> '+(Affari.fissato(W,id)?"Fissato":"Fissa")+'</button>':'')+'</div>'+schedaG(g,!x||!x.mio)
         +(g.pres?'<p>Stagione: <b>'+(g.gare||g.pres)+'</b> presenze, <b>'+g.min+'</b> minuti, media <b>'+fmt(g.media,2)+'</b>, <b>'+g.gol+'</b> gol, <b>'+g.ass+'</b> assist, <b>'+g.mom+'</b> MoM, <b>'+g.gialli+'</b> gialli, <b>'+g.rossi+'</b> rossi'+(g.porta?'':', <b>'+g.rec+'</b> palloni recuperati')+(g.porta?'<br>In porta: <b>'+g.porta[1]+'</b> gol subiti, <b>'+g.porta[0]+'</b> partite inviolate, <b>'+g.porta[2]+'</b> parate, <b>'+g.porta[3]+'</b> papere':'')+'</p>':'<p style="color:var(--muted)">Nessuna presenza in questa stagione.</p>');
       if(x&&x.g.pp)h+='<div class="aff"><p>In prestito da te: rientra a fine stagione.<br><small>Lo stipendio lo paga '+esc(y.sq)+'.</small></p></div>';
-      else if(x&&!x.mio&&!Direttore.si(W)){var ing=Affari.ingaggio(W,LEAGUES,x.g),fi=Finanze.finale(W,LEAGUES),re=Math.round(fi-x.e-ing*(1-W.sett/World.SETT)),at=Finanze.annoTipo(W,LEAGUES),nor=0;for(var kk in at)nor+=at[kk];h+='<div class="aff"><p>Il club chiede <b>'+Finanze.scrivi(x.e)+'</b>'+(x.tit?' · titolare':' · riserva')+'<br>Stipendio: circa <b>'+Finanze.scrivi(Mercato.scalino(ing))+'</b> l\'anno</p><p><small>Cassa a fine stagione, se lo compri: <b'+(re<0?' style="color:var(--rel)"':'')+'>'+Finanze.scrivi(re)+'</b> (oggi '+Finanze.scrivi(fi)+').<br>Un anno normale, con il suo stipendio: <b'+(nor<ing?' style="color:var(--rel)"':'')+'>'+Finanze.scrivi(nor-ing)+'</b> (oggi '+Finanze.scrivi(nor)+').</small></p>'+(esito?'<p class="esi" role="status">'+esito+'</p>':'');
+      else if(x&&!x.mio&&!Direttore.si(W)){var ing=Affari.ingaggio(W,LEAGUES,x.g),fi=Finanze.finale(W,LEAGUES),re=Math.round(fi-x.e-ing*(1-W.sett/World.SETT)),at=Finanze.annoTipo(W,LEAGUES),nor=0;for(var kk in at)nor+=at[kk];h+='<div class="aff"><p>Il club chiede <b>'+Finanze.scrivi(x.e)+'</b>'+(x.tit?' · titolare':' · riserva')+'<br>Stipendio: circa <b>'+Finanze.scrivi(Mercato.scalino(ing))+'</b> l\'anno</p><p><small>Cassa a fine stagione, se lo compri: <b'+(re<0?' style="color:var(--rel)"':'')+'>'+Finanze.scrivi(re)+'</b> (oggi '+Finanze.scrivi(fi)+').<br>Un anno normale, con il suo stipendio: <b'+(nor<ing?' style="color:var(--rel)"':'')+'>'+Finanze.scrivi(nor-ing)+'</b> (oggi '+Finanze.scrivi(nor)+').</small></p>'+(re<0&&!x.perche?'<p><b style="color:var(--rel)">Acquisto in deficit.</b> Entro fine stagione devi trovare <b>'+Finanze.scrivi(-re)+'</b>, vendendo o incassando più del previsto. Se no la fiducia cala.</p>':'')+(esito?'<p class="esi" role="status">'+esito+'</p>':'');
         if(x.perche)h+='<p class="nov">'+esc(x.perche)+'.</p>';
         else{var P=Affari.proposte(W,x),bt=function(e,t){var no=e>finDi().cassa||e>Finanze.tetto(W);return '<button data-offri="'+e+'"'+(no?' disabled':'')+(conf===e?' class="primary"':'')+'>'+(conf===e?"Tocca ancora: ":"")+t+' <b>'+Finanze.scrivi(e)+'</b></button>'};
           h+=(P.contro?bt(P.contro,"Accetta la controproposta,"):'')+(P.attesa?'<p><small>Già trattato: puoi rilanciare al prossimo passo.</small></p>':[["Offri poco,",0],["Offri il giusto,",1],["Paga quanto chiedono,",2]].map(function(y){return bt(P.l[y[1]],y[0])}).join(""))}
@@ -10080,11 +10081,11 @@ function merCerca(b,rifai){
     +scelta("e1","Età",[["","Tutte"],[19,"Fino a 19"],[21,"Fino a 21"],[23,"Fino a 23"],[26,"Fino a 26"],[29,"Fino a 29"],[32,"Fino a 32"]])
     +scelta("v","Valore da",[["","Qualsiasi"]].concat(VALF.map(function(x){return [x,"Da "+x]})))
     +scelta("v1","Valore fino a",[["","Qualsiasi"]].concat(VALF.map(function(x){return [x,"Fino a "+x]})))
-    +scelta("p","Prezzo",[["","Qualsiasi"],["c","Alla mia portata"]].concat(soldi([1e4,5e4,2e5,1e6,3e6,1e7,2e7,4e7,8e7])))
+    +scelta("p","Prezzo",[["","Qualsiasi"],["c","Alla mia portata"],["d","Anche in deficit"]].concat(soldi([1e4,5e4,2e5,1e6,3e6,1e7,2e7,4e7,8e7])))
     +scelta("l","Campionato",[["","Tutti"]].concat(Object.keys(LEAGUES).map(function(k){return [k,LEAGUES[k].name+" · "+LEAGUES[k].country]})))
     +'<label class="spu"><input type="checkbox" data-si'+(merF.si?" checked":"")+'> Solo disponibili</label></div><div id="merL"></div>';
   function lista(){
-    if(!merC){var f={};for(var k in merF)f[k]=merF[k];f.e1=+f.e1||0;f.v=+f.v||0;f.v1=+f.v1||0;if(f.p==="c"){f.m=spendi();f.p=0}else f.p=+f.p||0;merC=Affari.cerca(W,f,merO,LEAGUES)}
+    if(!merC){var f={};for(var k in merF)f[k]=merF[k];f.e1=+f.e1||0;f.v=+f.v||0;f.v1=+f.v1||0;if(f.p==="c"){f.m=spendi();f.p=0}else if(f.p==="d"){f.p=Math.max(1,Math.floor(Finanze.tetto(W)))}else f.p=+f.p||0;merC=Affari.cerca(W,f,merO,LEAGUES)}
     var l=merC,L=$("merL"),pg=Finanze.stipendi(W,LEAGUES,1);
     L.innerHTML='<div class="mord"><span>'+nInt(l.length)+(l.length===1?" giocatore":" giocatori")+'</span>'+[["v","Valore"],["e","Prezzo"],["eta","Età"]].map(function(x){return '<button data-o="'+x[0]+'" aria-pressed="'+(x[0]===merO)+'">'+x[1]+'</button>'}).join("")+'</div>'
       +(l.length?'<div class="mrl">'+l.slice(0,merN).map(function(x){return rigaM(x.id,x.g,x.sq,costoT(x.g,x.e,pg),x.no?' · <span class="nov">non disponibile</span>':x.tit?'':' · riserva')}).join("")+'</div>':'<p>Nessun giocatore con questi filtri.</p>')+(l.length>merN?'<button class="altri" data-altri>Mostra altri</button>':'');
@@ -10388,7 +10389,7 @@ function carFinanze(c){
   function riga(t,l,cl){return '<tr class="'+(cl||"")+'"><td class="l">'+t+'</td>'+[F.mov,D].concat(P?[P]:[]).map(function(m){return '<td>'+S(som(m,l)).replace(" €","")+'</td>'}).join("")+'</tr>'}
   function fila(t,v,cl){return '<tr class="'+cl+'"><td class="l">'+t+'</td>'+v.map(function(x){return '<td>'+S(x).replace(" €","")+'</td>'}).join("")+(P?'<td></td>':'')+'</tr>'}
   var tutte=[],corpo=GRUPPI.map(function(g,i){tutte=tutte.concat(g[1]);return riga(g[0],g[1],"bgr")+g[1].map(function(k){return riga(NV[k],[k],"bvo")}).join("")+(i===1?riga("Ricavi meno costi",tutte.slice(),"bto"):"")}).join("");mg=W.fine?null:Finanze.margine(W,LEAGUES);
-  c.innerHTML='<div class="cols"><section class="card"><h2>Bilancio della società</h2><div class="stn">'+[[S(F.ap),F.gia?"in cassa al tuo arrivo":"avanzo dell'anno scorso"],[S(F.cassa),"in cassa oggi, con TV e sponsor già versati"],[mg===null?"–":S(Math.max(0,mg)),"budget a disposizione"]].map(function(y){return '<div><b>'+y[0]+'</b><span>'+y[1]+'</span></div>'}).join("")+'</div>'
+  c.innerHTML='<div class="cols"><section class="card"><h2>Bilancio della società</h2><div class="stn">'+[[S(F.ap),F.gia?"in cassa al tuo arrivo":"avanzo dell'anno scorso"],[S(F.cassa),"in cassa oggi, con TV e sponsor già versati"],[mg===null?"–":S(Math.max(0,mg)),"budget senza andare in rosso"]].map(function(y){return '<div><b>'+y[0]+'</b><span>'+y[1]+'</span></div>'}).join("")+'</div>'
     +contiT()+(F.cassa<0?'<p><b>Cassa sotto zero.</b> Niente acquisti né lavori.</p>':'')
     +(mg===null?'':mg>0?'':'<p><b style="color:var(--rel)">Così chiudi la stagione in rosso</b>: circa <b>'+S(-mg)+'</b></p>')
     +'<div class="tablebox"><table class="bil"><thead><tr><th class="l">In euro</th><th>Finora</th><th>Stima a fine anno</th>'+(P?'<th>Scorsa</th>':'')+'</tr></thead><tbody>'+corpo+riga("Saldo dell'anno",tutte,"bto")+fila(F.gia?"In cassa al tuo arrivo":"Avanzo dell'anno scorso",[F.ap,F.ap],"bvo")+fila("Cassa totale",[F.cassa,F.ap+som(D,tutte)],"bto")+'</tbody></table></div>'

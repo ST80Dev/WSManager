@@ -65,7 +65,7 @@ function richiesta(W,g,c,mio){
 /* perché l'utente non può comprare adesso, "" se può */
 function blocco(W,x){
   var F=W.mio.fin,R=W.rose[W.mio.n];
-  return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane "+(W.anno?"1-4 e 25-28":"25-28"):W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":Finanze.tetto(W)<.75*x.e?"Oltre il budget: per comprarlo devi prima vendere":"";
+  return x.no?x.no:finestra(W)<0?"Mercato chiuso: si compra nelle settimane "+(W.anno?"1-4 e 25-28":"25-28"):W.live?"C'è una partita in corso":R.g.length>=MAX?"La rosa è al completo ("+MAX+")":F.cassa<.75*x.e?"Cassa insufficiente":Finanze.tetto(W)<.75*x.e?"Più di quanto la società ti lascia spendere: per comprarlo devi prima vendere":"";
 }
 /* stipendio di un anno di g se arriva, visto con la stima: comprende chi nella gerarchia gli lascia il posto, per sola bravura, poi conta la sua età. base = Finanze.stipendi(W,LEGHE,1) già calcolato */
 function ingaggio(W,LEGHE,g,q,base){

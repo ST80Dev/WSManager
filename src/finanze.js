@@ -276,8 +276,9 @@ function finale(W,LEGHE){var F=W.mio.fin,o,s;if(W.fine)return F.cassa;o=stimaAnn
 function margine(W,LEGHE){var x=finale(W,LEGHE);return x>0?Math.min(x,Math.max(0,W.mio.fin.cassa)):x}
 /* prezzo di un giocatore che migliora il club n: 2 punti sopra la media dei suoi undici più forti */
 function colpo(W,n){var R=W.rose&&W.rose[n],v;if(!R)return 0;v=R.g.map(function(g){return g.v}).sort(function(a,b){return b-a}).slice(0,11);return mercato().base(v.reduce(function(a,b){return a+b},0)/v.length+2)}
-/* un solo budget per il mercato (dell'utente, 29 dicembre 2026): il margine, cioè riserva più utile stimato, cessioni comprese. In modalità Allenatore decide il club (direttore.js) */
-function tetto(W){return bloccato(W)?Infinity:Math.max(0,margine(W,LG))*MAN().apertura(W)}
+/* il budget (margine: riserva più utile stimato, cessioni comprese) è un consiglio, non un divieto (dell'utente, 29 dicembre 2026, ribadito il 31): in Manager si può comprare in deficit con la cassa del momento, fino a SFORO, sapendo di doverlo coprire entro fine anno con più incassi o vendendo. Chi non rientra ne risponde nella fiducia. In modalità Allenatore decide il club (direttore.js) */
+var SFORO=1;
+function tetto(W){return bloccato(W)?Infinity:Math.max(0,margine(W,LG),SFORO*W.mio.fin.cassa)*MAN().apertura(W)}
 /* ---- che cosa pensa la società dei conti ---- {k: 0 soddisfatta, 1 prudente, 2 preoccupata, 3 sfiducia, t: perché}. Conta come si chiuderà la stagione, in quote degli stipendi, e quante di fila si sono già chiuse in rosso (F.sr). A stagione finita F.sr la comprende già */
 var UMORE=["Soddisfatta","Prudente","Preoccupata","Sfiducia"];
 function societa(W,LEGHE){
