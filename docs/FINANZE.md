@@ -25,7 +25,7 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
   - **Anno normale** tra +2% e +14% degli stipendi (`UTILE`, `PROP`), con i costi di gestione veri: quasi nessuno dei 986 club parte in perdita. In rosso si va per risultati e scelte. Stipendi sui ricavi: 48% tra i dilettanti, 55% in terza serie, 71% in seconda, 76% in cima.
   - **Rate degli sponsor** sull'obiettivo normale (`ob.pn`), anche quando in Allenatore se ne chiede uno più ambizioso.
 - **Manager: libero ma giudicato** (dell'utente, stessa data). Nessuna vendita decisa dalla società e nessun esonero automatico per i conti. `Finanze.societa`: soddisfatta, prudente, preoccupata, sfiducia, con il motivo. Entra nella fiducia: a ogni verifica 0, 0, -1, -2 punti, la metà con risultati sopra le attese, il doppio sotto; a fine stagione una chiusura in rosso toglie 6 punti per ogni rosso di fila, 6 in più se supera il 10% degli stipendi, metà con l'obiettivo centrato, una volta e mezza se mancato, al massimo 40. Chi lascia un club in rosso perde 3 o 6 punti di fama e riceve meno offerte (`malus`, `strascico`).
-- **Tetto al mercato** (prova chiesta dall'utente): un solo budget, il margine, cioè riserva più utile stimato, cessioni comprese (`tetto` = `margine`). Un giocatore automatico che spende tutto, 6 club, 2 storie, 5 stagioni:
+- **Budget** (prova chiesta dall'utente): un solo budget, il margine, cioè riserva più utile stimato, cessioni comprese. Un giocatore automatico che spende tutto, 6 club, 2 storie, 5 stagioni:
 
 | Regola | Chiuse in rosso | Rosso oltre il 10% degli stipendi | Tre di fila | Titoli |
 |---|---|---|---|---|
@@ -35,7 +35,8 @@ Disegno chiuso con l'utente il 22 dicembre 2026. Nel gioco dal 23 dicembre 2026:
 | 40% | 13% | 3 su 56 | 1 | 1 |
 | Club fermo | 4% | 0 su 56 | 0 | 4 |
 
-  Fino alla cassa affonda sempre: la cassa d'inizio anno contiene TV e sponsor che servono per gli stipendi. Nessuna regola fa dominare. Scelto il 100%, il più alto che non affonda; con il 40% il club di San Marino spesso non può comprare nessuno.
+  Questa prova misurava solo chi spende tutto e non rimedia mai: il tetto al 100% che ne era uscito è stato tolto il 31 dicembre 2026.
+- **Acquisti in deficit** (dell'utente, 29 dicembre 2026, ribadito e pubblicato il 31): in Manager il budget è un consiglio, non un divieto. Si può spendere fino alla cassa del momento (`SFORO` = 1), mai oltre, sapendo di dover coprire il deficit entro fine anno con più incassi o vendendo. La scheda del giocatore dice quanto bisogna trovare; chi non rientra ne risponde nella fiducia. Prova con un manager automatico che spende d'estate e a gennaio vende per rientrare (5 club, una storia, 3-5 stagioni): stagioni con acquisti in deficit chiuse in rosso 3 su 12 con tutta la cassa, 4 su 12 con tre quarti; nessuno domina, anzi le squadre di solito si indeboliscono perché devono cedere i migliori.
 - **Premi europei alti**: vincere la Champions vale almeno 4-5 volte lo scudetto di Serie A, abbastanza per gran parte di un giocatore sopra 80 (82 = 42 milioni).
 - **Terzo anello**: lo stadio può arrivare a 100 mila posti, perché anche i top club abbiano motivo di ampliarlo.
 - **Top club**: partono al massimo da 70 mila posti con il secondo anello già presente, anche se quello vero è più grande o ha un terzo anello.
