@@ -34,7 +34,7 @@ var F={
   LVA:{p:"Lettonia",nome:"Coppa di Lettonia",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.4,campo:1.15},
   WAL:{p:"Galles",nome:"Coppa del Galles",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.46,campo:1.16},
   MLT:{p:"Malta",nome:"FA Trophy",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.26,campo:1.0},
-  NIR:{p:"Irlanda del Nord",nome:"Irish Cup",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.36,campo:1.25},
+  NIR:{p:"Irlanda del Nord",nome:"Irish Cup",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.36,campo:1.25},
   FRO:{p:"Fær Øer",nome:"Coppa delle Fær Øer",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.5,campo:1.11},
   MNE:{p:"Montenegro",nome:"Coppa di Montenegro",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.12,campo:1.2},
   LUX:{p:"Lussemburgo",nome:"Coppa di Lussemburgo",gen:1,t:{SE:[16],OT:[22],QF:[32],SF:[42],FI:[46]},mu:1.46,campo:1.14},
@@ -53,6 +53,13 @@ var F={
   HUN:{p:"Ungheria",nome:"Coppa d'Ungheria",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.46,campo:1.1},
   CYP:{p:"Cipro",nome:"Coppa di Cipro",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.31,campo:1.22},
   UKR:{p:"Ucraina",nome:"Coppa di Ucraina",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.21,campo:1.11},
+  JPN:{p:"Giappone",nome:"Coppa dell'Imperatore",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.24,campo:1.24},
+  AUS:{p:"Australia",nome:"Australia Cup",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.38,campo:1.18},
+  SGP:{p:"Singapore",nome:"Singapore Cup",gen:16,t:{OT:[13],QF:[19],SF:[28,38],FI:[46]},mu:1.75,campo:1.02},
+  BOL:{p:"Bolivia",nome:"Copa Bolivia",gen:16,t:{OT:[13],QF:[19],SF:[28,38],FI:[46]},mu:1.63,campo:1.5},
+  CHI:{p:"Cile",nome:"Copa Chile",gen:16,t:{OT:[13],QF:[19],SF:[28,38],FI:[46]},mu:1.33,campo:1.38},
+  URU:{p:"Uruguay",nome:"Copa AUF Uruguay",gen:16,t:{OT:[13],QF:[19],SF:[28,38],FI:[46]},mu:1.14,campo:1.21},
+  PAR:{p:"Paraguay",nome:"Copa Paraguay",gen:16,t:{OT:[13],QF:[19],SF:[28,38],FI:[46]},mu:1.18,campo:1.15},
   AND:{p:"Andorra",nome:"Copa Constitució",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.3,campo:1.05},
   GIB:{p:"Gibilterra",nome:"Rock Cup",gen:16,t:{OT:[16],QF:[22],SF:[32,35],FI:[46]},mu:1.7,campo:1.02},
   ARG:{p:"Argentina",nome:"Copa Argentina",gen:1,t:{SE:[13],OT:[19],QF:[28],SF:[38],FI:[46]},mu:1.06,campo:1.31},
@@ -69,15 +76,17 @@ var MINORI={
   FRA:["Le Puy","Cannes","Fleury 91","Versailles 78","Les Herbiers","Bourges","Bergerac","Granville","Saint-Malo","Avranches","Aubagne","Fréjus Saint-Raphaël","Épinal","Andrézieux"],
   POR:["Lusitano de Évora","Caldas","Amora","Sanjoanense","Leça","Vianense","1º de Dezembro","Louletano","Pevidém","São João de Ver","Paredes","Sintrense","Salgueiros","Lusitânia dos Açores"],
   NED:["Quick Boys","Katwijk","Rijnsburgse Boys","Spakenburg","Koninklijke HFC","AFC Amsterdam","De Treffers","GVVV","HHC Hardenberg","ACV Assen","Excelsior Maassluis","Barendrecht","Noordwijk","Kozakken Boys","IJsselmeervogels","Hoek","RKAV Volendam","Gemert","Sparta Nijkerk","Harkemase Boys","Genemuiden","Kloetinge","Excelsior '31","ROHDA Raalte","VVSB","EVV Echt","Eemdijk","TEC Tiel","Staphorst","ADO '20"],
-  TUR:["Bandırmaspor","Boluspor"],BEL:["Patro Eisden","RFC Liège","Francs Borains","Lokeren-Temse","Knokke","Virton","Olympic Charleroi","Houtvenne","Ninove","Tienen","Hoogstraten"],NOR:["Egersund","Moss","Åsane","Raufoss","Lysekloster"],KSA:["Al-Jabalain","Jeddah"],
+  TUR:["Bandırmaspor","Boluspor"],BEL:["Patro Eisden","RFC Liège","Francs Borains","Lokeren-Temse","Knokke","Virton","Olympic Charleroi","Houtvenne","Ninove","Tienen","Hoogstraten"],KSA:["Al-Jabalain","Jeddah"],
   CZE:["Táborsko","Vlašim","Chrudim","Prostějov","Varnsdorf","Líšeň","Třinec","Vyškov"],GRE:["Niki Volos","Chania","Ilioupoli","Makedonikos"],AUT:["Austria Salzburg","Leoben","Horn","Lafnitz","Amstetten","Floridsdorfer AC","First Vienna","Liefering","Dornbirn","Stripfing","Bregenz","Voitsberg","Wiener Sport-Club"],
   SCO:["Arbroath","Ayr United","Raith Rovers","Queen's Park","Airdrieonians","Greenock Morton","Queen of the South","Cove Rangers","Montrose","Alloa Athletic","Stirling Albion","Peterhead","Kelty Hearts","Forfar Athletic","Elgin City","East Fife"],
   DEN:["Hillerød","Kolding","Roskilde","Middelfart","Aarhus Fremad","Næstved","B.93","Fremad Amager","Brabrand","Thisted","Skive","Nykøbing"],CRO:["Dugopolje","Jarun","Sesvete","Solin","Orijent","Bijelo Brdo","Croatia Zmijavci","Dubrava","Marsonia","Opatija","Radnik Križevci","Mosor","Grobničan","Zrinski Jurjevac","Zagorec Krapina","Segesta"],SRB:["Grafičar","Loznica","Dubočica"],
-  SUI:["Wil","Stade Nyonnais","Étoile Carouge","Rapperswil-Jona","Kriens","Biel-Bienne","Chiasso","Baden","Cham","Brühl","Breitenrain","Bulle","Delémont","Wohlen","Le Mont"],SWE:["Sandviken","Utsikten","Oddevold","Umeå FC","Nordic United"],
-  WAL:["Guilsfield","Mold Alexandra","Denbigh Town"],
+  SUI:["Wil","Stade Nyonnais","Étoile Carouge","Rapperswil-Jona","Kriens","Biel-Bienne","Chiasso","Baden","Cham","Brühl","Breitenrain","Bulle","Delémont","Wohlen","Le Mont"],SWE:["Sandvikens IF","Utsikten","Oddevold","Umeå FC","Nordic United"],
+  WAL:[],
   FRO:["Hoyvík","Fram Tórshavn","Royn Hvalba"],
   LUX:["Junglinster","Mertert-Wasserbillig","Alisontia Steinsel","Mühlenbach","Berdenia Berbourg"],
   IRL:["Kerry FC","Treaty United"],
+  SGP:["Tiong Bahru","Singapore Khalsa","Yishun Sentek Mariners","Police SA","Eunos Crescent","Jungfrau Punggol","Katong","Project Vaults Oxley"],
+  NIR:["Bourneview Mill","Coagh United","Oxford Sunnyside","Crumlin Star"],
   LVA:["Alberts","Mārupe","Rēzekne","Smiltene"],EST:["Elva","Viimsi","Tabasalu","Welco","Pärnu JK"],AND:["Sporting Club d'Escaldes"],GIB:[],
   ARG:["Almirante Brown","Ferro Carril Oeste","All Boys","Deportivo Morón"],USA:["Louisville City","Sacramento Republic","Charleston Battery","Tampa Bay Rowdies","Pittsburgh Riverhounds","Phoenix Rising"]};
 var ESCLUSE={"San Marino Academy U22":1}; /* non ammessa alla coppa vera */
@@ -94,7 +103,7 @@ function ultima(c,t){var w=F[c].t[t];return w[w.length-1]}
    I club fuori dalle serie valgono al massimo poco meno della media dell'ultima serie: le loro forze vengono dal passato (Bordeaux, Zaragoza) */
 function indice(W,o){
   for(var c in F){var p=F[c].p,s=X.PIRAMIDI[p].serie,som=0,T=null,oa=0,od=0;
-    s.forEach(function(id,i){T=W.leghe[id].teams;T.forEach(function(t){o[t.n]={t:t,c:c,rif:W.rif[p],liv:i+1}})});
+    s.forEach(function(id,i){T=W.leghe[id].teams;T.forEach(function(t){o[t.n]={t:t,c:c,rif:W.rif[p],liv:X.livello(id)}})});
     T.forEach(function(t){som+=E.forza(t)});var m=som/T.length;
     W.fuori[p].forEach(function(t){oa=t.oa||0;od=t.od||0;if(o[t.n]&&o[t.n].c===c)return;var d=m-5-E.forza(t);if(d<0){var x={};for(var k in t)x[k]=t[k];t=E.sposta(x,d)}o[t.n]={t:t,c:c,rif:W.rif[p],liv:s.length+1}});
     (MINORI[c]||[]).forEach(function(n){o[n]={t:{n:n,tag:"",attAbs:m-10,difAbs:m-10,qualAbs:m-10,qr:0,blas:m-10,fa:0,fd:0,oa:oa,od:od},c:c,rif:W.rif[p],liv:s.length+2}})}
@@ -165,12 +174,12 @@ function sorteggia(W,c,t){
     q=v;if(t==="T1"){q=senza(tutte(W,c),e);q=q.concat(esterne(W,c,2*(32-e.length)-q.length,e,r))}
     g=coppie(mesc(t==="T2"?v.concat(e):q,r)).map(function(x){return t==="T1"&&liv(x[1])>2&&liv(x[0])<=2?{h:x[1],a:x[0]}:{h:x[0],a:x[1]}}); /* primo turno: dilettanti in casa */
   }else if(c==="BRA"){
-    if(t==="T4"){q=serie(W,c,1);g=coppie(mesc(q.concat(esterne(W,c,24-q.length,e,r)),r))}
+    if(t==="T4"){q=serie(W,c,1);q=q.concat(serie(W,c,2).sort(forza).slice(0,24-q.length));g=coppie(mesc(q.concat(esterne(W,c,24-q.length,e,r)),r))}
     else if(t==="T5"){q=v.concat(serie(W,c,0)).sort(forza);g=urne(q.slice(0,16),q.slice(16),r).map(function(x){return mesc(x,r)})}
     else g=t==="OT"||t==="QF"?coppie(mesc(v,r)):coppie(v);
     g=casa(I,g);
   }else if(F[c].gen){ /* tabellone semplice: 32 squadre, la prima serie e le più forti fuori; chi è di serie inferiore gioca in casa */
-    q=v;if(!prima){q=tutte(W,c);q=q.concat(esterne(W,c,(F[c].gen>1?F[c].gen:32)-q.length,e,r))}
+    q=v;if(!prima){var nt=F[c].gen>1?F[c].gen:32;q=tutte(W,c);if(q.length>nt){var q1=serie(W,c,0);q=q1.concat(senza(q,q1).map(function(n){return {n:n,z:E.forza(I[n].t)+16*(r()-.5)}}).sort(function(x,y){return y.z-x.z}).map(function(x){return x.n}).slice(0,nt-q1.length))}q=q.concat(esterne(W,c,nt-q.length,e,r))}
     g=casa(I,coppie(mesc(q,r)),t==="FI"?0:1);
   }else{ /* SMR */
     q=t==="T1"?senza(tutte(W,c),e):t==="QF"?v.concat(e):v;g=casa(I,coppie(mesc(q,r)));
@@ -184,7 +193,7 @@ function avvia(W,T){W.cn.ed={};for(var c in F)apri(W,c,T[c])}
 function apri(W,c,e){W.cn.ed[c]={e:(e||[]).slice(),turni:[]};sorteggia(W,c,turni(c)[0])}
 /* apre le coppe che mancano (carriera nuova, o paese entrato nel gioco a carriera già avviata) e ne restituisce i codici: i turni già passati li gioca Coppe.recupera */
 function nuovo(W){
-  if(!W.cn)W.cn={ed:{},albo:[]};var T={},c,o=Object.keys(F).filter(function(c){return !W.cn.ed[c]});if(!o.length)return o;
+  if(!W.cn)W.cn={ed:{},albo:[]};var T={},c,I0=indice(W,{}),o=Object.keys(F).filter(function(c){var e=W.cn.ed[c];return !e||!e.turni.length||e.turni[0].t!==turni(c)[0]||e.turni.some(function(b){return b.g.some(function(m){return !I0[m.h]||I0[m.h].c!==c||!I0[m.a]||I0[m.a].c!==c})})}) /* anche quelle con un tabellone cambiato o con club che nel gioco non ci sono più: si rifanno */;if(!o.length)return o;
   for(c in VERI){
     if(!W.anno){T[c]=VERI[c];continue} /* storia già avanti negli anni: si ricava da com'è adesso */
     var z=W.eu&&W.eu.ed?Object.keys(W.eu.ed.naz).filter(function(n){return W.eu.ed.naz[n]===c}):[];

@@ -125,3 +125,15 @@ Confronto accoppiato (stessa storia, club automatico contro club che nessuno toc
 - Il motivo è il budget, non la scelta dei nomi: i rinforzi si pagano soprattutto con le cessioni (`docs/FINANZE.md`), e un allenatore che dice sempre di no non libera soldi. Da rivedere giocando.
 
 Attenzione: la forza di un club cambia da sola di 2-3 punti a stagione, quindi una storia sola non dice nulla.
+
+## Modalità Tifoso (31 dicembre 2026)
+Chiesta dall'utente: allineare la simulazione senza intervento a una modalità, sotto Allenatore e Manager.
+
+- **Stato**: è l'Allenatore con un contrassegno in più, `W.mio.man.gest = "all"` e `tif = 1` (`Direttore.tifoso`). Così conti, mercato, stadio e rose seguono le regole della società già scritte. Nella storia le sue stagioni hanno `tf: 1`: non contano per la fama né per i titoli di chi poi allena.
+- **Chi decide**: formazione, cambi e tattica lo staff; il resto la società. Le domande che in Allenatore arrivano all'utente le chiude `decide` in `direttore.js`: parte chi vuole andarsene o chi viene pagato almeno 1,12 volte il valore, uno per settimana.
+- **Partite**: «Vai alla partita» la gioca tutta e poi scorre la cronaca intera senza soste (`intero` e `guarda` in `partita_vista.js`), con «Salta»; oppure solo il risultato.
+- **Avanzamento** (`corriT`, `Carriera.corri`): prossima partita, un mese, fine stagione, con il tasto «Ferma». Ci si ferma solo per ciò che si sceglie: sorteggi (acceso), coppe, ultime cinque giornate (`W.mio.fer`).
+- **Schede**: Settimana, Rosa, Mercato (solo i trasferimenti), Calendario, Classifica, Ranking, Stadio, Storia. I valori dei giocatori restano stime, così passando ad allenare non si parte sapendo tutto.
+- **Estate** (`renderFineT`): si resta, si passa a un altro club qualunque, e basta. Il passaggio ad allenatore c'è nel codice (`Carriera.allena`) ma è **spento** (`PASSA` in `page.html`): l'utente vuole poter allenare anche la grande tifata, con fama molto bassa e uno svantaggio da recuperare; regole in discussione. Se il club esce dai campionati del gioco se ne sceglie un altro.
+- Da Allenatore o Manager non si torna Tifoso: sarebbe un modo per evitare l'esonero.
+- Prova: due stagioni con Murata e Inter, cambio di club e passaggio ad Allenatore; nessun esonero, fama e fiducia ferme, salvataggi validi.

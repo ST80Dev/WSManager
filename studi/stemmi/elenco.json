@@ -6590,11 +6590,11 @@
 "orig": "https://upload.wikimedia.org/wikipedia/en/a/a1/Puszcza_Niepolomice_Herb_Full.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Lyn": {
-"chiesta": "FK Lyn Oslo",
-"voce": "FK Lyn Oslo",
-"file": null,
-"url": null,
-"orig": null
+"chiesta": "Lyn Fotball",
+"voce": "Lyn Fotball",
+"file": "Lyn_Fotball_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/de/Lyn_Fotball_logo.svg/250px-Lyn_Fotball_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/de/Lyn_Fotball_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 },
 "Odd": {
 "chiesta": "Odds BK",
@@ -14456,5 +14456,2413 @@
 "file": "SC_Poltava_logo.png",
 "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/91/SC_Poltava_logo.png/250px-SC_Poltava_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "orig": "https://upload.wikimedia.org/wikipedia/en/9/91/SC_Poltava_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Fagiano Okayama": {
+"chiesta": "Fagiano Okayama",
+"voce": "Fagiano Okayama",
+"file": "Fagiano_Okayama_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/07/Fagiano_Okayama_logo.svg/250px-Fagiano_Okayama_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/07/Fagiano_Okayama_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kyoto Sanga": {
+"chiesta": "Kyoto Sanga FC",
+"voce": "Kyoto Sanga FC",
+"file": "Kyoto_Sanga_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/Kyoto_Sanga_FC_logo.svg/250px-Kyoto_Sanga_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a2/Kyoto_Sanga_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"JEF United Chiba": {
+"chiesta": "JEF United Chiba",
+"voce": "JEF United Chiba",
+"file": "JEF_United_Chiba_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/29/JEF_United_Chiba_logo.svg/250px-JEF_United_Chiba_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/29/JEF_United_Chiba_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Nagoya Grampus": {
+"chiesta": "Nagoya Grampus",
+"voce": "Nagoya Grampus",
+"file": "Nagoya_Grampus_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/95/Nagoya_Grampus_Logo.svg/250px-Nagoya_Grampus_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/95/Nagoya_Grampus_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Shimizu S-Pulse": {
+"chiesta": "Shimizu S-Pulse",
+"voce": "Shimizu S-Pulse",
+"file": "Shimizu_S-Pulse_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/60/Shimizu_S-Pulse_logo.svg/250px-Shimizu_S-Pulse_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/60/Shimizu_S-Pulse_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Mito HollyHock": {
+"chiesta": "Mito HollyHock",
+"voce": "Mito HollyHock",
+"file": "Mito_HollyHock_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fc/Mito_HollyHock_logo.svg/250px-Mito_HollyHock_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fc/Mito_HollyHock_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cerezo Osaka": {
+"chiesta": "Cerezo Osaka",
+"voce": "Cerezo Osaka",
+"file": "Cerezo_Osaka_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/Cerezo_Osaka_logo.svg/250px-Cerezo_Osaka_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/85/Cerezo_Osaka_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tokyo Verdy": {
+"chiesta": "Tokyo Verdy",
+"voce": "Tokyo Verdy",
+"file": "Tokyo_Verdy_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f8/Tokyo_Verdy_logo.svg/250px-Tokyo_Verdy_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f8/Tokyo_Verdy_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"V-Varen Nagasaki": {
+"chiesta": "V-Varen Nagasaki",
+"voce": "V-Varen Nagasaki",
+"file": "V-Varen_Nagasaki_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e5/V-Varen_Nagasaki_logo.svg/250px-V-Varen_Nagasaki_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e5/V-Varen_Nagasaki_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Avispa Fukuoka": {
+"chiesta": "Avispa Fukuoka",
+"voce": "Avispa Fukuoka",
+"file": "Avispa_Fukuoka_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bc/Avispa_Fukuoka_logo.svg/250px-Avispa_Fukuoka_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/bc/Avispa_Fukuoka_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Albirex Niigata": {
+"chiesta": "Albirex Niigata",
+"voce": "Albirex Niigata",
+"file": "Albirex_Niigata_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/Albirex_Niigata_logo.svg/250px-Albirex_Niigata_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/cd/Albirex_Niigata_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vegalta Sendai": {
+"chiesta": "Vegalta Sendai",
+"voce": "Vegalta Sendai",
+"file": "Vegalta_Sendai_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/43/Vegalta_Sendai_logo.svg/250px-Vegalta_Sendai_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/43/Vegalta_Sendai_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kataller Toyama": {
+"chiesta": "Kataller Toyama",
+"voce": "Kataller Toyama",
+"file": "Kataller_Toyama_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d6/Kataller_Toyama_logo.svg/250px-Kataller_Toyama_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d6/Kataller_Toyama_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Yokohama FC": {
+"chiesta": "Yokohama FC",
+"voce": "Yokohama FC",
+"file": "Yokohama_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e3/Yokohama_FC_logo.svg/250px-Yokohama_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e3/Yokohama_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Omiya Ardija": {
+"chiesta": "RB Omiya Ardija",
+"voce": "RB Omiya Ardija",
+"file": "RB_Omiya_Ardija_crest.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d4/RB_Omiya_Ardija_crest.svg/250px-RB_Omiya_Ardija_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d4/RB_Omiya_Ardija_crest.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tegevajaro Miyazaki": {
+"chiesta": "Tegevajaro Miyazaki",
+"voce": "Tegevajaro Miyazaki",
+"file": "Tegevajaro_Miyazaki_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3e/Tegevajaro_Miyazaki_logo.svg/250px-Tegevajaro_Miyazaki_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3e/Tegevajaro_Miyazaki_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sagan Tosu": {
+"chiesta": "Sagan Tosu",
+"voce": "Sagan Tosu",
+"file": "Sagan_Tosu_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c1/Sagan_Tosu_logo.svg/250px-Sagan_Tosu_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c1/Sagan_Tosu_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Consadole Sapporo": {
+"chiesta": "Hokkaido Consadole Sapporo",
+"voce": "Hokkaido Consadole Sapporo",
+"file": "Hokkaido_Consadole_Sapporo_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/92/Hokkaido_Consadole_Sapporo_logo.svg/250px-Hokkaido_Consadole_Sapporo_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/92/Hokkaido_Consadole_Sapporo_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Shonan Bellmare": {
+"chiesta": "Shonan Bellmare",
+"voce": "Shonan Bellmare",
+"file": "Shonan_Bellmare_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c8/Shonan_Bellmare_logo.svg/250px-Shonan_Bellmare_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c8/Shonan_Bellmare_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Júbilo Iwata": {
+"chiesta": "Júbilo Iwata",
+"voce": "Júbilo Iwata",
+"file": "Jubilo_Iwata_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b1/Jubilo_Iwata_logo.svg/250px-Jubilo_Iwata_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b1/Jubilo_Iwata_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Iwaki FC": {
+"chiesta": "Iwaki FC",
+"voce": "Iwaki FC",
+"file": "Iwaki_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e2/Iwaki_FC_logo.svg/250px-Iwaki_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e2/Iwaki_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tokushima Vortis": {
+"chiesta": "Tokushima Vortis",
+"voce": "Tokushima Vortis",
+"file": "Tokushima_Vortis_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/Tokushima_Vortis_logo.svg/250px-Tokushima_Vortis_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/32/Tokushima_Vortis_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Blaublitz Akita": {
+"chiesta": "Blaublitz Akita",
+"voce": "Blaublitz Akita",
+"file": "Blaublitz_Akita_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4c/Blaublitz_Akita_logo.svg/250px-Blaublitz_Akita_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4c/Blaublitz_Akita_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Oita Trinita": {
+"chiesta": "Oita Trinita",
+"voce": "Oita Trinita",
+"file": "Oita_Trinita_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b7/Oita_Trinita_logo.svg/250px-Oita_Trinita_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b7/Oita_Trinita_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vanraure Hachinohe": {
+"chiesta": "Vanraure Hachinohe",
+"voce": "Vanraure Hachinohe",
+"file": "Vanraure_Hachinohe_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/48/Vanraure_Hachinohe_logo.svg/250px-Vanraure_Hachinohe_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/48/Vanraure_Hachinohe_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Montedio Yamagata": {
+"chiesta": "Montedio Yamagata",
+"voce": "Montedio Yamagata",
+"file": "Montedio_Yamagata_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9f/Montedio_Yamagata_logo.svg/250px-Montedio_Yamagata_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9f/Montedio_Yamagata_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Fujieda MYFC": {
+"chiesta": "Fujieda MYFC",
+"voce": "Fujieda MYFC",
+"file": "Fujieda_MYFC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/01/Fujieda_MYFC_logo.svg/250px-Fujieda_MYFC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/01/Fujieda_MYFC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tochigi City": {
+"chiesta": "Tochigi City FC",
+"voce": "Tochigi City FC",
+"file": "Tochigi_City_FC_Logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Tochigi_City_FC_Logo.svg/250px-Tochigi_City_FC_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Tochigi_City_FC_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FC Imabari": {
+"chiesta": "FC Imabari",
+"voce": "FC Imabari",
+"file": "FC_Imabari_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0f/FC_Imabari_logo.svg/250px-FC_Imabari_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0f/FC_Imabari_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ventforet Kofu": {
+"chiesta": "Ventforet Kofu",
+"voce": "Ventforet Kofu",
+"file": "Ventforet_Kofu_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/ff/Ventforet_Kofu_logo.svg/250px-Ventforet_Kofu_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/ff/Ventforet_Kofu_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Brisbane Roar": {
+"chiesta": "Brisbane Roar FC",
+"voce": "Brisbane Roar FC",
+"file": "Brisbane_Roar_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/88/Brisbane_Roar_FC_logo.svg/250px-Brisbane_Roar_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/88/Brisbane_Roar_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Perth Glory": {
+"chiesta": "Perth Glory FC",
+"voce": "Perth Glory FC",
+"file": "Perth_Glory_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Perth_Glory_FC_logo.svg/250px-Perth_Glory_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/87/Perth_Glory_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Central Coast Mariners": {
+"chiesta": "Central Coast Mariners FC",
+"voce": "Central Coast Mariners FC",
+"file": "Central_Coast_Mariners_Football_Club_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e9/Central_Coast_Mariners_Football_Club_logo.svg/250px-Central_Coast_Mariners_Football_Club_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e9/Central_Coast_Mariners_Football_Club_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"APIA Leichhardt": {
+"chiesta": "APIA Leichhardt FC",
+"voce": "APIA Leichhardt FC",
+"file": "APIA_Leichhardt_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/af/APIA_Leichhardt_FC.png/250px-APIA_Leichhardt_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/af/APIA_Leichhardt_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sydney United 58": {
+"chiesta": "Sydney United 58 FC",
+"voce": "Sydney United 58 FC",
+"file": "Sydney_United_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5e/Sydney_United_FC.png/250px-Sydney_United_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/5e/Sydney_United_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Marconi Stallions": {
+"chiesta": "Marconi Stallions FC",
+"voce": "Marconi Stallions FC",
+"file": "Marconi_Stallions_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b6/Marconi_Stallions_FC.png/120px-Marconi_Stallions_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b6/Marconi_Stallions_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sutherland Sharks": {
+"chiesta": "Sutherland Sharks FC",
+"voce": "Sutherland Sharks FC",
+"file": "Sutherland_Sharks_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0e/Sutherland_Sharks_FC.png/120px-Sutherland_Sharks_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0e/Sutherland_Sharks_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Manly United": {
+"chiesta": "Manly United FC",
+"voce": "Manly United FC",
+"file": "Manly_United's_crest.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2c/Manly_United%27s_crest.jpg/250px-Manly_United%27s_crest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2c/Manly_United%27s_crest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"NWS Spirit": {
+"chiesta": "NWS Spirit FC",
+"voce": "North West Sydney Spirit FC",
+"file": "NWS_Spirit_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e9/NWS_Spirit_FC_logo.png/250px-NWS_Spirit_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e9/NWS_Spirit_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"SD Raiders": {
+"chiesta": "SD Raiders FC",
+"voce": "SD Raiders FC",
+"file": null,
+"url": null,
+"orig": null
+},
+"Sydney FC Youth": {
+"chiesta": "Sydney FC Youth",
+"voce": "Sydney FC Youth",
+"file": null,
+"url": null,
+"orig": null
+},
+"Rockdale Ilinden": {
+"chiesta": "Rockdale Ilinden FC",
+"voce": "Rockdale Ilinden FC",
+"file": "Rockdale_Ilinden_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/ff/Rockdale_Ilinden_FC.png/120px-Rockdale_Ilinden_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/ff/Rockdale_Ilinden_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Western Sydney Wanderers Youth": {
+"chiesta": "Western Sydney Wanderers FC Youth",
+"voce": "Western Sydney Wanderers FC Youth",
+"file": "Logo_of_Western_Sydney_Wanderers_FC.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Logo_of_Western_Sydney_Wanderers_FC.svg/250px-Logo_of_Western_Sydney_Wanderers_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7a/Logo_of_Western_Sydney_Wanderers_FC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Wollongong Wolves": {
+"chiesta": "Wollongong Wolves FC",
+"voce": "Wollongong Wolves FC",
+"file": "Wollongong_Wolves_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/Wollongong_Wolves_FC.png/250px-Wollongong_Wolves_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/Wollongong_Wolves_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"St George City": {
+"chiesta": "St George City FA",
+"voce": "St George City FA",
+"file": null,
+"url": null,
+"orig": null
+},
+"Blacktown City": {
+"chiesta": "Blacktown City FC",
+"voce": "Blacktown City FC",
+"file": "Blacktown_City_FC_Badge_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Blacktown_City_FC_Badge_Logo.png/250px-Blacktown_City_FC_Badge_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Blacktown_City_FC_Badge_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"UNSW FC": {
+"chiesta": "UNSW FC",
+"voce": "Football NSW",
+"file": "Football_NSW_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e1/Football_NSW_logo.svg/250px-Football_NSW_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e1/Football_NSW_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"St George FC": {
+"chiesta": "St George FC",
+"voce": "St George FC",
+"file": "St_George_FC.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ed/St_George_FC.svg/250px-St_George_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/ed/St_George_FC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sydney Olympic": {
+"chiesta": "Sydney Olympic FC",
+"voce": "Sydney Olympic FC",
+"file": "Sydney_Olympic_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8f/Sydney_Olympic_FC.png/120px-Sydney_Olympic_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8f/Sydney_Olympic_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Oakleigh Cannons": {
+"chiesta": "Oakleigh Cannons FC",
+"voce": "Oakleigh Cannons FC",
+"file": "Oakleigh_Cannons_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/Oakleigh_Cannons_Logo.png/250px-Oakleigh_Cannons_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/77/Oakleigh_Cannons_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Preston Lions": {
+"chiesta": "Preston Lions FC",
+"voce": "Preston Lions FC",
+"file": "Preston_Lions_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1f/Preston_Lions_FC_logo.png/120px-Preston_Lions_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1f/Preston_Lions_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Hume City": {
+"chiesta": "Hume City FC",
+"voce": "Hume City FC",
+"file": "HumeCity2020logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fa/HumeCity2020logo.png/250px-HumeCity2020logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fa/HumeCity2020logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Avondale": {
+"chiesta": "Avondale FC",
+"voce": "Avondale FC",
+"file": "Avondale_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/34/Avondale_FC.png/250px-Avondale_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/34/Avondale_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"South Melbourne": {
+"chiesta": "South Melbourne FC",
+"voce": "South Melbourne FC",
+"file": "South_Melbourne_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a6/South_Melbourne_FC_logo.svg/250px-South_Melbourne_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a6/South_Melbourne_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Heidelberg United": {
+"chiesta": "Heidelberg United FC",
+"voce": "Heidelberg United FC",
+"file": "Heidelberg_United_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/73/Heidelberg_United_FC_logo.png/250px-Heidelberg_United_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/73/Heidelberg_United_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dandenong City": {
+"chiesta": "Dandenong City SC",
+"voce": "Dandenong City SC",
+"file": "Dandenong_City_Hajduk.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/Dandenong_City_Hajduk.png/250px-Dandenong_City_Hajduk.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/Dandenong_City_Hajduk.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Caroline Springs George Cross": {
+"chiesta": "Caroline Springs George Cross FC",
+"voce": "Caroline Springs George Cross FC",
+"file": "GCFC_2021_NO_DOT.webp",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/GCFC_2021_NO_DOT.webp/120px-GCFC_2021_NO_DOT.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/c/c0/GCFC_2021_NO_DOT.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"St Albans Saints": {
+"chiesta": "St Albans Saints SC",
+"voce": "St Albans Dinamo SC",
+"file": "St_Albans_Saints_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/83/St_Albans_Saints_Logo.png/250px-St_Albans_Saints_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/83/St_Albans_Saints_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Melbourne City Youth": {
+"chiesta": "Melbourne City FC Youth",
+"voce": "Melbourne City FC Youth",
+"file": null,
+"url": null,
+"orig": null
+},
+"Altona Magic": {
+"chiesta": "Altona Magic SC",
+"voce": "Altona Magic SC",
+"file": "Altona_Magic_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/12/Altona_Magic_Logo.png/120px-Altona_Magic_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/12/Altona_Magic_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bentleigh Greens": {
+"chiesta": "Bentleigh Greens SC",
+"voce": "Bentleigh Greens SC",
+"file": "Bentleigh_greens_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/96/Bentleigh_greens_logo.png/120px-Bentleigh_greens_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/96/Bentleigh_greens_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Green Gully": {
+"chiesta": "Green Gully SC",
+"voce": "Green Gully SC",
+"file": "Green_Gully_SC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/59/Green_Gully_SC.png/250px-Green_Gully_SC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/59/Green_Gully_SC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dandenong Thunder": {
+"chiesta": "Dandenong Thunder SC",
+"voce": "Dandenong Thunder FC",
+"file": "Dandenong_Thunder_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f4/Dandenong_Thunder_Logo.png/250px-Dandenong_Thunder_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f4/Dandenong_Thunder_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Matsumoto Yamaga": {
+"chiesta": "Matsumoto Yamaga FC",
+"voce": "Matsumoto Yamaga FC",
+"file": "Matsumoto_Yamaga_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/af/Matsumoto_Yamaga_FC_logo.svg/250px-Matsumoto_Yamaga_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/af/Matsumoto_Yamaga_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Thespa Gunma": {
+"chiesta": "Thespa Gunma",
+"voce": "Thespa Gunma",
+"file": "Thespa_Gunma_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d1/Thespa_Gunma_logo.svg/250px-Thespa_Gunma_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d1/Thespa_Gunma_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ehime FC": {
+"chiesta": "Ehime FC",
+"voce": "Ehime FC",
+"file": "Ehime_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a3/Ehime_FC_logo.svg/250px-Ehime_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a3/Ehime_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Roasso Kumamoto": {
+"chiesta": "Roasso Kumamoto",
+"voce": "Roasso Kumamoto",
+"file": "Roasso_Kumamoto_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ec/Roasso_Kumamoto_logo.svg/250px-Roasso_Kumamoto_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/ec/Roasso_Kumamoto_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FC Gifu": {
+"chiesta": "FC Gifu",
+"voce": "FC Gifu",
+"file": "FC_Gifu_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/55/FC_Gifu_logo.svg/250px-FC_Gifu_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/55/FC_Gifu_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tochigi SC": {
+"chiesta": "Tochigi SC",
+"voce": "Tochigi SC",
+"file": "Tochigi_SC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Tochigi_SC_logo.svg/250px-Tochigi_SC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/cb/Tochigi_SC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Giravanz Kitakyushu": {
+"chiesta": "Giravanz Kitakyushu",
+"voce": "Giravanz Kitakyushu",
+"file": "Giravanz_Kitakyushu_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e0/Giravanz_Kitakyushu_logo.svg/250px-Giravanz_Kitakyushu_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e0/Giravanz_Kitakyushu_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gainare Tottori": {
+"chiesta": "Gainare Tottori",
+"voce": "Gainare Tottori",
+"file": "Gainare_Tottori_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3c/Gainare_Tottori_logo.svg/250px-Gainare_Tottori_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3c/Gainare_Tottori_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kamatamare Sanuki": {
+"chiesta": "Kamatamare Sanuki",
+"voce": "Kamatamare Sanuki",
+"file": "Kamatamare_Sanuki_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/86/Kamatamare_Sanuki_logo.svg/250px-Kamatamare_Sanuki_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/86/Kamatamare_Sanuki_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Zweigen Kanazawa": {
+"chiesta": "Zweigen Kanazawa",
+"voce": "Zweigen Kanazawa",
+"file": "Zweigen_Kanazawa_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3f/Zweigen_Kanazawa_logo.svg/250px-Zweigen_Kanazawa_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3f/Zweigen_Kanazawa_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Renofa Yamaguchi": {
+"chiesta": "Renofa Yamaguchi FC",
+"voce": "Renofa Yamaguchi FC",
+"file": "Renofa_Yamaguchi_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f8/Renofa_Yamaguchi_FC_logo.svg/250px-Renofa_Yamaguchi_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f8/Renofa_Yamaguchi_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FC Ryukyu": {
+"chiesta": "FC Ryukyu",
+"voce": "FC Ryukyu",
+"file": null,
+"url": null,
+"orig": null
+},
+"Kagoshima United": {
+"chiesta": "Kagoshima United FC",
+"voce": "Kagoshima United FC",
+"file": "Kagoshima_United_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6e/Kagoshima_United_FC_logo.svg/250px-Kagoshima_United_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6e/Kagoshima_United_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Iwate Grulla Morioka": {
+"chiesta": "Iwate Grulla Morioka",
+"voce": "Iwate Grulla Morioka",
+"file": "Iwate_Grulla_Morioka_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9f/Iwate_Grulla_Morioka_logo.svg/250px-Iwate_Grulla_Morioka_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9f/Iwate_Grulla_Morioka_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"New Zealand Knights": {
+"chiesta": "New Zealand Knights F.C.",
+"voce": "New Zealand Knights FC",
+"file": "New_Zealand_Knights_FC.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/New_Zealand_Knights_FC.svg/250px-New_Zealand_Knights_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1e/New_Zealand_Knights_FC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gold Coast United": {
+"chiesta": "Gold Coast United F.C.",
+"voce": "Gold Coast United FC",
+"file": "Gold_Coast_United_Logo_2018.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/27/Gold_Coast_United_Logo_2018.png/250px-Gold_Coast_United_Logo_2018.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/27/Gold_Coast_United_Logo_2018.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"North Queensland Fury": {
+"chiesta": "North Queensland Fury F.C.",
+"voce": "Northern Fury FC",
+"file": "Northern_Fury_FC_Logo_(2013–).png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f2/Northern_Fury_FC_Logo_%282013%E2%80%93%29.png/250px-Northern_Fury_FC_Logo_%282013%E2%80%93%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f2/Northern_Fury_FC_Logo_%282013%E2%80%93%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Western United": {
+"chiesta": "Western United F.C.",
+"voce": "Western United FC",
+"file": "Western_United_Football_Club_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a4/Western_United_Football_Club_logo.svg/250px-Western_United_Football_Club_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a4/Western_United_Football_Club_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bonnyrigg White Eagles": {
+"chiesta": "Bonnyrigg White Eagles FC",
+"voce": "Bonnyrigg White Eagles FC",
+"file": null,
+"url": null,
+"orig": null
+},
+"Bankstown City": {
+"chiesta": "Bankstown City F.C.",
+"voce": "Bankstown City F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"West Sydney Berries": {
+"chiesta": "West Sydney Berries F.C.",
+"voce": "West Sydney Berries F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Central Coast Mariners Academy": {
+"chiesta": "Central Coast Mariners Academy",
+"voce": "Central Coast Mariners Academy",
+"file": "Central_Coast_Mariners_Academy_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4f/Central_Coast_Mariners_Academy_logo.png/120px-Central_Coast_Mariners_Academy_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4f/Central_Coast_Mariners_Academy_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Mount Druitt Town Rangers": {
+"chiesta": "Mt Druitt Town Rangers FC",
+"voce": "Western City Rangers FC",
+"file": "Western_City_Rangers_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/07/Western_City_Rangers_FC_logo.png/250px-Western_City_Rangers_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/07/Western_City_Rangers_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Macarthur Academy": {
+"chiesta": "Macarthur Academy F.C.",
+"voce": "Macarthur Academy F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Hills United": {
+"chiesta": "Hills United FC",
+"voce": "Hills United FC",
+"file": null,
+"url": null,
+"orig": null
+},
+"Melbourne Knights": {
+"chiesta": "Melbourne Knights FC",
+"voce": "Melbourne Knights FC",
+"file": "Melbourne_Knights_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/Melbourne_Knights_Logo.png/250px-Melbourne_Knights_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/37/Melbourne_Knights_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Richmond": {
+"chiesta": "Richmond SC (Australia)",
+"voce": "Richmond SC (Australia)",
+"file": null,
+"url": null,
+"orig": null
+},
+"Australian Institute of Sport": {
+"chiesta": "Australian Institute of Sport F.C.",
+"voce": "Australian Institute of Sport F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Moreland Zebras": {
+"chiesta": "Brunswick Juventus FC",
+"voce": "Brunswick Juventus FC",
+"file": null,
+"url": null,
+"orig": null
+},
+"Western Suburbs": {
+"chiesta": "Western Suburbs F.C.",
+"voce": "Western Suburbs F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Manningham United": {
+"chiesta": "Manningham United FC",
+"voce": "Manningham United Blues FC",
+"file": null,
+"url": null,
+"orig": null
+},
+"Frankston Pines": {
+"chiesta": "Frankston Pines F.C.",
+"voce": "Frankston Pines F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Northcote City": {
+"chiesta": "Northcote City SC",
+"voce": "Northcote City FC",
+"file": "Northcote_City_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c8/Northcote_City_FC_logo.png/250px-Northcote_City_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c8/Northcote_City_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Springvale White Eagles": {
+"chiesta": "Springvale White Eagles F.C.",
+"voce": "Springvale White Eagles F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"VTC Football": {
+"chiesta": "VTC Football F.C.",
+"voce": "VTC Football F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Southern Stars": {
+"chiesta": "Southern Stars F.C.",
+"voce": "Southern Stars F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Port Melbourne": {
+"chiesta": "Port Melbourne SC",
+"voce": "Port Melbourne SC",
+"file": "Port_Melbourne_SC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fe/Port_Melbourne_SC_logo.png/250px-Port_Melbourne_SC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fe/Port_Melbourne_SC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pascoe Vale": {
+"chiesta": "Pascoe Vale FC",
+"voce": "Pascoe Vale FC",
+"file": "Pascoe_Vale_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b1/Pascoe_Vale_Logo.png/120px-Pascoe_Vale_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b1/Pascoe_Vale_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kingston City": {
+"chiesta": "Kingston City FC",
+"voce": "Kingston City FC",
+"file": "KingstonCityFC.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/35/KingstonCityFC.jpg/120px-KingstonCityFC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/35/KingstonCityFC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bulleen Lions": {
+"chiesta": "Bulleen Lions F.C.",
+"voce": "Bulleen Lions F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Moreland City": {
+"chiesta": "Moreland City F.C.",
+"voce": "Moreland City F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Melbourne Victory Youth": {
+"chiesta": "Melbourne Victory FC Youth",
+"voce": "Melbourne Victory FC Youth",
+"file": null,
+"url": null,
+"orig": null
+},
+"Lion City Sailors": {
+"chiesta": "Lion City Sailors FC",
+"voce": "Lion City Sailors FC",
+"file": "Lion_City_Sailors_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e3/Lion_City_Sailors_FC_logo.svg/250px-Lion_City_Sailors_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e3/Lion_City_Sailors_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tampines Rovers": {
+"chiesta": "Tampines Rovers FC",
+"voce": "Tampines Rovers FC",
+"file": "Tampines_Rovers_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8b/Tampines_Rovers_FC_logo.svg/250px-Tampines_Rovers_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8b/Tampines_Rovers_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Geylang International": {
+"chiesta": "Geylang International FC",
+"voce": "Geylang International FC",
+"file": "Geylang_International_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/31/Geylang_International_FC_logo.svg/250px-Geylang_International_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/31/Geylang_International_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"FC Jurong": {
+"chiesta": "FC Jurong",
+"voce": "FC Jurong",
+"file": "FC_Jurong_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8b/FC_Jurong_logo.svg/250px-FC_Jurong_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8b/FC_Jurong_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tanjong Pagar United": {
+"chiesta": "Tanjong Pagar United FC",
+"voce": "Tanjong Pagar United FC",
+"file": "Tanjong_Pagar_United_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/68/Tanjong_Pagar_United_FC_logo.png/250px-Tanjong_Pagar_United_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/68/Tanjong_Pagar_United_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Balestier Khalsa": {
+"chiesta": "Balestier Khalsa FC",
+"voce": "Balestier Khalsa FC",
+"file": "Balestier_Khalsa_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/ff/Balestier_Khalsa_FC_logo.svg/250px-Balestier_Khalsa_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/ff/Balestier_Khalsa_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Young Lions": {
+"chiesta": "Young Lions FC",
+"voce": "Young Lions FC",
+"file": "Young_Lions_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bd/Young_Lions_logo.svg/250px-Young_Lions_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/bd/Young_Lions_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Hougang United": {
+"chiesta": "Hougang United FC",
+"voce": "Hougang United FC",
+"file": "Hougang_United_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a6/Hougang_United_FC_logo.svg/250px-Hougang_United_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a6/Hougang_United_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Warriors": {
+"chiesta": "Warriors FC",
+"voce": "Warriors FC",
+"file": "Warriors_F.C._Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/72/Warriors_F.C._Logo.png/250px-Warriors_F.C._Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/72/Warriors_F.C._Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Woodlands Wellington": {
+"chiesta": "Woodlands Wellington FC",
+"voce": "Woodlands Wellington FC",
+"file": "Woodlands_Wellington_Football_Club_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2b/Woodlands_Wellington_Football_Club_logo.png/250px-Woodlands_Wellington_Football_Club_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2b/Woodlands_Wellington_Football_Club_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sinchi FC": {
+"chiesta": "Sinchi FC F.C.",
+"voce": "Sinchi FC F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Paya Lebar Punggol": {
+"chiesta": "Paya Lebar Punggol F.C.",
+"voce": "Hougang United FC",
+"file": "Hougang_United_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a6/Hougang_United_FC_logo.svg/250px-Hougang_United_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a6/Hougang_United_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gombak United": {
+"chiesta": "Gombak United FC",
+"voce": "Gombak United FC",
+"file": "GombakUnitedFC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/94/GombakUnitedFC.png/120px-GombakUnitedFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/94/GombakUnitedFC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sporting Afrique": {
+"chiesta": "Sporting Afrique F.C.",
+"voce": "Sporting Afrique FC",
+"file": "Sporting_Afrique_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/66/Sporting_Afrique_FC.png/250px-Sporting_Afrique_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/66/Sporting_Afrique_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sengkang Punggol": {
+"chiesta": "Sengkang Punggol FC",
+"voce": "Hougang United FC",
+"file": "Hougang_United_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a6/Hougang_United_FC_logo.svg/250px-Hougang_United_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a6/Hougang_United_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Liaoning Guangyuan": {
+"chiesta": "Liaoning Guangyuan F.C.",
+"voce": "Liaoning Guangyuan FC",
+"file": "Liaoning_Guangyuan_FC.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fd/Liaoning_Guangyuan_FC.svg/250px-Liaoning_Guangyuan_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fd/Liaoning_Guangyuan_FC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Super Reds": {
+"chiesta": "Super Reds F.C.",
+"voce": "Super Reds FC",
+"file": "Super_Reds_FC.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/af/Super_Reds_FC.jpg/120px-Super_Reds_FC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/af/Super_Reds_FC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dalian Shide Siwu": {
+"chiesta": "Dalian Shide Siwu F.C.",
+"voce": "Dalian Shide Siwu FC",
+"file": null,
+"url": null,
+"orig": null
+},
+"Étoile FC": {
+"chiesta": "Étoile FC F.C.",
+"voce": "Étoile FC F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Beijing Guoan Talent": {
+"chiesta": "Beijing Guoan Talent F.C.",
+"voce": "Beijing Guoan Talent F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"DPMM": {
+"chiesta": "DPMM F.C.",
+"voce": "DPMM F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Harimau Muda A": {
+"chiesta": "Harimau Muda A F.C.",
+"voce": "Harimau Muda A F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Harimau Muda B": {
+"chiesta": "Harimau Muda B F.C.",
+"voce": "Harimau Muda B F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Botafogo-PB": {
+"chiesta": "Botafogo Futebol Clube (PB)",
+"voce": "Botafogo Futebol Clube (PB)",
+"file": "Botafogo_Futebol_Clube_(João_Pessoa,_Paraíba)_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Botafogo_Futebol_Clube_%28Jo%C3%A3o_Pessoa%2C_Para%C3%ADba%29_logo.svg/250px-Botafogo_Futebol_Clube_%28Jo%C3%A3o_Pessoa%2C_Para%C3%ADba%29_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Botafogo_Futebol_Clube_%28Jo%C3%A3o_Pessoa%2C_Para%C3%ADba%29_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Floresta": {
+"chiesta": "Floresta Esporte Clube",
+"voce": "Floresta Esporte Clube",
+"file": "Floresta_Esporte_Clube_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/66/Floresta_Esporte_Clube_logo.svg/250px-Floresta_Esporte_Clube_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/66/Floresta_Esporte_Clube_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Inter de Limeira": {
+"chiesta": "Associação Atlética Internacional (Limeira)",
+"voce": "Associação Atlética Internacional (Limeira)",
+"file": "Inter_de_Limeira.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Inter_de_Limeira.svg/250px-Inter_de_Limeira.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Inter_de_Limeira.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Maringá": {
+"chiesta": "Maringá Futebol Clube",
+"voce": "Maringá Futebol Clube",
+"file": "Escudo_do_Maringá_FC_2026.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Escudo_do_Maring%C3%A1_FC_2026.png/250px-Escudo_do_Maring%C3%A1_FC_2026.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Escudo_do_Maring%C3%A1_FC_2026.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ypiranga": {
+"chiesta": "Ypiranga Futebol Clube",
+"voce": "Ypiranga Futebol Clube",
+"file": "Ypiranga_Futebol_Clube_(Erechim,_Rio_Grande_do_Sul)_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Ypiranga_Futebol_Clube_%28Erechim%2C_Rio_Grande_do_Sul%29_logo.svg/250px-Ypiranga_Futebol_Clube_%28Erechim%2C_Rio_Grande_do_Sul%29_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Ypiranga_Futebol_Clube_%28Erechim%2C_Rio_Grande_do_Sul%29_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Maranhão": {
+"chiesta": "Maranhão Atlético Clube",
+"voce": "Maranhão Atlético Clube",
+"file": "Maranhão_Atlético_Clube_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Maranh%C3%A3o_Atl%C3%A9tico_Clube_logo.svg/250px-Maranh%C3%A3o_Atl%C3%A9tico_Clube_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Maranh%C3%A3o_Atl%C3%A9tico_Clube_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Caxias": {
+"chiesta": "Sociedade Esportiva e Recreativa Caxias do Sul",
+"voce": "Sociedade Esportiva e Recreativa Caxias do Sul",
+"file": "Escudo_Oficial_da_Sociedade_Esportiva_e_Recreativa_Caxias_do_Sul.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Escudo_Oficial_da_Sociedade_Esportiva_e_Recreativa_Caxias_do_Sul.svg/250px-Escudo_Oficial_da_Sociedade_Esportiva_e_Recreativa_Caxias_do_Sul.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/9/92/Escudo_Oficial_da_Sociedade_Esportiva_e_Recreativa_Caxias_do_Sul.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Barra": {
+"chiesta": "Barra Futebol Clube (SC)",
+"voce": "Barra Futebol Clube (SC)",
+"file": "Barra_Futebol_Clube_(SC)_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d1/Barra_Futebol_Clube_%28SC%29_logo.svg/250px-Barra_Futebol_Clube_%28SC%29_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d1/Barra_Futebol_Clube_%28SC%29_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Anápolis": {
+"chiesta": "Anápolis Futebol Clube",
+"voce": "Anápolis Futebol Clube",
+"file": "Anápolis_Futebol_Clube_logo_(official).svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/An%C3%A1polis_Futebol_Clube_logo_%28official%29.svg/250px-An%C3%A1polis_Futebol_Clube_logo_%28official%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/e/ed/An%C3%A1polis_Futebol_Clube_logo_%28official%29.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Itabaiana": {
+"chiesta": "Associação Olímpica de Itabaiana",
+"voce": "Associação Olímpica de Itabaiana",
+"file": "Associação_Olímpica_de_Itabaiana_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Associa%C3%A7%C3%A3o_Ol%C3%ADmpica_de_Itabaiana_logo.svg/250px-Associa%C3%A7%C3%A3o_Ol%C3%ADmpica_de_Itabaiana_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Associa%C3%A7%C3%A3o_Ol%C3%ADmpica_de_Itabaiana_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Uberlândia": {
+"chiesta": "Uberlândia Esporte Clube",
+"voce": "Uberlândia Esporte Clube",
+"file": "Uberlândia_Esporte_Clube_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Uberl%C3%A2ndia_Esporte_Clube_logo.svg/250px-Uberl%C3%A2ndia_Esporte_Clube_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Uberl%C3%A2ndia_Esporte_Clube_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Goiatuba": {
+"chiesta": "Goiatuba Esporte Clube",
+"voce": "Goiatuba Esporte Clube",
+"file": "Goiatuba_Esporte_Clube.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bc/Goiatuba_Esporte_Clube.svg/250px-Goiatuba_Esporte_Clube.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/bc/Goiatuba_Esporte_Clube.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Nacional-AM": {
+"chiesta": "Nacional Futebol Clube",
+"voce": "Nacional Futebol Clube",
+"file": "Nacional_Futebol_Clube.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/Nacional_Futebol_Clube.svg/250px-Nacional_Futebol_Clube.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9d/Nacional_Futebol_Clube.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Iguatu": {
+"chiesta": "Associação Desportiva Iguatu",
+"voce": "Associação Desportiva Iguatu",
+"file": "Associação_Desportiva_Iguatu.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dd/Associa%C3%A7%C3%A3o_Desportiva_Iguatu.svg/250px-Associa%C3%A7%C3%A3o_Desportiva_Iguatu.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dd/Associa%C3%A7%C3%A3o_Desportiva_Iguatu.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Capital": {
+"chiesta": "Capital Clube de Futebol",
+"voce": "Capital CF",
+"file": "Capital_CF.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dd/Capital_CF.svg/250px-Capital_CF.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dd/Capital_CF.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Manauara": {
+"chiesta": "Manauara Esporte Clube",
+"voce": "Manauara Esporte Clube",
+"file": "Manauara_Esporte_Clube.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/69/Manauara_Esporte_Clube.svg/250px-Manauara_Esporte_Clube.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/69/Manauara_Esporte_Clube.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ferroviário": {
+"chiesta": "Ferroviário Atlético Clube (CE)",
+"voce": "Ferroviário Atlético Clube (CE)",
+"file": "Ferroviário_CE_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1b/Ferrovi%C3%A1rio_CE_logo.svg/250px-Ferrovi%C3%A1rio_CE_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1b/Ferrovi%C3%A1rio_CE_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Treze": {
+"chiesta": "Treze Futebol Clube",
+"voce": "Treze Futebol Clube",
+"file": "Treze_Futebol_Clube_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Treze_Futebol_Clube_logo.svg/250px-Treze_Futebol_Clube_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/0/04/Treze_Futebol_Clube_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Guaporé": {
+"chiesta": "Guaporé Futebol Clube",
+"voce": "Guaporé Futebol Clube",
+"file": "Guaporé_Futebol_Clube.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/be/Guapor%C3%A9_Futebol_Clube.svg/250px-Guapor%C3%A9_Futebol_Clube.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/be/Guapor%C3%A9_Futebol_Clube.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"São José": {
+"chiesta": "Esporte Clube São José",
+"voce": "Esporte Clube São José",
+"file": "Esporte_Clube_São_José.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9c/Esporte_Clube_S%C3%A3o_Jos%C3%A9.svg/250px-Esporte_Clube_S%C3%A3o_Jos%C3%A9.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9c/Esporte_Clube_S%C3%A3o_Jos%C3%A9.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Águia de Marabá": {
+"chiesta": "Águia de Marabá Futebol Clube",
+"voce": "Águia de Marabá Futebol Clube",
+"file": "Águia_de_Marabá_Futebol_Clube.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fd/%C3%81guia_de_Marab%C3%A1_Futebol_Clube.svg/250px-%C3%81guia_de_Marab%C3%A1_Futebol_Clube.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fd/%C3%81guia_de_Marab%C3%A1_Futebol_Clube.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cianorte": {
+"chiesta": "Cianorte Futebol Clube",
+"voce": "Cianorte Futebol Clube",
+"file": "Cianorte_Futebol_Clube.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6e/Cianorte_Futebol_Clube.svg/250px-Cianorte_Futebol_Clube.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6e/Cianorte_Futebol_Clube.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"São Luiz": {
+"chiesta": "Esporte Clube São Luiz",
+"voce": "Esporte Clube São Luiz",
+"file": "Esporte_Clube_São_Luiz_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/Esporte_Clube_S%C3%A3o_Luiz_logo.svg/250px-Esporte_Clube_S%C3%A3o_Luiz_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/00/Esporte_Clube_S%C3%A3o_Luiz_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rhyl 1879": {
+"chiesta": "C.P.D. Y Rhyl 1879",
+"voce": "C.P.D. Y Rhyl 1879",
+"file": "C.P.D._Y_Rhyl_1879_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/18/C.P.D._Y_Rhyl_1879_logo.png/250px-C.P.D._Y_Rhyl_1879_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/18/C.P.D._Y_Rhyl_1879_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Guilsfield": {
+"chiesta": "Guilsfield F.C.",
+"voce": "Guilsfield F.C.",
+"file": "Guilsfield_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7f/Guilsfield_F.C._logo.png/120px-Guilsfield_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7f/Guilsfield_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Mold Alexandra": {
+"chiesta": "Mold Alexandra F.C.",
+"voce": "Mold Alexandra F.C.",
+"file": "Mold_Alexandra.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/27/Mold_Alexandra.png/250px-Mold_Alexandra.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/27/Mold_Alexandra.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Denbigh Town": {
+"chiesta": "Denbigh Town F.C.",
+"voce": "Denbigh Town F.C.",
+"file": "Denbigh_Town_F.C.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Denbigh_Town_F.C.png/250px-Denbigh_Town_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/41/Denbigh_Town_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Brickfield Rangers": {
+"chiesta": "Brickfield Rangers F.C.",
+"voce": "Brickfield Rangers F.C.",
+"file": "Brickfield_Rangers_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/39/Brickfield_Rangers_FC_logo.png/250px-Brickfield_Rangers_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/39/Brickfield_Rangers_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Holyhead Hotspur": {
+"chiesta": "Holyhead Hotspur F.C.",
+"voce": "Holyhead Hotspur F.C.",
+"file": "Holyhead_Hotspur_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8c/Holyhead_Hotspur_F.C._logo.png/250px-Holyhead_Hotspur_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8c/Holyhead_Hotspur_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Penrhyncoch": {
+"chiesta": "Penrhyncoch F.C.",
+"voce": "Penrhyncoch F.C.",
+"file": "Penrhyncoch_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5d/Penrhyncoch_FC_logo.png/250px-Penrhyncoch_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/5d/Penrhyncoch_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Buckley Town": {
+"chiesta": "Buckley Town F.C.",
+"voce": "Buckley Town F.C.",
+"file": "Buckley_Town_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2c/Buckley_Town_F.C._logo.png/250px-Buckley_Town_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2c/Buckley_Town_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gresford Athletic": {
+"chiesta": "Gresford Athletic F.C.",
+"voce": "Gresford Athletic F.C.",
+"file": "Gresford_Athletic_FC_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/81/Gresford_Athletic_FC_logo.svg/250px-Gresford_Athletic_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/81/Gresford_Athletic_FC_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ruthin Town": {
+"chiesta": "Ruthin Town F.C.",
+"voce": "Ruthin Town F.C.",
+"file": "Ruthin_Town_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4f/Ruthin_Town_F.C._logo.png/120px-Ruthin_Town_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4f/Ruthin_Town_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bangor City 1876": {
+"chiesta": "Bangor 1876 F.C.",
+"voce": "Bangor City 1876 F.C.",
+"file": "Bangor_1876_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/Bangor_1876_FC_logo.png/120px-Bangor_1876_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f1/Bangor_1876_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Llanuwchllyn": {
+"chiesta": "CPD Llanuwchllyn",
+"voce": "Llanuwchllyn F.C.",
+"file": "Llanuwchllyn_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/Llanuwchllyn_FC_logo.png/120px-Llanuwchllyn_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/37/Llanuwchllyn_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Caerau (Ely)": {
+"chiesta": "Caerau (Ely) A.F.C.",
+"voce": "Caerau (Ely) A.F.C.",
+"file": "Caerau_(Ely)_A.F.C.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/19/Caerau_%28Ely%29_A.F.C.png/120px-Caerau_%28Ely%29_A.F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/19/Caerau_%28Ely%29_A.F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cardiff Draconians": {
+"chiesta": "Cardiff Draconians F.C.",
+"voce": "Cardiff Draconians F.C.",
+"file": "Cardiff_Draconians.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/ff/Cardiff_Draconians.jpg/250px-Cardiff_Draconians.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/ff/Cardiff_Draconians.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Llantwit Major": {
+"chiesta": "Llantwit Major F.C.",
+"voce": "Llantwit Major A.F.C.",
+"file": "Llantwit_Major_F.C.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0b/Llantwit_Major_F.C.svg/250px-Llantwit_Major_F.C.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/0b/Llantwit_Major_F.C.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Newport City": {
+"chiesta": "Newport City F.C.",
+"voce": "Newport City F.C.",
+"file": "Newport_City_F.C._logo.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7e/Newport_City_F.C._logo.jpg/250px-Newport_City_F.C._logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7e/Newport_City_F.C._logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Treowen Stars": {
+"chiesta": "Treowen Stars F.C.",
+"voce": "Treowen Stars F.C.",
+"file": "Treowen_Stars_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/Treowen_Stars_FC_logo.png/250px-Treowen_Stars_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2e/Treowen_Stars_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Trethomas Bluebirds": {
+"chiesta": "Trethomas Bluebirds F.C.",
+"voce": "Trethomas Bluebirds A.F.C.",
+"file": "Trethomas_Bluebirds_AFC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e7/Trethomas_Bluebirds_AFC_logo.png/250px-Trethomas_Bluebirds_AFC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e7/Trethomas_Bluebirds_AFC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Baglan Dragons": {
+"chiesta": "Baglan Dragons F.C.",
+"voce": "Baglan Dragons F.C.",
+"file": "Baglan_Dragons_new_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f8/Baglan_Dragons_new_logo.png/250px-Baglan_Dragons_new_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f8/Baglan_Dragons_new_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ynyshir Albions": {
+"chiesta": "Ynyshir Albions F.C.",
+"voce": "Ynyshir Albions F.C.",
+"file": "Ynyshir_Albions_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1d/Ynyshir_Albions_FC_logo.png/120px-Ynyshir_Albions_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/1d/Ynyshir_Albions_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Caerphilly Athletic": {
+"chiesta": "Caerphilly Athletic F.C.",
+"voce": "Caerphilly Athletic F.C.",
+"file": "Caerphilly_Athletic_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8a/Caerphilly_Athletic_F.C._logo.png/250px-Caerphilly_Athletic_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8a/Caerphilly_Athletic_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pontardawe Town": {
+"chiesta": "Pontardawe Town F.C.",
+"voce": "Pontardawe Town A.F.C.",
+"file": "Pontardawe_Town_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/Pontardawe_Town_FC_logo.png/120px-Pontardawe_Town_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dc/Pontardawe_Town_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pure Swansea": {
+"chiesta": "Pure Swansea F.C.",
+"voce": "Pure Swansea F.C.",
+"file": "Pure_Swansea_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/23/Pure_Swansea_F.C._logo.png/250px-Pure_Swansea_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/23/Pure_Swansea_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Newington": {
+"chiesta": "Newington F.C.",
+"voce": "Newington F.C.",
+"file": "Newington_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/66/Newington_F.C._logo.png/250px-Newington_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/66/Newington_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Annagh United": {
+"chiesta": "Annagh United F.C.",
+"voce": "Annagh United F.C.",
+"file": "Annagh_United_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/95/Annagh_United_F.C._logo.png/120px-Annagh_United_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/95/Annagh_United_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Queen's University": {
+"chiesta": "Queen's University Belfast A.F.C.",
+"voce": "Queen's University Belfast A.F.C.",
+"file": "Queen's_University_Belfast_arms.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Queen%27s_University_Belfast_arms.svg/250px-Queen%27s_University_Belfast_arms.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Queen%27s_University_Belfast_arms.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Harland & Wolff Welders": {
+"chiesta": "Harland & Wolff Welders F.C.",
+"voce": "Harland & Wolff Welders F.C.",
+"file": "Harland_&_Wolff_Welders_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Harland_%26_Wolff_Welders_F.C._logo.png/250px-Harland_%26_Wolff_Welders_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/1/13/Harland_%26_Wolff_Welders_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dundela": {
+"chiesta": "Dundela F.C.",
+"voce": "Dundela F.C.",
+"file": "Dundela_F.C.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c1/Dundela_F.C.png/120px-Dundela_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c1/Dundela_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Moyola Park": {
+"chiesta": "Moyola Park F.C.",
+"voce": "Moyola Park F.C.",
+"file": "Moyola_Park_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2d/Moyola_Park_FC_logo.png/250px-Moyola_Park_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2d/Moyola_Park_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rathfriland Rangers": {
+"chiesta": "Rathfriland Rangers F.C.",
+"voce": "Rathfriland Rangers F.C.",
+"file": "Rathfriland_Rangers_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Rathfriland_Rangers_FC.png/250px-Rathfriland_Rangers_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/49/Rathfriland_Rangers_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Strabane Athletic": {
+"chiesta": "Strabane Athletic F.C.",
+"voce": "Strabane Athletic F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Oriente Petrolero": {
+"chiesta": "Oriente Petrolero",
+"voce": "Oriente Petrolero",
+"file": "Oriente_Petrolero.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6e/Oriente_Petrolero.svg/250px-Oriente_Petrolero.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6e/Oriente_Petrolero.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Guabirá": {
+"chiesta": "Guabirá",
+"voce": "Club Deportivo Guabirá",
+"file": "Club_Deportivo_Guabirá.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/ba/Club_Deportivo_Guabir%C3%A1.svg/250px-Club_Deportivo_Guabir%C3%A1.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/ba/Club_Deportivo_Guabir%C3%A1.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Independiente Petrolero": {
+"chiesta": "Independiente Petrolero",
+"voce": "Club Independiente Petrolero",
+"file": "Escudo_Club_Independiente_Petrolero.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Escudo_Club_Independiente_Petrolero.png/250px-Escudo_Club_Independiente_Petrolero.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Escudo_Club_Independiente_Petrolero.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Blooming": {
+"chiesta": "Club Blooming",
+"voce": "Club Blooming",
+"file": "Club_Blooming.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Club_Blooming.svg/250px-Club_Blooming.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/cb/Club_Blooming.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Universitario de Vinto": {
+"chiesta": "F.C. Universitario de Vinto",
+"voce": "F.C. Universitario de Vinto",
+"file": "F.C._Universitario_de_Vinto.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/09/F.C._Universitario_de_Vinto.svg/250px-F.C._Universitario_de_Vinto.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/09/F.C._Universitario_de_Vinto.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Real Oruro": {
+"chiesta": "CDT Real Oruro",
+"voce": "CDT Real Oruro",
+"file": "CDT_Real_Oruro.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/69/CDT_Real_Oruro.svg/250px-CDT_Real_Oruro.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/69/CDT_Real_Oruro.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"San Antonio Bulo Bulo": {
+"chiesta": "Club San Antonio Bulo Bulo",
+"voce": "Club San Antonio Bulo Bulo",
+"file": null,
+"url": null,
+"orig": null
+},
+"Real Tomayapo": {
+"chiesta": "Real Tomayapo",
+"voce": "C.D. Real Tomayapo",
+"file": "C.D._Real_Tomayapo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a4/C.D._Real_Tomayapo.svg/250px-C.D._Real_Tomayapo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a4/C.D._Real_Tomayapo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"ABB": {
+"chiesta": "Academia del Balompié Boliviano",
+"voce": "Academia del Balompié Boliviano",
+"file": "Academia_del_Balompié_Boliviano.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/14/Academia_del_Balompi%C3%A9_Boliviano.svg/250px-Academia_del_Balompi%C3%A9_Boliviano.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/14/Academia_del_Balompi%C3%A9_Boliviano.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"GV San José": {
+"chiesta": "GV San José",
+"voce": "GV San José",
+"file": "Escudo_GV_Club_Deportivo_San_José_PNG.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Escudo_GV_Club_Deportivo_San_Jos%C3%A9_PNG.png/250px-Escudo_GV_Club_Deportivo_San_Jos%C3%A9_PNG.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Escudo_GV_Club_Deportivo_San_Jos%C3%A9_PNG.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Everton Viña del Mar": {
+"chiesta": "Everton de Viña del Mar",
+"voce": "Everton de Viña del Mar",
+"file": "Everton_de_Viña_del_Mar.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/08/Everton_de_Vi%C3%B1a_del_Mar.svg/250px-Everton_de_Vi%C3%B1a_del_Mar.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/08/Everton_de_Vi%C3%B1a_del_Mar.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Deportes Limache": {
+"chiesta": "Deportes Limache",
+"voce": "Deportes Limache",
+"file": "Deportes_Limache.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Deportes_Limache.svg/250px-Deportes_Limache.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/56/Deportes_Limache.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Deportes La Serena": {
+"chiesta": "Deportes La Serena",
+"voce": "Deportes La Serena",
+"file": "Deportes_La_Serena.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/de/Deportes_La_Serena.svg/250px-Deportes_La_Serena.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/de/Deportes_La_Serena.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Deportes Concepción": {
+"chiesta": "Deportes Concepción (Chile)",
+"voce": "Deportes Concepción (Chile)",
+"file": "Deportes_Concepción_(Chile).svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/34/Deportes_Concepci%C3%B3n_%28Chile%29.svg/250px-Deportes_Concepci%C3%B3n_%28Chile%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/34/Deportes_Concepci%C3%B3n_%28Chile%29.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Palestino": {
+"chiesta": "Club Deportivo Palestino",
+"voce": "Club Deportivo Palestino",
+"file": "Escudo_Oficial_Palestino.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Escudo_Oficial_Palestino.png/250px-Escudo_Oficial_Palestino.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Escudo_Oficial_Palestino.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Huachipato": {
+"chiesta": "C.D. Huachipato",
+"voce": "Huachipato FC",
+"file": "Huachipato_FC.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bf/Huachipato_FC.svg/250px-Huachipato_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/bf/Huachipato_FC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cobresal": {
+"chiesta": "Cobresal",
+"voce": "Cobresal",
+"file": "Cobresal_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c9/Cobresal_logo.svg/250px-Cobresal_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c9/Cobresal_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Unión La Calera": {
+"chiesta": "Unión La Calera",
+"voce": "Unión La Calera",
+"file": "Escudo_Union_La_Calera.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Escudo_Union_La_Calera.png/250px-Escudo_Union_La_Calera.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Escudo_Union_La_Calera.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Universidad de Concepción": {
+"chiesta": "Club Deportivo Universidad de Concepción",
+"voce": "C.D. Universidad de Concepción",
+"file": "C.D._Universidad_de_Concepción.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f7/C.D._Universidad_de_Concepci%C3%B3n.svg/250px-C.D._Universidad_de_Concepci%C3%B3n.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f7/C.D._Universidad_de_Concepci%C3%B3n.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Montevideo Wanderers": {
+"chiesta": "Montevideo Wanderers F.C.",
+"voce": "Montevideo Wanderers F.C.",
+"file": "Escudo_del_Montevideo_Wanderers_Futbol_Club.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Escudo_del_Montevideo_Wanderers_Futbol_Club.png/250px-Escudo_del_Montevideo_Wanderers_Futbol_Club.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Escudo_del_Montevideo_Wanderers_Futbol_Club.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Central Español": {
+"chiesta": "Central Español",
+"voce": "Central Español",
+"file": "Escudo_Central_Español_2020.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Escudo_Central_Espa%C3%B1ol_2020.png/250px-Escudo_Central_Espa%C3%B1ol_2020.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Escudo_Central_Espa%C3%B1ol_2020.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cerro": {
+"chiesta": "C.A. Cerro",
+"voce": "C.A. Cerro",
+"file": "C.A._Cerro.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/C.A._Cerro.svg/250px-C.A._Cerro.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/cd/C.A._Cerro.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Juventud": {
+"chiesta": "Juventud de Las Piedras",
+"voce": "Juventud de Las Piedras",
+"file": "Juventud_de_Las_Piedras.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Juventud_de_Las_Piedras.svg/250px-Juventud_de_Las_Piedras.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d9/Juventud_de_Las_Piedras.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Boston River": {
+"chiesta": "Boston River",
+"voce": "Boston River",
+"file": "Escudo_Boston_River_2019.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Escudo_Boston_River_2019.png/250px-Escudo_Boston_River_2019.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/d/da/Escudo_Boston_River_2019.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cerro Largo": {
+"chiesta": "Cerro Largo F.C.",
+"voce": "Cerro Largo F.C.",
+"file": "Cerro_Largo_2020.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Cerro_Largo_2020.png/250px-Cerro_Largo_2020.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Cerro_Largo_2020.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Progreso": {
+"chiesta": "C.A. Progreso",
+"voce": "C.A. Progreso",
+"file": "C.A._Progreso.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/33/C.A._Progreso.svg/250px-C.A._Progreso.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/33/C.A._Progreso.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Danubio": {
+"chiesta": "Danubio F.C.",
+"voce": "Danubio F.C.",
+"file": "Escudo_oficial_de_Danubio_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Escudo_oficial_de_Danubio_FC.png/250px-Escudo_oficial_de_Danubio_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/1/16/Escudo_oficial_de_Danubio_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sportivo Ameliano": {
+"chiesta": "Sportivo Ameliano",
+"voce": "Sportivo Ameliano",
+"file": "Sportivo_Ameliano.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Sportivo_Ameliano.svg/250px-Sportivo_Ameliano.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/49/Sportivo_Ameliano.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sportivo Luqueño": {
+"chiesta": "Sportivo Luqueño",
+"voce": "Sportivo Luqueño",
+"file": "Sportivo_Luqueño.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/40/Sportivo_Luque%C3%B1o.svg/250px-Sportivo_Luque%C3%B1o.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/40/Sportivo_Luque%C3%B1o.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rubio Ñu": {
+"chiesta": "Club Rubio Ñu",
+"voce": "Club Rubio Ñu",
+"file": "Club_Rubio_Ñu.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/68/Club_Rubio_%C3%91u.svg/250px-Club_Rubio_%C3%91u.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/68/Club_Rubio_%C3%91u.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sportivo San Lorenzo": {
+"chiesta": "Sportivo San Lorenzo",
+"voce": "Club Sportivo San Lorenzo",
+"file": "Club_Sportivo_San_Lorenzo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7e/Club_Sportivo_San_Lorenzo.svg/250px-Club_Sportivo_San_Lorenzo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7e/Club_Sportivo_San_Lorenzo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Egersund": {
+"chiesta": "Egersunds IK",
+"voce": "Egersunds IK",
+"file": "Egersunds_IK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Egersunds_IK_logo.svg/250px-Egersunds_IK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/41/Egersunds_IK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Hødd": {
+"chiesta": "IL Hødd",
+"voce": "IL Hødd",
+"file": "IL_Hodd_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b2/IL_Hodd_logo.svg/250px-IL_Hodd_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b2/IL_Hodd_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Strømmen": {
+"chiesta": "Strømmen IF",
+"voce": "Strømmen IF",
+"file": "Strommen_IF_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/da/Strommen_IF_logo.svg/250px-Strommen_IF_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/da/Strommen_IF_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Moss": {
+"chiesta": "Moss FK",
+"voce": "Moss FK",
+"file": "Moss_FK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/06/Moss_FK_logo.svg/250px-Moss_FK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/06/Moss_FK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Åsane": {
+"chiesta": "Åsane Fotball",
+"voce": "Åsane Fotball",
+"file": "Asane_Fotball_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Asane_Fotball_logo.svg/250px-Asane_Fotball_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Asane_Fotball_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Raufoss": {
+"chiesta": "Raufoss IL",
+"voce": "Raufoss IL",
+"file": "Raufoss_IL_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d5/Raufoss_IL_logo.svg/250px-Raufoss_IL_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d5/Raufoss_IL_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Bjarg": {
+"chiesta": "IL Bjarg",
+"voce": "IL Bjarg",
+"file": "IL_Bjarg_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/IL_Bjarg_logo.png/120px-IL_Bjarg_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/87/IL_Bjarg_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Brattvåg": {
+"chiesta": "Brattvåg IL",
+"voce": "Brattvåg IL",
+"file": "Brattvåg_IL_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/Brattv%C3%A5g_IL_Logo.png/120px-Brattv%C3%A5g_IL_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dc/Brattv%C3%A5g_IL_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sotra": {
+"chiesta": "Sotra SK",
+"voce": "Sotra SK",
+"file": "Sotra_SK_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/90/Sotra_SK_logo.png/250px-Sotra_SK_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/90/Sotra_SK_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Notodden": {
+"chiesta": "Notodden FK",
+"voce": "Notodden FK",
+"file": "Notodden_FK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/39/Notodden_FK_logo.svg/250px-Notodden_FK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/39/Notodden_FK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Træff": {
+"chiesta": "SK Træff",
+"voce": "SK Træff",
+"file": "SK_Træff.gif",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d8/SK_Tr%C3%A6ff.gif/250px-SK_Tr%C3%A6ff.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d8/SK_Tr%C3%A6ff.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kvik Halden": {
+"chiesta": "Kvik Halden FK",
+"voce": "Kvik Halden FK",
+"file": "Kvik_Halden_FK.gif",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d4/Kvik_Halden_FK.gif/250px-Kvik_Halden_FK.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d4/Kvik_Halden_FK.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Arendal": {
+"chiesta": "Arendal Fotball",
+"voce": "Arendal Fotball",
+"file": "Arendal_Fotball_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/aa/Arendal_Fotball_logo.svg/250px-Arendal_Fotball_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/aa/Arendal_Fotball_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pors": {
+"chiesta": "Pors Fotball",
+"voce": "Pors Fotball",
+"file": "Pors_Fotball_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c6/Pors_Fotball_logo.png/250px-Pors_Fotball_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c6/Pors_Fotball_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sandviken": {
+"chiesta": "IL Sandviken",
+"voce": "IL Sandviken",
+"file": "IL_Sandviken_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ab/IL_Sandviken_logo.svg/250px-IL_Sandviken_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/ab/IL_Sandviken_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lysekloster": {
+"chiesta": "Lysekloster IL",
+"voce": "Lysekloster IL",
+"file": "Lysekloster_IL.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5d/Lysekloster_IL.png/250px-Lysekloster_IL.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/5d/Lysekloster_IL.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Eik Tønsberg": {
+"chiesta": "Eik Tønsberg",
+"voce": "FK Eik Tønsberg",
+"file": "FK_Eik_Tønsberg_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/FK_Eik_T%C3%B8nsberg_logo.png/120px-FK_Eik_T%C3%B8nsberg_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/85/FK_Eik_T%C3%B8nsberg_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vidar": {
+"chiesta": "FK Vidar",
+"voce": "FK Vidar",
+"file": "FKVidar.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/24/FKVidar.png/120px-FKVidar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/24/FKVidar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Eidsvold Turn": {
+"chiesta": "Eidsvold TF",
+"voce": "Eidsvold TF",
+"file": "Eidsvold_TF.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Eidsvold_TF.png/120px-Eidsvold_TF.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/45/Eidsvold_TF.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Kjelsås": {
+"chiesta": "Kjelsås Fotball",
+"voce": "Kjelsås Fotball",
+"file": "Kjelsas_Fotball_Logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5b/Kjelsas_Fotball_Logo.png/120px-Kjelsas_Fotball_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/5b/Kjelsas_Fotball_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Levanger": {
+"chiesta": "Levanger FK",
+"voce": "Levanger FK",
+"file": "Levanger_FK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Levanger_FK_logo.svg/250px-Levanger_FK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/eb/Levanger_FK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Grorud": {
+"chiesta": "Grorud IL",
+"voce": "Grorud IL",
+"file": "Grorud_IL_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/64/Grorud_IL_logo.svg/250px-Grorud_IL_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/64/Grorud_IL_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lørenskog": {
+"chiesta": "Lørenskog IF",
+"voce": "Lørenskog IF",
+"file": "Lørenskog.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f8/L%C3%B8renskog.png/120px-L%C3%B8renskog.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f8/L%C3%B8renskog.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Stjørdals-Blink": {
+"chiesta": "IL Stjørdals-Blink",
+"voce": "IL Stjørdals-Blink",
+"file": "Stjørdals-Blink.gif",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/01/Stj%C3%B8rdals-Blink.gif/250px-Stj%C3%B8rdals-Blink.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/01/Stj%C3%B8rdals-Blink.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tromsdalen": {
+"chiesta": "Tromsdalen UIL",
+"voce": "Tromsdalen UIL",
+"file": "Tromsdalen_UIL_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/46/Tromsdalen_UIL_logo.svg/250px-Tromsdalen_UIL_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/46/Tromsdalen_UIL_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Junkeren": {
+"chiesta": "IK Junkeren",
+"voce": "IK Junkeren",
+"file": "IK_Junkeren.gif",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/IK_Junkeren.gif/120px-IK_Junkeren.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/85/IK_Junkeren.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rana": {
+"chiesta": "Rana FK",
+"voce": "Rana FK",
+"file": "Rana_FK_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c6/Rana_FK_logo.png/250px-Rana_FK_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c6/Rana_FK_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Skeid": {
+"chiesta": "Skeid Fotball",
+"voce": "Skeid Fotball",
+"file": "Skeid_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/54/Skeid_logo.svg/250px-Skeid_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/54/Skeid_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Follo": {
+"chiesta": "Follo FK",
+"voce": "Follo FK",
+"file": "Follo_FK.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Follo_FK.svg/250px-Follo_FK.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Follo_FK.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ullensaker/Kisa": {
+"chiesta": "Ullensaker/Kisa IL",
+"voce": "Ullensaker/Kisa IL",
+"file": "Ull-Kisa_IL_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4f/Ull-Kisa_IL_logo.svg/250px-Ull-Kisa_IL_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4f/Ull-Kisa_IL_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Trygg/Lade": {
+"chiesta": "SK Trygg/Lade",
+"voce": "SK Trygg/Lade",
+"file": "SK_Trygg-Lade.gif",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fb/SK_Trygg-Lade.gif/120px-SK_Trygg-Lade.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/fb/SK_Trygg-Lade.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Aparecidense": {
+"chiesta": "Associação Atlética Aparecidense",
+"voce": "Associação Atlética Aparecidense",
+"file": "Associação_Atlética_Aparecidense.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e1/Associa%C3%A7%C3%A3o_Atl%C3%A9tica_Aparecidense.svg/250px-Associa%C3%A7%C3%A3o_Atl%C3%A9tica_Aparecidense.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e1/Associa%C3%A7%C3%A3o_Atl%C3%A9tica_Aparecidense.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Manaus": {
+"chiesta": "Manaus Futebol Clube",
+"voce": "Manaus Futebol Clube",
+"file": "Manaus_Futebol_Clube.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/51/Manaus_Futebol_Clube.svg/250px-Manaus_Futebol_Clube.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/51/Manaus_Futebol_Clube.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Altos": {
+"chiesta": "Associação Atlética de Altos",
+"voce": "Associação Atlética de Altos",
+"file": "Associação_Atlética_de_Altos.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/53/Associa%C3%A7%C3%A3o_Atl%C3%A9tica_de_Altos.svg/250px-Associa%C3%A7%C3%A3o_Atl%C3%A9tica_de_Altos.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/5/53/Associa%C3%A7%C3%A3o_Atl%C3%A9tica_de_Altos.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Pouso Alegre": {
+"chiesta": "Pouso Alegre Futebol Clube",
+"voce": "Pouso Alegre Futebol Clube",
+"file": "Pouso_Alegre_Futebol_Clube.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3f/Pouso_Alegre_Futebol_Clube.svg/250px-Pouso_Alegre_Futebol_Clube.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3f/Pouso_Alegre_Futebol_Clube.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Retrô": {
+"chiesta": "Retrô Futebol Clube Brasil",
+"voce": "Retrô Futebol Clube Brasil",
+"file": "Retrô_Futebol_Clube_Brasil.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b8/Retr%C3%B4_Futebol_Clube_Brasil.svg/250px-Retr%C3%B4_Futebol_Clube_Brasil.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b8/Retr%C3%B4_Futebol_Clube_Brasil.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Løv-Ham": {
+"chiesta": "Løv-Ham F.C.",
+"voce": "Løv-Ham F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Mandalskameratene": {
+"chiesta": "Mandalskameratene F.C.",
+"voce": "Mandalskameratene F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Tønsberg": {
+"chiesta": "Tønsberg F.C.",
+"voce": "Tønsberg F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Alta": {
+"chiesta": "Alta IF",
+"voce": "Alta IF",
+"file": "AltaIF.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/AltaIF.svg/250px-AltaIF.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/e/e0/AltaIF.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sparta Sarpsborg": {
+"chiesta": "Sparta Sarpsborg F.C.",
+"voce": "Sparta Sarpsborg F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Manglerud Star": {
+"chiesta": "Manglerud Star F.C.",
+"voce": "Manglerud Star F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Sarpsborg Sparta": {
+"chiesta": "Sarpsborg Sparta F.C.",
+"voce": "Sarpsborg Sparta F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Nybergsund": {
+"chiesta": "Nybergsund F.C.",
+"voce": "Nybergsund F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Stavanger": {
+"chiesta": "Stavanger F.C.",
+"voce": "Stavanger F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Asker": {
+"chiesta": "Asker Fotball",
+"voce": "Asker Fotball",
+"file": "Asker_SK_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/Asker_SK_logo.svg/250px-Asker_SK_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/32/Asker_SK_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Randaberg": {
+"chiesta": "Randaberg F.C.",
+"voce": "Randaberg F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Bærum": {
+"chiesta": "Bærum F.C.",
+"voce": "Bærum F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Vard Haugesund": {
+"chiesta": "SK Vard Haugesund",
+"voce": "SK Vard Haugesund",
+"file": "SK_Vard_Haugesund_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8c/SK_Vard_Haugesund_logo.svg/250px-SK_Vard_Haugesund_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8c/SK_Vard_Haugesund_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Elverum": {
+"chiesta": "Elverum F.C.",
+"voce": "Elverum F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Nest-Sotra": {
+"chiesta": "Nest-Sotra F.C.",
+"voce": "Nest-Sotra F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Florø": {
+"chiesta": "Florø F.C.",
+"voce": "Florø F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Øygarden": {
+"chiesta": "Øygarden F.C.",
+"voce": "Øygarden F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Brann 2": {
+"chiesta": "Brann 2 F.C.",
+"voce": "Brann 2 F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Fløy": {
+"chiesta": "Flekkerøy IL",
+"voce": "Flekkerøy IL",
+"file": "Flekkerøy_IL.gif",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e3/Flekker%C3%B8y_IL.gif/250px-Flekker%C3%B8y_IL.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e3/Flekker%C3%B8y_IL.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Viking 2": {
+"chiesta": "Viking 2 F.C.",
+"voce": "Viking 2 F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Ørn Horten": {
+"chiesta": "Ørn Horten",
+"voce": "FK Ørn Horten",
+"file": "Ørn_Horten.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4c/%C3%98rn_Horten.png/250px-%C3%98rn_Horten.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4c/%C3%98rn_Horten.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Strindheim": {
+"chiesta": "Strindheim IL",
+"voce": "Strindheim IL",
+"file": "Strindheim_IL_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e7/Strindheim_IL_logo.png/120px-Strindheim_IL_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e7/Strindheim_IL_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Gjøvik-Lyn": {
+"chiesta": "FK Gjøvik-Lyn",
+"voce": "SK Gjøvik-Lyn",
+"file": "Gjøvik-Lyn.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/05/Gj%C3%B8vik-Lyn.png/250px-Gj%C3%B8vik-Lyn.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/05/Gj%C3%B8vik-Lyn.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vålerenga 2": {
+"chiesta": "Vålerenga 2 F.C.",
+"voce": "Vålerenga 2 F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"La Paz": {
+"chiesta": "La Paz F.C.",
+"voce": "La Paz F.C.",
+"file": "Lapazfc.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/Lapazfc.png/250px-Lapazfc.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/dc/Lapazfc.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Jorge Wilstermann": {
+"chiesta": "Club Jorge Wilstermann",
+"voce": "C.D. Jorge Wilstermann",
+"file": "Club_Jorge_Wilstermann.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Club_Jorge_Wilstermann.svg/250px-Club_Jorge_Wilstermann.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Club_Jorge_Wilstermann.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"San José": {
+"chiesta": "Club San José",
+"voce": "Club San José",
+"file": null,
+"url": null,
+"orig": null
+},
+"Destroyers": {
+"chiesta": "Club Destroyers",
+"voce": "Club Destroyers",
+"file": "Club_Destroyers.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/Club_Destroyers.png/250px-Club_Destroyers.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9e/Club_Destroyers.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Universitario de Sucre": {
+"chiesta": "Universitario de Sucre",
+"voce": "Universitario de Sucre",
+"file": "Escudo_Universitario_Sucre.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Escudo_Universitario_Sucre.png/250px-Escudo_Universitario_Sucre.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Escudo_Universitario_Sucre.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Real Mamoré": {
+"chiesta": "Real Mamoré F.C.",
+"voce": "Real Mamoré F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Royal Pari": {
+"chiesta": "Royal Pari F.C.",
+"voce": "Royal Pari F.C.",
+"file": "Royal_Pari_F.C.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/Royal_Pari_F.C.svg/250px-Royal_Pari_F.C.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/2e/Royal_Pari_F.C.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sport Boys": {
+"chiesta": "Sport Boys F.C.",
+"voce": "Sport Boys F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Atlético Palmaflor": {
+"chiesta": "Atlético Palmaflor F.C.",
+"voce": "Atlético Palmaflor F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Real Santa Cruz": {
+"chiesta": "Real Santa Cruz",
+"voce": "Real Santa Cruz",
+"file": "Club_Real_Santa_Cruz.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Club_Real_Santa_Cruz.svg/250px-Club_Real_Santa_Cruz.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Club_Real_Santa_Cruz.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Libertad Gran Mamoré": {
+"chiesta": "Libertad Gran Mamoré F.C.",
+"voce": "Libertad Gran Mamoré F.C.",
+"file": "Libertad_Gran_Mamoré_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b4/Libertad_Gran_Mamor%C3%A9_FC.png/120px-Libertad_Gran_Mamor%C3%A9_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/b4/Libertad_Gran_Mamor%C3%A9_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Vaca Díez": {
+"chiesta": "Vaca Díez F.C.",
+"voce": "Vaca Díez F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Palmaflor del Trópico": {
+"chiesta": "Palmaflor del Trópico F.C.",
+"voce": "Palmaflor del Trópico F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Unión Española": {
+"chiesta": "Unión Española",
+"voce": "Unión Española",
+"file": "Unión_Española_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/93/Uni%C3%B3n_Espa%C3%B1ola_logo.png/250px-Uni%C3%B3n_Espa%C3%B1ola_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/93/Uni%C3%B3n_Espa%C3%B1ola_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Santiago Wanderers": {
+"chiesta": "Santiago Wanderers",
+"voce": "Santiago Wanderers",
+"file": "Santiago_Wanderers_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3f/Santiago_Wanderers_logo.png/120px-Santiago_Wanderers_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3f/Santiago_Wanderers_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Unión San Felipe": {
+"chiesta": "Unión San Felipe",
+"voce": "Unión San Felipe",
+"file": "Unión_San_Felipe_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9c/Uni%C3%B3n_San_Felipe_logo.png/120px-Uni%C3%B3n_San_Felipe_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/9c/Uni%C3%B3n_San_Felipe_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cobreloa": {
+"chiesta": "Cobreloa",
+"voce": "Cobreloa",
+"file": "Escudo_cobreloa.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Escudo_cobreloa.svg/250px-Escudo_cobreloa.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/6/64/Escudo_cobreloa.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Santiago Morning": {
+"chiesta": "Santiago Morning",
+"voce": "Santiago Morning",
+"file": "Santiago_morning.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/10/Santiago_morning.png/120px-Santiago_morning.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/10/Santiago_morning.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"San Luis de Quillota": {
+"chiesta": "San Luis de Quillota",
+"voce": "San Luis de Quillota",
+"file": "LOGO_SAN_LUIS_DE_QUILLOTA_OFICIAL.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/LOGO_SAN_LUIS_DE_QUILLOTA_OFICIAL.png/250px-LOGO_SAN_LUIS_DE_QUILLOTA_OFICIAL.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LOGO_SAN_LUIS_DE_QUILLOTA_OFICIAL.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Deportes Iquique": {
+"chiesta": "Deportes Iquique",
+"voce": "Deportes Iquique",
+"file": "Deportes_Iquique.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/07/Deportes_Iquique.png/250px-Deportes_Iquique.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/07/Deportes_Iquique.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rangers de Talca": {
+"chiesta": "Rangers de Talca",
+"voce": "Rangers de Talca",
+"file": "Rangers_de_Talca_-_Escudo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Rangers_de_Talca_-_Escudo.svg/250px-Rangers_de_Talca_-_Escudo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Rangers_de_Talca_-_Escudo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Deportes Antofagasta": {
+"chiesta": "Deportes Antofagasta",
+"voce": "Deportes Antofagasta",
+"file": "DeportesAntofagasta.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cf/DeportesAntofagasta.png/120px-DeportesAntofagasta.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/cf/DeportesAntofagasta.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Curicó Unido": {
+"chiesta": "Curicó Unido",
+"voce": "Curicó Unido",
+"file": "Curicó_Unido_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/Curic%C3%B3_Unido_logo.png/120px-Curic%C3%B3_Unido_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/00/Curic%C3%B3_Unido_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Deportes Temuco": {
+"chiesta": "Deportes Temuco",
+"voce": "Deportes Temuco",
+"file": "Deportes_Temuco.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d4/Deportes_Temuco.jpg/250px-Deportes_Temuco.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/d/d4/Deportes_Temuco.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Deportes Melipilla": {
+"chiesta": "Deportes Melipilla F.C.",
+"voce": "Deportes Melipilla F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Deportes Copiapó": {
+"chiesta": "Deportes Copiapó",
+"voce": "Deportes Copiapó",
+"file": "Deportes_Copiapó.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7f/Deportes_Copiap%C3%B3.png/250px-Deportes_Copiap%C3%B3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/7/7f/Deportes_Copiap%C3%B3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Magallanes": {
+"chiesta": "Deportes Magallanes",
+"voce": "Deportes Magallanes",
+"file": "CDMagallanes.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/CDMagallanes.png/120px-CDMagallanes.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a7/CDMagallanes.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rampla Juniors": {
+"chiesta": "Rampla Juniors",
+"voce": "Rampla Juniors",
+"file": "Rampla_juniors_fc_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/20/Rampla_juniors_fc_logo.png/250px-Rampla_juniors_fc_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/20/Rampla_juniors_fc_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"River Plate Montevideo": {
+"chiesta": "Club Atlético River Plate (Montevideo)",
+"voce": "Club Atlético River Plate (Montevideo)",
+"file": "Club_Atletico_River_Plate.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Club_Atletico_River_Plate.svg/250px-Club_Atletico_River_Plate.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/2/20/Club_Atletico_River_Plate.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Fénix": {
+"chiesta": "Centro Atlético Fénix",
+"voce": "Centro Atlético Fénix",
+"file": "Centro_Atlético_Fénix_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/Centro_Atl%C3%A9tico_F%C3%A9nix_logo.svg/250px-Centro_Atl%C3%A9tico_F%C3%A9nix_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/0/00/Centro_Atl%C3%A9tico_F%C3%A9nix_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"El Tanque Sisley": {
+"chiesta": "El Tanque Sisley",
+"voce": "El Tanque Sisley",
+"file": "Escudo_CCyD_El_Tanque_Sisley.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Escudo_CCyD_El_Tanque_Sisley.png/250px-Escudo_CCyD_El_Tanque_Sisley.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Escudo_CCyD_El_Tanque_Sisley.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sud América": {
+"chiesta": "Sud América",
+"voce": "Sud América",
+"file": "Escudo_actual_IASA.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Escudo_actual_IASA.png/120px-Escudo_actual_IASA.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Escudo_actual_IASA.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Plaza Colonia": {
+"chiesta": "Plaza Colonia",
+"voce": "Club Plaza Colonia de Deportes",
+"file": "Nuevo_escudo_Club_Plaza_Colonia_de_Deportes.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Nuevo_escudo_Club_Plaza_Colonia_de_Deportes.png/250px-Nuevo_escudo_Club_Plaza_Colonia_de_Deportes.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/2/26/Nuevo_escudo_Club_Plaza_Colonia_de_Deportes.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Rentistas": {
+"chiesta": "C.A. Rentistas",
+"voce": "C.A. Rentistas",
+"file": "C.A._Rentistas.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/ca/C.A._Rentistas.svg/250px-C.A._Rentistas.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/ca/C.A._Rentistas.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cerrito": {
+"chiesta": "Sportivo Cerrito",
+"voce": "Sportivo Cerrito",
+"file": null,
+"url": null,
+"orig": null
+},
+"Villa Española": {
+"chiesta": "C.S.D. Villa Española",
+"voce": "C.S.D. Villa Española",
+"file": "Club_Social_y_Deportivo_Villa_Española_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Club_Social_y_Deportivo_Villa_Espa%C3%B1ola_logo.png/250px-Club_Social_y_Deportivo_Villa_Espa%C3%B1ola_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/49/Club_Social_y_Deportivo_Villa_Espa%C3%B1ola_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"La Luz": {
+"chiesta": "La Luz F.C.",
+"voce": "La Luz F.C.",
+"file": "Escudo_La_Luz_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Escudo_La_Luz_FC.png/250px-Escudo_La_Luz_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Escudo_La_Luz_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Miramar Misiones": {
+"chiesta": "Miramar Misiones",
+"voce": "Miramar Misiones",
+"file": "CS_Miramar_Misiones.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f0/CS_Miramar_Misiones.png/250px-CS_Miramar_Misiones.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/f/f0/CS_Miramar_Misiones.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tacuary": {
+"chiesta": "Tacuary",
+"voce": "Tacuary",
+"file": "Tacuary_-_FBC_-_1923.png",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tacuary_-_FBC_-_1923.png/250px-Tacuary_-_FBC_-_1923.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Tacuary_-_FBC_-_1923.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"12 de Octubre": {
+"chiesta": "12 de Octubre Football Club",
+"voce": "12 de Octubre Football Club",
+"file": "12_de_Octubre_FC.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3d/12_de_Octubre_FC.svg/250px-12_de_Octubre_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/3/3d/12_de_Octubre_FC.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"3 de Febrero": {
+"chiesta": "Club Atlético 3 de Febrero",
+"voce": "Club Atlético 3 de Febrero",
+"file": "Club_3_Febrero.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a1/Club_3_Febrero.png/250px-Club_3_Febrero.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a1/Club_3_Febrero.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Fernando de la Mora": {
+"chiesta": "Fernando de la Mora F.C.",
+"voce": "Fernando de la Mora F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Sol de América": {
+"chiesta": "Club Sol de América",
+"voce": "Club Sol de América",
+"file": "Sol_de_America_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/11/Sol_de_America_logo.svg/250px-Sol_de_America_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/11/Sol_de_America_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sport Colombia": {
+"chiesta": "Sport Colombia F.C.",
+"voce": "Sport Colombia F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Independiente Campo Grande": {
+"chiesta": "Independiente Campo Grande F.C.",
+"voce": "Independiente Campo Grande F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"General Caballero": {
+"chiesta": "General Caballero F.C.",
+"voce": "General Caballero F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Cerro Porteño PF": {
+"chiesta": "Cerro Porteño PF F.C.",
+"voce": "Cerro Porteño PF F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Sportivo Carapeguá": {
+"chiesta": "Sportivo Carapeguá F.C.",
+"voce": "Sportivo Carapeguá F.C.",
+"file": null,
+"url": null,
+"orig": null
+},
+"Deportivo Capiatá": {
+"chiesta": "Deportivo Capiatá",
+"voce": "Club Deportivo Capiatá",
+"file": null,
+"url": null,
+"orig": null
+},
+"General Díaz": {
+"chiesta": "General Díaz",
+"voce": "General Díaz",
+"file": "General_Díaz_-_Asunción.jpg",
+"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/General_D%C3%ADaz_-_Asunci%C3%B3n.jpg/250px-General_D%C3%ADaz_-_Asunci%C3%B3n.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/commons/8/8f/General_D%C3%ADaz_-_Asunci%C3%B3n.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Deportivo Santaní": {
+"chiesta": "Deportivo Santaní",
+"voce": "Deportivo Santaní",
+"file": "Deportivo_Santaní.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8c/Deportivo_Santan%C3%AD.svg/250px-Deportivo_Santan%C3%AD.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/8c/Deportivo_Santan%C3%AD.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"River Plate Asunción": {
+"chiesta": "River Plate (Asunción)",
+"voce": "River Plate (Asunción)",
+"file": null,
+"url": null,
+"orig": null
+},
+"Guaireña": {
+"chiesta": "Guaireña F.C.",
+"voce": "Guaireña F.C.",
+"file": "Guaireña_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/60/Guaire%C3%B1a_F.C._logo.png/250px-Guaire%C3%B1a_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/60/Guaire%C3%B1a_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"General Caballero JLM": {
+"chiesta": "General Caballero Sport Club",
+"voce": "General Caballero Sport Club",
+"file": "Generalcaballeroclub.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/93/Generalcaballeroclub.png/250px-Generalcaballeroclub.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/93/Generalcaballeroclub.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Resistencia": {
+"chiesta": "Resistencia S.C.",
+"voce": "Resistencia S.C.",
+"file": "Resistencia_SC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/44/Resistencia_SC.png/250px-Resistencia_SC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/44/Resistencia_SC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tembetary": {
+"chiesta": "Atlético Tembetary",
+"voce": "Atlético Tembetary",
+"file": null,
+"url": null,
+"orig": null
+},
+"Flint Mountain": {
+"chiesta": "Flint Mountain F.C.",
+"voce": "FC Mountain",
+"file": "FC_Mountain_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4b/FC_Mountain_logo.png/120px-FC_Mountain_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/4b/FC_Mountain_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Llay Welfare": {
+"chiesta": "Llay Welfare F.C.",
+"voce": "Llay Welfare F.C.",
+"file": "Llay_Welfare_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/84/Llay_Welfare_FC_logo.png/250px-Llay_Welfare_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/84/Llay_Welfare_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Cwmbran Celtic": {
+"chiesta": "Cwmbran Celtic F.C.",
+"voce": "Cwmbran Celtic F.C.",
+"file": "Cwmbran_Celtic_F.C.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/28/Cwmbran_Celtic_F.C.png/250px-Cwmbran_Celtic_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/2/28/Cwmbran_Celtic_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Penrhiwceiber Rangers": {
+"chiesta": "Penrhiwceiber Rangers F.C.",
+"voce": "Penrhiwceiber Rangers F.C.",
+"file": "Penrhiwceiber_Rangers_FC_logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/89/Penrhiwceiber_Rangers_FC_logo.png/250px-Penrhiwceiber_Rangers_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/89/Penrhiwceiber_Rangers_FC_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Goytre United": {
+"chiesta": "Goytre United F.C.",
+"voce": "Goytre United F.C.",
+"file": "Goytre_United_F.C.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/92/Goytre_United_F.C.png/120px-Goytre_United_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/9/92/Goytre_United_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Taff's Well": {
+"chiesta": "Taff's Well A.F.C.",
+"voce": "Taffs Well A.F.C.",
+"file": "Taff's_Well_A.F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/89/Taff%27s_Well_A.F.C._logo.png/120px-Taff%27s_Well_A.F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/8/89/Taff%27s_Well_A.F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Ballyclare Comrades": {
+"chiesta": "Ballyclare Comrades F.C.",
+"voce": "Ballyclare Comrades F.C.",
+"file": "Ballyclare_Comrades.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a4/Ballyclare_Comrades.png/250px-Ballyclare_Comrades.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/a4/Ballyclare_Comrades.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Dergview": {
+"chiesta": "Dergview F.C.",
+"voce": "Dergview F.C.",
+"file": "Dergview.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Dergview.png/250px-Dergview.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/49/Dergview.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Knockbreda": {
+"chiesta": "Knockbreda F.C.",
+"voce": "Knockbreda F.C.",
+"file": "Knockbreda_F.C.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6a/Knockbreda_F.C.png/250px-Knockbreda_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/6/6a/Knockbreda_F.C.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"PSNI": {
+"chiesta": "PSNI F.C.",
+"voce": "PSNI F.C.",
+"file": "PSNI_football_club.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c3/PSNI_football_club.png/120px-PSNI_football_club.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/c/c3/PSNI_football_club.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Tobermore United": {
+"chiesta": "Tobermore United F.C.",
+"voce": "Tobermore United F.C.",
+"file": "Tobermore_United_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/42/Tobermore_United_F.C._logo.png/120px-Tobermore_United_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/4/42/Tobermore_United_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Banbridge Town": {
+"chiesta": "Banbridge Town F.C.",
+"voce": "Banbridge Town F.C.",
+"file": "Banbridge_Town.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/19/Banbridge_Town.png/120px-Banbridge_Town.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/1/19/Banbridge_Town.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Portstewart": {
+"chiesta": "Portstewart F.C.",
+"voce": "Portstewart F.C.",
+"file": "Portstewart_FC.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e7/Portstewart_FC.png/250px-Portstewart_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/e/e7/Portstewart_FC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Lisburn Rangers": {
+"chiesta": "Lisburn Rangers F.C.",
+"voce": "Lisburn Rangers F.C.",
+"file": "Lisburn_Rangers_F.C._logo.png",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bb/Lisburn_Rangers_F.C._logo.png/250px-Lisburn_Rangers_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/b/bb/Lisburn_Rangers_F.C._logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
+},
+"Sandvikens IF": {
+"chiesta": "IL Sandviken",
+"voce": "IL Sandviken",
+"file": "IL_Sandviken_logo.svg",
+"url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ab/IL_Sandviken_logo.svg/250px-IL_Sandviken_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"orig": "https://upload.wikimedia.org/wikipedia/en/a/ab/IL_Sandviken_logo.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"
 }
 }

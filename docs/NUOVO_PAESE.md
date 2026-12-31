@@ -69,6 +69,34 @@ node src/build.js
 - **Rose**: finché in `rosa.js` manca la voce `QUOTE` del paese le squadre ricevono giocatori italiani e `rosa_test.js` fallisce apposta. Il paese non va pubblicato prima.
 - **Una prova che fallisce dopo aver aggiunto un paese** può essere fragile da prima: i sorteggi cambiano e con loro la partita di prova. Riprovarla su main con altri semi prima di cercare il difetto nei dati nuovi (successo con `supplementari_test.js`, poi corretta).
 
+## Sudamerica e serie inferiori (Brasile, Galles, Irlanda del Nord, Norvegia): scelte, stime, semplificazioni
+- **Livelli ClubElo** (30 dicembre 2026): Bolivia 1465 e Uruguay 1547 (tutte le squadre), Cile e Paraguay dalle prime 7 e 8 (`ELO_CIMA`). Interni: 47, 56, 60, 58.
+- **Livelli stimati**: Série C 1490 (ClubElo segue due club; la misura sulle squadre salite e scese dà lo stesso divario, 11), Série D 1320 (nessuna fonte).
+- **Divari misurati** (`DIVARI` in `ratings.js`): Norvegia 1ª-2ª 16 e 2ª-3ª 13,5; Irlanda del Nord 18; Galles 18,5. Misurati con `gapPair` sulle squadre che hanno cambiato serie nel 2023-2026 e poi fissati: ricalcolati a ogni giro crescono con le ampiezze.
+- **Série D**: 96 squadre in 16 gironi nella realtà. Qui le 16 degli ottavi più le quattro migliori dei sedicesimi 2026, con i risultati di gironi ed eliminazione diretta. 38 giornate, come la C (vere: 19 più la fase finale).
+- **Formule**: `poule` per Bolivia, Cile, Uruguay (vere 30, 30, 37), `tregiri` per il Paraguay (vere 44). Niente Apertura e Clausura: classifica annuale. Retrocessioni: Bolivia 1 e spareggio, Cile 2, Uruguay 3, Paraguay 2.
+- **Galles B 2026-27**: classifica non trovata. Partecipanti veri (Wikipedia), risultati 2025-26; per otto squadre appena arrivate poche partite **stimate**. Dispersione dei punti fissata a 12,5.
+- **Terza norvegese**: i gironi cambiano ogni anno; nel gioco le retrocesse vanno in quello con più posto. Fuori le squadre B.
+- **Blasone** (`SCALA` in `blasone.js`): dove le serie basse sono note solo da pochi anni, chi manca vale poco meno della serie più bassa nota quell'anno, mai più della più alta in cui si è visto; le decadute non superano di 12 punti il livello della loro serie.
+- **Coppe**: posti in Libertadores e Sudamericana come prima, ora dalla classifica. Coppa nordirlandese a 32. Al quarto turno della Copa do Brasil entrano club della Série C.
+- **Carriere già iniziate**: `aggiornaPaesi` in `world.js` aggiunge le serie nuove a un paese che c'era già, senza doppioni.
+- Storico: mancano Bolivia 2012-2017, Cile 2005-2009 e 2013-2017, Uruguay prima del 2017 (salvo poco), Paraguay 2005, 2007, 2008. Colori, `SOTTO`, forma e scossa stimati.
+
+## Singapore: scelte, stime, semplificazioni
+- **Livello stimato** (ClubElo non copre nessun club): 1040 di media per le cinque più deboli. Media di lega 11.
+- **Tre forti abbassate** (`SMORZA`: resta il 40% della distanza dalla media, per forza e blasone): Lion City Sailors, Tampines Rovers, FC Jurong. La tara (`calibrate.js`) lavora sui risultati veri, senza questa correzione. Con il **freno** (`freno:1`) i divari non si riaprono.
+- **Formula** `cinque` (35 giornate; vere 21 o più). Nessuna retrocessione, come nella realtà. Fattore campo 1,02: si gioca quasi sempre in stadi condivisi (nei dati 0,97).
+- **FC Jurong** è l'ex Albirex Niigata (S); i Lion City Sailors l'ex Home United. Fuori dal gioco le squadre straniere del passato (DPMM, Étoile, Harimau Muda...).
+- Un posto nella Champions League Two asiatica, tolto alla Cina. Coppa da 16: le otto, quattro club inattivi e quattro della serie inferiore. Nomi dei giocatori creati a mano; colori, `SOTTO`, forma e scossa stimati. Manca il 2009.
+
+## Giappone e Australia: scelte, stime, semplificazioni
+- **Livello**: J1 e A-League medie ClubElo (1589 e 1426). J2 da tre club soli (le retrocesse): 40. Campionati regionali australiani **stimati**, senza fonte: 6 e 10, con le migliori a 21-26. Fattore campo e gol dai risultati di Wikipedia (due stagioni).
+- **Formule**: J1 e J2 vere (38 giornate; J2: due promosse, spareggi dal 3º al 6º posto, tre retrocesse). A-League `tregiri` invece di 26 giornate; niente finali: vince la prima. NPL `poule` e `seiotto` invece di 30 e 26 giornate.
+- **Campionati affiancati** (`pari` in `world.js`): finale regionale in gara unica, poi andata e ritorno con l'ultima di A-League; a parità resta su la A-League. La retrocessa va nel campionato lasciato libero, anche se è di un altro Stato (semplificazione). Auckland e Wellington non retrocedono (`FERME`). Le squadre B (`RISERVE`) non salgono. Dal basso ogni Stato riceve i suoi club (`VICTORIA`). Nelle prove la sfidante sale circa due volte su cinque, compresi i ritorni di chi era appena sceso.
+- **Blasone**: di J2 e NPL mancano stagioni intere: un club conta solo negli anni in cui la sua serie è nota e, in Australia, da quando compare.
+- **Coppe**: Coppa dell'Imperatore e Australia Cup con 32 squadre (prima serie e le più forti delle altre). I posti nelle due coppe asiatiche restano quelli di prima, ora dalla classifica.
+- Colori, `SOTTO`, forma e scossa stimati. Mancano J2 2020 e 2021, NPL NSW prima del 2023 (salvo il 2010) e parecchie stagioni di Victoria.
+
 ## Cipro e Ucraina: scelte, stime, semplificazioni
 - **Livello** (`ELO_CIMA`): media ClubElo delle prime otto. Medie di lega: 40 e 42. Fattore campo e gol dalle partite di Wikipedia delle ultime due stagioni (in Ucraina si gioca spesso in campo neutro: 1,11).
 - **Formule**: Cipro `seiotto` (vera: 26, poi gruppi da 6 e 8), tre retrocesse. Ucraina `poule` (vera: 30 giornate), due retrocesse e la 14ª allo spareggio (vera: anche la 13ª).
