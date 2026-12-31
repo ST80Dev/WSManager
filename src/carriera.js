@@ -233,7 +233,7 @@ function settimana(W,LEGHE){
 /* salta le settimane senza partite fino alla prossima, o a fine stagione. Si ferma prima se c'è qualcosa da decidere o da vedere: sorteggi, mercato, ultimatum, offerte di panchina, esonero. Restituisce le settimane passate */
 function avanti(W,LEGHE){
   var M=W.mio,n=0,P,u=M.man.ult,so=!!Agenda.pronto(W);
-  do{if(!settimana(W,LEGHE))break;n++;P=W.fine?null:prossimaPartita(W)}while(!W.fine&&!M.eso&&!(P&&P.sett===W.sett+1)&&!M.man.off.length&&M.man.ult===u&&(so||!Agenda.pronto(W))&&!(Direttore.si(W)?Direttore.aspetta(W):Affari.finestra(W)>=0));
+  do{if(!settimana(W,LEGHE))break;n++;P=W.fine?null:prossimaPartita(W)}while(!W.fine&&!M.eso&&!(P&&P.sett===W.sett+1)&&!M.man.off.length&&M.man.ult===u&&(so||!Agenda.pronto(W))&&Affari.arriva(W)!==1&&!(Direttore.si(W)?Direttore.aspetta(W):Affari.finestra(W)>=0)); /* ci si ferma anche la settimana prima del mercato (dell'utente, 31 dicembre 2026) */
   return n;
 }
 

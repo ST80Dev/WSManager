@@ -321,6 +321,7 @@ Dal 25 dicembre 2026 stadi ovali, con pista, per paese e famosi disegnati uno pe
 
 ### Regole di fondo
 - **Chi non fa niente peggiora**: lasciare andare le cose fa perdere forza alla squadra.
+- **Avviso del mercato** (31 dicembre 2026, chiesto dall'utente): riquadro in cima a Settimana due settimane prima di ogni apertura, la settimana prima, alla prima e all'ultima di mercato (in mezzo una riga), con i dati per decidere cessioni e acquisti; pallino sulla scheda Mercato per tutto il periodo. «Vai alla prossima partita» si ferma la settimana prima dell'apertura. I giocatori messi in vendita restano tali anche nella stagione nuova. Codice: `avvisoMer`, `Affari.arriva`. Non in Tifoso.
 - **Crescita a tappe** (25 dicembre 2026, dall'utente): il valore dei giocatori cambia ogni 4 settimane, non solo a fine stagione, per tutte le squadre; il totale annuo resta lo stesso; in estate le squadre del computer si rifanno comprando, non con ritocchi ai giocatori calati (docs/MERCATO.md).
 - **La crescita non è una linea retta**: le scelte non hanno sempre effetto positivo; niente palla di neve che porta automaticamente al vertice. Scalata possibile ma lunga (molte stagioni), come Como o Atalanta.
 - Le scelte valgono poco per singola partita e molto sulla stagione: la strategia migliore ≈ 3-6 punti a stagione rispetto al giocare sempre equilibrato (da verificare con il banco di prova).

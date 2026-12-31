@@ -261,6 +261,8 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 .porta span{font-size:14px;color:var(--muted)}.porta.primary span{color:var(--on-accent);opacity:.9}
 .porta em{font-style:normal;font-weight:600;margin-top:4px}
 .sceg{margin-top:16px}
+.mav{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--surface))}.mav>small{font-family:var(--font-display);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.card.mav h2{font-size:22px;letter-spacing:.02em;text-transform:none;color:var(--fg);margin:2px 0 10px;line-height:1.2}.mav p{margin:0 0 10px}.mav dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.35}.mav dt{color:var(--muted)}.mav dd{margin:0;font-weight:600}.mav dd small{font-weight:400;color:var(--muted)}
+.pal{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:6px;vertical-align:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 /* riquadri discorsivi di Società e Manager */
 .vod+*:not(.vod){margin-top:12px}.vod{--c:var(--muted);margin-top:10px;padding:9px 12px 10px;border-left:4px solid var(--c);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--c) 11%,var(--surface))}.vod.v-ob{--c:var(--gold)}.vod.v-pr{--c:var(--z3)}.vod.v-vi{--c:var(--z5)}.vod.v-co{--c:var(--accent)}.vod.v-fi{--c:var(--z2)}.vod.v-fa{--c:var(--po)}
 .card .vod h3{font-family:var(--font-display);font-weight:500;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin:0 0 2px}.card .vod p,.vod ul{margin:0;font-size:14.5px;line-height:1.45}.card .vod p.vot{font-size:17px;font-weight:600;line-height:1.3}.vot.su{color:var(--accent)}.vot.med{color:var(--po)}.vot.giu{color:var(--rel)}.vod ul{padding:0;list-style:none}.vod .fid{margin:6px 0}.card .vod.v-ge .mno{margin-top:6px}
@@ -824,7 +826,7 @@ function testataCar(){
     +'<div class="csett"><b>Settimana '+ora+'</b><span>di '+World.SETT+' · '+(W.fine?"stagione finita":ora<World.PRIMA?"pausa estiva":ora>World.ULTIMA&&W.leghe[x.id].played>=W.leghe[x.id].cal.length?"playoff e spareggi":"giornata "+Math.min(W.leghe[x.id].played+1,W.leghe[x.id].cal.length)+" di "+W.leghe[x.id].cal.length)+'</span></div></div>'
     +'<div class="wprog" aria-hidden="true"><i style="width:'+Math.round(100*W.sett/World.SETT)+'%"></i></div>'
     +'<div class="wstrip" tabindex="0" role="region" aria-label="Le settimane vicine">'+st+'</div>'
-    +'<div class="tabs" role="tablist" aria-label="Schede della carriera">'+SCHEDE.filter(function(t){return tifo()?["for","fin","soc"].indexOf(t[0])<0:!Direttore.si(W)||t[0]!=="fin"}).map(function(t){if(tifo()&&t[0]==="man")t=["man","Storia"];return '<button role="tab" data-sc="'+t[0]+'" aria-selected="'+(t[0]===schedaCar)+'"><span>'+t[1]+'</span></button>'}).join("")+'</div>';
+    +'<div class="tabs" role="tablist" aria-label="Schede della carriera">'+SCHEDE.filter(function(t){return tifo()?["for","fin","soc"].indexOf(t[0])<0:!Direttore.si(W)||t[0]!=="fin"}).map(function(t){if(tifo()&&t[0]==="man")t=["man","Storia"];return '<button role="tab" data-sc="'+t[0]+'" aria-selected="'+(t[0]===schedaCar)+'"><span>'+t[1]+(t[0]==="mer"&&!tifo()&&(Affari.finestra(W)>=0||Affari.arriva(W))?'<i class="pal" title="'+(Affari.finestra(W)>=0?'Mercato aperto':'Il mercato sta per aprire')+'"></i>':'')+'</span></button>'}).join("")+'</div>';
 }
 /* ultima variazione della fiducia, accanto al numero */
 function varF(){var A=W.mio.man,v=A&&A.ver[A.ver.length-1];return v&&v.d?' ('+segno(v.d)+')':''}
@@ -911,13 +913,34 @@ function renderEso(box){
     +e.off.map(function(n){return cartaOff(n,'<button class="primary" data-acc="'+esc(n)+'">Vai a '+esc(n)+'</button>')}).join("")+'</section>'+storiaCar()+'</div>';
   legaOff(box);
 }
+/* avviso del mercato (chiesto dall'utente, 31 dicembre 2026): riquadro grande con quello che serve per decidere nelle due settimane prima dell'apertura, alla prima e all'ultima; in mezzo una riga sola */
+function avvisoMer(){
+  if(tifo()||W.live||W.fine)return"";
+  var f=Affari.arriva(W),ap=Affari.finestra(W),dir=Direttore.si(W);if(!f&&ap<0)return"";
+  var ora=W.sett+1,fin=ap<0?0:ap?28:4,att=dir&&Direttore.aspetta(W),dom=att?Direttore.domande(W).length:0,chiede_=dom?"C'è un'offerta per un tuo titolare.":att?"Il direttore sportivo aspetta di sapere quale ruolo rinforzare.":"";
+  var mer='<button data-vai="mer"'+(ap>=0?' class="primary"':'')+(dir?'':' data-mm="cer"')+'>'+(dir?"Vai al mercato":"Cerca acquisti")+'</button>';
+  if(ap>=0&&ora!==fin-3&&ora!==fin)return '<section class="card fatto" role="status"><p><b>Mercato aperto</b> fino alla settimana '+fin+'.'+(chiede_?' '+chiede_:'')+'</p><div class="rowact" style="margin-top:8px">'+mer+'</div></section>';
+  var S=Affari.stato(W),G=W.rose[W.mio.n].g,F=finDi(),n={},r=[];G.forEach(function(g){n[g.r]=(n[g.r]||0)+1});
+  function nomi(l){return l.length?l.slice(0,5).map(function(g){return esc(g.n)}).join(", ")+(l.length>5?" e altri "+(l.length-5):""):""}
+  function voce(t,x){if(x)r.push('<dt>'+t+'</dt><dd>'+x+'</dd>')}
+  var via=G.filter(function(g){return dir?Direttore.fuori(W,g.id):S.ven.indexOf(g.id)>=0}),vog=G.filter(function(g){return Affari.chiede(W,g.id)}),smette=G.filter(function(g){return g.z});
+  voce(dir?"Non rientrano nei piani":"In vendita",(nomi(via)||"nessuno")+(dir?' <small style="white-space:nowrap">· posti rimasti '+Direttore.postiFuori(W)+'</small>':''));
+  voce("Vogliono andare via",nomi(vog));voce("Smettono a fine stagione",nomi(smette));
+  if(dir)voce("Punti fermi",S.fer.length+" di "+Direttore.FERMI);
+  voce("Ruoli da rinforzare",Direttore.ruoli(W).slice(0,2).map(function(x){return RUOLO[x].toLowerCase()}).join(", poi "));
+  voce("In rosa",G.length+" <small>· "+["P","D","C","A"].map(function(x){return (n[x]||0)+" "+Formazione.SIGLA[x]}).join(", ")+"</small>");
+  if(dir)voce("Conti del club",Direttore.SITUA[Direttore.situazione(W,LEAGUES).k].toLowerCase());
+  else{if(ap>=0||ora<25)voce("Budget",Finanze.scrivi(spendi()));voce("Cassa",Finanze.scrivi(F.cassa));voce("Fissati",String(S.des.length))}
+  return '<section class="card mav" role="status"><small>'+(ap<0?(ora<25?"Dalla settimana 25 alla 28":"Dalla settimana 1 alla 4 della nuova stagione"):ora===fin?"Poi si chiude":"Fino alla settimana "+fin)+'</small><h2>'+(f===2?"Il mercato apre tra due settimane":f?"Il mercato apre la prossima settimana":ora===fin?"Ultima settimana di mercato":"Il mercato è aperto")+'</h2>'
+    +(chiede_?'<p><b>'+chiede_+'</b></p>':'')+'<dl>'+r.join("")+'</dl><div class="rowact"><button data-vai="ros"'+(ap<0?' class="primary"':'')+'>Scegli chi vendere</button>'+(ap<0&&dir?'':mer)+'</div></section>';
+}
 /* avviso nella scheda Settimana */
 function avvisoMan(){
   var A=W.mio.man,h="";if(!A)return"";
   if(A.ult)h+='<section class="card fatto ultim" role="status"><p><b>Ultimatum della società.</b> Alla verifica della settimana '+(A.v+Manager.OGNI)+' servono segni di ripresa, o sarà esonero.</p></section>';
   if(A.off.length)h+='<section class="card fatto" role="status"><p><b>'+A.off.map(esc).join(" e ")+'</b> '+(A.off.length>1?"ti vogliono":"ti vuole")+' in panchina, da subito.</p><div class="rowact" style="margin-top:8px"><button data-vai="man">Vedi l\'offerta</button></div></section>';
   var vv=Direttore.si(W)?null:Affari.vivaio(W);if(vv&&vv.resta&&!W.live)h+='<section class="card fatto" role="status"><p><b>Vivaio.</b> Puoi promuovere '+(vv.n?'ancora '+vv.resta:'fino a '+vv.resta+' ragazzi')+' entro la settimana 4. In rosa sei a '+W.rose[W.mio.n].g.length+'.</p><div class="rowact" style="margin-top:8px"><button data-vai="mer" data-viv>Guarda i ragazzi</button></div></section>';
-  if(Direttore.aspetta(W))h+='<section class="card fatto" role="status"><p><b>Il mercato è aperto.</b> '+(Direttore.domande(W).length?"C\'è un\'offerta per un tuo titolare.":"Il direttore sportivo aspetta di sapere quale ruolo rinforzare.")+'</p><div class="rowact" style="margin-top:8px"><button data-vai="mer">Vai al mercato</button></div></section>';
+  h+=avvisoMer();
   return h;
 }
 function renderCar(){
@@ -1026,7 +1049,7 @@ function carRosa(c){
     apriG(b.getAttribute("data-gi"),function(){carRosa(c)})}});legaG(c,function(){carRosa(c)});
   vai(c);
 }
-function vai(c){Array.prototype.forEach.call(c.querySelectorAll("[data-vai]"),function(b){b.onclick=function(){schedaCar=b.getAttribute("data-vai");if(b.hasAttribute("data-viv"))merV="viv";gCar=null;postoSel=null;renderCar();scrollTo(0,0)}})}
+function vai(c){Array.prototype.forEach.call(c.querySelectorAll("[data-vai]"),function(b){b.onclick=function(){schedaCar=b.getAttribute("data-vai");if(b.hasAttribute("data-viv"))merV="viv";if(b.hasAttribute("data-mm"))merV=b.getAttribute("data-mm");gCar=null;postoSel=null;renderCar();scrollTo(0,0)}})}
 var LATO={S:"sinistra",C:"centro",D:"destra"};
 function latiT(l){return l.split("").map(function(x){return LATO[x]}).join(" e ")}
 function schedaG(g,x_){
@@ -1115,7 +1138,7 @@ function carDirettore(c){
   if(ap>=0)h+='<div class="rowact" style="margin-bottom:12px"><button data-vai="sett">Torna alla settimana</button></div>';
   var FU=W.rose[W.mio.n].g.filter(function(g){return Direttore.fuori(W,g.id)}),pf=Direttore.postiFuori(W);
   h+='<section class="card"><h2>Non rientrano nei piani</h2>'+(FU.length?'<div class="mrl">'+FU.map(function(g){return rigaM(g.id,g,"",Mercato.scrivi(Mercato.valore(g)),' · '+(Direttore.minimo(W,g)?'reparto al minimo: si cerca prima un sostituto':Affari.resta(W,g)?'si può vendere dalla prossima finestra':ap<0?'in attesa del mercato':'in attesa di un\'offerta'))}).join("")+'</div>':'<p>Nessuno.</p>')
-    +'<p class="mno">'+(pf?'Posti rimasti: '+pf:'Massimo raggiunto per questa finestra')+'.</p></section>';
+    +'<p class="mno">'+(pf?'Posti rimasti: '+pf:'Massimo raggiunto per questa finestra')+'.</p>'+(pf?'<div class="rowact" style="margin-top:8px"><button data-vai="ros">Scegli dalla rosa</button></div>':'')+'</section>';
   c.innerHTML=h+'<div id="merB"></div>';
   function fatto(m){dirC="";dirMsg=m||"";salva();carDirettore(c);scrollTo(0,0)}
   function ogni(a,f){Array.prototype.forEach.call(c.querySelectorAll("["+a+"]"),function(b){b.onclick=function(){f(b.getAttribute(a))}})}

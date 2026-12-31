@@ -12,6 +12,9 @@ function stato(W){var M=W.mio;var S=M.mer||(M.mer={des:[],ven:[],tra:[],est:[]})
 /* 0 = estate, 1 = metà anno, -1 = chiuso */
 /* nell'estate della prima stagione il mercato è chiuso (deciso dall'utente il 24 dicembre 2026): le rose sono tarate così, si comincia a comprare e vendere a gennaio */
 function finestra(W){var s=W.sett+1;if(W.fine||!W.anno&&s<=APERTO[0][1])return -1;for(var i=0;i<2;i++)if(s>=APERTO[i][0]&&s<=APERTO[i][1])return i;return -1}
+/* tra quante settimane apre il mercato: 1 o 2, altrimenti 0. L'estate si apre alla settimana 1 dell'annata dopo */
+function arriva(W){if(W.fine)return 0;var s=W.sett+1,d=s<APERTO[1][0]?APERTO[1][0]-s:World.SETT+1-s;return d<=2&&s>APERTO[0][1]?d:0}
+function ultima(W){var i=finestra(W);return i>=0&&W.sett+1===APERTO[i][1]}
 function chiave(W){return W.sett<4?0:1} /* fuori finestra i prezzi sono quelli della più vicina già vista o in arrivo */
 function quale(W){return 2*W.anno+chiave(W)}
 function caso(W,che,id){return World.gen(W,che,chiave(W),id)}
@@ -257,9 +260,9 @@ function promuovi(W,id){
 /* quanto crescerà, secondo lo staff: 0 poco, 1 nella media, 2 molto. Senza osservatori ci prende una volta su due oltre al caso, con i migliori quasi sempre */
 function promessa(W,g){var u=Rosa.sorte(g.id+"p"),v=u<.5+.4*(1-Campo.precisione(W))?Mercato.riuscita(g.id):Mercato.riuscita(g.id+"q");return v<.5?0:v>1.4?2:1}
 function annata(W,mosse,LEGHE){
-  var S=stato(W),io=W.mio.n,id;elenco(W,mosse);delete S.pe;S.ven=[];delete S.h;delete S.pr;delete S.viv;rinnova(W,LEGHE);
+  var S=stato(W),io=W.mio.n,id;elenco(W,mosse);delete S.pe;delete S.h;delete S.pr;delete S.viv;rinnova(W,LEGHE);
   var c=mioClub(W);if(c&&!(W.mio.man&&W.mio.man.gest==="all"))S.viv={a:W.anno,n:0,g:Rosa.primavera(c.R,c.t.blas===undefined?(c.t.attAbs+c.t.difAbs)/2:c.t.blas,GIOVANI,World.gen(W,"vivaio",io))};
-  var qui={};W.rose[io].g.forEach(function(g){qui[g.id]=1});for(id in S.vo)if(!qui[id])delete S.vo[id];S.via=S.via.filter(function(x){return qui[x]});S.fer=S.fer.filter(function(x){return qui[x]});if(S.fuo)S.fuo=S.fuo.filter(function(x){return qui[x]});
+  var qui={};W.rose[io].g.forEach(function(g){qui[g.id]=1});for(id in S.vo)if(!qui[id])delete S.vo[id];S.via=S.via.filter(function(x){return qui[x]});S.ven=S.ven.filter(function(x){return qui[x]});S.fer=S.fer.filter(function(x){return qui[x]});if(S.fuo)S.fuo=S.fuo.filter(function(x){return qui[x]});
 }
 function controlla(W){
   var S=W.mio&&W.mio.mer;if(!S)return null;
@@ -267,6 +270,6 @@ function controlla(W){
   function pass(l,n){return Array.isArray(l)&&l.length<=n&&l.every(function(x){return x&&id(x.id)&&str(x.n)&&/^[PDCA]$/.test(x.r)&&num(x.v)&&num(x.eta)&&str(x.da)&&str(x.a)&&num(x.e)&&(x.k===undefined||num(x.k))})}
   return Array.isArray(S.des)&&S.des.length<=FISSI&&S.des.every(function(x){return x&&id(x.id)&&str(x.n)&&str(x.sq)&&num(x.e)})&&(S.os===undefined||!!S.os&&num(S.os.l)&&S.os.l<=6&&S.os.l===Math.floor(S.os.l)&&num(S.os.d)&&S.os.d<=6&&S.os.d===Math.floor(S.os.d))&&Array.isArray(S.ven)&&S.ven.length<=60&&S.ven.every(id)&&(S.fer===undefined||Array.isArray(S.fer)&&S.fer.length<=60&&S.fer.every(id))&&(S.pre===undefined||Array.isArray(S.pre)&&S.pre.length<=PRESTITI&&S.pre.every(function(x){return x&&id(x.id)&&str(x.a)&&!!W.rose[x.a]}))&&(S.fuo===undefined||Array.isArray(S.fuo)&&S.fuo.length<=9&&S.fuo.every(id))&&(S.vo===undefined||!!S.vo&&Object.keys(S.vo).every(function(k){return id(k)&&num(S.vo[k])&&S.vo[k]<=100})&&Array.isArray(S.via)&&S.via.length<=60&&S.via.every(id)&&(S.n===undefined||str(S.n)))&&(S.h===undefined||num(S.h.a)&&num(S.h.s))&&(S.tr===undefined||Array.isArray(S.tr)&&S.tr.length<=200&&S.tr.every(function(x){return x&&id(x.id)&&str(x.a)&&num(x.q)&&num(x.p+1)&&num(x.n)&&num(x.e)&&num(x.f)&&num(x.g)}))&&(S.pe===undefined||S.pe===1)&&(S.pr===undefined||!!S.pr&&typeof S.pr==="object"&&Object.keys(S.pr).every(function(k){return id(k)&&num(S.pr[k])}))&&(S.viv===undefined||!!S.viv&&num(S.viv.a)&&num(S.viv.n)&&S.viv.n<=PROMOSSI&&Array.isArray(S.viv.g)&&S.viv.g.length<=GIOVANI&&(function(R){return !R||!Rosa.controlla({n:R.n,paese:R.paese,modulo:R.modulo,g:R.g.concat(S.viv.g)}).length})(W.rose&&W.rose[W.mio.n]))&&pass(S.tra,60)&&pass(S.est,160)?null:"mercato non valido";
 }
-return {PRESTITI:PRESTITI,prestiti:prestiti,fermaPrestito:fermaPrestito,ospiti:ospiti,presta:presta,rientri:rientri,equo:equo,fuori:fuori,vivaio:vivaio,promuovi:promuovi,promessa:promessa,club:mioClub,quale:quale,MINR:MINR,legame:legame,motivo:motivo,passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,fermo:fermo,vendi:vendi,cedi:cedi,settimana:settimana,annata:annata,controlla:controlla};
+return {arriva:arriva,ultima:ultima,PRESTITI:PRESTITI,prestiti:prestiti,fermaPrestito:fermaPrestito,ospiti:ospiti,presta:presta,rientri:rientri,equo:equo,fuori:fuori,vivaio:vivaio,promuovi:promuovi,promessa:promessa,club:mioClub,quale:quale,MINR:MINR,legame:legame,motivo:motivo,passo:passo,avanza:avanza,voglia:voglia,chiede:chiede,bilancioVoglia:bilancioVoglia,MIN:MIN,MAX:MAX,stato:stato,finestra:finestra,cerca:cerca,ingaggio:ingaggio,occhio:occhio,osserva:osserva,di:di,fissa:fissa,fissato:fissato,offri:offri,proposte:proposte,rilancia:rilancia,momento:momento,resta:resta,offerte:offerte,vendita:vendita,fermo:fermo,vendi:vendi,cedi:cedi,settimana:settimana,annata:annata,controlla:controlla};
 })(typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./campo.js"):Campo,typeof module!=="undefined"?require("./finanze.js"):Finanze);
 if(typeof module!=="undefined")module.exports=Affari;
