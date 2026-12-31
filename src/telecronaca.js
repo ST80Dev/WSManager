@@ -117,7 +117,10 @@ var SCH=[
 {a:false,g:5,se:function(d){return d>=17},b:["fuori1","fuori2"],e:"lont"},
 {a:false,g:3,ang:1,se:function(d){return d>=16},b:["ang1","ang3","fuori2"],e:"lont"},
 {a:false,g:7,pun:1,se:function(d){return d>=17},b:["dir1","dir2","dir3"],e:"pun"},
-{a:false,g:9,pun:1,se:function(d,y){return d>=8&&d<=14&&Math.abs(y-34)<=7},b:["rig1","rigf","rig2","rig3"],e:"rig"}];
+{a:false,g:0,pun:1,se:function(d,y){return d>=8&&d<=14&&Math.abs(y-34)<=7},b:["rig1","rigf","rig2","rig3"],e:"rig"}];
+/* rigori: l'esito del tiro è già deciso, quindi si sceglie quanti tiri di ogni esito raccontare come rigore, tra quelli da posizione adatta.
+   Quote tarate per circa 1 rigore ogni 4-5 partite, segnato 76 volte su 100, come nel calcio vero (segnalato dall'utente, 31 dicembre 2026: prima 51 su 100) */
+var RIG=SCH.length-1,QRIG={g:.6,p:.1,f:.04};
 var K="simcamp_telecronaca",M=null;
 function mem(){if(M)return M;try{M=JSON.parse(localStorage.getItem(K))}catch(e){}if(!M||!M.u||!M.t)M={g:"",t:{},u:{}};return M}
 function salva(){try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}}
@@ -166,8 +169,9 @@ function azione(x){return tieni("t"+x.m+x.c,function(){
   var con=x.e==="g"?!!x.an||!!x.pn&&Math.random()<.6:Math.random()<.72,l=[];
   SCH.forEach(function(s,i){if(s.a===con&&s.se(x.d,x.y)&&(!s.ang||x.ang)&&(!s.pun||x.pun))for(var k=s.g;k>0;k--)l.push(i)});
   if(!l.length)l=[11];
+  var R=SCH[RIG],rig=!(x.e==="g"&&x.an)&&x.pun&&R.se(x.d,x.y)&&Math.random()<QRIG[x.e];
   /* mai due volte di fila lo stesso schema, se si può */
-  var u=mem().u._s||[],f=l.filter(function(i){return u.indexOf(i)<0});if(f.length)l=f;var i=l[Math.floor(Math.random()*l.length)],S=SCH[i];u.push(i);while(u.length>4)u.shift();M.u._s=u;
+  var u=mem().u._s||[],f=l.filter(function(i){return u.indexOf(i)<0});if(f.length)l=f;var i=rig?RIG:l[Math.floor(Math.random()*l.length)],S=SCH[i];u.push(i);while(u.length>4)u.shift();M.u._s=u;
   var N=nomi(x,S.b[0]==="errore"),b=S.b.slice(),o;if(b.length===3&&(b[0]==="giro"||S.e==="lont")&&Math.random()<.55)b.shift();
   o=b.map(function(k){return frase(k,N)});
   var fam=S.e,k=x.e+fam,ur=x.e==="g"?x.mia?"urlo":"gelo":x.e==="p"?"par":x.mia?"fuo":"fuoa";
