@@ -177,6 +177,8 @@ function azione(x){return tieni("t"+x.m+x.c,function(){
   var u=mem().u._s||[],f=l.filter(function(i){return u.indexOf(i)<0});if(f.length)l=f;var i=rig?RIG:l[Math.floor(Math.random()*l.length)],S=SCH[i];u.push(i);while(u.length>4)u.shift();M.u._s=u;
   var N=nomi(x,S.b[0]==="errore"),b=S.b.slice(),o;if(b.length===3&&(b[0]==="giro"||S.e==="lont")&&Math.random()<.55)b.shift();
   o=b.map(function(k){return frase(k!=="giro"?k:x.spinta<-10?"giroc":x.spinta>18&&Math.random()<.5?"girof":k,N)});
+  /* chi vince largo non è «tutto avanti» */
+  if(x.sotto>=2)o=o.map(function(t,j){for(var q=0;q<6&&/era tutta avanti/.test(t);q++)t=frase(b[j],N);return t});
   var fam=S.e,k=x.e+fam,ur=x.e==="g"?x.mia?"urlo":"gelo":x.e==="p"?"par":x.mia?"fuo":"fuoa";
   /* occasione sfumata: se un difensore in quel quarto d'ora sale di voto, di norma è merito suo */
   if(x.e==="f"&&fam!=="pun"&&fam!=="rig"){var su=(x.loro||[]).filter(function(y){return (y.r==="D"||y.r==="C")&&salto(y,x.m)>0}),eroe=scelto(su,x.m,{D:4,C:1},[],1);

@@ -248,7 +248,7 @@ function racconto(D,k,e){
   if(k==="rosso"){var r=11-D.ev.filter(function(y){return y.k==="rosso"&&y.c===e.c&&y.m<=e.m+1e-9}).length;x.resta=["sette","otto","nove","dieci"][r-7]||r;x.due=D.S.gi.some(function(y){return y.c===e.c&&y.n===e.n&&y.m<e.m});return Telecronaca.rosso(x)}
   if(k==="infortunio")return Telecronaca.infortunio(x);
   var t=k==="gol"?D.S.ti.filter(function(y){return y.e==="g"&&y.c===e.c&&Math.abs(y.m-e.m)<.02})[0]:e,R=Stat.riassunto(D.S,e.m);
-  x.e=k==="gol"?"g":e.e;x.d=t?t.x:11;x.y=t?t.y:34;x.ang=R.angoli[i]>0;var k1=Math.max(1,Math.ceil(e.m-1e-9)-1),pr=D.S.mo.slice(Math.max(0,k1-8),k1);x.spinta=pr.length?(i?-1:1)*pr.reduce(function(a,b){return a+b},0)/pr.length:0;x.pun=R.falli[1-i]>0;
+  x.e=k==="gol"?"g":e.e;x.d=t?t.x:11;x.y=t?t.y:34;x.ang=R.angoli[i]>0;var pu=punteggio(D,e.m-.02);x.sotto=pu[1-i]-pu[i];var k1=Math.max(1,Math.ceil(e.m-1e-9)-1),pr=D.S.mo.slice(Math.max(0,k1-8),k1);x.spinta=pr.length?(i?-1:1)*pr.reduce(function(a,b){return a+b},0)/pr.length:0;x.pun=R.falli[1-i]>0;
   if(k==="gol"){var p=punteggio(D,e.m),d=p[i]-p[1-i];x.dopo=d===0?"È il pareggio!":d===1?p[1-i]?"Di nuovo avanti!":"È il vantaggio!":d===2&&!p[1-i]?"Raddoppio!":d===-1?"Partita riaperta!":d<0?"Accorcia le distanze":p[i]+"–"+p[1-i]+"!"}
   return Telecronaca.azione(x);
 }
@@ -258,7 +258,10 @@ function riepilogo(D){
   var R=Stat.riassunto(D.S),i=D.mia==="h"?0:1,j=1-i,g=[D.gh,D.ga],d=g[i]-g[j],dt=R.tiri[i]-R.tiri[j],dp=R.poss[i]-50,f=[],primi=D.S.mo.slice(0,45),ripresa=D.S.mo.slice(45),s=i?-1:1;
   function med(a){return a.length?s*a.reduce(function(x,y){return x+y},0)/a.length:0}
   var tiri=R.tiri[i]+" tiri a "+R.tiri[j],poss=R.poss[i]+"% di possesso",a=med(primi),b=med(ripresa);
-  if(d>0)f.push(dt<-3?"Vittoria cinica: "+tiri+", ma i gol li avete fatti voi.":dp<-7?"Vittoria con il "+poss+": meno palla, usata meglio.":dt>5?"Vittoria meritata: "+tiri+" e il "+poss+".":"Vittoria in una partita equilibrata: "+tiri+", "+poss+".");
+  /* tre o più gol di scarto: il commento parte dal risultato, non dai tiri (dall'utente, 1 gennaio 2027: un 8-2 era «una partita equilibrata») */
+  if(d>=3)f.push("Vittoria larga: "+(dt>5?tiri+" e il "+poss+".":"ogni occasione è pesata, "+tiri+" con il "+poss+"."));
+  else if(d<=-3)f.push("Sconfitta pesante: "+(dt<-5?tiri+", "+poss+".":"i tiri dicono "+R.tiri[i]+" a "+R.tiri[j]+", ma loro hanno segnato quasi a ogni affondo."));
+  else if(d>0)f.push(dt<-3?"Vittoria cinica: "+tiri+", ma i gol li avete fatti voi.":dp<-7?"Vittoria con il "+poss+": meno palla, usata meglio.":dt>5?"Vittoria meritata: "+tiri+" e il "+poss+".":"Vittoria in una partita equilibrata: "+tiri+", "+poss+".");
   else if(d<0)f.push(dt>3?"Sconfitta amara: "+tiri+" non sono bastati.":dt<-5?"Sconfitta netta anche nel gioco: "+tiri+", "+poss+".":dp>8?"Tanta palla, pochi frutti: "+poss+" ma "+tiri+".":dp<-12?"Sconfitta inseguendo il pallone: "+poss+", "+tiri+".":"Sconfitta in una partita equilibrata: "+tiri+", "+poss+".");
   else f.push(dt>4?"Pareggio che sta stretto: "+tiri+".":dt<-4?"Pareggio prezioso: "+tiri+".":"Pareggio giusto: "+tiri+", "+poss+".");
   if(a>10&&b<-6)f.push("Meglio nel primo tempo, in calo nella ripresa.");else if(a<-6&&b>10)f.push("Ripresa molto migliore del primo tempo.");

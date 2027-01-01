@@ -47,7 +47,7 @@ function su2(m){return Math.ceil(m*100-1e-7)/100}
 
 /* posizione di un tiro: i gol nascono più vicini alla porta */
 function tiro(r,m,c,e){
-  var d=stringi((e==="g"?10:e==="p"?16:18)+(e==="g"?4.5:6.5)*gauss(r),3,34),y=stringi(34+gauss(r)*(3.5+d*.45),6,62),o=r()<(e==="g"?.5:e==="p"?.14:.08);
+  var d=stringi((e==="g"?10:e==="p"?16:18)+(e==="g"?4.5:6.5)*gauss(r),3,34),y=stringi(34+gauss(r)*(3.5+d*.45),6,62),o=r()<(e==="g"?.65:e==="p"?.14:.08);
   if(o)d=Math.min(d,14);
   var t={m:su2(m),c:c,e:e,x:Math.round(d),y:Math.round(y)};if(o)t.o=1;return t;
 }
