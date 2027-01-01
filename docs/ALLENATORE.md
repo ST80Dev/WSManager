@@ -103,6 +103,12 @@ Si decide dai conti veri quando la finestra si apre e vale fino alla chiusura (`
 - Appena l'allenatore ha indicato qualcosa, il mercato non lo ferma più ogni settimana. Se non dice nulla, il direttore cerca 2 rinforzi, di più con la rosa corta, 2 in più dopo un cambio di serie; prende solo chi serve, quindi spesso meno.
 - Misura, una storia per club, acquisti / cessioni per stagione (la prima ha solo il mercato di gennaio). Rifacendo la rosa ogni volta: Palermo 7/9, 13/18, 10/16; Lecce 6/8, 11/17, 12/16; forza a fine stagione 66,4 → 67,3 e 62,5 → 64,0, rosa tra 22 e 25. Allenatore muto: 1-3 acquisti a stagione.
 
+### Mercato simultaneo (approvato dall'utente, 1 gennaio 2027)
+- **Budget visibile** (`Direttore.soldi`): da spendere ora, incassato, speso e offerte sul tavolo, per questa finestra.
+- **Affare doppio** (`legato`, `compraVendendo`, `Affari.scambia`): per il ruolo scelto, oltre ai nomi già alla portata, un rinforzo più forte che si può avere vendendo qualcuno. Si provano tutte le offerte sul tavolo con i conti che ci sarebbero dopo e vince la coppia che rafforza di più la squadra. Vendita e acquisto si chiudono insieme o per niente. Mai punti fermi né chi l'allenatore ha già detto di non vendere. Oltre all'incasso usa al massimo metà del budget. Non lo usa il direttore quando fa da solo.
+- **Le offerte non sono soldi da spendere prima**: se la vendita saltasse il club finirebbe in rosso.
+- **Ogni settimana** e dopo ogni vendita si rifanno nomi e stato del club, e i ruoli messi da parte tornano disponibili (`fresco`, `incassato`). Prima lo stato restava fisso per tutta la finestra. In Manager non cambia nulla.
+
 ### Dopo un acquisto non si trovava più nessuno (segnalato dall'utente, corretto il 1 gennaio 2027)
 - **Cause**: il primo nome poteva costare l'80% del budget, quindi per gli altri ruoli restavano spiccioli; e chi arriva sposta un titolare in panchina, così il nome dopo doveva essere più forte di lui.
 - **Ora** (`PEZZO` in `direttore.js`): ogni nome costa al massimo metà di quello che resta, prezzo e stipendio. I posti vuoti tra i tre nomi vanno ai ricambi, più forti almeno dell'ultimo del reparto. Tutto il budget solo se non c'è nessun altro.
