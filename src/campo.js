@@ -5,7 +5,7 @@
      {n: squadra, m: modulo, t: [[id, reparto, da, lato]], u: [[id, reparto, da, a, chi è entrato o ""]], r: cambi rimasti,
       s: [attacco, difesa] di quanto l'assetto si scosta dal modulo m, che può cambiare a partita in corso, eu: 1 in coppa, z: {id: reparto iniziale} di chi è stato spostato, f0: forza dell'undici iniziale, q: momenti dei cambi ordinari}
    I tempi sono quelli del motore: da 0 a 1, fino a 4/3 nei supplementari. Le rose non cambiano finché la partita non è chiusa. */
-var Campo=(function(E,World,Rosa,Coppe,Stat,Spareggi,Mercato,Reali,Staff,Effetti){
+var Campo=(function(E,World,Rosa,Coppe,Stat,Spareggi,Mercato,Reali,Staff,Effetti,Nomi){
 "use strict";
 var CAMBI=5; /* liberi, senza limite di interruzioni: scelta dell'utente */
 var STANCO=.75, RITARDO=11; /* a partita in corso: oltre RITARDO punti di Condizione spesi, ognuno toglie STANCO punti di livello */
@@ -640,13 +640,13 @@ function graduatoria(W,id,tipo){
 
 /* crea le rose che mancano: all'inizio della carriera, o in un salvataggio senza rose */
 function assicura(W,LEGHE){
-  if(W.rose)return;W.rose={};W.pr=2*W.sett+1;
+  if(W.rose)return;W.rose={};W.nomi=1;W.pr=2*W.sett+1;
   for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){W.rose[t.n]=nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG});
   forze(W);
 }
 /* salvataggi di versioni precedenti, dopo World.aggiorna: rose da 20 senza lati, partita in corso senza lati, squadre di paesi aggiunti dopo e quindi senza rosa */
 function aggiorna(W,LEGHE){
-  if(!W||!W.rose||!W.leghe)return W;var tocca=false;
+  if(!W||!W.rose||!W.leghe)return W;var tocca=false;if(!W.nomi)ribattezza(W);
   for(var id in W.leghe)W.leghe[id].teams.forEach(function(t){var x=rosaDi(W,t.n);
     if(!x){W.rose[t.n]=nuova(W,LEGHE,id,t);t.fa*=FORMA_STAG;t.fd*=FORMA_STAG;tocca=true}
     else if(Rosa.aggiornaVecchia(x,t,World.gen(W,"lati",t.n)))tocca=true});
@@ -655,6 +655,20 @@ function aggiorna(W,LEGHE){
     var L={};Rosa.POSTI[S.m].forEach(function(p){(L[p.p]=L[p.p]||[]).push(p.l)});
     S.t.forEach(function(y){if(y.length===3)y.push(L[y[1]]&&L[y[1]].shift()||"C")});delete S.w;S.k=0});
   if(tocca)forze(W);return W;
+}
+/* carriere nate con gli elenchi corti di nomi (chiesto dall'utente, 1 gennaio 2027): una volta sola gli inventati delle altre squadre prendono un nome nuovo sullo stesso id.
+   Restano com'erano i giocatori veri, la squadra guidata con la sua squadra B e chi è via in prestito. Nei club cechi, che avevano giocatori italiani, cambia anche la nazionalità */
+function ribattezza(W){
+  W.nomi=1;var veri={},miei={},nuovi={},M=W.mio;
+  Object.keys(Reali.DATI).forEach(function(n){Reali.leggi(n).g.forEach(function(g){veri[g.n]=1})});Object.keys(W.rose).forEach(function(n){Reali.aggiunti(n).forEach(function(g){veri[g.n]=1})});
+  if(M&&M.mer)(M.mer.pre||[]).forEach(function(y){miei[y.id]=1});
+  Object.keys(W.rose).forEach(function(n){
+    if(M&&(n===M.n||World.RISERVE[n]===M.n))return;var R=W.rose[n],r=World.gen(W,"nomi",n),usati={};
+    function tiene(g){return veri[g.n]===1||miei[g.id]===1}
+    R.g.forEach(function(g){if(tiene(g))usati[g.n.slice(g.n.indexOf(" ")+1)]=1});
+    R.g.forEach(function(g){if(tiene(g))return;if(R.paese==="Rep. Ceca"&&g.naz==="ITA")g.naz="CZE";g.n=nuovi[g.id]=Nomi.crea(g.naz,r,usati)})});
+  /* gli stessi giocatori nelle liste della carriera e nella partita in corso */
+  (function giro(x){if(!x||typeof x!=="object")return;[["id","n"],["g","n"],["as","an"],["pp","pn"]].forEach(function(c){if(typeof x[c[1]]==="string"&&typeof x[c[0]]==="string"&&nuovi[x[c[0]]])x[c[1]]=nuovi[x[c[0]]]});for(var k in x)giro(x[k])})([M,W.live]);
 }
 /* rosa reale di una squadra censita (solo all'inizio di una carriera con giocatori reali), null se non c'è.
    d = forza del club meno forza della rosa, attacco e difesa: i nomi veri non danno sempre la forza del club. Si riassorbe in pochi anni (RIENTRO) */
@@ -862,5 +876,5 @@ function controlla(W){
 }
 return {aggiungi:aggiungi,mezza:mezza,inverno:inverno,passa:passa,noto:noto,precisione:precisione,vista:vista,misura:misura,imposta:imposta,riordina:riordina,squadra:squadra,posti:posti,latiDi:latiDi,scontro:scontro,affiatamento:affiatamento,distinta:distinta,tiratori:tiratori,candidati:candidati,cambio:cambio,assicura:assicura,aggiorna:aggiorna,settimana:settimana,coppa:coppa,prepara:prepara,annata:annata,controlla:controlla,entra:entra,supplementari:supplementari,effetti:effetti,prossimo:prossimo,fatto:fatto,gialli:gialli,marcatore:marcatore,
   estate:estate,vicine:vicine,cambiata:cambiata,proposta:proposta,tattica:tattica,indirizzo:indirizzo,pagella:pagella,votiFinali:votiFinali,graduatoria:graduatoria,mom:mom,rosaDi:rosaDi,schiera:schiera,segnaAtt:segnaAtt,aCoseFatte:aCoseFatte,giocato:giocato,fiato:fiato,config:function(o){if("STAFF" in o)STAFF=o.STAFF;if("PESO_FORMA" in o)PESO_FORMA=o.PESO_FORMA;if("STANCO" in o)STANCO=o.STANCO;if("TIPICO" in o)TIPICO=o.TIPICO}};
-})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./reali.js"):Reali,typeof module!=="undefined"?require("./staff.js"):Staff,typeof module!=="undefined"?require("./effetti.js"):Effetti);
+})(typeof module!=="undefined"?require("./engine.js"):Engine,typeof module!=="undefined"?require("./world.js"):World,typeof module!=="undefined"?require("./rosa.js"):Rosa,typeof module!=="undefined"?require("./coppe.js"):Coppe,typeof module!=="undefined"?require("./partita_stat.js"):PartitaStat,typeof module!=="undefined"?require("./spareggi.js"):Spareggi,typeof module!=="undefined"?require("./mercato.js"):Mercato,typeof module!=="undefined"?require("./reali.js"):Reali,typeof module!=="undefined"?require("./staff.js"):Staff,typeof module!=="undefined"?require("./effetti.js"):Effetti,typeof module!=="undefined"?require("./nomi.js"):Nomi);
 if(typeof module!=="undefined")module.exports=Campo;
