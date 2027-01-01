@@ -248,7 +248,7 @@ function racconto(D,k,e){
   if(k==="rosso"){var r=11-D.ev.filter(function(y){return y.k==="rosso"&&y.c===e.c&&y.m<=e.m+1e-9}).length;x.resta=["sette","otto","nove","dieci"][r-7]||r;x.due=D.S.gi.some(function(y){return y.c===e.c&&y.n===e.n&&y.m<e.m});return Telecronaca.rosso(x)}
   if(k==="infortunio")return Telecronaca.infortunio(x);
   var t=k==="gol"?D.S.ti.filter(function(y){return y.e==="g"&&y.c===e.c&&Math.abs(y.m-e.m)<.02})[0]:e,R=Stat.riassunto(D.S,e.m);
-  x.e=k==="gol"?"g":e.e;x.d=t?t.x:11;x.y=t?t.y:34;x.ang=R.angoli[i]>0;x.pun=R.falli[1-i]>0;
+  x.e=k==="gol"?"g":e.e;x.d=t?t.x:11;x.y=t?t.y:34;x.ang=R.angoli[i]>0;var k1=Math.max(1,Math.ceil(e.m-1e-9)-1),pr=D.S.mo.slice(Math.max(0,k1-8),k1);x.spinta=pr.length?(i?-1:1)*pr.reduce(function(a,b){return a+b},0)/pr.length:0;x.pun=R.falli[1-i]>0;
   if(k==="gol"){var p=punteggio(D,e.m),d=p[i]-p[1-i];x.dopo=d===0?"È il pareggio!":d===1?p[1-i]?"Di nuovo avanti!":"È il vantaggio!":d===2&&!p[1-i]?"Raddoppio!":d===-1?"Partita riaperta!":d<0?"Accorcia le distanze":p[i]+"–"+p[1-i]+"!"}
   return Telecronaca.azione(x);
 }

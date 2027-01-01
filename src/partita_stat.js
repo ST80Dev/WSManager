@@ -30,6 +30,7 @@ function etichetta(m){var q=m-90;m=Math.max(1,Math.ceil(m-1e-9));return m<=90?St
 var TIRI=[2.409,.531,-.126], ANGOLI=[1.489,.496,-.202], FALLI=[2.630,-.332,-.219], PORTA=.26, GIALLO=.17;
 /* effetto dell'atteggiamento su [tiri propri, tiri avversari, possesso, territorio]: stima, non misura */
 var ATT={e:[1,1,0,0],o:[1.2,1.18,3,.16],d:[.72,.95,-7,-.24]};
+var SPINTA=.36, ONDA=.34;
 var FASCE=[.13,.22,.30,.22,.13];
 
 function gauss(r){return Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r())}
@@ -74,10 +75,11 @@ function tratto(v,gen,T){
   /* le squadre con una rosa hanno gialli veri, con il nome: T.gialli = [{m,c,n}], T.veri = {h,a} */
   if(T.gialli){gi=gi.filter(function(x){return !T.veri[x.c]}).concat(T.gialli.map(function(x){return {m:su2(x.m),c:x.c,n:x.n}}));["h","a"].forEach(function(c,i){fa[i]=Math.max(fa[i],gi.filter(function(x){return x.c===c}).length)})}
   gi.sort(function(x,y){return x.m-y.m});S.gi=S.gi.concat(gi);
-  /* andamento: il territorio del tratto, un'onda che si trascina da un minuto all'altro, i tiri del minuto */
-  var onda=S.mo.length?S.mo[S.mo.length-1]/100-.6*ter:0,ini=S.mo.length;
+  /* andamento: territorio e possesso del tratto, un'onda che si trascina da un minuto all'altro, i tiri del minuto. Chi si chiude o attacca lo si vede anche qui.
+     SPINTA e ONDA tarate perché la quota di minuti a favore somigli ai numeri mostrati (dall'utente, 1 gennaio 2027: prima col 58% di territorio aveva l'82% dei minuti) */
+  var fondo=SPINTA*(.5*ter+.5*(p-50)/22)+.3*(A[3]-B[3]),onda=S.mo.length?S.mo[S.mo.length-1]/100-fondo:0,ini=S.mo.length;
   for(var m=ini+1;m<=Math.ceil(T.m1-1e-9);m++){
-    onda=.7*onda+.24*gauss(r);var x=.6*ter+onda;
+    onda=.66*onda+ONDA*gauss(r);var x=fondo+onda;
     nuovi.forEach(function(t){if(Math.ceil(t.m)===m)x+=(t.c==="h"?1:-1)*(t.e==="g"?.7:t.e==="p"?.4:.25)});
     S.mo.push(Math.round(100*Math.tanh(x)));
   }

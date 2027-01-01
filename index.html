@@ -2241,6 +2241,7 @@ function etichetta(m){var q=m-90;m=Math.max(1,Math.ceil(m-1e-9));return m<=90?St
 var TIRI=[2.409,.531,-.126], ANGOLI=[1.489,.496,-.202], FALLI=[2.630,-.332,-.219], PORTA=.26, GIALLO=.17;
 /* effetto dell'atteggiamento su [tiri propri, tiri avversari, possesso, territorio]: stima, non misura */
 var ATT={e:[1,1,0,0],o:[1.2,1.18,3,.16],d:[.72,.95,-7,-.24]};
+var SPINTA=.36, ONDA=.34;
 var FASCE=[.13,.22,.30,.22,.13];
 
 function gauss(r){return Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r())}
@@ -2285,10 +2286,11 @@ function tratto(v,gen,T){
   /* le squadre con una rosa hanno gialli veri, con il nome: T.gialli = [{m,c,n}], T.veri = {h,a} */
   if(T.gialli){gi=gi.filter(function(x){return !T.veri[x.c]}).concat(T.gialli.map(function(x){return {m:su2(x.m),c:x.c,n:x.n}}));["h","a"].forEach(function(c,i){fa[i]=Math.max(fa[i],gi.filter(function(x){return x.c===c}).length)})}
   gi.sort(function(x,y){return x.m-y.m});S.gi=S.gi.concat(gi);
-  /* andamento: il territorio del tratto, un'onda che si trascina da un minuto all'altro, i tiri del minuto */
-  var onda=S.mo.length?S.mo[S.mo.length-1]/100-.6*ter:0,ini=S.mo.length;
+  /* andamento: territorio e possesso del tratto, un'onda che si trascina da un minuto all'altro, i tiri del minuto. Chi si chiude o attacca lo si vede anche qui.
+     SPINTA e ONDA tarate perché la quota di minuti a favore somigli ai numeri mostrati (dall'utente, 1 gennaio 2027: prima col 58% di territorio aveva l'82% dei minuti) */
+  var fondo=SPINTA*(.5*ter+.5*(p-50)/22)+.3*(A[3]-B[3]),onda=S.mo.length?S.mo[S.mo.length-1]/100-fondo:0,ini=S.mo.length;
   for(var m=ini+1;m<=Math.ceil(T.m1-1e-9);m++){
-    onda=.7*onda+.24*gauss(r);var x=.6*ter+onda;
+    onda=.66*onda+ONDA*gauss(r);var x=fondo+onda;
     nuovi.forEach(function(t){if(Math.ceil(t.m)===m)x+=(t.c==="h"?1:-1)*(t.e==="g"?.7:t.e==="p"?.4:.25)});
     S.mo.push(Math.round(100*Math.tanh(x)));
   }
@@ -2486,7 +2488,10 @@ var Telecronaca=(function(){
 "use strict";
 var F={
 /* ---- azione manovrata: avvio ---- */
-giro:["{s} fa girare palla con pazienza, {c} cerca il varco…","Manovra avvolgente, {c} apre il gioco sulla fascia…","{c} esce palla al piede dalla difesa e alza la testa…","Lungo possesso, {s} aspetta il momento giusto…","{c} e {a} si scambiano la palla, {v} arretra…","Cambio di gioco di {c}, si accende la fascia opposta…","{s} chiude gli avversari nella loro metà campo…","Tocco di {c}, palla che torna a {a} sulla trequarti…","{v} si chiude con dieci uomini, {s} insiste…","{c} si abbassa a prendere palla e detta il ritmo…","Triangolo a centrocampo, {s} guadagna campo…","{a} riceve tra le linee e si gira…"],
+giro:["{s} fa girare palla con pazienza, {c} cerca il varco…","Manovra avvolgente, {c} apre il gioco sulla fascia…","{c} esce palla al piede dalla difesa e alza la testa…","Lungo possesso, {s} aspetta il momento giusto…","{c} e {a} si scambiano la palla, {v} arretra…","Cambio di gioco di {c}, si accende la fascia opposta…","Tocco di {c}, palla che torna a {a} sulla trequarti…","{c} si abbassa a prendere palla e detta il ritmo…","Triangolo a centrocampo, {s} guadagna campo…","{a} riceve tra le linee e si gira…"],
+/* avvio quando la squadra spinge da qualche minuto, e quando invece stava subendo: così il racconto non dice il contrario dell'andamento */
+girof:["{s} chiude gli avversari nella loro metà campo…","{v} si chiude davanti all'area, {s} insiste…","{s} continua a premere, {c} cerca il varco…","Altra palla riconquistata da {s}, {c} riparte subito…","{v} non riesce a uscire, {c} rimette dentro…"],
+giroc:["{s} mette il naso fuori, {c} porta avanti il pallone…","Finalmente {s} riesce a salire, {c} alza la testa…","{s} respira e prova a costruire con {c}…","{v} lascia campo, {c} ne approfitta…","Sortita di {s}, {a} si propone tra le linee…","{c} recupera palla e {s} riparte con calma…"],
 fascia:["{a} punta {d} sulla fascia…","{a} scappa via in velocità sulla corsia…","Sovrapposizione, {a} arriva sul fondo…","{a} finta di rientrare e va sull'esterno…","Palla larga per {a}, c'è spazio…","{a} salta {d} e guarda in mezzo…","{c} allarga per {a}, che ha un metro di vantaggio…","{a} tiene viva una palla che sembrava persa sul fondo…","{d} scivola, {a} ha via libera sulla fascia…","{a} si beve {d} con un tunnel…"],
 cross:["Cross teso, {n} attacca il primo palo…","Traversone morbido, {n} sale in cielo…","Palla in mezzo, {n} si stacca da {d}…","Cross a rientrare, {n} arriva a rimorchio…","Pallone sul secondo palo, dove c'è {n}…","{a} pennella per {n}, che anticipa {d}…","Cross di prima, {n} ci va di testa…","Palla alta nel cuore dell'area, {n} contro {d}…","Il cross supera tutti, spunta {n}…","{a} mette dentro, {n} si tuffa…"],
 dietro:["{a} arriva sul fondo e la mette dietro per {n}…","Palla arretrata, {n} arriva in corsa…","{a} non crossa, serve {n} a rimorchio…","Tocco all'indietro di {a}, {n} calcia di prima…","{a} attira due uomini e scarica per {n}…","Passaggio rasoterra all'altezza del dischetto, c'è {n}…","{n} finta, lascia scorrere e poi calcia…","{a} vede {n} libero e gliela appoggia…"],
@@ -2642,7 +2647,7 @@ function nomi(x,err){
 /* partita nuova: si dimentica il racconto della precedente, non le frasi usate */
 function partita(g,nuova){var q=mem();if(q.g!==g||nuova&&Object.keys(q.t).length){q.g=g;q.t={};salva()}}
 function tieni(k,f){var q=mem();if(!Array.isArray(q.t[k])){q.t[k]=f();salva()}return q.t[k]}
-/* tiro raccontato. x = {m, c, e: g/p/f, d, y, n, an, pn, gol: true, sq, av, io, loro (giocatori), mia, dopo: frase sul punteggio, ang, pun} */
+/* tiro raccontato. x = {m, c, spinta: andamento dei minuti prima visto dalla squadra che tira, e: g/p/f, d, y, n, an, pn, gol: true, sq, av, io, loro (giocatori), mia, dopo: frase sul punteggio, ang, pun} */
 function azione(x){return tieni("t"+x.m+x.c,function(){
   var con=x.e==="g"?!!x.an||!!x.pn&&Math.random()<.6:Math.random()<.72,l=[];
   SCH.forEach(function(s,i){if(s.a===con&&s.se(x.d,x.y)&&(!s.ang||x.ang)&&(!s.pun||x.pun))for(var k=s.g;k>0;k--)l.push(i)});
@@ -2651,7 +2656,7 @@ function azione(x){return tieni("t"+x.m+x.c,function(){
   /* mai due volte di fila lo stesso schema, se si può */
   var u=mem().u._s||[],f=l.filter(function(i){return u.indexOf(i)<0});if(f.length)l=f;var i=rig?RIG:l[Math.floor(Math.random()*l.length)],S=SCH[i];u.push(i);while(u.length>4)u.shift();M.u._s=u;
   var N=nomi(x,S.b[0]==="errore"),b=S.b.slice(),o;if(b.length===3&&(b[0]==="giro"||S.e==="lont")&&Math.random()<.55)b.shift();
-  o=b.map(function(k){return frase(k,N)});
+  o=b.map(function(k){return frase(k!=="giro"?k:x.spinta<-10?"giroc":x.spinta>18&&Math.random()<.5?"girof":k,N)});
   var fam=S.e,k=x.e+fam,ur=x.e==="g"?x.mia?"urlo":"gelo":x.e==="p"?"par":x.mia?"fuo":"fuoa";
   /* occasione sfumata: se un difensore in quel quarto d'ora sale di voto, di norma è merito suo */
   if(x.e==="f"&&fam!=="pun"&&fam!=="rig"){var su=(x.loro||[]).filter(function(y){return (y.r==="D"||y.r==="C")&&salto(y,x.m)>0}),eroe=scelto(su,x.m,{D:4,C:1},[],1);
@@ -2924,7 +2929,7 @@ function racconto(D,k,e){
   if(k==="rosso"){var r=11-D.ev.filter(function(y){return y.k==="rosso"&&y.c===e.c&&y.m<=e.m+1e-9}).length;x.resta=["sette","otto","nove","dieci"][r-7]||r;x.due=D.S.gi.some(function(y){return y.c===e.c&&y.n===e.n&&y.m<e.m});return Telecronaca.rosso(x)}
   if(k==="infortunio")return Telecronaca.infortunio(x);
   var t=k==="gol"?D.S.ti.filter(function(y){return y.e==="g"&&y.c===e.c&&Math.abs(y.m-e.m)<.02})[0]:e,R=Stat.riassunto(D.S,e.m);
-  x.e=k==="gol"?"g":e.e;x.d=t?t.x:11;x.y=t?t.y:34;x.ang=R.angoli[i]>0;x.pun=R.falli[1-i]>0;
+  x.e=k==="gol"?"g":e.e;x.d=t?t.x:11;x.y=t?t.y:34;x.ang=R.angoli[i]>0;var k1=Math.max(1,Math.ceil(e.m-1e-9)-1),pr=D.S.mo.slice(Math.max(0,k1-8),k1);x.spinta=pr.length?(i?-1:1)*pr.reduce(function(a,b){return a+b},0)/pr.length:0;x.pun=R.falli[1-i]>0;
   if(k==="gol"){var p=punteggio(D,e.m),d=p[i]-p[1-i];x.dopo=d===0?"È il pareggio!":d===1?p[1-i]?"Di nuovo avanti!":"È il vantaggio!":d===2&&!p[1-i]?"Raddoppio!":d===-1?"Partita riaperta!":d<0?"Accorcia le distanze":p[i]+"–"+p[1-i]+"!"}
   return Telecronaca.azione(x);
 }

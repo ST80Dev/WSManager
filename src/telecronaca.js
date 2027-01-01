@@ -8,7 +8,10 @@ var Telecronaca=(function(){
 "use strict";
 var F={
 /* ---- azione manovrata: avvio ---- */
-giro:["{s} fa girare palla con pazienza, {c} cerca il varco…","Manovra avvolgente, {c} apre il gioco sulla fascia…","{c} esce palla al piede dalla difesa e alza la testa…","Lungo possesso, {s} aspetta il momento giusto…","{c} e {a} si scambiano la palla, {v} arretra…","Cambio di gioco di {c}, si accende la fascia opposta…","{s} chiude gli avversari nella loro metà campo…","Tocco di {c}, palla che torna a {a} sulla trequarti…","{v} si chiude con dieci uomini, {s} insiste…","{c} si abbassa a prendere palla e detta il ritmo…","Triangolo a centrocampo, {s} guadagna campo…","{a} riceve tra le linee e si gira…"],
+giro:["{s} fa girare palla con pazienza, {c} cerca il varco…","Manovra avvolgente, {c} apre il gioco sulla fascia…","{c} esce palla al piede dalla difesa e alza la testa…","Lungo possesso, {s} aspetta il momento giusto…","{c} e {a} si scambiano la palla, {v} arretra…","Cambio di gioco di {c}, si accende la fascia opposta…","Tocco di {c}, palla che torna a {a} sulla trequarti…","{c} si abbassa a prendere palla e detta il ritmo…","Triangolo a centrocampo, {s} guadagna campo…","{a} riceve tra le linee e si gira…"],
+/* avvio quando la squadra spinge da qualche minuto, e quando invece stava subendo: così il racconto non dice il contrario dell'andamento */
+girof:["{s} chiude gli avversari nella loro metà campo…","{v} si chiude davanti all'area, {s} insiste…","{s} continua a premere, {c} cerca il varco…","Altra palla riconquistata da {s}, {c} riparte subito…","{v} non riesce a uscire, {c} rimette dentro…"],
+giroc:["{s} mette il naso fuori, {c} porta avanti il pallone…","Finalmente {s} riesce a salire, {c} alza la testa…","{s} respira e prova a costruire con {c}…","{v} lascia campo, {c} ne approfitta…","Sortita di {s}, {a} si propone tra le linee…","{c} recupera palla e {s} riparte con calma…"],
 fascia:["{a} punta {d} sulla fascia…","{a} scappa via in velocità sulla corsia…","Sovrapposizione, {a} arriva sul fondo…","{a} finta di rientrare e va sull'esterno…","Palla larga per {a}, c'è spazio…","{a} salta {d} e guarda in mezzo…","{c} allarga per {a}, che ha un metro di vantaggio…","{a} tiene viva una palla che sembrava persa sul fondo…","{d} scivola, {a} ha via libera sulla fascia…","{a} si beve {d} con un tunnel…"],
 cross:["Cross teso, {n} attacca il primo palo…","Traversone morbido, {n} sale in cielo…","Palla in mezzo, {n} si stacca da {d}…","Cross a rientrare, {n} arriva a rimorchio…","Pallone sul secondo palo, dove c'è {n}…","{a} pennella per {n}, che anticipa {d}…","Cross di prima, {n} ci va di testa…","Palla alta nel cuore dell'area, {n} contro {d}…","Il cross supera tutti, spunta {n}…","{a} mette dentro, {n} si tuffa…"],
 dietro:["{a} arriva sul fondo e la mette dietro per {n}…","Palla arretrata, {n} arriva in corsa…","{a} non crossa, serve {n} a rimorchio…","Tocco all'indietro di {a}, {n} calcia di prima…","{a} attira due uomini e scarica per {n}…","Passaggio rasoterra all'altezza del dischetto, c'è {n}…","{n} finta, lascia scorrere e poi calcia…","{a} vede {n} libero e gliela appoggia…"],
@@ -164,7 +167,7 @@ function nomi(x,err){
 /* partita nuova: si dimentica il racconto della precedente, non le frasi usate */
 function partita(g,nuova){var q=mem();if(q.g!==g||nuova&&Object.keys(q.t).length){q.g=g;q.t={};salva()}}
 function tieni(k,f){var q=mem();if(!Array.isArray(q.t[k])){q.t[k]=f();salva()}return q.t[k]}
-/* tiro raccontato. x = {m, c, e: g/p/f, d, y, n, an, pn, gol: true, sq, av, io, loro (giocatori), mia, dopo: frase sul punteggio, ang, pun} */
+/* tiro raccontato. x = {m, c, spinta: andamento dei minuti prima visto dalla squadra che tira, e: g/p/f, d, y, n, an, pn, gol: true, sq, av, io, loro (giocatori), mia, dopo: frase sul punteggio, ang, pun} */
 function azione(x){return tieni("t"+x.m+x.c,function(){
   var con=x.e==="g"?!!x.an||!!x.pn&&Math.random()<.6:Math.random()<.72,l=[];
   SCH.forEach(function(s,i){if(s.a===con&&s.se(x.d,x.y)&&(!s.ang||x.ang)&&(!s.pun||x.pun))for(var k=s.g;k>0;k--)l.push(i)});
@@ -173,7 +176,7 @@ function azione(x){return tieni("t"+x.m+x.c,function(){
   /* mai due volte di fila lo stesso schema, se si può */
   var u=mem().u._s||[],f=l.filter(function(i){return u.indexOf(i)<0});if(f.length)l=f;var i=rig?RIG:l[Math.floor(Math.random()*l.length)],S=SCH[i];u.push(i);while(u.length>4)u.shift();M.u._s=u;
   var N=nomi(x,S.b[0]==="errore"),b=S.b.slice(),o;if(b.length===3&&(b[0]==="giro"||S.e==="lont")&&Math.random()<.55)b.shift();
-  o=b.map(function(k){return frase(k,N)});
+  o=b.map(function(k){return frase(k!=="giro"?k:x.spinta<-10?"giroc":x.spinta>18&&Math.random()<.5?"girof":k,N)});
   var fam=S.e,k=x.e+fam,ur=x.e==="g"?x.mia?"urlo":"gelo":x.e==="p"?"par":x.mia?"fuo":"fuoa";
   /* occasione sfumata: se un difensore in quel quarto d'ora sale di voto, di norma è merito suo */
   if(x.e==="f"&&fam!=="pun"&&fam!=="rig"){var su=(x.loro||[]).filter(function(y){return (y.r==="D"||y.r==="C")&&salto(y,x.m)>0}),eroe=scelto(su,x.m,{D:4,C:1},[],1);
