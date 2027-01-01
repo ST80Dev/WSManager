@@ -36,6 +36,8 @@ Sostituzioni e opzioni più incisive; ogni scelta ha un lato buono e uno cattivo
 - **Giornata** (`giornata`): 1,1 × z × |z| punti di livello, tagliata a 5, meno ampia con Carattere alto. Il voto la contiene per 0,6 e il resto è caso, quindi all'inizio dice poco. Lo staff ne legge 0,45 punti di livello per ogni voto di scarto dai compagni.
 - **Stanchezza** (`STANCO`) da 0,5 a 0,75; **atteggiamenti** (`ATT`): offensivo 1,23 / 1,42, difensivo 0,65 / 0,82; dal 1° gennaio 2027 **1,27 / 1,34 e 0,66 / 0,68**, perché difensivo faceva perdere punti anche agli sfavoriti (−0,08 a gara) e offensivo riempiva la porta di gol. Ora, in punti attesi: difensivo +0,07 da sfavoriti e +0,12 avanti di uno a mezz'ora dalla fine; offensivo +0,06 sotto di uno.
 
+- **Nessuna proporzione fissa** (1 gennaio 2027, dall'utente): `ATT` è solo la media, quella che conosce lo staff. `Carriera.pesoAtt` estrae per ogni scelta quanto si spinge, quanto ci si scopre e chi ne approfitta, con una parte che cambia da un tratto all'altro; una scelta può riuscire molto, per niente o al contrario. Vale per le due squadre ed è prestabilito dal seme. Si somma alle onde di `effetti.js`.
+
 ## Pesi delle linee (`src/staff.js`)
 
 `PESI`: pochi = punti di stanchezza che servono per uscire; le altre sono punti di classifica aggiunti alla mossa.
