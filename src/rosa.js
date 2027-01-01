@@ -67,7 +67,7 @@ var LATI={"4-4-2":{D:"SCCD",C:"SCCD",A:"CC"},"4-3-3":{D:"SCCD",C:"CCC",A:"SCD"},
   "4-2-3-1":{D:"SCCD",C:"mmt",A:"eCE"},"4-3-1-2":{D:"SCCD",C:"CmCt",A:"CC"},"3-4-1-2":{D:"CCC",C:"qCCQt",A:"CC"},"3-4-2-1":{D:"CCC",C:"qCCQ",A:"tCt"}};
 /* posti specializzati (26 dicembre 2026, chiesti dall'utente; docs/MODULI.md): t trequartista, m mediano, q e Q quinto a sinistra e a destra, e ed E esterno alto.
    p = reparti in cui il posto esiste, r = i due reparti che servono: chi li ha tutti e due è perfetto e non perde nulla. x = punti persi da chi ne ha uno solo. l = lato */
-var TIPI={t:{p:"CA",r:"CA",l:"C",x:{C:2,A:3}},m:{p:"C",r:"DC",l:"C",x:{C:1,D:3}},q:{p:"C",r:"DC",l:"S",x:{C:1.2,D:1.2}},Q:{p:"C",r:"DC",l:"D",x:{C:1.2,D:1.2}},e:{p:"A",r:"CA",l:"S",x:{C:1.5,A:0}},E:{p:"A",r:"CA",l:"D",x:{C:1.5,A:0}}};
+var TIPI={t:{p:"CA",r:"CA",l:"C",x:{C:2,A:3}},m:{p:"C",r:"DC",l:"C",x:{C:0,D:3}},q:{p:"C",r:"DC",l:"S",x:{C:1.2,D:1.2}},Q:{p:"C",r:"DC",l:"D",x:{C:1.2,D:1.2}},e:{p:"A",r:"CA",l:"S",x:{C:1.5,A:0}},E:{p:"A",r:"CA",l:"D",x:{C:1.5,A:0}}};
 function tipo(p,l){var T=TIPI[l];return T&&T.p.indexOf(p)>=0?T:null}
 /* lato vero di un posto: S, C, D, s, d */
 function latoDi(l){return TIPI[l]?TIPI[l].l:l}
@@ -91,7 +91,7 @@ var FUORI={due:[4,1],vicino:8,lontano:16,lato:1.5}; /* secondo reparto: tra -4 e
 /* indole del modulo: punti interni in più in attacco e in meno in difesa. NORMA toglie l'effetto del solo conteggio degli uomini sulla media (misurato su 2.958 rose con la curva dei valori, facendo giocare a ognuna tutti i moduli) */
 var INDOLE={"4-4-2":0,"4-3-3":1.5,"3-5-2":.5,"4-5-1":-1.5,"5-3-2":-2,"3-4-3":2.5,"4-2-3-1":1,"4-3-1-2":.25,"3-4-1-2":.75,"3-4-2-1":2};
 var NORMA={"4-4-2":[.30,-.19],"4-3-3":[-.70,.96],"3-5-2":[-1.20,1.47],"4-5-1":[.74,-1.18],"5-3-2":[.04,0],"3-4-3":[-.61,.77],
-  "4-2-3-1":[-.83,1.18],"4-3-1-2":[.03,.25],"3-4-1-2":[-.90,1.24],"3-4-2-1":[-2.27,2.68]};
+  "4-2-3-1":[-.53,1.14],"4-3-1-2":[.21,.15],"3-4-1-2":[-.90,1.24],"3-4-2-1":[-2.27,2.68]};
 
 /* ---- utilità ---- */
 function gauss(rng){var u=1-rng(),v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}

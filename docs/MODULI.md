@@ -5,7 +5,7 @@
 
 ## Esito nel gioco
 
-Perdite di chi si adatta: trequartista C 2, A 3; mediano C 1, D 3; quinto 1,2; esterno alto C 1,5. Quante volte ogni modulo è il migliore, su 986 rose inventate e 159 reali:
+Perdite di chi si adatta: trequartista C 2, A 3; mediano D 3 (C puro 1 fino al 31 dicembre 2026, poi niente); quinto 1,2; esterno alto C 1,5. Quante volte ogni modulo è il migliore, su 986 rose inventate e 159 reali:
 
 | | 4-4-2 | 4-3-3 | 3-5-2 | 4-5-1 | 5-3-2 | 3-4-3 | 4-2-3-1 | 4-3-1-2 | 3-4-1-2 | 3-4-2-1 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -13,6 +13,8 @@ Perdite di chi si adatta: trequartista C 2, A 3; mediano C 1, D 3; quinto 1,2; e
 | reali | 0,6% | 30% | 4% | 11% | 20% | 7,5% | 6% | 2,5% | 0% | 18% |
 
 Misure con i quinti anche nel 3-5-2. Nessuno domina. Con i quinti il 3-5-2 è il migliore più di rado nelle rose inventate (prima 10,5%) e un po' più spesso nelle reali (prima 2,5%); le undici squadre reali che lo giocano restano in media alla forza di prima (+0,1 punti interni). 3-4-1-2 e 4-3-1-2 convengono di rado: servono gli uomini giusti in più posti insieme. Restano da fare: moduli veri dei club reali (tutti ancora sui sei classici) e, se servirà, i mediani veri senza il doppio reparto.
+
+**Mediano puro senza perdite** (1 gennaio 2027, scelto dall'utente): un centrocampista puro al centro fa il mediano senza malus; il difensore puro perde ancora 3. Prima il 4-2-3-1 senza nessun malus riusciva all'1% delle rose reali, ora al 55% (inventate dal 3 al 13%); il 4-3-1-2 dal 14 al 31% (inventate dal 14 al 23%). `NORMA` ritarata per questi due moduli con `studi/moduli/norma.js`, a metà tra rose inventate e reali: in livello il 4-2-3-1 sta a −0,1 dalla media dei classici nelle prime e a +0,1 nelle seconde, il 4-3-1-2 entro 0,05. È il modulo migliore per il 4-7% delle rose, il 4-3-1-2 per l'1-3%. Portare i secondi ruoli dal 26 al 45% non sarebbe servito (4-2-3-1 inventate dal 3 al 6%).
 
 ## Idea
 
