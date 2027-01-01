@@ -34,7 +34,7 @@ Sostituzioni e opzioni più incisive; ogni scelta ha un lato buono e uno cattivo
 | Anche fuori posto | ripresa, se si insegue | primo tempo e in vantaggio |
 
 - **Giornata** (`giornata`): 1,1 × z × |z| punti di livello, tagliata a 5, meno ampia con Carattere alto. Il voto la contiene per 0,6 e il resto è caso, quindi all'inizio dice poco. Lo staff ne legge 0,45 punti di livello per ogni voto di scarto dai compagni.
-- **Stanchezza** (`STANCO`) da 0,5 a 0,75; **atteggiamenti** (`ATT`): offensivo 1,23 / 1,42, difensivo 0,65 / 0,82.
+- **Stanchezza** (`STANCO`) da 0,5 a 0,75; **atteggiamenti** (`ATT`): offensivo 1,23 / 1,42, difensivo 0,65 / 0,82; dal 1° gennaio 2027 **1,27 / 1,34 e 0,66 / 0,68**, perché difensivo faceva perdere punti anche agli sfavoriti (−0,08 a gara) e offensivo riempiva la porta di gol. Ora, in punti attesi: difensivo +0,07 da sfavoriti e +0,12 avanti di uno a mezz'ora dalla fine; offensivo +0,06 sotto di uno.
 
 ## Pesi delle linee (`src/staff.js`)
 

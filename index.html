@@ -9178,7 +9178,8 @@ var Carriera=(function(E,World,Stat,Coppe,Campo,Spareggi,Finanze,Affari,Manager,
 "use strict";
 /* effetto dell'atteggiamento: [ritmo dei propri gol, ritmo di quelli avversari]. Tarato con carriera_test.js:
    adattarsi alla situazione vale 2-4 punti a stagione, ripetere sempre la stessa scelta non rende */
-var ATT={e:[1,1],o:[1.23,1.42],d:[0.65,0.82]};
+/* [gol propri, gol avversari]. Ogni scelta ha il suo momento (dall'utente, 1 gennaio 2027: prima difensivo toglieva il 35% ai propri gol e solo il 18% agli altri, e non conveniva mai): difensivo giova a chi è sfavorito o avanti, offensivo a chi insegue; a parità di forze e di punteggio costano poco tutti e due */
+var ATT={e:[1,1],o:[1.27,1.34],d:[0.66,0.68]};
 /* quota dei gol per quarto d'ora: più gol nella ripresa, soprattutto nel finale */
 var QUOTE=[0.135,0.145,0.165,0.16,0.175,0.22], FINE=[];QUOTE.reduce(function(a,q,i){return FINE[i]=i===5?1:a+q},0);
 var FID0=60, FID_NUOVA=55, FID_MIN=20, GIUD=.5;
