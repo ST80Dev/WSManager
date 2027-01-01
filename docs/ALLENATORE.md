@@ -103,6 +103,12 @@ Si decide dai conti veri quando la finestra si apre e vale fino alla chiusura (`
 - Appena l'allenatore ha indicato qualcosa, il mercato non lo ferma più ogni settimana. Se non dice nulla, il direttore cerca 2 rinforzi, di più con la rosa corta, 2 in più dopo un cambio di serie; prende solo chi serve, quindi spesso meno.
 - Misura, una storia per club, acquisti / cessioni per stagione (la prima ha solo il mercato di gennaio). Rifacendo la rosa ogni volta: Palermo 7/9, 13/18, 10/16; Lecce 6/8, 11/17, 12/16; forza a fine stagione 66,4 → 67,3 e 62,5 → 64,0, rosa tra 22 e 25. Allenatore muto: 1-3 acquisti a stagione.
 
+### Dopo un acquisto non si trovava più nessuno (segnalato dall'utente, corretto il 1 gennaio 2027)
+- **Cause**: il primo nome poteva costare l'80% del budget, quindi per gli altri ruoli restavano spiccioli; e chi arriva sposta un titolare in panchina, così il nome dopo doveva essere più forte di lui.
+- **Ora** (`PEZZO` in `direttore.js`): ogni nome costa al massimo metà di quello che resta, prezzo e stipendio. I posti vuoti tra i tre nomi vanno ai ricambi, più forti almeno dell'ultimo del reparto. Tutto il budget solo se non c'è nessun altro.
+- Se non c'è nessun nome la pagina dice perché (`Direttore.perche`): soldi, stipendi o nessuno che ci migliori.
+- Misura: 8 club, 16 finestre, un seme, prendendo sempre il primo nome: da 16 a 34 acquisti, con lo stesso budget. In tre estati su otto il club parte già senza soldi o con gli stipendi al limite: serve una cessione.
+
 ### Scheda Stadio in sola lettura (26 dicembre 2026, chiesta dall'utente: «solo per bellezza di vederlo»)
 - `carStadioVista`: disegno, nome, posti, settori ed elementi da toccare, tabella Pubblico, lavori in corso del club. Niente lavori da ordinare, prezzi o cifre in euro. «Finanze» resta nascosta.
 - Blocco anche nel codice: in Allenatore `Finanze.costruisci` e `Finanze.prezzo` funzionano solo se li chiama `direttore.js`; `prestito` ed `estingui` mai.
